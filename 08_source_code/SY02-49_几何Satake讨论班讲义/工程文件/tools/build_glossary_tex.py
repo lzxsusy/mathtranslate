@@ -39,16 +39,18 @@ def main():
     b = [r for r in rows if r["level"] != "A"]
 
     def table(items):
-        out = [r"\begin{longtable}{p{0.35\textwidth}p{0.28\textwidth}p{0.27\textwidth}}",
+        out = [r"{\hyphenpenalty=10000 \exhyphenpenalty=10000",
+               r"\begin{longtable}{>{\raggedright\arraybackslash}p{0.30\textwidth}"
+               r">{\raggedright\arraybackslash}p{0.25\textwidth}"
+               r">{\raggedright\arraybackslash}p{0.33\textwidth}}",
                r"\toprule 英文 & 中文 & 依据 \\ \midrule \endfirsthead",
                r"\toprule 英文 & 中文 & 依据 \\ \midrule \endhead",
                r"\bottomrule \endfoot"]
         for r in items:
             src = esc(r["src"])
-            if len(src) > 46:
-                src = src[:46] + "…"
             out.append("%s & %s & %s \\\\" % (esc(r["en"]), esc(r["zh"]), src))
-        out.append(r"\end{longtable}")
+        out.append(r"\end{longtable}}")
+        out.append("")
         return out
 
     head = [

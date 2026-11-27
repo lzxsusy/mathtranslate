@@ -51,7 +51,7 @@
 - [x] 工程骨架、preamble、STYLE_GUIDE、glossary、BRIEF
 - [x] §1 译注（样章，语气与体例基准）
 - [x] §2–§13 译注（32,779 汉字，逐节 check_section 0 error）
-- [x] 三遍 xelatex 0 error（67 页，0 missing char），成品 PDF 已生成
+- [x] 三遍 xelatex 0 error（66 页，0 missing char），成品 PDF 已生成
 - [x] 资料卡五件套（00/01/02/03/04，03 = 133 条条款索引）
 - [x] `datasets/satake17/` 38 张卡（29 概念 + 4 推导 + 5 勘误）+ index.jsonl + md/
 - [x] `01_corpus_zh/` 段落 495 段 + termbase 121 条已并入

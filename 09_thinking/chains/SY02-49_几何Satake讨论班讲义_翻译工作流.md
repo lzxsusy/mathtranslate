@@ -87,7 +87,7 @@ p.3 正文「choose a uniformizer `p`」——前后文都用 `π`，且同一�
 
 # 6. 验证证据
 
-- `python 工程文件/tools/check_section.py s01 s02 … s13`：逐节 0 error；主文档 `xelatex` 三遍 **0 error、0 missing character**（67 页，日志仅剩一条 0.37pt `Overfull \vbox`）。
+- `python 工程文件/tools/check_section.py s01 s02 … s13`：逐节 0 error；主文档 `xelatex` 三遍 **0 error、0 missing character**（66 页，日志仅剩一条 0.37pt `Overfull \vbox`）。
 - 页锚：`源码/main.pagemarks` 47 行，覆盖底本 p.1–p.38，无缺页；视觉抽查 p.1 封面与 p.8 正文，页边 `p.4` 锚、三类脚注、qed □ 均正常。
 - `datasets/satake17/tools/lint_cards.py`：**38 张卡**（概念 29 + 推导 4 + 勘误 5，八轨 O/A–G），`errors=0`，`query` 引文逐条对回 `work/原文/` 命中。
 - `tools/card_spec_check.py --set satake17`：38 卡 **hard 0**，warn 1（`mv-homology` 缺 aliases，非阻断）。
@@ -103,7 +103,7 @@ p.3 正文「choose a uniformizer `p`」——前后文都用 `π`，且同一�
 # 8. 交付物
 
 - `08_source_code/SY02-49_几何Satake讨论班讲义/源码/`：`main.tex`、`preamble.tex`、`sections/s00-front.tex`、`s01`–`s13`、`s99-glossary.tex`
-- `成品/`：`SY02-49_几何Satake讨论班讲义_中译注本.pdf`（67 页，763 KB）
+- `成品/`：`SY02-49_几何Satake讨论班讲义_中译注本.pdf`（66 页，745 KB）
 - `工程文件/`：`BRIEF.md`、`STYLE_GUIDE.md`、`work/{原文/,pages/,通读笔记.md,疑点清单.tsv,glossary.tsv,条款索引.tsv}`、`tools/{check_section.py,make_cards_flagship.py,build_corpus.py,build_clauses.py,build_termbase.py,build_glossary_tex.py}`、`reports/`
 - `资料卡/`：00–04 五件套（03 由 `build_clauses.py` 生成，133 条 / 129 条带编号）
 - `datasets/satake17/`：`README.md`、`MAP.md`、`SCHEMA.md`、`cards/`（38 张）、`index.jsonl`、`md/`、`tools/`
