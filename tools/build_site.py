@@ -418,16 +418,38 @@ def build():
 
     plan_home = ""
     if plan_items:
-        first = plan_items[0]
-        upcoming = plan_items[1:4]
+        done = [r for r in plan_items if r.get("status") == "已完成"]
+        pending = [r for r in plan_items if r.get("status") != "已完成"]
+        first = pending[0] if pending else plan_items[0]
+        upcoming = (pending[:3] if pending else plan_items[1:4])
         next_txt = " · ".join("%s %s" % (esc(r.get("start_date", "")), esc(r.get("title_zh", "")))
                               for r in upcoming)
+        if done and pending:
+            last = done[-1]
+            kicker = "2026-11-28 起 · 每天 23:06 · 已完成 %s 篇 · 下一拍 %s" % (
+                len(done), esc(first.get("start_date", "")))
+            heading = "第 %s 篇已交付：%s《%s》" % (
+                esc(last.get("seq", "")), esc(last.get("author", "")), esc(last.get("title_zh", "")))
+            intro = ("微信讲座包清点出 18 篇唯一文献：%d 篇已译、%d 篇待译。筛出 %d 篇，"
+                     "按“短篇先行、长篇连载”排成 %d 天；%s。下一拍 %s 开第 %s 篇：%s《%s》（%s 页）。" % (
+                         n_translated, n_untranslated, len(plan_items), n_plan_days,
+                         esc(last.get("note", "")), esc(first.get("start_date", "")),
+                         esc(first.get("seq", "")), esc(first.get("author", "")),
+                         esc(first.get("title_zh", "")), esc(first.get("pages", ""))))
+        else:
+            kicker = "2026-11-28 起 · 每天 23:06 · 第 %s 篇今日开工" % esc(first.get("seq", ""))
+            heading = "今天开第 %s 篇：%s《%s》" % (
+                esc(first.get("seq", "")), esc(first.get("author", "")), esc(first.get("title_zh", "")))
+            intro = ("微信讲座包清点出 18 篇唯一文献：%d 篇已译、%d 篇待译。筛出 %d 篇，"
+                     "按“短篇先行、长篇连载”排成 %d 天；今天从 %d 页的 %s 开始，先跑通流水线，"
+                     "再攻 GLC V 与 474 页的 BSV。" % (
+                         n_translated, n_untranslated, len(plan_items), n_plan_days,
+                         to_int(first.get("pages")), esc(first.get("author", ""))))
         plan_home = """<h2 class="sec">每日翻译计划 · 几何 Langlands 讲座</h2>
 <div class="plan">
-<div class="kicker">2026-11-28 起 · 每天 23:06 · 第 %s 篇今日开工</div>
-<h3>今天开第 %s 篇：%s《%s》</h3>
-<p>微信讲座包清点出 18 篇唯一文献：%d 篇已译、%d 篇待译。筛出 %d 篇，按“短篇先行、长篇连载”排成 %d 天；
-今天从 %d 页的 %s 开始，先跑通流水线，再攻 GLC V 与 474 页的 BSV。</p>
+<div class="kicker">%s</div>
+<h3>%s</h3>
+<p>%s</p>
 <div class="nums">
 <div><b>%d</b><span>已译</span></div>
 <div><b>%d</b><span>建议译</span></div>
@@ -436,10 +458,8 @@ def build():
 </div>
 <a class="cta" href="plan.html">看完整 %d 篇队列与筛选理由 →</a>
 <div class="next">接下来：<b>%s</b></div>
-</div>""" % (esc(first.get("seq", "")), esc(first.get("seq", "")), esc(first.get("author", "")),
-              esc(first.get("title_zh", "")), n_translated, n_untranslated, len(plan_items),
-              n_plan_days, to_int(first.get("pages")), esc(first.get("author", "")),
-              n_translated, len(plan_items), n_excluded, n_plan_days, len(plan_items), next_txt)
+</div>""" % (kicker, heading, intro, n_translated, len(plan_items), n_excluded, n_plan_days,
+             len(plan_items), next_txt)
 
     inv_rows = "".join(
         "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
