@@ -10,12 +10,12 @@
 
 四层管线，每层都有机器可校验的产物：
 
-| 层 | 做什么 | 产物 | 现状（2026-11-27） |
+| 层 | 做什么 | 产物 | 现状（2026-11-28） |
 |---|---|---|---|
-| 译文 | 底本译成中文译注本，公式逐符号核对原文页面 | 147 部译注工程（133 部带 LaTeX 源码） | 主体完成，仍在补 |
-| 资料卡 | 一部译本拆成可单独拿起的卡（概念/定理/例子），带页码与前提 | 1,858 张卡 / 49 个数据集 | 已成形，正在扩 |
-| 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 2,277 条、冲突 91 组、宏 715 个 | v1.0 首次成文 |
-| 对齐卡 | 一条中文陈述 ↔ 一条 Lean 4 命题，由编译器判定 | `datasets/leanstmt/` 43 条（21 certified + 22 gap） | 试点，2026-Q1 目标 100 条 certified |
+| 译文 | 底本译成中文译注本，公式逐符号核对原文页面 | 154 部译注工程（140 部带 LaTeX 源码） | 主体完成，仍在补 |
+| 资料卡 | 一部译本拆成可单独拿起的卡（概念/定理/例子），带页码与前提 | 1,990 张卡 / 55 个数据集 | 已成形，正在扩 |
+| 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 2,687 条、冲突 140 组、宏 743 个 | v1.0 首次成文 |
+| 对齐卡 | 一条中文陈述 ↔ 一条 Lean 4 命题，由编译器判定 | `datasets/leanstmt/` 47 条（21 certified + 26 gap） | 试点，2026-Q1 目标 100 条 certified |
 
 为什么把后两层当重心：**术语不统一，形式化就无法映射；陈述不成卡，中文数学就只能被阅读，
 不能被检索、被验证、被讲给机器听。** 所以：
@@ -32,6 +32,9 @@
 一句话：**能被人复核的留下，只能被自己相信的别留，能重跑的不要存结果、存命令。**
 
 ## 最近更新（2026-11-24 ~ 11-28）
+
+- **新增两卷全译**：`DAG01`/`DAG02`《导出代数几何》（Gaitsgory–Rozenblyum，原书 568 + 467 页）→ 中译注本 **477 + 405 页**，153 个单元全部译完，两卷三遍 xelatex 0 error、0 缺字；编号段落逐条对应、定理带原文编号，原书笔误照译加注（errata 246 条）；术语冻结表 485 行、§9.1 新词 64 条；nLab 卡 81 张、缺口 42 条。源码与成品随仓。
+
 - **新增整本译注**：`SY02-49`《几何 Satake 讨论班讲义》（Ben-Zvi 主持、Arun Debray 记录的 UT Austin 2017 年秋学生讨论班，
   38 页底本 → 66 页中译注本；13 讲，133 条编号条款逐条对齐，43 条原注全译、11 条有源译注、54 条无外部依据译者按，
   73 处底本笔误照录并另册登记；第 2 讲 Bruhat–Tits 树用 TikZ 重绘）。**8 个译手分节并行**，逐节 `check_section.py`
@@ -54,8 +57,8 @@
   `SY02-32`《迹公式与函子性——一个纲领的开端》（法文底本，54 页，39 页中译）。
 - **全本校订**：`SY02-17`《仿射 Grassmann 簇与几何 Satake 等价》（95 页）逐行校对，补 17 条 nLab 译注、
   修 13 处文字与 22 条文献，重编译 90 页 0 error；`SY04-04`《膜与层》修 20 处并补资料卡五件套。
-- **语料与资料卡同步**：语料 51,009 段，资料卡 1,858 张 / 49 个数据集，术语基 2,214 条，
-  Lean 对齐卡 43 条（21 certified + 22 gap）。
+- **语料与资料卡同步**：语料 51,496 段，资料卡 1,990 张 / 55 个数据集，术语基 2,400 条，
+  Lean 对齐卡 47 条（21 certified + 26 gap）。
 - **检索侧**：本机检索插件换为 `dsh-mathnotes` v0.1（工具 `kb_locate` / `kb_get` / `kb_ctx`，
   索引 135 部讲义、110,286 个语义单元，支持「某书某节某定理」定位与原书页码）；旧 `dsh-kb` 保留可回滚。
 - **口径**：以上数字全部来自 `_meta/stats.json`（`make_stats.py` 生成，`tools/check_numbers.py` 校验），
@@ -68,10 +71,10 @@
 | 想看什么 | 打开 |
 | --- | --- |
 | 总览：十三个数字、8 条主线、卡片/语料/术语样例 | [`site/index.html`](site/index.html) |
-| 147 部工程总表（可按主题搜） | [`site/p/index.html`](site/p/index.html) |
-| 1,858 张资料卡统一入口（按系列/类型/状态筛） | [`site/cards/index.html`](site/cards/index.html) |
-| 51,009 段语料里的 400 段抽样 | [`site/corpus.html`](site/corpus.html) |
-| 2,214 条术语基（可搜索） | [`site/terms.html`](site/terms.html) |
+| 154 部工程总表（可按主题搜） | [`site/p/index.html`](site/p/index.html) |
+| 1,990 张资料卡统一入口（按系列/类型/状态筛） | [`site/cards/index.html`](site/cards/index.html) |
+| 51,496 段语料里的 400 段抽样 | [`site/corpus.html`](site/corpus.html) |
+| 2,400 条术语基（可搜索） | [`site/terms.html`](site/terms.html) |
 | 三层许可与五条合规红线 | [`site/compliance.html`](site/compliance.html) |
 
 站点是纯静态 HTML、不依赖 CDN 与联网，用浏览器直接打开本地文件也不需要服务器。
@@ -116,7 +119,7 @@
 | number field | en | 数域 | confirmed | B/nLab | nLab `function field` |
 | function field | en | 函数域 | confirmed | B | nLab `function field` |
 
-全表 **2,214 条**（confirmed 409 / candidate 1,805；en 1,661 / ja 325 / other 228），可在 [`site/terms.html`](site/terms.html) 里搜；另有 `01_corpus_zh/数语规范/TERMS.tsv` **2,277 条**术语规范表（含 91 组冲突待裁决），两套口径的差别见 `_meta/口径.md`。
+全表 **2,400 条**（confirmed 564 / candidate 1,836；en 1,847 / ja 325 / other 228），可在 [`site/terms.html`](site/terms.html) 里搜；另有 `01_corpus_zh/数语规范/TERMS.tsv` **2,687 条**术语规范表（含 140 组冲突待裁决），两套口径的差别见 `_meta/口径.md`。
 
 <details>
 <summary><b>开工前必读：本仓内部作业规程（只想看内容的读者可跳过）</b></summary>
@@ -149,9 +152,9 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 
 | 指标 | 数值 |
 |---|---|
-| 译注工程 | **154** 部（其中 **140** 部带完整 LaTeX 源码） |
-| 仓库文件（git 跟踪） | 17,339 个 / **558.0 MB** |
-| LaTeX 源文件 / 插图 | 2,945 个 `.tex` / 2,345 张图 |
+| 译注工程 | **157** 部（其中 **143** 部带完整 LaTeX 源码） |
+| 仓库文件（git 跟踪） | 17,790 个 / **572.7 MB** |
+| LaTeX 源文件 / 插图 | 3,154 个 `.tex` / 2,345 张图 |
 | 成品 PDF（预印本类） | 41 部 / **50.8 MB**（Release 附件） |
 | 中文段落语料 | **51,496** 段（唯一 49,930），其中 **44,361** 段含公式（86%）；汉字 4,205,685 字 |
 | 语料覆盖 | **85** 个工程有段落入库 |
@@ -198,7 +201,7 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 - 与数学物理无关的纯组合、纯分析题目；
 - **无法溯源底本**、或只有二手转述的材料（施工纪律要求每条译注可追溯到原文页码）。
 
-### 按主题的分布（147 部译注工程，其中 133 部带 LaTeX 源码）
+### 按主题的分布（154 部译注工程，其中 140 部带 LaTeX 源码）
 
 | 主线 | 编号 | 部数 | 带源码 | 内容举例 |
 |---|---|---|---|---|
@@ -206,12 +209,12 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 | 量子场论与规范理论 | `SY03` | 22 | 17 | 超对称、AGT、共形场论、瞬子、Seiberg–Witten |
 | 镜像对称与同调镜像对称 | `SY01` | 31 | 29 | SYZ、深谷范畴、Kontsevich 对偶、Batyrev 构造、植田一石讲义 |
 | 弦论与紧致化 | `SY04` | 4 | 4 | 拓扑弦、CY 紧致化、D-膜 |
-| 几何朗兰兹与电磁对偶 | `SY02` | 37 | 35 | Hecke 本征层、Hitchin 系统、Kapustin–Witten、Frenkel 圈群讲义 |
+| 几何朗兰兹与电磁对偶 | `SY02` | 48 | 46 | Hecke 本征层、Hitchin 系统、Kapustin–Witten、Frenkel 圈群讲义 |
 | 其他几何（热带 / 范畴 / 量子力学与几何） | `SY07` | 11 | 11 | 热带几何、导出范畴、几何量子化、圏論 |
 | 双有理几何 | `SY08` | 3 | 3 | Kollár–森重文《双有理几何》、导出范畴指南 |
 | 拓扑学与专题 | `SY99` | 4 | 4 | Novikov 拓扑学、TQFT 博士论文、讨论班讲义 |
 | 精读稿（无编号） | `GRASSMANN` | 1 | 0 | 格拉斯曼模空间与向量丛精读 |
-| **合计** | | **143** | **129** | |
+| **合计** | | **154** | **140** | |
 
 「带源码」= 该工程目录下有被 git 跟踪的 `.tex`（与「有 `源码/` 目录」不是一回事：`SY02-11` 的 `源码/` 目录是空的）。口径定义见 [`_meta/口径.md`](_meta/口径.md)。
 
@@ -268,7 +271,7 @@ Bourbaki 报告、Astérisque 专辑、arXiv 预印本、论文集（proceedings
 | `08_source_code/` | **每部译本的完整工程**：`工程文件/`（BRIEF、构建脚本、交付清单、术语表、校对记录、逐章报告）+ `源码/`（LaTeX 源与插图） |
 | `07_refs_nlab/` | **nLab 参考资料库**（几何 Langlands 线专用）：120 条 nLab 条目摘要（含 `last_revised`，可直接写进译注来源行）+ 37 份替代来源卡（nLab 只有存根时改引 A 级教材 / MathWorld / Stacks）+ 110 条来源真实性抽查记录 |
 | `10_gmn_series/` | **GMN 系列研究与译注层**：Gaiotto–Moore–Neitzke 五篇（穿墙公式、BPS 态、超凯勒几何、红外代数）的资料卡、阅读报告、术语与索引；译文源码在 `08_source_code/` |
-| `datasets/` | **可训练数据集**（**49 个集 / 1,858 张资料卡**）：数学推理条目（`math/`）、原文片段↔译文↔译法理由（`parallel/`）、精读卡（`deepread/`）、高光与难证标注（`highlights/`）、事件级工作流（`traces/`）、概念图谱（`kg/`）、held-out 评测（`bench/`）、按概念组织的词条库（`encyclopedia/`）、单章资料卡（`geoq/`、`pathintegral/`、`csw/`、`glc/`、`kshms/`、`ggl19/` …）、**自然语言↔Lean 4 对齐卡（`leanstmt/`，本库未来重心）**；规则见 `datasets/README.md`，权利分 `self / arxiv / book / rewritten` 四层，`book` 只进 `_internal/` |
+| `datasets/` | **可训练数据集**（**55 个集 / 1,990 张资料卡**）：数学推理条目（`math/`）、原文片段↔译文↔译法理由（`parallel/`）、精读卡（`deepread/`）、高光与难证标注（`highlights/`）、事件级工作流（`traces/`）、概念图谱（`kg/`）、held-out 评测（`bench/`）、按概念组织的词条库（`encyclopedia/`）、单章资料卡（`geoq/`、`pathintegral/`、`csw/`、`glc/`、`kshms/`、`ggl19/` …）、**自然语言↔Lean 4 对齐卡（`leanstmt/`，本库未来重心）**；规则见 `datasets/README.md`，权利分 `self / arxiv / book / rewritten` 四层，`book` 只进 `_internal/` |
 | `site/` | 静态站点（`site/index.html` 双击即开，无需服务器） |
 
 ## `01_corpus_zh/`：语料的形态
@@ -289,7 +292,7 @@ Bourbaki 报告、Astérisque 专辑、arXiv 预印本、论文集（proceedings
 `foreign / lang(en|ja|other) / zh / status / pkg / src_format`，SY02-09 的 215 行另有
 `level`（A/B/I）/ `source`（依据）/ `lecture`（首次出现讲次）三字段，`status=confirmed`。
 
-**干净训练子集**：`python tools/make_train_subset.py` 一条命令生成 `01_corpus_zh/zh_train.jsonl.gz`（8 MB，不入库）——按固定口径丢 `empty_ref` / `orphan_number` / `layout_residue` / 重复 `para_id` 等标注段、丢 <8 汉字碎片，实测 **46,059 段 / 378 万汉字 / 86% 含公式**（源 51,009 段保留不动，丢弃 4,950 段，逐项计数见脚本输出）。
+**干净训练子集**：`python tools/make_train_subset.py` 一条命令生成 `01_corpus_zh/zh_train.jsonl.gz`（8 MB，不入库）——按固定口径丢 `empty_ref` / `orphan_number` / `layout_residue` / 重复 `para_id` 等标注段、丢 <8 汉字碎片，实测 **46,546 段 / 381 万汉字 / 86% 含公式**（源 51,496 段保留不动，丢弃 4,950 段，逐项计数见脚本输出）。
 
 **术语定案表**：[`01_corpus_zh/terms_frozen_SY02-09.tsv`](01_corpus_zh/terms_frozen_SY02-09.tsv)（223 条，
 列：英文 / 中文 / 等级 / 依据 / 首次出现 / 本轮校订备注）。这是《Langlands 纲领导论》逐页校订后的
@@ -310,7 +313,7 @@ Bourbaki 报告、Astérisque 专辑、arXiv 预印本、论文集（proceedings
   少数工程的根文件叫 `main.tex` 之外的名称，见该工程 `工程文件/编译说明.md`。
 - **13 部没有 LaTeX 源码**（`SY01-18 / 01-19 / 02-08 / 02-11 / 03-02 / 03-16 / 03-17 / 03-18 / 03-21 / 05-19 / 05-20 / 05-21 / 05-22`），
   这些目录只有 `投稿信息.md`（其中 `SY02-11` 的 `源码/` 是空目录）；其余 **129 部**有可编译源码（`make_stats.py` 口径）。
-- **`工程文件/` 覆盖 137 部**（147 部工程中 10 部暂无；2026-11-14 从投稿包回填了 38 部缺失的 `工程文件/`，共 223 文件 / 2.8 MB；2026-11-22 起每部另有一份生成的 `00_开工必读.md`）；
+- **`工程文件/` 覆盖 144 部**（154 部工程中 10 部暂无；2026-11-14 从投稿包回填了 38 部缺失的 `工程文件/`，共 223 文件 / 2.8 MB；2026-11-22 起每部另有一份生成的 `00_开工必读.md`）；
   其余 9 部（`SY01-18 / 01-19 / 02-08 / 02-11 / 03-16 / 03-18 / 05-20 / 05-21 / 05-22`）的原始投稿包本身就没有工程文档，只有 `源码/` 或仅成品。
 - **自 2026-11-14 起，`03_translations_meta/<编号>/` 不再重复保存 `源码/` 与 `工程文件/`**：
   它们此前与 `08_source_code/<编号>_<中文名>/` 下的同名目录逐字节相同（约 45 MB 重复）。
@@ -349,7 +352,7 @@ python tools/ds_publish.py --check       # 发布前权利过滤，0 blocked 才
 python tools/ds_publish.py --write       # 重写 datasets/PUBLISH.json
 ```
 
-当前试点：`SY05-25`（Witten, arXiv:0802.0999）第 1 节，6 条数学推理条目、7 条平行片段、4 张精读卡、3 条高光、3 道评测、1 张 6 节点图谱、1 段 12 事件工作流；另有 3 张跨工程精读卡（SY01-01 谱流、SY01-09 SYZ 启发式、SY03-08 Chern–Simons 形式），共 **119 条记录**（math 6 / parallel 7 / deepread 7 / highlights 3 / traces 81 / kg 12 / bench 3），`ds_lint` 0 错。存量第一批 L0 修正 47 处（44 改 3 删），见 `datasets/fixes/l0_batch01.jsonl`。扩量先做 37 部 arXiv 底本（每部 3–5 个技术引理），再做 22 部讲义；图书底本只做 `_internal/`；**形式化对（NL↔Lean）已单独起步**：`datasets/leanstmt/` 43 条（21 certified + 22 gap），规范见 [`01_corpus_zh/数语规范/STYLE_FORMAL.md`](01_corpus_zh/数语规范/STYLE_FORMAL.md)。
+当前试点：`SY05-25`（Witten, arXiv:0802.0999）第 1 节，6 条数学推理条目、7 条平行片段、4 张精读卡、3 条高光、3 道评测、1 张 6 节点图谱、1 段 12 事件工作流；另有 3 张跨工程精读卡（SY01-01 谱流、SY01-09 SYZ 启发式、SY03-08 Chern–Simons 形式），共 **119 条记录**（math 6 / parallel 7 / deepread 7 / highlights 3 / traces 81 / kg 12 / bench 3），`ds_lint` 0 错。存量第一批 L0 修正 47 处（44 改 3 删），见 `datasets/fixes/l0_batch01.jsonl`。扩量先做 37 部 arXiv 底本（每部 3–5 个技术引理），再做 22 部讲义；图书底本只做 `_internal/`；**形式化对（NL↔Lean）已单独起步**：`datasets/leanstmt/` 47 条（21 certified + 26 gap），规范见 [`01_corpus_zh/数语规范/STYLE_FORMAL.md`](01_corpus_zh/数语规范/STYLE_FORMAL.md)。
 
 ### 资料卡试点：几何量子化（`datasets/geoq/`）
 
@@ -439,7 +442,7 @@ Lean 定义；一个宏名若在两个导言区里展开不同，把陈述搬进
 
 | 产物 | 规模（2026-11-25） | 用途 |
 |---|---|---|
-| `TERMS.tsv` | **2,277 条**术语（A 170 / B 167 / I 135 / D 1,805） | 写作时查译名；`术语ID` 是对齐卡与资料卡的外键 |
+| `TERMS.tsv` | **2,687 条**术语（A 460 / B 236 / I 238 / D 1,753） | 写作时查译名；`术语ID` 是对齐卡与资料卡的外键 |
 | `SYMBOLS.tsv` | **76 条**记号（仅 1 部工程，覆盖是已知缺陷） | 排版与形式化时查读法、含义、出处 |
 | `CONFLICTS.tsv` | **91 组**冲突（一外多中 14、一中多外 32、等级不一致 38、空格/连字符 7） | 裁定清单；高严重度 11 组待仓主裁决 |
 | `MACROS.tsv` | **662 个**跨工程同名不同义的宏（359 个出现在 ≥5 工程） | 形式化前先看这张表，`\R` 一个名字有 6 种定义 |

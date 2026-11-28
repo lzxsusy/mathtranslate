@@ -3,6 +3,24 @@
 > **历史快照**（2026-11-21）：日志按日期如实保留，其中统计数字（工程数、段数、页数、体积）为当日口径，不再回改；引用请以 `_meta/stats.json` + `_meta/口径.md` 为准。
 
 
+## 2026-11-28 · DAG01/DAG02 Gaitsgory–Rozenblyum《导出代数几何》两卷全译
+
+- 新增/补完两卷工程：`08_source_code/DAG01_导出代数几何第一卷/`（477 页，12 章 77 单元）与
+  `08_source_code/DAG02_导出代数几何第二卷/`（405 页，9 章 69 单元 + 7 卷首卷末行）。
+  底本：*A Study in Derived Algebraic Geometry* Vol. I / Vol. II（作者公开电子稿；AMS MSM 221, 2017）。
+- 第二卷 2026-11-28 收卷：467 页 → 405 页，三遍 xelatex **0 error、0 缺字**，Overfull 12 处 ≤5.5pt；
+  编号段落逐段对应（`0.1.1.`、`1.2.3.` 照录），定理/命题/推论带原文编号；原书笔误照译加注，
+  `errata-vol2.tsv` 81 条（两卷合计 246 条）。人名、定理名、缩写保留英文。
+- 术语：`TERMINOLOGY.md` 冻结表 485 行（同一英文词唯一中文；ind-/inf-/pro- 前缀保留英文；
+  QCoh/IndCoh/Ind/Pro/DAG 不译）；第二卷新增 64 条进 §9.1 待议区（3 条冲突待裁）。
+- 查证：`07_refs_nlab/cards-dag-vol1/` 67 张、`cards-dag-vol2/` 17 张（源库 81 张，
+  `check --strict` 0 error 0 todo）；缺口 42 条（G-001–G-042，第二卷新增 20 条）。
+- 质量：`term_check.py --strict` 184 个 .tex 0 可疑；`check_all2.py` 75 个节文件 0 问题；
+  五组独立审计（ch01–ch04、ch05、ch06、ch07、ch08 + 跨章一致性 + 页级覆盖），A 级问题全部返修重编。
+- 发布：两卷源码与成品 PDF 随仓（台账 DAG01/DAG02 登记「随仓公开」，权利人通知即撤）；
+  原文 PDF 一律 L4 禁入。
+
+
 ## 2026-11-28 · 百科页《几何 Langlands 对应是什么》v1.0 重写（Ben-Zvi 2026 底本 + Scholze 1252 主线）
 
 - 重写 `datasets/encyclopedia/pages/geometric-langlands.md`（v0.3 → v1.0.1，790 行 / 约 84 KB）：
