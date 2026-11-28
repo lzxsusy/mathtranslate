@@ -24,6 +24,7 @@ import io
 import json
 import os
 import re
+import shutil
 import urllib.parse
 
 GH = "https://github.com/lzxsusy/mathtranslate"
@@ -83,6 +84,11 @@ DOC_STYLE = """<style>
 .doc pre{background:#0e1524;border:1px solid var(--line);border-radius:12px;padding:12px 15px;
   overflow:auto;line-height:1.55}
 .doc pre code{background:none;border:none;padding:0;font-size:12.5px;color:#cfe0ff}
+.doc img{display:block;max-width:100%;height:auto;margin:18px auto 6px;padding:10px;
+  background:#0b1220;border:1px solid var(--line);border-radius:14px}
+.doc p:has(> img){text-align:center;margin:18px 0 2px}
+.doc p:has(> img) + p em{display:block;color:var(--txt3);font-size:12.5px;text-align:center;
+  margin:0 0 16px;font-style:normal}
 .doc code.m{color:#cfe0ff}
 .doc .mathblk{overflow:auto;padding:2px 0}
 .doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
@@ -183,6 +189,14 @@ def _render_markdown(md, md2html, loc="gl"):
                 lambda m: "[〔资料卡 %s〕](../cards/index.html)" % m.group(1), md)
     md = re.sub(r"\{\{entry:([^}\s]+)\}\}", lambda m: "`%s`" % m.group(1), md)
 
+    imgs = []
+
+    def stash_img(m):
+        imgs.append(m.group(0))
+        return "@@IMG%d@@" % (len(imgs) - 1)
+
+    md = re.sub(r"!\[[^\]]*\]\([^)\s]+\)", stash_img, md)
+
     def fix_link(m):
         label, href = m.group(1), m.group(2)
         if href.startswith(("http://", "https://", "#", "mailto:", "/", "@@")):
@@ -208,6 +222,9 @@ def _render_markdown(md, md2html, loc="gl"):
         return "[%s](%s)" % (label, url)
 
     md = _LINK_RE.sub(fix_link, md)
+
+    for i, img in enumerate(imgs):
+        md = md.replace("@@IMG%d@@" % i, img)
 
     for i, f in enumerate(fences):
         md = md.replace("@@FENCE%d@@" % i, f)
@@ -497,6 +514,16 @@ def build_topics(root, out, projs, reg, page, write_page):
     pages_dir = os.path.join(root, GL_DIR)
     versions_doc = _read_versions(root)
     current = (versions_doc.get("versions") or [{}])[0]
+
+    # 综述配图：源文件放在 datasets/encyclopedia/assets/，构建时复制到站点。
+    assets_src = os.path.join(os.path.dirname(pages_dir), "assets")
+    if os.path.isdir(assets_src):
+        dest = os.path.join(out, "gl", "assets")
+        os.makedirs(dest, exist_ok=True)
+        for fn in os.listdir(assets_src):
+            src = os.path.join(assets_src, fn)
+            if os.path.isfile(src):
+                shutil.copy2(src, os.path.join(dest, fn))
 
     # ---- 1. 几何 Langlands 当前综述（canonical） + 版本快照 ----
     fm, title, desc, doc_html = _render_topic(root, os.path.join(GL_DIR, GL_SLUG + ".md"), md2html)

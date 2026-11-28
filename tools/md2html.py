@@ -30,6 +30,9 @@ def inline(s: str) -> str:
 
     s = re.sub(r"`([^`]+)`", _stash, s)
     s = html.escape(s, quote=False)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
+               lambda m: '<img src="%s" alt="%s" loading="lazy">' % (m.group(2), m.group(1)),
+               s)
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", s)

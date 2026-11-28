@@ -9,7 +9,7 @@ aliases:
   - 几何朗兰兹纲领
 kind: topic
 status: reviewed
-version: 2.0.3
+version: 2.0.4
 reviewed_by:
   - lead
 reviewed_on: 2026-11-29
@@ -34,7 +34,7 @@ entries:
 parents:
   - page/langlands-program
 order: 20
-note: 本页是 v2.0.3 长篇综述与导航（2026-11-29 在 v2.0.2 两轮审稿稿上回填 Frenkel 2009 Bourbaki 1010 的物理细节：§4.9 等价三角、§4.10 Nahm 极点/Arthur SL2/DG 叠、§4.10 六维 (0,2) 起源；状态 reviewed）。叙事底本：D. Ben-Zvi, *What is the Geometric Langlands Correspondence about?*（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。
+note: 本页是 v2.0.4 长篇综述与导航（2026-11-29 在 v2.0.3 基础上补 F09 的两幅图：§4.9 等价三角 (5.3) 与 §4.10 §6.1 对偶奇异 Hitchin 纤维，站点改为直接嵌入图片；状态 reviewed）。叙事底本：D. Ben-Zvi, *What is the Geometric Langlands Correspondence about?*（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。
 compiled_from:
   - id: bzg/concept/glc-overview
     hash: 6c1bc851d5ef9680
@@ -1306,14 +1306,9 @@ c.c. 膜的定义是几何的：它支在整个 $\mathcal{M}_H$ 上，其 Chan-P
 
 F09 还把这个两步翻译画成一个三角 (5.3)：上边是镜像对称 (5.2)，下边是范畴 Langlands (3.1)，竖边是 $A$-膜到 $D$-模的翻译 (5.4)。三角的价值不在新增一条定理，而在把「物理对偶」与「几何对应」的分工摆清楚：镜像负责把 $B$-膜搬到 $A$-膜，$B_{cc}$ 负责把 $A$-膜搬到 $D$-模，复合才是几何 Langlands。F09 明确说竖边「has not yet been made mathematically rigorous」；所以这个三角是路线图，不是证明〔F09 §5.3, p.18–19〕。
 
-```mermaid
-flowchart TD
-  B["B-膜 on Y(Ĝ)"] ---|"镜像 (5.2)"| A["A-膜 on M_H(G)"]
-  A ---|"c.c. 膜 (5.4)"| D["D-模 on Bun_G"]
-  D ---|"范畴 Langlands (3.1)"| B
-```
+![F09 的三角 (5.3)：B-膜、A-膜与 D-模](assets/f09-triangle.svg)
 
-F09 的三角 (5.3)，据 p.18–19 重画；三条边分别是 (5.2)、(5.4)、(3.1)。
+*图 4-1：F09 的三角 (5.3)，据 p.18–19 重画；三条边分别是 (5.2)、(5.4)、(3.1)。*
 
 {{card:frenkel09/concept/gauge-theory-langlands-bridge}}
 
@@ -1337,6 +1332,10 @@ F09 的三角 (5.3)，据 p.18–19 重画；三条边分别是 (5.2)、(5.4)、
 那么哪些部分被数学吸收了？至少三块。其一是镜像对称的 Hitchin 侧：对偶 Hitchin 纤维化加纤维 $T$-对偶的 SYZ 图像，Hausel–Thaddeus 在 $SL_n/PGL_n$ 情形验证了它的若干推论〔F09 §5.1, p.15–17；W08 §3, p.3–5〕。其二是 Dolbeault 版（abelian 化极限）：在 Hitchin 基的一般点上，Donagi–Pantev 证明了 $\mathrm{QCoh}(\mathrm{Higgs}_G)$ 与 $\mathrm{QCoh}(\mathrm{Higgs}_{\hat G})$ 的等价，逐纤维由 Fourier–Mukai 变换给出——这正是 SYZ 镜像的代数版本，也是 KW 机器在 $\hbar\to0$ 的半经典影子〔BZ26 §4.1 p.18–19〕。其三是 Whittaker/oper 的物理入口与五部曲的接续：oper 作为特征值只占 $\mathrm{LocSys}_{\hat G}$ 的半维子簇，而任何不可约局部系统在有限多点之外都有 oper 结构，这把物理的「Hitchin 截面」与五部曲的谱侧几何接了起来〔BZ26 §5.5 p.25–26〕。
 
 还有一块物理侧完全没有覆盖、但数学已经处理得很深的内容：**内窥（endoscopy）**。在 F09 的叙述里，最温和的一类奇点来自「带有限自同构群的平坦 Ĝ-丛」——在经典 Langlands 里正是内窥对象，用于稳定迹公式。最简单的例子是 $\hat G=PGL_2$ 里的 $O_2=\mathbb{Z}_2\ltimes\mathbb{C}^{\times}$：把平坦 $PGL_2$-丛约化到 $O_2$ 后，自同构群是 $\mathbb{Z}_2$，对应的点是 $\mathrm{LocSys}_{\hat G}$ 的 $\mathbb{Z}_2$-orbifold 点；该点处的 $B$-膜范畴是 $\mathrm{Rep}(\mathbb{Z}_2)$，有两个不可约对象 $B_\pm$。在 $A$-模型一侧，对偶的 Hitchin 纤维分裂成两个不可约分支 $F_1,F_2$，各带一个「分数」$A$-膜；两个分支无法区分——这个表面矛盾由等价函子里一个非平凡的 $\mathbb{Z}_2$-gerbe 扭曲化解，而这正说明 KW 的框架在奇异纤维处失效、需要推广。F09 还用椭圆曲线给出了二维图像：$B$ 侧纤维是一条带二重点的射影直线，$A$ 侧是两个交于两点的 $\mathbb{P}^{1}$〔F09 §6.1, p.22–24〕。物理上，内窥对应「更多的边界条件/规范群对偶」；F09 §6.2 把它与更一般边界条件的 $S$-对偶、以及 Arthur 的 $SL_2$ 联系起来〔F09 §6.2, p.25–28〕。这些内容超出 KW06 的射程，也是「物理图像不完备」最清楚的证据。
+
+![F09 §6.1 的对偶奇异 Hitchin 纤维](assets/f09-singular-fibers.png)
+
+*图 4-2：F09 §6.1（p.23）的对偶奇异纤维。左：$A$-模型侧，$G=SL_2$，两条 $\mathbb{P}^{1}$ 在两点相交；右：$B$-模型侧，${}^LG=SO_3$，带二重点的射影直线。据原图重排，仅作示意。*
 
 F09 §6.2 把内窥再推一步，给出边界条件的精确图像。设 $\sigma$ 是四维超 Yang–Mills 的额外标量；在 $B$-模型侧，BPS 方程要求 $\sigma$ 被平坦联络 $\nabla=A+i\varphi$ 杀死，所以对一般（无连续自同构）的平坦丛有 $\sigma\equiv0$。但对有连续自同构的平坦丛，$\sigma$ 必须保留。Gaiotto–Witten 的结论是：非 Abel 理论中 Neumann 边界条件的 $S$-对偶不是朴素 Dirichlet，而是 $\sigma$ 在边界有极点、并解 Nahm 方程的边界条件；这个极点由主 $\mathrm{SL}_2$ 嵌入 $\mathfrak{sl}_2\to\hat{\mathfrak g}$ 决定。于是 Arthur 的 $\mathrm{SL}_2$ 不是外加的表示论输入，而是 $S$-对偶边界条件的几何。反过来，$\operatorname{Bun}_G$ 上的常值层对应 $\varphi=0$ 的拉格朗日膜；对 $G=\mathrm{GL}_n$，它的 Hecke 特征值是 $H^\bullet(\mathbb{P}^{n-1},\mathbb{C})$ 的分次向量空间，正是主 $\mathrm{SL}_2$ 的 $n$ 维表示的分次。更一般地，增强模空间 $\widetilde{\mathcal M}_H(G)$ 与 $\widetilde{\mathcal M}_H(\hat G)$ 是 DG 叠，额外数据来自 Higgs 丛的无穷小自同构与 $\sigma$ 的非零值〔F09 §6.2, p.27–28〕。
 
