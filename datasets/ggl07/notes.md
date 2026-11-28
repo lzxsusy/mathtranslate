@@ -107,6 +107,6 @@
 
 ## 5. 交付与自检
 
-- cards/concepts：9 张；cards/derivations：3 张（见 `cards/` 目录）。terms.tsv：30 行；excerpts.md：3 段；errata.tsv：4 条。
+- cards/concepts：9 张；cards/derivations：3 张（见 `cards/` 目录）。terms.tsv：30 行；excerpts.md：3 段；errata.tsv：3 条（E1/E3/E4；原拟的 E2 复核后撤回，不占编号）。
 - 检查命令与结果：`tools/lint_cards.py out/07_ggl07 --max-pages 64 --strict`、`tools/verify_pages.py out/07_ggl07 --strict`、`tools/term_index.py check out/07_ggl07/cards`、`audit_locators.py out/07_ggl07 7 64` 四项通过；命令与输出见 `workflow.md`。
 - 外校用的 PDF 裁图与 zoom 图只放在 `out/07_ggl07/external/`，不入库。
