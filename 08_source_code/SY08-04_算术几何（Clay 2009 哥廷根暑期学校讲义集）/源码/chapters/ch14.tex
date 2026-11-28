@@ -1,0 +1,2328 @@
+\chapter{数论学家的双有理几何}
+% 作者：Dan Abramovich
+% 原书 PDF pp342–355
+
+% 原书本章定理类环境按“节.小节.序号”三段编号（如定理 0.1.4、定义 1.2.10），
+% 与模板默认的“节.序号”不同；此处把定理计数器的显示格式改为三段式，
+% 此后每个定理类环境前用 \setthmnum{序号-1} 拨号复现原书编号。
+% （此重定义对本章后续 part 同样生效；\setthmnum 已在 main.tex 导言区定义，此处不再定义。）
+\makeatletter
+\renewcommand{\theELEGANT@samecnt}{\thesection.\arabic{subsection}.\arabic{ELEGANT@samecnt}}
+\makeatother
+
+\begin{center}
+\large\textit{Dan Abramovich}
+\end{center}
+
+\noindent\textbf{摘要。}本文介绍双有理几何的一些思想与工具，它们在 Bombieri、Lang、Vojta 与 Campana 关于算术与几何之间关系的猜想中起作用。在第~\ref{sec:curves}~节简要讨论曲线上的几何与算术之后，我们在第~\ref{sec:kodaira}~节讨论 Kodaira 维数及其与算术性质的猜想关系。在第~\ref{sec:campana-program}~节，我们概述 Campana 的进路，旨在通过核映射（core map）建立与算术之间更为稳固的猜想关系。第~\ref{sec:mmp}~节概述极小模型纲领并讨论其现状。在第~\ref{sec:vojta-abc}~节，我们回顾 Vojta 猜想及其与 Campana 猜想以及 Masser--Oesterl\'e 的 abc 猜想的关系。\footnote{2000 年数学主题分类：主分类 14E30，次分类 11G35、13E05、14E15。部分研究得到 NSF 资助 DMS-0301695 与 DMS-0603284 的支持。}\footnote{\textcopyright 2009 Dan Abramovich。}
+
+\begin{center}
+\textbf{目\qquad 录}
+\end{center}
+
+\noindent 引言 \dotfill 335\\
+0.\quad 曲线上的几何与算术 \dotfill 336\\
+1.\quad Kodaira 维数 \dotfill 340\\
+2.\quad Campana 纲领 \dotfill 349\\
+3.\quad 极小模型纲领 \dotfill 364\\
+4.\quad Vojta、Campana 与 abc \dotfill 368\\
+参考文献 \dotfill 371
+
+\section*{引言}
+
+当我天真地答应在哥廷根暑期学校讲授“数论学家的双有理几何”这门课程时，我不禁想象起已故的 Serge Lang 的精神，他毫不客气地恳求人们把事情做对，让定理对思想保持函子性，让定义自然。但最重要的是丢番图几何的一条基本信条，Lang 是它最坚定、最响亮的倡导者之一，Hindry--Silverman 的引言 \cite{HS00} 对它作了恰如其分的总结：
+
+\begin{center}
+\fbox{\textbf{几何决定算术。}}
+\end{center}
+
+要理解这句大体上还是猜想性的格言，最好先对双有理几何有一些宽松的背景知识，我将试着提供这些背景。至于算术方面的动机，我将解释 Bombieri、Lang 与 Vojta 的猜想，以及 Campana 对它们作出的新颖而令人振奋的变体。事实上，我想 Lang 一定会坚持（以只有他才有的那种强烈方式）认为，Campana 的猜想最迫切需要进一步研究，而且在某种意义上，它们构成了这些讲义的核心。
+
+双有理几何如今正在经历革命性的发展：极小模型纲领的大部分内容在哥廷根讲座之后不久就得到了解决 \cite{ch14:BCHM06}，而且看来还会有更多进展。此外，一些人似乎在长期悬而未决的奇点解消问题上取得了新的进展。我无法汇报后者，但我将简要介绍极小模型纲领在目前这个时间点上的状况。
+
+\noindent\textbf{约定：}$k$ 上的簇是指 $k$ 上有限型的绝对既约不可约概形。
+
+\noindent\textbf{致谢。}我感谢 CMI 与组织者邀请我，感谢 Brown 的同事与学生对我准备不足的预备讲座的耐心以及众多的建议，感谢 F.~Campana 的多次启发性讨论，感谢 H.-H.~Tseng 与 H.~Ulfarsson 的许多有益评论，感谢 L.~Caporaso 提供她的 MSRI 讲座讲义 \cite{Cap}，我的讲座计划与之越来越接近。关于极小模型纲领的处理受到 Ch.~Hacon 与 J.~McKernan 的讲座以及与他们的讨论的影响。非常感谢审稿人，他发现了大量的错误并提出了许多建议。当然，所有剩余的错误完全由我负责。任何新内容都得到 NSF 资助 DMS-0301695 与 DMS-0603284 的部分支持。
+
+\setcounter{section}{-1}
+\section{曲线上的几何与算术}\label{sec:curves}
+
+代数曲线的算术是这样一个领域，在其中，几何与算术之间的基本关系是已知的，而不是猜想的。这里的大部分内容都在 Darmon 在本次暑期学校的讲座中有所涉及。
+
+\subsection{闭曲线}\label{subsec:closed-curves}
+
+考虑定义在数域 $k$ 上的一条光滑射影代数曲线 $C$。我们关心的是它的算术性质与几何性质之间的定性关系。
+
+我们有三个基本事实：
+
+0.1.1.\quad 亏格为 $0$ 的曲线在至多一个二次扩张 $k'/k$ 之后成为有理曲线，此时它的有理点集 $C(k')$ 是无限的（因而在 Zariski 拓扑中稠密）。
+
+0.1.2.\quad 亏格为 $1$ 的曲线在某个有限扩张 $k'/k$ 之后具有有理点（尽管次数先验地无界），并在进一步的二次扩张 $k''/k'$ 之后具有正的 Mordell--Weil 秩，此时它的有理点集 $C(k'')$ 仍是无限的（因而在 Zariski 拓扑中稠密）。
+
+我们立刻可以引入如下定义：
+
+\setthmnum{2}
+\begin{definition}\label{def:potentially-dense}
+设 $X$ 是定义在 $k$ 上的代数簇。我们说 $X$ 上的有理点是\emph{潜在稠密}的，如果存在有限扩张 $k'/k$，使得集合 $X(k')$ 在 $X_{k'}$ 中关于 Zariski 拓扑稠密。
+\end{definition}
+
+于是，亏格为 $0$ 或 $1$ 的曲线上的有理点是潜在稠密的。最后我们有
+
+\setthmnum{3}
+\begin{theorem}\label{thm:ch14:faltings}
+（Faltings，1983）设 $C$ 是数域 $k$ 上亏格大于 $1$ 的代数曲线，则 $C(k)$ 有限。
+\end{theorem}
+
+见例如 \cite{ch14:Fal83}、\cite{HS00}。
+
+换言之，亏格为 $g$ 的曲线 $C$ 上的有理点是潜在稠密的，当且仅当 $g \le 1$。
+
+0.1.5.\quad 到目前为止还没有多少双有理几何牵涉进来，因为我们有如下古老的定理：
+
+\setthmnum{5}
+\begin{theorem}\label{thm:curve-function-field}
+光滑代数曲线由它的函数域唯一决定。
+\end{theorem}
+
+但这正是一个引入工具的好机会：在曲线 $C$ 上，我们有一个典范除子类 $K_C$，使得 $\mathcal{O}_C(K_C) = \Omega^1_C$，即微分层，也用记号 $\omega_C$ 表示——对偶层。我们有：
+\begin{enumerate}[(1)]
+\item $\deg K_C = 2g - 2 = -\chi^{\mathrm{top}}(C_{\mathbb{C}})$，其中 $\chi^{\mathrm{top}}(C_{\mathbb{C}})$ 是复 Riemann 曲面 $C_{\mathbb{C}}$ 的拓扑 Euler 示性数。
+\item $\dim H^0(C, \mathcal{O}_C(K_C)) = g$。
+\end{enumerate}
+
+对于今后的讨论，第一个性质将是有用的。现在我们可以仿照 \cite{HS00} 作如下总结：
+
+\makeatletter\def\@currentlabel{0.1.7}\label{par:table-0-1-7}\makeatother
+0.1.7.\quad
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+$K_C$ 的次数 & 有理点 \\
+\hline\hline
+$2g - 2 \le 0$ & 潜在稠密 \\
+\hline
+$2g - 2 > 0$ & 有限 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{开曲线}\label{subsec:open-curves}
+
+0.2.1.\quad 考虑定义在数域 $k$ 上的一条光滑拟射影代数曲线 $C$。它有唯一的光滑射影完备化 $C \subset \overline{C}$，其补集是一个有限集 $\Sigma = \overline{C} \setminus C$。把 $\Sigma$ 看作某个次数为 $n$ 的既约除子，一个自然要考虑的线丛是 $\mathcal{O}_{\overline{C}}(K_{\overline{C}} + \Sigma) \simeq \omega_{\overline{C}}(\Sigma)$，即在 $\Sigma$ 上带对数极点的微分层，它的次数仍为 $-\chi^{\mathrm{top}}(C) = 2g - 2 + n$。$2g - 2 + n$ 的符号再次成为要考虑的几何不变量。
+
+0.2.2.\quad 例如考虑仿射直线。仿射直线上的有理点并不比 $\mathbb{P}^1$ 上的有理点有趣多少。但我们也可以考虑整点的行为，在那里会出现有趣的结果。然而，$\mathbb{A}^1$ 上的整点是什么意思呢？关键在于，整点是 $\mathbb{A}^1$ 在 $\mathbb{Z}$ 上的一个“整模型”的不变量。
+
+0.2.3.\quad 考虑整数环 $\mathcal{O}_k$ 以及 $\operatorname{Spec}\mathcal{O}_k$ 中有限素数的一个有限集 $S$。可以给它配上 $S$-整数环 $\mathcal{O}_{k,S}$，它由 $K$ 中属于每个 $\mathfrak{p} \notin S$ 对应的 $\mathcal{O}_{\mathfrak{p}}$ 的元素组成。
+
+现在考虑 $C$ 在 $\mathcal{O}_{k,S}$ 上的一个\emph{模型}，即 $\mathcal{O}_{k,S}$ 上一个有限型概形 $\mathcal{C}$，其一般纤维满足同构 $\mathcal{C}_k \simeq C$。通常从 $\overline{C}$ 的一个模型 $\overline{\mathcal{C}}$ 出发，取 $\mathcal{C} = \overline{\mathcal{C}} \setminus \overline{\Sigma}$ 是有用的，其中 $\overline{\Sigma}$ 是 $\Sigma$ 在 $\overline{\mathcal{C}}$ 中的闭包。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw (0,3.2) -- (4.2,3.2);
+\draw (0,0) -- (4.2,0);
+\draw (0.7,3.2) .. controls (0.5,2.4) and (0.9,1.6) .. (0.6,0);
+\draw (2.6,3.2) .. controls (2.4,2.4) and (2.8,1.6) .. (2.5,0);
+\draw (4.0,3.4) .. controls (3.8,2.6) and (4.2,1.8) .. (3.9,0);
+\draw (0.2,1.2) .. controls (1.2,1.0) and (1.6,2.0) .. (2.2,1.9) .. controls (3.0,1.8) and (3.5,2.2) .. (3.95,2.35);
+\draw[dashed] (0.7,2.9) -- (4.05,2.9);
+\draw (4.05,2.9) circle (0.09);
+\fill (3.98,2.35) circle (0.09);
+\node at (4.45,2.9) {$\Sigma$};
+\node at (4.3,2.35) {$x$};
+\node at (1.9,1.6) {$\bar{x}$};
+\node at (4.35,1.2) {$C$};
+\node at (0.95,0.45) {$\mathcal{C}$};
+\end{tikzpicture}
+
+\medskip
+$\underline{\operatorname{Spec}\mathcal{O}_{k,S}\hspace{2.5cm}}$ \quad $\bullet$ $\operatorname{Spec} k$
+\end{figure}
+
+现在很清楚如何定义整点了：$\mathcal{C}$ 上的一个 $S$-整点就是 $\mathcal{C}(\mathcal{O}_{k,S})$ 的一个元素，换言之，就是 $\mathcal{C} \to \operatorname{Spec}(\mathcal{O}_{k,S})$ 的一个截面。这与正常曲线上的有理点的关系如下：
+
+0.2.4.\quad 如果 $\Sigma = \emptyset$，且所选的模型是固有的，那么由固有性的赋值判别法，整点与有理点的概念是一致的。
+
+\setthmnum{4}
+\begin{exercise}\label{ex:integral-rational}
+证明这一点！
+\end{exercise}
+
+我们有如下事实：
+
+0.2.6.\quad 如果 $C$ 是有理的且 $n \le 2$，那么在可能扩大 $k$ 与 $S$ 之后，$C$ 的任何整模型都有无穷多个整点。
+
+\setthmnum{6}
+\begin{exercise}\label{ex:rational-integral-infinite}
+证明这一点！
+\end{exercise}
+
+另一方面，我们有：
+
+\setthmnum{7}
+\begin{theorem}\label{thm:siegel}
+（Siegel 定理）如果 $n \ge 3$，或者 $g > 0$ 且 $n > 0$，那么对 $C$ 的任何整模型 $\mathcal{C}$，整点集 $\mathcal{C}(\mathcal{O}_{k,S})$ 都是有限的。
+\end{theorem}
+
+定义~\ref{def:potentially-dense} 的一个好的推广如下：
+
+\setthmnum{8}
+\begin{definition}\label{def:integral-potentially-dense}
+设 $X$ 是定义在 $k$ 上的代数簇，带有在 $\mathcal{O}_{k,S}$ 上的一个模型 $\mathcal{X}$。我们说 $X$ 上的整点是\emph{潜在稠密}的，如果存在有限扩张 $k'/k$，以及 $S$ 在 $k'$ 中的位所成集合的一个扩大 $S'$，使得集合 $\mathcal{X}(\mathcal{O}_{k',S'})$ 在 $X_{k'}$ 中关于 Zariski 拓扑稠密。
+\end{definition}
+
+我们可以把这个定义用于曲线 $C$ 的情形，并仿照 \cite{HS00} 推广 \ref{par:table-0-1-7}，如下：
+
+0.2.10.\quad
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+$K_{\overline{C}} + \Sigma$ 的次数 & 整点 \\
+\hline\hline
+$2g - 2 + n \le 0$ & 潜在稠密 \\
+\hline
+$2g - 2 + n > 0$ & 有限 \\
+\hline
+\end{tabular}
+\end{center}
+
+\makeatletter\def\@currentlabel{0.2.11}\label{par:lesson-open}\makeatother
+0.2.11.\quad 从这一讨论中我们必须记住的一个教训是：
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering 对于\textbf{开}簇，我们用\textbf{整模型}上的\textbf{整点}。}}
+\end{center}
+
+\subsection{Faltings 蕴涵 Siegel}\label{subsec:faltings-siegel}
+
+Siegel 定理在 Faltings 定理之前多年就已得到证明。然而，给出如下论证，说明 Faltings 定理蕴涵 Siegel 定理，是有启发性的，尤其是在这些讲义的后面部分。
+
+\setthmnum{0}
+\begin{theorem}\label{thm:ch14:hermite-minkowski}
+（Hermite--Minkowski，见 \cite[第 264 页]{HS00}）设 $k$ 是数域，$S \subset \operatorname{Spec}\mathcal{O}_{k,S}$ 是有限个有限位组成的集合，$d$ 是正整数，则至多有有限多个次数 $\le d$ 且在 $S$ 之外非分歧的扩张 $k'/k$。
+\end{theorem}
+
+\begin{translatornote}
+译注：原文此处为 $S \subset \operatorname{Spec}\mathcal{O}_{k,S}$，疑为 $S \subset \operatorname{Spec}\mathcal{O}_k$ 之误：$\mathcal{O}_{k,S}$ 是 $S$-整数环，其谱是 $\operatorname{Spec}\mathcal{O}_k$ 挖去 $S$ 后得到的开集，$S$ 不可能是它的子集。译文照原文译出。
+\end{translatornote}
+
+由此可以推出
+
+\setthmnum{1}
+\begin{theorem}\label{thm:ch14:chevalley-weil}
+（Chevalley--Weil，见 \cite[第 292 页]{HS00}）设 $\pi : \mathcal{X} \to \mathcal{Y}$ 是 $\mathcal{O}_{k,S}$ 上概形的一个有限平展态射，则存在有限扩张 $k'/k$，以及 $S'$ 在 $S$ 之上，使得 $\pi^{-1}\mathcal{Y}(\mathcal{O}_{k,S}) \subset \mathcal{X}(\mathcal{O}_{k',S'})$。
+\end{theorem}
+
+在几何方面，我们有如下古老的拓扑结果：
+
+\setthmnum{2}
+\begin{theorem}\label{thm:topological-cover}
+如果 $C$ 是满足 $2g - 2 + n > 0$ 且 $n > 0$ 的开曲线，定义在 $k$ 上，那么存在有限扩张 $k'/k$ 以及一个有限非分歧覆盖 $D \to C$，使得 $g(D) > 1$。
+\end{theorem}
+
+\setthmnum{3}
+\begin{exercise}\label{ex:faltings-implies-siegel}
+把这些定理结合起来，得到假定 Faltings 定理时 Siegel 定理的一个证明。
+\end{exercise}
+
+这在 Darmon 的讲座以及 \cite{HS00} 中都有讨论。
+
+0.3.5.\quad 这一次我们的教训是：
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering 有理点与整点可以在有限平展覆盖中加以控制。}}
+\end{center}
+
+\subsection{函数域情形}\label{subsec:function-field}
+
+比较数域上的结果与函数域上的结果，有着古老而杰出的传统。为避免复杂化，我将集中讨论特征为 $0$ 的函数域，并且只考虑闭曲线。
+
+0.4.1.\quad 如果 $K$ 是复簇 $B$ 的函数域，那么 $X/K$ 簇就是概形 $\mathcal{X}/B$ 的一般纤维，而 $K$-有理点 $P \in X(K)$ 可以看作 $\mathcal{X} \to B$ 的一个有理截面。如果 $B$ 是光滑曲线且 $\mathcal{X} \to B$ 是固有的，那么 $K$-有理点 $P \in X(K)$ 又等价于一个正则截面 $B \to \mathcal{X}$。
+
+\setthmnum{1}
+\begin{exercise}\label{ex:rational-regular-section}
+理解这一点（即证明它）！
+\end{exercise}
+
+0.4.3.\quad 整点的概念也可以类似地用截面来定义。当 $\dim B > 1$ 时，存在一个介于两者之间的恰当有理点的概念：$\mathcal{X}/B$ 的一个 $K$-有理点 $p$ 是恰当有理点，如果 $p$ 在 $\mathcal{X}$ 中的闭包 $B'$ 到 $B$ 的映射是固有的。
+
+现在考虑 $C/K$ 曲线。当然，$\mathcal{C}$ 有可能就是 $C_0 \times B$，或者与之双有理等价，此时我们有许多来自 $C_0(\mathbb{C})$ 的常值截面，对应于 $C(K)$ 中的常值点。但几乎全部内容就是这些：
+
+\setthmnum{3}
+\begin{theorem}\label{thm:manin-grauert}
+（Manin \cite{Man63}，Grauert \cite{Gra65}）设 $k$ 是特征为 $0$ 的域，$K$ 是 $k$ 的正则扩张，$C/K$ 是光滑曲线。假设 $g(C) > 1$。如果 $C(K)$ 是无限的，那么存在一条曲线 $C_0/k$，使得 $(C_0)_K \simeq C$，且 $C(K) \setminus C_0(k)$ 是有限的。
+\end{theorem}
+
+\setthmnum{4}
+\begin{exercise}\label{ex:constant-curves}
+这对常值曲线 $C_0 \times B$，就从 $C_0$ 到 $B$ 的映射而言，意味着什么？
+\end{exercise}
+
+对超越次数作归纳，并利用 Faltings 定理，我们得到：
+
+\setthmnum{5}
+\begin{theorem}\label{thm:faltings-fg}
+设 $C$ 是 $\mathbb{Q}$ 上有限生成域 $k$ 上亏格大于 $1$ 的曲线，则 $k$-有理点集 $C(k)$ 有限。
+\end{theorem}
+
+\setthmnum{6}
+\begin{exercise}\label{ex:faltings-fg-proof}
+利用前面给出的结果证明这一点！
+\end{exercise}
+
+关于正特征的相应陈述，见 \cite{Sam66}、\cite{MS02}。
+
+\section{Kodaira 维数}\label{sec:kodaira}
+
+\subsection{Iitaka 维数}\label{subsec:iitaka-dim}
+
+现在考虑域 $k$（特征为 $0$）上维数为 $d$ 的光滑射影簇 $X$。我们寻求 $2g - 2$ 的符号在这一情形的类比。方法是数典范线丛 $\mathcal{O}_X(K_X) = \bigwedge^d \Omega^1_X$ 的截面。Iitaka 的书 \cite{Iit82} 是一个很好的参考文献。
+
+\setthmnum{0}
+\begin{theorem}\label{thm:iitaka-growth}
+设 $L$ 是 $X$ 上的线丛。假设对所有正整数 $n$，$h^0(X, L^n)$ 都不消失，则存在唯一的整数 $\kappa = \kappa(X, L)$，满足 $0 \le \kappa \le d$，使得
+\[
+\limsup_{n \to \infty} \frac{h^0(X, L^n)}{n^\kappa}
+\]
+存在且非零。
+\end{theorem}
+
+\setthmnum{1}
+\begin{definition}\label{def:iitaka-dim}
+（1）定理中的整数 $\kappa(X, L)$ 称为 $(X, L)$ 的 \emph{Iitaka 维数}。
+
+（2）在特殊情形 $L = \mathcal{O}_X(K_X)$，我们记 $\kappa(X) := \kappa(X, L)$，并称 $\kappa(X)$ 为 $X$ 的 \emph{Kodaira 维数}。
+
+（3）习惯上，如果对所有正整数 $n$ 都有 $h^0(X, L^n)$ 消失，就把 $\kappa(X, L)$ 设为 $-1$ 或 $-\infty$。在这种情形，说 Iitaka 维数是负的最为稳妥。我将使用 $-\infty$。
+\end{definition}
+
+我们马上会在命题~\ref{prop:section-algebra} 中看到关于 $-1$ 约定的代数理由，在第~\ref{par:products}~段看到关于更常用的 $-\infty$ 的几何理由。
+
+Iitaka 维数的一个代数上有意义的表述如下：
+
+\setthmnum{2}
+\begin{proposition}\label{prop:section-algebra}
+考虑截面代数
+\[
+\mathcal{R}(X, L) := \bigoplus_{n \ge 0} H^0(X, L^n).
+\]
+则在 $-1$ 约定下，
+\[
+\operatorname{tr.deg}\mathcal{R}(X, L) = \kappa(X, L) + 1.
+\]
+\end{proposition}
+
+\setthmnum{3}
+\begin{definition}\label{def:high-divisible}
+我们说某个性质对\emph{充分高且可除}的 $n$ 成立，如果存在 $n_0 > 0$，使得该性质对 $n_0$ 的每个正倍数都成立。
+\end{definition}
+
+$\kappa(X, L)$ 的一个几何意义如下：
+
+\setthmnum{4}
+\begin{proposition}\label{prop:iitaka-geometric}
+假设 $\kappa(X, L) \ge 0$，则对充分高且可除的 $n$，有理映射 $\phi_{L^n} : X \dashrightarrow \mathbb{P} H^0(X, L^n)$ 的像的维数恰好是 $\kappa(X, L)$。
+\end{proposition}
+
+更精确的是：
+
+\setthmnum{5}
+\begin{proposition}\label{prop:iitaka-birational}
+存在 $n_0 > 0$，使得对所有被 $n_0$ 整除的 $n > 0$，像 $\phi_{L^n}(X)$ 都与 $\phi_{L^{n_0}}(X)$ 双有理。
+\end{proposition}
+
+\setthmnum{6}
+\begin{definition}\label{def:iitaka-fibration}
+（1）簇 $\phi_{L^{n_0}}(X)$ 的双有理等价类记为 $I(X, L)$。
+
+（2）有理映射 $X \to I(X, L)$ 称为 $(X, L)$ 的 \emph{Iitaka 纤维化}。
+
+（3）当 $L$ 是典范丛 $\omega_X$ 时，这个映射就简称为 $X$ 的 Iitaka 纤维化，记作 $X \to I(X)$。
+\end{definition}
+
+如下概念是重要的：
+
+\setthmnum{7}
+\begin{definition}\label{def:general-type}
+如果 $\kappa(X) = \dim X$，就说簇 $X$ 是\emph{一般型}的。
+\end{definition}
+
+\setthmnum{8}
+\begin{remark}\label{rem:general-type-name}
+这个名称并不像人们所希望的那样富有信息量。它来自如下观察：不是一般型的曲面可以很好地分类，而一般型的曲面则有一大堆。
+\end{remark}
+
+\setthmnum{9}
+\begin{exercise}\label{ex:prop-1-1-6}
+证明命题~\ref{prop:iitaka-birational}：
+\begin{enumerate}[(1)]
+\item 证明：如果 $n, d > 0$ 且 $H^0(X, L^n) \ne 0$，那么存在一个占优有理映射 $\phi_{L^{nd}}(X) \dashrightarrow \phi_{L^n}(X)$，使得下图交换：
+\begin{center}
+\begin{tikzcd}
+X \arrow[r, "\phi_{L^{nd}}"] \arrow[rd, dashed, "\phi_{L^n}"'] & \phi_{L^{nd}}(X) \arrow[d, dashed] \\
+& \phi_{L^n}(X)
+\end{tikzcd}
+\end{center}
+\item 推出：对充分高且可除的 $n$，$\dim \phi_{L^n}(X)$ 是一个常数 $\kappa$。
+\item 设 $n > 0$ 满足 $\kappa := \dim \phi_{L^n}(X)$。证明：对任何 $d > 0$，$\phi_{L^{nd}}(X)$ 的函数域在 $\phi_{L^n}(X)$ 的函数域上是代数的。
+\item 回忆：对任何簇 $X$，$K(X)$ 的任何包含 $k$ 的子域 $L$ 都是有限生成的。把这一点用于 $\phi_{L^n}(X)$ 在 $K(X)$ 中的代数闭包，以完成该命题的证明。
+\end{enumerate}
+\end{exercise}
+
+细节见 \cite{Iit82}。
+
+\setthmnum{10}
+\begin{exercise}\label{ex:thm-1-1-1}
+用命题~\ref{prop:iitaka-birational} 证明定理~\ref{thm:iitaka-growth}。
+\end{exercise}
+
+\subsection{Kodaira 维数的性质与例子}\label{subsec:kodaira-properties}
+
+\setthmnum{0}
+\begin{exercise}\label{ex:kodaira-pn-abelian}
+证明 $\kappa(\mathbb{P}^n) = -\infty$。证明对阿贝尔簇 $A$ 有 $\kappa(A) = 0$。
+\end{exercise}
+
+1.2.2.\quad 曲线：
+
+\noindent\textbf{习题.}\quad 设 $C$ 是一条光滑射影曲线，$L$ 是一个线丛。证明
+\[
+\kappa(C, L) = \begin{cases}
+1 & \text{若 $\deg_C L > 0$，} \\
+0 & \text{若 $L$ 是挠的，且} \\
+< 0 & \text{否则。}
+\end{cases}
+\]
+特别地，
+\[
+\kappa(C) = \begin{cases}
+1 & \text{若 $g > 1$，} \\
+0 & \text{若 $g = 1$，且} \\
+< 0 & \text{若 $g = 0$。}
+\end{cases}
+\]
+
+1.2.3.\quad 双有理不变性：
+
+\noindent\textbf{习题.}\quad 设 $X' \dashrightarrow X$ 是光滑射影簇之间的双有理映射。证明空间 $H^0(X, \mathcal{O}_X(mK_X))$ 与 $H^0(X',\allowbreak \mathcal{O}_{X'}(mK_{X'}))$ 是典范同构的。推出 $\kappa(X) = \kappa(X')$。
+
+（见 \cite{ch14:Har77}，第二章，定理 8.19。）
+
+1.2.4.\quad 一般有限占优映射：
+
+\noindent\textbf{习题.}\quad 设 $f : X' \to X$ 是光滑射影簇之间的一般有限占优映射。证明 $\kappa(X') \ge \kappa(X)$。
+
+1.2.5.\quad 有限平展映射：
+
+\noindent\textbf{习题.}\quad 设 $f : X' \to X$ 是光滑射影簇之间的有限平展映射。证明 $\kappa(X') = \kappa(X)$。
+
+1.2.6.\quad 域扩张：
+
+\noindent\textbf{习题.}\quad 设 $k'/k$ 是域扩张，$X$ 是 $k$ 上带线丛 $L$ 的簇，$X_{k'}$、$L_{k'}$ 是基变换的结果。证明 $\kappa(X, L) = \kappa(X_{k'}, L_{k'})$。特别地，$\kappa(X) = \kappa(X_{k'})$。
+
+\makeatletter\def\@currentlabel{1.2.7}\label{par:products}\makeatother
+1.2.7.\quad 乘积：
+
+\noindent\textbf{习题.}\quad 证明在 $-\infty$ 约定下，
+\[
+\kappa(X_1 \times X_2, L_1 \boxtimes L_2) = \kappa(X_1, L_1) + \kappa(X_2, L_2).
+\]
+推出 $\kappa(X_1 \times X_2) = \kappa(X_1) + \kappa(X_2)$。
+
+Kodaira 维数这种所谓“平凡可加性”是采用 $-\infty$ 约定的主要原因。
+
+1.2.8.\quad 纤维化：下面这一点是微妙而困难的：
+
+\setthmnum{7}
+\begin{theorem}\label{thm:siu}
+（Siu 关于多重亏格形变不变性的定理 \cite{Siu98}、\cite{Siu02}）设 $X \to B$ 是具有连通几何纤维的光滑射影态射，$m$ 是正整数，则对闭点 $b \in B$，维数 $h^0(X_b, \mathcal{O}(mK_{X_b}))$ 与 $b \in B$ 无关。特别地，$\kappa(X_b)$ 与闭点 $b \in B$ 无关。
+\end{theorem}
+
+\setthmnum{8}
+\begin{exercise}\label{ex:siu-fiber}
+设 $X \to B$ 是具有连通几何纤维的光滑射影簇之间的态射。设 $b \in B$ 使得 $X \to B$ 在 $b$ 之上光滑，$\eta_B \in B$ 为一般点。利用“上同调与基变换”与 Siu 定理推出
+\[
+\kappa(X_b) = \kappa(X_{\eta_B}).
+\]
+\end{exercise}
+
+\setthmnum{9}
+\begin{definition}\label{def:kodaira-defect}
+$X$ 的 \emph{Kodaira 亏量}是 $\delta(X) = \dim(X) - \kappa(X)$。
+\end{definition}
+
+\setthmnum{10}
+\begin{exercise}\label{ex:kodaira-defect}
+设 $X \to B$ 是具有连通几何纤维的光滑射影簇之间的态射。证明 Kodaira 亏量满足 $\delta(X) \ge \delta(X_{\eta_B})$。等价地，$\kappa(X) \le \dim(B) + \kappa(X_{\eta_B})$。
+\end{exercise}
+
+我们注记，在 Siu 的形变不变性定理得到证明之前，人们使用的是一个较弱且技术性更强的结果，但它仍然很有用，说的是 Kodaira 维数在“非常一般纤维”上是常数。
+
+\setthmnum{11}
+\begin{exercise}\label{ex:easy-subadditivity}
+设 $Y \to B$ 是具有连通几何纤维的光滑射影簇之间的态射，$Y \to X$ 是一个一般有限映射。证明 $\delta(X) \ge \delta(Y_{\eta_B})$。换言之，$\kappa(X) \le \kappa(Y_{\eta_B}) + \dim B$。
+\end{exercise}
+
+这种所谓“平凡次可加性”有许多有用的推论。
+
+\setthmnum{12}
+\begin{definition}\label{def:uniruled}
+如果存在维数为 $\dim X - 1$ 的簇 $B$ 以及一个占优有理映射 $B \times \mathbb{P}^1 \dashrightarrow X$，就说 $X$ 是\emph{单直纹}的。
+\end{definition}
+
+\setthmnum{13}
+\begin{exercise}\label{ex:uniruled-kappa}
+如果 $X$ 是单直纹的，证明 $\kappa(X) = -\infty$。
+\end{exercise}
+
+反过来是一个重要的猜想，有时称为 $(-\infty)$-猜想。它是“好极小模型”猜想的一个推论：
+
+\setthmnum{14}
+\begin{conjecture}\label{conj:not-uniruled}
+假设 $X$ 不是单直纹的，则 $\kappa(X) \ge 0$。
+\end{conjecture}
+
+\setthmnum{15}
+\begin{exercise}\label{ex:elliptic-cover}
+如果 $X$ 被一族椭圆曲线覆盖，证明 $\kappa(X) \le \dim X - 1$。
+\end{exercise}
+
+1.2.17.\quad 曲面：Kodaira 维数小于 $2$ 的曲面是“完全分类了的”。利用你目前学到的东西，可以把其中的一些填入下表。在下面的描述中，我们给出每种类型的双有理类的一个代表：
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+$\kappa$ & 描述 \\
+\hline\hline
+$-\infty$ & 直纹曲面：$\mathbb{P}^2$ 或 $\mathbb{P}^1 \times C$ \\
+\hline
+$0$ & \begin{tabular}[t]{@{}l@{}}
+a.~阿贝尔曲面 \\
+b.~双椭圆曲面 \\
+k.~K3 曲面 \\
+e.~Enriques 曲面
+\end{tabular} \\
+\hline
+$1$ & 其余所有椭圆曲面 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{translatornote}
+译注：原文表格 $\kappa = 0$ 一行列为 a、b、k、e，疑为 a、b、c、d 之误（其中 k 应为 c）。译文照原文译出。
+\end{translatornote}
+
+1.2.18.\quad Iitaka 纲领：这里是双有理几何的一个中心猜想：
+
+\noindent\textbf{猜想（Iitaka）.}\quad 设 $X \to B$ 是光滑射影簇之间的满射态射，则
+\[
+\kappa(X) \ge \kappa(B) + \kappa(X_{\eta_B}).
+\]
+
+1.2.19.\quad 多年来，几位几何学家在这一猜想上取得了重大进展，包括 Fujita \cite{Fuj78}、Kawamata \cite{Kaw85}、Viehweg \cite{Vie82} 与 Koll\'ar \cite{Kol87}。使这一猜想显得可信的关键，是相对对偶层 $\omega_{X/B}$ 的半正性，它源于 Arakelov 的工作，依赖于深刻的 Hodge 理论论证。
+
+下面两个结果对这些讲座将是重要的。
+
+\setthmnum{19}
+\begin{theorem}\label{thm:kawamata}
+（Kawamata）Iitaka 猜想可由极小模型纲领推出：如果 $X_{\eta_B}$ 有一个好极小模型，那么 $\kappa(X) \ge \kappa(B) + \kappa(X_{\eta_B})$。
+\end{theorem}
+
+\setthmnum{20}
+\begin{theorem}\label{thm:viehweg}
+（Viehweg）Iitaka 猜想在 $B$ 是一般型的情形成立，即：设 $X \to B$ 是光滑射影簇之间的满射态射，并假设 $\kappa(B) = \dim B$，则 $\kappa(X) = \dim(B) + \kappa(X_{\eta_B})$。
+\end{theorem}
+
+注意，这里的等式是由平凡次可加性不等式强制得到的：$\kappa(X) \le \dim(B) + \kappa(X_{\eta_B})$ 总是成立。
+
+\setthmnum{21}
+\begin{exercise}\label{ex:viehweg-general-type}
+设 $X, B_1, B_2$ 是光滑射影簇。假设 $X \to B_1 \times B_2$ 对其像是一般有限的，并假设 $X \to B_i$ 都是满射。
+\begin{enumerate}[(1)]
+\item 假设 $B_1, B_2$ 都是一般型的。利用 Viehweg 定理与 Kodaira 亏量不等式推出 $X$ 是一般型的。（关键步骤的提示：构造一个一般型的子簇 $V \subset B_1$，使得 $X \times_{B_1} V \to B_2$ 是一般有限且满射的。）
+\item 假设 $\kappa(B_1), \kappa(B_2) \ge 0$。证明：如果 Iitaka 猜想成立，那么 $\kappa(X) \ge 0$。
+\end{enumerate}
+\end{exercise}
+
+\setthmnum{22}
+\begin{exercise}\label{ex:lang-map}
+设 $X$ 是光滑射影簇。利用上一习题证明：存在一个占优有理映射
+\[
+L_X : X \dashrightarrow L(X)
+\]
+使得
+\begin{enumerate}[(1)]
+\item $L(X)$ 是一般型的，并且
+\item 该映射是泛的：如果 $g : X \dashrightarrow Z$ 是 $Z$ 为一般型的占优有理映射，那么存在唯一的有理映射 $L(g) : L(X) \dashrightarrow Z$，使得下图交换：
+\begin{center}
+\begin{tikzcd}
+X \arrow[r, "L_X"] \arrow[rd, dashed, "g"'] & L(X) \arrow[d, dashed, "L(g)"'] \\
+& Z
+\end{tikzcd}
+\end{center}
+\end{enumerate}
+\end{exercise}
+
+我称映射 $L_X$ 为 $X$ 的 \emph{Lang 映射}，$L(X)$ 为 $X$ 的 \emph{Lang 簇}。
+
+\subsection{单直纹簇与有理连通纤维化}\label{subsec:uniruled-rc}
+
+1.3.1.\quad 单直纹簇：为简单起见，这里假设 $k$ 是代数闭的。
+
+如上所述，簇 $X$ 称为\emph{单直纹}的，如果存在一个 $(d-1)$ 维簇 $B$ 以及一个占优有理映射 $B \times \mathbb{P}^1 \dashrightarrow X$。也可以用任何簇 $Y \to B$ 代替 $B \times \mathbb{P}^1$，只要它的一般纤维是亏格为 $0$ 的曲线。如上所述，如果 $X$ 是单直纹的，那么 $\kappa(X) = -\infty$。反过来就是重要的 $(-\infty)$-猜想~\ref{conj:not-uniruled}。
+
+一个自然的问题是，能否把所有这些有理曲线“从画面中取出来”？答案是肯定的，而且是以最好的可能意义。
+
+\setthmnum{1}
+\begin{definition}\label{def:rationally-connected}
+光滑射影簇 $P$ 称为\emph{有理连通}的，如果对任意两点 $x, y \in P$，都存在一个从有理曲线出发的态射 $C \to P$，其像包含 $x$ 与 $y$。
+\end{definition}
+
+刻画有理连通簇有多种等价方式。
+
+\setthmnum{2}
+\begin{theorem}\label{thm:rc-equivalent}
+（Campana \cite{Cam92}，Koll\'ar--Miyaoka--Mori \cite{ch14:KMM92}）设 $P$ 是光滑射影簇，则以下等价：
+\begin{enumerate}[(1)]
+\item $P$ 是有理连通的。
+\item 任意两点都由一串有理曲线连接。
+\item 对 $P$ 的任何有限点集 $S \subset P$，都存在一个从有理曲线出发的态射 $C \to P$，其像包含 $S$。
+\item $P$ 上存在一条“极自由”有理曲线——如果 $\dim P > 2$，这意味着存在一条有理曲线 $C \subset P$，使得法丛 $N_{C \subset P}$ 是丰富的。
+\end{enumerate}
+\end{theorem}
+
+关键性质：
+
+\setthmnum{3}
+\begin{theorem}\label{thm:rc-properties}
+（\cite{Cam92}、\cite{ch14:KMM92}）设 $X$ 与 $X'$ 是光滑射影簇，其中 $X$ 是有理连通的。
+\begin{enumerate}[(1)]
+\item 如果 $X \dashrightarrow X'$ 是占优有理映射（特别地，当 $X$ 与 $X'$ 双有理等价时），那么 $X'$ 是有理连通的。
+\item 如果 $X'$ 与 $X$ 形变等价，那么 $X'$ 是有理连通的。
+\item 如果 $X' = X_{k'}$，其中 $k'/k$ 是代数闭域扩张，那么 $X'$ 是有理连通的当且仅当 $X$ 是有理连通的。
+\end{enumerate}
+\end{theorem}
+
+\setthmnum{4}
+\begin{exercise}\label{ex:unirational-rc}
+一个簇是单有理的，如果它是 $\mathbb{P}^n$ 的一个占优像。证明每个单有理簇都是有理连通的。
+\end{exercise}
+
+另一方面，人们预期如下：
+
+\setthmnum{5}
+\begin{conjecture}\label{conj:kollar-threefold}
+（Koll\'ar）存在一个不是单有理的有理连通三维簇。也应该存在 $\mathbb{P}^n$ 中某个 $n$ 次超曲面，$n \ge 4$，它不是单有理的。
+\end{conjecture}
+
+当微分形式存在某种负性时，常常会出现有理连通性，如下述所言。光滑射影簇 $X$ 是 Fano 簇，如果它的反典范除子是丰富的。我们有：
+
+\setthmnum{6}
+\begin{theorem}\label{thm:fano-rc}
+（Koll\'ar--Miyaoka--Mori，Campana）Fano 簇是有理连通的。
+\end{theorem}
+
+\setthmnum{7}
+\begin{conjecture}\label{conj:rc-differential-forms}
+（Koll\'ar--Miyaoka--Mori，Campana）
+\begin{enumerate}[(1)]
+\item 簇 $X$ 是有理连通的，当且仅当
+\[
+H^0(X, (\Omega^1_X)^{\otimes n}) = 0
+\]
+对每个正整数 $n$ 成立。
+\item 簇 $X$ 是有理连通的，当且仅当每个正维数的占优像 $X \dashrightarrow Z$ 都有 $\kappa(Z) = -\infty$。
+\end{enumerate}
+\end{conjecture}
+
+这一猜想可由极小模型纲领推出；见猜想~\ref{conj:3-4-3} 与猜想~\ref{conj:3-4-4}。
+
+现在我们可以把任何簇 $X$ 分解为非单直纹基上的一个有理连通纤维：
+
+\setthmnum{8}
+\begin{theorem}\label{thm:mrc}
+（Campana，Koll\'ar--Miyaoka--Mori，Graber--Harris--Starr）设 $X$ 是光滑射影簇，则存在一个双有理态射 $X' \to X$、一个簇 $Z(X)$ 以及一个具有连通纤维的占优态射 $X' \to Z(X)$，使得
+\begin{enumerate}[(1)]
+\item $X' \to Z(X)$ 的一般纤维是有理连通的，并且
+\item $Z(X)$ 不是单直纹的。
+\end{enumerate}
+此外，$X' \to X$ 在 $X' \to Z(X)$ 的一般纤维的一个邻域上是同构。
+\end{theorem}
+
+包含“大部分”有理曲线的纤维化的存在性，是在 Campana 与 Koll\'ar--Miyaoka--Mori 的原始论文中证明的。$Z(X)$ 不是单直纹的这一关键事实，是由 Graber、Harris 与 Starr 在 \cite{ch14:GHS03} 中证明的。
+
+1.3.10.\quad 有理映射 $r_X : X \dashrightarrow Z(X)$ 称为 $X$ 的\emph{极大有理连通纤维化}（或 $X$ 的 MRC 纤维化），而 $Z(X)$ 在双有理等价的意义下是良定义的，称为 $X$ 的 \emph{MRC 商}。
+
+1.3.11.\quad MRC 纤维化具有如下泛性质：对纤维有理连通的占优有理映射 $X \to B$ 而言，它是“最后的”。
+
+人们也可以对具有类似泛性质的映射构造类似的纤维化，其中纤维满足 $H^0(X_b, (\Omega^1_{X_b})^{\otimes n}) = 0$，或者纤维没有到非负 Kodaira 维数的正维数簇的占优态射。猜想起来，这些都与 $r_X$ 一致。同样猜想起来，假设 Iitaka 猜想成立，则存在 $X \dashrightarrow Z'$，它对到非负 Kodaira 维数的簇的映射而言是初始的。这也猜想会与 $r_X$ 一致。所有这些猜想都可由“好极小模型”猜想推出。
+
+1.3.12.\quad 算术，终于：有理曲线上的有理点集是 Zariski 稠密的。下面是一个自然的推广：
+
+\setthmnum{12}
+\begin{conjecture}\label{conj:campana-rc}
+（Campana）设 $P$ 是数域 $k$ 上的有理连通簇，则 $P$ 上的有理点是潜在稠密的。
+\end{conjecture}
+
+这个猜想以及下面的姐妹猜想~\ref{conj:campana-kappa-0}，隐含在许多人的工作中，包括 Bogomolov、Colliot-Th\'el\`ene、Harris、Hassett、Tschinkel。
+
+\subsection{Iitaka 纤维化的几何与算术}\label{subsec:iitaka-fibration-arith}
+
+我们现在要理解诸如 $Z(X)$ 这样的簇的几何与算术，即非单直纹簇。鉴于猜想~\ref{conj:not-uniruled}，我们集中讨论 $\kappa(X) \ge 0$ 的情形。
+
+于是设 $X$ 满足 $\kappa(X) \ge 0$，考虑 Iitaka 纤维化 $X \dashrightarrow I(X)$。下一个命题可由平凡次可加性与 Siu 定理推出：
+
+\setthmnum{0}
+\begin{proposition}\label{prop:iitaka-fiber}
+设 $F$ 是 $X \dashrightarrow I(X)$ 的一般纤维，则 $\kappa(F) = 0$。
+\end{proposition}
+
+\setthmnum{1}
+\begin{conjecture}\label{conj:campana-kappa-0}
+（Campana）设 $F$ 是数域 $k$ 上满足 $\kappa(F) = 0$ 的簇，则 $F$ 上的有理点是潜在稠密的。
+\end{conjecture}
+
+\setthmnum{2}
+\begin{exercise}\label{ex:mrc-iitaka-lang}
+回忆习题~\ref{ex:lang-map} 中的 Lang 映射。假设猜想~\ref{conj:not-uniruled} 成立，证明 $L(X)$ 是交替运用 MRC 纤维化与 Iitaka 纤维化的结果，直到结果稳定下来。
+\end{exercise}
+
+\subsection{Lang 猜想}\label{subsec:lang-conjecture}
+
+在本节中，我们设 $k$ 是数域，或 $\mathbb{Q}$ 上有限生成的任何域。
+
+丢番图几何中一个极富启发性的猜想如下：
+
+\noindent\textbf{猜想（Lang 猜想，弱形式）.}\quad 设 $X$ 是 $k$ 上一般型的光滑射影簇，则 $X(k)$ 在 $X$ 中不是 Zariski 稠密的。
+
+事实上，受关于一般型簇的 Kobayashi 拟度量猜想的类比的启发，Lang 甚至提出了如下猜想：
+
+\noindent\textbf{猜想（Lang 几何猜想）.}\quad 设 $X$ 是一般型的光滑复射影簇，则存在一个 Zariski 闭的真子集 $S(X) \subset X$，其不可约分支都不是一般型的，并且 $X$ 的每个不是一般型的不可约子集 $T \subset X$ 都包含在 $S(X)$ 中。
+
+记号“$S(X)$”代表“$X$ 的特殊子簇”。不难看出，$S(X)$ 在 $X$ 的任何定义域上都有定义。这两个猜想结合起来给出：
+
+\noindent\textbf{猜想（Lang 猜想，强形式）.}\quad 设 $X$ 是 $k$ 上一般型的光滑射影簇，则对任何有限扩张 $k'/k$，集合 $(X \setminus S(X))(k')$ 是有限的。
+
+下面是一个简单的推论：
+
+\setthmnum{0}
+\begin{proposition}\label{prop:lang-consequence}
+假设 Lang 猜想成立。设 $X$ 是数域 $k$ 上的光滑射影簇。假设存在一个占优有理映射 $X \to Z$，使得 $Z$ 是一般型的正维数簇（即 $\dim L(X) > 0$），则 $X(k)$ 在 $X$ 中不是 Zariski 稠密的。
+\end{proposition}
+
+\subsection{有理点的一致性}\label{subsec:uniformity}
+
+只要手头有一个一般型簇，就可以研究 Lang 猜想。通过考虑亏格为 $g$、带 $n$ 个互不相同的点的曲线的模空间 $\mathcal{M}_{g,n}$ 的某些子簇，关于曲线的算术出现了相当令人惊讶而富有启发性的推论。这是 L.~Caporaso、J.~Harris 与 B.~Mazur 的工作 \cite{CHM97} 的主题。以下是他们的主要结果：
+
+\setthmnum{0}
+\begin{theorem}\label{thm:chm-weak}
+假设弱 Lang 猜想成立。设 $k$ 如上，$g > 1$ 是整数，则存在一个整数 $N(k, g)$，使得对 $k$ 上每条亏格为 $g$ 的代数曲线 $C$ 都有
+\[
+\#C(k) \le N(k, g).
+\]
+\end{theorem}
+
+\setthmnum{1}
+\begin{theorem}\label{thm:chm-strong}
+假设强 Lang 猜想成立。设 $g > 1$ 是整数，则存在一个整数 $N(g)$，使得对每个有限生成域 $k$，在同构意义下，$k$ 上满足 $\#C(k) > N(g)$ 的亏格为 $g$ 的代数曲线 $C$ 只有有限多条。
+\end{theorem}
+
+沿着这些思路的进一步结果，涉及高维簇以及关于曲线的更强结果，可以在 \cite{Has96}、\cite{ch14:Abr95}、\cite{Pac97}、\cite{AV96}、\cite{Abr97} 中找到。例如，P.~Pacelli 在 \cite{Pac97} 中的结果说，对数域而言，数 $N(k, g)$ 可以换成 $N(d, g)$，其中 $d = [k : \mathbb{Q}]$。
+
+读者可以自行判断，这究竟显示了这些猜想的巨大威力，还是它们的不太可能。我宁愿持不可知论，依靠这些猜想获得启发。
+
+\subsection{寻求算术二分法}\label{subsec:dichotomy}
+
+如表~\ref{par:table-0-1-7} 所示，曲线上有理点的潜在稠密性由几何决定。Lang 猜想刻画出一类高维簇，对它们而言，有理点猜想不是潜在稠密的。能否把这一点推广为像曲线情形那样的二分法？
+
+人们自然会想——Kodaira 维数本身是否足以决定点的潜在稠密性？或者，也许只要看是否存在到一般型的正维数簇的映射就够了？
+
+1.7.1.\quad 曲面上的有理点：下表是我从 L.~Caporaso 的一次讲座 \cite{Cap} 中抄来的，描述了关于曲面的已知情况。
+
+\begin{center}
+Caporaso 表：曲面上的有理点
+\end{center}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Kodaira 维数 & $X(k)$ 潜在稠密 & $X(k)$ 永不稠密 \\
+\hline\hline
+$\kappa = -\infty$ & $\mathbb{P}^2$ & $\mathbb{P}^1 \times C$ ($g(C) \ge 2$) \\
+\hline
+$\kappa = 0$ & $E \times E$，还有许多其他例子 & \textbf{尚无已知例子} \\
+\hline
+$\kappa = 1$ & 许多例子 & $E \times C$ ($g(C) \ge 2$) \\
+\hline
+$\kappa = 2$ & \textbf{尚无已知例子} & 许多例子 \\
+\hline
+\end{tabular}
+\end{center}
+
+最下面一行是 Lang 猜想的主题，而 $\kappa = 0$ 一行是猜想~\ref{conj:campana-kappa-0} 的主题。
+
+1.7.2.\quad 用 $\kappa(X)$ 做的二分法的失败：我们从中得到的第一个明确教训是，正如 Caporaso 在她的讲座中恰当地表述的那样，
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering 丢番图几何不受 Kodaira 维数支配。}}
+\end{center}
+
+在最上面一行我们清楚地看到这一点：在亏格 $\ge 2$ 的曲线上的直纹曲面上，由 Faltings 定理，有理点永远不可能稠密。所以它的行为与有理曲面非常不同。
+
+即使坚持只考虑非负 Kodaira 维数的簇，$\kappa = 1$ 一行也会给我们带来麻烦。
+
+\noindent\textbf{习题.}\quad 取 $\mathbb{P}^2$ 中由 $t$ 参数化的一支三次曲线的 Lefschetz 铅笔，并假设它有两条截面 $s_1, s_2$，它们的差在一般纤维上不是挠的。我们用 $s_1$ 作为原点。
+\begin{enumerate}[(1)]
+\item 证明全空间 $S$ 的对偶层是 $\mathcal{O}_S(-[F])$，其中 $F$ 是一条纤维。
+\item 证明相对对偶层是 $\mathcal{O}_S([F])$。作基变换 $t = s^3$，我们仍有两条截面，仍记为 $s_1, s_2$，使得它们的差不是挠的。我们把 $s_1$ 看作原点。证明新曲面 $X$ 的相对对偶层是 $\mathcal{O}_X(3[F])$，而它的对偶层是 $\mathcal{O}_X([F])$。推出所得曲面 $X$ 的 Kodaira 维数为 $1$。
+\item 对 $\mathbb{P}^1$ 上任何有理点 $p$，只要 $X \to \mathbb{P}^1$ 的截面 $s_2$ 在该点不是挠的，纤维就有稠密的有理点集。在特征 $0$ 时可以证明，这样的点的集合是稠密的。例如，由 Mazur 定理，有理挠点的阶至多为 $12$，因此它们位于 $s_2$ 与阶 $\le 12$ 的挠点轨迹的有限多个交点上。
+\item 推出 $X$ 有稠密的有理点集。
+\end{enumerate}
+
+1.7.3.\quad 用 Lang 映射做的二分法的失败：上面给出的例子仍然允许一种基于是否存在到一般型簇的非平凡映射的二分法。但下面的例子属于 $\kappa = 1$ 一行右列，表明这也不行。这个例子属于 Colliot-Th\'el\`ene、Skorobogatov 与 Swinnerton-Dyer \cite{ch14:CTSSD97}。
+
+\noindent\textbf{例.}\quad 设 $C$ 是一条带对合 $\phi : C \to C$ 的曲线，使得商是有理的。考虑一条带 $2$-挠点 $a$ 的椭圆曲线 $E$，以及 $\mathbb{Z}/2\mathbb{Z}$ 在 $Y = E \times C$ 上的无不动点作用
+\[
+(x, y) \mapsto (x + a, \phi(y)).
+\]
+设 $Y$ 关于该对合的商为 $X$，则 $L(X)$ 是平凡的，尽管 $X$ 上的有理点由 Chevalley--Weil 与 Faltings 知道不是潜在稠密的。
+
+在下一节，我们讨论一种猜想性的二分法进路——属于 F.~Campana——它有希望成立。
+
+\subsection{对数 Kodaira 维数与 Lang--Vojta 猜想}\label{subsec:log-kodaira}
+
+我们现在简要地把注意力转向开簇，沿用第~\ref{par:lesson-open}~段的教训。
+
+设 $\overline{X}$ 是光滑射影簇，$D$ 是既约正常交叉除子。我们可以考虑拟射影簇 $X = \overline{X} \setminus D$。
+
+$X$ 的\emph{对数 Kodaira 维数}定义为 Iitaka 维数 $\kappa(X) := \kappa(\overline{X}, K_{\overline{X}} + D)$。如果 $\kappa(X) = \dim X$，我们就说 $X$ 是\emph{对数一般型}的。
+
+容易证明，只要 $\overline{X}$ 光滑且 $D$ 是正常交叉除子，$\kappa(X)$ 就与完备化 $X \subset \overline{X}$ 无关。更多的不变性可以讨论，但会把我们带得太远。
+
+%% 完成：PDF pp342–355；§0–§1（引言、0.1–0.4、1.1–1.8 开头）；编号公式 0 个；行间公式 12 个；图 3 张（p345 整点示意图 tikz 重排 1 张，交换图 tikz-cd 2 张）；译注 2 则
+%% 新增术语：潜在稠密 potentially dense；绝对既约 absolutely reduced；典范除子类 canonical divisor class；对偶层 dualizing sheaf；拓扑 Euler 示性数 topological Euler characteristic；对数极点 logarithmic pole；S-整数 S-integers；整模型 integral model；固有性赋值判别法 valuative criterion for properness；有限平展态射 finite étale morphism；正则截面 regular section；恰当有理点 properly rational point；正则扩张 regular extension；常值截面 constant section；单直纹 uniruled；充分高且可除 sufficiently high and divisible；Iitaka 纤维化 Iitaka fibration；一般型 general type；极自由有理曲线 very free rational curve；法丛 normal bundle；平凡可加性 easy additivity；平凡次可加性 easy subadditivity；Kodaira 亏量 Kodaira defect；多重亏格 plurigenera；形变不变性 deformation invariance；非常一般纤维 very general fiber；上同调与基变换 cohomology and base change；相对对偶层 relative dualizing sheaf；半正性 semipositivity；MRC 纤维化 maximally rationally connected fibration；MRC 商 MRC quotient；Lang 映射 Lang map；Lang 簇 Lang variety；特殊子簇 special subvariety；Kobayashi 拟度量 Kobayashi pseudo-metric；有理点的一致性 uniformity of rational points；模空间 moduli space；算术二分法 arithmetic dichotomy；直纹曲面 ruled surface；双椭圆曲面 bielliptic surface；Enriques 曲面 Enriques surface；椭圆曲面 elliptic surface；对数 Kodaira 维数 logarithmic Kodaira dimension；对数一般型 logarithmic general type；正常交叉除子 normal crossings divisor；Lefschetz 铅笔 Lefschetz pencil；无不动点作用 fixed-point free action；对合 involution
+%% 修理工 2026-11-28：3 处重复标签改名（带 ch14: 前缀，引用同步改），印值不变；18 道习题仍为 exercise 环境（经 \setthmnum 拨号，印号正确，不动）。
+
+%% 拼装 2026-11-28（文献键去重）：本章与他章重名的 bibitem 键改名前缀 ch14:（如 GHS03→ch14:GHS03），本章内 cite 同步改指；显示标签与原书一致。
+
+% 第 14 章第 2 部分：Abramovich《数论学家的双有理几何》§2–§4 + 章末参考文献
+% 原书 PDF pp356–381（p381 为空白页）
+% 续接 p14a：p14a 终值 section=1、subsection=8（§1.8 中段止于“但会把我们带得太远。”），
+%   本 part 从 §1.8 中段续写，不重开 \subsection；p14a 已把定理计数器显示格式改为三段式
+%   （\theELEGANT@samecnt = 节.小节.序号），此处不再重复定义，每环境前用 \setthmnum{n-1} 拨号。
+%   p14a 编号公式 0 个，故 \setcounter{equation}{0}。引用键采用原书方括号标签，
+%   参考文献覆盖 p14a 正文引用的 26 个键与本 part 的全部引用键。
+%   p14a 的前向引用标签由本 part 提供：sec:campana-program、sec:mmp、sec:vojta-abc、
+%   conj:3-4-3、conj:3-4-4。
+\setcounter{section}{1}
+\setcounter{subsection}{8}
+\setcounter{equation}{0}
+
+% ---- §1 的尾巴（原书 p349 上半页）：Lang–Vojta 猜想 ----
+
+现在转到算术：设 $\mathcal{X}$ 为 $X$ 在 $\mathcal{O}_{k,S}$ 上的一个模型。我们可以考虑
+对任何有限扩张 $L/k$ 以及 $S$ 之上的位集的扩充 $S_L$ 的整点 $\mathcal{X}(\mathcal{O}_{L,S_L})$。
+
+Lang–Vojta 猜想如下：
+
+\setthmnum{0}
+\begin{conjecture}
+\label{conj:1.8.1}
+若 $X$ 是对数一般型的，则整点在 $X$ 上不是潜在稠密的，即对任何 $L, S_L$，
+$\mathcal{X}(\mathcal{O}_{L,S_L})$ 在 $X$ 中都不是 Zariski 稠密的。
+\end{conjecture}
+
+\noindent\textbf{1.8.2.}\quad 若 $X = \overline{X}$ 已是射影的，则 Lang–Vojta 猜想化归为 Lang 猜想：
+$X$ 就是一个一般型簇，$X$ 上的整点与有理点相同，而 Lang 猜想断言 $X(k)$ 在 $X$ 中不是
+Zariski 稠密的。
+
+\noindent\textbf{1.8.3.}\quad Lang–Vojta 猜想原来是 Vojta 的一个更精确、更精细的猜想的特例，
+后者将在后面的一节中讨论。
+
+\section{Campana 纲领}
+\label{sec:campana-program}
+
+对于本节，有一个重要的路标：
+
+\begin{center}
+\fbox{\parbox{0.62\textwidth}{\centering\large\textbf{此地正在施工\\危险！重型设备出入}}}
+\end{center}
+
+在网上快速搜索一下，就会发现排在前面的有不少网站嘲笑“此地正在施工”这个想法。
+显然这些人从未做过研究！
+
+\noindent\textbf{2.0.1.}\quad Campana 纲领是把代数簇分解成“碎片”的一种新方法，它建立在
+Iitaka 纲领之上，但是，通过使用簇上的一种特殊结构——我将称之为“Campana 星座”——它使我们
+能够得到更接近与算术性质相容的分类。事实上，还有一个更精细的底层结构，我称之为 Campana
+星座的“苍穹”，它可能是更基本的研究结构。我相信它确实对有理点有所说明。
+
+\noindent\textbf{2.0.2.}\quad “星座”一词受 Aluffi 的天体工作 \cite{Alu07} 启发，而后者又受
+Hironaka 启发。
+
+Campana 用的词是“orbifold”（轨形），类比于几何中用的轨形，但这个类比很早就破灭了。
+有人建议用“orbifold pair”（轨形对）来代替，但这仍然不能让我太满意。还有，“Campana pair”
+（Campana 对）这个词 Campana 本人也不习惯用，我们也不能把它缩短成“pair”（对），那是不够的。
+Campana 告诉我，如果“constellations”（星座）这个词流行起来，他会很乐意使用它。
+
+\subsection{一维 Campana 星座}
+\label{sec:ch14:2.1}
+
+\noindent\textbf{2.1.1.}\quad\textit{两个关键例子：椭圆曲面。}让我们再来考察 Caporaso
+的曲面表，集中在 $\kappa = 1$ 的情形。在 1.7.2 与 1.7.3 中我们有两个例子，比如说
+$S_1 \to \mathbb{P}^1$ 与 $S_2 \to \mathbb{P}^1$，是纤维化在 $\mathbb{P}^1$ 上的 Kodaira
+维数 $1$ 的椭圆曲面。但它们的算术行为非常不同。
+
+Campana 提出了这样的问题：底 $\mathbb{P}^1$ 上是否存在某种底层结构，使我们能从中推断出
+这种行为上的差异？
+
+关键在于 1.7.3 中的例子有 $2g+2$ 条二重纤维，位于除子 $D \subset \mathbb{P}^1$ 之上。
+这意味着椭圆曲面 $S_2 \to \mathbb{P}^1$ 可以提升为 $S_2 \to \mathcal{P}$，其中
+$\mathcal{P}$ 是 $\mathbb{P}^1$ 上的轨形结构 $\mathbb{P}^1(\sqrt{D})$，由取 $D$ 的平方根
+得到。沿着 Darmon 与 Granville 在 \cite{ch14:DG95} 中的想法，人们应该考虑 $\mathcal{P}$ 的典范
+除子类 $K_{\mathcal{P}}$，把它看作 $\mathbb{P}^1$ 上带
+有理系数的除子，即 $K_{\mathbb{P}^1} + (1 - 1/2)D$。一般地，当人们在除子 $D$ 之上有
+$m$ 重纤维时，人们想给 $D$ 取系数 $(1 - 1/m)$。
+
+Darmon 与 Granville 利用 Chevalley–Weil 与 Faltings 证明，这样的轨形 $\mathcal{P}$
+具有潜在稠密的整点集，当且仅当 Kodaira 维数 $\kappa(\mathcal{P}) = \kappa(\mathcal{P}, K_{\mathcal{P}}) < 1$。
+而 $S_2$ 上有理点的像就是 $\mathcal{P}$ 上的整点。这就完全解释了我们的例子：因为
+$\mathcal{P} = \mathbb{P}^1(\sqrt{D})$ 上的整点不是 Zariski 稠密的，而 $S_2$ 上的有理点
+映到 $\mathcal{P}$ 上的整点，所以 $S_2$ 上的有理点不是稠密的。
+
+\noindent\textbf{2.1.2.}\quad\textit{重数除子。}当我们有一条形如 $x^2y^3 = 0$ 的纤维，
+即有两个重数分别为 $2$ 与 $3$ 的分支时，我们应该宣布该结构是什么？这里 Campana 偏离了经典的
+轨形图像：纤维化所能提升到的最高的经典轨形，在这样的纤维之下没有任何新的结构，因为
+$\gcd(2,3) = 1$。Campana 作了一个关键的观察：如果转而把 $\min(2,3) = 2$ 作为结构的基础，
+就会产生丰富而有趣的分类理论。
+
+\setthmnum{2}
+\begin{definition}[Campana]
+\label{def:2.1.3}
+考虑占优态射 $f : X \to Y$，其中 $X, Y$ 光滑且 $\dim Y = 1$。定义 $Y$ 上带
+有理系数的除子 $\mathbf{\Delta}_f = \sum \delta_p p$ 如下：假设 $X$ 上的除子
+$f^*p$ 分解为 $f^*p = \sum m_i C_i$，其中 $C_i$ 是取既约结构的纤维的不同不可约分支。
+然后令
+\[
+\delta_p = 1 - \frac{1}{m_p}, \quad \text{其中} \quad m_p = \min_i m_i.
+\]
+\end{definition}
+
+\setthmnum{3}
+\begin{definition}[Campana]
+\label{def:2.1.4}
+(1) Campana 星座曲线 $(Y/\mathbf{\Delta})$ 是一个对，由曲线 $Y$ 以及带
+有理系数的除子 $\mathbf{\Delta} = \sum \delta_p p$ 组成，其中每个 $\delta_p$ 都形如
+$\delta_p = 1 - 1/m_p$，$m_p$ 为某个整数。
+
+(2) $f : X \to Y$ 的 Campana 星座基是由 $Y$ 与上面定义的除子 $\mathbf{\Delta}_f$
+组成的结构对，记作 $(Y/\mathbf{\Delta}_f)$。
+\end{definition}
+
+Campana 用的词是 orbifold（轨形），但正如我所论证的，轨形之间的类比恰恰在
+这个定义中就破灭了。
+
+所建议的术语“星座”在我们考虑高维的 $Y$ 时会得到更好的论证，并且承载更多的含义。
+
+Campana 的定义有意不区分来自 $x^2 = 0$ 型纤维的结构与来自 $x^2y^3 = 0$ 型纤维的结构。
+我们后面会看到一种办法，利用“苍穹”的概念在某种程度上恢复这种区别，Campana 星座就悬挂在
+苍穹之上。
+
+\setthmnum{4}
+\begin{definition}[Campana]
+\label{def:2.1.5}
+Campana 星座曲线 $(Y/\mathbf{\Delta})$ 的 Kodaira 维数定义为如下 Iitaka 维数：
+\[
+\kappa((Y/\mathbf{\Delta})) = \kappa(Y, K_Y + \mathbf{\Delta}).
+\]
+我们说 $(Y/\mathbf{\Delta})$ 是一般型的，若它的 Kodaira 维数为 $1$。我们说它是特殊的，
+若它不是一般型的。
+\end{definition}
+
+\setthmnum{5}
+\begin{exercise}
+\label{exe:2.1.6}
+对 $\mathbb{C}$ 上的特殊 Campana 星座曲线进行分类。详细讨论见 \cite{Cam05}。
+\end{exercise}
+
+\noindent\textbf{2.1.7.}\quad\textit{模型与整点。}现在回到算术。正如我们在第~\ref{par:lesson-open}~课中学到的，
+当处理一个带由除子给出的结构的簇时，我们需要谈论该结构的整模型上的整点。于是设
+$\mathcal{Y}$ 为 $Y$ 的一个整模型，在 $\mathcal{O}_{k,S}$ 上固有，记
+$\widetilde{\mathbf{\Delta}}$ 为 $\mathbf{\Delta}$ 的闭包。如前，我们假设
+$\mathbf{\Delta}$ 是 $Y$ 的整点之并，记为 $z_i$，为简单起见假设它们互不相交
+（通过扩大 $S$ 总能做到这一点）。结果表明，在我们的理论中有不止一种自然的概念需要考虑——
+软与紧。紧的概念将在讨论苍穹时引入。
+
+\begin{definition*}
+\label{def:soft-integral-curve}
+$Y$ 上一点 $k$-有理点 $x$，看作 $\mathcal{Y}$ 的整点，若对
+$\widetilde{\mathbf{\Delta}}$ 中的任一整点 $z$，以及 $\mathcal{O}_{k,S}$ 的任一
+非零素理想 $\wp$，使得约化重合，$x_{\wp} = z_{\wp}$，都有
+$\operatorname{mult}_{\wp}(x \cap z) \ge m_p$，则称 $x$ 为
+$(\mathcal{Y}/\widetilde{\mathbf{\Delta}})$ 上的软 $S$-整点。
+\end{definition*}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.52\textwidth]{fig14-1.png}
+\caption{软 $S$-整点的示意图：$\mathcal{Y}$ 上的点 $x$ 及其在 $\wp$ 处的约化
+$\bar{x}$，以及 $Y$ 上的点 $x$ 与 $z$。}
+\label{fig:soft-integral}
+\end{figure}
+
+这个定义的一个关键性质是：
+
+\setthmnum{7}
+\begin{proposition}
+\label{prop:2.1.8}
+假设 $f : X \to Y$ 延拓为一个好模型 $\tilde{f} : \mathcal{X} \to \mathcal{Y}$。
+则 $X$ 上有理点的像就是 $(\mathcal{Y}/\widetilde{\mathbf{\Delta}}_f)$ 上的软 $S$-整点。
+\end{proposition}
+
+于是 $X$ 上的有理点可以用 $Y$ 的模型上的整点来研究。这使得下面的猜想非常相关：
+
+\setthmnum{8}
+\begin{conjecture}[Campana]
+\label{conj:2.1.9}
+设 Campana 星座曲线 $(Y/\mathbf{\Delta})$ 是一般型的。则软 $S$-整点的集合在任何模型
+$\mathcal{Y}$ 上都不是 Zariski 稠密的。
+\end{conjecture}
+
+这个猜想不太可能直接从 Faltings 定理推出，下面的例子就暗示了这一点。
+
+\setthmnum{9}
+\begin{example}
+\label{ex:2.1.10}
+设 $n \ge 4$ 为整数。设 $Y \simeq \mathbb{P}^1$，$\mathbf{\Delta}$ 为支集在
+$0, 1$ 与 $\infty$ 处、重数都等于 $(n-1)/n$ 的除子。则 $(Y/\mathbf{\Delta})$ 是一般型的。
+
+把同一个对象用作 $\Spec \mathbb{Z}$ 上的模型，我们看到，$Y$ 上一点 $y$ 是
+$(Y/\mathbf{\Delta})$ 上的软整点，若在每个 $y$ 约化到 $0, 1$ 或 $\infty$ 的素数处，
+此次约化的重数至少为 $n$。
+
+考虑三个两两互素的整数 $a, b, c$，满足 $a^N + b^N = c^N$，则 $Y$ 上的点
+$(a^N : c^N)$ 只要 $N \ge n$ 就是软整点。
+
+由此可知，Campana 猜想~\ref{conj:2.1.9} 蕴含任何数域上的渐近 Fermat。
+\end{example}
+
+这个猜想似乎也不能直接从围绕 Wiles 证明 Fermat 的任何方法推出。正如我们将在最后一节中
+看到的，这个猜想确实可以从 $abc$ 猜想推出（$abc$ 猜想蕴含渐近 Fermat）。特别地，在函数域
+情形我们有如下定理。
+
+\setthmnum{10}
+\begin{theorem}[Campana]
+\label{thm:2.1.11}
+设 $B$ 为复代数曲线，$K$ 为其函数域，$S \subset B$ 为闭点的有限集。设
+$(Y/\mathbf{\Delta})$ 为定义在函数域 $K$ 上的一般型 Campana 星座曲线。则任何模型
+$\mathcal{Y} \to B$ 上的非常值软 $S$-整点的集合都不是 Zariski 稠密的。
+\end{theorem}
+
+\noindent\textbf{2.1.12.}\quad\textit{一些例子。}
+
+\noindent (1)\quad 考虑 $f : \mathbb{A}^2 \to \mathbb{A}^1$，由 $t = x^2$ 给出。
+星座基有 $\mathbf{\Delta} = 1/2\, (0)$，其中 $(0)$ 是 $\mathbb{A}^1$ 上的原点。
+$\mathcal{O}_Y(K + \mathbf{\Delta})$ 的截面由 $dt$ 生成，
+$\mathcal{O}_Y(2(K + \mathbf{\Delta}))$ 的截面由 $(dt)^2/t$ 生成，
+$\mathcal{O}_Y(3(K + \mathbf{\Delta}))$ 的截面由 $(dt)^3/t$ 生成。
+
+\noindent (2)\quad 同样的结构出现在 $f : \mathbb{A}^2 \to \mathbb{A}^1$（由 $t = x^2y^3$ 给出）
+与 $f : \mathbb{A}^2 \to \mathbb{A}^1$（由 $t = x^2y^2$ 给出）的情形。
+
+\noindent (3)\quad 对 $f : \mathbb{A}^2 \to \mathbb{A}^1$（由 $t = x^2y$ 给出），星座基是平凡的。
+
+\noindent (4)\quad 对 $f : \mathbb{A}^2 \to \mathbb{A}^1$（由 $t = x^3y^4$ 给出），我们得到
+$\mathbf{\Delta} = 2/3\, (0)$。同样，$\mathcal{O}_Y(2(K + \mathbf{\Delta}))$ 的截面由
+$(dt)^2/t$ 生成，但 $\mathcal{O}_Y(3(K + \mathbf{\Delta}))$ 的截面由 $(dt)^3/t^2$ 生成。
+
+\subsection{高维 Campana 星座}
+\label{sec:ch14:2.2}
+
+我们现在转向 $f : X \to Y$ 而 $Y$ 高维的类似情形。
+
+人们想定义一些对象，比如说 Campana 星座 $(Y/\mathbf{\Delta})$，类比于曲线的情形，
+它们在某种意义上应该帮助我们理解映到它们的素簇的几何与算术。
+
+理想情况下，这些对象应该构成一个范畴，延拓簇的范畴，至少带有一类有趣的态射。理想情况下，
+这些对象应该有好的微分形式概念，能够纳入双有理几何的标准理论，例如具有行为良好的
+Kodaira 维数。理想情况下，应该有 $(Y/\mathbf{\Delta})$ 上整点的概念，当素簇 $X$ 映到
+$(Y/\mathbf{\Delta})$ 时，它能说明 $X$ 的有理点。
+
+本节描述的理论，除了一些细节之外，都归功于 Campana，它依赖于除子数据。我们将描述一类
+对象，称为 Campana 星座，目前它只允许占优态射。这意味着我们对整点还没有满意的描述，
+因为整点是截面，而截面不是占优态射。苍穹理论旨在解决这个问题。
+
+不幸的是，$Y$ 上的点不再是除子。而 $Y$ 上的除子也不太足以描述余维数 $> 1$ 的行为。
+Campana 通过分别考虑 $Y$ 的所有双有理模型来解决这个问题。这使他定义了各种不变量，
+例如 Kodaira 维数，它们依赖于态射 $X \to Y$ 而不是结构 $(Y/\mathbf{\Delta})$ 本身。
+我更愿意用 Shokurov \cite{Sho03} 引入的 b-除子的概念把所有这些数据放在一起，这个概念
+基于 Zariski \cite{Zar44} 的想法。我也受到了 Aluffi 的 \cite{Alu07} 的启发。
+主要的优点是，所有不变量都将直接在 $(Y/\mathbf{\Delta})$ 的层面上定义。这个结构的缺点是，
+它在有限或组合的意义下不是显然可计算的。结果表明它是可计算的——这一点同样将用苍穹来处理。
+
+\setthmnum{0}
+\begin{definition}
+\label{def:2.2.1}
+设 $k$ 为域，$Y$ 为 $k$ 上的簇。函数域 $\mathcal{K} = \mathcal{K}(Y)$ 在 $k$ 上的秩 $1$
+离散赋值是一个满群同态 $\nu : \mathcal{K}^\times \to \mathbb{Z}$，把 $k^\times$ 映到 $0$，
+满足
+\[
+\nu(x + y) \ge \min(\nu(x), \nu(y))
+\]
+除非 $\nu(x) = \nu(y)$ 时取等号。我们定义 $\nu(0) = +\infty$。
+
+$\nu$ 的赋值环定义为
+\[
+R_\nu = \{x \in \mathcal{K} \mid \nu(x) \ge 0\}\text{。}
+\]
+记 $Y_\nu = \Spec R_\nu$，它的唯一闭点记为 $s_\nu$。
+
+秩 $1$ 离散赋值 $\nu$ 是除子的，若存在 $Y$ 的双有理模型 $Y'$ 与 $Y'$ 中的不可约除子
+$D' \subset Y'$，使得对所有非零 $x \in \mathcal{K}(Y) = \mathcal{K}(Y')$ 都有
+\[
+\nu(x) = \operatorname{mult}_{D'} x\text{。}
+\]
+在这种情形，我们说 $\nu$ 在 $Y'$ 中有除子中心 $D'$。
+\end{definition}
+
+\setthmnum{1}
+\begin{definition}
+\label{def:2.2.2}
+$Y$ 上的 b-除子 $\mathbf{\Delta}$ 是形如
+\[
+\mathbf{\Delta} = \sum_\nu c_\nu \cdot \nu
+\]
+的表达式，是 $\mathcal{K}(Y)$ 的除子赋值上带的有理系数的、可能无限的和，它满足如下有限性条件：
+\begin{itemize}
+\item 对每个双有理模型 $Y'$，只有有限多个 $\nu$，其除子中心在 $Y'$ 上且 $c_\nu \ne 0$。
+\end{itemize}
+若对每个 $\nu$ 存在正整数 $m_\nu$ 使得 $c_\nu = 1 - 1/m_\nu$，则称 b-除子是轨形型的。
+\end{definition}
+
+在继续之前，这里有一个除子的严格变换的类比：
+
+\setthmnum{2}
+\begin{definition}
+\label{def:2.2.3}
+设 $Y$ 为簇，$X$ 为既约概形，$f : X \to Y$ 为态射。考虑一般点为 $\eta$ 的整概形 $Y'$、
+占优态射 $Y' \to Y$，以及拉回 $X \times_Y Y' \to Y'$。$X \times_Y Y'$ 的主要部分
+$X \widetilde{\times_Y} Y'$ 是一般纤维 $X \times_Y \eta$ 在 $X \times_Y Y'$ 中的闭包。
+\end{definition}
+
+这里是态射 $X \to Y$ 的星座曲线之下除子的高维类比：
+
+\setthmnum{3}
+\begin{definition}
+\label{def:2.2.4}
+设 $Y$ 为簇，$X$ 为既约概形，$f : X \to Y$ 为态射，在 $X$ 的每个不可约分支上都是满射。
+对 $\mathcal{K}(Y)$ 上的每个除子赋值 $\nu$，考虑 $f' : X'_\nu \to Y_\nu$，其中
+$X'_\nu$ 是拉回 $X \times_Y Y_\nu$ 的主要部分的解奇点化。记
+$f'^* s_\nu = \sum m_i C_i$。定义
+\[
+\delta_\nu = 1 - \frac{1}{m_\nu}, \quad \text{其中} \quad m_\nu = \min_i m_i\text{。}
+\]
+与占优映射 $f : X \to Y$ 相伴的 $Y$ 上的 Campana b-除子定义为 b-除子
+\[
+\mathbf{\Delta}_f = \sum \delta_\nu \nu\text{。}
+\]
+\end{definition}
+
+\setthmnum{4}
+\begin{exercise}
+\label{exe:2.2.5}
+这个定义与解奇点化 $X'_\nu$ 的选取无关。
+\end{exercise}
+
+这使得 b-除子 $\mathbf{\Delta}_f$ 在 $X$ 与 $Y$ 上的 固有双有理变换之下不变。
+特别地，这个概念对占优有理映射 $f$ 也有意义。
+
+\setthmnum{5}
+\begin{definition}
+\label{def:2.2.6}
+(1) Campana 星座 $(Y/\mathbf{\Delta})$ 由簇 $Y$ 与 b-除子 $\mathbf{\Delta}$ 组成，
+使得在 $Y$ 上的 étale 拓扑中局部地存在 $f : X \to Y$ 满足 $\mathbf{\Delta} = \mathbf{\Delta}_f$。
+
+(2) 如上的态射 $X \to Y$ 的 Campana 星座基是 $(Y/\mathbf{\Delta}_f)$。
+
+(3) $Y$ 上的平凡星座由零 b-除子给出。
+
+(4) 对每个双有理模型 $Y'$，定义 $\mathbf{\Delta}$ 的 $Y'$-除子部分：
+\[
+\mathbf{\Delta}_{Y'} = \sum_{\nu \text{ 在 } Y' \text{ 上有除子支集}} \delta_\nu \nu\text{。}
+\]
+\end{definition}
+
+星座的定义让人感到有点不满意，因为它至少在局部上要求态射 $f$ 的存在。但利用苍穹的概念，
+特别是环面苍穹，我们将使这个结构更具组合性，使得 $f$ 的存在是自动的。
+
+\noindent\textbf{2.2.7.}\quad\textit{我为什么喜欢“星座”这个词：}把除子赋值 $\nu$ 看作
+$Y$ 上的一种“广义点”。取 $\delta_\nu > 0$ 就提示人们在该点处看一颗“星”。把 $Y$ 换成
+越来越高的模型 $Y'$，就类比于用越来越强的望远镜去看太空中越来越远的星。我脑海中的图景
+有点让人想起“星座”这个词的占星学含义，不是仅仅一组星，而是“婴儿”$X \to Y$ 出生时
+整个天空的排列。不过希望它在现实中有更好的基础。
+
+我们现在考虑态射。对星座而言，我们只处理占优态射。
+
+\setthmnum{7}
+\begin{definition}
+\label{def:2.2.8}
+(1) 设 $(X/\mathbf{\Delta}_X)$ 为 Campana 星座，$f : X \to Y$ 为固有占优态射。
+星座基 $(Y, \mathbf{\Delta}_{f, \mathbf{\Delta}_X})$ 定义如下：对 $Y$ 的每个除子赋值 $\nu$
+与 $X$ 的每个除子赋值 $\mu$，其中心 $D$ 控制 $\nu$ 的中心 $E$，令
+\[
+m_{\mu/\nu} = m_\mu \cdot \operatorname{mult}_D(f^* E)\text{。}
+\]
+定义
+\[
+m_\nu = \min_{\mu/\nu} m_{\mu/\nu} \quad \text{与} \quad \delta_\nu = 1 - \frac{1}{m_\nu}\text{。}
+\]
+然后如前令
+\[
+\mathbf{\Delta}_{f, \mathbf{\Delta}_X} = \sum_\nu \delta_\nu \nu\text{。}
+\]
+
+(2) 设 $(X/\mathbf{\Delta}_X)$ 与 $(Y/\mathbf{\Delta}_Y)$ 为 Campana 星座，
+$f : X \to Y$ 为占优态射。则称 $f$ 为星座态射，若对 $Y$ 上的每个除子赋值 $\nu$ 与任何
+$\mu/\nu$ 都有 $m_\nu \le m_{\mu/\nu}$，其中如上
+$m_{\mu/\nu} = m_\mu \cdot \operatorname{mult}_D(f^* E)$。当 $f$ 是固有的时，
+这就是说 $\mathbf{\Delta}_Y \le \mathbf{\Delta}_{f, \mathbf{\Delta}_X}$。
+\end{definition}
+
+现在来看微分形式：
+
+\setthmnum{8}
+\begin{definition}
+\label{def:2.2.9}
+$Y$ 上的有理 $m$-典范微分 $\omega$ 称为在 $(Y/\mathbf{\Delta})$ 上正则的，若对
+$\mathcal{K}(Y)$ 上的每个除子赋值 $\nu$，$\omega$ 在 $\nu$ 处的极重数满足
+\[
+(\omega)_{\infty,\nu} \le m\delta_\nu\text{。}
+\]
+换句话说，$\omega$ 是每个双有理模型 $Y'$ 上的
+$\mathcal{O}_{Y'}(m(K_{Y'} + \mathbf{\Delta}_{Y'}))$ 的截面。
+\end{definition}
+
+Kodaira 维数 $\kappa((Y/\mathbf{\Delta}))$ 用 $(Y/\mathbf{\Delta})$ 上正则 $m$-典范
+微分的环来定义。
+
+\setthmnum{9}
+\begin{exercise}
+\label{exe:2.2.10}
+这是双有理不变量：若 $Y$ 与 $Y'$ 都是固有的 且有相同的函数域，则
+$\kappa((Y/\mathbf{\Delta})) = \kappa((Y'/\mathbf{\Delta}))$。
+\end{exercise}
+
+\setthmnum{10}
+\begin{theorem}[Campana，\cite{ch14:Cam04} 第 1.3 节]
+\label{thm:2.2.11}
+存在双有理模型 $Y'$，其 $\mathbf{\Delta}_{Y'}$ 为正规交叉除子，使得
+\[
+\kappa((Y/\mathbf{\Delta})) = \kappa(Y', K_{Y'} + \mathbf{\Delta}_{Y'}),
+\]
+而且 $(Y/\mathbf{\Delta})$ 上正则多典范微分的代数与截面的代数
+$\bigoplus_{m\ge 0} H^0(Y', \mathcal{O}_{Y'}(m(K_{Y'} + \mathbf{\Delta}_{Y'})))$ 相符。
+\end{theorem}
+
+Campana 把这样的模型称为可容的。这是用 Bogomolov 层证明的，Bogomolov 层是一个重要的概念，
+对目前的讨论来说有点离题。苍穹的形式体系，特别是环面苍穹，使我们能对这个结果给出一个
+组合证明。
+
+我们注意到，这个定理意味着 \cite{ch14:BCHM06} 的新的、开创性的有限生成定理适用，
+所以 $(Y/\mathbf{\Delta})$ 上正则多典范微分的代数是有限生成的。
+
+不难看出，位于可容模型之上的任何双有理模型也是可容的。
+
+\setthmnum{11}
+\begin{definition}
+\label{def:2.2.12}
+Campana 星座 $(Y/\mathbf{\Delta})$ 称为一般型的，若 $\kappa((Y/\mathbf{\Delta})) = \dim Y$。
+
+Campana 星座 $(X/\mathbf{\Delta})$ 称为特殊的，若不存在占优态射
+$(X/\mathbf{\Delta}) \to (Y/\mathbf{\Delta}')$，其中 $(Y/\mathbf{\Delta}')$ 是一般型的。
+\end{definition}
+
+\setthmnum{12}
+\begin{definition}
+\label{def:2.2.13}
+设 $f : X \to Y$ 为簇的占优态射，$(X/\mathbf{\Delta})$ 为 Campana 星座，
+$\mathbf{\Delta} = \sum \delta_\nu \nu$。$f : (X/\mathbf{\Delta}) \to Y$ 的一般纤维是
+Campana 星座 $(X_\eta, \mathbf{\Delta}_\eta)$，其中 $X_\eta$ 是 $f : X \to Y$ 的一般纤维，
+而
+\[
+\mathbf{\Delta}_\eta = \sum_{\nu|_{f^*\mathcal{K}(Y)^\times} = 0} \delta_\nu \nu,
+\]
+即 b-除子 $\mathbf{\Delta}$ 中支集在一般纤维上的部分。
+\end{definition}
+
+\setthmnum{13}
+\begin{definition}
+\label{def:2.2.14}
+(1) 给定 Campana 星座 $(X/\mathbf{\Delta}_X)$，占优态射 $f : X \to Y$ 是特殊的，
+若它的一般纤维是特殊的。
+
+(1') 特别地，把 $X$ 看作带平凡星座，占优态射 $f : X \to Y$ 是特殊的，若它的一般纤维
+作为带平凡星座的簇是特殊的。
+
+(2) 给定 Campana 星座 $(X/\mathbf{\Delta}_X)$，固有占优态射 $f : X \to Y$ 称为
+有一般型基，若 $(Y/\mathbf{\Delta}_{f, \mathbf{\Delta}_X})$ 是一般型的。
+
+(2') 特别地，把 $X$ 看作带平凡星座，固有占优态射 $f : X \to Y$ 称为有一般型基，
+若 $(Y/\mathbf{\Delta}_f)$ 是一般型的。
+\end{definition}
+
+这里是 Campana 的主要分类定理：
+
+\setthmnum{14}
+\begin{theorem}[Campana]
+\label{thm:2.2.15}
+设 $(X/\mathbf{\Delta}_X)$ 为射影簇 $X$ 上的 Campana 星座。存在占优有理映射
+$c : X \dashrightarrow C(X)$，在双有理等价的意义下唯一，使得
+
+\noindent (1)\quad 映射 $c$ 有特殊的一般纤维，并且
+
+\noindent (2)\quad Campana 星座基 $(C(X)/\mathbf{\Delta}_{c, \mathbf{\Delta}_X})$ 是一般型的。
+\end{theorem}
+
+这个映射对 (1) 是终的，对 (2) 是始的。
+
+这就是 $(X/\mathbf{\Delta}_X)$ 的 Campana 核映射，星座
+$(C(X)/\mathbf{\Delta}_{c, \mathbf{\Delta}_X})$ 是 $(X/\mathbf{\Delta}_X)$ 的核。
+关键的情形是 $X$ 带有平凡星座，此时 $c : X \dashrightarrow (C(X)/\mathbf{\Delta}_c)$
+是 $X$ 的 Campana 核映射，而 $(C(X)/\mathbf{\Delta}_c)$ 是 $X$ 的核。
+
+\noindent\textbf{2.2.16.}\quad\textit{更多星座基的例子。}下面是我觉得值得记住的一些例子。
+关于星座基的所述规则将在 2.2.17 中解释。
+
+\noindent (1)\quad 考虑 $f : \mathbb{A}^2 \to \mathbb{A}^2$，由 $s = x^2; t = y$ 给出。
+我们想描述星座基。显然在 $Y = \mathbb{A}^2$ 上，除子 $\mathbf{\Delta}_Y = 1/2\, (s = 0)$。
+但对于 $Y$ 的某个吹胀上的除子，重数应该是多少？
+
+关键在于 $X \to Y$ 是环面的，而 $\mathbf{\Delta}$ 可以用环面几何来描述。事实上，
+除子赋值 $\nu$ 处的重数恰好由 $\nu(s)$ 的值决定，规则很简单：若 $\nu(s)$ 是偶数，
+则有 $m_\nu = 1$ 从而 $\delta_\nu = 0$，否则 $m_\nu = 2$ 且 $\delta_\nu = 1/2$。
+正则多典范微分由 $(ds \wedge dt)^2/s$ 生成。
+
+\noindent (2)\quad 现在考虑 $f : \mathbb{A}^2 \to \mathbb{A}^2$，由 $s = x^2; t = y^2$ 给出。
+这次的规则是：$m_\nu = 1$ 且 $\delta_\nu = 0$，当且仅当 $\nu(s)$ 与 $\nu(t)$ 都是偶数，
+否则 $m_\nu = 2$ 且 $\delta_\nu = 1/2$。正则多典范微分由 $(ds \wedge dt)^2/st$ 生成。
+
+\noindent (3)\quad $f : \mathbb{A}^2 \sqcup \mathbb{A}^2 \to \mathbb{A}^2$，由 $s = x_1^2; t = y_1$
+与 $s = x_2; t = y_2^2$ 给出。这次的规则是：$m_\nu = 1$ 且 $\delta_\nu = 0$，当且仅当
+$\nu(s)$ 或 $\nu(t)$ 是偶数，否则 $m_\nu = 2$ 且 $\delta_\nu = 1/2$。正则多典范微分由
+$ds \wedge dt$ 生成。
+
+\noindent (4)\quad $f : X \to \mathbb{A}^2$，由奇异覆盖 $\Spec \mathbb{C}[s, t, \sqrt{st}]$ 给出。
+规则是：$m_\nu = 1$ 且 $\delta_\nu = 0$，当且仅当 $\nu(s) + \nu(t)$ 是偶数，否则
+$m_\nu = 2$ 且 $\delta_\nu = 1/2$。正则多典范微分由 $(ds \wedge dt)^2/st$ 生成。
+
+\noindent (5)\quad $f : \mathbb{A}^3 \to \mathbb{A}^2$，由 $s = x^2y^3; t = z$ 给出。
+规则是：$m_\nu = 1$ 且 $\delta_\nu = 0$，当且仅当 $\nu(s) = 0$ 或 $\nu(s) \ge 2$，
+否则 $m_\nu = 2$ 且 $\delta_\nu = 1/2$。正则多典范微分由 $(ds \wedge dt)^2/s$ 生成。
+
+\noindent\textbf{2.2.17.}\quad\textit{规则从何而来？}当我们有仿射环面簇的环面映射时，
+我们有锥的映射 $f_\sigma : \sigma_X \to \sigma_Y$。在这些锥里面我们有格 $N_X$ 与 $N_Y$——
+我只考虑格中位于闭锥里的部分，所以它只是一个幺半群，不是群。映射 $f_\sigma$ 把 $N_X$ 映到
+$N_Y$ 的一个子幺半群 $\Gamma \subset N_Y$ 中。$Y$ 的每个秩 $1$ 离散赋值 $\nu$ 都有一个
+对应的点 $n_\nu \in N_Y$，由 $\nu$ 在 $Y$ 的单项式上的值算出：在 $\mathbb{A}^2$ 的情形，
+这个点就是 $(\nu(s), \nu(t))$。规则是：$m_\nu$ 是使得
+\[
+m_\nu \cdot n_\nu \in \Gamma
+\]
+的最小正整数。
+
+这些环面例子构成了后面定义苍穹的基础。
+
+\noindent\textbf{2.2.18.}\quad\textit{有理点与整点问题。}Campana 作了如下大胆的猜想：
+
+\setthmnum{18}
+\begin{conjecture}[Campana]
+\label{conj:2.2.19}
+设 $X/k$ 为数域上的簇。则有理点在 $X$ 上潜在稠密，当且仅当 $X$ 是特殊的，即当且仅当
+$X$ 的核是一个点。
+\end{conjecture}
+
+寻求 Campana 星座上整点的一个好的定义，并把上面猜想的非特殊情形翻译成关于一般型
+Campana 星座上整点的猜想，是很自然的。
+
+下面的定义覆盖了部分内容。它看起来很自然，但并不令人满意，因为它相当受限。也不清楚
+这些点在态射下如何表现。用苍穹我们能走得更远一点。
+
+\setthmnum{19}
+\begin{definition}
+\label{def:2.2.20}
+设 $(Y/\mathbf{\Delta})$ 为数域 $k$ 上的 Campana 星座，并假设它如定理~\ref{thm:2.2.11}
+及其中讨论那样是可容的。如常记 $\mathbf{\Delta}_Y = \sum (1 - 1/m_i)\mathbf{\Delta}_i$
+为 $\mathbf{\Delta}$ 中在 $Y$ 上有除子支集的部分。假设给定 $(Y, \mathbf{\Delta}_Y)$ 在
+$\mathcal{O}_{k,S}$ 上的模型 $(\mathcal{Y}, \widetilde{\mathbf{\Delta}}_Y)$，使得
+$\mathcal{Y}$ 光滑而 $\widetilde{\mathbf{\Delta}}_Y$ 为水平正规交叉除子。记
+$Y_0 = Y \setminus \mathbf{\Delta}_Y$。
+
+考虑 $y \in Y_0(K)$。我们说 $y$ 是 $(Y/\mathbf{\Delta})$ 上的软 $S$-整点，若对
+$y$ 的 Zariski 闭包 $\bar{y}$ 约化到 $\widetilde{\mathbf{\Delta}}$ 的任一素理想 $\wp$，
+都有
+\[
+\sum_i \frac{1}{m_i} \operatorname{mult}_{\wp} \widetilde{\mathbf{\Delta}}_i \cdot \bar{y} \ge 1\text{。}
+\]
+\end{definition}
+
+\subsection{Bogomolov 与 Campana：关于他们哲学的一些注记}
+\label{sec:ch14:2.3}
+
+让我们退一步，重新考虑我们正在做的事情。毕竟，我们试图从簇 $X$ 所容许的到其他簇的
+占优态射 $X \to Y$ 的数据中了解关于 $X$ 的几何的某些事情。而不知怎的，这样一个映射的
+影响不仅编码在 $Y$ 的几何中，也编码在某种额外的结构中。
+
+Campana 的进路是引入一类新的对象，我称之为 Campana 星座。对任何占优映射
+$f : X \to Y$，这个映射在目标 $Y$ 上留下一个不可磨灭的印记，即一个星座，
+而你通过研究它所映到的星座来了解 $X$。
+
+还有一种进路，它在技术上密切相关，但在哲学上截然对立，归功于 Bogomolov。Bogomolov
+认为，既然我们的研究对象是 $X$，我们就需要寻找不可磨灭的印记 $f : X \to Y$ 在 $X$
+自身上留下的东西。Bogomolov 提议使用所谓的 Bogomolov 层。设 $d = \dim Y$，考虑
+$f^*\omega_Y^m$ 在 $\Sym^m \Omega_X^d$ 中的饱和像 $\mathcal{F}_m$。这些构成
+$\bigoplus_{m\ge 0} \mathcal{F}_m$ 这一代数层，若截面的代数具有维数 $\bar{d} + 1$，
+则称它为一般型的。Bogomolov 认为，这样的层应该在 $X$ 的算术与几何性质中起重要作用。
+
+即使人们更喜欢 Bogomolov 的进路，我认为 Campana 的定理~\ref{thm:2.2.15} 的成就是
+非凡的，不容忽视。例如，预印本 \cite{Lu02} 似乎试图发展一种完全基于 Bogomolov 层的理论，
+但作者忍不住转向了诸如定理~\ref{thm:2.2.15} 这样的陈述。
+
+所以让我们仔细看看我们用 Campana 的进路一直在做的事情。
+
+本质上，我们试图捕捉的是 $Y$ 上的一种结构，它度量占优映射 $X \to Y$ 的某种等价类。
+在某种意义上，该结构应该度量映射 $X \to Y$ 在多大程度上有截面，也许是局部的，
+在固有双有理映射的意义下，或者也许是在离散赋值环的适当选取之下。它应该满足一些
+合理的性质：
+
+\begin{itemize}
+\item 它应该在 $Y$ 上是局部的。
+\item 它应该在 $X$ 的修改之下不变。
+\item 它应该在 $Y$ 的双有理修改之下表现良好。
+\item 应该有这类结构之间的态射的好概念，至少在占优映射的层面上。
+\end{itemize}
+
+到目前为止，我们的星座概念满足上述所有性质。我们用除子赋值来定义星座，除子赋值存在于
+$Y$ 的函数域上，并且在双有理映射之下自动表现良好。事实上，我修改了 Campana 原来的定义，
+后者依赖于除子 $\mathbf{\Delta}_Y$，而我引入 $\mathbf{\Delta}$ 恰恰是为了这个目的。
+人们似乎在可计算性方面有所损失，不过如果人们能刻画并找到可容模型，损失也不大。
+这个定义正是为了保证：若 $S$ 是带代数闭剩余域的完备离散赋值环的谱，且 $S \to Y$ 是
+占优的，则映射提升为 $S \to (Y/\mathbf{\Delta})$，当且仅当它提升为 $S \to X$。
+
+但请考虑如下合乎需要的性质，它们尚未实现：
+
+\begin{itemize}
+\item 该结构应该在 $X$ 上的光滑映射之下不变。
+\item 在某种意义上，它应该能从 $X$ 的一个开覆盖中恢复。
+\item 它应该是可计算的。
+\item 应该有态射的概念，足以处理非占优映射与整点。
+\end{itemize}
+
+看来 Campana 星座非常适合双有理分类的目的。但它们似乎还缺少一些微妙的信息，
+而这些信息是实现最后这些性质所必需的，例如非占优态射与整点的好的定义——至少我就没能
+直接在星座上以令人满意的方式做到这一点。出于这些目的，我提出苍穹的概念。在这一点上，
+我在情有可原的情况下能够实现这些合乎需要的性质，这至少使人们能够提出有意义的问题。
+很有可能最后会发现一个更简单的形式体系，苍穹的整个概念将变得多余。
+
+\subsection{支撑星座与整点的苍穹}
+\label{sec:ch14:2.4}
+
+本节的材料非常不完整，因为许多细节缺失，许多问题尚未回答。
+
+\noindent\textbf{2.4.1.}\quad\textit{苍穹：赋值定义。}让我首先以一种似乎比星座更复杂的方式
+定义苍穹的概念，在这种方式下，还不清楚是否实现了任何额外的合乎需要的性质。
+
+底层结构仍然是附属于 $Y$ 的每个除子赋值 $\nu$ 的一个数据。这个数据是子集
+$\mathbf{\Gamma}_\nu \subset \mathbb{N}$，对每个单独的 $\mathbf{\Gamma}_\nu$ 的
+唯一要求是
+\begin{itemize}
+\item $\mathbf{\Gamma}_\nu$ 是 $\mathbb{N}$ 的有限多个非零加法子幺半群之并。
+\end{itemize}
+而若 $\mathbf{\Gamma}_\nu = \mathbb{N}$，则认为该结构是平凡的。
+
+还有一个额外的要求，即这应该如下所述局部地来自一个映射 $X \to Y$。
+
+\setthmnum{1}
+\begin{definition}
+\label{def:2.4.2}
+设 $Y$ 为簇，$X$ 为既约概形，$f : X \to Y$ 为态射，在 $X$ 的每个不可约分支上都是满射。
+对 $\mathcal{K}(Y)$ 上的每个除子赋值 $\nu$，考虑 $f' : X'_\nu \to Y_\nu$，其中
+$X'_\nu$ 是拉回 $X \times_Y Y_\nu$ 的主要部分的正规交叉解奇点化。记 $F_\nu$ 为
+$X'_\nu$ 在 $s_\nu$ 之上的纤维。
+
+对 $F_\nu$ 中的每一点 $x$，假设通过 $x$ 的 $F_\nu$ 的分支的重数为
+$m_1, \dots, m_k$，生成子幺半群
+\[
+\mathbf{\Gamma}_\nu^x := \langle m_1, \dots, m_k \rangle \subset \mathbb{N}\text{。}
+\]
+定义
+\[
+\mathbf{\Gamma}_\nu = \bigcup_{x \in F_\nu} \mathbf{\Gamma}_\nu^x\text{。}
+\]
+\end{definition}
+
+\setthmnum{2}
+\begin{definition}
+\label{def:2.4.3}
+$Y$ 上的苍穹 $\mathbf{\Gamma}$ 是一个赋值 $\nu \mapsto \mathbf{\Gamma}_\nu \subset \mathbb{N}$，
+它在 $Y$ 的 étale 拓扑中局部地如上来自一个态射 $X \to Y$。
+\end{definition}
+
+这个要求局部描述的条件看起来无害，实际上对苍穹的性质至关重要。
+
+一个苍穹支撑唯一的星座：
+
+\setthmnum{3}
+\begin{definition}
+\label{def:2.4.4}
+设 $\mathbf{\Gamma}$ 为苍穹。除子赋值 $\nu$ 的重数定义为
+$m_\nu = \min(\mathbf{\Gamma}_\nu \setminus \{0\})$。由 $\mathbf{\Gamma}$ 悬挂的
+星座是
+\[
+\mathbf{\Delta}_{\mathbf{\Gamma}} = \sum \left(1 - \frac{1}{m_\nu}\right) \nu\text{。}
+\]
+\end{definition}
+
+\noindent\textbf{2.4.5.}\quad 注意，根据上面的定义，每个苍穹支撑唯一的星座，尽管一个星座
+可以由不止一个苍穹支撑。取决于人们的背景，这可能与人们文化中的原始宇宙学相符或不符。
+这样想：如前所述，“星座”一词指的是整个“天空”，通过越来越强的望远镜 $Y'$ 看到。
+“苍穹”一词指的是支撑天空的一个笼罩的固体结构，但不管它多么坚固，它完全是想象的，
+而且肯定不是唯一的。
+
+\noindent\textbf{2.4.6.}\quad\textit{环面形式体系。}我想让读者相信，我堆在星座之上的这个
+额外的结构实际上使事情变得更好。为此，我需要讨论环面的观点。
+
+事实上，使用的正确基础似乎是对数结构，而不是环面几何。很长时间以来我坚持使用环面几何，
+因为 \cite{Bou15} 这本书还没有写出来。随着 \cite{Ogu} 与 \cite{GR09} 逐渐问世，
+我的借口越来越少了，但我会把翻译工作留给未来。
+
+\setthmnum{6}
+\begin{definition}[{\cite{KKMSD73}, \cite{Kat94}, \cite{AK00}}]
+\label{def:2.4.7}
+(1) 环面嵌入 $U \subset X$ 是簇 $X$ 与稠密开集 $U$ 的数据，其补集为 Weil 除子
+$D = X \setminus U$，使得在 étale 拓扑、解析拓扑或形式意义下局部地，在每一点附近，
+$U \subset X$ 与（$T \subset V$ 中一点的邻域）同构，其中 $T$ 为环面，$V$ 为环面簇。
+（有时用除子来指称环面结构很方便：$(X, D)$。）
+
+(2) 设 $U_X \subset X$ 与 $U_Y \subset Y$ 为环面嵌入，则占优态射 $f : X \to Y$ 称为
+环面的，若在 $X$ 的每一点附近 étale 局部地，存在 $X$ 在 $x$ 附近的环面图与 $Y$ 在
+$f(x)$ 附近的环面图，使得在这些图上 $f$ 成为环面簇的环面等变态射。
+\end{definition}
+
+\noindent\textbf{2.4.8.}\quad\textit{锥复形。}回想一下，对环面嵌入 $U \subset X$，
+我们可以附上一个整多面体锥复形 $\Sigma_X$，它由严格凸锥组成，沿着面彼此粘合，
+而在每个锥 $\sigma$ 中有一个有限生成、无单位的整饱和幺半群 $N_\sigma \subset \sigma$，
+作为实锥生成 $\sigma$。
+
+注意，我在这里偏离了通常的术语，取 $N_\sigma$ 为格中位于锥里的部分，而不是相应的群。
+还要注意，在 \cite{KKMSD73}、\cite{Kat94} 中使用的是与 $N_\sigma$ 对偶的幺半群
+$M_\sigma$。虽然从对数结构的观点看，使用 $M_\sigma$ 是自然的，但关于苍穹的所有活动都
+发生在它的对偶 $N_\sigma$ 上，所以我改用后者。
+
+\noindent\textbf{2.4.9.}\quad\textit{赋值环与锥复形。}复形 $\Sigma_X$ 可以用环面图拼合起来，
+其中的图景是熟知的：对环面簇 $V$，锥对应于环面仿射开集 $V_\sigma$，而格 $N_\sigma$ 是
+相应的环面中在 $V_\sigma$ 中有极限点的单参数子群的幺半群；它与有效环面 Cartier 除子的
+格 $M_\sigma$ 对偶，而 $M_\sigma$ 是正则单项式的格 $\widetilde{M}_\sigma$ 模去单位
+单项式的商。
+
+对我们的目的来说，回忆 \cite{KKMSD73} 中用赋值给出的环面锥的刻画很方便：设 $R$ 为带
+赋值 $\nu$、特殊点 $s_R$ 与一般点 $\eta_R$ 的离散赋值环；设 $\phi : \Spec R \to X$ 为
+态射，使得 $\phi(\eta_R) \subset U$ 且 $\phi(s_R)$ 位于有图 $V = \Spec k[\widetilde{M}_\sigma]$
+的层中。人们按如下规则把 $\phi$ 与 $N_\sigma$ 中的点 $n_\phi$ 联系起来：
+\[
+n(m) = \nu(\phi^* m), \quad \forall m \in M\text{。}
+\]
+若 $R = R_\nu$ 是 $Y$ 的赋值环，我将把这个点称为 $n_\nu$。人们确实可以给出一个连贯的
+图景，包括 $\phi(\eta_R) \not\subset U$ 的情形，但我在这里不讨论它，留待以后在需要时处理。
+（不过它对给出范畴的完整图景与算术结构的完整图景是很重要的。）
+
+\noindent\textbf{2.4.10.}\quad\textit{函子性。}给定环面嵌入 $U_X \subset X$ 与 $U_Y \subset Y$
+以及把 $U_X$ 映入 $U_Y$ 的态射 $f : X \to Y$（不一定是环面的），上面的描述函子地联系了
+一个多面体态射 $f_\Sigma : \Sigma_X \to \Sigma_Y$，它是整的，即只要 $f_\Sigma(\sigma) \subset \tau$
+就有 $f_\Sigma(N_\sigma) \subset N_\tau$。
+
+\noindent\textbf{2.4.11.}\quad\textit{态射的环面化。}虽然大多数态射不是环面的，但我们有如下结果：
+
+\begin{theorem*}[Abramovich--Karu]
+\label{thm:abramovich-karu}
+设 $f : X \to Y$ 为簇的占优态射。则存在修改 $X' \to X$ 与 $Y' \to Y$ 以及环面结构
+$U_{X'} \subset X'$、$U_{Y'} \subset Y'$，使得所得的有理映射 $f' : X' \to Y'$ 为环面态射：
+\[
+\begin{tikzcd}
+U_{X'} \arrow[r, hook] \arrow[d] & X' \arrow[r] \arrow[d, "f'"'] & X \arrow[d, "f"] \\
+U_{Y'} \arrow[r, hook] & Y' \arrow[r] & Y
+\end{tikzcd}
+\]
+此外，$f'$ 可以选为平坦的。
+\end{theorem*}
+
+我们现在定义环面苍穹，并给出一般苍穹的另一种定义：
+
+\setthmnum{11}
+\begin{definition}
+\label{def:2.4.12}
+环面嵌入 $U \subset X$（其复形为 $\Sigma$）上的环面苍穹是有限族
+$\mathbf{\Gamma} = \{\mathbf{\Gamma}_\sigma^i \subset N_\sigma\}$，其中
+\begin{itemize}
+\item 每个 $\mathbf{\Gamma}_\sigma^i \subset N_\sigma$ 是有限生成子幺半群，不一定饱和，
+\item 每个 $\mathbf{\Gamma}_\sigma^i$ 作为锥生成相应的 $\sigma$，
+\item 该族在取面的限制之下封闭，即对每个 $\mathbf{\Gamma}_\sigma^i$ 与每个
+$\tau \prec \sigma$，存在 $j$ 使得 $\mathbf{\Gamma}_\sigma^i \cap \tau = \mathbf{\Gamma}_\tau^j$，并且
+\item 它是无冗余的，即对不同的 $i, j$ 有 $\mathbf{\Gamma}_\sigma^i \not\subset \mathbf{\Gamma}_\sigma^j$。
+\end{itemize}
+\end{definition}
+
+从环面嵌入 $U_X \subset X$ 上的环面苍穹 $\mathbf{\Gamma}_X$ 到 $U_Y \subset Y$ 上的
+$\mathbf{\Gamma}_Y$ 的态射是态射 $f : X \to Y$，满足 $f(U_X) \subset U_Y$，使得对
+$\Sigma_X$ 中的每个 $\sigma$ 与每个 $i$，若 $f_\Sigma(\sigma) \subset \tau$，
+则对某个 $j$ 有 $f_\Sigma(\mathbf{\Gamma}_\sigma^i) \subset \mathbf{\Gamma}_\tau^j$。
+
+我们说环面苍穹 $\mathbf{\Gamma}_X$ 由 $f : X \to Y$ 从 $\mathbf{\Gamma}_Y$ 诱导，
+若对 $\Sigma_X$ 中的每个 $\sigma$ 与 $\Sigma_Y$ 中的每个 $\tau$，只要
+$f_\Sigma(\sigma) \subset \tau$，就有
+$\mathbf{\Gamma}_\sigma^i = f_\Sigma^{-1}\mathbf{\Gamma}_\tau^j \cap N_\sigma$。
+
+给定固有双有理等价 $\phi : X_1 \dashrightarrow X_2$，则两个环面苍穹
+$\mathbf{\Gamma}_{X_1}$ 与 $\mathbf{\Gamma}_{X_2}$ 称为等价的，若存在环面嵌入
+$U_3 \subset X_3$ 与交换图
+\[
+\begin{tikzcd}
+& X_3 \arrow[dl, "f_1"'] \arrow[dr, "f_2"] & \\
+X_1 \arrow[rr, dashed, "\phi"'] & & X_2
+\end{tikzcd}
+\]
+其中 $f_i$ 是把 $U_3$ 映到 $U_i$ 的修改，使得 $X_3$ 上由 $f_i$ 从
+$\mathbf{\Gamma}_{X_i}$ 诱导的两个环面苍穹相同。
+
+任意 $X$ 上的苍穹与由修改 $X' \to X$（带环面嵌入 $U' \subset X'$ 与 $\Sigma_{X'}$ 上的
+环面苍穹 $\mathbf{\Gamma}$）表示的等价类是一回事。苍穹之间的态射是簇的态射，它在某个
+环面模型上成为环面苍穹之间的态射。
+
+平凡苍穹由对 $\Sigma$ 中所有 $\sigma$ 取 $\mathbf{\Gamma}_\sigma = N_\sigma$ 来定义。
+
+对下面的讨论，人们事实上可以用 $\mathbf{\Gamma}_\sigma^i$ 的并来代替 $\mathbf{\Gamma}$，
+但我不相信这样做会使事情更好。
+
+\setthmnum{12}
+\begin{definition}
+\label{def:2.4.13}
+(1) 设 $f : X \to Y$ 为环面嵌入的平坦环面态射。$X \to Y$ 相伴的基苍穹
+$\mathbf{\Gamma}_f$ 由像 $\mathbf{\Gamma}_\sigma^\tau = f_\Sigma(N_\tau)$ 定义，
+其中 $\tau \in \Sigma_X$ 取遍 $\Sigma_Y$ 中的 $\sigma$ 之上的每个锥。我们取极大元的
+子族，使这个族无冗余。
+
+(2) 设 $f : X \to Y$ 为簇的占优态射。$f$ 的基苍穹由任何 $\mathbf{\Gamma}_{f'}$ 表示，
+其中 $f' : X' \to Y'$ 是 $f$ 的平坦环面双有理模型。
+
+(3) 若 $X$ 可约，分解为 $X = \cup X_i$，但对所有 $i$，$f : X_i \to Y$ 都是占优的，
+我们用所有与 $X_i \to Y$ 相伴的苍穹之并的（极大元）定义基苍穹。
+\end{definition}
+
+\noindent\textbf{2.4.14.}\quad\textit{定义的等价性。}给定新定义中的苍穹、给定环面模型与给定
+除子赋值 $\nu$，我们有相应的点 $n_\nu \in N_\sigma$。我们定义
+\[
+\mathbf{\Gamma}_\nu = \{k \in \mathbb{N} \mid k n_\nu \in \mathbf{\Gamma}_\sigma^i \text{ 对某个 } i\}\text{。}
+\]
+这就给出了赋值定义中的苍穹。
+
+反过来，赋值定义中的苍穹有有限多个 étale 图 $Y_i \to Y$，苍穹在这些图上来自
+$X_i \to Y_i$。人们可以在某个环面结构 $U \subset Y$ 之上同时把每个 $X_i \to Y_i$
+环面化，并取与 $\sqcup X_i \to Y$ 相伴的基环面苍穹。这就给出了 $Y$ 上“新”意义下的苍穹。
+
+人们可以证明这两个步骤互为逆。同样，我把它留给以后的处理。
+
+这特别表明，任何苍穹都支撑唯一的星座，从而使我们能够接触星座的微分不变量。
+
+\noindent\textbf{2.4.15.}\quad\textit{例子重访。}我们现在可以重访一维与高维情形下基星座的
+例子，并用苍穹的语言重新表述它们。这时就变得很明显，我们用来计算星座的规则不过是
+苍穹的组合数据！
+
+\noindent (1)\quad $f : \mathbb{A}^2 \to \mathbb{A}^1$，由 $t = x^2$ 给出：
+$\tau = \mathbb{R}_{\ge 0}$；$N_\tau = \mathbb{N}$；$\mathbf{\Gamma} = \{2\mathbb{N}\}$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{fig14-2.png}
+\caption{2.4.15(1) 的苍穹图：$t = x^2$ 的情形。}
+\label{fig:2.4.15-1}
+\end{figure}
+
+\noindent (2)\quad $f : \mathbb{A}^2 \to \mathbb{A}^1$，由 $t = x^2y$ 给出：
+$\mathbf{\Gamma} = \{\mathbb{N}\}$，即平凡结构。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{fig14-3.png}
+\caption{2.4.15(2) 的苍穹图：$t = x^2y$ 的情形。}
+\label{fig:2.4.15-2}
+\end{figure}
+
+\noindent (3)\quad $f : \mathbb{A}^2 \to \mathbb{A}^1$，由 $t = x^2y^2$ 给出：
+$\mathbf{\Gamma} = \{2\mathbb{N}\}$。支撑的星座：$\mathbf{\Delta} = D_0/2$。
+
+\noindent (4)\quad $f : \mathbb{A}^2 \to \mathbb{A}^1$，由 $t = x^2y^3$ 给出：
+$\mathbf{\Gamma} = \{2\mathbb{N} + 3\mathbb{N}\}$。支撑的星座：$\mathbf{\Delta} = D_0/2$。
+注意：这是与前面相同的星座，但悬挂在不同的苍穹之下。
+
+\noindent (5)\quad $f : \mathbb{A}^2 \to \mathbb{A}^1$，由 $t = x^3y^4$ 给出：
+$\mathbf{\Gamma} = \{3\mathbb{N} + 4\mathbb{N}\}$。注意：即使 $\mathbf{\Gamma} \setminus \{0\}$
+在其相伴的群中也不是饱和的。
+
+\noindent (6)\quad $f : \mathbb{A}^2 \to \mathbb{A}^2$，由 $s = x^2; t = y$ 给出：
+$\mathbf{\Gamma} = \{2\mathbb{N} \times \mathbb{N}\}$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{fig14-4.png}
+\caption{2.4.15(6) 的苍穹图：$s = x^2$，$t = y$ 的情形。}
+\label{fig:2.4.15-6}
+\end{figure}
+
+\noindent (7)\quad $f : \mathbb{A}^2 \to \mathbb{A}^2$，由 $s = x^2; t = y^2$ 给出：
+$\mathbf{\Gamma} = \{2\mathbb{N} \times 2\mathbb{N}\}$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{fig14-5.png}
+\caption{2.4.15(7) 的苍穹图：$s = x^2$，$t = y^2$ 的情形。}
+\label{fig:2.4.15-7}
+\end{figure}
+
+\noindent (8)\quad $f : \mathbb{A}^2 \sqcup \mathbb{A}^2 \to \mathbb{A}^2$，由 $s = x_1^2; t = y_1$
+与 $s = x_2; t = y_2^2$ 给出：$\mathbf{\Gamma} = \{2\mathbb{N} \times \mathbb{N}, \mathbb{N} \times 2\mathbb{N}\}$。
+注意：不止一个半群。$\mathbf{\Delta}_Y = 0$，但在吹胀上例外除子得到 $1/2$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{fig14-6.png}
+\caption{2.4.15(8) 的苍穹图。}
+\label{fig:2.4.15-8}
+\end{figure}
+
+\noindent (9)\quad $f : X \to \mathbb{A}^2$，由 $\Spec \mathbb{C}[s, t, \sqrt{st}]$ 给出：
+$\mathbf{\Gamma} = \{\langle (2,0), (1,1), (0,2) \rangle\}$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{fig14-7.png}
+\caption{2.4.15(9) 的苍穹图。}
+\label{fig:2.4.15-9}
+\end{figure}
+
+\noindent (10)\quad $f : \mathbb{A}^3 \to \mathbb{A}^2$，由 $s = x^2y^3; t = z$ 给出：
+$\mathbf{\Gamma} = \{(2\mathbb{N} + 3\mathbb{N}) \times \mathbb{N}\}$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{fig14-8.png}
+\caption{2.4.15(10) 的苍穹图：$s = x^2y^3$，$t = z$ 的情形。}
+\label{fig:2.4.15-10}
+\end{figure}
+
+\noindent\textbf{2.4.16.}\quad\textit{算术。}我们已经吸取了教训——对算术而言，我们需要谈论
+整模型上的整点。我将只限于环面的情形，把一般情形留给未来的工作。
+
+\begin{definition*}
+\label{def:s-integral-model}
+环面苍穹 $\mathbf{\Gamma}$ 在 $Y$ 上的 $S$-整模型由 $Y'$ 的整环面模型
+$\mathcal{Y}'$ 组成。
+\end{definition*}
+
+\begin{translatornote}
+原书此处作“$Y'$ 的整环面模型 $\mathcal{Y}'$”，但 $Y'$ 在前文未曾定义，疑为 $Y$ 之误；
+译文照原文翻译。
+\end{translatornote}
+
+\setthmnum{16}
+\begin{definition}
+\label{def:2.4.17}
+考虑 $Y/k$ 上的环面苍穹 $\mathbf{\Gamma}$，以及有理点 $y$，使得苍穹在 $y$ 的邻域内是
+平凡的。设 $\mathcal{Y}$ 为环面 $S$-整模型。
+
+则若截面 $\Spec \mathcal{O}_{k,S} \to \mathcal{Y}$ 是苍穹之间的态射（其中
+$\Spec \mathcal{O}_{k,S}$ 赋予平凡苍穹），$y$ 就是 $\mathcal{Y}$ 关于 $\mathbf{\Gamma}$
+的紧整点。
+
+明确地说，在每个素理想 $\wp \in \Spec \mathcal{O}_{k,S}$ 处，若 $y$ 约化到带锥 $\sigma$
+的层，考虑相应的点 $n_{y_\wp} \in N_\sigma$。则 $y$ 是紧 $S$-整的，若对每个 $\wp$ 都有
+$n_{y_\wp} \in \mathbf{\Gamma}_\sigma^i$（对某个 $i$）。
+\end{definition}
+
+\setthmnum{17}
+\begin{theorem}
+\label{thm:2.4.18}
+设 $f : X \to Y$ 为 $k$ 上簇的固有占优态射。存在环面双有理模型 $X' \to Y'$ 与
+整模型 $\mathcal{Y}'$，使得 $X'$ 上有理点的像就是 $\mathcal{Y}'$ 上关于
+$\mathbf{\Gamma}_f$ 的紧 $S$-整点。
+\end{theorem}
+
+事实上，至少在把少数小素数扔进垃圾桶 $S$ 之后，一个点是 $\mathcal{Y}'$ 上关于
+$\mathbf{\Gamma}_f$ 的 $S$-整点，当且仅当在 $\mathcal{Y}'$ 上的 étale 拓扑中局部地，
+它提升为 $X$ 上的有理点。这就是这个定义的动机。
+
+下面的陈述至少在精神上归功于 Campana。
+
+\setthmnum{18}
+\begin{conjecture}
+\label{conj:2.4.19}
+设 $(Y/\mathbf{\Delta})$ 为由苍穹 $\mathbf{\Gamma}$ 支撑的光滑射影 Campana 星座。
+则 $Y$ 上关于 $\mathbf{\Gamma}$ 整的点潜在稠密，当且仅当 $(Y/\mathbf{\Delta})$ 是特殊的。
+\end{conjecture}
+
+注意，这个猜想蕴含猜想~\ref{conj:2.2.19}：假设这个猜想成立。设 $X$ 为光滑射影簇。
+则有理点潜在稠密，当且仅当 $X$ 是特殊的。
+
+\section{极小模型纲领}
+\label{sec:mmp}
+
+关于极小模型纲领的“快速简易”介绍见 \cite{Deb01}。关于从曲面出发的更详细的论述见
+\cite{ch14:Mat02}。关于到 1999 年为止的完整论述见 \cite{ch14:KM98}。
+
+极小模型纲领有一个美丽的开端、一个来自 80 年代与 90 年代的相当技术性的主体，以及一个
+相当令人振奋的现状。在目前的叙述中，我将跳过技术性的主体部分。
+
+\subsection{曲线锥}
+\label{sec:ch14:3.1}
+
+\noindent\textbf{3.1.1.}\quad\textit{模数值等价的除子群与曲线群。}设 $X$ 为光滑复射影簇。
+
+我们用 $N^1(X)$ 记 $\Pic(X) \to H^2(X, \mathbb{Z})/\text{torsion} \subset H^2(X, \mathbb{Q})$
+的像。这是 Cartier 除子模数值等价的群。
+
+我们用 $N_1(X)$ 记 $H_2(X, \mathbb{Q})$ 中由曲线的基本类生成的子群。这是代数 $1$-闭链
+模数值等价的群。
+
+相交配对限制为 $N^1(X) \times N_1(X) \to \mathbb{Z}$，它在 $\mathbb{Q}$ 上是完全配对。
+
+\noindent\textbf{3.1.2.}\quad\textit{除子锥与曲线锥。}记 $\operatorname{Amp}(X) \subset N^1(X)_{\mathbb{Q}}$
+为由丰富除子的类生成的锥。我们用 $\operatorname{NEF}(X)$ 记
+$\operatorname{Amp}(X) \subset N^1(X)_{\mathbb{R}}$ 的闭包，称为 $X$ 的 nef 锥。
+
+记 $\operatorname{NE}(X) \subset N_1(X)_{\mathbb{Q}}$ 为由曲线的类生成的锥。我们用
+$\overline{\operatorname{NE}}(X)$ 记它的闭包。曲线 $C$ 在 $\operatorname{NE}(X)$ 中的类记为 $[C]$。
+
+\setthmnum{2}
+\begin{theorem}[Kleiman]
+\label{thm:3.1.3}
+Cartier 除子的类 $[D]$ 在闭锥 $\operatorname{NEF}(X)$ 中，当且仅当对每条代数曲线
+$C \subset X$ 都有 $[D] \cdot [C] \ge 0$。
+
+换句话说，锥 $\overline{\operatorname{NE}}(X)$ 与 $\operatorname{NEF}(X)$ 互为对偶。
+\end{theorem}
+
+\subsection{弯曲与断裂}
+\label{sec:ch14:3.2}
+
+对 $X$ 上任何与 $0$ 数值不等价的除子 $D$，子集
+\[
+(D \le 0) := \{v \in \operatorname{NE}(X) \mid v \cdot D \le 0\}
+\]
+是一个半空间。极小模型纲领从如下观察开始：当 $D = K_X$ 时，这个集合特别重要。
+事实上，在曲面的情形，$(K_X \le 0) \cap \operatorname{NE}(X)$ 是由 $(-1)$-曲线生成的子锥，
+这提示它在高维也一定说明某些事情。的确，结果表明，它一般是一个好的锥，由所谓的
+“极值射线”生成，极值射线由有理曲线 $[C]$ 表示，它们可以在类似于 $(-1)$-收缩的
+某种收缩中被收缩掉。
+
+再设 $X$ 为 $K_X$ 不是 nef 的光滑射影簇。我们的第一个目标是证明存在某条有理曲线 $C$
+满足 $K_X \cdot C < 0$。
+
+想法是取 $X$ 上任意一条曲线，并用形变理论证明它必须“到处移动”——它有如此多的形变，
+以至于最终它不得不断裂，除非它已经就是我们要找的有理曲线。
+
+\noindent\textbf{3.2.1.}\quad\textit{断裂曲线。}证明曲线断裂的关键是如下结果：
+
+\setthmnum{1}
+\begin{lemma}
+\label{lem:3.2.2}
+设 $C$ 为亏格 $> 0$ 的射影曲线，带点 $p \in C$；设 $B$ 为一维仿射曲线，
+$f : C \times B \to X$ 为非常值态射，使得 $\{p\} \times B \to X$ 是常值的。
+则在 $f(C \times B) \subset X$ 的闭包中，存在一条通过 $f(p)$ 的有理曲线。
+\end{lemma}
+
+在亏格 $0$ 的情形，还需要多一点东西：
+
+\setthmnum{2}
+\begin{lemma}
+\label{lem:3.2.3}
+设 $C$ 为亏格 $0$ 的射影曲线，带点 $p_1, p_2 \in C$；设 $B$ 为一维仿射曲线，
+$f : C \times B \to X$ 为态射，使得 $\{p_i\} \times B \to X$ 是常值的（$i = 1, 2$），
+且像为二维的。则类 $[f(C)] \in \operatorname{NE}(X)$ 是“可约的”：存在分别通过
+$p_1, p_2$ 的有效曲线 $C_1, C_2$，使得 $[C_1] + [C_2] = [C]$。
+\end{lemma}
+
+\noindent\textbf{3.2.4.}\quad\textit{一些形变理论。}我们需要理解固定一个点或两个点的映射
+$f : C \to X$ 的形变。关键在于，这类映射的模空间的切空间——形变空间——可以用上同调来计算，
+而形变空间的方程个数也可以用上同调来界定。
+
+\setthmnum{4}
+\begin{lemma}
+\label{lem:3.2.5}
+固定点 $p_1, \dots, p_n$ 的 $f : C \to X$ 的形变空间的切空间是
+\[
+H^0\left(C, f^*T_X(-\sum p_i)\right)\text{。}
+\]
+阻碍位于下一个上同调群中：
+\[
+H^1\left(C, f^*T_X(-\sum p_i)\right)\text{。}
+\]
+形变空间的维数有下界：
+\begin{align*}
+\dim \operatorname{Def}(f : C \to X, p_1, \dots, p_n) &\ge \chi\left(C, f^*T_X(-\sum p_i)\right) \\
+&= -(K_X \cdot C) + (1 - g(C) - n) \dim X\text{。}
+\end{align*}
+\end{lemma}
+
+\noindent\textbf{3.2.6.}\quad\textit{有理曲线。}让我们考虑 $C$ 为有理曲线的情形。假设
+$X$ 里面有这样一条有理曲线，满足 $-(K_X \cdot C) \ge \dim X + 2$，而我们考虑固定它的
+$n = 2$ 个点的形变。则 $-(K_X \cdot C) + (1 - g(C) - 2) \dim X = -(K_X \cdot C) - \dim X \ge 2$。
+因为 $C$ 在 $X$ 里面，$f : C \to X$ 能够形变的方式要么是通过自同构的 $1$ 参数群，
+要么是超出 $1$ 参数、走到 $C$ 的像之外，得到至少 $2$ 维的像。于是这条有理曲线必然断裂，
+而所得分支之一 $C_1$ 是满足 $-(K_X \cdot C_1) < -(K_X \cdot C)$ 的曲线。
+
+暂时假设 $-K_X$ 是丰富的，则它与有效曲线的相交数为正。在这种情形，这个过程只能在我们
+得到一条曲线 $C_\infty$（满足
+\[
+0 < -(K_X \cdot C_\infty) \le \dim X + 1
+\]
+）时才停止。
+
+注意这是最优的——$\mathbb{P}^r$ 上的典范线丛在任何直线上的次数都是 $r + 1$。
+
+\noindent\textbf{3.2.7.}\quad\textit{高亏格。}若 $X$ 是 $K_X$ 不是 nef 的任何射影簇，
+则存在某条曲线 $C$ 满足 $K_X \cdot C < 0$。要能够断裂 $C$，我们需要
+\[
+-(K_X \cdot C) - g(C) \dim X \ge 1\text{。}
+\]
+
+这里显然有一个问题：亏格项可能抵消 $-(K_X \cdot C)$ 的正性。人们可能想用一条覆盖 $C$
+的曲线来代替 $C$，但这里又有问题：亏格在覆盖中大约按覆盖次数的因子增长，而这抵消了
+$-(K_X \cdot C)$ 的增长。有一种情形不会发生这种情况，那就是在特征 $p$ 时，我们可以取
+迭代 Frobenius 态射 $C^{[m]} \to C$，而 $C^{[m]}$ 的亏格就是 $g(C)$。我们可以应用
+我们的界，推出 $X$ 上存在一条有理曲线 $C'$。若 $-K_X$ 是丰富的，我们还有
+$0 < -(K_X \cdot C') \le \dim X + 1$。
+
+但我们的簇 $X$ 是复射影簇。我们现在该怎么办？我们可以在 $\mathbb{Z}$ 上有限生成的某个环
+$R$ 之上找到 $X$ 的一个光滑模型 $\mathcal{X}$，而对每个极大理想 $\wp \subset R$，
+纤维 $\mathcal{X}_\wp$ 上都有一条有理曲线。
+
+我们如何推出原来的 $X$ 上存在一条有理曲线？若 $-K_X$ 是丰富的，则对 $-K_{\mathcal{X}}$
+同样成立，于是我们推出每个 $\mathcal{X}_\wp$ 上都有一条有理曲线 $C_\wp$，满足
+$0 < -(K_{\mathcal{X}_\wp} \cdot C_\wp) \le \dim X + 1$。这些曲线由 $R$ 之上有限型的
+Hilbert 概形参数化，因此这个 Hilbert 概形在 $\mathbb{C}$ 上有一个点，也就是说，$X$ 上
+存在一条有理曲线 $C$，满足 $0 < -(K_X \cdot C) \le \dim X + 1$。
+
+在 $-K_X$ 不是丰富的情形，需要一个更精细的论证。人们固定 $\mathcal{X}$ 上的一条丰富
+线丛 $H$，给定 $X$ 上一条满足 $-(K_X \cdot C) < 0$ 的曲线 $C$，证明每个
+$\mathcal{X}_\wp$ 上都有一条有理曲线 $C'$，满足
+\[
+(H \cdot C') \le 2 \dim X \frac{H \cdot C}{-(K_X \cdot C)}\text{。}
+\]
+然后人们继续用类似的 Hilbert 概形论证。
+
+\subsection{锥定理}
+\label{sec:ch14:3.3}
+
+用一些额外的精细论证，人们证明了：
+
+\setthmnum{0}
+\begin{theorem}[锥定理]
+\label{thm:3.3.1}
+设 $X$ 为光滑射影簇。存在 $X$ 上有理曲线 $C_i$ 的可数族，满足
+\[
+0 < -(K_X \cdot C_i) \le \dim X + 1\text{，}
+\]
+其类 $[C_i]$ 在半空间 $N_1(X)_{K_X < 0}$ 中是离散的，使得
+\[
+\overline{\operatorname{NE}}(X) = \overline{\operatorname{NE}}(X)_{K_X \ge 0} + \sum_i \mathbb{R}_{\ge 0} \cdot [C_i]\text{。}
+\]
+\end{theorem}
+
+射线 $\mathbb{R}_{\ge 0} \cdot [C_i]$ 称为 $X$ 的极值射线（更精确地说，极值 $K_X$-负射线）。
+
+这些极值射线有一个关键的性质：
+
+\setthmnum{1}
+\begin{theorem}[收缩定理]
+\label{thm:3.3.2}
+设 $X$ 为光滑复射影簇，$R = \mathbb{R}_{\ge 0} \cdot [C]$ 为极值 $K_X$-负射线。
+则存在正规射影簇 $Z$ 与满态射 $c_R : X \to Z$，它有连通纤维，在唯一同构的意义下唯一，
+使得对 $X$ 中任何不可约曲线 $D$，$c_R(D)$ 是一个点，当且仅当 $[D] \in R$。
+\end{theorem}
+
+这个映射 $c_R$ 是用 $X$ 上由丰富层 $H$ 与 $K_X$ 的组合做出的无基点线性系来定义的。
+
+\subsection{极小模型纲领}
+\label{sec:ch14:3.4}
+
+若 $X$ 有一条极值射线，它给出到低维簇 $Z$ 的收缩，则 $c_R$ 的纤维是有理连通的，
+我们确实了解了关于 $X$ 的结构的一些重要事情：它是单直纹的。
+
+否则 $c_R : X \to Z$ 是双有理的，但至少我们去掉了一条极值射线——即 $K_X$ 成为 nef
+的障碍之一。
+
+人们很想反复应用收缩定理，把 $X$ 换成 $Z$，直到得到 $K_X$ 为 nef 的簇。这里有一个问题：
+簇 $Z$ 往往是奇异的，而定理适用于光滑簇。关于 $Z$ 我们只能说它有某种温和的奇点：
+一般它有有理奇点；若例外轨迹的余维数为 $1$——即所谓除子收缩的情形——簇 $Z$ 有所谓的
+终端奇点。对曲面而言，终端奇点事实上是光滑的，事实上极值射线的收缩就是 $(-1)$-收缩，
+我们最终会得到一个极小模型。但在高维，奇点确实会出现。
+
+好消息是，这些定理可以大致以相同的形式推广到带终端奇点的簇。（方法与我们见过的非常不同，
+我宁愿不深入讨论。）所以只要我们只需要处理除子收缩，我们就可以像曲面情形那样继续。
+
+对非除子收缩——所谓的小收缩——我们有 Birkar、Cascini、Hacon 与 McKernan 的如下近期
+重大结果：
+
+\setthmnum{0}
+\begin{theorem}[翻转定理 \cite{ch14:BCHM06}]
+\label{thm:ch14:3.4.1}
+设 $c_R : X \to Z$ 为带终端奇点的簇 $X$ 上的小极值收缩。则存在另一个小收缩
+$c_R^+ : X^+ \to Z$，使得 $X^+$ 有终端奇点，且对任何被 $c_R^+$ 收缩的曲线 $C$ 都有
+$K_{X^+} \cdot C > 0$。
+\end{theorem}
+
+变换 $X \dashrightarrow X^+$ 称为翻转。
+
+这个定理的证明通过一个壮观的归纳论证，其中一般型簇的极小模型的存在性、典范环的有限生成性
+与某些极小模型的有限性的证明交织在一起。
+
+\setthmnum{1}
+\begin{conjecture}[终止性猜想]
+\label{conj:3-4-2}
+任何翻转序列都是有限的。
+\end{conjecture}
+
+这蕴含了如下猜想：
+
+\setthmnum{2}
+\begin{conjecture}[极小模型猜想]
+\label{conj:3-4-3}
+设 $X$ 为光滑射影簇。则要么 $X$ 是单直纹的，要么存在双有理修改 $X \dashrightarrow X'$，
+使得 $X'$ 只有终端奇点且 $K_{X'}$ 是 nef 的。
+\end{conjecture}
+
+人们常常把它与如下猜想结合起来：
+
+\setthmnum{3}
+\begin{conjecture}[丰沛性猜想]
+\label{conj:3-4-4}
+设 $X$ 为带终端奇点且 $K_X$ 为 nef 的射影簇。则对某个整数 $m > 0$，有
+$H^0(X, \mathcal{O}_X(mK_X))$ 是无基点的。
+\end{conjecture}
+
+两者合在一起有时被称为“好极小模型猜想”。
+
+这个结果对一般型簇是已知的：它来自 \cite{ch14:BCHM06} 关于典范环有限生成的近期定理。
+
+正如我们在前面几节中看到的，这个猜想有许多影响深远的推论，包括 Iitaka 的可加性猜想
+与 $(-\infty)$-猜想。
+
+\section{Vojta、Campana 与 abc}
+\label{sec:vojta-abc}
+
+在 \cite{Voj87} 中，Paul Vojta 开始了丢番图几何中一项由与值分布理论的类比推动的
+思辨性研究。他的猜想与 Lang 的猜想方向相同——它们关心的是界定簇上点的集合，而不是
+构造“许多”有理点。该课题中许多实际的证明，例如 Faltings 定理的另一个证明，使用了
+Arakelov 几何这样锋利的工具。但要描述相关的猜想，从经典的“朴素”观点讨论高度就足够了。
+鼓励读者查阅 Hindry–Silverman \cite{HS00}，那里有高度理论的对用户友好的、不含
+Arakelov 的论述（包括 Faltings 定理的证明，沿用 Bombieri 的方法）。
+
+Vojta 猜想的一个关键特征是，它们不仅关心有理点，也关心有界次数的代数点。为了计入
+不同的定义域，Vojta 猜想总把点 $P$ 的定义域的判别式计入。
+
+因此 Vojta 猜想比 Lang 猜想影响深远得多。可以说，它也大胆得多。另一方面，在研究
+代数点时使用所有有界次数的扩张，使得几何构造的使用有了巨大的灵活性。所以，即使人们
+担心这些猜想的有效性，它们也是检验我们的算术直觉的绝佳试验场。
+
+\subsection{高度与相关不变量}
+\label{sec:ch14:4.1}
+
+考虑射影空间中的点 $P = (x_0 : \dots : x_r) \in \mathbb{P}^r$，定义在某个数域 $k$ 上，
+其位集为 $\mathbb{M}_k$。定义 $P$ 的朴素高度为
+\[
+H(P) = \prod_{v \in \mathbb{M}_k} \max(\|x_0\|_v, \dots, \|x_r\|_v)\text{。}
+\]
+这里 $\|x\|_v = |x|$（对实位 $v$），$\|x\|_v = |x|^2$（对复位 $v$），而在其他情形，
+$\|x\|_v$ 规范化为使得 $\|p\| = p^{-[k_v:\mathbb{Q}_p]}$。（若坐标可以选为两两互素的
+代数整数，则乘积当然是阿基米德位上的有限乘积，在那里一切都如预期的那样简单。）
+
+由乘积公式，这个高度与所选的齐次坐标无关。
+
+为了使事情与所选的定义域无关，并把乘积换成和，人们定义规范化对数高度
+\[
+h(P) = \frac{1}{[k:\mathbb{Q}]} \log H(P)\text{。}
+\]
+
+现在若 $X$ 是 $k$ 上的簇，带非常丰富线丛 $L$，人们可以考虑 $X$ 通过 $H^0(X, L)$ 的
+完备线性系在某个 $\mathbb{P}^r$ 中的嵌入。我们定义 $h_L(P)$ 为 $\mathbb{P}^r$ 中像点的
+高度。
+
+$h_L(P)$ 的这个定义对不完备线性系给出的嵌入无效，而且在 $L$ 中不是可加的。但它
+“几乎”满足这些合乎需要的性质：若我们用不完备线性系嵌入，则 $h_L(P) = h(P) + O(1)$，
+而对非常丰富的 $L, L'$ 有 $h_{L \otimes L'}(P) = h_L(P) + h_{L'}(P)$。这使我们能够定义
+\[
+h_L(P) = h_A(P) - h_B(P)\text{，}
+\]
+其中 $A$ 与 $B$ 非常丰富且 $L \otimes B = A$。函数 $h_L(P)$ 现在只在 $O(1)$ 的意义下
+作为 $X(\bar{k})$ 上的函数是良定义的。
+
+考虑包含所有阿基米德位的有限位集 $S$。
+
+现在设 $\mathcal{X}$ 为 $\mathcal{O}_{k,S}$ 上的固有概形，$D$ 为 Cartier 除子。
+
+$\mathcal{X}, D$ 关于 $k, S$ 的计数函数是 $X(\bar{k})$ 中不在 $D$ 上的点的函数。
+设 $P \in X(E)$，我们再次把它看作 $\mathcal{X}$ 的 $S$-整点。考虑 $E$ 的一个不在 $S$
+之上的位 $w$，其剩余域为 $\kappa(w)$。则 $D$ 在 $P \simeq \Spec \mathcal{O}_{E,S}$ 上的
+限制是某个分式理想，它在 $w$ 处有某个重数 $n_w$。我们定义计数函数如下：
+\[
+N_{k,S}(D, P) = \frac{1}{[E:k]} \sum_{\substack{w \in \mathbb{M}_E \\ w \nmid S}} n_w \log |\kappa(w)|\text{。}
+\]
+它的一个变体是截断计数函数
+\[
+N_{k,S}^{(1)}(D, P) = \frac{1}{[E:k]} \sum_{\substack{w \in \mathbb{M}_E \\ w \nmid S}} \min(1, n_w) \log |\kappa(w)|\text{。}
+\]
+计数函数与截断计数函数依赖于 $S$ 与模型 $\mathcal{X}$ 的选取，但只在 $O(1)$ 的意义下。
+因此我们略去下标 $S$。
+
+人们定义 $E/k$ 的相对对数判别式如下：设数域 $k$ 的判别式记为 $D_k$。然后定义
+\[
+d_k(E) = \frac{1}{[E:k]} \log |D_E| - \log |D_k|\text{。}
+\]
+
+\subsection{Vojta 猜想}
+\label{sec:ch14:4.2}
+
+\setthmnum{0}
+\begin{conjecture}
+\label{conj:4.2.1}
+设 $X$ 为数域 $k$ 上的光滑固有簇，$D$ 为 $X$ 上的正规交叉除子，$A$ 为 $X$ 上的
+丰富线丛。设 $r$ 为正整数，$\epsilon > 0$。则存在 $X$ 的真 Zariski 闭子集
+$Z \subset X$，它包含 $D$，使得
+\[
+N_k(D, P) + d_k(k(P)) \ge h_{K_X(D)}(P) - \epsilon h_A(P) - O(1)
+\]
+对所有 $P \in X(\bar{k}) \setminus Z$（满足 $[k(P):k] \le r$）成立。
+\end{conjecture}
+
+在 \cite{Voj87} 的原始猜想中，判别式项带有一个因子 $\dim X$。到 \cite{Voj98} 时，
+Vojta 得出的结论是这个因子没有很好的论证。一个看似更强的版本是：
+
+\setthmnum{1}
+\begin{conjecture}
+\label{conj:4.2.2}
+设 $X$ 为数域 $k$ 上的光滑固有簇，$D$ 为 $X$ 上的正规交叉除子，$A$ 为 $X$ 上的
+丰富线丛。设 $r$ 为正整数，$\epsilon > 0$。则存在 $X$ 的真 Zariski 闭子集
+$Z \subset X$，它包含 $D$，使得
+\[
+N_k^{(1)}(D, P) + d_k(k(P)) \ge h_{K_X(D)}(P) - \epsilon h_A(P) - O(1)\text{。}
+\]
+但在 \cite{Voj98} 中，Vojta 证明了这两个猜想是等价的。
+\end{conjecture}
+
+\subsection{Vojta 与 abc}
+\label{sec:ch14:4.3}
+
+下面的讨论取自 \cite{Voj98} 第 2 节。
+
+Masser–Oesterlé 的 $abc$ 猜想如下：
+
+\setthmnum{0}
+\begin{conjecture}
+\label{conj:4.3.1}
+对任何 $\epsilon > 0$，存在 $C > 0$，使得对所有 $a, b, c \in \mathbb{Z}$，
+若 $a + b + c = 0$ 且 $\gcd(a, b, c) = 1$，则有
+\[
+\max(|a|, |b|, |c|) \le C \cdot \prod_{p|abc} p^{1+\epsilon}\text{。}
+\]
+\end{conjecture}
+
+考虑点 $P = (a : b : c) \in \mathbb{P}^2$。它的高度是 $\log \max(|a|, |b|, |c|)$。
+当然该点位于由 $x + y + z = 0$ 定义的直线 $X$ 上。若记 $D$ 为 $xyz = 0$ 的除子，
+即 $X$ 与坐标轴的交，并且若取 $S = \{\infty\}$，则
+\[
+N_{\mathbb{Q},S}^{(1)}(D, P) = \sum_{p|abc} \log p\text{。}
+\]
+于是 $abc$ 猜想说
+\[
+h(P) \le (1 + \epsilon) N_{\mathbb{Q},S}^{(1)}(D, P) + O(1)\text{，}
+\]
+把它写成 $1 - \epsilon' = (1 + \epsilon)^{-1}$，就是
+\[
+(1 - \epsilon') h(P) \le N_{\mathbb{Q},S}^{(1)}(D, P) + O(1)\text{。}
+\]
+这只应用于 $X$ 上的有理点，所以 $d_{\mathbb{Q}}(\mathbb{Q}) = 0$。我们有
+$K_X(D) = \mathcal{O}_X(1)$，取 $A = \mathcal{O}_X(1)$ 也成立，于是得到 $abc$ 等价于
+\[
+N_{\mathbb{Q},S}^{(1)}(D, P) \ge h_{K_X(D)}(P) - \epsilon' h_A(P) - O(1)\text{，}
+\]
+这正是 Vojta 猜想在这种情形下的预测。
+
+\subsection{abc 与 Campana}
+\label{sec:ch14:4.4}
+
+本节的材料沿用 Campana 的 \cite{Cam05}。
+
+让我们回到 Campana 的星座曲线。回想猜想~\ref{conj:2.1.9}，特别地，一般型的 Campana
+星座曲线在数域上被猜想只有有限多个软 $S$-整点。
+
+简单的估计加上 Faltings 定理，使 Campana 能够化归到有限多个情形，全都在 $\mathbb{P}^1$ 上。
+这些 $\mathbb{P}^1$ 上的“极小”除子 $\mathbf{\Delta}$ 中出现的重数 $m_i$ 是
+$(2,3,7)$、$(2,4,5)$、$(3,3,4)$、$(2,2,2,3)$ 与 $(2,2,2,2,2)$。
+
+现在人们断言，Campana 猜想在这些情形下可以从数域 $k$ 的 $abc$ 猜想推出。这来自
+Elkies 的 \cite{ch14:Elk91} 的一个简单应用。在 $k = \mathbb{Q}$ 且 $\mathbf{\Delta}$ 恰好
+支集在 $3$ 个点上的情形最容易验证，有更多的点时需要用 Belyi 映射（在函数域情形，人们
+改用 $abc$ 的一个已证明的推广）。
+
+我们可以假设 $\mathbf{\Delta}$ 支集在 $0, 1$ 与 $\infty$ 处。这种情形下
+$(\mathbb{P}^1/\mathbf{\Delta})$ 上的整点是有理点 $a/c$，其中 $a, c$ 为整数，
+满足如下条件：
+\begin{itemize}
+\item 每当 $p|a$，事实上 $p^{n_0}|a$；
+\item 每当 $p|b$，事实上 $p^{n_1}|b$；并且
+\item 每当 $p|c$，事实上 $p^{n_\infty}|c$，
+\end{itemize}
+其中 $b = c - a$。
+
+现在若 $M = \max(|a|, |b|, |c|)$，则
+\[
+M^{1/n_0+1/n_1+1/n_\infty} \ge |a|^{1/n_0}|b|^{1/n_1}|c|^{1/n_\infty}\text{，}
+\]
+而由假设 $a^{1/n_0} \ge \prod_{p|a} p$，对 $b, c$ 类似。换句话说
+\[
+M^{1/n_0+1/n_1+1/n_\infty} \ge \prod_{p|abc} p\text{。}
+\]
+因为由假设 $1/n_0+1/n_1+1/n_\infty < 1$，我们可以取任何
+$0 < \epsilon < 1-1/n_0+1/n_1+1/n_\infty$，对此 $abc$ 猜想给出
+$M^{1-\epsilon} < C\prod_{p|abc} p$（对某个 $C$）。于是
+$M^{1-1/n_0+1/n_1+1/n_\infty-\epsilon} < C$，$M$ 有界，所以这样的点只有有限多个。
+
+\begin{translatornote}
+原书此处两处指数中 $1/n_1$ 与 $1/n_\infty$ 之前印作加号
+（$M^{1-1/n_0+1/n_1+1/n_\infty-\epsilon} < C$，
+$0 < \epsilon < 1-1/n_0+1/n_1+1/n_\infty$），按论证应为减号：正确的界是
+$M^{1-1/n_0-1/n_1-1/n_\infty-\epsilon} < C$，$\epsilon$ 的范围亦应为
+$0 < \epsilon < 1-1/n_0-1/n_1-1/n_\infty$；其中 $abc$ 猜想的应用也是宽松写法
+（原猜想给出的是 $M \le C\prod_{p|abc} p^{1+\epsilon}$）。译文照原文翻译。
+\end{translatornote}
+
+注意，同样的论证给出任何固定数域上的 $abc$ 猜想。
+
+\subsection{Vojta 与 Campana}
+\label{sec:ch14:4.5}
+
+我推测：Vojta 的高维猜想蕴含 Campana 猜想~\ref{conj:2.2.19} 的非特殊部分，
+即若 $X$ 是非特殊的，则它的有理点集不是稠密的。
+
+问题恰恰在于理解当一个点约化到 $D$ 的奇异轨迹时会发生什么。
+
+\begin{thebibliography}{99}
+
+\bibitem{ch14:Abr95} D.~Abramovich, \textit{Uniformit\'e des points rationnels des courbes alg\'ebriques sur les extensions quadratiques et cubiques}, C.~R. Acad. Sci. Paris S\'er. I Math. \textbf{321} (1995), no.~6, 755--758. MR 1354720 (96g:14017)
+
+\bibitem{Abr97} ---{}---{}---, \textit{A high fibered power of a family of varieties of general type dominates a variety of general type}, Invent. Math. \textbf{128} (1997), no.~3, 481--494. MR 1452430 (98e:14034)
+
+\bibitem{AK00} D.~Abramovich and K.~Karu, \textit{Weak semistable reduction in characteristic 0}, Invent. Math. \textbf{139} (2000), no.~2, 241--273. MR 1738451 (2001f:14021)
+
+\bibitem{Alu07} P.~Aluffi, \textit{Celestial integration, stringy invariants, and Chern--Schwartz--MacPherson classes}, Real and complex singularities, Trends Math., Birkh\"auser, Basel, 2007, pp.~1--13. MR 2280127 (2008c:14007)
+
+\bibitem{AV96} D.~Abramovich and J.~F. Voloch, \textit{Lang's conjectures, fibered powers, and uniformity}, New York J. Math. \textbf{2} (1996), 20--34, electronic. MR 1376745 (97e:14031)
+
+\bibitem{ch14:BCHM06} C.~Birkar, P.~Cascini, C.~Hacon, and J.~McKernan, \textit{Existence of minimal models for varieties of log general type}, 2006, math.AG/0610203.
+
+\bibitem{Bou15} N.~Bourbaki, \textit{Logarithmic Structures}, Vanish and Perish Press, Furnace Heat, Purgatory, 2015.
+
+\bibitem{Cam92} F.~Campana, \textit{Connexit\'e rationnelle des vari\'et\'es de Fano}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{25} (1992), no.~5, 539--545. MR 1191735 (93k:14050)
+
+\bibitem{ch14:Cam04} ---{}---{}---, \textit{Orbifolds, special varieties and classification theory}, Ann. Inst. Fourier (Grenoble) \textbf{54} (2004), no.~3, 499--630. MR 2097416 (2006c:14013)
+
+\bibitem{Cam05} ---{}---{}---, \textit{Fibres multiples sur les surfaces: aspects g\'eom\'etriques, hyperboliques et arithm\'etiques}, Manuscripta Math. \textbf{117} (2005), no.~4, 429--461. MR 2163487 (2006e:14013)
+
+\bibitem{Cap} L.~Caporaso, \textit{Lecture at MSRI, January 2006}, \url{http://www.math.brown.edu/~abrmovic/GOTTINGEN/Caporaso-MSRI.pdf}.
+
+\bibitem{CHM97} L.~Caporaso, J.~Harris, and B.~Mazur, \textit{Uniformity of rational points}, J. Amer. Math. Soc. \textbf{10} (1997), no.~1, 1--35. MR 1325796 (97d:14033)
+
+\bibitem{ch14:CTSSD97} J.-L. Colliot-Th\'el\`ene, A.~N. Skorobogatov, and P.~Swinnerton-Dyer, \textit{Double fibres and double covers: paucity of rational points}, Acta Arith. \textbf{79} (1997), no.~2, 113--135. MR 1435897 (98a:11081)
+
+\bibitem{Deb01} O.~Debarre, \textit{Higher-dimensional algebraic geometry}, Universitext, Springer-Verlag, New York, 2001. MR 1841091 (2002g:14001)
+
+\bibitem{ch14:DG95} H.~Darmon and A.~Granville, \textit{On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$}, Bull. London Math. Soc. \textbf{27} (1995), no.~6, 513--543. MR 1348707 (96e:11042)
+
+\bibitem{ch14:Elk91} N.~D. Elkies, \textit{ABC implies Mordell}, Internat. Math. Res. Notices (1991), no.~7, 99--109. MR 1141316 (93d:11064)
+
+\bibitem{ch14:Fal83} G.~Faltings, \textit{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), no.~3, 349--366. MR 718935 (85g:11026a)
+
+\bibitem{Fuj78} T.~Fujita, \textit{On K\"ahler fiber spaces over curves}, J. Math. Soc. Japan \textbf{30} (1978), no.~4, 779--794. MR 513085 (82h:32024)
+
+\bibitem{ch14:GHS03} T.~Graber, J.~Harris, and J.~Starr, \textit{Families of rationally connected varieties}, J. Amer. Math. Soc. \textbf{16} (2003), no.~1, 57--67 (electronic). MR 1937199 (2003m:14081)
+
+\bibitem{GR09} Ofer Gabber and Lorenzo Ramero, \textit{Foundations of p-adic Hodge theory}, 2009, arXiv:math/0409584v4.
+
+\bibitem{Gra65} H.~Grauert, \textit{Mordells Vermutung \"uber rationale Punkte auf algebraischen Kurven und Funktionenk\"orper}, Inst. Hautes \'Etudes Sci. Publ. Math. (1965), no.~25, 131--149. MR 0222087 (36 \#5139)
+
+\bibitem{ch14:Har77} R.~Hartshorne, \textit{Algebraic geometry}, Springer-Verlag, New York, 1977, Graduate Texts in Mathematics, No.~52. MR 0463157 (57 \#3116)
+
+\bibitem{Has96} B.~Hassett, \textit{Correlation for surfaces of general type}, Duke Math. J. \textbf{85} (1996), no.~1, 95--107. MR 1412439 (97i:14025)
+
+\bibitem{HS00} M.~Hindry and J.~H. Silverman, \textit{Diophantine geometry}, Graduate Texts in Mathematics, vol.~201, Springer-Verlag, New York, 2000, An introduction. MR 1745599 (2001e:11058)
+
+\bibitem{Iit82} S.~Iitaka, \textit{Algebraic geometry}, Graduate Texts in Mathematics, vol.~76, Springer-Verlag, New York, 1982, An introduction to birational geometry of algebraic varieties, North-Holland, North-Holland Mathematical Library, 24. MR 637060 (84j:14001)
+
+\bibitem{Kat94} K.~Kato, \textit{Toric singularities}, Amer. J. Math. \textbf{116} (1994), no.~5, 1073--1099. MR 1296725 (95g:14056)
+
+\bibitem{Kaw85} Y.~Kawamata, \textit{Minimal models and the Kodaira dimension of algebraic fiber spaces}, J. Reine Angew. Math. \textbf{363} (1985), 1--46. MR 814013 (87a:14013)
+
+\bibitem{KKMSD73} G.~Kempf, F.~F. Knudsen, D.~Mumford, and B.~Saint-Donat, \textit{Toroidal embeddings. I}, Lecture Notes in Mathematics, Vol.~339, Springer-Verlag, Berlin, 1973. MR 0335518 (49 \#299)
+
+\bibitem{ch14:KM98} J.~Koll\'ar and S.~Mori, \textit{Birational geometry of algebraic varieties}, Cambridge Tracts in Mathematics, vol.~134, Cambridge University Press, Cambridge, 1998, With the collaboration of C.~H. Clemens and A.~Corti, Translated from the 1998 Japanese original. MR 1658959 (2000b:14018)
+
+\bibitem{ch14:KMM92} J.~Koll\'ar, Y.~Miyaoka, and S.~Mori, \textit{Rationally connected varieties}, J. Algebraic Geom. \textbf{1} (1992), no.~3, 429--448. MR 1158626 (93i:14014)
+
+\bibitem{Kol87} J.~Koll\'ar, \textit{Subadditivity of the Kodaira dimension: fibers of general type}, Algebraic geometry, Sendai, 1985, Adv. Stud. Pure Math., vol.~10, North-Holland, Amsterdam, 1987, pp.~361--398. MR 946244 (89i:14029)
+
+\bibitem{Lu02} S.~S. Y. Lu, \textit{A refined Kodaira dimension and its canonical fibration}, 2002, math.AG/0211029.
+
+\bibitem{Man63} Yu.~I. Manin, \textit{Rational points on algebraic curves over function fields}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{27} (1963), 1395--1440, Corrected in [Man89]. MR 0157971 (28 \#1199)
+
+\bibitem{Man89} ---{}---{}---, \textit{Letter to the editors: ``Rational points on algebraic curves over function fields''}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{53} (1989), no.~2, 447--448. MR 998307 (90f:11039)
+
+\bibitem{ch14:Mat02} K.~Matsuki, \textit{Introduction to the Mori program}, Universitext, Springer-Verlag, New York, 2002. MR 1875410 (2002m:14011)
+
+\bibitem{MS02} R.~Moosa and T.~Scanlon, \textit{The Mordell--Lang conjecture in positive characteristic revisited}, Model theory and applications, Quad. Mat., vol.~11, Aracne, Rome, 2002, pp.~273--296. MR 2159720 (2007a:11085)
+
+\bibitem{Ogu} A.~Ogus, \textit{Lectures on logarithmic geometry}, manuscript in progress \url{http://math.berkeley.edu/~ogus/preprints/log_book/logbook.pdf}.
+
+\bibitem{Pac97} P.~Pacelli, \textit{Uniform boundedness for rational points}, Duke Math. J. \textbf{88} (1997), no.~1, 77--102. MR 1448017 (98b:14020)
+
+\bibitem{Sam66} P.~Samuel, \textit{Compl\'ements \`a un article de Hans Grauert sur la conjecture de Mordell}, Inst. Hautes \'Etudes Sci. Publ. Math. (1966), no.~29, 55--62. MR 0204430 (34 \#4272)
+
+\bibitem{Sho03} V.~Shokurov, \textit{Prelimiting flips}, Tr. Mat. Inst. Steklova \textbf{240} (2003), no. Biratsion. Geom. Linein. Sist. Konechno Porozhdennye Algebry, 82--219, English translation in: Proc. Steklov Inst. Math. 2003, no.~1 (240), 75--213. MR 1993750 (2004k:14024)
+
+\bibitem{Siu98} Y.-T. Siu, \textit{Invariance of plurigenera}, Invent. Math. \textbf{134} (1998), no.~3, 661--673. MR 1660941 (99i:32035)
+
+\bibitem{Siu02} ---{}---{}---, \textit{Extension of twisted pluricanonical sections with plurisubharmonic weight and invariance of semipositively twisted plurigenera for manifolds not necessarily of general type}, Complex geometry (G\"ottingen, 2000), Springer, Berlin, 2002, pp.~223--277. MR 1922108 (2003j:32027a)
+
+\bibitem{Vie82} E.~Viehweg, \textit{Die Additivit\"at der Kodaira Dimension f\"ur projektive Faserr\"aume \"uber Variet\"aten des allgemeinen Typs}, J. Reine Angew. Math. \textbf{330} (1982), 132--142. MR MR641815 (83f:14007)
+
+\bibitem{Voj87} P.~Vojta, \textit{Diophantine approximations and value distribution theory}, Lecture Notes in Mathematics, vol.~1239, Springer-Verlag, Berlin, 1987. MR 883451 (91k:11049)
+
+\bibitem{Voj98} ---{}---{}---, \textit{A more general abc conjecture}, Internat. Math. Res. Notices (1998), no.~21, 1103--1116. MR 1663215 (99k:11096)
+
+\bibitem{Zar44} O.~Zariski, \textit{The compactness of the Riemann manifold of an abstract field of algebraic functions}, Bull. Amer. Math. Soc. \textbf{50} (1944), 683--691. MR MR0011573 (6,186b)
+
+\end{thebibliography}
+
+\begin{center}
+Department of Mathematics, Box 1917, Brown University, Providence, RI, 02912, U.S.A.\\
+\textit{E-mail address:} \texttt{abrmovic@math.brown.edu}
+\end{center}
+
+%% 完成：PDF pp356–381（p381 为空白页）；§1.8 尾 + §2–§4；编号公式 0 个；图 10 张（裁图 figs/fig14-1.png–fig14-8.png 共 8 张 + tikz-cd 交换图 2 幅）；译注 2 则
+%% 新增术语：轨形 orbifold；b-除子 b-divisor；除子赋值 divisorial valuation；除子中心 divisorial center；赋值环 valuation ring；秩 1 离散赋值 rank 1 discrete valuation；主要部分 main part；严格变换 strict transform；解奇点化 desingularization；重数除子 multiplicity divisor；软 S-整点 soft S-integral point；紧整点 firm integral point；紧 S-整的 firmly S-integral；可容模型 admissible model；Bogomolov 层 Bogomolov sheaf；饱和像 saturated image；环面嵌入 toroidal embedding；环面态射 toroidal morphism；环面苍穹 toroidal firmament；锥复形 cone complex；多面体态射 polyhedral morphism；态射的环面化 toroidalizing a morphism；基苍穹 base firmament；核映射 core map；核 core；特殊的 special（Campana 意义下）；一般型 general type；对数一般型 logarithmic general type；朴素高度 naïve height；规范化对数高度 normalized logarithmic height；计数函数 counting function；截断计数函数 truncated counting function；相对对数判别式 relative logarithmic discriminant；极值收缩 extremal contraction；小收缩 small contraction；除子收缩 divisorial contraction；翻转 flip；终端奇点 terminal singularity；单直纹的 uniruled；极小模型猜想 minimal model conjecture；终止性猜想 termination conjecture；丰沛性猜想 abundance conjecture；好极小模型猜想 good minimal model conjecture；锥定理 cone theorem；收缩定理 contraction theorem；弯曲与断裂 bend and break；形变空间 deformation space；Hilbert 概形 Hilbert scheme；Belyi 映射 Belyi map；值分布理论 value distribution theory；Arakelov 几何 Arakelov geometry；位 place；子幺半群 submonoid；加法子幺半群 additive submonoid；饱和幺半群 saturated monoid；无单位的 unit free；单参数子群 one-parameter subgroup；层 stratum；修改 modification；平坦的 flat；水平除子 horizontal divisor；Zariski 闭包 Zariski closure；轨形型 orbifold type；平凡星座 trivial constellation；星座态射 constellation morphism；正则的 regular（微分）；多典范的 pluricanonical；m-典范 m-canonical；极重数 polar multiplicity；一般纤维 generic fiber；有理映射 rational map；双有理等价 birational equivalence；占优态射 dominant morphism；潜在稠密的 potentially dense（p14a 已列，此处沿用）
+%% 修理工 2026-11-28：13 处重复标签改名（带 ch14: 前缀，引用同步改），印值不变；sec:2.2 保留，待总协调拼装改名；3 道习题仍为 exercise 环境（经 \setthmnum 拨号，印号正确，不动）。
+
+% 恢复定理号两段式显示（节.序号）。
+\makeatletter
+\renewcommand{\theELEGANT@samecnt}{\thesection.\arabic{ELEGANT@samecnt}}
+\makeatother
+
+%% 修理工 2026-11-28（审校修复）：15 处 proper → 固有（13 处）/真（L1289、L1304）；2 处 blowup → 吹胀；\label{sec:2.2} 改名 sec:ch14:2.2；末尾恢复定理号两段式。
+
+%% 拼装 2026-11-28（文献键去重）：本章与他章重名的 bibitem 键改名前缀 ch14:（如 GHS03→ch14:GHS03），本章内 cite 同步改指；显示标签与原书一致。

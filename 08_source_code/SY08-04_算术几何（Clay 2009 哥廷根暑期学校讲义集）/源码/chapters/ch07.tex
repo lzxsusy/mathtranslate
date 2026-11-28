@@ -1,0 +1,492 @@
+\chapter{计算来自 Shimura 曲线参数化的 Heegner 点}
+% 作者：Matthew Greenberg
+% 原书 PDF pp122–131
+\counterwithin{equation}{section}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+% 乘法积分符号（原书用带叉的积分号表示）
+\newcommand{\mint}{\mathop{\int\mkern-14mu\times}}
+
+\begin{center}
+\textit{Matthew Greenberg}
+\end{center}
+
+\noindent\textbf{摘要：}设 $E$ 是定义在 $\mathbb{Q}$ 上或实二次域上的椭圆曲线，它由一条 Shimura 曲线 $X$ 的雅可比簇一致化。我们讨论一种 $p$-进解析算法，用于计算 $E$ 上某些 Heegner 点——即 $X$ 上零次 CM 除子在上述一致化下的像。\footnote{2000 年数学主题分类．主分类 11G05，次分类 11F11，11F85，11G15，11G18。\par 关键词：椭圆曲线，模形式，Heegner 点，Shimura 曲线，$p$-进一致化。}
+
+\section{Heegner 点}
+\label{sec:heegner}
+
+\subsection{模参数化}
+\label{sec:modparam}
+
+设 $E/\mathbb{Q}$ 是导子为 $N$ 的椭圆曲线。由 Wiles 等人的模性定理，我们有一个全纯模参数化
+\[
+\Phi_N : X_0(N)(\mathbb{C}) \longrightarrow E(\mathbb{C}),
+\]
+其中 Riemann 曲面 $X_0(N)(\mathbb{C})$ 是扩充复上半平面 $\mathcal{H}$ 关于标准同余子群 $\Gamma_0(N)$（水平 $N$）的商。假设 $\Phi_N(\infty)$ 是 $E(\mathbb{C})$ 的零元。设 $P \in X_0(N)(\mathbb{C})$，$\tau \in \mathcal{H}$ 是 $P$ 的任一提升，则
+\begin{equation}
+\label{eq:phiN}
+\Phi_N(P) = W\left(\int_\infty^\tau 2\pi i f_E(z)\,dz\right) = W\left(\sum_{n\geq 1} \frac{a_n(f_E)}{n} e^{2\pi i n\tau}\right).
+\end{equation}
+其中 $W$ 是 $E$ 的 Weierstrass 参数化，$f_E \in \mathcal{S}_2(N)$ 是附属于 $E$ 的规范化新形式，$a_n(f_E)$ 是 $f_E$ 的第 $n$ 个 Fourier 系数。
+
+\subsection{CM 点}
+\label{sec:cmpoints}
+
+在本文中，二次序（相应地，虚二次序）$\mathcal{O}$ 是指二次域（相应地，虚二次域）$K$ 的一个子环，使得 $K = \mathbb{Q}\mathcal{O}$。
+
+Riemann 曲面 $X_0(N)(\mathbb{C})$ 可以等同于一条定义在 $\mathbb{Q}$ 上的曲线 $X_0(N)$ 的复值点。这条曲线实际上是一个模空间——$X_0(N)$ 分类椭圆曲线的同源 $P = (A \to A')$，其核是 $N$ 阶循环群。我们称点 $P \in X_0(N)(\mathbb{C})$ 为 CM 点，并说 $P$ 具有由二次序 $\mathcal{O}$ 给出的 CM，如果 $A$ 与 $A'$ 都具有由 $\mathcal{O}$ 给出的 CM。在这种情形，复乘理论告诉我们
+\[
+P \in X_0(N)(H_{\mathcal{O}}),\quad \text{其中 } H_{\mathcal{O}} = \text{附属于 } \mathcal{O} \text{ 的环类域。}
+\]
+
+\subsection{经典 Heegner 假设}
+\label{sec:classical-hyp}
+
+设 $\mathcal{O} \subset K$ 是判别式与 $N$ 互素的虚二次序。
+
+\begin{lemma}[{\cite[命题 3.8]{ch07:Dar04}}]
+\label{lem:heegner-hyp}
+下列条件等价：
+\begin{enumerate}[(1)]
+\item $X_0(N)$ 上存在具有由 $\mathcal{O}$ 给出的 CM 的点。
+\item 整除 $N$ 的所有素数 $\ell$ 在 $K$ 中分裂。
+\end{enumerate}
+\end{lemma}
+
+条件 (1) 与 (2) 称为 Heegner 假设。于是，当 Heegner 假设成立时，上述构造给出 $E$ 上一批系统的代数点，它们定义在 $K$ 的特定类域上。鉴于 Heegner 点对椭圆曲线算术理论的重要性（见 \cite{ch07:Dar} 或 \cite[第 3 章]{ch07:Dar04}），人们自然希望有类似的构造，得到定义在虚二次域的类域上的代数点，而这些虚二次域不一定满足这一严格的假设，并希望有在实践中计算这些点的方法。这样的推广需要允许 $E$ 由某些 Shimura 曲线来一致化。
+
+\section{Shimura-Heegner 点}
+\label{sec:shimura-heegner}
+
+\subsection{Shimura 曲线参数化（在 $\mathbb{Q}$ 上）}
+\label{sec:shimura-param}
+
+设 $N$ 无平方因子，并设 $N = N^+ N^-$ 是 $N$ 的一个分解，使得 $N^-$ 有偶数个素因子。设 $C$ 是 $\mathbb{Q}$ 上恰在 $N^-$ 处分歧的唯一四元数代数。（关于四元数代数的基本定义，见 \cite[§1.2]{ch07:Voi} 或综合性的 \cite{ch07:Vig80}。）固定 $C \otimes_{\mathbb{Q}} \mathbb{R}$ 与 $M_2(\mathbb{R})$ 的一个等同 $\iota_\infty$。设 $S$ 是 $C$ 中水平为 $N^+$ 的 Eichler 序，并置
+\[
+\Gamma^C(S) = \{\iota_\infty(s) : s \in S, \det \iota_\infty(s) = 1\}/\{\pm 1\} \subset \mathrm{PSL}_2(\mathbb{R}).
+\]
+群 $\Gamma^C(S)$ 在 $\mathcal{H}$ 上不连续地作用，其商记为 $X^C(S)(\mathbb{C})$。
+
+\begin{example}
+\label{ex:shimura-ex1}
+若 $N^- = 1$，则 $C \cong M_2(\mathbb{Q})$，$S$ 可取为
+\[
+R_0(N) := \left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in M_2(\mathbb{Z}) : N^+ \text{ 整除 } c\right\}.
+\]
+在这种情形，群 $\Gamma^C(S)$ 就是通常的同余子群 $\Gamma_0(N)$。已知 $X^C(S)(\mathbb{C})$ 紧当且仅当 $N^- \neq 1$。
+\end{example}
+
+\begin{example}
+\label{ex:shimura-ex2}
+设 $p \equiv 3 \pmod 4$，$N^+ = 1$ 且 $N^- = 2p$。则四元数代数 $C$ 就是 Voight 在 \cite{ch07:Voi} 中记为 $\left(\frac{-1,p}{\mathbb{Q}}\right)$ 的那个代数。Eichler 序 $S$ 就是 $C$ 的一个极大序，并在 $C^*$ 的共轭意义下唯一。
+\end{example}
+
+模形式空间 $\mathcal{S}_2(\Gamma^C(S))$（带有完整的 Hecke 作用）可以如经典情形 $N^- = 1$ 那样定义。由 $E$ 的模性与 Jacquet–Langlands 对应，存在特征形式 $g_E \in S_2(\Gamma^C(S))$，其 Hecke 特征值系 $\{a_p(g_E)\} = \{a_p(E)\}$，以及映射
+\[
+\Phi_{N^+,N^-} : \mathrm{Div}^0 \mathcal{H} \to \Jac X^C(S)(\mathbb{C}) \to E(\mathbb{C})
+\]
+由下式给出
+\[
+(\tau') - (\tau) \mapsto W\left(\int_\tau^{\tau'} g_E(z)\,dz\right),
+\]
+其中 $W$ 是 $E(\mathbb{C})$ 的 Weierstrass 参数化。若 $N^- = 1$，则我们回到第 \ref{sec:modparam} 小节的情形，$\Phi_{N^+,N^-}$ 由映射 $\Phi_N$ 诱导。
+
+\begin{translatornote}
+译注：原书此处作 $g_E \in S_2(\Gamma^C(S))$，与本书他处记号 $\mathcal{S}_2$ 不一致，疑为排印错误；译文照原文。
+\end{translatornote}
+
+\subsection{CM 点}
+\label{sec:shimura-cm}
+\label{sec:ch07:2.2}
+
+\begin{theorem}[Shimura]
+\label{thm:shimura}
+$X^C(S)(\mathbb{C})$ 是一条定义在 $\mathbb{Q}$ 上的曲线 $X^C(S)$ 的复点集。这条曲线分类带有“水平 $N^+$-结构”且自同态环包含 $S$ 的阿贝尔曲面。
+\end{theorem}
+
+（关于这个模问题的讨论，见 \cite[第 1 章]{ch07:Zha01}。）
+
+设 $\mathcal{O} \subset K$ 为虚二次序。我们说 $X^C(S)(\mathbb{C})$ 中的点 $P$ 具有由 $\mathcal{O}$ 给出的 CM，如果它对应于一个阿贝尔曲面，其自同态环包含 $\mathcal{O}$ 作为一个与 $S$ 交换的子环。记 $\mathrm{CM}(\mathcal{O})$ 为所有这种点 $P$ 的集合。由 $\Phi_{N^+,N^-}$ 诱导的映射 $\Jac X^C(S)(\mathbb{C}) \to E(\mathbb{C})$ 也定义在 $\mathbb{Q}$ 上，因此
+\[
+\Phi_{N^+,N^-}(\mathrm{Div}^0 \mathrm{CM}(\mathcal{O})) \subset E(H_{\mathcal{O}}).
+\]
+我们称 $E$ 上这些点为 Shimura–Heegner 点。
+
+\subsection{Shimura-Heegner 假设}
+\label{sec:shimura-hyp}
+
+设 $\mathcal{O} \subset K$ 是判别式与 $N$ 互素的虚二次序。
+
+\begin{lemma}
+\label{lem:shimura-hyp}
+下列条件等价：
+\begin{enumerate}[(1)]
+\item 集合 $\mathrm{CM}(\mathcal{O})$ 非空。
+\item 整除 $N^+$（相应地，$N^-$）的所有素数 $\ell$ 在 $K$ 中分裂（相应地，惰性）。
+\end{enumerate}
+\end{lemma}
+
+把条件 (1) 与 (2) 称为 Shimura–Heegner 假设。若 Shimura–Heegner 假设对 $K$ 的极大序 $\mathcal{O}$ 成立，则称 $(N^+, N^-, K)$ 为一个 Shimura–Heegner 三元组。（这不是标准术语，仅在本段中使用。）对于给定的判别式与 $N$ 互素的虚二次域 $K$，存在分解 $N = N^+ N^-$ 使得 $(N^+, N^-, K)$ 为 Shimura–Heegner 三元组，当且仅当 $L(E/K, s)$ 的函数方程中的符号为 $-1$。于是，恰在 Birch–Swinnerton-Dyer 猜想由奇偶性原因预言 $E(K)$ 的秩为正时，我们有一种 Heegner 点类型的构造可用。
+
+\subsection{实二次域上的椭圆曲线}
+\label{sec:real-quad}
+
+椭圆曲线由 Shimura 曲线参数化的现象可以推广到定义在全实域上的某些椭圆曲线。为简单起见，设 $F$ 为实二次域，其无穷位为 $\sigma_1$ 与 $\sigma_2$，$\mathfrak{p}$ 为 $F$ 的一个有限素位。（更为神秘的虚二次基域情形将在 \cite{Gre} 中讨论。）设 $C$ 为在 $\mathfrak{p}$ 与 $\sigma_1$ 处分歧的四元数 $F$-代数，$S$ 为 $C$ 的一个极大序。固定一个同构
+\[
+\iota_{\sigma_2} : C \otimes_{\sigma_2} \mathbb{R} \to M_2(\mathbb{R}),
+\]
+并令
+\[
+\Gamma^C(S) = \{\iota_{\sigma_2}(s) : s \in S, \det \iota_{\sigma_2}(s) = 1\}/\{\pm 1\} \subset \mathrm{PSL}_2(\mathbb{R}).
+\]
+如前，$\Gamma^C(S)$ 在 $\mathcal{H}$ 上不连续地作用。商 $\Gamma\backslash\mathcal{H}$ 是一个紧 Riemann 曲面，它可以描述为一条 Shimura 曲线 $X$ 的复点，并有相应的 CM 理论。
+
+设 $f \in \mathcal{S}_2(\mathfrak{p})$ 为具有有理 Hecke 特征值的 Hilbert 模新形式。则 Jacquet–Langlands 对应连同 Eichler–Shimura 构造蕴涵存在一条椭圆曲线 $E/F$，它由 $X$ 的雅可比簇 $J$ 参数化，其 $L$-函数与 $f$ 的 $L$-函数相合。同样，我们希望计算 $J$ 上零次 CM 除子在 $E$ 上的像，我们也称之为 Shimura–Heegner 点。
+
+\section{计算 Heegner 点与 Shimura-Heegner 点}
+\label{sec:computing}
+
+经典 Heegner 点可以用公式 \eqref{eq:phiN} 高效地计算。量 $a_n(f_E)$ 可以用公式
+\[
+a_p(f_E) = p + 1 - \#\tilde{E}(\mathbb{F}_p)
+\]
+来计算（其中 $p$ 为素数，$\tilde{E}$ 是 $E$ 模 $p$ 的约化），再结合 $L(f_E, s)$ 的 Euler 乘积。细节与复杂度分析见 \cite{ch07:Elk94}。
+
+仍有下列问题：当 $N^- \neq 1$ 时，我们如何高效地计算 $\Phi_{N^+,N^-}$，从而计算 Shimura–Heegner 点？模参数化 $\Phi_N$（见 \eqref{eq:phiN}）的可计算性依赖于 $f_E$ 的 Fourier 展开。当 $N^- \neq 1$ 时，这样的展开并不存在。当 $E$ 定义在实二次域上时又如何呢？
+
+在本卷他的文章 \cite{ch07:Voi} 中，John Voight 讨论了计算某些 Shimura 曲线上 CM 点的高效方法。不幸的是（对我们的目的而言），他讨论的曲线都是零亏格的，因而不能参数化椭圆曲线。
+
+N. Elkies \cite{ch07:Elk98} 也发展了在某些情形下用阿基米德分析与群 $\Gamma^C(S)$ 的显式表示来进行这些计算的方法。他的方法实际上与 Voight 的方法相关。
+
+我们给出一种基于 $p$-进分析的方法。我们的主要工具是 Cherednik–Drinfeld 定理、$p$-进积分以及定四元数代数上的刚解析自守形式理论。
+
+\section{$p$-进积分与一致化}
+\label{sec:padic}
+
+\subsection{Cherednik-Drinfeld 不变量互换}
+\label{sec:cherednik}
+
+设 $E/\mathbb{Q}$ 是导子为 $N = N^+ N^-$ 的椭圆曲线，并设 $p$ 是整除 $N^-$ 的素数。（特别地，$N^- \neq 1$。）设 $B$ 是在整除 $N^-/p$ 的素数以及无穷位处分歧的四元数代数。（我们互换了位 $p$ 与无穷位的角色——这就是本小节标题的由来。）设 $R$ 是 $B$ 中水平为 $N^+ p$ 的 Eichler $\mathbb{Z}$-序。
+
+\begin{example}
+\label{ex:ham-quat}
+在例 \ref{ex:shimura-ex2} 的情形，$B$ 是 Hamilton 四元数代数，在 \cite{ch07:Voi} 中记为 $\left(\frac{-1,-1}{\mathbb{Q}}\right)$。
+\end{example}
+
+由于 $B$ 在 $p$ 处分裂，我们可以选择一个同构
+\[
+\iota_p : B_p := B \otimes_{\mathbb{Q}} \mathbb{Q}_p \longrightarrow M_2(\mathbb{Q}_p)
+\]
+使得 $\iota_p$ 诱导 $R_p := R \otimes_{\mathbb{Z}} \mathbb{Z}_p$ 与下者的同构
+\[
+R_0(p\mathbb{Z}_p) := \left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in M_2(\mathbb{Z}_p) : p \text{ 整除 } c\right\}.
+\]
+
+\subsection{$p$-进一致化定理}
+\label{sec:padic-unif-thm}
+
+\begin{definition}[乘法积分]
+\label{def:multint}
+设
+\begin{itemize}
+\item $\mathcal{B}_n$ 是 $\mathbb{P}^1(\mathbb{Q}_p)$ 分解为 $p^n + p^{n-1}$ 个半径为 $p^{-n}$ 的球的标准分解，
+\item $\mu$ 是 $\mathbb{P}^1(\mathbb{Q}_p)$ 上的一个 $\mathbb{Z}$-值测度，
+\item $f$ 是 $\mathbb{P}^1(\mathbb{Q}_p)$ 上的一个连续非零函数。
+\end{itemize}
+定义
+\[
+\mint_{\mathbb{P}^1(\mathbb{Q}_p)} f(x)\,d\mu(x) = \lim_{n\to\infty} \prod_{U \in \mathcal{B}_n} f(t_U)^{\mu(U)},
+\]
+其中 $t_U$ 是 $U$ 的任一点。
+\end{definition}
+
+在他的 $p$-进一致化讲座 \cite{ch07:Dar} 中，Darmon 构造了 $\mathbb{P}^1(\mathbb{Q}_p)$ 上的一个 $\mathbb{Z}$-值分布 $\mu_E$（即 $\mathbb{P}^1(\mathbb{Q}_p)$ 的紧开子集上的一个有限可加 $\mathbb{Z}$-值函数），它在 $R[1/p]$ 中约化范数为 $1$ 的单位群 $R[1/p]_1^\dagger$ 下不变。（群 $B_p^*$ 通过 $\iota_p$ 作用在射影直线 $\mathbb{P}^1(\mathbb{Q}_p)$ 上，从而作用在其紧开子集上。）设
+\[
+\mathcal{H}_p := \mathbb{P}^1(\mathbb{C}_p) - \mathbb{P}^1(\mathbb{Q}_p)
+\]
+为 $p$-进上半平面，并设
+\[
+\mathrm{Tate} : \mathbb{C}_p^* \to E(\mathbb{C}_p)
+\]
+为 $E$ 的 Tate 参数化。
+
+\begin{theorem}[$E$ 的 $p$-进一致化]
+\label{thm:padic-unif}
+\begin{enumerate}[(1)]
+\item (Cherednik-Drinfeld) 存在典范满射
+\[
+\mathrm{CD} : \mathcal{H}_p \longrightarrow X^C(S)(\mathbb{C}_p).
+\]
+\item (Bertolini-Darmon) 映射 $\mathrm{CD}$ 满足
+\[
+\Phi_{N^+,N^-}((\mathrm{CD}(\tau')) - (\mathrm{CD}(\tau))) = \mathrm{Tate}\left(\mint_{\mathbb{P}^1(\mathbb{Q}_p)} \left(\frac{x-\tau'}{x-\tau}\right) d\mu_E(x)\right).
+\]
+\end{enumerate}
+此外，可以显式地描述 $\mathrm{CD}^{-1}(\mathrm{CM}(\mathcal{O})) \subset \mathcal{H}_p$。
+\end{theorem}
+
+\subsection{一些细节}
+\label{sec:details}
+
+在本小节，我们简要说明映射 $\mathrm{CD}$ 是如何构造的，并确定集合 $\mathrm{CD}^{-1}(\mathrm{CM}(\mathcal{O})) \subset \mathcal{H}_p$。设
+\[
+\Gamma^B(R[1/p]) = \{\iota_p(r) : r \in R[1/p], \det \iota_p(r) = 1\}/\{\pm 1\} \subset \mathrm{PSL}_2(\mathbb{Q}_p).
+\]
+群 $\Gamma^B(R[1/p])$ 在 $\mathcal{H}_p$ 上不连续地作用，商 $\Gamma^B(R[1/p])\backslash \mathcal{H}_p$ 具有刚解析曲线的结构。为证明定理 \ref{thm:padic-unif} 的 (1)，Cherednik 与 Drinfeld 证明存在典范刚解析同构
+\[
+\mathrm{CD} : \Gamma^B(R[1/p])\backslash \mathcal{H}_p \longrightarrow X^C(S)_{\mathbb{C}_p}.
+\]
+
+设 $\mathcal{O} \subset K$ 是满足 Shimura–Heegner 假设的虚二次序。若 $\mathcal{O}[1/p]$ 到 $R[1/p]$ 的一个嵌入 $\psi$ 不能延拓为 $K$ 中更大的 $\mathbb{Z}[1/p]$-序的嵌入，则称 $\psi$ 为最优嵌入，记 $\mathcal{E}_p(\mathcal{O})$ 为所有这种最优嵌入的集合。Shimura–Heegner 假设保证 $\mathcal{E}_p(\mathcal{O})$ 非空。对每个 $\psi \in \mathcal{E}_p(\mathcal{O})$，群 $\mathcal{O}[1/p]^*$ 通过复合 $\iota_p \circ \psi$ 作用在 $\mathcal{H}_p$ 上，有唯一不动点 $\tau_\psi \in \mathcal{H}_p$，满足
+\[
+\alpha \begin{pmatrix} \tau_\psi \\ 1 \end{pmatrix} = \psi(\alpha) \begin{pmatrix} \tau_\psi \\ 1 \end{pmatrix}
+\]
+对所有 $\alpha \in \mathcal{O}[1/p]^*$ 成立。设 $\mathcal{H}_p(\mathcal{O})$ 为所有这种 $\tau_\psi$ 的集合。可以证明（见 \cite{BD96}）
+\[
+\mathcal{H}_p(\mathcal{O}) = \mathrm{CD}^{-1}(\mathrm{CM}(\mathcal{O})).
+\]
+置
+\begin{equation}
+\label{eq:Jdef}
+J(\tau, \tau') = \mint_{\mathbb{P}^1(\mathbb{Q}_p)} \left(\frac{x-\tau'}{x-\tau}\right) d\mu_E(x).
+\end{equation}
+由定理 \ref{thm:padic-unif} 的陈述 (2)，对 $\tau, \tau' \in \mathcal{H}_p(\mathcal{O})$，点 $\mathrm{Tate}(J(\tau, \tau'))$ 是 $E$ 上定义在附属于 $\mathcal{O}$ 的环类域 $H_{\mathcal{O}}$ 上的 Shimura–Heegner 点。更一般地，我们感兴趣的是任意元 $\mathfrak{d} \in \mathrm{Div}^0 \mathcal{H}_p(\mathcal{O})$ 在 $E(H_{\mathcal{O}})$ 中的像。设 $\mathfrak{d}$ 形如
+\[
+\mathfrak{d} = \sum_{i=1}^n ((\tau_i') - (\tau_i)).
+\]
+为以后使用，我们引入记号
+\[
+\mint_{\mathfrak{d}} \omega_{\mu_E} = \prod_{i=1}^n J(\tau_i, \tau_i').
+\]
+于是我们有
+\[
+\Phi_{N^+,N^-}(\mathfrak{d}) = \mathrm{Tate}\left(\mint_{\mathfrak{d}} \omega_{\mu_E}\right).
+\]
+
+我们不仅能解析地描述 Shimura–Heegner 点，还能描述 $\Gal H_{\mathcal{O}}/K$ 在它们上的作用：可以证明（见 \cite[§3.2]{Gro87}），类群 $\Pic \mathcal{O}$ 自由地作用在集合 $\mathcal{H}_p(\mathcal{O})$ 上。设
+\[
+\mathrm{rec} : \Pic \mathcal{O} \longrightarrow \Gal H_{\mathcal{O}}/K
+\]
+为由类域论的互反同态诱导的映射。
+
+\begin{theorem}[Shimura 互反律]
+\label{thm:reciprocity}
+设 $\tau, \tau' \in \mathcal{H}_p(\mathcal{O})$，则对所有 $\alpha \in \Pic \mathcal{O}$，有
+\[
+\Phi_{N^+,N^-}((\tau'^\alpha) - (\tau^\alpha)) = \Phi_{N^+,N^-}((\tau') - (\tau))^{\mathrm{rec}\, \alpha}.
+\]
+\end{theorem}
+
+我们在计算中广泛使用 Shimura 互反律。
+
+总结本节，我们看到，要 $p$-进地计算 Shimura–Heegner 点，只需能计算形如 \eqref{eq:Jdef} 的 $p$-进积分。
+
+\section{计算 $p$-进积分}
+\label{sec:computing-integrals}
+
+\subsection{朴素方法}
+\label{sec:naive}
+
+自然的尝试是根据定义来计算 $J(\tau, \tau')$，即计算定义乘法积分的“Riemann 乘积”（见定义 \ref{def:multint}）。可以证明，假设点 $\tau$ 与 $\tau'$ 的约化位于 $\mathbb{P}^1(\overline{\mathbb{F}}_p) - \mathbb{P}^1(\mathbb{F}_p)$ 中并不失一般性，在本文余下部分我们将在这一假设下工作。在这种情形，不难证明
+\[
+J(\tau, \tau') \equiv^* \prod_{U \in \mathcal{B}_N} \left(\frac{t_U - \tau'}{t_U - \tau}\right)^{\mu(U)} \pmod{p^N},
+\]
+其中 $x \equiv^* y \pmod{p^N}$ 表示 $x/y - 1 \equiv 0 \pmod{p^N}$。不幸的是，$\mathcal{B}_N$ 的大小是 $p^N + p^{N-1}$——关于 $N$ 指数增长。因此，朴素方法不能把 \eqref{eq:Jdef} 的计算做到高精度。
+
+\subsection{方法概述}
+\label{sec:outline}
+
+在本小节，我们概述计算 \eqref{eq:Jdef} 从而计算 Shimura–Heegner 点的另一种方法。完整细节见 \cite{Gre06}。
+
+首先，我们注意到 $J(\tau, \tau')$ 的 Teichmüller 代表元与下者的 Teichmüller 代表元相同：
+\[
+\prod_{a=0}^{p-1} \left(\frac{a-\tau'}{a-\tau}\right)^{\mu(a + p\mathbb{Z}_p)},
+\]
+这是一个容易计算的量。因此，只需计算 $\log J(\tau, \tau')$，其中“$\log$”表示满足 $\log p = 0$ 的 $p$-进对数的（标准）分支。
+
+为简单起见，我们假设存在某个 $i \in R[1/p]_1^\dagger$ 使得 $\iota_p(i) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$。例如，若 $B$ 是 Hamilton 四元数代数，这很容易办到。记
+\[
+\log J(\tau, \tau') = \sum_{a \in \mathbb{P}^1(\mathbb{F}_p)} \log J_a(\tau, \tau'),\quad \text{其中}
+\]
+\[
+J_a(\tau, \tau') = \mint_{\mathbf{b}_a} \left(\frac{x-\tau'}{x-\tau}\right) d\mu_E(x),
+\]
+$\mathbf{b}_a$ 是 $a$ 附近的标准剩余圆盘。设
+\[
+J_\infty(\tau) = \mint_{\mathbf{b}_0} (1 + \tau x)\, d\mu_E(x),
+\]
+\[
+J_a(\tau) = \mint_{\mathbf{b}_a} (x-\tau)\, d\mu_E(x),\quad 0 \le a \le p-1.
+\]
+则对每个 $a \in \mathbb{P}^1(\mathbb{F}_p)$，有
+\[
+J_a(\tau, \tau') = J_a(\tau')/J_a(\tau).
+\]
+（要对 $a = \infty$ 证明上式，我们使用上面关于 $i$ 存在的假设。）
+
+直接的推导（见 \cite[§1.3]{ch07:DP06}）表明展开式
+\begin{equation}
+\label{eq:logJinf}
+\log J_\infty(\tau) = \sum_{n \ge 1} \frac{(-1)^n}{n} \tau^n \omega(0,n),
+\end{equation}
+\begin{equation}
+\label{eq:logJa}
+\log J_a(\tau) = \sum_{n \ge 1} \frac{1}{n(a-\tau)^n} \omega(a,n),\quad 0 \le a \le p-1.
+\end{equation}
+成立，其中（沿用 \cite{ch07:DP06} 的记号）
+\[
+\omega(a,n) = \int_{\mathbf{b}_a} (x-a)^n\, d\mu_E(x),\quad 0 \le a \le p-1.
+\]
+设
+\begin{equation}
+\label{eq:Mprime}
+M' = \max\{n : \ord_p(p^n/n) < M\},\quad M'' = M + \left\lfloor \frac{\log M'}{\log p} \right\rfloor.
+\end{equation}
+考察公式 \eqref{eq:logJinf}、\eqref{eq:logJa} 与 \eqref{eq:Mprime}，容易推出如下结论：
+
+\begin{proposition}
+\label{prop:precision}
+要把 $\log J(\tau, \tau')$ 计算到 $p^{-M}$ 的精度，只需计算数据
+\begin{equation}
+\label{eq:data}
+\omega(a,n) \pmod{p^{M''}},\quad 0 \le a \le p-1,\quad 0 \le n \le M'.
+\end{equation}
+\end{proposition}
+
+\begin{theorem}
+\label{thm:complexity}
+数据 \eqref{eq:data} 可以在 $O(M^3 p^3 \log M)$ 次运算内算出，运算对象是大小为 $p^M$ 量级的整数。
+\end{theorem}
+
+定理 \ref{thm:complexity} 在 \cite[命题 7]{Gre06} 中有详细证明。其想法是把矩 $\omega(a,n)$ 与定四元数代数 $B$ 上的某些自守形式联系起来。我们证明数据 \eqref{eq:data} 以自然的方式编码在一个自守形式 $\Phi^{M''}$ 中，该形式取值于 $\mathbb{Z}_p$ 上的“近似分布”模。$\Phi^{M''}$ 由有限量数据刻画，可以在计算机上很好地表示。形式 $\Phi^{M''}$ 是一列逼近 $\Phi_n$ 中的第 $M''$ 项。从第 $n$ 个逼近 $\Phi_n$ 到第 $(n+1)$ 个 $\Phi_{n+1}$ 的过渡通过应用 Hecke 算子 $U_p$ 来进行，这一过程可以算法化地执行。所需的 $M''$ 次 $U_p$ 算子应用中，每一次需要在 $\mathbb{Z}/p^{M''}\mathbb{Z}$ 的元上做 $O(M^2 p^3 \log M)$ 次运算。定理 \ref{thm:complexity} 的运行时间估计由 $M'' \approx M$ 这一事实推出。
+
+\section{样本计算}
+\label{sec:samples}
+
+\begin{example}
+\label{ex:sample1}
+设 $E/\mathbb{Q}$ 为曲线
+\[
+E : y^2 + xy + y = x^3 + x^2 - 70x - 279 \quad (38B2)
+\]
+其导子为 $N = 38 = 2 \cdot 19$。取 $N^- = N$ 且 $p = 19$，如例 \ref{ex:ham-quat}，则 $B$ 是 Hamilton 四元数代数。考虑极大序 $\mathcal{O} = \mathbb{Z}[\xi] \subset K = \mathbb{Q}(\xi)$，其中
+\[
+\xi = \frac{1 + \sqrt{-195}}{2}.
+\]
+2 与 19 在 $K$ 中都是惰性的，因此 Shimura-Heegner 假设成立。可以算出
+\[
+\Pic \mathcal{O} = \mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/2\mathbb{Z},\quad H_{\mathcal{O}} = K(\sqrt{-3}, \sqrt{5})
+\]
+设 $\chi_1, \chi_2, \chi_3$ 是 $\Pic \mathcal{O}$ 的恰为 2 阶的特征标。假设这些特征标的编号使得对应于 $\chi_1, \chi_2$ 与 $\chi_3$ 的域分别是 $K(u)$、$K(v)$ 与 $K(w)$，其中
+\[
+u = \frac{1 + \sqrt{-15}}{2},\quad v = \frac{1 + \sqrt{5}}{2},\quad w = \frac{1 + \sqrt{65}}{2}.
+\]
+我们指出，$K(u, v, w)$ 是 $K$ 的 Hilbert 类域。选取 $\mathcal{O}$ 到 $B$ 的极大序的一个最优嵌入，设 $\tau \in \mathcal{H}_p(\mathcal{O})$ 为其不动点。定义零次 CM 除子
+\[
+\mathfrak{d}_i = \sum_{\alpha \in \Pic \mathcal{O}} \chi_i(\alpha) \tau^\alpha,\quad i = 1, 2, 3.
+\]
+（注意这有意义，因为 $\chi$ 取值于 $\{1, -1\}$。）定义对应于平凡特征标的零次除子
+\[
+\mathfrak{d}_0 = \sum_{\alpha \in \Pic \mathcal{O}} ((3 + 1 - T_3)\tau)^\alpha,
+\]
+其中 $T_3$ 是通常的 Hecke 算子。置
+\[
+P_i = \mathrm{Tate}\left(\mint_{\mathfrak{d}_i} \omega_{\mu_E}\right),\quad i = 0, 1, 2, 3.
+\]
+\end{example}
+
+我们计算了 $P_i \in E(K_{19})$ 模 $19^{40}$ 的 19-进逼近。这些逼近被识别为整体点
+\begin{align*}
+P_0 &= (-4610/39, (-277799\xi + 228034)/1521), \\
+P_1 &= (25/12, -94/9u + 265/72), \\
+P_2 &= (10, -11v), \\
+P_3 &= (1928695/2548, (-2397574904w + 1023044339)/463736).
+\end{align*}
+
+但我们如何把 19-进逼近识别为具有代数坐标的点呢？我们把 $K_{19}$ 的一般元 $19^a u + 19^b v \xi$（其中 $u, v \in \mathbb{Z}_{19}^*$）表示为四元组 $(a, u \pmod{19^{40}}, b, v \pmod{19^{40}})$。于是，要把这样一个逼近识别为 $K$ 的元，只需能把 $\mathbb{Z}_{19}^*$ 的元的逼近识别为有理数。这用如 \cite{ch07:DP06} 中的格约化技术来实现。这些想法使我们能把 $P_0$ 的坐标识别为 $K$ 的元。坐标 $x(P_1)$ 与 $y(P_1)$ 应在 $K(u)$ 上有理，而非在 $K$ 本身上。设 $\sigma$ 为 $\Gal K(u)/K$ 的一个生成元。利用 Shimura 互反律，我们可以在 $K_{19}$ 中计算 $x(P_1)^\sigma$ 与 $y(P_1)^\sigma$ 的逼近。若 $x(P_1) = u + v\sqrt{-15}$，其中 $u, v \in K$，则
+\[
+u = \frac{1}{2}(x(P_1) + x(P_1)^\sigma),\quad v = \frac{1}{2\sqrt{-15}}(x(P_1) - x(P_1)^\sigma).
+\]
+固定 $K(u)$ 到 $K_{19}$ 的一个嵌入，我们可以把 $u$ 与 $v$ 作为 $K_{19}$ 的元来计算其逼近，再尝试如上所述把它们识别为 $K$ 的元。坐标 $y(P_1)$ 以及 $P_2$ 与 $P_3$ 的坐标都用同样的方法确定。
+
+我们指出，在这个例子中，把数据 \eqref{eq:data} 计算到 40 位 19-进数字的精度大约用了一分钟。
+
+\begin{example}
+\label{ex:sample2}
+设
+\[
+\omega = \frac{1 + \sqrt{5}}{2},\quad F = \mathbb{Q}(\omega),
+\]
+考虑椭圆曲线
+\[
+E : y^2 + xy + \omega y = x^3 - (\omega + 1)x^2 - (30\omega + 45)x - (11\omega + 117).
+\]
+其导子为 $(3 - 5\omega) =: \mathfrak{p}$。（我们有 $(31) = \mathfrak{p}\bar{\mathfrak{p}}$。）在这种情形，起作用的定四元数代数 $B$ 是 Hamilton 四元数 $\mathbb{Q}$-代数到 $F$ 的基变换。
+
+考虑 CM 域 $K = F(\sqrt{2\omega - 15})$ 及其极大序 $\mathcal{O}$。$\Pic \mathcal{O} \cong \mathbb{Z}/8\mathbb{Z}$，因而有唯一的恰为 2 阶的特征标 $\chi$，其对应域为 $K(\sqrt{-13\omega + 2})$。选取基点 $\tau \in \mathcal{H}_p(\mathcal{O})$，定义除子
+\[
+\mathfrak{d}_\chi = \sum_{\alpha \in \Pic \mathcal{O}} \chi(\alpha) \tau^\alpha
+\]
+以及点
+\[
+P_\chi = \mathrm{Tate}\left(\mint_{\mathfrak{d}_\chi} \omega_{\mu_E}\right)
+\]
+与 $\chi$ 相关联。（同样，这有意义，因为 $\chi$ 取值于 $\{1, -1\}$。）
+\end{example}
+
+利用上述技巧，点 $P_\chi$ 被识别为整体点
+\[
+(x, y) \in E(F(\sqrt{-13\omega + 2})),\quad \text{其中}
+\]
+\begin{align*}
+x &= 1/501689727224078580 \times \\
+&\qquad (-20489329712955302181\omega + 1590697243182535465) \\
+y &= 1/794580338951539798133856600 \times \\
+&\qquad (-24307562136394751979713438023\omega - 52244062542753980406680036861) \\
+&\qquad \times \sqrt{-13\omega + 2} \\
+&\qquad + 1/1003379454448157160 \times \\
+&\qquad (19987639985731223601\omega - 1590697243182535465).
+\end{align*}
+
+我们的计算全部使用 Magma 计算机代数系统完成。
+
+\begin{thebibliography}{Zha01}
+
+\bibitem{BD96} M. Bertolini and H. Darmon, \textit{Heegner points on Mumford-Tate curves}, Invent. Math. \textbf{126} (1996), no.~3, 413--456. MR 1419003 (97k:11100)
+
+\bibitem{ch07:Dar} H. Darmon, \textit{Rational points on curves}，在本卷中。
+
+\bibitem{ch07:Dar04} H. Darmon, \textit{Rational points on modular elliptic curves}, CBMS Regional Conference Series in Mathematics, vol.~101, Published for the Conference Board of the Mathematical Sciences, Washington, DC, 2004. MR 2020572 (2004k:11103)
+
+\bibitem{ch07:DP06} H. Darmon and R. Pollack, \textit{Efficient calculation of Stark-Heegner points via overconvergent modular symbols}, Israel J. Math. \textbf{153} (2006), 319--354. MR 2254648 (2007k:11077)
+
+\bibitem{ch07:Elk94} N. D. Elkies, \textit{Heegner point computations}, Algorithmic number theory (Ithaca, NY, 1994) (L. M. Adleman and M.-D. Huang, eds.), Lecture Notes in Comput. Sci., vol.~877, Springer, Berlin, 1994, proceedings of ANTS-1, 1994, pp.~122--133. MR 1322717 (96f:11080)
+
+\bibitem{ch07:Elk98} ———, \textit{Shimura curve computations}, Algorithmic number theory (Portland, OR, 1998) (J. P. Buhler, ed.), Lecture Notes in Comput. Sci., vol.~1423, Springer, Berlin, 1998, proceedings of ANTS-3, 1998, pp.~1--47. MR 1726059 (2001a:11099)
+
+\bibitem{Gre} M. Greenberg, \textit{The arithmetic of elliptic curves over imaginary quadratic fields and Stark-Heegner points}，在本卷中。
+
+\bibitem{Gre06} ———, \textit{Heegner point computations via numerical $p$-adic integration}, Algorithmic number theory (F. Hess, S. Pauli, and M. Pohst, eds.), Lecture Notes in Comput. Sci., vol.~4076, Springer, Berlin, 2006, proceedings of ANTS-7, 2006, pp.~361--376. MR 2282936 (2008a:11069)
+
+\bibitem{Gro87} B. H. Gross, \textit{Heights and the special values of $L$-series}, Number theory (Montreal, Que., 1985) (H. Kisilevsky and J. Labute, eds.), CMS Conf. Proc., vol.~7, Amer. Math. Soc., Providence, RI, 1987, pp.~115--187. MR 894322 (89c:11082)
+
+\bibitem{ch07:Vig80} M.-F. Vign\'eras, \textit{Arithm\'etique des alg\`ebres de quaternions}, Lecture Notes in Mathematics, vol.~800, Springer, Berlin, 1980. MR 580949 (82i:12016)
+
+\bibitem{ch07:Voi} J. Voight, \textit{Shimura curve computations}，在本卷中。
+
+\bibitem{ch07:Zha01} S.-W. Zhang, \textit{Heights of Heegner points on Shimura curves}, Ann. of Math. (2) \textbf{153} (2001), no.~1, 27--147. MR 1826411 (2002g:11081)
+
+\end{thebibliography}
+
+{\small
+\noindent\textit{Department of Mathematics, McGill University, Montreal, Quebec, Canada}\\
+\textit{Current address: Max-Planck-Institut f\"ur Mathematik, 53111 Bonn, Germany}\\
+\textit{E-mail address:} \texttt{fmgreenberg@gmail.com}
+}
+
+%% 完成：PDF pp122–131；公式 55 个（带编号 6 个：(1.1)、(4.1)、(5.1)–(5.4)）；图 0 张；译注 1 则；新增术语：模参数化（modular parametrization）、二次序（quadratic order）、虚二次序（imaginary quadratic order）、环类域（ring class field）、Heegner 假设（Heegner hypothesis）、四元数代数（quaternion algebra）、Eichler 序（Eichler order）、水平结构（level structure）、Shimura–Heegner 三元组（Shimura-Heegner triple）、全实域（totally real field）、Hilbert 模新形式（Hilbert modular newform）、Eichler–Shimura 构造（Eichler-Shimura construction）、Jacquet–Langlands 对应（Jacquet-Langlands correspondence）、Cherednik–Drinfeld 定理（Cherednik-Drinfeld theorem）、刚解析（rigid-analytic）、定四元数代数（definite quaternion algebra）、乘法积分（multiplicative integral）、$p$-进上半平面（$p$-adic upper half-plane）、Tate 参数化（Tate parametrization）、最优嵌入（optimal embedding）、互反同态（reciprocity homomorphism）、Teichmüller 代表元（Teichmüller representative）、剩余圆盘（residue disk）、近似分布（approximate distribution）、Hilbert 类域（Hilbert class field）、格约化（lattice reduction）、无平方因子（squarefree）、惰性（inert）、分裂（split）、复乘（complex multiplication）
+
+%% 修理工 2026-11-28（审校修复）：L308 R[1/p]_1^* → R[1/p]_1^dagger；\label{sec:2.2} 改名 sec:ch07:2.2。
+
+%% 拼装 2026-11-28（文献键去重）：本章与他章重名的 bibitem 键改名前缀 ch07:（如 GHS03→ch07:GHS03），本章内 cite 同步改指；显示标签与原书一致。

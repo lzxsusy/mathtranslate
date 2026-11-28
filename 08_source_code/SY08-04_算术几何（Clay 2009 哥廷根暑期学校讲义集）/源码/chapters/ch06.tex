@@ -1,0 +1,456 @@
+\chapter{Shimura 曲线计算}
+% 作者：John Voight
+% 原书 PDF pp110–121
+\renewcommand{\theequation}{\arabic{equation}}
+
+\begin{center}
+John Voight
+\end{center}
+
+\begin{center}
+\begin{minipage}{0.85\textwidth}
+\small
+\textbf{摘要}。我们首先把 Shimura 曲线介绍为 Riemann 曲面，然后介绍为某些阿贝尔簇的模空间。我们给出这些曲线的具体例子，并对它们做一些显式计算。
+\end{minipage}
+\end{center}
+
+\noindent{\small 2000 年数学主题分类。主分类 11G18，次分类 14G35。关键词与短语：Shimura 曲线，模空间，三角群。}
+
+\section{引言：模曲线}
+\label{sec:ch06-1}
+
+我们通过先回顾模曲线的定义来引出 Shimura 曲线。
+
+对每个 $N\in\mathbb{Z}_{>0}$，我们定义子群
+\[
+\Gamma_0(N)=\left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix}\in SL_2(\mathbb{Z}): c\equiv 0 \pmod N\right\}\subset SL_2(\mathbb{Z}).
+\]
+群 $\Gamma_0(N)$ 通过分式线性变换作用在完备化上半平面 $\mathfrak{H}^*=\mathfrak{H}\cup\mathbb{P}^1(\mathbb{R})$ 上，商 $X_0(N)_{\mathbb{C}}=\Gamma_0(N)\backslash\mathfrak{H}^*$ 可以赋予紧 Riemann 曲面的结构。曲线 $X_0(N)_{\mathbb{C}}$ 参数化（广义）椭圆曲线之间的循环 $N$-同源，因而具有一个定义在 $\mathbb{Q}$ 上的模型 $X_0(N)_{\mathbb{Q}}$。在 $X_0(N)_{\mathbb{Q}}$ 上，我们还有 \emph{CM 点}，它们对应于具有虚二次域 $K$ 的复乘（CM）的椭圆曲线之间的同源。
+
+Shimura 曲线产生于把这一构造从矩阵环 $M_2(\mathbb{Q})$ 推广到全实域 $F$ 上的某些四元数代数。一条 Shimura 曲线是上半平面 $\mathfrak{H}$ 被 $\mathrm{Aut}(\mathfrak{H})=\mathrm{PSL}_2(\mathbb{R})$ 的一个离散“算术”子群所作的商。这样的曲线也可以描述为一个模空间，从而得到一个定义在数域上的模型，并且同样带有 CM 点。
+
+经典模曲线的研究长期以来在理论与计算两方面都给数学家带来了丰厚的回报，并且一列不断扩充的猜想也被自然地推广到 Shimura 曲线的情形。这些曲线虽然乍看只是抽象地定义的，但也可以变得非常具体。
+
+在第~\ref{sec:ch06-2}~节中，我们简要回顾四元数代数的相关理论，然后把 Shimura 曲线定义为 Riemann 曲面。在第~\ref{sec:ch06-3}~节中，我们给出一个 $\mathbf{Q}$ 上 Shimura 曲线的详细例子。在第~\ref{sec:ch06-4}~节中，我们讨论 Shimura 曲线的算术：我们解释它们作为模空间的含义，并定义 CM 点、Atkin–Lehner 商与水平结构。最后，在第~\ref{sec:ch06-5}~节中，我们通过考虑来自三角群的 Shimura 曲线的情形来说明这些概念，在某种意义上这是最“简单”的一类，并对它们做一些显式计算。
+
+\section{四元数代数与复 Shimura 曲线}
+\label{sec:ch06-2}
+
+\subsection{四元数代数}
+\label{sec:ch06-2-1}
+
+关于本节，我们参考文献\cite{Vig80}。
+
+与引言中一样，我们再看 $SL_2(\mathbb{Z})\subset M_2(\mathbb{Q})$：我们取的是 $\mathbb{Q}$-代数 $M_2(\mathbb{Q})$ 中行列式为 $1$ 且元素为整数的元素组成的群。与 $M_2(\mathbb{Q})$ 类似的代数就是四元数代数。
+
+设 $F$ 是一个满足 $\mathrm{char}\,F\ne 2$ 的域。$F$ 上的一个\emph{四元数代数}是 $F$ 上 $4$ 维的中心单代数。等价地说，$F$-代数 $B$ 是四元数代数当且仅当存在 $\alpha,\beta\in B$，它们作为 $F$-代数生成 $B$，并满足
+\[
+\alpha^2=a,\quad \beta^2=b,\quad \beta\alpha=-\alpha\beta
+\]
+其中 $a,b\in F^*$。我们把这个代数记作 $B=\left(\frac{a,b}{F}\right)$。
+
+\begin{example}
+作为四元数代数的例子，我们有 $F$ 上的 $2\times 2$ 矩阵环，即 $M_2(F)\cong\left(\frac{1,1}{F}\right)$，以及 Hamilton 四元数除环 $\mathbb{H}=\left(\frac{-1,-1}{\mathbb{R}}\right)$。
+\end{example}
+
+从现在起，设 $B$ 表示 $F$ 上的一个四元数代数。存在唯一的反对合 $\bar{\ }\colon B\to B$，称为\emph{共轭}，它满足对所有 $\alpha\in B$ 都有 $\alpha\bar\alpha\in F$。映射 $\mathrm{nrd}(\alpha)=\alpha\bar\alpha$ 称为\emph{约化范数}。
+
+\begin{example}
+若 $B=\left(\frac{a,b}{F}\right)$，且 $\theta=x+y\alpha+z\beta+w\alpha\beta$，则
+\[
+\bar\theta=x-y\alpha-z\beta-w\alpha\beta,\quad\text{且}\quad \mathrm{nrd}(\theta)=x^2-ay^2-bz^2+abw^2.
+\]
+\end{example}
+
+从现在起，设 $F$ 为数域。设 $v$ 是 $F$ 的一个非复位，$F_v$ 表示 $F$ 在 $v$ 处的完备化。若 $B_v=B\otimes_F F_v$ 是除环，我们说 $B$ 在 $v$ 处\emph{分歧}；否则 $B_v\cong M_2(F_v)$，我们说 $B$ 在 $v$ 处\emph{分裂}。$B$ 分歧的位 $v$ 的个数是有限的且为偶数；它们的乘积就是 $B$ 的\emph{判别式} $\disc(B)$。$F$ 上的两个四元数代数 $B,B'$ 同构（作为 $F$-代数）当且仅当 $\disc(B)=\disc(B')$。
+
+设 $\mathbb{Z}_F$ 表示 $F$ 的整数环。$B$ 的一个\emph{阶}是 $B$ 的一个子环 $\mathcal{O}\subset B$（包含 $1$），它是一个 $\mathbb{Z}_F$-子模并满足 $F\mathcal{O}=B$。一个\emph{极大阶}是按包含关系极大的阶。极大阶不是唯一的——但我们提一下，在我们的情形中（其中 $B$ 至少有一个非分歧无限位，见下一节），$B$ 中的极大阶在共轭之下是唯一的。
+
+\subsection{作为 Riemann 曲面的 Shimura 曲线}
+\label{sec:ch06-2-2}
+
+设 $\mathcal{O}\subset B$ 为一个极大阶。我们然后定义与 $SL_2(\mathbb{Z})$ 类似的群，即 $\mathcal{O}$ 中范数为 $1$ 的单位群：
+\[
+\mathcal{O}_1^*=\{\gamma\in\mathcal{O}: \mathrm{nrd}(\gamma)=1\}.
+\]
+
+为了得到 $\mathrm{PSL}_2(\mathbb{R})$ 的一个离散子群（见\cite[定理 5.3.4]{Kat92}），我们要求 $F$ 是一个全实（数）域，并且 $B$ 恰好在一个实位处分裂，于是
+\[
+B\hookrightarrow B\otimes_{\mathbb{Q}}\mathbb{R}\cong M_2(\mathbb{R})\times\mathbb{H}^{[F:\mathbb{Q}]-1}.
+\]
+我们记 $\iota_\infty\colon B\hookrightarrow M_2(\mathbb{R})$ 为到第一个因子的投影。
+
+我们然后定义群
+\[
+\Gamma^B(1)=\iota_\infty(\mathcal{O}_1^*/\{\pm1\})\subset\mathrm{PSL}_2(\mathbb{R}).
+\]
+商 $X^B(1)_{\mathbb{C}}=\Gamma^B(1)\backslash\mathfrak{H}$ 可以赋予 Riemann 曲面的结构\cite[\S5.2]{Kat92}，称为\emph{Shimura 曲线}。
+
+从现在起，我们假设 $B\ncong M_2(\mathbb{Q})$，以避开模曲线的（经典）情形；于是 $B$ 是除环，并且与模曲线的情形不同，Riemann 曲面 $X^B(1)_{\mathbb{C}}$ 已经是紧的\cite[定理 5.4.1]{Kat92}。
+
+\section{例子}
+\label{sec:ch06-3}
+
+我们现在通过考虑一个详细的例子来使这一理论具体化。
+
+我们取 $F=\mathbb{Q}$ 以及 $\mathbb{Q}$ 上满足 $\disc(B)=6$ 的四元数代数 $B$，即 $B$ 在素数 $2$ 和 $3$ 处分歧，在所有其他位（包括 $\infty$）处非分歧。明确地说，我们可以取 $B=\left(\frac{-1,3}{\mathbb{Q}}\right)$，于是 $\alpha,\beta\in B$ 满足
+\[
+\alpha^2=-1,\quad \beta^2=3,\quad \beta\alpha=-\alpha\beta.
+\]
+我们求得极大阶
+\[
+\mathcal{O}=\mathbb{Z}\oplus\mathbb{Z}\alpha\oplus\mathbb{Z}\beta\oplus\mathbb{Z}\delta,\quad\text{其中}\quad \delta=(1+\alpha+\beta+\alpha\beta)/2,
+\]
+并且我们有一个嵌入
+\[
+\iota_\infty\colon B\to M_2(\mathbb{R})
+\]
+\[
+\alpha,\beta\mapsto\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},\ \begin{pmatrix} \sqrt{3} & 0 \\ 0 & -\sqrt{3} \end{pmatrix}.
+\]
+
+关于这个嵌入，我们如下计算 $\Gamma^B(1)=\iota_\infty(\mathcal{O}_1^*/\{\pm1\})$ 的作用的一个基本区域 $D$。（关于另一种表述，见\cite[\S5.5.2]{AB04}或\cite[\S5.1]{KV03}。）
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fig6-1.png}
+\caption{$\Gamma^B(1)$ 作用的基本区域 $D$（边配对元为 $\gamma_1,\gamma_2,\gamma_3,\gamma_4$）}
+\label{fig:6-1}
+\end{figure}
+
+元素
+\[
+\gamma_1=\alpha,\quad \gamma_2=\alpha+\delta,\quad \gamma_3=2\alpha+\alpha\beta,\quad \gamma_4=1+\alpha-\beta+\delta
+\]
+称为\emph{边配对元}；它们给出表示
+\[
+\Gamma^B(1)\cong\langle\gamma_1,\dots,\gamma_4\mid\gamma_1^2=\gamma_2^3=\gamma_3^2=\gamma_4^3=\gamma_4\gamma_3\gamma_2\gamma_1=1\rangle.
+\]
+
+人们可以通过三角剖分来计算上述基本区域 $D$ 的面积 $\mu(D)$，但我们也有公式（见\cite[\S2.2]{Elk98}）
+\[
+\mu(D)=\mu(X^B(1))=\frac{\pi}{3}\prod_{p\mid\disc(B)}(p-1)=\frac{2\pi}{3}.
+\]
+
+群 $\Gamma^B(1)$ 于是如下镶嵌 $\mathfrak{H}$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig6-2.png}
+\caption{$\Gamma^B(1)$ 在上半平面 $\mathfrak{H}$ 上的镶嵌}
+\label{fig:6-2}
+\end{figure}
+
+（画双曲多边形的算法归功于 Verrill\cite{Ver06}。）
+
+曲面 $X$ 的亏格 $g$ 可以由 Riemann–Hurwitz 公式计算如下
+\[
+2g-2=\frac{\mu(X^B(1))}{2\pi}-\sum_q e_q\left(1-\frac{1}{q}\right),
+\]
+其中 $e_q$ 是 $q$ 阶椭圆点的（共轭类的）个数。由上面 $\Gamma^B(1)$ 的表示，我们可以直接看出 $e_2=e_3=2$，于是
+\[
+2g-2=1/3-2(1-1/2)-2(1-1/3)=-2,
+\]
+所以 $g=0$。另外，我们也可以用公式
+\[
+e_2=\prod_{p\mid\disc(B)}\left(1-\left(\frac{-4}{p}\right)\right)=2,\quad e_3=\prod_{p\mid\disc(B)}\left(1-\left(\frac{-3}{p}\right)\right)=2
+\]
+来计算这些元素的个数。
+
+由于 $X$ 的亏格为零，我们有一个映射 $X^B(1)_{\mathbb{C}}\to\mathbb{P}^1_{\mathbb{C}}$。
+
+\section{Shimura 曲线的算术}
+\label{sec:ch06-4}
+
+\subsection{作为模空间的 Shimura 曲线}
+\label{sec:ch06-4-1}
+
+正如模曲线的情形，Shimura 曲线事实上是模空间，而这一模描述给出了 $X^B(1)_{\mathbb{C}}$ 的一个定义在数域上的模型。
+
+在 $F=\mathbb{Q}$ 的情形，曲线 $X^B(1)$ 是二元组 $(A,\iota)$ 的粗模空间，其中：
+\begin{itemize}
+\item $A$ 是一个阿贝尔曲面，并且
+\item $\iota\colon\mathcal{O}\hookrightarrow\End(A)$ 是一个嵌入。
+\end{itemize}
+我们说这样的 $A$ 具有 $\mathcal{O}$ 的\emph{四元数乘法}（QM）。$\mathcal{O}$ 上的对合 $\bar{\ }$ 通过 $\iota$ 在 $\End(A)$ 上诱导一个对合，并且 $A$ 上存在唯一的主极化与这个对合相容，而这个对合随后被等同于 Rosati 对合。
+
+若 $F\ne\mathbb{Q}$，模描述更为复杂：由于此时 $B$ 既不是全定也不是全不定，由 $\mathbb{C}$ 上阿贝尔簇的自同态代数的分类（见\cite[定理 21.3]{Mum70}）可知，我们不可能有 $\End(A)\otimes_{\mathbb{Z}}\mathbb{Q}\cong B$。取而代之，必须选取 $F$ 的一个虚二次扩张 $K$，如\cite[\S1.1.2]{Zha01}中那样，并考虑 $K$ 上的一个模问题。为简单起见，我们从现在起假设 $F$ 的窄类数为 $1$：在这一假设下，我们有一个自然的选择，即 $K=F(\sqrt{-d})$，其中 $d$ 是判别式 $\disc(B)$ 的一个全正生成元。人们于是可以把一条 Shimura 曲线 $X^B(1)_F$ 所参数化的对象看作“具有 $\mathcal{O}$ 的 QM 的阿贝尔簇”——这一说法的精确含义在此略去。
+
+于是由这一模描述可知，存在 $X^B(1)_{\mathbb{C}}$ 的一个\emph{典范模型} $X^B(1)_F$，它定义在 $F$ 上，这是 Shimura\cite{Shi67} 与 Deligne\cite{Del71} 的定理。
+
+\subsection{例子：模型}
+\label{sec:ch06-4-2}
+
+我们这条满足 $\disc(B)=6$ 的 Shimura 曲线的模型 $X^B(1)_{\mathbb{Q}}$（在 $\mathbb{Q}$ 上）由二次曲线
+\[
+X^B(1)_{\mathbb{Q}}: x^2+y^2+3z^2=0
+\]
+给出，这是归功于 Ihara 的结果\cite[第 279 页]{Kur79}。
+
+这一等同可以做得相当明确，这是 Baba-Granath\cite{BG08} 的一个计算。对 $k\in\mathbb{Z}_{\ge 0}$，我们记 $M_k(\Gamma)$ 为群 $\Gamma=\Gamma^B(1)$ 的全纯权 $k$\emph{模形式}空间，即全纯映射 $f\colon\mathfrak{H}\to\mathbb{C}$ 的空间，它满足
+\[
+f\left(\frac{az+b}{cz+d}\right)=(cz+d)^k f(z)
+\]
+对所有 $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$ 成立。利用一个归功于 Shimura 的初等公式，我们计算 $M_k(\Gamma)$ 的维数：
+\[
+\dim_{\mathbb{C}}M_4(\Gamma)=\dim_{\mathbb{C}}M_6(\Gamma)=1,\quad \dim_{\mathbb{C}}M_{12}(\Gamma)=3.
+\]
+由此，人们可以证明存在规范化的 $h_k\in M_k(\Gamma)$（$k=4,6,12$），使得
+\[
+h_{12}^2+3h_6^4+h_4^6=0,
+\]
+这就实现了映射 $X^B(1)_{\mathbb{C}}\to X^B(1)_{\mathbb{Q}}$。
+
+\subsection{CM 点}
+\label{sec:ch06-4-3}
+
+在模曲线 $X_0(N)$ 上，我们有 CM 点，它们来自具有额外自同态的椭圆曲线。这些点定义在虚二次域 $K$ 的环类扩张 $H$ 上，而 Shimura 互反律明确地描述了 $\Gal(H/K)$ 在它们上的作用。类似地，在 Shimura 曲线 $X^B(1)$ 上我们有\emph{CM 点}，它们对应于具有额外自同态的阿贝尔簇。设 $K\supset F$ 是一个分裂 $B$ 的全虚二次扩张，即 $B\otimes_F K\cong M_2(K)$；域 $K$ 分裂 $B$ 当且仅当存在一个嵌入 $\iota_K\colon K\hookrightarrow B$，而映射 $\iota_K$ 由 $\mathcal{O}$ 中一个满足 $\mathbb{Z}_F[\mu]=\mathbb{Z}_K$ 的元素 $\mu$ 具体给出。设 $z=z_D$ 为 $\iota_\infty(\mu)$ 在 $\mathfrak{H}$ 中的不动点；我们于是说 $z$ 是 $X^B(1)_{\mathbb{C}}$ 上的一个 CM 点。当 $F=\mathbb{Q}$ 时，$X^B(1)$ 上的 CM 点对应于自同态代数 $\End(A)\otimes_{\mathbb{Z}}\mathbb{Q}\cong M_2(K)$ 的阿贝尔曲面 $A$；当 $F\ne\mathbb{Q}$ 时解释又更为微妙，但在那里人们也可以把这些点看作类似地具有“额外自同态”。
+
+在模型 $X^B(1)_F$ 上，这些点定义在 $K$ 的 Hilbert 类域 $H$ 上（更一般地，环类扩张上），并且人们也有一个 Shimura 互反律；关于讨论与证明见\cite{Shi67}。
+
+\subsection{例子：CM 点}
+\label{sec:ch06-4-4}
+
+下面的计算可以在 Elkies\cite[\S3.4]{Elk98} 与 Baba-Granath\cite[\S3.3]{BG08} 中找到。
+
+我们回到第~\ref{sec:ch06-2}~节的例子，其中 $F=\mathbb{Q}$。设 $K=\mathbb{Q}(\sqrt{-19})$，且 $\mathbb{Z}_K=\mathbb{Z}[(1+\sqrt{-19})/2]$。我们有 $\#\Cl(\mathbb{Z}_K)=1$，而具有 $\mathbb{Z}_K$ 的 CM 的椭圆曲线 $E=\mathbb{C}/\mathbb{Z}_K$ 的 $j$-不变量为 $-96^3$。
+
+\begin{translatornote}
+原书此处作“第 2 节的例子”，但 $\disc(B)=6$ 的例子实际在第 3 节；此处应为笔误，译文照原文翻译。
+\end{translatornote}
+
+亏格 $2$ 曲线 $C$ 由
+\[
+C: y^2=2t^6-3(1+9\sqrt{-19})t^4-3(1-9\sqrt{-19})t^2+2
+\]
+定义，它的雅可比簇 $J(C)\cong E\times E$，且 $\End(J(C))\cong M_2(\mathbb{Z}_K)$。这条曲线 $C$“对应”于 Shimura 曲线 $X^B(1): x^2+3y^2+z^2=0$ 上的模点 $[C]=(32:27:13\sqrt{-19})$。（点 $[C]$ 的模域是 $\mathbb{Q}$，但 $\mathbb{Q}$ 不是 $C$ 的一个定义域；$C$ 的自同构群是 $\Aut(C)\cong\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}$。）
+
+\subsection{Atkin-Lehner 对合}
+\label{sec:ch06-4-5}
+
+Shimura 曲线也具有自然的对合，正如模曲线一样。正规化子
+\[
+N(\mathcal{O})=\{\alpha\in B^*/F^*: \alpha\mathcal{O}=\mathcal{O}\alpha,\ \mathrm{nrd}(\alpha)\ \text{全正}\}
+\]
+通过 $\iota_\infty$ 作为 $X^B(1)_F$ 的自同构作用，并生成一个子群
+\[
+W\cong\prod_{p\mid\disc(B)}\mathbb{Z}/2\mathbb{Z}=(\mathbb{Z}/2\mathbb{Z})^e.
+\]
+$W$ 的元素称为\emph{Atkin-Lehner 对合}。令 $\Gamma^{B*}(1)=\iota_\infty(N(\mathcal{O}))$，我们看到曲线 $X^{B*}(1)=\Gamma^{B*}(1)\backslash\mathfrak{H}$ 是 $X^B(1)$ 被 $W$ 所作的商。
+
+当 $F=\mathbb{Q}$ 时，这些对合具有自然的模解释。回顾曲线 $X^B(1)$ 参数化二元组 $(A,\iota)$，其中 $A$ 是一个具有 $\mathcal{O}$ 的 QM 的阿贝尔曲面（比如说在 $\mathbb{C}$ 上），它由嵌入 $\iota\colon\mathcal{O}\hookrightarrow\End(A)$ 指定。但对给定的 $A$，即使在同构意义下，也可能有不止一个这样的嵌入 $\iota$：对每个整除 $\disc(B)$ 的除子 $\mathfrak{m}\mid\disc(B)$，我们可以用 $\mathfrak{m}$“扭转”$\iota$，得到一个新的二元组 $(A,\iota^{\mathfrak{m}})$。所有这样的扭转都由此方式产生（见\cite[\S3]{Rot04}），于是 $X^B(1)$ 被 $W$ 所作的商 $X^{B*}(1)$ 参数化那些可以赋予 $\mathcal{O}$ 的 QM 结构 $\iota$ 的阿贝尔曲面 $A$，而无需指定 $\iota$ 的一个特定选择。
+
+\subsection{例子：Atkin-Lehner 商}
+\label{sec:ch06-4-6}
+
+两个 Atkin–Lehner 对合 $w_2,w_3$ 在 $X^B(1)_{\mathbb{Q}}: x^2+y^2+3z^2=0$ 上的作用为
+\[
+w_2(x:y:z)=(x:-y:z),\quad w_3(x:y:z)=(-x:y:z).
+\]
+于是商为
+\[
+X \longrightarrow X^{\langle w_2\rangle}=\mathbb{P}^1,\qquad X \longrightarrow X^{\langle w_3\rangle}=\mathbb{P}^1
+\]
+\[
+(x:y:z)\longmapsto (x:z),\qquad (x:y:z)\longmapsto (y:z),
+\]
+而被整个群 $W=\langle w_2,w_3\rangle$ 所作的商可以由
+\[
+j\colon X \longrightarrow X^W=\mathbb{P}^1
+\]
+\[
+(x:y:z)\longmapsto (16y^2:9x^2)
+\]
+给出，在我们的规范化之下。我们对应于判别式为 $-19$ 的 $K$ 的模点 $[C]$ 是 $[C]=(32:27:13\sqrt{-19})$，于是我们求得 $j([C])=81/64=3^4/2^6$。
+
+\begin{translatornote}
+译者注：按第 4.2 节的二次曲线 $x^2+y^2+3z^2=0$，点 $[C]=(32:27:13\sqrt{-19})$ 并不在其上；它满足的是第 4.4 节所用的形式 $x^2+3y^2+z^2=0$（$32^2+3\cdot 27^2+169\cdot(-19)=0$），即两节所用的坐标在 $y,z$ 上相差一个置换。$j([C])=81/64$ 的值本身不受影响。原文如此，译文照原文翻译。
+\end{translatornote}
+
+\subsection{水平结构：同余子群}
+\label{sec:ch06-4-7}
+
+定义了代替 $\mathrm{PSL}_2(\mathbb{Z})$ 的群 $\Gamma^B(1)$ 之后，我们现在引入与模曲线类似的曲线。设 $\mathfrak{N}$ 是 $\mathbb{Z}_F$ 的一个与 $B$ 的判别式互素的理想，$\mathbb{Z}_{F,\mathfrak{N}}$ 是 $\mathbb{Z}_F$ 在 $\mathfrak{N}$ 处的完备化；于是存在一个嵌入
+\[
+\iota_{\mathfrak{N}}\colon\mathcal{O}\hookrightarrow\mathcal{O}\otimes_{\mathbb{Z}_F}\mathbb{Z}_{F,\mathfrak{N}}\cong M_2(\mathbb{Z}_{F,\mathfrak{N}}).
+\]
+我们定义
+\[
+\Gamma_0^B(\mathfrak{N})=\{\iota_\infty(\gamma): \gamma\in\mathcal{O}_1^*,\ \iota_{\mathfrak{N}}(\gamma)\ \text{在模 $\mathfrak{N}$ 下为上三角}\}/\{\pm1\}
+\]
+于是我们又得到一个 Riemann 曲面 $X_0^B(\mathfrak{N})_{\mathbb{C}}=\Gamma_0^B(\mathfrak{N})\backslash\mathfrak{H}$。
+
+类似地，当 $F=\mathbb{Q}$ 时，曲线 $X_0^B(N)_{\mathbb{C}}$ 参数化具有 $\mathcal{O}$ 的 QM 的阿贝尔曲面之间的循环 $N$-同源。对任何 $F$，人们也可以证明曲线 $X_0^B(\mathfrak{N})_{\mathbb{C}}$ 具有一个定义在数域上的模型。
+
+\section{三角群}
+\label{sec:ch06-5}
+
+\subsection{(2,4,6)-三角群}
+\label{sec:ch06-5-1}
+
+回顾第~\ref{sec:ch06-4-5}~节，群
+\[
+\Gamma^{B*}(1)=\{\iota_\infty(\alpha): \alpha\in B^*/F^*,\ \alpha\mathcal{O}=\mathcal{O}\alpha,\ \mathrm{nrd}(\alpha)\ \text{全正}\}
+\]
+实现了空间 $X^{B*}(1)=\Gamma^{B*}(1)\backslash\mathfrak{H}$。商
+\[
+\frac{\Gamma^{B*}(1)}{\Gamma^B(1)}\cong\prod_{p\mid\disc(B)}\mathbb{Z}/2\mathbb{Z}
+\]
+来自约化范数整除 $\disc(B)=6$ 的元素。
+
+我们可以再次明确地看到群 $\Gamma^{B*}(1)$：它有一个表示
+\[
+\Gamma^{B*}(1)\cong\langle s_2,s_4,s_6\mid s_2^2=s_4^4=s_6^6=s_6s_4s_2=1\rangle,
+\]
+其中
+\[
+s_2=-1+2\alpha-\beta+2\delta,\quad s_4=-1+\alpha,\quad s_6=-2+\alpha+\delta
+\]
+分别满足 $\mathrm{nrd}(s_2)=6$，$\mathrm{nrd}(s_4)=2$，$\mathrm{nrd}(s_6)=3$。这个群 $\Gamma^{B*}(1)$ 称为一个\emph{(2,4,6)-三角群}；$\Gamma^{B*}(1)$ 的一个基本区域 $D$ 是一个\emph{基本三角形}（一个双曲三角形，其角为 $\pi/2,\pi/4,\pi/6$，顶点分别在 $s_2,s_4,s_6$ 的不动点处）与它关于连接其中任意两个顶点的测地线的反射所得像的并。
+
+我们可以如下把 $(2,4,6)$-三角群 $\Gamma^{B*}(1)$ 在 $\Gamma^B(1)$ 里面可视化。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{fig6-3.png}
+\caption{$(2,4,6)$-三角群 $\Gamma^{B*}(1)$ 的基本区域}
+\label{fig:6-3}
+\end{figure}
+
+\subsection{紧算术三角群}
+\label{sec:ch06-5-2}
+
+更一般地，对满足 $1/p+1/q+1/r<1$ 的 $p,q,r\in\mathbb{Z}_{\ge 2}$，我们可以类似地定义\emph{$(p,q,r)$-三角群}为具有表示
+\[
+\langle s_p,s_q,s_r\mid s_p^p=s_q^q=s_r^r=s_rs_qs_p=1\rangle
+\]
+的群。根据 Takeuchi\cite{Tak77} 的工作，恰好有 $18$ 个四元数代数 $B$（在同构意义下），它们定义在 $13$ 个全实域 $F$ 之一上，并给出这样的一个\emph{紧算术三角群} $\Gamma^{B*}(1)$。其中已经包含了一些值得研究的曲线。（从这个角度看，我们可以把经典的 $SL_2(\mathbb{Z})$ 看作一个 $(2,3,\infty)$-三角群，不过在我们的讨论中我们仍然排除这一情形。）
+
+这些“最简单”的 Shimura 曲线每一条的亏格都是零，于是我们有一个映射 $j\colon X^{B*}(1)\to\mathbb{P}^1_{\mathbb{C}}$。（事实上，人们可以证明，Shimura 与 Deligne 为 $X^{B*}(1)_{\mathbb{C}}$ 在 $F$ 上提供的典范模型已经是 $\mathbb{P}^1_F$。）我们通过取 $s_p,s_q,s_r$ 的椭圆不动点 $z_p,z_q,z_r$ 的像分别为 $0,1,\infty$ 来规范化这个映射。
+
+\subsection{CM 点的显式计算}
+\label{sec:ch06-5-3}
+
+总之，从与全实域 $F$ 上的某些四元数代数 $B$ 相伴的紧算术三角群出发，我们得到亏格为 $0$ 的 Riemann 曲面 $X^{B*}(1)$ 以及一个映射 $j\colon X^{B*}(1)\to\mathbb{P}^1_{\mathbb{C}}$。有一些具有算术意义的 CM 点，我们想要计算它们。
+
+\begin{theorem}[\cite{Voi06}]
+存在一个算法，给定一个全虚二次域 $K\supset F$，它以任意精度计算与 $K$ 相伴的 CM 点 $j(z)\in\mathbb{P}^1(\mathbb{C})$，以及它在群 $\Gal(H/K)$ 作用下的所有共轭。
+\end{theorem}
+
+人们然后可以通过考虑由 $j$ 的共轭所定义的多项式，把值 $j$ 识别为一个代数数。
+
+\subsection{第二个例子}
+\label{sec:ch06-5-4}
+
+我们现在给出一个 $F\ne\mathbb{Q}$ 的例子。设 $F$ 为 $\mathbb{Q}(\zeta_9)$ 的全实子域，其中 $\zeta_9$ 是一个本原九次单位根。我们有 $\mathbb{Z}_F=\mathbb{Z}[b]$，其中 $b=-(\zeta_9+1/\zeta_9)$。我们取 $B=\left(\frac{-3,b}{F}\right)$，即 $B$ 由 $\alpha,\beta$ 生成，其中
+\[
+\alpha^2=-3,\quad \beta^2=b,\quad \beta\alpha=-\alpha\beta.
+\]
+这里，我们有 $\disc(B)=\mathbb{Z}_F$，即 $B$ 在任何有限位处都不分歧，而恰好在三个实位中的两个处分歧。我们固定同构 $\iota_\infty\colon B\otimes_F\mathbb{R}\xrightarrow{\sim} M_2(\mathbb{R})$，它明确地由
+\[
+\alpha\mapsto\begin{pmatrix} 0 & 3 \\ -1 & 0 \end{pmatrix},\quad \beta\mapsto\begin{pmatrix} \sqrt{b} & 0 \\ 0 & -\sqrt{b} \end{pmatrix}
+\]
+给出。
+
+我们接下来计算一个极大阶 $\mathcal{O}=\mathbb{Z}_F\oplus\mathbb{Z}_F\zeta\oplus\mathbb{Z}_F\eta\oplus\mathbb{Z}_F\omega$，其中
+\begin{align*}
+\zeta &= -\tfrac{1}{2}b+\tfrac{1}{6}(2b^2-b-4)\alpha\\
+\eta &= -\tfrac{1}{2}b\beta+\tfrac{1}{6}(2b^2-b-4)\alpha\beta\\
+\omega &= -b+\tfrac{1}{3}(b^2-1)\alpha-b\beta+\tfrac{1}{3}(b^2-1)\alpha\beta.
+\end{align*}
+根据 Takeuchi\cite{Tak77} 的工作，我们知道 $\Gamma^B(1)=\Gamma^{B*}(1)$ 是一个记号为 $(p,q,r)=(2,3,9)$ 的三角群。明确地说，我们求得生成元
+\[
+s_2=b+\omega-2\eta,\quad s_3=-1+(b^2-3)\zeta+(-2b^2+6)\omega+(b^2+b-3)\eta,\quad s_9=-\zeta,
+\]
+它们满足关系 $s_2^2=s_3^3=s_9^9=s_2s_3s_9=1$。这些元素的不动点是
+\[
+z_2=0.395526\ldots i,\quad z_3=-0.153515\ldots+0.364518\ldots i,\quad z_9=i,
+\]
+它们构成一个基本三角形的顶点。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig6-4.png}
+\caption{$(2,3,9)$-三角群在上半平面上的镶嵌}
+\label{fig:6-4}
+\end{figure}
+
+上图中的每个三角形都是由两个这样的基本三角形并起来得到的一个基本区域。
+
+\subsection{CM 点}
+\label{sec:ch06-5-5}
+
+作为一个例子，我们首先取 $K=F(\sqrt{-2})$，它的类数为 $3$。我们求得 $\mu\in\mathcal{O}$ 满足 $\mu^2+2=0$，于是 $\mathbb{Z}_F[\mu]=\mathbb{Z}_K$ 的判别式为 $-8$；明确地说，
+\[
+\mu=(-b^2-b+1)+(-2b^2+2)\zeta+(2b^2-b-5)\omega+(-b^2+b+1)\eta.
+\]
+我们得到 CM 点 $j(z)=17137.9737\ldots$ 以及它的 Galois 共轭 $0.5834\ldots\pm 0.4516\ldots i$，这就给出 $j=j(z)$ 的极小多项式
+\[
+j^3-\frac{1096905}{64}j^2+\frac{41938476081}{2097152}j-\frac{9781803409}{1048576}=0,
+\]
+精确到所计算的精度（300 位数字）。注意
+\[
+\frac{9781803409}{1048576}=\frac{7^2 71^2 199^2}{2^{20}}.
+\]
+
+我们验证 $K(j)=H=K(c)$，其中 $c^3-3c+10=0$。
+
+更大的例子也可以计算，包括在环类扩张上的例子。考虑域 $K=F(\sqrt{-5})$，它的判别式为 $\disc(K/F)=-20$。我们考虑 $K$ 中导子为 $f=b-1$ 的阶 $\mathbb{Z}_{K,f}\subset K$；注意 $\Nm_{F/\mathbb{Q}}(b-1)=3$。
+
+CM 点 $z$ 的 $j=j(z)$ 满足一个 $14=\#\Cl(\mathbb{Z}_{K,f})$ 次多项式，其 $N(j)$ 等于
+\[
+-\frac{71^8 127^8 163^4 179^2 487^4 971^2 1619^2 2591^2 2699^2 7451^2 10079^2 13859^2 17099^2}{2^{84}5^9 89^9 269^9 719^9}.
+\]
+
+扩张 $K(j)=K(c)$ 由一个满足
+\begin{multline*}
+c^{14}-c^{13}-2c^{12}+19c^{11}-37c^{10}-122c^9+251c^8+211c^7\\
+-589c^6+470c^5-41c^4-73c^3+22c^2+11c+1=0.
+\end{multline*}
+的元素 $c$ 生成。
+
+\begin{thebibliography}{99}
+
+\bibitem{AB04} M. Alsina and P. Bayer, \textit{Quaternion orders, quadratic forms, and Shimura curves}, CRM Monograph Series, vol.~22, American Mathematical Society, Providence, RI, 2004. MR 2038122 (2005k:11226)
+
+\bibitem{BG08} S. Baba and H. Granath, \textit{Genus 2 curves with quaternionic multiplication}, Canad. J. Math. \textbf{60} (2008), no.~4, 734--757. MR 2423455
+
+\bibitem{Del71} P. Deligne, \textit{Travaux de Shimura}, S\'eminaire Bourbaki, 23\`eme ann\'ee (1970/71), Exp. No. 389, Lecture Notes in Math., vol.~244, Springer, Berlin, 1971, pp.~123--165. MR 0498581 (58 \#16675)
+
+\bibitem{Elk98} N. D. Elkies, \textit{Shimura curve computations}, Algorithmic number theory (Portland, OR, 1998), Lecture Notes in Comput. Sci., vol.~1423, Springer, Berlin, 1998, proceedings of ANTS-III, 1998, pp.~1--47. MR 1726059 (2001a:11099)
+
+\bibitem{Kat92} S. Katok, \textit{Fuchsian groups}, Chicago Lectures in Mathematics, University of Chicago Press, Chicago, IL, 1992. MR 1177168 (93d:20088)
+
+\bibitem{Kur79} A. Kurihara, \textit{On some examples of equations defining Shimura curves and the Mumford uniformization}, J. Fac. Sci. Univ. Tokyo Sect. IA Math. \textbf{25} (1979), no.~3, 277--300. MR 523989 (80e:14010)
+
+\bibitem{KV03} D. R. Kohel and H. A. Verrill, \textit{Fundamental domains for Shimura curves}, J. Th\'eor. Nombres Bordeaux \textbf{15} (2003), no.~1, 205--222, Les XXII\`emes Journ\'ees Arithm\'etiques (Lille, 2001). MR 2019012 (2004k:11096)
+
+\bibitem{Mum70} D. Mumford, \textit{Abelian varieties}, Tata Institute of Fundamental Research Studies in Mathematics, No.~5, Published for the Tata Institute of Fundamental Research, Bombay, 1970. MR 0282985 (44 \#219)
+
+\bibitem{Rot04} V. Rotger, \textit{Modular Shimura varieties and forgetful maps}, Trans. Amer. Math. Soc. \textbf{356} (2004), no.~4, 1535--1550 (electronic). MR 2034317 (2005a:11086)
+
+\bibitem{Shi67} G. Shimura, \textit{Construction of class fields and zeta functions of algebraic curves}, Ann. of Math. (2) \textbf{85} (1967), 58--159. MR 0204426 (34 \#4268)
+
+\bibitem{Tak77} K. Takeuchi, \textit{Arithmetic triangle groups}, J. Math. Soc. Japan \textbf{29} (1977), no.~1, 91--106. MR 0429744 (55 \#2754)
+
+\bibitem{Ver06} H. Verrill, \textit{Subgroups of $PSL_2(\mathbb{R})$}, Handbook of Magma functions, vol.~V, Sydney, July 2006, edited by J. Cannon and W. Bosma, pp.~1117--1138.
+
+\bibitem{Vig80} M.-F. Vign\'eras, \textit{Arithm\'etique des alg\`ebres de quaternions}, Lecture Notes in Mathematics, vol.~800, Springer, Berlin, 1980. MR 580949 (82i:12016)
+
+\bibitem{Voi06} J. Voight, \textit{Computing CM points on Shimura curves arising from cocompact arithmetic triangle groups}, Algorithmic number theory, Lecture Notes in Comput. Sci., vol.~4076, Springer, Berlin, 2006, proceedings of ANTS-VII, Berlin, 2006, pp.~406--420. MR 2282939 (2008g:11104)
+
+\bibitem{Zha01} S.-W. Zhang, \textit{Heights of Heegner points on Shimura curves}, Ann. of Math. (2) \textbf{153} (2001), no.~1, 27--147. MR MR1826411 (2002g:11081)
+
+\end{thebibliography}
+
+\begin{translatornote}
+译者注：原书 [Zha01] 条目印作“MR MR1826411 (2002g:11081)”，“MR”重复，疑为排版错误；译文照原文保留。
+\end{translatornote}
+
+\vspace{1em}
+\noindent{\small 佛蒙特大学数学与统计系，伯灵顿，VT 05401\\
+电子邮箱：\texttt{jvoight@gmail.com}}
+
+%% 完成：PDF pp110–121；公式 45 个（行间公式，原书均无编号）；图 4 张；译注 3 则；新增术语：四元数代数——quaternion algebra；约化范数——reduced norm；判别式（四元数代数）——discriminant；极大阶——maximal order；分歧/分裂——ramified/split；边配对元——side-pairing element；基本区域——fundamental domain；镶嵌——tessellation；椭圆点——elliptic point；粗模空间——coarse moduli space；四元数乘法——quaternionic multiplication；主极化——principal polarization；Rosati 对合——Rosati involution；窄类数——narrow class number；全正——totally positive；Hilbert 类域——Hilbert class field；环类扩张——ring class extension；Shimura 互反律——Shimura reciprocity law；Atkin–Lehner 对合——Atkin-Lehner involution；水平结构——level structure；同余子群——congruence subgroup；三角群——triangle group；紧算术三角群——cocompact arithmetic triangle group；基本三角形——fundamental triangle；模域——field of moduli；定义域——field of definition；导子——conductor；规范化——normalized
+
+%% 修理工 2026-11-28（审校修复）：L34 补“Q 上 Shimura 曲线”；fig6-1.png 重裁（含实轴右端 1）。

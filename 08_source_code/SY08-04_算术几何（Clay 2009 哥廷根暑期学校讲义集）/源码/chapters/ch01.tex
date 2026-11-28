@@ -1,0 +1,2098 @@
+\chapter{曲线上的有理点}
+% 作者：Henri Darmon
+% 原书 PDF pp14–31
+
+% 本书每篇文章自成一章，节号按文章内编号（与原书一致：节 1、2，定理 1.1、2.3），
+% 不带章号前缀。book 类默认 \thesection 为“章.节”，会把定理号印成 1.1.1 的形式，故在此改为纯节号。
+% 此重定义对后继 part 与后继各章同样生效（节计数器每章自动清零）。
+\renewcommand{\thesection}{\arabic{section}}
+
+\begin{center}
+\large\textit{Henri Darmon}
+\end{center}
+
+\noindent\textbf{摘要。}本文综述曲线算术中若干亮点：Mordell 猜想的证明，以及围绕数论学家迄今研究得最多的几类曲线——模曲线、Fermat 曲线与椭圆曲线——发展起来的更为精细的理论。\footnote{2000 年数学主题分类：主分类 11G30，次分类 11G05、11G18、11G40、14G05、14G35。}\footnote{\textcopyright 2009 Henri Darmon。}
+
+\begin{center}
+\textbf{目\qquad 录}
+\end{center}
+
+\noindent 引言 \dotfill 7\\
+1.\quad 预备知识 \dotfill 13\\
+2.\quad Faltings 定理 \dotfill 16\\
+3.\quad 模曲线与 Mazur 定理 \dotfill 25\\
+4.\quad Fermat 曲线 \dotfill 35\\
+5.\quad 椭圆曲线 \dotfill 42\\
+参考文献 \dotfill 51
+
+\section*{引言}
+
+代数数论首先是丢番图方程的研究。这样的定义对于一个学科来说或许过于狭窄，因为多年来它的范围不断扩大，涵盖了一张日益增长的基本概念清单：数域及其类群、阿贝尔簇、模空间、Galois 表示、$p$-可除群、模形式、Shimura 簇与 $L$-函数，仅举数例。这些主题都将在本综述中谈及（有时过于简略，这与其相对重要性的关系不大，更多是由于时间、篇幅以及作者对该学科的把握有限），本综述致力于第一类非平凡的丢番图方程：与一维簇，即\emph{代数曲线}，相关的方程。
+
+术语\emph{丢番图方程}指的是一个多项式方程组
+\begin{equation}\label{eq:diophantine-system}
+X : \left\{
+\begin{array}{c}
+f_1(x_1, \ldots, x_n) = 0 \\
+\vdots \\
+f_m(x_1, \ldots, x_n) = 0
+\end{array}
+\right.
+\qquad (\text{其中 } f_i \in \mathbf{Z}[x_1, \ldots, x_n]).
+\end{equation}
+给定这样一个方程组，人们希望理解（如果可能，完全确定）它的整数解集或有理数解集。
+
+如果把基环 $\mathbf{Z}$ 换成一个更一般的环 $\mathcal{O}$，问题的本质特征几乎没有损失，反而获得了很大的灵活性。典型例子是数域 $K$ 的整数环 $\mathcal{O}_K$，或它的 $S$-整数环 $\mathcal{O}_{K,S}$，其中 $S$ 是 $\mathcal{O}_K$ 的素数的某个有限集。
+
+\emph{从现在起固定这样一个基环 $\mathcal{O} = \mathcal{O}_{K,S}$}，并假设 \eqref{eq:diophantine-system} 中的多项式系数在 $\mathcal{O}$ 中。
+
+如果 $R$ 是任意 $\mathcal{O}$-代数，式 \eqref{eq:diophantine-system} 在 $R$ 中坐标的解集记为 $X(R)$：
+\[
+X(R) := \{(x_1, \ldots, x_n) \in R^n \text{ 满足 \eqref{eq:diophantine-system}}\}.
+\]
+函子 $R \mapsto X(R)$ 从 $\mathcal{O}$-代数的范畴到集合的范畴是\emph{可表}的，
+\begin{equation}\label{eq:representable}
+X(R) = \Hom_{\mathcal{O}}(A_X, R), \quad \text{其中 } A_X = \mathcal{O}[x_1, \ldots, x_n]/(f_1, \ldots, f_m).
+\end{equation}
+这样一来，方程组 \eqref{eq:diophantine-system} 就确定了 $\Spec(\mathcal{O})$ 上的\emph{仿射概形} $X := \Spec(A_X)$。
+
+当 \eqref{eq:diophantine-system} 中的多项式是齐次的，通常把 $X$ 看作 $\mathcal{O}$ 上的一个\emph{射影概形}。当 $R$ 是主理想整环时，集合 $X(R)$ 是集合 $\mathbb{P}_{n-1}(R)$ 的子集，其中 $\mathbb{P}_{n-1}(R)$ 由满足 $Rx_1 + \cdots + Rx_n = R$ 的 $n$ 元组 $(x_1, \ldots, x_n) \in R^n$ 模以下等价关系构成：
+\[
+(x_1, \ldots, x_n) \sim (x_1', \ldots, x_n') \quad \text{若 } x_i x_j' - x_j x_i' = 0, \quad \forall\ 1 \le i, j \le n.
+\]
+具体而言，
+\[
+X(R) := \{(x_1, \ldots, x_n) \in \mathbb{P}_{n-1}(R) \text{ 满足 \eqref{eq:diophantine-system}}\}.
+\]
+在射影情形，把基环 $\mathcal{O}$ 换成它的分式域 $K$，并把 $X$ 换成它的\emph{一般纤维} $X_K$——$K$ 上的一个射影簇——并不改变丢番图问题。例如，自然映射 $X(\mathcal{O}) \longrightarrow X_K(K)$ 是一个双射。因此，在一般纤维为射影簇的概形上，研究整点与研究有理点没有区别。
+
+以下是关于 $X(\mathcal{O})$ 的行为可以提出的一些基本问题。
+
+\noindent\textbf{问题 1.}\ \textit{$X(\mathcal{O})$ 的基数是多少？它是有限的，还是无限的？}
+
+\noindent\textbf{问题 2.}\ \textit{如果 $X(\mathcal{O})$ 有限，它的基数能否用一个以简单方式依赖于 $X$ 与 $\mathcal{O}$ 的量来界定？}
+
+\noindent\textbf{问题 3.}\ \textit{$X(\mathcal{O})$ 能否被有效确定？}
+
+点 $P \in X(\mathcal{O})$ 的算术复杂度——粗略地说，在计算机上存储 $P$ 的坐标所需的空间量——用一个（对数）\emph{高度函数}
+\[
+h : X(\mathcal{O}) \longrightarrow \mathbf{R}
+\]
+来度量。高度的精确定义与基本性质在本卷别处讨论。这里只提一下，对任意实数 $B > 0$，满足 $h(P) \le B$ 的 $P \in X(\mathcal{O})$ 的个数 $N(X; B)$ 是有限的，无论 $h$ 采用何种合理的定义。
+
+\noindent\textbf{问题 4.}\ \textit{当 $X(\mathcal{O})$ 无限时，关于函数 $N(X; B)$ 当 $B \longrightarrow \infty$ 时的渐近性态，能说些什么？}
+
+一个相关的问题涉及 $X(\mathcal{O})$ 中的点（按高度递增排序）关于 $X(\mathbf{R})$ 或 $X(\mathbf{C})$ 上某个自然测度的\emph{等分布}性质。
+
+$\mathcal{O}$ 上的\emph{代数曲线}是指 $\Spec(\mathcal{O})$ 上相对维数为一的概形 $X$（仿射或射影）。如果它的一般纤维光滑，则集合 $X(\mathbf{C})$（相对于选定的 $\mathcal{O}$ 到 $\mathbf{C}$ 的嵌入，通过它 $\mathbf{C}$ 成为一个 $\mathcal{O}$-代数）是一个一维复流形。曲线虽然通常由形如 \eqref{eq:diophantine-system} 的方程描述，但应将其看作在同构意义下，即看作这类方程在适当的变量替换下的等价类。我们将研究的主要对象是 $\Spec(\mathcal{O})$ 上的曲线 $X$，以及当 $R$ 取遍不同的 $\mathcal{O}$-代数时集合 $X(R)$ 的行为。
+
+\begin{remark*}
+术语“椭圆曲线上的整点”常被用来（特别为数论学家）指仿射 Weierstrass 方程
+\[
+E_0 : y^2 = x^3 + ax + b
+\]
+的整数解，这描述了基环 $\mathbf{Z}[a, b]$ 上的一条\emph{仿射曲线}。这是术语的滥用，因为椭圆曲线总是由射影方程
+\[
+E : y^2 z = x^3 + axz^2 + bz^3,
+\]
+通过加上“无穷远点”$O := (0, 1, 0)$ 到 $E_0$ 上而定义为射影簇。这个过渡至关重要。例如，注意 $E$ 具有代数群的结构，而 $E_0$ 没有。还应记住，常用语“$E$ 上的整点”指的是仿射曲线 $E_0 = E - \{O\}$ 上的整点，它根本不是椭圆曲线，而且按标准用法中的定义，$E(\mathcal{O})$ 等于 $E(K)$，因为 $E$ 是射影的。
+\end{remark*}
+
+\noindent\textbf{曲线的基本三分法}
+
+设曲线 $X$ 是\emph{一般光滑}的，即它的一般纤维是 $K$ 上的非奇异曲线，从而 $X(\mathbf{C})$ 具有光滑 Riemann 曲面的结构。集合 $X(\mathbf{C})$（拓扑上与解析上）等同于
+\[
+X(\mathbf{C}) \simeq S - \{P_1, \ldots, P_s\},
+\]
+其中 $S$ 是一个紧 Riemann 曲面（亏格为 $g$，比如说），而 $P_1, \ldots, P_s$ 是互不相同的点。不变量 $g$ 与 $s$ 完全决定了 $X(\mathbf{C})$ 的拓扑同构类，它们可以打包成 \emph{Euler 示性数}
+\[
+\chi(X) = 2 - 2g - s.
+\]
+上面问题 1—4 的答案本质上依赖于 $\chi(X)$ 的符号。
+
+\noindent\textbf{I.\ Euler 示性数为正.} 如果 $\chi(X) > 0$，那么 $g = 0$ 且 $s = 0$ 或 $1$。于是 $X$ 在 $\bar{K}$ 上同构于射影直线 $\mathbb{P}_1$ 或仿射直线 $\mathbb{A}^1$。$\mathbb{P}_1$ 在 $K$ 上的型对应于二次曲线，对此有以下基本结果。
+
+% 引言中的定理 5–8 沿用原书的全局编号（与问题 1–4 共用同一计数序列）；
+% 临时把定理计数器的显示格式改为纯阿拉伯数字，第 1 节开始前再恢复为按节编号。
+\makeatletter
+\renewcommand{\theELEGANT@samecnt}{\arabic{ELEGANT@samecnt}}
+\makeatother
+\setcounter{ELEGANT@samecnt}{4}
+
+\begin{theorem}\label{thm:conic}
+设 $X$ 是 $K$ 上的一条光滑二次曲线。以下等价：
+\begin{enumerate}[(a)]
+\item 曲线 $X$ 在 $K$ 上同构于 $\mathbb{P}_1$；
+\item 集合 $X(K)$ 非空；
+\item 集合 $X(K_v)$ 非空，对 $K$ 的所有完备化 $K_v$ 而言。
+\end{enumerate}
+\end{theorem}
+
+(a) 与 (b) 之间的等价性来自 Riemann--Roch 定理：给定有理点 $\infty \in X(K)$，存在一个仅在 $\infty$ 处有一个单极点的有理函数；这样的函数给出 $X$ 与 $\mathbb{P}_1$ 在 $K$ 上的一个同构。(b) 与 (c) 之间的等价性是 Hasse--Minkowski 定理，这是所谓\emph{局部--整体原则}最基本的实例之一，本卷别处有更详细的讨论。
+
+\begin{remark}\label{rem:hasse-minkowski}
+Hasse--Minkowski 定理的证明依赖于数的几何，它给出 $X(K)$ 上一点的最小高度的上界，因此是有效的。把定理~\ref{thm:conic} 推广到高维簇的尝试导向了丰富的理论，它构成本卷某些文章的基础。
+\end{remark}
+
+Euler 示性数为正的情形——由于定理~\ref{thm:conic}，基本问题 1—4 在某种意义上已得到很好的理解——在这些笔记中不再进一步讨论。
+
+\noindent\textbf{II.\ Euler 示性数为零.} 有两类 Euler 示性数为零的曲线：
+\begin{itemize}
+\item 仿射情形：$g = 0$ 且 $s = 2$；
+\item 射影情形：$g = 1$ 且 $s = 0$。
+\end{itemize}
+仿射情形的典型例子是
+\[
+X = \mathbb{P}_1 - \{0, \infty\} = \mathbb{G}_m.
+\]
+集合 $X(\mathcal{O}) = \mathcal{O}^{\times}$ 在乘法下是一个阿贝尔群，而 $X$ 自然地带有 $\mathcal{O}$ 上交换群概形的结构。射影情形也有类似的现象：因为 $X$ 是亏格为一的曲线，它在 $\bar{K}$ 上同构于一条椭圆曲线，如果 $X(K) \ne \emptyset$，或同构于这样一条曲线上的一个主齐性空间。在下面的定理中，设 $X(\mathcal{O}) \ne \emptyset$，且 $X$ 能赋予 $\mathcal{O}$ 上群概形的结构。
+
+\begin{theorem}\label{thm:finite-generation}
+群 $X(\mathcal{O})$ 是有限生成的。
+\end{theorem}
+
+在仿射情形，定理~\ref{thm:finite-generation} 本质上是 Dirichlet $S$-单位定理，而在射影情形，它对应于 Mordell--Weil 定理，即数域上椭圆曲线上有理点的群是有限生成的。
+
+\noindent\textbf{III.\ Euler 示性数为负.} Euler 示性数为负的曲线的理论由以下基本有限性结果主导。
+
+\begin{theorem}\label{thm:negative-euler}
+如果 $\chi(X) < 0$，那么 $X(\mathcal{O})$ 有限。
+\end{theorem}
+
+在仿射情形，这是 Siegel 于 1929 年证明的一个定理。在有趣的特殊情形 $X = \mathbb{P}_1 - \{0, 1, \infty\}$，$X(\mathcal{O})$ 中的点对应于所谓 $S$-单位方程
+\[
+u + v = 1 \quad \text{其中 } u, v \in \mathcal{O}^{\times}
+\]
+的解。
+
+在射影情形，定理~\ref{thm:negative-euler} 过去被称为 \emph{Mordell 猜想}。Faltings 于 1983 年对它的证明是曲线丢番图理论中的一项重大成就。
+
+% 恢复定理计数器的按节编号格式。
+\makeatletter
+\renewcommand{\theELEGANT@samecnt}{\thesection.\arabic{ELEGANT@samecnt}}
+\makeatother
+
+下面描述这些笔记的内容。
+
+第~\ref{sec:preliminaries}~节回顾一些预备结果，它们在后面的章节中会被大量使用：代数数论的主要有限性结果，以及基于非分歧覆盖与 Chevalley--Weil 定理的下降方法。Hugo Chapdelaine 在本会议录中的文章 \cite{Chaa} 通过描述 Faltings 定理在一个丢番图方程——\emph{广义 Fermat 方程} $x^p + y^q + z^r = 0$——上的一个相对初等的运用，进一步发展了这些主题，该方程看起来多少超出了代数曲线研究的范围，但事实证明，引言中描述的“基本三分法”仍然适用。
+
+第~\ref{sec:faltings}~节的主要目标是概述 Faltings 对 Mordell 猜想的证明。在许多方面，本节构成了这些笔记的核心。第~\ref{sec:faltings}~节中的想法被用来引出在曲线的丢番图研究中出现的一系列惊人多样化的技巧。这些技巧在后续章节中被用来研究几类重要且有说明意义的代数曲线——具体来说，模曲线、Fermat 曲线与椭圆曲线。
+
+第~\ref{sec:modular-curves}~节集中讨论乍看之下似乎是一类相当特殊的代数曲线，即 $\mathbf{Q}$ 上的所谓\emph{模曲线}，它们分类带额外水平结构的椭圆曲线的同构类。单列出模曲线来仔细研究至少可以从两方面得到辩护。
+\begin{enumerate}[(1)]
+\item 它们是\emph{模空间}最简单的例子。把模曲线上有理点的分类翻译过来，就得到关于 $\mathbf{Q}$ 上椭圆曲线的挠子群大小的“一致有界性”陈述，从而导出了关于亏格为一的曲线上有理点的非平凡结果。
+\item 模曲线也是 \emph{Shimura 簇}最简单的例子，它们的雅可比簇与 $\ell$-进上同调与模形式空间紧密相连。（它们的名称正源于这种联系。）这使得有可能沿着 Mazur 在其关于 Eisenstein 理想的里程碑论文 \cite{Maz77} 中开创的攻击路线，来处理关于模曲线上有理点的更精细的问题。
+\end{enumerate}
+第~\ref{sec:modular-curves}~节试图通过描述 Mazur 一般结果的一个简单但有说明意义的特殊情形，来传达 Mazur 方法的一些风味：即他对最初由 Ogg 提出的猜想的证明——$\mathbf{Q}$ 上椭圆曲线的挠子群的大小被 $14$ 一致界定。我们描述的方法纳入了 Merel 的一项重要加强，它利用了 Birch 与 Swinnerton-Dyer 猜想方面取得的进展，这些进展源自 Gross--Zagier 与 Kolyvagin--Logachev 后来的工作。Marusia Rebolledo 在本会议录中的文章 \cite{Reb} 通过描述 Merel 对数域上的\emph{强一致有界性猜想}的证明，把这一发展又向前推进一步：给定 $d \ge 1$，当 $p$ 相对于 $d$ 足够大时，模曲线 $Y_1(p)$ 不含 $d$ 次点。
+
+第~\ref{sec:fermat-curves}~节描述由 Frey、Serre 与 Ribet 发起的把 Fermat 大定理约化为关于椭圆曲线与模形式之间关系的深刻问题的方法。这一主题在这些笔记中只是轻轻触及。Pierre Charollois 在本卷中的文章 \cite{Chab} 描述了 Halberstadt 与 Kraus 的一个技巧，它强化了“模方法”，以证明关于广义 Fermat 方程 $ax^p + by^p + cz^p = 0$ 的一个结果，该结果以其一般性而引人注目。这一结果还表明，把模方法看作一种一般方法的一部分，而不仅仅是证明 Fermat 大定理的一个偶然“技巧”，可能是富有成效的。
+
+第~\ref{sec:elliptic-curves}~节快速总结了作者在 G\"ottingen 暑期学校第二周的讲座，主要关于亏格为一的曲线，特别是椭圆曲线。本节不如其他各节详细，部分原因是它涉及的主题已在别处论述过，特别是在 \cite{Dar04} 中。第~\ref{sec:elliptic-curves}~节中（哪怕简略地）触及的主要议题是：
+\begin{enumerate}[(1)]
+\item 模椭圆曲线上的 Heegner 点的集合，以及 Kolyvagin 用它们来证明关于解析秩 $\le 1$ 的椭圆曲线的 Birch 与 Swinnerton-Dyer 猜想的基本全部内容。Kolyvagin 的技巧还为 Merel 对一致有界性猜想的证明提供了一个关键要素，进一步证明了它作为本笔记中一个议题的合理性。Samit Dasgupta 与 John Voight 在本会议录中的文章 \cite{DV} 描述了 Heegner 点理论对 Sylvester 猜想的一个应用，该猜想涉及可以表示为两个有理立方之和的素数。
+\item 模参数化的变体，它们可被用来产生 $\mathbf{Q}$ 上椭圆曲线上更一般的代数点系。这样的点系很可能在 Birch 与 Swinnerton-Dyer 猜想的进一步进展中继续发挥重要作用。一个关键例子是，定义在全实域上的许多椭圆曲线预期会作为某些四元数代数所附带的 Shimura 曲线的雅可比簇的因子出现。John Voight \cite{Voi} 与 Matthew Greenberg \cite{Greb} 在本会议录中的文章从两个不同的角度讨论了用 Shimura 曲线及其相关的参数化进行计算的问题：从产生显式方程的观点看，在 \cite{Voi} 中；以及在 \cite{Greb} 中，依赖于 Cherednik--Drinfeld $p$-进一致化。
+\item Stark--Heegner 点的理论，它旨在推广经典的 Heegner 点。Matthew Greenberg 的第二篇文章 \cite{Grea} 在本会议录中讨论附属于虚二次域上椭圆曲线的 Stark--Heegner 点。证明 Greenberg 描述的如何数值计算的那些点的存在性与基本代数性，将导致 Birch 与 Swinnerton-Dyer 猜想方面的重大进展——目前，还没有一条“真正”定义在二次虚域上的椭圆曲线使这一猜想即使以最弱的形式得到证明。
+\end{enumerate}
+
+\section{预备知识}\label{sec:preliminaries}
+
+\subsection{零维簇}\label{subsec:zero-dim}
+
+为了很好地理解 $d+1$ 维代数簇，理解 $d$ 维代数簇的\emph{全体}是有用的。这样一个原理几乎不令人惊讶，因为一个 $(d+1)$ 维簇可以表示为由一维基参数化的一族 $d$ 维簇。因此，任何关于曲线的丢番图性质的讨论必然从零维情形的提及开始。
+
+域 $K$ 上的一个（有限型的）零维簇是形如 $X = \Spec(R)$ 的仿射概形，其中 $R$ 是无幂零元的有限维交换 $K$-代数。令
+\[
+n := \#X(\bar{K}) = \#\Hom(R, \bar{K}) = \dim_K(R),
+\]
+其中 $\bar{K}$ 如常记 $K$ 的一个代数闭包。在 $X$ 上求有理点相当于在 $K$ 上解一个一元 $n$ 次多项式。
+
+$X$ 在 $\mathcal{O}$ 上的一个\emph{整模型}是形如 $\Spec(R_{\mathcal{O}})$ 的仿射概形，其中 $R_{\mathcal{O}} \subset R$ 是满足 $R_{\mathcal{O}} \otimes_{\mathcal{O}} K = R$ 的 $\mathcal{O}$-代数。如果 $R_{\mathcal{O}}$ 作为 $\mathcal{O}$-模有限生成，且对所有 $\mathfrak{p} \in \Spec(\mathcal{O})$，$R_{\mathcal{O}}/\mathfrak{p}$ 是无幂零元的环，则这样的模型被称为\emph{光滑}的。读者可以验证，$X$ 在 $\Spec(\mathcal{O})$ 上有光滑模型当且仅当 $R = \prod_i L_i$ 是域扩张 $L_i/K$ 的乘积，且这些扩张在 $S$ 之外非分歧。
+
+考虑具有固定基数 $n$ 且在 $\Spec(\mathcal{O})$ 上拥有光滑模型的零维簇的全体，是很有意义的。以下经典有限性结果在曲线的学习中极其有用。
+
+\begin{theorem}[Hermite--Minkowski]\label{thm:hermite-minkowski}
+给定 $n$ 与 $\mathcal{O} = \mathcal{O}_{K,S}$，$K$ 上基数为 $n$ 且在 $\Spec(\mathcal{O})$ 上拥有光滑模型的簇只有有限多个同构类。等价地，$K$ 的在 $S$ 之外非分歧的次数至多为 $n$ 的域扩张只有有限多个。
+\end{theorem}
+
+这个证明的解释见例如 \cite[p.~91]{Szp85}。在最简单的特殊情形 $K = \mathbf{Q}$ 且 $S = \emptyset$，我们提及以下更精确的陈述：
+
+\begin{theorem}[Minkowski]\label{thm:minkowski}
+$\mathbf{Q}$ 上任何在 $\Spec(\mathbf{Z})$ 上有光滑模型的零维簇都同构于 $\Spec(\mathbf{Q}^n)$，对某个 $n \ge 1$ 而言。等价地，$\mathbf{Q}$ 没有非平凡的处处非分歧的域扩张。
+\end{theorem}
+
+\subsection{平展态射与 Chevalley--Weil 定理}\label{subsec:etale}
+
+如果 $\pi : X \longrightarrow Y$ 是 $K$ 上定义的射影曲线之间的非常值有限态射（或 $\mathcal{O} = \mathcal{O}_{K,S}$ 上仿射曲线的非常值有限态射），那么 $\pi$ 诱导有限对一的映射 $\pi_K : X(K) \longrightarrow Y(K)$ 与 $\pi_{\mathcal{O}} : X(\mathcal{O}) \longrightarrow Y(\mathcal{O})$。特别地，如果 $Y(K)$ 有限，那么 $X(K)$ 也是有限的。这个简单的原理把曲线 $X$ 上有理点的研究约化为对像曲线 $Y$ 上点的更简单的研究。（例如，由 Riemann--Hurwitz 公式，$Y$ 的亏格小于或等于 $X$ 的亏格。）作为一个历史例证，Fermat 通过研究辅助方程 $x^4 + y^4 = z^2$ 的整数解证明了方程 $x^4 + y^4 = z^4$（它对应于 $\mathbf{Q}$ 上一条亏格为 $3$ 的射影曲线）没有非平凡有理点，这些整数解在 \cite{Chaa} 的意义下是\emph{本原}的。这些本原解对应于一条亏格为一的曲线上的有理点（与 \cite{Chaa} 中解释的原则一致），而 Fermat 能够用他的下降法处理这些有理点。
+
+相比之下，$X(K)$ 的有限性一般并不蕴涵 $Y(K)$ 的有限性，因为映射 $\pi_K$ 或 $\pi_{\mathcal{O}}$ 不必满射，事实上通常远非满射。以下对满射概念的弱化在实践中经常有用。
+
+\begin{definition}\label{def:almost-surjective}
+$\Spec(\mathcal{O}_{K,S})$ 上的曲线之间的映射 $\pi : X \longrightarrow Y$ 被称为\emph{几乎满射}，如果存在 $K$ 的一个有限扩张 $L$ 与 $L$ 的素数的一个有限集 $T$，它包含 $S$ 中素数之上的素数，使得 $Y(\mathcal{O}_{K,S})$ 包含在 $\pi_{\mathcal{O}_{L,T}}$ 的像中。
+\end{definition}
+
+\begin{definition}\label{def:generically-etale}
+$\Spec(\mathcal{O}_{K,S})$ 上的曲线之间的态射 $\pi : X \longrightarrow Y$ 被称为\emph{一般平展}，如果它满足以下等价条件中的任意一条：
+\begin{enumerate}[(a)]
+\item 诱导映射 $\pi_{\mathbf{C}} : X(\mathbf{C}) \longrightarrow Y(\mathbf{C})$ 是 Riemann 曲面的一个非分歧覆盖；
+\item 映射 $\pi_K : X_K \longrightarrow Y_K$ 是一般纤维上 $K$-簇的一个平展态射；
+\item 存在 $K$ 的素数的一个有限集 $S' \supset S$，使得映射 $\pi_{\mathcal{O}_{K,S'}} : X_{\mathcal{O}_{K,S'}} \to Y_{\mathcal{O}_{K,S'}}$ 是 $\Spec(\mathcal{O}_{K,S'})$ 上概形的一个有限平展态射。
+\end{enumerate}
+\end{definition}
+
+以下结果被称为 \emph{Chevalley--Weil 定理}，它给出了映射 $\pi$ 几乎满射的一个判别法。
+
+\begin{theorem}[Chevalley--Weil]\label{thm:chevalley-weil}
+如果态射 $\pi$ 是一般平展的，那么它是几乎满射的。
+\end{theorem}
+
+\begin{proof}
+设 $\pi$ 是一般平展的。由定义中的性质 (c)，我们可以适当地扩大 $S$，使得映射 $\pi$ 在 $\Spec(\mathcal{O}_{K,S})$ 上成为平展的。如果 $P$ 属于 $Y(\mathcal{O}) = \Hom(\Spec(\mathcal{O}), Y)$，令 $P^*(X) = \pi^{-1}(P)$ 记 $\pi$ 在 $P$ 之上的纤维。把 $P$ 看作态射 $\Spec(\mathcal{O}) \longrightarrow Y$，并把 $\pi^{-1}(P)$ 看作 $\pi$ 经由 $P$ 到 $\Spec(\mathcal{O})$ 的概形论拉回，这个纤维可以描述为 $\Spec(\mathcal{O})$ 上的一个概形，对此以下图表是 Cartesian 方块
+\[
+\begin{tikzcd}
+P^*(X) \arrow[r] \arrow[d] & X \arrow[d] \\
+\Spec(\mathcal{O}) \arrow[r, "P"] & Y
+\end{tikzcd}
+\]
+注意 $\pi^{-1}(P)$ 是 $\Spec(\mathcal{O})$ 上基数为 $n = \deg(\pi)$ 的零维概形，它是光滑的，因为 $\pi$ 是平展的。由 Hermite--Minkowski 定理（定理~\ref{thm:hermite-minkowski}），当 $P$ 取遍 $Y(\mathcal{O})$ 时，$\pi^{-1}(P)$ 只有有限多种可能。于是它们的分式域的合成域 $L$ 是 $K$ 的一个有限扩张。令 $T$ 记 $L$ 中 $S$ 中素数之上的素数之集。那么，由构造，$Y(\mathcal{O})$ 包含在 $\pi(X(\mathcal{O}_{L,T}))$ 中。由此得 $\pi$ 是几乎满射的。\qedhere
+\end{proof}
+
+\begin{example}[Klein 曲线与 Fermat 曲线]\label{ex:klein-fermat}
+Felix Klein 研究过的四次曲线
+\begin{equation}\label{eq:klein-quartic}
+Y : x^3 y + y^3 z + z^3 x = 0
+\end{equation}
+是一条亏格为 $3$ 的曲线，其自同构群为 $G = \mathbf{PSL}_2(\mathbb{F}_7)$，阶为 $168$。由 Hurwitz 界，这是亏格为 $3$ 的曲线可能拥有的自同构的最大个数。（事实上，具有这一性质的曲线在 $\bar{\mathbf{Q}}$-同构意义下唯一。）曲线 $Y$ 也是\emph{模曲线} $X(7)$ 的一个模型。（关于 $X(n)$ 的简要讨论，参见第~\ref{sec:fermat-curves}.1~节。）自同构群 $\mathbf{PSL}_2(7)$ 来自保持自然投射 $Y(7)$ 到 $j$-线的纤维的变换。在 \cite{Hur08} 中，Hurwitz 证明了 $Y$ 没有非平凡有理点，证明如下：设 $(x, y, z)$ 是 Klein 四次曲线上具有整数坐标且满足 $\gcd(x, y, z) = 1$ 的点。虽然 $x$、$y$ 与 $z$ 没有公因子，但它们不必两两互素；令
+\[
+u = \gcd(x, y), \quad v = \gcd(y, z), \quad w = \gcd(z, x),
+\]
+人们看到（必要时改变 $u$、$v$ 和/或 $w$ 的符号后）
+\begin{equation}\label{eq:hurwitz-map}
+(x, y, z) = (u^3 w, v^3 u, w^3 v) =: \pi(u, v, w).
+\end{equation}
+代回原方程 \eqref{eq:klein-quartic} 并除以 $u^3 v^3 w^3$，人们发现 $(u, v, w)$ 是 $7$ 次 Fermat 曲线
+\[
+X : u^7 + v^7 + w^7 = 0
+\]
+上的一个有理点。经过这一论证，Hurwitz 证明了由 \eqref{eq:hurwitz-map} 给出的映射 $\pi : X \longrightarrow Y$——一个 $7$ 次一般平展映射——在有理点上是几乎满射的（事实上，是满射的）。这是定理~\ref{thm:chevalley-weil} 的一个简单特殊情形。Hurwitz 接着应用 Lam\'e 关于 $7$ 次 Fermat 方程的结果，得出 Klein 四次曲线除平凡解外没有整数解。
+
+注意，这个例子给出了模曲线与 Fermat 曲线之间的一个非平凡丢番图联系。这两类曲线之间更精细的联系在第~\ref{sec:fermat-curves}~节讨论。
+\end{example}
+
+\begin{example}[代数群]\label{ex:algebraic-groups}
+回忆 $\mathcal{O}$ 是数域 $K$ 的 $S$-整数环。设 $G$ 是 $\Spec(\mathcal{O})$ 上任意有限型交换群概形。那么对任意整数 $n \ge 1$，由 $g \mapsto g^n$ 给出的态射 $[n]$ 是一般平展的（更精确地说，在 $\Spec(\mathcal{O}[1/n])$ 上平展）。于是，Chevalley--Weil 定理蕴涵存在 $K$ 的一个\emph{有限}扩张 $L$，使得 $G(\mathcal{O})/nG(\mathcal{O})$ 映射到自然映射 $G(K)/nG(K) \longrightarrow G(L)/nG(L)$ 的核中。一个标准构造表明这个核单射到有限群 $H^1(\Gal(L/K), G[n](L))$ 中，其中 $G[n](L)$ 是 $G(L)$ 上 $n$-挠点的有限群。由此得 $G(\mathcal{O})/nG(\mathcal{O})$ 有限。（当 $G = \mathbb{G}_m$ 时，这一陈述是 Dirichlet $S$-单位定理的一个弱形式，而当 $G = A$ 是椭圆曲线或阿贝尔簇时，它是断言 $A(K)/nA(K)$ 有限的\emph{弱 Mordell--Weil 定理}。）
+\end{example}
+
+\begin{example}\label{ex:belyi}
+不难给出亏格大于 $1$ 的射影曲线 $X$ 的例子，它带有映射 $\pi : X \longrightarrow \mathbb{P}_1$，在 $\{0, 1, \infty\}$ 之外非分歧。例子包括：
+\begin{enumerate}[(a)]
+\item Fermat 曲线 $x^n + y^n = z^n$，带有 $\pi(x, y, z) = x^n/z^n$；
+\item 第~\ref{sec:modular-curves}.1~节中引入的模曲线 $X_0(n)$ 与 $X_1(n)$，带有它们到 $j$-线的自然映射。
+\end{enumerate}
+人们可以用映射 $\pi$ 来证明，射影曲线的定理~\ref{thm:negative-euler}（Faltings 定理）蕴涵 $\Spec(\mathcal{O})$ 上 $X = \mathbb{P}_1 - \{0, 1, \infty\}$ 的定理~\ref{thm:negative-euler} 的情形（Siegel 定理）。
+
+更一般地，Belyi 的一个著名定理断言，\emph{任何}射影曲线 $X/K$ 都能带有态射 $\pi : X \longrightarrow \mathbb{P}_1$，它在 $\{0, 1, \infty\}$ 之外非分歧。（见 Hugo Chapdelaine 在本会议录中的文章。）这一事实已被 Elkies \cite{Elk91} 用来证明 abc 猜想蕴涵 Faltings 定理。
+\end{example}
+
+\noindent\textbf{进一步的主题：}Hugo Chapdelaine 在本会议录中的文章解释了关于非分歧覆盖与 Chevalley--Weil 定理的讨论如何加以调整，以处理\emph{广义 Fermat 方程} $x^p + y^q + z^r = 0$ 的本原解。掌握了第~\ref{sec:preliminaries}~节思想的读者如果愿意，可以直接跳到这篇文章。
+
+\section{Faltings 定理}\label{sec:faltings}
+
+本节致力于解释 Faltings 对 Mordell 猜想（定理~\ref{thm:negative-euler} 对数域上射影曲线的情形）的证明中的主要想法。
+
+\begin{theorem}[Faltings]\label{thm:faltings}
+设 $X$ 是数域 $K$ 上定义的光滑射影曲线，亏格 $\ge 2$。那么 $X(K)$ 有限。
+\end{theorem}
+
+证明将作为一系列约化来呈现。
+
+\subsection{序幕：Shafarevich 问题}\label{subsec:shafarevich-problem}
+
+这些约化中的第一个，在第~\ref{subsec:first-reduction}~小节解释，把定理~\ref{thm:faltings} 约化为 Shafarevich 的一个有限性猜想。Shafarevich 问题涉及共享某些共同特征并在数域 $K$ 的 $S$-整数环 $\mathcal{O}$ 上有“好约化”的所有算术对象的全体，当然，是取到在 $K$ 上的同构为止。一些关键例子是：
+\begin{enumerate}[(1)]
+\item $\Spec(\mathcal{O})$ 上基数为 $d$ 的光滑零维概形的集合 $\mathcal{F}_d(\mathcal{O})$；
+\item $\Spec(\mathcal{O})$ 上亏格为 $g$ 的光滑曲线的集合 $\mathcal{M}_g(\mathcal{O})$；
+\item $\Spec(\mathcal{O})$ 上维数为 $g$ 的阿贝尔概形的集合 $\mathcal{A}_g(\mathcal{O})$；
+\item $\Spec(\mathcal{O})$ 上维数为 $g$ 的阿贝尔簇的 $K$-同源类的集合 $\mathcal{I}_g(\mathcal{O})$。
+\end{enumerate}
+以下问题被称为 Shafarevich 问题：
+
+% 问题 2.2 与定理共用同一编号序列（原书如此），此处占一位定理计数器。
+\makeatletter\stepcounter{ELEGANT@samecnt}\makeatother
+\noindent\textbf{问题 2.2.}\ \textit{上述集合有多大？它们有限吗？}
+
+人们也可以问，对 $K$ 与 $S$ 的具体取值会发生什么，最有意思的特殊情形是 $\mathcal{O} = \mathbf{Z}$（即 $K = \mathbf{Q}$ 且 $S = \emptyset$）。
+
+现在我们逐个讨论上面列出的各种情形：
+\begin{enumerate}[(1)]
+\item 集合 $\mathcal{F}_d(\mathcal{O})$ 对应于 $K$ 上秩为 $d$ 的平展 $K$-代数（即，可分域扩张的乘积）的集合，这些代数在 $S$ 之外非分歧。$\mathcal{F}_d(\mathcal{O})$ 的有限性只是 Hermite--Minkowski 定理（定理~\ref{thm:hermite-minkowski}）的重述。
+\item 集合 $\mathcal{M}_0(\mathcal{O})$ 由 $K$ 上在 $S$ 之外有好约化的光滑二次曲线组成。它通过正合列
+\[
+0 \longrightarrow \mathcal{M}_0(\mathcal{O}) \longrightarrow H^2(K, \pm 1) \longrightarrow \bigoplus_{v \notin S} H^2(K_v, \pm 1)
+\]
+容许一个上同调解释。局部与整体类域论的基本结果蕴涵 $\mathcal{M}_0(\mathcal{O})$ 有限，事实上，它的阶可以精确算出：
+\[
+\#\mathcal{M}_0(\mathcal{O}) = 2^{\#S+r-1},
+\]
+其中 $r$ 是 $K$ 的实位的个数。特别地，当 $K = \mathbf{Q}$ 且 $S = \emptyset$ 时，$\mathcal{M}_0(\mathbf{Z})$ 由一个元素组成，对应于 $\mathbf{Q}$ 上的射影直线 $\mathbb{P}_1$。
+\item 集合 $\mathcal{M}_1(\mathcal{O})$ 可以是无限的；事实上，有时可以找到无限多个亏格为一的曲线，它们都在 $\bar{K}$ 上同构，且在 $S$ 之外有好约化，即使 $S$ 只由 $K$ 的一个素数组成。（见 \cite[p.~241]{Maz86}。）另一方面，Shafarevich 与 Tate 的一个深刻猜想蕴涵，如果 $S$ 为空，则 $\mathcal{M}_1(\mathcal{O})$ 有限。还有，如果把 $\mathcal{M}_1$ 换成 $\mathcal{E}$，即椭圆曲线的 $K$-同构类的集合，也就是带有一个 $K$-有理点的亏格为一的曲线，那么 Shafarevich \cite{Saf63} 证明了 $\mathcal{E}(\mathcal{O})$ 总是有限的。
+\end{enumerate}
+当 $g > 1$ 时，Shafarevich 的以下猜想可以看作 Hermite--Minkowski 定理（定理~\ref{thm:hermite-minkowski}）的一维类比：
+
+\begin{conjecture}\label{conj:shafarevich}
+设 $g \ge 2$ 为整数，$\mathcal{O}$ 为数域 $K$ 的 $S$-整数环，其中 $S$ 为 $K$ 的素数的有限集。
+\begin{enumerate}[(a)]
+\item \textit{（曲线的 Shafarevich 猜想）}集合 $\mathcal{M}_g(\mathcal{O})$ 有限，即，$K$ 上定义且在 $S$ 之外有好约化的亏格为 $g$ 的曲线只有有限多个 $K$-同构类。
+\item \textit{（阿贝尔簇的 Shafarevich 猜想）}集合 $\mathcal{A}_g(\mathcal{O})$ 有限，即，$K$ 上定义且在 $S$ 之外有好约化的 $g$ 维阿贝尔簇只有有限多个同构类。
+\item \textit{（同源类的 Shafarevich 猜想）}集合 $\mathcal{I}_g(\mathcal{O})$ 有限，即，$g$ 维阿贝尔簇只有有限多个在 $S$ 之外有好约化的 $K$-同源类。
+\end{enumerate}
+\end{conjecture}
+
+\begin{remark}\label{rem:fontaine}
+Fontaine \cite{Fon85} 的一个深刻定理说，对 $g \ge 2$，集合 $\mathcal{A}(\mathbf{Z})$ 与 $\mathcal{M}_g(\mathbf{Z})$ 是空的，即，$\Spec(\mathbf{Z})$ 上没有阿贝尔簇，也没有亏格 $\ge 2$ 的光滑曲线。
+\end{remark}
+
+\subsection{第一次约化：Kodaira--Parshin 技巧}\label{subsec:first-reduction}
+
+在 \cite{Par68} 中，Parshin 证明了猜想~\ref{conj:shafarevich} 的 (a) 部分蕴涵定理~\ref{thm:faltings}。
+
+\begin{theorem}[Kodaira--Parshin]\label{thm:kodaira-parshin}
+曲线的 Shafarevich 猜想蕴涵 Mordell 猜想。
+\end{theorem}
+
+\begin{proof}[证明概要]
+设 $X$ 是数域 $K$ 上定义的亏格为 $g > 1$ 的曲线。对每一点 $P \in X(K)$，人们联系一条曲线 $X_P$ 与一个覆盖映射 $\phi_P : X_P \longrightarrow X$，它们具有以下性质：
+\begin{enumerate}[(1)]
+\item 曲线 $X_P$ 与映射 $\phi_P$ 可以定义在 $K$ 的一个不依赖于 $P$ 的有限扩张 $K'$ 上。
+\item $X_P$ 的亏格 $g'$（以及 $\phi_P$ 的次数）是固定的，特别是不依赖于 $P$。
+\item 映射 $\phi_P$ 仅在点 $P$ 之上分歧。
+\item 曲线 $X_P$ 在 $K'$ 的素数的一个不依赖于 $P$ 的有限集 $S'$ 之外有好约化。
+\end{enumerate}
+关于这一联系的描述，见 \cite[p.~243--244]{Maz86}、\cite[p.~191--197]{FWG92} 或 \cite{Par68}。读者应当注意，在构造它时人们有一定的回旋余地，文献中出现了不同的版本。
+
+我们在此描述一种方法，它在于考虑嵌入 $X \longrightarrow J$，把 $X$ 嵌入它的雅可比簇，把 $P$ 映到 $J$ 的原点，并令 $\tilde{X}$ 为乘 $2$ 映射 $[2] : J \longrightarrow J$ 到 $X$ 的拉回。这一映射诱导一个 $2^{2g}$ 次非分歧覆盖 $\pi : \tilde{X} \longrightarrow X$，而 $\tilde{X}$ 的亏格可以用 Riemann--Hurwitz 公式显式算出。纤维 $\pi^{-1}(P)$ 可以写成
+\[
+\pi^{-1}(P) = \tilde{P} + D,
+\]
+其中 $\tilde{P}$ 对应于 $J$ 的单位元，因而属于 $\tilde{X}(K)$，而 $D$ 是 $K$ 上定义的一个 $2^{2g}-1$ 次有效除子，其支集与 $\tilde{P}$ 不交。设 $J_D$ 为附属于 $\tilde{X}$ 与 $D$ 的\emph{广义雅可比簇}：群 $J_D(\bar{K})$ 等同于 $\tilde{X}$ 上支集在 $D$ 之外的零次除子组成的群，模由形如 $\div(f)$ 的主除子组成的子群，其中 $f$ 取遍满足 $f(D_0) = 1$ 的函数，对所有支集在 $D$ 上的零次除子 $D_0$ 而言。函子 $L \mapsto J_D(\bar{K})^{G_L}$（其中 $G_L := \Gal(\bar{L}/L)$）在 $K$ 的有限扩张上由 $K$ 上的一个代数群表示，记为 $J_D$，它是 $J$ 被 $K$ 上秩为 $(2^{2g}-2)$ 的环面 $T$ 的扩张。换言之，存在 $K$ 上交换代数群的一个自然正合列
+\[
+1 \longrightarrow T \longrightarrow J_D \longrightarrow J \longrightarrow 1.
+\]
+
+人们可以把 $\tilde{X} - D$ 嵌入 $J_D$，把点 $Q$ 映到除子 $(Q) - (\tilde{P})$ 的等价类。$J_D$ 上的乘 $2$ 映射 $[2]$ 诱导一个映射 $X_P^0 \longrightarrow \tilde{X} - D$，如下面的图表所总结，其中方块是 Cartesian 方块，竖直映射由乘 $2$ 诱导：
+\begin{equation}\label{eq:kodaira-parshin-diagram}
+\begin{tikzcd}
+J_D \arrow[d] & X_P^0 \arrow[l] \arrow[d] \\
+J_D & \tilde{X} - D \arrow[l] \arrow[r] \arrow[d] & J \arrow[d] \\
+& X \arrow[r] & J
+\end{tikzcd}
+\end{equation}
+
+$X_P^0$ 的闭包 $X_P$ 具有所要的性质 1--4：它定义在 $K$ 上，并且由 Riemann--Hurwitz 公式直接推出，它的亏格 $g'$ 不依赖于 $P$。此外，映射 $X_P^0 \longrightarrow \tilde{X} - D$ 是非分歧的，因而 $X_P \longrightarrow X$ 仅在点 $P$ 之上分歧。最后，如果 $X$ 在 $\Spec(\mathcal{O})$ 上光滑，曲线 $X_P$ 在 $\mathcal{O}' := \mathcal{O}[1/2]$ 上有光滑模型。
+
+于是联系 $P \mapsto X_P$ 产生一个良定义的映射
+\[
+R_1 : X(K) \longrightarrow \mathcal{M}_{g'}(\mathcal{O}').
+\]
+但这一联系是有限对一的；否则将存在一条曲线 $Y$ 与无限多个（由性质 3）互不相同的映射 $\phi_P : Y \longrightarrow X$。这将与 De Franchis 的以下几何有限性结果矛盾（参见 \cite[p.~227]{Maz86}）。
+
+\begin{theorem}\label{thm:de-franchis}
+如果 $X$ 与 $Y$ 是任意域 $K$ 上的曲线，且 $Y$ 的亏格 $g \ge 2$，那么从 $X$ 到 $Y$ 的 $K$-态射的集合 $\mathrm{Mor}_K(X, Y)$ 有限。
+\end{theorem}
+
+于是，曲线的 Shafarevich 猜想——它断言 $\mathcal{M}_{g'}(\mathcal{O}')$ 的有限性——蕴涵 $X(K)$ 的有限性。这就完成了定理~\ref{thm:kodaira-parshin} 的证明。\qedhere
+\end{proof}
+
+\begin{remark}\label{rem:genus-one}
+读者会注意到，定理~\ref{thm:kodaira-parshin} 的证明在 $g = 1$ 时失效（理应如此！），因为当 $X$ 的亏格为 $1$ 时，$\mathrm{Mor}_K(Y, X)$ 可以是（事实上，经常是）无限的。
+\end{remark}
+
+\subsection{第二次约化：过渡到雅可比簇}\label{subsec:second-reduction}
+
+Mordell 猜想证明中的第二步在于观察到，曲线的 Shafarevich 猜想可以从阿贝尔簇的相应陈述推出。
+
+\begin{proposition}\label{prop:jacobian}
+曲线的 Shafarevich 猜想可由阿贝尔簇的 Shafarevich 猜想推出。
+\end{proposition}
+
+为了证明命题~\ref{prop:jacobian}，人们研究映射 $R_2$，它把曲线 $X$ 联系到它的雅可比簇 $J$。如果 $X$ 在 $\Spec(\mathcal{O})$ 上光滑，$J$ 也是如此，于是 $R_2$ 定义了一个映射 $\mathcal{M}_g(\mathcal{O}) \longrightarrow \mathcal{A}_g(\mathcal{O})$。命题~\ref{prop:jacobian} 的关键是 Torelli 定理的以下推论：
+
+\begin{theorem}\label{thm:torelli-cor}
+如果 $g \ge 2$，那么映射 $R_2$ 是有限对一的。
+\end{theorem}
+
+\begin{proof}
+Torelli 定理断言，亏格 $\ge 2$ 的曲线 $X$ 可以由它的雅可比簇 $J$ 的数据连同与 Riemann theta 除子相伴的主极化一起恢复。但一个给定的阿贝尔簇只能带有有限多个主极化。（关于 Torelli 定理及相关概念的更详细阐述，见 \cite{CS86}。）\qedhere
+\end{proof}
+
+\subsection{第三次约化：过渡到同源类}\label{subsec:third-reduction}
+
+第三次、关键且更困难的约化是由 Faltings 本人完成的。
+
+\begin{theorem}[Faltings]\label{thm:isogeny-classes}
+阿贝尔簇的 Shafarevich 猜想可由同源类的 Shafarevich 猜想推出。
+\end{theorem}
+
+正如人们所预料的，证明基于证明自然映射 $R_3 : \mathcal{A}_g(\mathcal{O}) \longrightarrow \mathcal{I}_g(\mathcal{O})$ 有有限纤维。这是以下关键结果的推论：
+
+\begin{theorem}[Faltings]\label{thm:faltings-isogeny}
+在给定的 $K$-同源类中，$K$ 上阿贝尔簇的同构类只有有限多个。
+\end{theorem}
+
+这一结果是 Faltings 证明的技术核心，依赖于他关于阿贝尔簇模空间上的高度理论。如果假设同源类中的阿贝尔簇是半稳定的，事情会变得多少简单一些。这可以不失一般性地假设，因为 Grothendieck 的半稳定约化定理断言，每个阿贝尔簇在基域的一个有限扩张后都成为半稳定的（例如，一个使 $3$ 阶点成为有理点的扩张）。对有限扩张 $K'/K$，与 $K'$ 上给定的阿贝尔簇 $K'$-同构的阿贝尔簇只有有限多个 $K$-同构类，于是 $K$-同源类的有限性可由任何 $K'$-同源类的有限性推出。
+
+Faltings 定义了阿贝尔簇的一个高度函数（现在称为 Faltings 高度）。我们不深入讨论定义，只满足于陈述它的两个主要有限性性质：
+
+\begin{theorem}\label{thm:faltings-height}
+设 $K$ 为数域，$H$ 为正常数。$K$ 上高度小于 $H$ 的 $g$ 维阿贝尔簇的同构类只有有限多个。
+\end{theorem}
+
+第二个有限性性质涉及 Faltings 高度在 $K$-同源类上的行为。给定素数 $\ell$，阿贝尔簇 $A$ 的 $\ell$-同源类是经由 $\ell$-幂次同源与 $A$ 同源的阿贝尔簇的集合。更一般地，如果 $M$ 是有理素数的任意有限集，两个阿贝尔簇被称为 $M$-同源，如果它们由一个 $K$-同源联系，其次数是 $M$ 中素数的乘积。
+
+\begin{theorem}\label{thm:height-isogeny}
+如果 $A$ 是数域 $K$ 上的半稳定阿贝尔簇，那么：
+\begin{enumerate}[(1)]
+\item 存在有理素数的一个有限集 $M$，它仅依赖于 $A$ 的同源类，使得如果 $A \longrightarrow B$ 是次数不被 $M$ 中的素数整除的 $K$-同源，那么
+\[
+h(A) = h(B).
+\]
+\item 对有理素数的任意有限集 $S$，Faltings 高度在 $S$-同源类上有界。
+\end{enumerate}
+\end{theorem}
+
+这个定理的证明依赖于 Tate 与 Raynaud 关于群概形与 $p$-可除群的深刻结果；参见 \cite[定理 2.4 和 2.6]{Del85}。关于定理~\ref{thm:faltings-height} 与定理~\ref{thm:height-isogeny} 的证明的更多细节，见 \cite{CS86}、\cite{FWG92}、\cite{Szp85}、\cite{Del85} 或 \cite{ZP89} 的阐述。注意这两个定理合起来蕴涵：
+
+\begin{proposition}\label{prop:height-consequences}
+设 $A$ 是 $K$ 上的半稳定阿贝尔簇，$M$ 如定理~\ref{thm:height-isogeny} 的第 (1) 部分。那么
+\begin{enumerate}[(1)]
+\item 在 $K$-同构意义下，经由次数不被 $M$ 中的素数整除的同源与 $A$ $K$-同源的阿贝尔簇只有有限多个。
+\item 给定 $K$ 上任意阿贝尔簇 $B$ 与有理素数的任意有限集 $S$，$B$ 的 $S$-同源类中的阿贝尔簇只有有限多个。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[定理~\ref{thm:faltings-isogeny} 的证明]
+设 $\phi : A \longrightarrow B$ 是一个 $K$-同源。我们可以把 $\phi$ 写成同源的复合
+\[
+A \xrightarrow{\phi_0} B_0 \xrightarrow{\phi_1} B_1,
+\]
+其中 $\phi_0$ 的次数不被 $M$ 中的素数整除，而 $\phi_1$ 是一个 $M$-同源。由命题~\ref{prop:height-consequences} 的第 (1) 部分，$\phi_0$ 与 $B_0$ 只有有限多种可能。由该命题的第 (2) 部分，对每个 $B_0$，$B_1$ 只有有限多种可能。定理~\ref{thm:faltings-isogeny} 得证。\qedhere
+\end{proof}
+
+\subsection{第四次约化：从同源类到 $\ell$-进表示}\label{subsec:fourth-reduction}
+
+对 $K$ 上 $g$ 维阿贝尔簇 $A$ 与素数 $\ell$，人们可以联系 $\ell$-进 Tate 模与 $\ell$-进表示
+\[
+T_\ell(A) := \varprojlim A[\ell^n], \qquad V_\ell(A) := T_\ell(A) \otimes \mathbf{Q}_\ell,
+\]
+其中逆极限是关于乘 $\ell$ 映射取的。$\mathbf{Q}_\ell$ 向量空间 $V_\ell(A)$ 是 $2g$ 维的，并带有两个交换的 $\mathbf{Q}_\ell$-代数 $E$ 与 $\Pi_K$ 的 $\mathbf{Q}_\ell$-线性作用，它们由
+\[
+E = \End_K(A) \otimes \mathbf{Q}_\ell, \qquad \Pi_K := \mathbf{Z}_\ell[[G_K]] \otimes \mathbf{Q}_\ell
+\]
+定义。这里 $\mathbf{Z}_\ell[[G_K]]$ 记射有限群环 $\varprojlim \mathbf{Z}_\ell[\Gal(L/K)]$，其中射影极限取遍 $K$ 的所有有限 Galois 扩张 $L \subset \bar{K}$。
+
+如果 $A$ 与 $B$ 是 $K$-同源的阿贝尔簇，它们产生的 $\ell$-进表示作为 $\Pi_K$-模是同构的。换言之，联系 $A \mapsto V_\ell(A)$ 产生一个映射
+\[
+R_4 : \mathcal{I}_g(\mathcal{O}) \longrightarrow \left\{
+\begin{array}{l}
+\text{$\Pi_K$ 的 $2g$ 维 $\ell$-进} \\
+\text{表示的同构类}
+\end{array}
+\right\}.
+\]
+现在的策略是证明 $R_4$ 有有限纤维，最后把像 $R_4$ 描述得足够精确，以证明它是有限的。
+
+我们先引入一些进一步的记号并回顾一些背景。给定 $K$ 的素数 $v$，设 $I_v \subset G_v \subset G_K$ 为附属于 $v$ 的 $G_K$ 的惯性子群与分解子群。注意群 $G_v$ 与 $I_v$ 只在 $G_K$ 中的共轭意义下是良定义的，因为它们依赖于 $\bar{K}$ 中 $v$ 之上素数的选取。商 $G_v/I_v$ 是前循环的，有典范生成元 $\Frob_v$，称为 $v$ 处的 \emph{Frobenius 元}，它在剩余域上诱导自同构 $x \mapsto x^{\mathbf{N}v}$，其中 $\mathbf{N}v$ 记 $v$ 的范（相伴剩余域的基数）。
+
+如果 $V$ 是任意带连续 $\Pi_K$-作用的有限维 $\mathbf{Q}_\ell$-向量空间，我们说 $V$ 在 $v$ 处\emph{非分歧}，如果 $I_v$ 在 $V$ 上平凡作用。当这种情况发生时，Frobenius 元 $\Frob_v \in G_v/I_v$ 给出 $\mathbf{GL}(V)$ 的一个元，它在这个群中共轭意义下是良定义的。
+
+以下定理列出了 $V_\ell(A)$ 的一些基本性质。
+
+\begin{theorem}\label{thm:tate-module}
+设 $A$ 是 $\Spec(\mathcal{O}_{K,S})$ 上的一个阿贝尔概形。$\ell$-进 Galois 表示 $V_\ell(A)$ 满足以下性质：
+\begin{enumerate}[(1)]
+\item 作为 $E$ 的表示，它是半单的。
+\item 它在所有 $v \notin S' := S \cup \{v \mid \ell\}$ 处非分歧。
+\item \textit{（有理性）}如果 $v \notin S'$，那么 $\Frob_v$ 的特征多项式有有理整数系数。这个多项式的复根的绝对值为 $\mathbf{N}v^{1/2}$。
+\item \textit{（Tate 猜想）}表示 $V_\ell(A)$ 作为 $\Pi_K$ 的表示是半单的。
+\end{enumerate}
+\end{theorem}
+
+性质 (1) 来自阿贝尔簇对偶理论的基本理论，性质 (2) 与 (3) 由 Weil 证明（参见 \cite{Wei48}）。性质 (4) 是 Tate 猜想的一个特殊情形，是 Faltings 的重要贡献之一。我们现在解释 Faltings 如何证明 $V_\ell(A)$ 在 $\Pi_K$ 上的半单性，改编 Tate 用来证明有限域上相应陈述的想法。
+
+\begin{lemma}\label{lem:semisimple}
+对 $V_\ell(A)$ 中每个 $\Pi_K$-不变子空间 $W$，存在 $u \in E$ 使得
+\[
+uV_\ell(A) = W.
+\]
+\end{lemma}
+
+\begin{proof}
+$\mathbf{Z}_\ell$-模 $W_\infty = W \cap T_\ell(A)$ 产生一族群 $W_n = W_\infty/\ell^n W_\infty \subset A[\ell^n]$，它们定义在 $K$ 上，且在自然映射 $A[\ell^{n+1}] \longrightarrow A[\ell^n]$ 下相容。令
+\[
+\alpha_n : A \longrightarrow A_n := A/W_n,
+\]
+为以 $W_n$ 为核的自然同源，并设 $\beta_n$ 记由
+\[
+\alpha_n \beta_n = \ell^n, \qquad \beta_n \alpha_n = \ell^n
+\]
+刻画的同源。注意由构造并根据上面的第一个等式，$\beta_n(A_n[\ell^n]) = W_n$。由 Faltings 有限性定理~\ref{thm:faltings-isogeny}，存在无限集 $I = \{n_0, n_1, \ldots\} \subset \mathbf{Z}^{>0}$，对它存在同构
+\[
+\nu_i : A_{n_0} \simeq A_i
+\]
+对所有 $i \in I$ 而言。现在按规则
+\[
+u_i := \beta_i \nu_i \alpha_{n_0}
+\]
+定义 $A$ 的一列 $K$-自同态。因为 $\End_K(A) \otimes \mathbf{Z}_\ell$ 在 $\ell$-进拓扑中是紧的，序列 $(u_i)$ 在这一拓扑中有一个收敛子列 $(u_i)_{i \in J}$。设 $u$ 记这样一个子列的极限。在进一步最终加细 $J$ 后，我们可以假设对每个 $i \in J$，有自然映射
+\[
+u(A[\ell^i]) = u_i(A[\ell^i]) \longrightarrow \beta_i(A_i[\ell^i]) = W_i,
+\]
+其核与余核被与 $i$ 无关地界定，因为它们来自 $\alpha_{n_0}$。由此得
+\[
+u(V_\ell(A)) = W,
+\]
+如所要证。\qedhere
+\end{proof}
+
+\begin{corollary}\label{cor:semisimple}
+表示 $V_\ell(A)$ 是半单 $\Pi_K$-模。
+\end{corollary}
+
+\begin{proof}
+设 $W$ 为 $V_\ell(A)$ 的一个 $\Pi_K$-稳定子空间，$u \in E$ 为引理~\ref{lem:semisimple} 中构造的满足 $u(V_\ell(A)) = W$ 的元素。考虑代数 $E$ 中的右理想 $uE$。因为 $E$ 是半单的，这个理想由一个幂等元 $u_0$ 生成。注意 $u_0(V_\ell(A)) = W$。于是子空间 $\ker(u_0)$ 是 $W$ 在 $V_\ell(A)$ 中的一个 $\Pi_K$-稳定的补空间。因此 $V_\ell(A)$ 在 $\Pi_K$ 上半单。\qedhere
+\end{proof}
+
+总之，设 $\mathrm{Rep}_S(G_K, 2g)$ 为 $G_K$ 的 $2g$ 维有理半单 $\ell$-进表示的同构类的集合，这些表示在 $\bar{S}$ 之外非分歧。我们已经证明 $R_4$ 把 $\mathcal{I}_g(\mathcal{O})$ 映到 $\mathrm{Rep}_S(G_K, 2g)$。要完成 Mordell 猜想的证明，还需证明：
+\begin{enumerate}[(1)]
+\item 映射 $R_4$ 是有限对一的。
+\item 集合 $\mathrm{Rep}_S(G_K, 2g)$ 有限。
+\end{enumerate}
+我们将在下一小节证明第一个断言，在第~\ref{subsec:finiteness-principle}~小节证明第二个断言。
+
+\begin{translatornote}
+原文此处把 $\mathrm{Rep}_S(G_K, 2g)$ 中的表示说成在 $\bar{S}$ 之外非分歧；按定理~\ref{thm:tate-module} 的记号，应为 $S' = S \cup \{v \mid \ell\}$（即后文的 $S_\ell$）。译文照原文保留 $\bar{S}$。
+\end{translatornote}
+
+\subsection{同源猜想}\label{subsec:isogeny-conjecture}
+
+以下 Tate 的深刻猜想的证明是 Faltings 证明 Mordell 猜想策略的基石。
+
+\begin{theorem}[同源猜想]\label{thm:isogeny-conjecture}
+设 $A$ 与 $B$ 是数域 $K$ 上定义的阿贝尔簇。如果 $V_\ell(A)$ 作为 $\Pi_K$-模同构于 $V_\ell(B)$，那么阿贝尔簇 $A$ 与 $B$ 是同源的。
+\end{theorem}
+
+换言之，映射 $R_4$ 是单射。
+
+我们首先注意到，定理~\ref{thm:isogeny-conjecture} 可以约化为以下陈述，它被称为阿贝尔簇的 \emph{Tate 猜想}。
+
+\begin{theorem}[Tate 猜想]\label{thm:tate-conjecture}
+设 $A$ 与 $B$ 是 $K$ 上定义的阿贝尔簇。那么自然映射
+\[
+\Hom_K(A, B) \otimes \mathbf{Q}_\ell \longrightarrow \Hom_{\Pi_K}(V_\ell(A), V_\ell(B))
+\]
+是满射。
+\end{theorem}
+
+要看出定理~\ref{thm:tate-conjecture} 蕴涵定理~\ref{thm:isogeny-conjecture}，设 $j : V_\ell(A) \simeq V_\ell(B)$ 是一个 $\Pi_K$-等变同构。由定理~\ref{thm:tate-conjecture}，这个同构来自一个元素 $u \in \Hom_K(A, B) \otimes \mathbf{Q}_\ell$。把 $u$ 乘以 $\ell$ 的某个幂次后，我们可以假设 $u$ 属于 $\Hom_K(A, B) \otimes \mathbf{Z}_\ell$。注意 $\Hom_K(A, B)$ 在 $\Hom_K(A, B) \otimes \mathbf{Z}_\ell$ 中稠密。$\Hom_K(A, B)$ 中对 $u$ 的任何足够好的 $\ell$-进逼近都给出 $A$ 与 $B$ 之间所要的 $K$-同源。定理~\ref{thm:isogeny-conjecture} 得证。
+
+我们接下来观察到，定理~\ref{thm:tate-conjecture} 可以约化为以下特殊情形：
+
+\begin{theorem}\label{thm:end-surjective}
+设 $A$ 是 $K$ 上的一个阿贝尔簇。自然映射
+\[
+\End_K(A) \otimes \mathbf{Q}_\ell \longrightarrow \End_{\Pi_K}(V_\ell(A))
+\]
+是满射。
+\end{theorem}
+
+定理~\ref{thm:end-surjective} 蕴涵定理~\ref{thm:tate-conjecture} 这一事实，可以通过把定理~\ref{thm:end-surjective} 应用于阿贝尔簇 $A \times B$ 看出，因为
+\[
+\End_K(A \times B) = \End_K(A) \oplus \Hom_K(A, B) \oplus \Hom_K(B, A) \oplus \End_K(B)
+\]
+而对 $\End(V_\ell(A \times B)) = \End(V_\ell(A) \times V_\ell(B))$ 也有类似的等式。
+
+\begin{proof}[定理~\ref{thm:end-surjective} 的证明]
+设 $\phi$ 为 $\End_{\Pi_K}(V_\ell(A))$ 的一个元素，并设
+\[
+W = \{(x, \phi(x)) \in V_\ell(A) \times V_\ell(A)\} \subset V_\ell(A \times A)
+\]
+为 $\phi$ 的图。注意 $W$ 是 $\Pi_K$-稳定的。于是由引理~\ref{lem:semisimple}，存在自同态 $u \in \End_K(A \times A) \otimes \mathbf{Q}_\ell = M_2(E)$ 与 $W$ 相伴，满足 $u(V_\ell(A \times A)) = W$。
+
+设 $E^0 = \End_E(V_\ell(A))$ 记 $E$ 在 $\End(V_\ell(A))$ 中的中心化子。对任何 $\alpha \in E^0$，矩阵 $\begin{pmatrix} \alpha & 0 \\ 0 & \alpha \end{pmatrix}$（其元素在 $\End(V_\ell(A))$ 中）与 $u \in M_2(E) \subset M_2(\End(V_\ell(A)))$ 交换。由此得这个矩阵保持 $W = \mathrm{image}(u)$，因而 $\alpha$ 与 $\phi$ 交换。既然这一论证对任何 $\alpha \in E^0$ 都成立，自同态 $\phi$ 属于双重中心化子 $E^{00}$，由 $V_\ell(A)$ 作为 $E$ 上的模的半单性，它等于 $E$。\qedhere
+\end{proof}
+
+\subsection{有理 $\ell$-进表示的有限性原理}\label{subsec:finiteness-principle}
+
+既然映射 $R_4$ 已被证明是单射，还需证明目标 $\mathrm{Rep}_S(G_K, 2g)$ 有限。本节的主要定理是：
+
+\begin{theorem}[有理半单 $\ell$-进表示的有限性原理]\label{thm:finiteness-principle}
+设 $K$ 为数域，$S$ 为 $K$ 的素数的有限集。那么 $G_K$ 的 $d$ 维有理半单 $\ell$-进表示的同构类只有有限多个，这些表示在 $S$ 之外非分歧。
+\end{theorem}
+
+\begin{remark*}
+读者会注意到，这个有限性原理在精神上接近 Hermite--Minkowski 定理：它断言 $K$ 的某种特殊类型的扩张（尽管是无限次的）只有有限多个，其分歧有界。定理~\ref{thm:finiteness-principle} 的证明事实上将关键地依赖于 Hermite--Minkowski 定理以及 Chebotarev 密度定理。
+\end{remark*}
+
+我们先建立以下关键引理。
+
+\begin{lemma}\label{lem:chebotarev}
+存在 $K$ 的素数的一个有限集 $T$（依赖于 $S$ 与 $d$），满足以下两个性质：
+\begin{enumerate}[(1)]
+\item $T$ 与 $S_\ell := S \cup \{v \mid \ell\}$ 不交。
+\item 两个表示 $\rho_1, \rho_2 \in \mathrm{Rep}_S(G_K, d)$ 同构当且仅当
+\[
+\mathrm{trace}(\rho_1(\Frob_v)) = \mathrm{trace}(\rho_2(\Frob_v)), \quad \text{对所有 } v \in T.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+考虑 $K$ 的所有次数 $\le \ell^{2d^2}$ 且在 $S_\ell$ 之外非分歧的扩张的集合。由定理~\ref{thm:hermite-minkowski}（Hermite--Minkowski），这样的扩张只有有限多个，因而它们的合成域 $L$ 是 $K$ 的一个有限扩张。设 $T = \{v_1, \ldots v_N\}$ 为 $K$ 的素数的一个集合，它们不在 $S$ 中，且 Frobenius 共轭类 $\Frob_{v_i}$ 生成 $\Gal(L/K)$。这样一个有限集的存在性来自 Chebotarev 密度定理。我们断言这个集合 $T$ 满足引理~\ref{lem:chebotarev} 的结论。给定 $\rho_1, \rho_2 \in \mathrm{Rep}_S(G_K, d)$，在底表示空间中选取 $G_K$-稳定的 $\mathbf{Z}_\ell$-格，使得每个 $\rho_i$ 可以看作从 $\mathbf{Z}_\ell[[G_K]]$ 到 $M_d(\mathbf{Z}_\ell)$ 的一个同态。令
+\[
+j = \rho_1 \oplus \rho_2 : \mathbf{Z}_\ell[[G_K]] \longrightarrow M_d(\mathbf{Z}_\ell) \times M_d(\mathbf{Z}_\ell),
+\]
+并设 $M$ 记 $j$ 的像。诱导同态
+\[
+\bar{\jmath} : G_K \longrightarrow (M/\ell M)^\times
+\]
+经由 $\Gal(L/K)$ 分解，因为 $M/\ell M$ 的基数至多为 $\ell^{2d^2}$，且 $\bar{\jmath}$ 在 $S_\ell$ 之外非分歧。由此得元素
+\[
+\bar{\jmath}(\Frob_{v_1}), \ldots, \bar{\jmath}(\Frob_{v_N})
+\]
+生成 $M/\ell M$。由 Nakayama 引理，元素
+\[
+j(\Frob_{v_1}), \ldots, j(\Frob_{v_N})
+\]
+作为 $\mathbf{Z}_\ell$-模生成 $M$。
+
+特别地，如果
+\[
+\mathrm{trace}(\rho_1(\Frob_{v_j})) = \mathrm{trace}(\rho_2(\Frob_{v_j})), \quad \text{对 } j = 1, \ldots, N,
+\]
+那么
+\[
+M \subseteq \Delta \subset M_d(\mathbf{Z}_\ell) \times M_d(\mathbf{Z}_\ell),
+\]
+其中 $\Delta = \{(A, B) \text{ 使得 } \mathrm{trace}(A) = \mathrm{trace}(B)\}$。于是有
+\[
+\mathrm{trace}(\rho_1(\sigma)) = \mathrm{trace}(\rho_2(\sigma)) \quad \text{对所有 } \sigma \in \Pi_K.
+\]
+于是 $\rho_1$ 与 $\rho_2$ 有相同的迹。因为它们是半单的，由此得它们作为 $\Pi_K$-表示是同构的。\qedhere
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:finiteness-principle} 的证明]
+设 $T = \{v_1, \ldots, v_N\}$ 如引理~\ref{lem:chebotarev} 的陈述。联系
+\[
+\rho \mapsto (\mathrm{Tr}(\rho(\Frob_{v_1})), \ldots, \mathrm{Tr}(\rho(\Frob_{v_N})))
+\]
+在 $\mathrm{Rep}_S(G_K, d)$ 上是单射，并且由 $\rho$ 的有理性，它只能取有限多个值。（更精确地说，每个 $\mathrm{Tr}(\Frob_{v_i})$ 都是绝对值 $\le d\mathbf{N}v_i^{1/2}$ 的有理整数。）定理~\ref{thm:finiteness-principle} 得证。\qedhere
+\end{proof}
+
+%% 完成：PDF pp14–31；公式 5 个；图 0 张（2 幅交换图用 tikz-cd 重排：定理 1.5 证明中的 Cartesian 方块、式 (5) 的 Kodaira–Parshin 图表）；译注 1 则（§2.5 末：原文 $\bar{S}$ 应为 $S' = S\cup\{v\mid\ell\}$，疑为笔误，译文照原文保留）
+%% 新增术语：丢番图方程——Diophantine equation；$S$-整数——$S$-integers；一般纤维——generic fiber；仿射概形——affine scheme；射影概形——projective scheme；可表——representable；高度函数——height function；等分布——equidistribution；Euler 示性数——Euler characteristic；亏格——genus；二次曲线——conic；Hasse--Minkowski 定理；Riemann--Roch 定理；完备化——completion；Dirichlet $S$-单位定理；$S$-单位方程——$S$-unit equation；零维簇——zero-dimensional variety；整模型——integral model；光滑模型——smooth model；非分歧——unramified；平展态射——étale morphism；Chevalley--Weil 定理；Riemann--Hurwitz 公式；本原——primitive；几乎满射——almost surjective；一般平展——generically étale；Cartesian 方块——Cartesian square；合成域——compositum；Klein 四次曲线——Klein quartic；Hurwitz 界——Hurwitz bound；$j$-线——$j$-line；弱 Mordell--Weil 定理；Belyi 定理；Shafarevich 问题；好约化——good reduction；阿贝尔概形——abelian scheme；同源类——isogeny class；正合列——exact sequence；实位——real place；Kodaira--Parshin 技巧；雅可比簇——Jacobian；广义雅可比簇——generalised Jacobian；有效除子——effective divisor；主除子——principal divisor；环面——torus；De Franchis 定理；Torelli 定理；主极化——principal polarisation；Riemann theta 除子；半稳定——semistable；半稳定约化定理；Faltings 高度；$\ell$-同源类——$\ell$-isogeny class；$M$-同源——$M$-isogenous；Tate 模；$\ell$-进表示——$\ell$-adic representation；射有限群环——profinite group ring；惯性子群——inertia subgroup；分解子群——decomposition subgroup；Frobenius 元；前循环——procyclic；剩余域——residue field；半单——semisimple；Tate 猜想；幂等元——idempotent；中心化子——commutant；双重中心化子——double commutant；同源猜想——isogeny conjecture；Chebotarev 密度定理；Nakayama 引理；有理半单 $\ell$-进表示；基本三分法——fundamental trichotomy；Hermite--Minkowski 定理
+%% 计数器终值：section=2，equation=5
+
+%% 修理工 2026-11-28（审校修复）：7 处 proceedings → 会议录（L177、186、192、193、194、293、296）。
+
+\setcounter{section}{2}
+\setcounter{equation}{5}
+% p01b：第 1 章第 3--4 节（Henri Darmon），原书 PDF pp32--48
+% 公式自 (6) 起连续编号；定理类按节编号（与原书一致）
+% 本 part 无插图（pp32--48 只有两处花括号示意图，均已用 LaTeX 重排）；参考文献在 p01c
+% 注意：原书 p32 页首尚有 §2.8（Faltings 证明概要，属第 2 节），p01a 只翻到 p31，
+% 为不遗漏内容，本 part 开头先补 §2.8，再接 §3。
+
+% 原书有编号的“问题 3.7”无对应环境，在此补一个同计数器的问题环境；
+% question/hypothesis 环境现由 main.tex 导言区统一定义，此处不再定义。
+\setcounter{subsection}{7}
+\subsection{Faltings 证明概要}
+\label{sec:2.8}
+
+Faltings 对 Mordell 猜想的证明基于一串映射（这里 $X$ 是定义在 $K$ 上、亏格为 $g$、在 $K$ 的素数的有限集 $S$ 之外有好约化的曲线）：
+\[
+\begin{array}{rcl}
+\left\{
+\begin{array}{l}
+X \text{ 上的} \\
+K\text{-有理点}
+\end{array}
+\right\}
+& \xrightarrow{R_1} &
+\left\{
+\begin{array}{l}
+K' \text{ 上亏格为 } g' \text{ 的曲线，} \\
+\text{在 } S' \text{ 之外有好约化}
+\end{array}
+\right\} \\
+& \xrightarrow{R_2} &
+\left\{
+\begin{array}{l}
+\text{维数为 } g' \text{ 的半稳定} \\
+\text{阿贝尔簇的同构类，} \\
+\text{在 } S' \text{ 之外有好约化}
+\end{array}
+\right\} \\
+& \xrightarrow{R_3} &
+\left\{
+\begin{array}{l}
+\text{维数为 } g' \text{ 的阿贝尔簇的} \\
+\text{同源类，} \\
+\text{在 } S' \text{ 之外有好约化}
+\end{array}
+\right\} \\
+& \xrightarrow{R_4} &
+\left\{
+\begin{array}{l}
+\text{维数为 } 2g' \text{ 的有理半单 } \ell\text{-adic 表示，} \\
+\text{在 } S'_\ell \text{ 之外非分歧}
+\end{array}
+\right\}.
+\end{array}
+\]
+
+\begin{itemize}
+\item[(1)] 映射 $R_1$ 由 Parshin 构造给出，由 De Franchis 几何定理，它是有限对一的。
+\item[(2)] 映射 $R_2$ 由过渡到曲线的雅可比簇定义，由 Torelli 定理，它是有限对一的。
+\item[(3)] 映射 $R_3$ 是显然的那个映射，由 Faltings 关于给定同源类中阿贝尔簇的有限性的基本定理~\ref{thm:faltings-isogeny}，它是有限对一的。
+\item[(4)] 映射 $R_4$ 由过渡到 Tate 模定义，由 Faltings 证明的 Tate 猜想，它是一对一的。Tate 猜想的证明由 Tate 的一个策略与有限性定理~\ref{thm:faltings-isogeny} 结合得到。这些想法也被用来证明在 $R_4$ 的像中出现的 Galois 表示是半单的。
+\item[(5)] 这串映射中的最后一个集合由有理半单 $\ell$-adic 表示的有限性原理有限，这本身是 Chebotarev 密度定理与 Hermite-Minkowski 定理的推论。
+\end{itemize}
+
+\section{模曲线与 Mazur 定理}
+\label{sec:modular-curves}
+
+Mordell 猜想证明的第一步（Kodaira-Parshin 约化）在于把关于给定曲线上有理点的问题转化为 Shafarevich 猜想。这个新的丢番图问题关心的是曲线自身的模空间，一系列技巧（特别是雅可比簇、$\ell$-adic 表示等等）都可以应用于它。因此很明显，模空间所提供的额外结构对于研究与之相伴的丢番图问题大有帮助。于是很自然要更仔细地考察最简单的一类模空间，它们本身也是曲线：分类带额外水平结构的椭圆曲线的\emph{模曲线}。
+
+\subsection{模曲线}
+\label{sec:modular-curves-def}
+
+设 $p$ 为素数，$p \ge 5$，记 $Z$ 为环 $\mathbf{Z}[1/p]$。函子 $Y_1(p)$ 对任意 $Z$-代数 $R$ 配上 $R$-同构类对 $(E, P)$ 的集合，其中 $E$ 是 $\Spec(R)$ 上的椭圆曲线，$P$ 是 $E_R$ 上 $p$ 阶点；它由 $\Spec(Z)$ 上相对维数为一的光滑仿射概形表示，记作 $Y_1(p)$。
+
+群 $(\mathbf{Z}/p\mathbf{Z})^\times$ 按规则 $t \cdot (E, P) := (E, tP)$ 作用在 $Y_1(p)$ 上，$Y_1(p)$ 在此作用下的商是 $\Spec(Z)$ 上的仿射概形 $Y_0(p)$，它是粗模概形，分类由 $R$ 上的椭圆曲线与 $E$ 中定义在 $R$ 上的 $p$ 阶循环子群概形 $C \subset E$ 组成的对 $(E, C)$。
+
+这些曲线有解析描述，作为 Poincar\'e 上半平面
+\[
+\mathcal{H} = \{\tau \in \mathbf{C}, \quad \mathrm{Im}(\tau) > 0\}
+\]
+在 $\mathbf{SL}_2(\mathbf{Z})$ 的如下离散子群作用下的商：
+\[
+\Gamma_1(p) = \left\{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \text{ 满足 } a-1 \equiv c \equiv d-1 \equiv 0 \pmod p \right\},
+\]
+\[
+\Gamma_0(p) = \left\{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \text{ 满足 } c \equiv 0 \pmod p \right\}.
+\]
+
+例如，曲线 $Y_0(1)$ 等同于 $\Spec(Z[j])$，而 $Y_0(p)$ 在 $\Spec(Z)$ 上的双有理（在一般纤维上甚至奇异）模型由
+\[
+\Spec(\mathbf{Z}[j, j']/\Phi_p(j, j'))
+\]
+给出，其中 $\Phi_p(x, y) \in \mathbf{Z}[x, y]$ 是次数为 $p+1$ 的典范\emph{模多项式}，满足对所有 $\tau \in \mathcal{H}$ 有 $\Phi_p(j(\tau), j(p\tau)) = 0$。
+
+$Y_1(p)$（相应地，$Y_0(p)$）上的有理点决定 $\mathbf{Q}$ 上的椭圆曲线连同一个 $\mathbf{Q}$-有理 $p$ 阶点（相应地，一个有理 $p$ 阶子群）。本节的主要目标是解释 Mazur 如下定理的证明。
+
+\begin{theorem}
+\label{thm:mazur}
+若 $p > 13$，则 $Y_1(p)(\mathbf{Q}) = \emptyset$。
+\end{theorem}
+
+\begin{remark}
+\label{rem:mazur-two-ways}
+注意定理~\ref{thm:mazur} 可以从两种不同角度看作关于曲线的定理。首先，它断言模曲线族 $Y_1(p)$——其亏格随 $p$ 增长——一旦 $p$ 充分大就没有有理点，这类陈述在风格上类似于 Fermat 大定理。其次，它导致当 $E$ 取遍 $\mathbf{Q}$ 上所有椭圆曲线时，挠子群 $E(\mathbf{Q})_{\mathrm{tors}}$ 的大小的\emph{一致有界性}，因此它也是关于亏格为一的曲线的定理。
+\end{remark}
+
+\subsection{Mazur 判别法}
+\label{sec:mazur-criterion}
+
+在 Mazur 的论证中，仿射曲线 $Y_0(p)$ 的紧化 $X_0(p)$ 起着重要作用。作为 Riemann 曲面，$X_0(p)(\mathbf{C})$ 是在 $Y_0(p)$ 上添加有限个尖点得到的，这些尖点与 $\Gamma_0(p)$ 在 $\mathbb{P}_1(\mathbf{Q})$ 上经由 M\"obius 变换的作用的轨道一一对应。更精确地说，令 $\mathcal{H}^* := \mathcal{H} \cup \mathbb{P}_1(\mathbf{Q})$，我们有
+\[
+X_0(p)(\mathbf{C}) = \Gamma_0(p)\backslash\mathcal{H}^* = (\Gamma_0(p)\backslash\mathcal{H}) \cup \{0, \infty\} = Y_0(p)(\mathbf{C}) \cup \{0, \infty\}.
+\]
+$\infty$ 附近的复结构由取 $q = e^{2\pi i\tau}$ 为 $\infty$ 处的局部参数来定义。
+
+$\infty$ 的形式穿孔邻域中万有椭圆曲线的方程由 Tate 曲线给出
+\[
+E_q = Z[[q]]^\times/q^{\mathbf{Z}}: y^2 + xy = x^3 + a(q)x + b(q) \qquad \text{在 } Z((q)) \text{ 上，}
+\]
+其中
+\[
+a(q) = -5\sum_{n=1}^\infty \sigma_3(n)q^n, \quad b(q) = -\frac{1}{12}\sum_{n=1}^\infty (7\sigma_5(n) + 5\sigma_3(n))q^n.
+\]
+
+（回忆 $\sigma_k(n) = \sum_{d|n} d^k$。）$E_q$ 的判别式等于
+\[
+\Delta(E_q) = q\prod_{n\ge1}(1-q^n)^{24},
+\]
+因此 $E_q$ 定义了 $Z((q))$ 上的椭圆曲线。
+
+重要的\emph{$q$-展开原理}断言形式参数 $q$ 也是概形 $X_0(p)_Z$ 在 $\infty$ 附近的局部参数。由于 $q$-展开原理，$X_0(p)_Z$ 在 $\infty$ 处的局部环的完备化等同于幂级数环 $Z[[q]]$：
+\[
+\hat{\mathcal{O}}_{X_0(p)_Z,\infty} = Z[[q]].
+\]
+
+Mazur 证明中的一个基本技巧是研究模曲线上某些映射的行为，通过它们在 $\infty$ 的形式邻域中的行为来研究。如下定义会很有用。
+
+\begin{definition}
+\label{def:formal-immersion}
+$Z$ 上概形的态射 $j: X \longrightarrow Y$ 称为在 $x \in X(Z)$ 处的\emph{形式浸入}，如果完备局部环上的诱导映射
+\[
+j^*: \hat{\mathcal{O}}_{Y,j(x)} \longrightarrow \hat{\mathcal{O}}_{X,x}
+\]
+是满射。
+\end{definition}
+
+设 $J_0(p)$ 表示 $X_0(p)$ 的雅可比簇。它是 $Z$ 上的阿贝尔簇，配有嵌入
+\[
+\Phi: X_0(p) \longrightarrow J_0(p),
+\]
+其定义是令 $\Phi(x)$ 为零次除子 $(x) - (\infty)$ 的类。
+
+若 $J_\sharp(p)$ 是 $J_0(p)$ 的任一商，令 $j_\sharp: X_0(p) \longrightarrow J_\sharp(p)$ 为 $\Phi$ 与到 $J_\sharp(p)$ 的投影复合得到的映射。如下关于 $Y_1(p)(\mathbf{Q}) = \emptyset$ 的 Mazur 判别法是本节的主要结果。
+
+\begin{theorem}
+\label{thm:mazur-criterion}
+设 $p > 7$。假设存在 $J_0(p)$ 的阿贝尔簇商 $J_\sharp(p)$ 满足如下条件：
+\begin{itemize}
+\item[(a)] 映射 $j_\sharp: X_0(p) \longrightarrow J_\sharp(p)$ 在 $\infty$ 处是形式浸入。
+\item[(b)] $J_\sharp(p)(\mathbf{Q})$ 有限。
+\end{itemize}
+则 $Y_1(p)(\mathbf{Q}) = \emptyset$。
+\end{theorem}
+
+\begin{proof}[证明概要]
+设 $\tilde{x}$ 为 $Y_1(p)(\mathbf{Q})$ 中对应于对 $(E, P)$ 的点，其中 $E$ 是 $\mathbf{Q}$ 上的椭圆曲线，$P \in E(\mathbf{Q})$ 的阶为 $p$。设 $\mathcal{E}$ 为 $E$ 在 $Z$ 上的极小 Weierstrass 模型。
+
+证明分四步进行。
+
+\textit{第 1 步.} 若 $E$ 在素数 $3$ 处有潜在好约化，则特殊纤维 $\mathcal{E}_{\mathbb{F}_3}$ 或者是椭圆曲线，或者是加法群 $\mathbb{G}_{a/\mathbb{F}_3}$ 对一个基数为 $2^a3^b$ 的连通分支有限群的扩张。这样的群由 Hasse 界不能包含 $p > 7$ 阶的点。因此 $E$ 在 $3$ 处有潜在乘性约化。
+
+\textit{第 2 步.} 设 $x \in X_0(p)(\mathbf{Q})$ 为 $\tilde{x}$ 在自然映射下的像：它对应于由曲线 $E$ 与 $P$ 生成的循环子群组成的对 $(E, \langle P \rangle)$。由第 1 步，点 $x$ 在模 $3$ 下约化为 $X_0(p)$ 的尖点 $0$ 或 $\infty$ 之一。不失一般性可以假设 $x$ 约化为 $\infty$，否则用 $(E/\langle P \rangle, E[p]/\langle P \rangle)$ 代替 $(E, \langle P \rangle)$ 即可。
+
+\textit{第 3 步.} 考虑元素 $j_\sharp(x) \in J_\sharp(p)(\mathbf{Q})$。由第 2 步，此元素属于形式群 $J_\sharp^1(p)(\mathbf{Q}_3)$，它无挠，因为 $\mathbf{Q}_3$ 绝对非分歧。它也属于 $J_\sharp(p)(\mathbf{Q})$，依假设它挠。于是 $j_\sharp(x) = 0$。
+
+\textit{第 4 步.} 我们现在利用 $j_\sharp$ 是形式浸入这一事实推出 $x = \infty$。为此，设 $\Spec(R)$ 为包含 $x$ 的 $\infty$ 的仿射邻域。点 $x$ 给出环同态 $x: R \longrightarrow \mathbf{Z}_3$，它经由局部环 $\hat{\mathcal{O}}_{X_0(p),\infty} = Z[[q]]$ 分解，于是 $x$ 可以看作映射 $Z[[q]] \longrightarrow \mathbf{Z}_3$。由第 3 步，我们有
+\[
+x \circ j_\sharp^* = \infty \circ j_\sharp^*.
+\]
+于是 $x = \infty$，因为依假设 $j_\sharp^*$ 是满射，这与 $x$ 属于 $Y_0(p)$ 的最初假设矛盾。\qedhere
+\end{proof}
+
+Mazur 判别法把定理~\ref{thm:mazur} 归结为展出 $J_0(p)$ 的满足定理~\ref{thm:mazur-criterion} 条件的商 $J_\sharp(p)$ 的问题。
+
+\subsection{雅可比簇 $J_0(p)$}
+\label{sec:jacobian}
+
+使我们能够精确分析雅可比簇 $J_0(p)$ 并展出它具有有限 Mordell-Weil 群的非平凡商的事实，来自两个相关的要素。
+
+\begin{itemize}
+\item[(a)] \textit{Hecke 算子.} 若 $n$ 是不被 $p$ 整除的整数，模曲线 $X_0(np)$ 配有两个到 $X_0(p)$ 的映射 $\pi_1, \pi_2$，定义为
+\[
+\pi_1(E, C) = (E, C[p]), \qquad \pi_2(E, C) = (E/C[n], C/C[n]).
+\]
+对 $(\pi_1, \pi_2)$ 给出 $X_0(pn)$ 在乘积 $X_0(p) \times X_0(p)$ 中的嵌入。此乘积中的像记作 $T_n$，是 $X_0(p)$ 上定义在 $\mathbf{Q}$ 上的代数对应，它给出 $J_0(p)$ 的定义在 $\mathbf{Q}$ 上的自同态。在除子层面，$T_n$ 由下式描述
+\begin{equation}
+\label{eq:6}
+T_n(E, C) = \sum_{E \to E'} (E', C'),
+\end{equation}
+其中求和取遍次数为 $n$ 的循环同源 $\varphi: E \longrightarrow E'$，且 $C' = \varphi(C)$。设 $\mathbf{T}$ 表示由 Hecke 算子 $T_n$ 生成的 $\End_{\mathbf{Q}}(J_0(p))$ 的子环。它在 $\mathbf{Z}$ 上有限生成（作为环，甚至作为模）。我们构造 $J_\sharp(p)$ 的基本方法是利用 $\mathbf{T}$ 中的自同态把阿贝尔簇 $J_0(p)$（在 $\mathbf{Q}$-同源意义下）分解为更小的块，然后逐个分析。若 $R$ 为任意环，设 $\mathbf{T}_R$ 表示 $R$-代数 $\mathbf{T} \otimes R$。
+
+\item[(b)] \textit{模形式.} 若 $R$ 为任意 $Z$-代数，设 $S_2(p, R)$ 表示 $X_0(p)_R$ 上正则微分的空间。限制到 $\infty \in X_0(p)$ 的形式邻域 $\Spec(R[[q]])$ 给出映射（称为\emph{$q$-展开映射}）
+\[
+q\text{-exp}: S_2(p, R) \longrightarrow R[[q]]dq.
+\]
+当 $R = \mathbf{C}$ 时，空间 $S_2(p, \mathbf{C})$ 等同于全纯函数 $f: \mathcal{H} \longrightarrow \mathbf{C}$ 的向量空间，其中 $f$ 满足
+\begin{itemize}
+\item[(i)] 微分 $2\pi i f(\tau)d\tau$ 在 $\Gamma_0(p)$ 下不变，即
+\[
+f\left(\frac{a\tau+b}{c\tau+d}\right) = (c\tau+d)^2 f(\tau), \qquad \text{对所有 } \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(p).
+\]
+\item[(ii)] $2\pi i f(\tau)d\tau$ 延拓为紧化模曲线 $X_0(p)$ 上的全纯微分。特别地，它有如下形式的 Fourier 展开
+\[
+f(\tau) = \sum_{n=1}^\infty a_n e^{2\pi i n\tau},
+\]
+于是 $q\text{-exp}(2\pi i f(\tau)d\tau) = \sum_{n=1}^\infty a_n q^n \frac{dq}{q}$。
+\end{itemize}
+$J_0(p)_R$ 上的 Hecke 算子 $T_n$ 的作用在余切空间 $S_2(p, R)$ 上诱导一个作用，它可以在 $q$-展开层面明确描述。例如，若 $\ell \ne p$ 为素数，
+\begin{equation}
+\label{eq:7}
+T_\ell\left(\sum_{n=1}^\infty a_n q^n \frac{dq}{q}\right) = \left(\sum_{\ell|n} a_n q^{n/\ell} + \ell \sum_{n=1}^\infty a_n q^{n\ell}\right)\frac{dq}{q}.
+\end{equation}
+还有一个额外的 Hecke 算子 $T_p$，由代数对应
+\[
+X_0(p^2) \subset X_0(p) \times X_0(p)
+\]
+定义，它在 $q$-展开上的作用有如下更简单的公式：
+\begin{equation}
+\label{eq:8}
+T_p\left(\sum_{n=1}^\infty a_n q^n \frac{dq}{q}\right) = \left(\sum_{p|n} a_n q^{n/p}\right)\frac{dq}{q}.
+\end{equation}
+对素数 $\ell$ 的 $T_\ell$ 的定义可以经由如下形式 Dirichlet 级数恒等式中隐含的乘性关系延拓到所有整数 $n$：
+\begin{equation}
+\label{eq:9}
+\sum_{n\ge1} T_n n^{-s} = (1 - T_p p^{-s})^{-1} \prod_{\ell\ne p} (1 - T_\ell \ell^{-s} + \ell^{1-2s})^{-1}.
+\end{equation}
+换言之，
+\[
+T_{mn} = T_m T_n \text{ 若 } \gcd(m, n) = 1, \qquad T_{\ell^{n+1}} = a_\ell T_{\ell^n} - \ell T_{\ell^{n-1}}.
+\]
+\end{itemize}
+
+\begin{translatornote}
+译注：原文此处为 $T_{\ell^{n+1}} = a_\ell T_{\ell^n} - \ell T_{\ell^{n-1}}$，照原文译出。正确的 Hecke 算子递推关系应为 $T_{\ell^{n+1}} = T_\ell T_{\ell^n} - \ell T_{\ell^{n-1}}$；$a_\ell$ 出现的是特征值（Fourier 系数）的递推关系 $a_{\ell^{n+1}} = a_\ell a_{\ell^n} - \ell a_{\ell^{n-1}}$ 中的系数。
+\end{translatornote}
+
+\begin{proposition}
+\label{prop:hecke-algebra}
+代数 $\mathbf{T}_{\mathbf{Q}}$ 是维数为 $g := \dim_{\mathbf{Q}} S_2(p, \mathbf{Q}) = \mathrm{genus}(X_0(p))$ 的交换半单代数。
+\end{proposition}
+
+\begin{proof}[证明概要]
+$\mathbf{T}_{\mathbf{Q}}$ 交换这一事实来自算子 $T_n$ 作为对应的明确描述，即式~\eqref{eq:6}（或者，如果愿意，也可以来自描述其在 $q$-展开上的作用的式~\eqref{eq:7}）。半单性来自算子 $T_n$ 关于 $S_2(p, \mathbf{C})$ 上的 Hermite 配对（Petersson 内积）自伴这一事实，该配对定义为
+\[
+\langle \omega_1, \omega_2 \rangle = \frac{1}{2i} \int_{\Gamma_0(p)\backslash\mathcal{H}} \omega_1 \wedge \bar\omega_2.
+\]
+（顺便提一下，一般来说，作用在 $S_2(N, \mathbf{C})$ 上的算子 $T_\ell$ 当 $\ell | N$ 时不必自伴，但在限制到所谓\emph{新形式}的空间上时自伴。我们在暗中使用了 $S_2(p, \mathbf{C})$ 等于其新形式子空间这一事实。）我们通过证明双线性配对
+\[
+\mathbf{T}_{\mathbf{Q}} \times S_2(p, \mathbf{Q}) \longrightarrow \mathbf{Q}, \qquad (T, f) := a_1(Tf)
+\]
+左、右都非退化，事实上正定，来计算 $\mathbf{T}_{\mathbf{Q}}$ 的维数。细节留给读者（读者也可参阅 \cite{Dar04} 的第 2.2 节了解更多细节）。\qedhere
+\end{proof}
+
+作为命题~\ref{prop:hecke-algebra} 及其证明的推论，我们有分解
+\[
+\mathbf{T}_{\mathbf{Q}} = K_1 \times \cdots \times K_t,
+\]
+即 $\mathbf{T}_{\mathbf{Q}}$ 分解为全实域的乘积，其中 $\sum_{j=1}^t [K_j : \mathbf{Q}] = n$。因子 $K_j$ 由如下指标标号：
+\begin{itemize}
+\item[(a)] $\Spec(\mathbf{T}_{\mathbf{Q}})$ 的点 $\phi_1, \ldots, \phi_t$，看作代数同态 $\phi_j: \mathbf{T}_{\mathbf{Q}} \longrightarrow \bar{\mathbf{Q}}$（模去 $G_{\mathbf{Q}} = \Gal(\bar{\mathbf{Q}}/\mathbf{Q})$ 的自然作用）。
+\item[(b)] $\mathbf{T}$ 的特征形式互不相同的 $G_{\mathbf{Q}}$-等价类 $f_1, \ldots, f_t$，正规化使得 $a_1(f_j) = 1$。这些特征形式的 $q$-展开由下式描述
+\[
+f_j = \sum_{n=1}^\infty \phi_j(T_n) q^n.
+\]
+\end{itemize}
+
+\begin{translatornote}
+译注：原文此处为 $\sum_{j=1}^t [K_j : \mathbf{Q}] = n$，照原文译出。按命题~\ref{prop:hecke-algebra}，$\sum_{j=1}^t [K_j : \mathbf{Q}] = \dim_{\mathbf{Q}} \mathbf{T}_{\mathbf{Q}} = g$，故原文的 $n$ 应为 $g$ 之误。
+\end{translatornote}
+
+与 $f$ 相伴的商 $A_f$ 定义为
+\[
+A_f := J_0(p)/I_f, \qquad \text{其中 } I_f := \ker(\mathbf{T} \longrightarrow K_f).
+\]
+
+有了这些记号，本节的主要结果是如下\emph{Eichler-Shimura 分解}，它断言 $J_0(p)$ 同源于由（$G_{\mathbf{Q}}$-轨道的）正规化特征形式 $f_j$（$j = 1, \ldots, t$）指标标号的 $\mathbf{Q}$-单因子之积。
+
+\begin{theorem}
+\label{thm:eichler-shimura}
+阿贝尔簇 $J_0(p)$ 与乘积
+\[
+\prod_{i=1}^t A_{f_i}
+\]
+$\mathbf{Q}$-同源，其中 $A_{f_i}$ 为 $\mathbf{Q}$-单阿贝尔簇。此分解中出现的簇 $A_f$ 具有如下性质：
+\begin{itemize}
+\item[(a)] $\dim(A_f) = [K_f : \mathbf{Q}]$；
+\item[(b)] $\mathbf{T}_{\mathbf{Q}}$ 在 $\End_{\mathbf{Q}}(A_f) \otimes \mathbf{Q}$ 中的自然像同构于 $K_f$。
+\end{itemize}
+\end{theorem}
+
+关于此分解的更多细节，见 \cite{Dar04} 的第 2 章。
+
+由定理~\ref{thm:eichler-shimura}，我们归结为如下问题：
+
+\begin{question}
+\label{que:3.7}
+为商 $A_f$ 具有有限 Mordell-Weil 群，找出一个涉及正规化特征形式 $f$ 的判别准则。
+\end{question}
+
+\subsection{Birch 与 Swinnerton-Dyer 猜想}
+\label{sec:bsd}
+
+界定 $A_f(\mathbf{Q})$ 的秩（并证明对充分大的一族正规化特征形式 $f$，此秩为零）的关键在于研究与 $A_f$ 相伴的所谓\emph{Hasse-Weil $L$-级数}。
+
+设 $A$ 为定义在 $\mathbf{Q}$ 上的阿贝尔簇（维数比如说为 $d$）。$A$ 的 Hasse-Weil $L$-级数最方便地用第~\ref{subsec:fourth-reduction}~节介绍的 $\ell$-adic 表示 $V_\ell(A)$ 来定义。若 $p \ne \ell$ 为素数，Frobenius 元自然地作用在 $V_\ell(A)$ 中在 $p$ 处惯性群作用下固定的向量组成的空间 $V_\ell(A)^{I_p}$ 上。（回忆：若 $A$ 在 $p \ne \ell$ 处有好约化，则 $V_\ell(A)^{I_p} = V_\ell(A)$。）由表示 $V_\ell(A)$ 的有理性，特征多项式
+\[
+F_p(T) := \det(1 - \Frob_p|_{V_\ell(A)^{I_p}} T)
+\]
+有整系数。此外，它不依赖于 $\ell$ 的选取，因此可以对所有 $p$ 定义。这使得我们可以把 Hasse-Weil $L$-级数定义为复变量 $s$ 的函数，由无穷乘积
+\[
+L(A, s) = \prod_p F_p(p^{-s})^{-1}.
+\]
+
+利用定理~\ref{thm:tate-module}~意义下 Galois 表示 $V_\ell(f)$ 的有理性，可以证明定义 $L(A, s)$ 的无穷乘积在 $\{s \in \mathbf{C} | \Re(s) > 3/2\}$ 的紧子集上一致收敛，从而在此区域上定义解析函数。
+
+\begin{translatornote}
+译注：原文此处为“Galois 表示 $V_\ell(f)$ 的有理性”，照原文译出；按上下文应为 $V_\ell(A)$ 之误（此处讨论的是 $L(A, s)$）。
+\end{translatornote}
+
+关于 $L(A, s)$ 的行为及其与 $A$ 在 $\mathbf{Q}$ 上的算术的联系，有如下两个基本猜想：
+
+\begin{conjecture}
+\label{conj:analytic-continuation}
+$L$-级数 $L(A, s)$ 有到整个复平面的解析延拓，并满足如下形式的函数方程
+\[
+\Lambda(A, s) := (2\pi)^{-ds}\Gamma(s)^d N^{s/2} L(A, s) = \pm\Lambda(A, 2-s),
+\]
+其中 $N$ 为 $A$ 的导子。
+\end{conjecture}
+
+特别地，若猜想~\ref{conj:analytic-continuation} 成立，解析延拓的过程就给出了 $L(A, s)$ 在函数方程的中心临界点 $s = 1$ 附近的行为以意义，特别地，$L(A, s)$ 在 $s = 1$ 处的零点阶有定义。\emph{Birch 与 Swinnerton-Dyer 猜想}把这个零点阶与 $A$ 在 $\mathbf{Q}$ 上的算术联系起来：
+
+\begin{conjecture}
+\label{conj:bsd}
+若 $A$ 是 $\mathbf{Q}$ 上的阿贝尔簇，则
+\[
+\rank(A(\mathbf{Q})) = \mathrm{ord}_{s=1}(L(A, s)).
+\]
+特别地，若 $L(A, 1) \ne 0$，则 $A(\mathbf{Q})$ 有限。
+\end{conjecture}
+
+猜想~\ref{conj:analytic-continuation} 与猜想~\ref{conj:bsd} 在一般情形都远未得到证明。但当 $A = A_f$ 出现在模雅可比簇 $J_0(N)$ 的 Eichler-Shimura 分解中时，知道的要多得多，如下一节将解释的那样。
+
+\subsection{Hecke 理论}
+\label{sec:hecke-theory}
+
+水平 $N$ 的\emph{新形式}是 $\Gamma_0(N)$ 上的正规化特征形式 $f = \sum_{n\ge1} a_n q^n \frac{dq}{q}$，其相伴的 Fourier 系数序列 $(a_n)_{(n,N)=1}$ 不同于 $\Gamma_0(d)$ 上任何特征形式 $g$（其中 $d | N$ 且 $d \ne N$）的相应序列。
+
+对每个新形式 $f = \sum_{n\ge1} a_n q^n \frac{dq}{q} \in S_2(N, \mathbf{C})$，可以配上一个 $L$-级数
+\[
+L(f, s) := \sum_{n=1}^\infty a_n n^{-s}.
+\]
+此 $L$-级数有如下性质，它们由 Hecke 建立：
+\begin{itemize}
+\item[(a)] \textbf{Euler 乘积：} 它有由下式给出的 Euler 乘积分解
+\[
+L(f, s) = \prod_{p \nmid N} (1 - a_p p^{-s} + p^{1-2s})^{-1} \prod_{p|N} (1 - a_p p^{-s})^{-1},
+\]
+这可以由把 $\varphi_f$ 应用于表达 Hecke 算子 $T_n$ 为素数 $\ell$ 的算子 $T_\ell$ 的形式恒等式~\eqref{eq:9} 看出。
+\item[(b)] \textbf{积分表示：} $L$-级数 $L(f, s)$ 可以表示为模形式 $f$ 的积分变换，由公式
+\begin{equation}
+\label{eq:10}
+\Lambda(f, s) := (2\pi)^{-s}\Gamma(s)N^{s/2}L(f, s) = N^{s/2} \int_0^\infty f(it)t^{s-1}dt,
+\end{equation}
+其中 $\Gamma(s) = \int_0^\infty e^{-t}t^{s-1}dt$ 为 $\Gamma$-函数。特别地，因为 $f$ 在尖点处速降，此积分绝对收敛为 $s \in \mathbf{C}$ 的解析函数。
+\item[(c)] \textbf{函数方程：} 对合 $w$ 由规则
+\begin{equation}
+\label{eq:11}
+w(f)(\tau) = \frac{1}{N\tau^2} f\left(\frac{-1}{N\tau}\right)
+\end{equation}
+定义在 $S_2(N, \mathbf{C})$ 上，它与 Hecke 算子交换，从而保持其相伴的特征空间。于是对特征形式 $f$，
+\begin{equation}
+\label{eq:12}
+w(f) = \varepsilon f, \qquad \text{其中 } \varepsilon = \pm 1.
+\end{equation}
+$L$-级数 $L(f, s)$ 满足函数方程
+\begin{equation}
+\label{eq:13}
+\Lambda(f, s) = -\Lambda(w(f), 2-s) = -\varepsilon\Lambda(f, 2-s).
+\end{equation}
+从 $\Lambda(f, s)$ 的积分表示直接计算即可导出此函数方程。
+\end{itemize}
+
+对于下一个结果，我们把 $f$ 看作 $S_2(N, K_f)$ 的元素。（回忆 $K_f$ 是由 $f$ 的 Fourier 系数生成的全实域。）任一复嵌入 $\sigma: K_f \hookrightarrow \mathbf{C}$ 给出具有复系数的特征形式 $f^\sigma$，可以给它配上 Hecke $L$-函数 $L(f^\sigma, s)$。如下结果联系了 Hasse-Weil 与 Hecke 的 $L$-级数。
+
+\begin{theorem}
+\label{thm:hecke-lseries}
+设 $A_f$ 为由 Eichler-Shimura 构造配给新形式 $f \in S_2(N, \mathbf{C})$ 的阿贝尔簇，则
+\[
+L(A_f, s) = \prod_{\sigma: K_f \longrightarrow \mathbf{C}} L(f^\sigma, s).
+\]
+特别地，猜想~\ref{conj:analytic-continuation} 对 $A_f$ 成立。
+\end{theorem}
+
+定理~\ref{thm:hecke-lseries} 证明中的主要要素是 Eichler-Shimura 同余，它把特征 $p$ 下的 Hecke 对应 $T_p \subset X_0(N)^2$ 与 Frobenius 态射的图及其转置联系起来。更多细节与参考文献见 \cite{Dar04} 的第 2 章。
+
+定理~\ref{thm:hecke-lseries} 揭示了人们对阿贝尔簇 $A_f$ 的算术有更好的控制——猜想~\ref{conj:analytic-continuation} 对 $\mathbf{Q}$ 上一般的阿贝尔簇 $A$ 仍是开的。事实上，人们对阿贝尔簇 $A_f$ 的猜想~\ref{conj:bsd} 有很强的证据。
+
+\begin{theorem}
+\label{thm:bsd-finiteness}
+若 $L(A_f, 1) \ne 0$，则 $A_f(\mathbf{Q})$ 有限。
+\end{theorem}
+
+定理~\ref{thm:bsd-finiteness} 证明中的主要要素是
+\begin{itemize}
+\item[(1)] 模曲线上的 Heegner 点理论；
+\item[(2)] Gross-Zagier 定理，它用与 $L(f, s)$ 密切相关的 $L$-级数的特殊值来表达这些点在 $A_f$ 中的像的典范高度；
+\item[(3)] Kolyvagin 定理，它联系了 Heegner 点系与 $A_f$ 在 $\mathbf{Q}$ 上的算术。
+\end{itemize}
+这些要素将在第~\ref{sec:5}~节中稍加详细地讨论，该节专门讨论椭圆曲线与 Birch 和 Swinnerton-Dyer 猜想。
+
+\subsection{缠绕商}
+\label{sec:winding-quotient}
+
+由定理~\ref{thm:bsd-finiteness} 给出的 $A_f(\mathbf{Q})$ 有限性的判别法使我们能够构造商 $J_\sharp(p)$，它在某种意义上是具有有限 Mordell-Weil 群的“最大可能”商。
+
+我们仿照 Merel 构造 $J_\sharp(p)$ 如下：令 $e_0$ 为 $\mathcal{H}$ 上从 $0$ 到 $i\infty$ 的垂直路径；它在 $X_0(p)$ 中的像给出相对同调 $H_1(X_0(p)(\mathbf{C}), \mathbf{Z}; \{\text{尖点}\})$ 中的元素。由 Manin-Drinfeld 的结果，元素 $e_0$ 给出有理同调 $\mathbb{H} := H_1(X_0(p)(\mathbf{C}), \mathbf{Q})$ 中的元素 $e$。此元素称为\emph{缠绕元}。
+
+Hecke 代数 $\mathbf{T} = \mathbf{T}_{\mathbf{Q}}$ 由对应的函子性作用在 $\mathbb{H}$ 上。设 $e_f$ 表示 $e$ 在 $\mathbb{H}/I_f\mathbb{H}$ 中的像。$L(f, s)$ 的积分公式~\eqref{eq:10} 表明
+\[
+e_f \ne 0 \quad \text{当且仅当} \quad L(f, 1) \ne 0.
+\]
+于是自然地定义
+\[
+J_e(p) := J_0(p)/I_e, \qquad \text{其中 } I_e := \mathrm{Ann}_{\mathbf{T}}(e).
+\]
+
+\begin{theorem}
+\label{thm:winding-finite}
+Mordell-Weil 群 $J_e(p)(\mathbf{Q})$ 有限。
+\end{theorem}
+
+\begin{proof}
+在同源意义下，$J_e(p)$ 分解为
+\[
+J_e(p) \sim \prod_{e_f \ne 0} A_f = \prod_{L(f,1) \ne 0} A_f.
+\]
+定理~\ref{thm:bsd-finiteness} 蕴涵在此分解中出现的所有 $f$ 都有 $A_f(\mathbf{Q})$ 有限。定理得证。\qedhere
+\end{proof}
+
+为了利用 $J_\sharp(p) = J_e(p)$ 的 Mazur 判别法，从而证明定理~\ref{thm:mazur}，剩下来要证明自然映射 $j_e: X_0(p) \longrightarrow J_e(p)$ 在 $\infty$ 处是形式浸入。（特别地，由此 $J_e(p)$ 非平凡，而这从它的定义出发先验地看并不清楚！）这是在本会议录中 Marusia Rebolledo 的文章中完成的（参阅 \cite{Reb} 的第 2.3 节定理 4）。Rebolledo 的文章走得更远得多，它证明了如下事实：只要 $p$ 相对于 $d$ 充分大，从 $X_0(p)$ 的 $d$ 次对称幂 $X_0(p)^{(d)}$ 把 $(P_1, \ldots, P_d)$ 映到 $J_\sharp(p)$ 中除子类 $(P_1) + \cdots + (P_d) - d(\infty)$ 的像的自然映射在 $(\infty, \ldots, \infty)$ 处是形式浸入。
+
+\begin{remark}
+\label{rem:merel-simplification}
+我们对 Mazur 论证的表述吸收了 Merel 带来的一个重要简化，即用缠绕商 $J_e(p)$ 来工作，其有限性由定理~\ref{thm:bsd-finiteness} 已知。在 \cite{Maz77} 描述的 Mazur 原始证明的时代，定理~\ref{thm:bsd-finiteness} 与定理~\ref{thm:winding-finite} 还没有得到，而 Mazur 的方法用的是所谓的\emph{Eisenstein 商} $J_{\mathrm{eis}}(p)$。此商包含一个 $n = \mathrm{numerator}(\frac{p-1}{12})$ 阶的有理挠子群，而 \cite{Maz77} 中的关键结果之一就是通过 $n$-下降论证建立 $J_{\mathrm{eis}}(\mathbf{Q})$ 的有限性。在 Merel 的方法中，Mazur 多少有些微妙的“Eisenstein 下降”实际上被基于 Heegner 点与 Gross-Zagier 定理的 Kolyvagin 下降所取代。
+\end{remark}
+
+\subsection{更多结果与问题}
+\label{sec:more-results}
+
+通过对上述技巧的各种精细化，Mazur 得以分类 $\mathbf{Q}$ 上椭圆曲线的有理挠子群的所有可能情形，并得到如下结果：
+
+\begin{theorem}
+\label{thm:mazur-torsion}
+设 $T$ 为 $\mathbf{Q}$ 上椭圆曲线 $E$ 的 Mordell-Weil 群的挠子群，则 $T$ 同构于如下 15 个群之一：
+\[
+\mathbf{Z}/m\mathbf{Z} \qquad \text{其中} \quad 1 \le m \le 10 \text{ 或 } m = 12,
+\]
+\[
+\mathbf{Z}/2m\mathbf{Z} \times \mathbf{Z}/2\mathbf{Z} \qquad \text{其中} \quad 1 \le m \le 4.
+\]
+\end{theorem}
+
+证明见 \cite[p.~156]{Maz77}。顺便指出，Mazur 定理没有排除的 $T$ 的所有可能情形事实上都无穷多次出现：相伴的模曲线亏格为 $0$ 且有有理点。
+
+Mazur 定理蕴涵椭圆曲线上 $p$ 阶有理点在 $p > 7$ 时不可能出现。人们可以对有理子群问类似的问题。沿着这个方向，Mazur 在 \cite{Maz78} 中证明了如下结果。
+
+\begin{theorem}
+\label{thm:mazur-rational-subgroup}
+假设存在 $\mathbf{Q}$ 上的椭圆曲线 $E$ 具有素数阶 $p$ 的有理子群，则 $p \le 19$ 或 $p = 37, 43, 67$ 或 $163$。
+\end{theorem}
+
+定理~\ref{thm:mazur-rational-subgroup} 中 $p$ 的四个例外值对应于类数为一的虚二次域的判别式。相应的具有复乘的椭圆曲线可以定义在 $\mathbf{Q}$ 上，并具有 $p$ 阶有理子群。
+
+定理~\ref{thm:mazur-rational-subgroup} 蕴涵对充分大的 $p$，Galois 表示
+\[
+\rho_{E,p}: G_{\mathbf{Q}} \longrightarrow \Aut(E[p])
+\]
+总不可约。人们也可以问，对充分大的 $p$，此 Galois 表示事实上是否必然满射。具有复乘的椭圆曲线的存在性——对它们，当 $p \ge 3$ 时 $\rho_{E,p}$ 永不满射——排除了对此问题作肯定回答的可能。抛开具有复乘的椭圆曲线，可以提出如下猜想（它出现在 \cite[p.~299, 第 4.3 节]{Ser72} 中，那里措辞更为谨慎，把它作为一个公开问题提出）：
+
+\begin{conjecture}
+\label{conj:surjectivity}
+（满射猜想）若 $E$ 是 $\mathbf{Q}$ 上无复乘的椭圆曲线，且 $p \ge 19$ 为素数，则与 $E[p]$ 相伴的 Galois 表示满射。
+\end{conjecture}
+
+满射猜想仍是开的，距 \cite{Maz77} 已有 30 多年。最难排除的假设情形是 $\rho_{E,p}$ 的像包含在 Cartan 子群的正规化子中，特别是非分裂 Cartan 子群的情形。
+
+在 $\mathbf{Q}$ 以外的数域上寻找定理~\ref{thm:mazur-torsion} 的类比也是自然的；S. Kamienny 与 Merel 在 1992 年左右在这个问题上取得了显著突破（\cite{Kam92}，\cite{Mer96}）。
+
+\begin{theorem}
+\label{thm:uniform-bound}
+设 $K$ 为数域，则 $E(K)_{\mathrm{tors}}$ 的大小由仅依赖于 $K$ 的常数 $B(K)$ 界定。事实上，此常数可以只依赖于 $K$ 在 $\mathbf{Q}$ 上的次数。
+\end{theorem}
+
+此定理的证明在本会议录中 Marusia Rebolledo 的文章 \cite{Reb} 中解释。
+
+最后我们以一个猜想收尾，它可以看作定理~\ref{thm:isogeny-conjecture}（Tate 同源猜想）的“mod $p$ 类比”。
+
+\begin{conjecture}
+\label{conj:modp-tate}
+存在整数 $M$ 使得对所有 $p \ge M$，$\mathbf{Q}$ 上任意两条椭圆曲线 $E_1$ 与 $E_2$ 同源当且仅当 $E_1[p] \simeq E_2[p]$ 作为 $G_{\mathbf{Q}}$-模。
+\end{conjecture}
+
+这个猜想看起来很难。即使假设它存在，最好的 $M$ 值会是多少也完全不清楚。（Cremona~\cite{Cre} 基于他关于 $\mathbf{Q}$ 上导子 $\le 30,000$ 的椭圆曲线的完整表格的计算表明，必然有 $M > 13$。）我们在这里提到猜想~\ref{conj:modp-tate}，是因为借助第~\ref{sec:fermat-curves}~节中解释的方法，它蕴涵了关于类似于 Fermat 大定理的三元丢番图方程的强结果。
+
+\section{Fermat 曲线}
+\label{sec:fermat-curves}
+
+本节的目的是讨论 Fermat 曲线
+\[
+F_n: x^n + y^n = z^n,
+\]
+以及 Fermat 大定理的证明，即这些曲线在 $n \ge 3$ 时没有非平凡有理点。Fermat 大定理与 Mazur 定理~\ref{thm:mazur} 有相同的风格，因为它决定了自然出现的一族无穷代数曲线的所有有理点。尽管 Fermat 曲线写成显式方程更简单，它们却没有直接的模解释，因此分析起来比模曲线更难。事实上，Fermat 大定理的最终解决基于把对 Fermat 曲线的研究精细地约化为关于模曲线的丢番图问题。特别地，定理~\ref{thm:mazur}——其陈述以及其证明中用到的一些技巧——在 Fermat 大定理的证明中起着本质作用。
+
+\subsection{策略的动机}
+\label{sec:motivation}
+
+Hugo Chapdelaine 在本会议录中的文章讨论了更一般的问题：分类广义 Fermat 方程
+\begin{equation}
+\label{eq:14}
+x^p + y^q + z^r = 0
+\end{equation}
+的本原整数解，并建立了联系如下两者的“字典”：
+\[
+\left\{
+\begin{array}{l}
+\text{研究 } x^p + y^q + z^r = 0 \\
+\text{的本原解的策略}
+\end{array}
+\right\}
+\quad \text{与} \quad
+\left\{
+\begin{array}{l}
+\mathbb{P}_1 - \{0, 1, \infty\} \text{ 的} \\
+\text{符号为 } (p, q, r) \text{ 的} \\
+\text{非分歧覆盖}
+\end{array}
+\right\}.
+\]
+
+\cite{Chaa} 中解释的想法是，给定非分歧覆盖
+\[
+\pi: X \longrightarrow \mathbb{P}_1 - \{0, 1, \infty\},
+\]
+人们可以通过如下方式研究式~\eqref{eq:14}：
+\begin{itemize}
+\item[(1)] 试图分类 $\pi$ 在点集
+\[
+\Sigma_{p,q,r} = \left\{\frac{a^p}{c^r}, \quad \text{满足 } a^p + b^q = c^r \text{ 且 } (a,b,c) \text{ 本原}\right\} \subset \mathbb{P}_1(\mathbf{Q})
+\]
+上的可能纤维。由于这些纤维中的分歧有界，由 Hermite-Minkowski 定理，只能有有限多个。特别地，这些扩张的复合是 $\mathbf{Q}$ 的有限扩张，记作 $L$。
+\item[(2)] 理解曲线 $X$ 上的 $L$-有理点。
+\end{itemize}
+
+要把这些原则应用于经典 Fermat 方程，人们自然要考虑 $\mathbb{P}_1 - \{0, 1, \infty\}$ 的符号为 $(p, p, p)$ 的非分歧覆盖。在这样的覆盖中，人们发现：
+\begin{itemize}
+\item[(1)] Fermat 曲线 $F_p: x^p + y^p = z^p$ 本身，配有自然投影 $\pi: (x, y, z) \mapsto t = \frac{x^p}{z^p}$，其次数为 $p^2$。对这个 $\pi$，显然 $\pi(F_p(\mathbf{Q})) \supset \Sigma_{p,p,p}$；但这只导致原问题的一个同义反复的重新表述。
+\item[(2)] 有许多符号为 $(p, p, p)$、Galois 群可解的覆盖，研究它们导致了通过在 $p$ 次分圆域上分解 $x^p + y^p$ 来证明 Fermat 大定理的经典尝试。这一系列想法导致了关于分圆域及其类群的许多有趣问题，但在解决 Fermat 大定理方面迄今未获成功。
+\end{itemize}
+
+第三类覆盖来自模曲线。这些覆盖是非可解的，鉴于第~\ref{sec:modular-curves} 节中得到的强结果，它们的出现很自然。
+
+更精确地说，设 $Y(n)$ 为分类带满 $n$ 级结构的椭圆曲线的开模曲线，即对
+\[
+(E, \iota: \mathbf{Z}/n\mathbf{Z} \times \mu_n \longrightarrow E[n]),
+\]
+其中 $\iota$ 是诱导同构
+\[
+\bigwedge^2 \iota: \bigwedge^2(\mathbf{Z}/n\mathbf{Z} \times \mu_n) = \mu_n \simeq \bigwedge^2(E[n]) = \mu_n
+\]
+的等同。在基 $Z = \mathbf{Z}[1/2]$ 上，曲线 $Y(2)_Z$ 等同于
+\[
+\Spec(Z[\lambda, 1/\lambda, 1/(\lambda-1)]) = (\mathbb{P}_1 - \{0, 1, \infty\})_Z,
+\]
+其中 $\lambda$ 是出现在 Legendre 族
+\[
+E_\lambda: y^2 = x(x-1)(x-\lambda)
+\]
+中的参数。
+
+自然覆盖映射 $\pi: Y(2p) \longrightarrow Y(2)$ 是符号为 $(p, p, p)$ 的非分歧覆盖，其 Galois 群为 $\mathbf{SL}_2(\mathbf{Z}/p\mathbf{Z})/\{\pm 1\}$。给定 $\lambda = \frac{a^p}{c^p} \in \Sigma_{p,p,p}$，纤维 $\pi^{-1}(\lambda)$ 包含在椭圆曲线
+\begin{equation}
+\label{eq:15}
+y^2 = x(x-1)(x - a^p/c^p)
+\end{equation}
+的 $p$ 分点域中。
+
+实践中，更方便的是使用密切相关的\emph{Frey 曲线}
+\[
+E_{a,b,c}: y^2 = x(x-a^p)(x-c^p),
+\]
+它与式~\eqref{eq:15} 只差一个二次扭转，并把对 $\pi$ 在 $\lambda$ 处的纤维的研究替换为涉及 mod $p$ Galois 表示
+\[
+\rho_{a,b,c}: G_{\mathbf{Q}} \longrightarrow \Aut(E_{a,b,c}[p]) \simeq \mathbf{GL}_2(\mathbf{Z}/p\mathbf{Z})
+\]
+的考虑。
+
+我们把 $(a, b, c)$ 正规化，使得 $a \equiv 3 \pmod 4$ 且 $c$ 为偶数。（这总可以做到，办法是置换 $a$、$b$、$c$ 并在必要时改变它们的符号。）在此正规化下，与 $E_{a,b,c}$ 相伴的极小判别式、导子与 $j$-不变量为
+\begin{equation}
+\label{eq:16}
+\Delta = 2^{-8}(abc)^{2p}, \qquad N = \prod_{\ell|abc} \ell, \qquad j = \frac{2^8(b^{2p} + a^p c^p)^3}{(abc)^{2p}}.
+\end{equation}
+
+特别地，椭圆曲线 $E_{a,b,c}$ 是\emph{半稳定}的：它在所有素数处或者有好约化，或者有（分裂或非分裂）乘性约化。（读者可能希望参阅本会议录中 Pierre Charollois 的文章的第 2 节，它更详细地讨论了 Frey 曲线的局部不变量。）
+
+\subsection{与 Frey 曲线相伴的 Galois 表示}
+\label{sec:frey-galois}
+
+如下定理陈述了 Galois 表示 $\rho_{a,b,c}$ 的主要\emph{局部性质}。
+
+\begin{theorem}
+\label{thm:frey-local}
+表示 $\rho = \rho_{a,b,c}$ 具有如下性质：
+\begin{itemize}
+\item[(a)] 它在 $2$ 与 $p$ 之外非分歧；
+\item[(b)] $\rho$ 在 $2$ 处的分解群 $D_2$ 上的限制具有如下形式
+\[
+\rho_{a,b,c}|_{D_2} = \begin{pmatrix} \chi_{\mathrm{cyc}}\psi & \kappa \\ 0 & \psi^{-1} \end{pmatrix},
+\]
+其中 $\chi_{\mathrm{cyc}}: G_{\mathbf{Q}_2} \longrightarrow (\mathbf{Z}/p\mathbf{Z})^\times$ 为 mod $p$ 分圆特征，$\psi$ 为 $1$ 或 $2$ 阶非分歧特征。
+\item[(c)] $\rho$ 在 $D_p$ 上的限制来自 $\mathbf{Z}_p$ 上有限平坦群概形的点上的 Galois 作用。
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) 设 $\ell \ne 2, p$ 为素数。对 $\rho = \rho_{a,b,c}$ 在 $D_\ell$ 上的限制的分析可以分为三种情形：
+
+\noindent\textbf{情形 1：} 素数 $\ell$ 不整除 $abc$。此时，它是 $E_{a,b,c}$ 的好约化素数，因此 $D_\ell$ 在 $E_{a,b,c}[p]$ 上的作用非分歧，由 N\'eron-Ogg-Shafarevich 准则。
+
+\noindent\textbf{情形 2：} 素数 $\ell$ 整除 $abc$。因此它是 $E_{a,b,c}$ 的\emph{乘性约化}素数。于是曲线 $E_{a,b,c}$，或它在 $\mathbf{Q}_\ell$ 的非分歧二次扩张上的扭转，同构于 $\mathbf{Q}_\ell$ 上的 Tate 曲线 $\mathbb{G}_m/q_\ell^{\mathbf{Z}}$。更精确地说，必要时把 $E_{a,b,c}$ 换成它的扭转，我们有在两侧都尊重 $G_{\mathbf{Q}_\ell}$ 作用的等同：
+\begin{equation}
+\label{eq:17}
+E(\bar{\mathbf{Q}}_\ell) \simeq \bar{\mathbf{Q}}_\ell^\times/\langle q_\ell \rangle,
+\end{equation}
+其中 $q_\ell \in \mathbf{Q}_\ell^\times$ 为 $\ell$-adic Tate 周期，它由把用整系数幂级数
+\[
+j = \frac{1}{q} + 744 + 196884q + \cdots
+\]
+表出的 $j$ 关于 $q$ 的表达式求逆得到，从而得到幂级数
+\[
+q = \mathrm{Tate}(1/j) = 1/j + \cdots \in (1/j)\mathbf{Z}[[1/j]]^\times.
+\]
+
+特别注意，由式~\eqref{eq:16}，
+\begin{equation}
+\label{eq:18}
+\mathrm{ord}_\ell(q_\ell) = \mathrm{ord}_\ell(1/j) = \mathrm{ord}_\ell(\Delta) \equiv 0 \pmod p.
+\end{equation}
+
+由式~\eqref{eq:17} 给出的 $G_{\mathbf{Q}_\ell}$-模 $E(\bar{\mathbf{Q}}_\ell)$ 的明确描述蕴涵
+\[
+E(\bar{\mathbf{Q}}_\ell)[p] \simeq \{\zeta_p^a q_\ell^{b/p}, \quad 0 \le a, b \le p-1\},
+\]
+其中 $\zeta_p$ 为 $\bar{\mathbf{Q}}_\ell^\times$ 中的本原 $p$ 次单位根。在 $E[p]$ 的基 $(\zeta_p, q_\ell^{1/p})$ 下，$\rho = \rho_{a,b,c}$ 在 $D_\ell$ 上的限制可以写成
+\begin{equation}
+\label{eq:19}
+\rho(\sigma) = \begin{pmatrix} \chi_{\mathrm{cyc}}(\sigma)\psi(\sigma) & \kappa(\sigma) \\ 0 & \psi^{-1}(\sigma) \end{pmatrix},
+\end{equation}
+其中 $\chi_{\mathrm{cyc}}$ 为给出 $D_\ell$ 在 $p$ 次单位根上的作用的 $p$ 次分圆特征，$\psi$ 为至多 $2$ 阶的非分歧特征（它恰在 $E$ 于 $\ell$ 处有分裂乘性约化时平凡）。此外，由式~\eqref{eq:18}，上闭链 $\kappa$ 非分歧：这是因为 $\rho_{a,b,c}|_{G_{\mathbf{Q}_\ell}}$ 经之分解的扩张 $\mathbf{Q}_\ell(\zeta_p, q_\ell^{1/p})$ 非分歧。定理~\ref{thm:frey-local} 的 (a) 得证。
+
+(b) 当 $\ell = 2$ 时，椭圆曲线 $E_{a,b,c}$ 在 $2$ 处有乘性约化，因此等同于 $\mathbf{Q}_2$ 上的 Tate 曲线。结论于是由取 $\ell = 2$ 的式~\eqref{eq:19} 得出。
+
+(c) 当 $\ell = p$ 不整除 $abc$ 时，Galois 表示 $\rho_{a,b,c}$ 来自在 $p$ 处有好约化的椭圆曲线的 $p$-挠点，从而来自 $\mathbf{Z}_p$ 上的有限平坦群概形。在 $p | abc$ 的情形（这对应于经典上所知的 Fermat 大定理的\emph{第二情形}），有类似的结论：本质上，条件 $\mathrm{ord}_p(q_p) \equiv 0 \pmod p$ 限制了 $\rho_{a,b,c}$ 在 $p$ 处的分歧，并蕴涵 $E_{a,b,c}[p]$ 延拓为 $\mathbf{Z}_p$ 上的有限平坦群概形，尽管 $E_{a,b,c}$ 本身在 $\mathbf{Z}_p$ 上没有光滑模型。\qedhere
+\end{proof}
+
+如下定理给出表示 $\rho_{a,b,c}$ 的一个\emph{整体}性质。
+
+\begin{theorem}
+\label{thm:frey-irreducible}
+（Mazur）Galois 表示 $\rho_{a,b,c}$ 不可约。
+\end{theorem}
+
+\begin{proof}
+这（至少当 $p$ 充分大时）由定理~\ref{thm:mazur-rational-subgroup} 得出。我们现在给出一个自足的证明，它基于定理~\ref{thm:mazur-criterion} 证明中发展的想法。
+
+假设 $\rho_{a,b,c}$ 可约，则 $E = E_{a,b,c}$ 有 $p$ 阶有理子群 $C$，对 $(E, C)$ 给出模曲线 $X_0(p)$ 上的有理点 $x$。设 $\ell \ne p$ 为整除 $abc$ 的奇素数，则 $E$ 在 $\ell$ 处有乘性约化。因此，点 $x$ 在模 $\ell$ 下约化为 $X_0(p)$ 的尖点 $0$ 或 $\infty$ 之一。如定理~\ref{thm:mazur-criterion} 证明的第 2 步那样，不失一般性可以假设 $x$ 约化为 $\infty$。现在回忆 $J_0(p)$ 到其缠绕商 $J_e(p)$ 的自然投影 $\Phi_e: J_0(p) \longrightarrow J_e(p)$ 以及由此得到的映射 $j_e: X_0(p) \longrightarrow J_e(p)$。元素 $j_e(x)$ 属于形式群 $J_e^1(p)(\mathbf{Q}_\ell)$（它无挠）以及 $J_e(p)(\mathbf{Q})$（它由定理~\ref{thm:winding-finite} 挠）。于是 $j_e(x) = 0$。我们现在利用 $j_e$ 是形式浸入这一事实推出 $x = \infty$，如定理~\ref{thm:mazur-criterion} 证明的第 4 步那样（把 $3$ 换成 $\ell$）。\qedhere
+\end{proof}
+
+\begin{remark}
+\label{rem:modular-curves-flt}
+在 Fermat 大定理的证明中，经由定理~\ref{thm:frey-irreducible}，第~\ref{sec:modular-curves} 节描述的模曲线的丢番图研究的重要性怎么强调都不为过。在 Fermat 大定理的阐述中，它有时被轻描淡写，那些阐述往往着重于后来才提供的要素。
+\end{remark}
+
+由于定理~\ref{thm:frey-local} 与定理~\ref{thm:frey-irreducible}，Fermat 大定理现在归结为“分类”满足由定理~\ref{thm:frey-local} 施加的分歧上的强限制的不可约二维 mod $p$ 表示的问题——或者在某种意义上，对由这样的表示产生的 $\mathbf{Q}$ 的扩张类，把定理~\ref{thm:hermite-minkowski}~精确化。我们对这类问题（它们一般看来非常困难）的控制来自 Galois 表示与\emph{模形式}之间被预测存在的深刻且大体上还是猜想的联系。
+
+\subsection{模形式与 Galois 表示}
+\label{sec:modular-forms-galois}
+
+设 $f = \sum_n a_n q^n$ 为 $S_2(N, \mathbf{C})$ 中的新形式。设 $K_f$ 如前表示由 $f$ 的 Fourier 系数生成的 $\mathbf{Q}$ 的有限扩张，使得 $f$ 属于 $S_2(N, K_f)$。$f$ 的 Fourier 系数属于 $K_f$ 的整数环 $\mathcal{O}_f$。设 $\mathfrak{p}$ 为 $\mathcal{O}_f$ 的素理想，$K_{f,\mathfrak{p}}$ 表示 $K_f$ 在 $\mathfrak{p}$ 处的完备化。
+
+\begin{theorem}
+\label{thm:modular-galois-rep}
+存在 Galois 表示
+\[
+\rho_{f,\mathfrak{p}}: G_{\mathbf{Q}} \longrightarrow \mathbf{GL}_2(K_{f,\mathfrak{p}}),
+\]
+使得
+\begin{itemize}
+\item[(1)] 表示 $\rho_{f,\mathfrak{p}}$ 在 $Np$ 之外非分歧；
+\item[(2)] $\rho_{f,\mathfrak{p}}(\Frob_\ell)$ 的特征多项式等于 $x^2 - a_\ell x + \ell$，对所有不整除 $p$ 的素数 $\ell$；
+\item[(3)] 表示 $\rho_{f,\mathfrak{p}}$ 为奇表示，即复共轭的像有特征值 $1$ 与 $-1$。
+\end{itemize}
+\end{theorem}
+
+\begin{translatornote}
+译注：原文 (2) 中为“对所有不整除 $p$ 的素数 $\ell$”，照原文译出。按 (1)（表示在 $Np$ 之外非分歧），Frobenius 元 $\Frob_\ell$ 仅在 $\ell \nmid Np$ 时有定义，此处应为“不整除 $Np$ 的素数”之误。
+\end{translatornote}
+
+\begin{proof}[证明概要]
+设 $A_f$ 为由 Eichler-Shimura 构造（定理~\ref{thm:eichler-shimura}）配给 $f$ 的 $J_0(N)$ 的阿贝尔簇商。其自同态环 $\End_{\mathbf{Q}}(A_f)$ 包含 $\mathbf{T}/I_f$，它是 $K_f$ 中的一个序。这样，Galois 表示 $V_p(A_f)$ 配有 $K_f \otimes \mathbf{Q}_p$ 的作用，它与 $G_{\mathbf{Q}}$ 的作用交换。令
+\[
+V_{f,\mathfrak{p}} = V_p(A_f) \otimes_{K_f} K_{f,\mathfrak{p}}.
+\]
+它是二维 $K_{f,\mathfrak{p}}$-向量空间，配有 $G_{\mathbf{Q}}$ 的连续线性作用。它具有所要的性质，特别是性质 (2)，这一事实是 Eichler-Shimura 同余的推论，该同余曾用于证明定理~\ref{thm:hecke-lseries} 中给出的 $L$-级数的等式。更多细节与参考文献见 \cite{Dar04} 的第 2 章。\qedhere
+\end{proof}
+
+\subsection{Serre 猜想}
+\label{sec:serre}
+
+模形式也可以用来构造 $G_{\mathbf{Q}}$ 在有限域上的二维表示。更精确地说，设 $\mathcal{O}_{f,\mathfrak{p}}$ 为 $K_{f,\mathfrak{p}}$ 的整数环。由于 $G_{\mathbf{Q}}$ 紧且在 $V_{f,\mathfrak{p}}$ 上连续作用，它保持一个 $\mathcal{O}_{f,\mathfrak{p}}$-稳定的子格 $V_{f,\mathfrak{p}}^0 \subset V_{f,\mathfrak{p}}$，它在 $\mathcal{O}_{f,\mathfrak{p}}$ 上的秩为二。设 $\mathbb{F}_{\mathfrak{p}} := \mathcal{O}_{f,\mathfrak{p}}/\mathfrak{p}$ 为 $\mathcal{O}_f$ 在 $\mathfrak{p}$ 处的剩余域。$G_{\mathbf{Q}}$ 在二维 $\mathbb{F}_{\mathfrak{p}}$-向量空间 $W_{f,\mathfrak{p}} := V_{f,\mathfrak{p}}^0/\mathfrak{p}V_{f,\mathfrak{p}}^0$ 上的作用给出二维 mod $\mathfrak{p}$ 表示
+\[
+\bar\rho_{f,\mathfrak{p}}: G_{\mathbf{Q}} \longrightarrow \mathbf{GL}_2(\mathbb{F}_{\mathfrak{p}}).
+\]
+
+与它的 $\mathfrak{p}$-adic 对应物一样，此表示在 $pN$ 之外非分歧，也满足定理~\ref{thm:modular-galois-rep} 的第 2 与第 3 部分。
+
+在 \cite{Ser87} 中，Serre 给任何二维 Galois 表示
+\begin{equation}
+\label{eq:20}
+\rho: G_{\mathbf{Q}} \longrightarrow \mathbf{GL}_2(\mathbb{F}),
+\end{equation}
+其中系数在有限域 $\mathbb{F}$ 中，配上两个不变量 $N(\rho)$ 与 $k(\rho)$，分别称为 $\rho$ 的\emph{Serre 导子}与\emph{Serre 权}。Serre 导子 $N(\rho)$ 只能被不同于 $\mathbb{F}$ 的特征且 $\rho$ 在其处分歧的素数整除。当 $\rho = \bar\rho_{f,\mathfrak{p}}$ 来自模形式时，Serre 导子 $N(\rho)$ 总整除（但不必等于）$f$ 的水平 $N$。特别地，利用定理~\ref{thm:frey-local} 的 (a) 与 (b)，可以证明
+\begin{equation}
+\label{eq:21}
+N(\rho_{a,b,c}) = 2.
+\end{equation}
+
+定义 $k(\rho)$ 的方法要复杂一些，但只依赖于 $\rho$ 在 $p$ 处分解群（事实上，惯性群）上的限制。对本综述的目的而言，只需注意：当 $\rho$ 来自 $\mathbf{Z}_p$ 上有限平坦群概形的 $p$ 分点时，Serre 的方法给出 $k(\rho) = 2$。于是，由定理~\ref{thm:frey-local} 的 (c)，
+\begin{equation}
+\label{eq:22}
+k(\rho_{a,b,c}) = 2.
+\end{equation}
+
+在 \cite{Ser87} 中，Serre 猜想：任何如式~\eqref{eq:20} 的奇不可约二维 mod $p$ Galois 表示 $\rho$ 必然来自某个权为 $k(\rho)$、水平为 $N(\rho)$ 的适当的 mod $p$ 模形式。此猜想最近由 Khare 与 Wintenberger 在 $N(\rho_{a,b,c})$ 为奇数的情形证明（参阅 \cite{KW} 的定理 1.2），在一般情形则由类似的方法得出，用到了 Kisin 的结果 \cite{Kis}。
+
+\begin{theorem}
+\label{thm:serre}
+设 $\rho$ 为 $G_{\mathbf{Q}}$ 的奇不可约二维 mod $p$ 表示，则存在 $\Gamma_1(N(\rho))$ 上权为 $k(\rho)$ 的特征形式 $f$，以及域 $K_f$ 的素理想 $\mathfrak{p} | p$，使得 $\rho$ 作为 $G_{\mathbf{Q}}$ 的表示同构于 $\bar\rho_{f,\mathfrak{p}}$。
+\end{theorem}
+
+\begin{proof}[费马大定理的证明]
+设 $(a, b, c)$ 为 Fermat 方程 $x^p + y^p = z^p$ 的本原非平凡解，考虑与相伴的 Frey 曲线的 $p$ 分点相联系的 Galois 表示 $\rho = \rho_{a,b,c}$。由定理~\ref{thm:frey-irreducible}，$\rho$ 是 $G_{\mathbf{Q}}$ 的奇不可约 mod $p$ 表示。由式~\eqref{eq:21} 与式~\eqref{eq:22}，它的 Serre 导子与权为 $N(\rho) = 2$ 与 $k(\rho) = 2$。因此定理~\ref{thm:serre} 蕴涵 $S_2(2, \mathbf{C})$ 中存在非平凡尖形式。这导致矛盾，因为不存在这样的尖形式：模曲线 $X_0(2)$ 的亏格为零，从而没有正则微分。此矛盾蕴涵 Fermat 大定理。
+\end{proof}
+
+\subsection{Shimura-Taniyama 猜想}
+\label{sec:shimura-taniyama}
+
+从历史上看，Khare 与 Wintenberger 对定理~\ref{thm:serre} 的证明比 Wiles 证明 Fermat 大定理晚了将近 10 年。本质上，Wiles 证明了定理~\ref{thm:serre} 中足以覆盖由 Fermat 方程的假设解产生的 Galois 表示 $\rho_{a,b,c}$ 的部分。
+
+更精确地说，文章 \cite{Wil95} 与 \cite{TW95} 证明了如下结果，即关于半稳定椭圆曲线的 Shimura-Taniyama 猜想：
+
+\begin{theorem}
+\label{thm:shimura-taniyama}
+设 $E$ 为 $\mathbf{Q}$ 上导子为 $N$ 的半稳定椭圆曲线，则存在 $S_2(N, \mathbf{Z})$ 中的正规化特征形式 $f$，使得 $V_p(E)$ 同构于 $V_p(A_f)$。
+\end{theorem}
+
+此定理的证明——甚至其主要想法的概要——超出了本综述的范围。细节请读者参阅例如 \cite{DDT94}。
+
+定理~\ref{thm:shimura-taniyama} 蕴涵 $\rho_{a,b,c}$ 来自 $S_2(N, \mathbf{C})$ 中的模形式，其中 $N = \prod_{\ell|abc} \ell$。于是 $\rho_{a,b,c}$ 的 Serre 猜想（定理~\ref{thm:serre}）由 Ribet 的一个早期定理得出（该定理在 Wiles 最初证明定理 定理 4.6 的方法中也起了重要作用）。
+
+\begin{translatornote}
+译注：原文此处为“proving Theorem Theorem 4.6”，“Theorem”一词重复，照原文译出。
+\end{translatornote}
+
+\begin{theorem}
+\label{thm:ribet}
+设 $p$ 为奇数，$\rho$ 为来自模形式（某个权与水平）的不可约 mod $p$ Galois 表示，则它也来自权为 $k(\rho)$、水平为 $N(\rho)$ 的特征形式。
+\end{theorem}
+
+除了它证明 Fermat 大定理这一事实之外，定理~\ref{thm:shimura-taniyama} 的重要性还可以从其他几个层面来说明。
+
+首先，证明定理~\ref{thm:shimura-taniyama} 的方法随后在 \cite{BCDT01} 中被精细化，证明了完整的 Shimura-Taniyama 猜想：$\mathbf{Q}$ 上所有椭圆曲线都是模的。这一结果对于理解 $\mathbf{Q}$ 上椭圆曲线的算术极为重要，如第~\ref{sec:5}~节将更详细地解释的那样。
+
+其次——这是我们不会开始公正对待的一个主题，因为它超出了本综述的范围——Wiles 证明定理~\ref{thm:shimura-taniyama} 的方法导致了一个一般的、灵活的方法，用于建立 Galois 表示与模形式之间的关系。正是在这些技巧的基础上，Khare 与 Wintenberger 证明了 Serre 猜想（定理~\ref{thm:serre}）。多年来，基于定理~\ref{thm:shimura-taniyama} 的证明，许多其他这类猜想得到了证明：例如，Artin 猜想的特殊情形，它把具有有限像的表示与权为一的模形式联系起来（参阅例如 \cite{Tay03} 及其中包含的参考文献），以及 $\mathbf{Q}$ 上椭圆曲线的 Sato-Tate 猜想在 \cite{Tay}、\cite{HSBT} 与 \cite{CHT} 中的证明。
+
+更贴近本节中发展的主题，我们提到定理~\ref{thm:shimura-taniyama} 的一个自然推广，涉及 $\mathbf{GL}_2$-型阿贝尔簇。$\mathbf{Q}$ 上的阿贝尔簇 $A$ 称为 $\mathbf{GL}_2$-型的，如果 $\End_{\mathbf{Q}}(A) \otimes \mathbf{Q}$ 包含域 $K$，其中 $[K : \mathbf{Q}] = \dim(A)$。这一术语的理由是，这样的 $A$ 对 $K$ 的每个素理想 $\mathfrak{p}$ 给出二维 Galois 表示
+\[
+\rho_{A,\mathfrak{p}}: G_{\mathbf{Q}} \longrightarrow \mathbf{GL}_2(K_{\mathfrak{p}}),
+\]
+它来自 $G_{\mathbf{Q}}$ 在 $V_p(A) \otimes_K K_{\mathfrak{p}}$ 上的作用。由 Eichler-Shimura 构造产生的阿贝尔簇 $A_f$ 是 $\mathbf{GL}_2$-型阿贝尔簇的例子。Fontaine 与 Mazur 的一个猜想预测所有 $\mathbf{GL}_2$-型阿贝尔簇都作为模曲线的雅可比簇的商出现。可以证明，Shimura-Taniyama 猜想的这一推广由定理~\ref{thm:serre} 得出。（参阅例如 \cite{Ser87} 或 \cite{Kis} 的引言。）
+
+\subsection{Wiles 证明概要}
+\label{sec:wiles-summary}
+
+在 Fermat 大定理的证明与第~\ref{sec:2.8}~节总结的 Faltings 对 Mordell 猜想的证明之间，可以画出一些富有启发性的平行线。与 Faltings 的证明一样，Fermat 大定理的证明基于一串映射，由此得到一串变换，从原始问题导向关于其他类型结构的问题，如 Galois 表示，最终是模形式。这些约化总结在下面的图表中。
+
+\[
+\begin{array}{rcl}
+\left\{
+\begin{array}{l}
+\text{整数解 } (a, b, c), \\
+\text{满足 } x^p + y^p = z^p
+\end{array}
+\right\}
+& \xrightarrow{R_1} &
+\left\{
+\begin{array}{l}
+\text{半稳定椭圆曲线，} \\
+\text{导子 } N = abc, \\
+\text{判别式 } 2^{-8}(abc)^{2p}
+\end{array}
+\right\} \\
+& \xrightarrow{R_4} &
+\left\{
+\begin{array}{l}
+\text{不可约 Galois 表示} \\
+\rho: G_{\mathbf{Q}} \longrightarrow \mathbf{GL}_2(\mathbb{F}_p), \\
+\text{满足 } N(\rho) = 2 \text{ 且 } k(\rho) = 2.
+\end{array}
+\right\} \\
+& \xrightarrow{R_5} &
+\left\{
+\begin{array}{l}
+S_2(2, \mathbf{Z}/p\mathbf{Z}) \text{ 中的} \\
+\text{尖形式.}
+\end{array}
+\right\}.
+\end{array}
+\]
+
+\begin{itemize}
+\item[(1)] 映射 $R_1$ 由 Frey 曲线定义，让人想起第~\ref{subsec:first-reduction}~节的 Kodaira-Parshin 构造。一个重要的区别是，与 $(a, b, c)$ 相伴的 Frey 曲线的坏约化素数集不以独立于 $(a, b, c)$ 的方式有界。事实上，$E$ 的坏约化素数集恰好由整除 $abc$ 的素数组成。
+\item[(2)] 映射 $R_4$ 起着与 Faltings 证明中过渡到 $\ell$-adic 表示相类似的作用。这里一个重要的区别是，我们考虑的是 mod $p$ 表示（系数在有限域中），而不是 $p$-adic 表示。这样做的合理性由定理~\ref{thm:frey-local} 给出，它表明与 $E_{a,b,c}$ 相连的 mod $p$ 表示 $\rho$ 有有界分歧。注意相应的 $p$-adic 表示恰在整除 $pabc$ 的素数处分歧。这是一个习题
+\end{itemize}
+% （本 part 到原书 p48 页末为止，第 (2) 项的句子未完，下接 p01c 从原书 p49 继续。）
+% 完成：PDF pp32--48（含 p32 页首的 §2.8）；§3--4 公式 17 个（编号 (6)--(22)）；图 0 张；译注 5 则；新增术语见下
+%% 新增术语：粗模概形 coarse moduli scheme；模多项式 modular polynomial；尖点 cusp；形式浸入 formal immersion；形式群 formal group；缠绕元 winding element；缠绕商 winding quotient；Eisenstein 商 Eisenstein quotient；特征形式 eigenform；新形式 newform；Petersson 内积 Petersson scalar product；Hasse-Weil L-级数 Hasse-Weil L-series；导子 conductor；函数方程 functional equation；中心临界点 central critical point；零点阶 order of vanishing；Heegner 点 Heegner point；Tate 曲线 Tate curve；Tate 周期 Tate period；有限平坦群概形 finite flat group scheme；分解群 decomposition group；惯性群 inertia group；分圆特征 cyclotomic character；上闭链 cocycle；分裂/非分裂乘性约化 split/nonsplit multiplicative reduction；半稳定 semistable；满射猜想 surjectivity conjecture；Cartan 子群 Cartan subgroup；正规化子 normalizer；GL_2-型 GL_2-type；对称幂 symmetric power；本原解 primitive solution；符号（覆盖的） signature；非分歧覆盖 unramified covering；满 n 级结构 full level n structure；Legendre 族 Legendre family；二次扭转 quadratic twist；第二情形 second case；Neron-Ogg-Shafarevich 准则 Neron-Ogg-Shafarevich criterion；Hermite-Minkowski 定理 Hermite-Minkowski theorem；Serre 导子 Serre conductor；Serre 权 Serre weight；q-展开原理 q-expansion principle；q-展开映射 q-expansion map；完备局部环 completed local ring；一致有界性 uniform boundedness；相对同调 relative homology；垂直路径 vertical path；对合 involution；Euler 乘积 Euler product；积分表示 integral representation
+%% 标签约定（描述式，与 p01a/p01c 的最终约定一致；每环境只用一个 \label——tcolorbox 定理环境的
+%% 第二个 \label 会取到错值，实测证实不可用，故不设双标签别名）：
+%% 定理 thm:mazur（3.1）、thm:mazur-criterion（3.4）、thm:eichler-shimura（3.6）、thm:hecke-lseries（3.10）、
+%% thm:bsd-finiteness（3.11）、thm:winding-finite（3.12）、thm:mazur-torsion（3.14）、
+%% thm:mazur-rational-subgroup（3.15）、thm:uniform-bound（3.17）、thm:frey-local（4.1）、
+%% thm:frey-irreducible（4.2）、thm:modular-galois-rep（4.4）、thm:serre（4.5）、
+%% thm:shimura-taniyama（4.6）、thm:ribet（4.7）；命题 prop:hecke-algebra（3.5）；
+%% 定义 def:formal-immersion（3.3）；注 rem:mazur-two-ways（3.2）、rem:merel-simplification（3.13）、rem:modular-curves-flt（4.3）；
+%% 猜想 conj:analytic-continuation（3.8）、conj:bsd（3.9）、conj:surjectivity（3.16）、conj:modp-tate（3.18）；
+%% 问题 que:3.7；公式 eq:6--eq:22；节 sec:modular-curves（§3）、sec:fermat-curves（§4）、
+%% sec:modular-curves-def（§3.1）等描述式小节标签；另 sec:2.8（§2.8 小节）。
+%% question/hypothesis 环境现由 main.tex 导言区统一定义。
+%% 跨 part 引用（p01a 的用其现有描述式标签名，已实测可解）：thm:hermite-minkowski（定理 1.1）、
+%% thm:faltings-isogeny（定理 2.11）、thm:tate-module（定理 2.15）、thm:isogeny-conjecture（定理 2.18）、
+%% subsec:first-reduction（第 2.2 节）、subsec:fourth-reduction（第 2.5 节）；sec:5（p01c sec:5，已定义）。
+
+%% 修理工 2026-11-28（审校修复）：补译 Cremona 段落（猜想 3.18 后、§4 前，原书 p42）；删 question 环境定义（已移 main.tex）。
+
+% 第 1 章第 3 部分：第 5 节及本章参考文献
+% 原书 PDF pp49-61（书 pp42-53）
+% 注意：p49 页首是第 4 节的尾巴（第 (2) 项的后半句、(3)(4) 两项与注 4.8），
+% 按 PROGRESS.md 的分工 p01b 只到 p48，故这段尾巴放在本 part 开头补全，
+% 以免漏译；若 p01b 也已包含，请总协调删去其中一处。
+\setcounter{section}{4}
+\setcounter{equation}{22}
+
+% 注意：question/hypothesis 环境由 main.tex 导言区统一定义，此处不再定义。
+
+% ---- 第 4 节尾巴（PDF p49 上半页，接 p01b） ----
+证明当 $p\ge7$ 时映射 $R_4$ 是有限对一的。（提示：用 Faltings 定理~\ref{thm:faltings}，以及当 $p\ge7$ 时 $X(p)$ 的亏格 $>1$ 这一事实。）甚至还相信，一旦 $p$ 充分大，$R_4$ 是单射（参见猜想~\ref{conj:modp-tate}），但这一断言仍未获证明。
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item 映射 $R_5$ 是一种新成分，在 Faltings 证明 Mordell 猜想中没有对应物，它利用了预期存在于 Galois 表示与模形式之间的深刻“字典”——在此情形中，就是由 Khare 与 Wintenberger 证明的 Serre 猜想。
+\item 论证的最后一步利用了不存在权 $2$、水平 $2$ 的模形式这一事实。最后这一点在 Fermat 大定理的证明中可能看起来像一个“幸运的偶然”。事实上，高水平模形式的存在，对于基于 Frey 曲线的方法在更一般的 Fermat 型三元 Diophantine 方程上得到结果构成了一个障碍。不过，见本卷中 Charollois 的文章~\cite{Chab}，其中对本节所述技巧的改进，在广义 Fermat 方程 $ax^p+by^p+cz^p=0$ 上得到了一个非常一般的结果。
+\end{enumerate}
+
+% 第 4 节前已有 7 个编号的定理类环境（4.1--4.7），故此处把共享计数器置 7 使注 4.8 编号正确
+% （用 main.tex 全局定义的 \setthmnum）
+\setthmnum{7}
+\begin{remark}\label{rem:4.8}
+猜想~\ref{conj:modp-tate} 的一个推论是，广义 Fermat 方程 $ax^n+by^n+cz^n=0$（其中 $a,b,c$ 固定）一旦 $n$ 充分大，便没有本原整数解 $(x,y,z)$，其中 $xyz\ne0,\pm1$。（掌握了本会议文集 Pierre Charollois 文章中的思想的读者，将能够证明这一断言。）
+\end{remark}
+
+\section{椭圆曲线}\label{sec:5}\label{sec:elliptic-curves}
+
+在考察了亏格大于 $1$ 的曲线之后，我们把注意力转向亏格 $1$ 的曲线。域 $K$ 上亏格 $1$ 的射影曲线，若配备了该域上一个指定的 $K$-有理点，则被赋予 $K$ 上交换代数群的自然结构，其中那个指定的元素成为单位元。这样的曲线称为\textit{椭圆曲线}。
+
+若 $E$ 是数域 $K$ 上定义的椭圆曲线，则 Mordell--Weil 定理（参见引言中的定理~\ref{thm:finite-generation}）断言，$E$ 上 $K$-有理点的群 $E(K)$ 是有限生成的。记 $r(E,K)$ 为这个有限生成阿贝尔群的秩。椭圆曲线理论中许多重要问题都围绕着计算这一不变量，以及理解它在 $E$ 或 $K$ 变化时的行为。
+
+\begin{question}\label{que:5.1}
+是否存在一个有效的算法来计算 $r(E,K)$，给定 $E$ 与 $K$？
+\end{question}
+
+证明 Fermat 下降法给出这样一个有效算法，与断言 $E/K$ 的 Shafarevich--Tate 群 $\Sha(E/K)$ 有限的 Shafarevich--Tate 猜想紧密相连。
+
+也可以固定一个基域（最自然、也最有趣的情形是 $K=\mathbf{Q}$ 的情形），问
+
+\begin{question}\label{que:5.2}
+当 $E$ 取遍 $K$ 上定义的所有椭圆曲线时，秩 $r(E,K)$ 是否无界？
+\end{question}
+
+也可以固定一条椭圆曲线 $E$，询问当 $K$ 取遍不同的数域时 $r(E,K)$ 的变化。
+
+目前可用来研究 $r(E,K)$ 的主要工具，是 Birch--Swinnerton-Dyer 猜想（猜想~\ref{conj:bsd}）所预言的秩与 Hasse--Weil $L$-级数之间的关系。
+
+设 $E$ 是 $\mathbf{Q}$ 上的椭圆曲线。由定理~\ref{thm:shimura-taniyama}（及其在~\cite{BCDT01} 中给出的向 $\mathbf{Q}$ 上所有椭圆曲线的推广），Hasse--Weil $L$-级数 $L(E,s)$ 等于某个权 $2$ 新形式 $f$ 的 $L(f,s)$。特别地，$L(E,s)$ 有到整个复平面的解析延拓，并满足一个函数方程。
+
+本节要讨论的主要结果是以下定理：
+
+\begin{theorem}\label{thm:5.3}
+设 $E$ 是 $\mathbf{Q}$ 上的椭圆曲线，$L(E,s)$ 为其 Hasse-Weil $L$-级数。若 $r:=\ord_{s=1}L(E,s)\le1$，则 $r(E,\mathbf{Q})=r$，且 $\Sha(E/\mathbf{Q})$ 有限。
+\end{theorem}
+
+\subsection{模参数化}\label{sec:5.1}
+
+设 $E$ 为 $\mathbf{Q}$ 上导子为 $N$ 的椭圆曲线。回忆第~\ref{sec:modular-curves-def}~节中引入的模曲线 $X_0(N)$。以下定理产生一条从这样的曲线到 $E$ 的支配有理映射，在定理~\ref{thm:5.3} 的证明中起关键作用。
+
+\begin{theorem}\label{thm:5.4}
+存在一条 $\mathbf{Q}$ 上曲线的非常值映射
+\[
+\varphi:X_0(N)\longrightarrow E.
+\]
+\end{theorem}
+
+\begin{proof}
+由定理~\ref{thm:shimura-taniyama}，存在 $S_2(N,\mathbf{Z})$ 中的规范化特征形式 $f$，满足 $L(E,s)=L(f,s)$。设 $A_f$ 为经由 Eichler--Shimura 构造与 $f$ 相联系的 $J_0(N)$ 的商。由假设，Galois 表示 $V_p(E)$ 与 $V_p(A_f)$ 同构。于是同源猜想（定理~\ref{thm:isogeny-conjecture}）蕴涵存在一条 $\mathbf{Q}$ 上定义的同源 $\alpha:A_f\longrightarrow E$。将这样一条同源与自然满射态射 $J_0(N)\longrightarrow A_f$ 复合，便得到一条非常值映射 $\Phi:J_0(N)\longrightarrow E$。模参数化 $\varphi$ 由下式定义：
+\[
+\varphi(x):=\Phi((x)-(\infty)).\qedhere
+\]
+\end{proof}
+
+简要描述模参数化 $\varphi$ 如何能解析地计算，是有用的。拉回 $\varphi^*(\omega_E)$ 是微分形式
+\[
+\omega_f:=2\pi i f(\tau)d\tau=\sum_{n=1}^{\infty}a_nq^n\frac{dq}{q}
+\]
+的一个非零有理倍数。
+
+记 $\Lambda_f$ 为 $\omega_f$ 的周期集（$\omega_f$ 沿 $X_0(N)(\mathbf{C})$ 中光滑闭 $1$-链 $C$ 的积分）：
+\[
+\Lambda_f:=\left\{\int_C\omega_f,\ \text{其中}\ \partial C=0\right\}.
+\]
+它是 $\mathbf{C}$ 中的一个格，且 $A_f(\mathbf{C})\simeq\mathbf{C}/\Lambda_f$。让我们用 $A_f$ 代替 $E$，于是 $\alpha=1$。把 $\varphi$ 看作映射
+\[
+\varphi:\Div^0(X_0(N))\longrightarrow E
+\]
+是有启发性的（为了以后的推广）。
+
+这个映射在 $\Div^0(X_0(N)(\mathbf{C}))$ 上由规则式~\eqref{eq:23}定义：
+\begin{equation}\label{eq:23}
+\varphi(\Delta):=\int_C\omega_f\pmod{\Lambda_f},
+\end{equation}
+其中积分取遍任何边界为 $\Delta$ 的光滑 $1$-链 $C$。不变量 $\varphi(\Delta)\in\mathbf{C}/\Lambda_f$ 经由 Weierstrass 一致化看作 $E(\mathbf{C})$ 上的一点。
+
+\subsection{Heegner 点}\label{sec:5.2}
+
+模参数化的最重要的算术应用，或许来自 $X_0(N)$ 配备了一批系统的代数点这一事实，这些点定义在虚二次域的阿贝尔扩张上——即所谓 CM-点。这些点在 $X_0(N)$ 的模解释中，对应于对 $(A,C)$，其中 $A$ 是椭圆曲线，其自同态环 $\mathcal{O}=\End(A)$ 是二次虚域 $K$ 中的一个序。这样的椭圆曲线称为由 $K$\textit{复乘}，$X_0(N)$ 上相应的点称为附属于 $K$ 的 \textit{CM-点}。记 $\mathrm{CM}(K)$ 为 $X_0(N)$ 中附属于 $K$ 的所有 CM 点的集合。它满足以下性质。
+\begin{enumerate}
+\item 集合 $\mathrm{CM}(K)$ 在 $X_0(N)(\mathbf{C})$ 中稠密（关于 Zariski 拓扑，也关于复拓扑）。
+\item 记 $K^{\mathrm{ab}}$ 为 $K$ 的极大阿贝尔扩张。则 $\mathrm{CM}(K)$ 包含于 $X_0(N)(K^{\mathrm{ab}})$ 中。
+\item 解析地，$\mathrm{CM}(K)=\Gamma_0(N)\backslash(\mathcal{H}\cap K)$。
+\end{enumerate}
+
+\begin{definition}\label{def:5.5}
+点的集合
+\[
+\mathrm{HP}(K):=\{\varphi(\Delta)\}_{\Delta\in\Div^0(\mathrm{CM}(K))}\subset E(K^{\mathrm{ab}})
+\]
+称为 $E$ 上附属于 $K$ 的 \textit{Heegner 点系}。
+\end{definition}
+
+Heegner 点的有用性来自两个事实：
+\begin{enumerate}
+\item 它们可以与 $L$-级数联系起来，这要归功于 Gross--Zagier 定理及其推广。
+\item 它们可以用来界定椭圆曲线的 Mordell--Weil 群与 Shafarevich--Tate 群，这沿用 Kolyvagin 发现的下降法。
+\end{enumerate}
+
+\noindent\textbf{Heegner 点与 $L$-级数。}
+
+为简单起见，设虚二次域 $K$ 满足以下所谓 \textit{Heegner 假设}：
+
+\begin{hypothesis}\label{hyp:5.6}
+存在 $\mathcal{O}_K$ 中范为 $N$、商为循环的理想 $\mathcal{N}$。
+\end{hypothesis}
+
+\begin{translatornote}
+原书此处作“a ideal”，冠词有误，应为“an ideal”；译文已按正确含义译出。
+\end{translatornote}
+
+这一假设用来在 $\mathrm{HP}(K)$ 中构造一个指定的元素。更精确地说，记 $h$ 为 $K$ 的类数，$H$ 为其 Hilbert 类域。由复乘理论，恰有 $h$ 条互不相同的（在 $\mathbf{C}$ 上同构的意义下）椭圆曲线 $A_1,\dots,A_h$，其自同态环等于 $\mathcal{O}_K$。这些曲线的 $j$-不变量属于 $H$，并在 $\Gal(H/K)$ 的作用下单传递地置换。因此可以选取 $A_1,\dots,A_h$，使它们定义在 $H$ 上，并在 $\Gal(H/K)$ 的作用下置换。
+
+对 $(A_i,A_i[\mathcal{N}])$（其中 $1\le i\le h$）对应于 $X_0(N)(H)$ 中的点 $P_i$。令
+\begin{equation}\label{eq:24}
+P_K:=\varphi((P_1)+\cdots+(P_h)-h(\infty))\in E(K).
+\end{equation}
+点 $P_K$ 有一个显式的模描述，这一事实使我们能够建立它的一些关键性质。例如，记 $\bar P_K$ 为 $P_K$ 在复共轭下的像。则可以证明
+\begin{equation}\label{eq:25}
+\bar P_K=wP_K\pmod{E(K)_{\mathrm{tors}}},
+\end{equation}
+其中 $w\in\{\pm1\}$ 是 $L(E,s)=L(f,s)$ 的函数方程中符号的负值。（参见~\cite[第 3 章]{Dar04}。）这给出了 $P_K$ 的行为与 $L$-级数 $L(E,s)$ 之间的一个简单联系。
+
+我们注意到，在假设 5.6 满足的许多情形中（例如，当整除 $N$ 的所有素数在二次虚域 $K$ 中分裂时），Hasse--Weil $L$-级数 $L(E/K,s)$ 的函数方程中的符号是 $-1$，于是 $L(E/K,1)=0$。这时自然要考虑在中心临界点处的一阶导数 $L'(E/K,1)$。以下 Gross 与 Zagier 的定理在 $P_K$ 与这一量之间建立了一个显式联系。
+
+\begin{theorem}\label{thm:5.7}
+记 $\langle f,f\rangle$ 为 $f$ 与自身的 Petersson 内积，记 $h(P_K)$ 为 $P_K$ 在 $E(K)$ 上的 N\'eron-Tate 典范高度。则存在一个显式的非零有理数 $t$，使得
+\begin{equation}\label{eq:26}
+L'(E/K,1)=t\cdot\langle f,f\rangle\cdot h(P_K).
+\end{equation}
+特别地，点 $P_K$ 是无限阶的，当且仅当 $L'(E/K,1)\ne0$。
+\end{theorem}
+
+定理~\ref{thm:5.7} 在~\cite{GZ86} 中给出的证明，是通过直接计算进行的，其中式~\eqref{eq:26} 的两边都被显式地算出、加以比较，并发现相等。
+
+\begin{remark}\label{rem:5.8}
+设 $P_n$ 为 $\mathrm{CM}(K)$ 中对应于自同态环等于 $K$ 中导子为 $n$ 的序 $\mathcal{O}_n$ 的椭圆曲线的点。这样的点可以在 $K$ 的导子为 $n$ 的环类域 $H_n$ 上定义，其 Galois 群 $G_n:=\Gal(H_n/K)$ 由类域论典范地等同于 $\mathcal{O}_n$ 的类群 $\Pic(\mathcal{O}_n)$。若 $\chi:G_n\longrightarrow\mathbf{C}^{\times}$ 是一个复特征标，则可以将式~\eqref{eq:24} 推广来定义
+\begin{equation}\label{eq:27}
+P_{\chi}:=\varphi\left(\sum_{\sigma\in G_n}\chi(\sigma)P_n^{\sigma}\right)\in E(H_n)\otimes\mathbf{C}.
+\end{equation}
+\end{remark}
+
+S.~Zhang 的定理~\ref{thm:5.7} 的一个推广（参见例如~\cite{Zha01b}、\cite{Zha01a}、\cite{How} 与~\cite{How07}）把 $P_{\chi}$ 的高度与扭 $L$-级数 $L(E/K,\chi,s)$ 在 $s=1$ 处的导数联系起来。
+
+当 $L'(E/K,1)\ne0$ 时，Heegner 点的方法给出了一种在 $E(K)$ 中产生无限阶点的有效方法。以下命题断言了许多 $L$-级数不消失的 $K$ 的存在性。
+
+\begin{proposition}\label{prop:5.9}
+设 $r:=\ord_{s=1}L(E,s)\le1$。则存在无穷多个虚二次域 $K$，满足假设~\ref{hyp:5.6}，且
+\[
+\ord_{s=1}(L(E/K,s))=1.
+\]
+\end{proposition}
+
+这个命题的证明在~\cite{MM97} 中有解释。
+
+\noindent\textbf{Heegner 点与算术：Kolyvagin 下降法}
+
+定理~\ref{thm:5.7} 蕴涵，若 $L'(E/K,1)\ne0$，则 $P_K$ 是无限阶的，从而 $r(E,K)\ge1$。以下 Kolyvagin 定理在另一个方向上也给出一个界。
+
+\begin{theorem}[Kolyvagin]\label{thm:5.10}
+设 $P_K$ 在 $E(K)$ 中是无限阶的。则 $r(E,K)=1$，且 $\Sha(E/K)$ 有限。
+\end{theorem}
+
+关于这个定理的证明，见~\cite{Gro91} 或~\cite[第 10 章]{Dar04}。这里只提一下，Kolyvagin 的证明本质上利用了这样一个事实：点 $P_K$ 不是单独出现的，而是 $\mathrm{HP}(K)$ 中（无限）点集所产生的、$E(K^{\mathrm{ab}})$ 中一个范相容点系的一部分。这些点用来构造 $H^1(K,E[p])$ 中的整体上同调类，其局部行为可以精确控制并与 $P_K$ 联系起来。在 $P_K$ 是无限阶的假设下，这个分歧上同调类系足以界定 $E/K$ 的 $p$-Selmer 群，并证明 $r(E,K)=1$。
+
+\subsection{定理 5.3 的证明}\label{sec:5.3}
+
+我们现在来解释，前一节所述的 $P_K$ 与 $\mathrm{HP}(K)$ 的性质如何结合起来证明定理~\ref{thm:5.3}。
+
+\begin{proof}[定理~\ref{thm:5.3} 的证明]
+设 $r\le1$。由命题~\ref{prop:5.9}，存在一个虚二次域 $K$，满足假设~\ref{hyp:5.6}，且
+\[
+\ord_{s=1}(L(E/K,s))=1.
+\]
+固定这样一个 $K$，考虑点 $P_K$。由于 $L'(E/K,1)\ne0$，定理~\ref{thm:5.7} 蕴涵 $P_K$ 是无限阶的。定理~\ref{thm:5.10} 于是给出
+\[
+r(E,K)=1,\quad\text{且}\quad \Sha(E/K)\ \text{有限}.
+\]
+记 $E'$ 为 $E$ 在 $K$ 上的二次扭。于是有
+\[
+1=r(E,K)=r(E,\mathbf{Q})+r(E',\mathbf{Q}).
+\]
+为了能够忽略与 $E(K)$ 中挠有关的更精细的现象，把 $P_K$ 换成它在 $E(K)\otimes\mathbf{Q}$ 中的像较为方便。由于 $E(K)\otimes\mathbf{Q}$ 由 $P_K$ 生成，可得
+\[
+r(E,\mathbf{Q})=
+\begin{cases}
+0 & \text{若}\ \bar P_K=-P_K,\\
+1 & \text{若}\ \bar P_K=P_K.
+\end{cases}
+\]
+定理~\ref{thm:5.3} 现在由式~\eqref{eq:25} 得出。\qedhere
+\end{proof}
+
+\begin{remark}\label{rem:5.11}
+定理~\ref{thm:5.3} 的证明只需稍加改动即可推广到 $E$ 换成 $\Gamma_0(N)$ 上任意权 $2$ 特征形式 $f$ 所附属的阿贝尔簇商 $A_f$ 的情形。这就是定理~\ref{thm:bsd-finiteness} 的证明方式：
+\[
+L(A_f,1)\ne0\implies A_f(\mathbf{Q})\ \text{有限}.
+\]
+读者会记得，定理~\ref{thm:bsd-finiteness} 在定理~\ref{thm:mazur} 的证明中（以及更重要的，在本会议文集 Marusia Rebolledo 的文章所解释的关于椭圆曲线挠点一致有界猜想的 Merel 证明中）起了关键作用。
+\end{remark}
+
+\subsection{全实域上椭圆曲线的模性}\label{sec:5.4}
+
+由于 $\mathrm{HP}(K)$ 系在定理~\ref{thm:5.3} 的证明中所起的关键作用，很自然地要问，这样的结构是否出现在更一般的情形中。例如，我们想对定义在 $\mathbf{Q}$ 以外的数域上的椭圆曲线证明定理~\ref{thm:5.3} 的类似物。使这一纲领得到最好理解的一类数域，是\textit{全实域}的类。
+
+更精确地说，设 $F$ 为次数为 $n$ 的全实域，$E$ 为 $F$ 上导子为 $N$ 的椭圆曲线。为简单起见，设 $F$ 的窄类数为 $1$，于是特别地，导子现在可以看作 $\mathcal{O}_F$ 的一个全正元，而不只是一个理想。
+
+群 $\Gamma_0(N;\mathcal{O}_F)\subset\SL_2(\mathcal{O}_F)$ 定义为模 $N$ 上三角的矩阵群。$F$ 的 $n$ 个不同实嵌入 $v_1,\dots,v_n:F\longrightarrow\mathbf{R}$ 使我们能把 $\Gamma_0(N;\mathcal{O}_F)$ 看作 $\SL_2(\mathbf{R})^n$ 的子群。这个子群在乘积 $\mathcal{H}^n$ 上离散地作用，解析商 $\Gamma_0(N;\mathcal{O}_F)\backslash\mathcal{H}^n$ 表示了模曲线到这一情形的自然推广：
+\begin{enumerate}
+\item 这个商等同于一个 $n$ 维代数簇 $Y_0(N;\mathcal{O}_F)$ 的复点，该簇定义在 $F$ 上。这个簇可以通过添加有限个尖点来紧化，很像 $n=1$ 时经典模曲线的情形。所得射影簇的一个合适的解奇点化记作 $X_0(N;\mathcal{O}_F)$，称为 \textit{Hilbert 模簇}。Hilbert 模簇是高维 Shimura 簇的基本例子。
+\item 簇 $X_0(N;\mathcal{O}_F)$ 配备了自然的 Hecke 对应 $T_{\lambda}$，按 $\mathcal{O}_F$ 的素理想 $\lambda$ 编号。
+\item 这些对应在 $n$ 次 de Rham 上同调 $H^n_{\mathrm{dR}}(X_0(N;\mathcal{O}_F))$ 上诱导线性作用，Hecke 算子的特征值预期编码与 $F=\mathbf{Q}$ 情形同类型的算术信息。
+\end{enumerate}
+为了阐明最后一点并使之更精确，我们陈述 Shimura--Taniyama 猜想向 $F$ 上椭圆曲线的如下推广：
+
+\begin{conjecture}\label{conj:5.12}
+设 $E$ 为 $F$ 上导子为 $N$ 的椭圆曲线。则存在一个闭的（事实上，全纯的）微分形式 $\omega\in H^n_{\mathrm{dR}}(X_0(N;\mathcal{O}_F))$，满足
+\[
+T_{\lambda}(\omega)=a_{\lambda}(E)\omega,
+\]
+对 $\mathcal{O}_F$ 的所有素数 $\lambda\nmid N$ 成立。
+\end{conjecture}
+
+\begin{remark}\label{rem:5.13}
+在某些情形中，Wiles 证明 $\mathbf{Q}$ 上椭圆曲线模性的方法已经推广到全实域上椭圆曲线的情形，猜想~\ref{conj:5.12} 的许多情形可以成为无条件的。
+\end{remark}
+
+\subsection{Shimura 曲线}\label{sec:5.5}
+
+当 $n>1$ 时，猜想~\ref{conj:5.12} 所预言其存在的全纯微分形式 $\omega$ 不能直接用来产生模参数化的类似物。从这个意义上说，定理~\ref{thm:5.4} 没有直接的推广，而定理~\ref{thm:5.4} 在 $n=1$ 时 $\mathrm{HP}(K)$ 的构造中起了如此关键的作用。
+
+为了推广 Heegner 点的概念，有必要引入模曲线的另一种推广：与 $F$ 上某些四元数代数相联系的所谓 \textit{Shimura 曲线}。
+
+$F$ 上四元数代数 $B$ 称为\textit{殆全定的}，如果
+\[
+B\otimes_{v_1}\mathbf{R}\simeq M_2(\mathbf{R}),\qquad B\otimes_{v_j}\mathbf{R}\simeq\mathbb{H},\quad 2\le j\le n.
+\]
+我们可以给 $B$ 中任意序 $R$ 配一个离散子群
+\[
+\Gamma:=v_1(R^{\times})\subset\SL_2(\mathbf{R}),
+\]
+它通过 M\"obius 变换在 $\mathcal{H}$ 上离散地作用。当 $F=\mathbf{Q}$ 且 $B=M_2(\mathbf{Q})$ 为分裂四元数代数时，人们恢复了模曲线 $X_0(N)$ 的解析描述。否则，解析商 $\Gamma\backslash\mathcal{H}$ 是一个\textit{紧} Riemann 曲面，可以等同于一个代数曲线 $X$ 的复点，$X$ 在 $F$ 上具有典范模型。曲线 $X$ 可以（沿用 Shimura 的构造）与一个模问题的解联系起来，并且也配备了一批 CM 点的供给 $\mathrm{CM}(K)\subset X(K^{\mathrm{ab}})$，这次与 $F$ 的任意二次全虚扩张 $K$ 相联系。
+
+若存在一条 $F$ 上定义的非常值映射，推广定理~\ref{thm:5.4}，
+\[
+\varphi:\Div^0(X)\longrightarrow E,
+\]
+则 $F$ 上椭圆曲线 $E$ 称为\textit{算术可一致化的}。Jacquet--Langlands 理论给出了应当算术可一致化的椭圆曲线类的精确（部分猜想的）理解：
+
+\begin{theorem}\label{thm:5.14}
+设 $E$ 为 $F$ 上椭圆曲线，且不同源于它的任一 Galois 共轭。则 $E$ 是算术可一致化的，当且仅当
+\begin{enumerate}
+\item $E$ 在猜想~\ref{conj:5.12} 的意义下是模的；
+\item $E$ 在 $F$ 的一个素点处有潜在半稳定约化，或可以定义在奇数次的域 $F$ 上。
+\end{enumerate}
+\end{theorem}
+
+点集 $\mathrm{HP}(K):=\varphi(\Div^0(\mathrm{CM}(K)))\subset E(K^{\mathrm{ab}})$，对合适的全复二次扩张 $K/F$ 而言，可以用来对全实域上的椭圆曲线得到类似于定理~\ref{thm:5.3} 的结果。见~\cite{Zha01b}，其中得到了这一方向的一般结果。
+
+本卷中的文章~\cite{Voi} 与~\cite{Greb} 从计算的角度更详细地描述了 Shimura 曲线与相联系的参数化。文章~\cite{Voi} 讨论了低次 Shimura 曲线的显式方程，\cite{Greb} 解释了如何通过相联系的模形式的 $p$-进积分来着手数值计算 Heegner 点系 $\mathrm{HP}(K)$，利用了 Cherednik 与 Drinfeld 关于这些曲线的 $p$-进一致化的理论。
+
+\subsection{Stark--Heegner 点}\label{sec:5.6}
+
+由 Shimura 曲线参数化产生的 Heegner 点并没有完全驱散围绕 Birch--Swinnerton-Dyer 猜想的神秘（对全实域上的模椭圆曲线而言），因为（即使假定模性猜想~\ref{conj:5.12}）仍然存在 $F$ 上非算术可一致化的椭圆曲线。
+
+这类椭圆曲线最简单的例子，是在偶数次全实域 $F$ 上处处好约化、且不同源于它的任一 Galois 共轭的椭圆曲线。（更一般地，人们也可以考虑这类曲线的任意二次扭。）对这些椭圆曲线，目前关于 Birch--Swinnerton-Dyer 猜想的证据很少，特别地，当 $\ord_{s=1}L(E/F,s)=1$ 时，定理~\ref{thm:5.3} 的类似物仍未获证明。（在 $L(E/F,1)\ne0$ 的情形，见 Matteo Longo 的工作~\cite{Lon06}。）
+
+Stark--Heegner 点的概念表示了试图补救这一局面（尽管是猜想性的），它利用猜想~\ref{conj:5.12} 所预言其存在的全纯微分 $n$-形式 $\omega$，而不是诉诸 Shimura 曲线参数化。注意到全纯形式 $\omega$ 可以写成
+\[
+\omega=f(\tau_1,\dots,\tau_n)d\tau_1\cdots d\tau_n,
+\]
+其中 $f$ 是 $\Gamma_0(N)$ 上平行权 $2$ 的（全纯）Hilbert 模形式，对所有矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma_0(N)$ 满足
+\[
+f\left(\frac{a_1\tau_1+b_1}{c_1\tau_1+d_1},\dots,\frac{a_n\tau_n+b_n}{c_n\tau_n+d_n}\right)=(c_1\tau_1+d_1)^2\cdots(c_n\tau_n+d_n)^2f(\tau_1,\dots,\tau_n).
+\]
+
+我们让任意单位 $\epsilon\in\mathcal{O}_F^{\times}$ 按以下规则作用在 $\mathcal{H}^n$ 上：
+\[
+\epsilon\star\tau_j=
+\begin{cases}
+\epsilon_j\tau_j & \text{若}\ \epsilon_j>0;\\
+\epsilon_j\bar\tau_j & \text{若}\ \epsilon_j<0.
+\end{cases}
+\]
+对任意基数为 $m$ 的子集 $S\subset\{2,\dots,n\}$，我们可以如下定义一个 $(n-m,m)$ 型的闭微分 $n$-形式：选取 $\mathcal{O}_F^{\times}$ 的一个单位 $\epsilon$，它在 $S$ 的位处为负，在其他嵌入处为正，并令
+\[
+\omega_S=f(\epsilon\star\tau_1,\dots,\epsilon\star\tau_n)d(\epsilon\star\tau_1)\cdots d(\epsilon\star\tau_n).
+\]
+最后我们置
+\[
+\omega_E:=\sum_{S\subset\{2,\dots,n\}}\omega_S.
+\]
+以下猜想属于 Oda~\cite{Oda82}。
+
+\begin{conjecture}\label{conj:5.15}
+周期集
+\[
+\Lambda_f:=\left\{\int_C\omega_E\quad\text{其中}\ C\in H_n(X_0(N,F)(\mathbf{C}),\mathbf{Z})\right\}\subset\mathbf{C}
+\]
+是一个格，与 $E_1:=v_1(E)$ 的周期格可公度。
+\end{conjecture}
+
+猜想~\ref{conj:5.15} 可以用来定义式~\eqref{eq:23} 的模参数化的推广。这个映射定义在 $X_0(N;\mathcal{O}_F)(\mathbf{C})$ 上同调平凡的 $(n-1)$-闭链上，规则为
+\begin{equation}\label{eq:28}
+\varphi(\Delta):=\int_C\omega_E\pmod{\Lambda_f},\quad\text{其中}\ \partial C=\Delta.
+\end{equation}
+式~\eqref{eq:23} 的这一推广的有趣之处在于，有可能定义一批指定的拓扑 $(n-1)$-闭链，$\varphi$ 在其上猜想取代数值。
+
+这些闭链在 $n=1$ 的情形中起着与零次 Heegner 除子相同的作用，是用 $F$ 的某些二次扩张 $K$ 来定义的。这样的二次扩张称为\textit{殆全实的}，如果
+\[
+K\otimes_{v_1}\mathbf{R}\simeq\mathbf{C},\qquad K\otimes_{v_j}\mathbf{R}\simeq\mathbf{R}\oplus\mathbf{R}\quad\text{对}\ 2\le j\le n.
+\]
+设 $\iota:K\longrightarrow M_2(F)$ 为一个 $F$-代数嵌入，记 $K_1^{\times}$ 为范到 $F$ 等于 $1$ 的元素群。环面 $v_1(\iota(K_1^{\times}))$ 在 $\mathcal{H}$ 上作用，有唯一不动点 $\tau_1$，而 $\iota(K_1^{\times})$ 在区域 $\{\tau_1\}\times\mathcal{H}^{n-1}$ 上无不动点地作用。在此区域中任意一点在 $\iota((K\otimes_F\mathbf{R})_1^{\times})$ 作用下的轨道，是一个实 $(n-1)$ 维流形 $Z_{\iota}\subset\{\tau_1\}\times\mathcal{H}^{n-1}$，同胚于 $\mathbf{R}^{n-1}$。群 $G_{\iota}:=\iota(K^{\times})\cap\Gamma_0(N,\mathcal{O}_F)$ 是秩为 $n-1$ 的阿贝尔群，对应于 $K/F$ 的相对单位群的一个有限指数子群。考虑 $G_{\iota}$ 在 $Z_{\iota}$ 上作用的一个基本区域。这样一个区域在 Hilbert 模簇 $X_0(N;\mathcal{O}_F)$ 中的像是闭 $(n-1)$-闭链 $\Delta_{\iota}$，它拓扑同胚于一个实 $(n-1)$ 维环面。
+
+\begin{conjecture}\label{conj:5.16}
+设 $\Delta_{\iota}$ 是同调平凡的。则点 $\varphi(\Delta_{\iota})\in E_1(\mathbf{C})$ 是代数点，事实上是 $E(K^{\mathrm{ab}})$ 中一点在任意嵌入 $K^{\mathrm{ab}}\longrightarrow\mathbf{C}$ 下的像，该嵌入延拓 $v_1:F\longrightarrow\mathbf{R}$。
+\end{conjecture}
+
+\begin{remark}\label{rem:5.17}
+猜想~\ref{conj:5.16} 在~\cite{DL03} 中给出的原始表述是用群上同调的语言表述的。猜想~\ref{conj:5.16} 中所用的 $\varphi(\Delta_{\iota})$ 的定义，提示了 $\varphi$ 与高阶 Abel--Jacobi 映射之间的类比，它只是后来才在~\cite{CD08} 中表述的（在尖形式换成 Eisenstein 级数的背景下；这时元素 $\varphi(\Delta_{\iota})$ 可以与 Stark 单位联系起来）。猜想~\ref{conj:5.16} 与~\cite{DL03} 的主要猜想之间的等价性在~\cite{CD08} 中得到解释。
+\end{remark}
+
+猜想~\ref{conj:5.16} 可以表述得更精确，以一种对点 $\varphi(\Delta_{\iota})$ 的定义域作出预言的方式。预期点系
+\[
+\mathrm{HP}(K):=\{\varphi(\Delta_{\iota})\}_{\iota:K\to M_2(F)},
+\]
+当 $\iota$ 取遍所有可能的嵌入时，给出了 $E(K^{\mathrm{ab}})$ 中无穷多的代数点集，其性质类似于第~\ref{sec:5.2}~节中定义的 Heegner 点系。如果这样一个点系（的存在性与基本性质）能够确立——目前还差得很远！——它将导致对所有（模的）定义在全实域上的椭圆曲线证明定理~\ref{thm:5.3}，而不仅仅是那些算术可一致化的。
+
+关于猜想~\ref{conj:5.16} 的更多细节、更精确的表述与数值证据，见~\cite[第 8 章]{Dar04}，或~\cite{DL03}。关于猜想~\ref{conj:5.16} 与~\cite{DL03} 的猜想之间关系的解释，见~\cite{CD08}。
+
+定义在~\cite{DL03} 与~\cite{CD08} 中并加以研究的、附属于 Hilbert 模形式的 Stark--Heegner 点，可以看作一般 Stark--Heegner 点概念的\textit{基本原型}。下面是文献中迄今探索过的一些进一步变体：
+\begin{enumerate}
+\item 若 $E$ 是 $\mathbf{Q}$ 上导子为 $N=pM$、其中 $p\nmid M$ 的椭圆曲线，则式~\eqref{eq:28} 的映射 $\varphi$ 的一个 $p$-进类似物——用群上同调而不是奇异上同调来描述，沿用~\cite{DL03} 中的同一方法——在~\cite{Dar01} 中定义，办法是把 $E$ 看作由“mock Hilbert 曲面”
+\[
+\Gamma_0(M;\mathbf{Z}[1/p])\backslash(\mathcal{H}_p\times\mathcal{H})
+\]
+一致化，其中 $\mathcal{H}_p:=\mathbf{C}_p-\mathbf{Q}_p$ 是 $p$-进上半平面，$\Gamma_0(M;\mathbf{Z}[1/p])$ 是 $\SL_2(\mathbf{Z}[1/p])$ 中模 $M$ 上三角的矩阵群。所得映射 $\varphi$ 把 $E(\bar{\mathbf{Q}}_p)$ 中的点 $P_{\iota}$ 配给任意嵌入 $\iota:K\longrightarrow M_2(\mathbf{Q})$，其中 $K$ 是 $p$ 在其中惰性的实二次域。点系 $\{P_{\iota}\}\subset E(\bar{\mathbf{Q}}_p)$，当 $\iota$ 取遍 $K$ 到 $M_2(\mathbf{Q})$ 的所有嵌入时，预期给出 $E(K^{\mathrm{ab}})$ 中的一个点系，具有与附属于虚二次基域的 Heegner 点相同的性质。这一构造预期不会对基域 $\mathbf{Q}$ 上的 Birch--Swinnerton-Dyer 猜想给出新的情形——当 $\ord_{s=1}L(E,s)\le1$ 时，这一猜想由定理~\ref{thm:5.3} 完全已知。然而，它将对实二次域的某些阿贝尔扩张给出该猜想的新情形，更重要的是，它或许提示了实二次域类域的一个显式解析构造。关于附属于实二次域的 Stark--Heegner 点的更多细节，见~\cite{Dar01} 或~\cite[第 9 章]{Dar04}。文章~\cite{DP06} 描述了计算点 $\varphi(\Delta_{\iota})$ 的有效算法，并用它们收集关于~\cite{Dar01} 的猜想的数值证据，而~\cite{BD} 提供了一些理论证据。
+\item 文章~\cite{Tri06} 表述并数值检验了一个 Stark--Heegner 构造，它导致定义在二次虚基域上的椭圆曲线上的猜想点系。\cite{Tri06} 的构造细节在本文集 Matt Greenberg 的文章~\cite{Grea} 中加以解释。我们注意到，不存在一例真正定义在这样一个域上的椭圆曲线 $E$（即不同源于它的 Galois 共轭），使定理~\ref{thm:5.3}（甚至只是 Shafarevich--Tate 猜想）已经获证。
+\end{enumerate}
+
+\begin{translatornote}
+变体 (1) 中原书作“following the same approach and in [DL03]”，疑为“as in [DL03]”之误；译文已按“沿用 [DL03] 中的同一方法”译出。
+\end{translatornote}
+
+\section*{参考文献}
+
+\begin{thebibliography}{99}
+
+\bibitem[BCDT01]{BCDT01}
+C. Breuil, B. Conrad, F. Diamond, and R. Taylor, \textit{On the modularity of elliptic curves over $\mathbf{Q}$: wild $3$-adic exercises}, J. Amer. Math. Soc. \textbf{14} (2001), no.~4, 843--939 (electronic). MR 1839918 (2002d:11058)
+
+\bibitem[BD]{BD}
+M. Bertolini and H. Darmon, \textit{The rationality of Stark-Heegner points over genus fields of real quadratic fields}, Ann. of Math. (2)，即将发表。
+
+\bibitem[CD08]{CD08}
+P. Charollois and H. Darmon, \textit{Arguments des unit\'es de Stark et p\'eriodes de s\'eries d'Eisenstein}, Algebra Number Theory \textbf{2} (2008), no.~6, 655--688. MR 2448667
+
+\bibitem[Chaa]{Chaa}
+H. Chapdelaine, \textit{Non-abelian descent and the generalized Fermat equation}，见本卷。
+
+\bibitem[Chab]{Chab}
+P. Charollois, \textit{Generalized Fermat equations (d'apr\`es Halberstadt-Kraus)}，见本卷。
+
+\bibitem[CHT]{CHT}
+L. Clozel, M. Harris, and R. Taylor, \textit{Automorphy for some $\ell$-adic lifts of automorphic mod $\ell$ representations}，即将发表。
+
+\bibitem[Cre]{Cre}
+J. Cremona，私人通信。
+
+\bibitem[CS86]{CS86}
+G. Cornell and J. H. Silverman (eds.), \textit{Arithmetic geometry}, Springer-Verlag, New York, 1986，1984 年 7 月 30 日至 8 月 10 日在康涅狄格大学 Storrs 分校举行的会议的论文集。MR 861969 (89b:14029)
+
+\bibitem[Dar01]{Dar01}
+H. Darmon, \textit{Integration on $\mathcal{H}_p\times\mathcal{H}$ and arithmetic applications}, Ann. of Math. (2) \textbf{154} (2001), no.~3, 589--639. MR 1884617 (2003j:11067)
+
+\bibitem[Dar04]{Dar04}
+H. Darmon, \textit{Rational points on modular elliptic curves}, CBMS Regional Conference Series in Mathematics, vol.~101，由 Conference Board of the Mathematical Sciences 出版，Washington, DC，2004 年。MR 2020572 (2004k:11103)
+
+\bibitem[DDT94]{DDT94}
+H. Darmon, F. Diamond, and R. Taylor, \textit{Fermat's last theorem}, Current developments in mathematics, 1995 (Cambridge, MA), Int. Press, Cambridge, MA, 1994，转载于 \textit{Elliptic curves, modular forms \& Fermat's last theorem} (Hong Kong, 1993)，第 2--140 页，International Press, Cambridge, MA, 1997，第 1--157 页。MR 1474977 (99d:11067a)
+
+\bibitem[Del85]{Del85}
+P. Deligne, \textit{Preuve des conjectures de Tate et de Shafarevitch (d'apr\`es G. Faltings)}, Ast\'erisque (1985), no.~121-122, 25--41, Seminaire Bourbaki, Vol. 1983/84. MR 768952 (87c:11026)
+
+\bibitem[DL03]{DL03}
+H. Darmon and A. Logan, \textit{Periods of Hilbert modular forms and rational points on elliptic curves}, Int. Math. Res. Not. (2003), no.~40, 2153--2180. MR 1997296 (2005f:11110)
+
+\bibitem[DP06]{DP06}
+H. Darmon and R. Pollack, \textit{Efficient calculation of Stark-Heegner points via overconvergent modular symbols}, Israel J. Math. \textbf{153} (2006), 319--354. MR 2254648 (2007k:11077)
+
+\bibitem[DV]{DV}
+S. Dasgupta and J. Voight, \textit{Heegner points and Sylvester's conjecture}，见本卷。
+
+\bibitem[Elk91]{Elk91}
+N. D. Elkies, \textit{ABC implies Mordell}, Internat. Math. Res. Notices (1991), no.~7, 99--109. MR 1141316 (93d:11064)
+
+\bibitem[Fon85]{Fon85}
+J.-M. Fontaine, \textit{Il n'y a pas de vari\'et\'e ab\'elienne sur $\mathbf{Z}$}, Invent. Math. \textbf{81} (1985), no.~3, 515--538. MR 807070 (87g:11073)
+
+\bibitem[FWG+92]{FWG92}
+G. Faltings, G. W\"ustholz, F. Grunewald, N. Schappacher, and U. Stuhler, \textit{Rational points}，第 3 版，Aspects of Mathematics, E6, Friedr. Vieweg \& Sohn, Braunschweig, 1992，1983/1984 年在马克斯·普朗克数学研究所（Bonn/Wuppertal）举办的研讨会论文，附 W\"ustholz 的附录。MR 1175627 (93k:11060)
+
+\bibitem[Grea]{Grea}
+M. Greenberg, \textit{The arithmetic of elliptic curves over imaginary quadratic fields and Stark-Heegner points}，见本卷。
+
+\bibitem[Greb]{Greb}
+M. Greenberg, \textit{Computing Heegner points arising from Shimura curve parametrizations}，见本卷。
+
+\bibitem[Gro91]{Gro91}
+B. H. Gross, \textit{Kolyvagin's work on modular elliptic curves, $L$-functions and arithmetic} (Durham, 1989), London Math. Soc. Lecture Note Ser., vol.~153, Cambridge Univ. Press, Cambridge, 1991，第 235--256 页。MR 1110395 (93c:11039)
+
+\bibitem[GZ86]{GZ86}
+B. H. Gross and D. B. Zagier, \textit{Heegner points and derivatives of $L$-series}, Invent. Math. \textbf{84} (1986), no.~2, 225--320. MR 833192 (87j:11057)
+
+\bibitem[How]{How}
+B. Howard, \textit{Twisted Gross-Zagier theorems}, Canad. J. Math.，即将发表。
+
+\bibitem[How07]{How07}
+B. Howard, \textit{Central derivatives of $L$-functions in Hida families}, Math. Ann. \textbf{339} (2007), no.~4, 803--818. MR 2341902
+
+\bibitem[HSBT]{HSBT}
+M. Harris, N. I. Shepherd-Barron, and R. Taylor, \textit{A family of Calabi-Yau varieties and potential automorphy}，预印本。
+
+\bibitem[Hur08]{Hur08}
+A. Hurwitz, \textit{\"Uber die diophantische Gleichung $x^3y+y^3z+z^3x=0$}, Math. Ann. \textbf{65} (1908), no.~3, 428--430. MR 1511476
+
+\bibitem[Kam92]{Kam92}
+S. Kamienny, \textit{Torsion points on elliptic curves and $q$-coefficients of modular forms}, Invent. Math. \textbf{109} (1992), no.~2, 221--229. MR 1172689 (93h:11054)
+
+\bibitem[Kis]{Kis}
+M. Kisin, \textit{Modularity of $2$-adic Barsotti-Tate representations}，预印本，即将发表。
+
+\bibitem[KW]{KW}
+C. Khare and J.-P. Wintenberger, \textit{Serre's modularity conjecture (I)}，预印本，即将发表。
+
+\bibitem[Lon06]{Lon06}
+M. Longo, \textit{On the Birch and Swinnerton-Dyer conjecture for modular elliptic curves over totally real fields}, Ann. Inst. Fourier (Grenoble) \textbf{56} (2006), no.~3, 689--733. MR 2244227 (2008f:11071)
+
+\bibitem[Maz77]{Maz77}
+B. Mazur, \textit{Modular curves and the Eisenstein ideal}, Inst. Hautes \'Etudes Sci. Publ. Math. (1977), no.~47, 33--186 (1978). MR 488287 (80c:14015)
+
+\bibitem[Maz78]{Maz78}
+B. Mazur, \textit{Rational isogenies of prime degree (with an appendix by D. Goldfeld)}, Invent. Math. \textbf{44} (1978), no.~2, 129--162. MR 482230 (80h:14022)
+
+\bibitem[Maz86]{Maz86}
+B. Mazur, \textit{Arithmetic on curves}, Bull. Amer. Math. Soc. (N.S.) \textbf{14} (1986), no.~2, 207--259. MR 828821 (88e:11050)
+
+\bibitem[Mer96]{Mer96}
+L. Merel, \textit{Bornes pour la torsion des courbes elliptiques sur les corps de nombres}, Invent. Math. \textbf{124} (1996), no.~1--3, 437--449. MR 1369424 (96i:11057)
+
+\bibitem[MM97]{MM97}
+M. R. Murty and V. K. Murty, \textit{Non-vanishing of $L$-functions and applications}, Progress in Mathematics, vol.~157, Birkh\"auser Verlag, Basel, 1997. MR 1482805 (98h:11106)
+
+\bibitem[Oda82]{Oda82}
+T. Oda, \textit{Periods of Hilbert modular surfaces}, Progress in Mathematics, vol.~19, Birkh\"auser Boston, Mass., 1982. MR 670069 (83k:10057)
+
+\bibitem[Par68]{Par68}
+A. N. Parshin, \textit{Algebraic curves over function fields. I}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{32} (1968), 1191--1219，英译见 Math. USSR Izv. 2 (1968)。MR 0257086 (41 \#1740)
+
+\bibitem[Reb]{Reb}
+M. Rebolledo, \textit{Merel's theorem on the boundedness of the torsion of elliptic curves}，见本卷。
+
+\bibitem[Saf63]{Saf63}
+I. R. \v{S}afarevi\v{c}, \textit{Algebraic number fields}, Proc. Internat. Congr. Mathematicians (Stockholm, 1962), Inst. Mittag-Leffler, Djursholm, 1963，英译见 AMS Transl. (2) 31 (1963)，第 163--176 页。MR 0202709 (34 \#2569)
+
+\bibitem[Ser72]{Ser72}
+J.-P. Serre, \textit{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent. Math. \textbf{15} (1972), no.~4, 259--331. MR 0387283 (52 \#8126)
+
+\bibitem[Ser87]{Ser87}
+J.-P. Serre, \textit{Sur les repr\'esentations modulaires de degr\'e 2 de $\mathrm{Gal}(\bar{\mathbf{Q}}/\mathbf{Q})$}, Duke Math. J. \textbf{54} (1987), no.~1, 179--230. MR 885783 (88g:11022)
+
+\bibitem[Szp85]{Szp85}
+L. Szpiro, \textit{La conjecture de Mordell (d'apr\`es G. Faltings)}, Ast\'erisque (1985), no.~121-122, 83--103, Seminaire Bourbaki, Vol. 1983/84. MR 768955 (87c:11033)
+
+\bibitem[Tay]{Tay}
+R. Taylor, \textit{Automorphy for some $\ell$-adic lifts of automorphic mod $\ell$ representations. II}，预印本。
+
+\bibitem[Tay03]{Tay03}
+R. Taylor, \textit{On icosahedral Artin representations. II}, Amer. J. Math. \textbf{125} (2003), no.~3, 549--566. MR 1981033 (2004e:11057)
+
+\bibitem[Tri06]{Tri06}
+M. Trifkovi\'c, \textit{Stark-Heegner points on elliptic curves defined over imaginary quadratic fields}, Duke Math. J. \textbf{135} (2006), no.~3, 415--453. MR 2272972 (2008d:11064)
+
+\bibitem[TW95]{TW95}
+R. Taylor and A. Wiles, \textit{Ring-theoretic properties of certain Hecke algebras}, Ann. of Math. (2) \textbf{141} (1995), no.~3, 553--572. MR 1333036 (96d:11072)
+
+\bibitem[Voi]{Voi}
+J. Voight, \textit{Shimura curve computations}，见本卷。
+
+\bibitem[Wei48]{Wei48}
+A. Weil, \textit{Vari\'et\'es ab\'eliennes et courbes alg\'ebriques}, Actualit\'es Sci. Ind., no.~1064 = Publ. Inst. Math. Univ. Strasbourg 8 (1946), Hermann \& Cie., Paris, 1948. MR 0029522 (10,621d)
+
+\bibitem[Wil95]{Wil95}
+A. Wiles, \textit{Modular elliptic curves and Fermat's last theorem}, Ann. of Math. (2) \textbf{141} (1995), no.~3, 443--551. MR 1333035 (96d:11071)
+
+\bibitem[Zha01a]{Zha01a}
+S.-W. Zhang, \textit{Gross-Zagier formula for $\mathrm{GL}_2$}, Asian J. Math. \textbf{5} (2001), no.~2, 183--290. MR 1868935 (2003k:11101)
+
+\bibitem[Zha01b]{Zha01b}
+S.-W. Zhang, \textit{Heights of Heegner points on Shimura curves}, Ann. of Math. (2) \textbf{153} (2001), no.~1, 27--147. MR 1826411 (2002g:11081)
+
+\bibitem[ZP89]{ZP89}
+Y. G. Zarkhin and A. N. Parshin, \textit{Finiteness problems in diophantine geometry}, Eight Papers Translated from the Russian, Amer. Math. Soc. Transl. (2), vol.~143, 1989，摘自 Serge Lang《\textit{Fundamentals of Diophantine Geometry}》俄译本的附录，``Mir''，Moscow，1986，第 369--438 页，本文第 35--102 页。
+
+\end{thebibliography}
+
+\begin{center}\small
+McGill University, The Department of Mathematics and Statistics, 805 Sherbrooke Street West, Montreal QC H3A 2K6, Canada\\
+\textit{E-mail address:} \texttt{darmon@math.mcgill.ca}
+\end{center}
+
+%% 完成：PDF pp49--61；公式 6 个（编号 (23)--(28)）；图 0 张；译注 2 则；新增术语：有效算法、Shafarevich--Tate 群、Hasse--Weil $L$-级数、模参数化、规范化特征形式、Eichler--Shimura 构造、同源猜想、周期格、Weierstrass 一致化、复乘、极大阿贝尔扩张、类数、Hilbert 类域、环类域、Petersson 内积、N\'eron--Tate 典范高度、$p$-Selmer 群、范相容系、二次扭、全实域、窄类数、Hecke 对应、尖点、解奇点化、de Rham 上同调、四元数代数、殆全定、M\"obius 变换、算术可一致化、潜在半稳定约化、Jacquet--Langlands 理论、Hilbert 模形式、平行权、可公度、同调平凡、Abel--Jacobi 映射、Eisenstein 级数、Stark 单位、$p$-进上半平面、$p$-进一致化、超收敛模符号、mock Hilbert 曲面、亏格域、基本区域、相对单位、Heegner 假设
+%% 参考文献 52 条；计数器终值：section=5，equation=28
+%% 跨 part 引用（已改指 p01a/p01b 的描述式标签；逐个核对当前版 p01b 的环境顺序与 .aux，编号与原书一致）：thm:2.1→thm:faltings；thm:2.18→thm:isogeny-conjecture；conj:3.9→conj:bsd；conj:3.18→conj:modp-tate；thm:3.1→thm:mazur；thm:3.11→thm:bsd-finiteness；thm:4.6→thm:shimura-taniyama；sec:3.1→sec:modular-curves-def。引言定理 7 已解决（总协调 2026-11-28）：即 p01a 的 thm:finite-generation（引言定理 5–8 拨号打印为 5、7、8），正文第 36 行已改为 \ref{thm:finite-generation}，ch01 拼装重编 0 未定义引用。
+%% 注意：p01a 第 2 节编号比原书少 1（原书引理 2.16、推论 2.17、定理 2.18 同源猜想、定理 2.19 Tate 猜想；p01a 为 2.15/2.16/2.17/2.18，疑似漏了定理 2.13），故 \ref{thm:isogeny-conjecture} 在现有拼装中显示为 2.17；p01a 补回漏掉的环境后自动变为 2.18。
+%% 本 part 内标签：thm:5.3, thm:5.4, def:5.5, hyp:5.6, thm:5.7, rem:5.8, prop:5.9, thm:5.10, rem:5.11, conj:5.12, rem:5.13, thm:5.14, conj:5.15, conj:5.16, rem:5.17, que:5.1, que:5.2, rem:4.8；公式 eq:23--eq:28；节 sec:5, sec:elliptic-curves, sec:5.1--sec:5.6。参考文献 52 条覆盖全章三个 part 的全部引用键（含 p01a 的 FWG92）。
+
+%% 修理工 2026-11-28（审校修复）：删 hypothesis 环境定义（已移 main.tex）；末尾关于 §2 编号的注释经核实是错的，未按其改编号。

@@ -1,0 +1,197 @@
+% 算术几何 (中文翻译版) — ElegantBook 排版
+% 模板: ElegantBook (blue) + usesamecnt (定理/定义/引理/注/例/习题统一编号, 与原书一致)
+% 原书: Arithmetic Geometry, Clay Mathematics Proceedings Volume 8, 2009
+% 编者: Henri Darmon, David Alexandre Ellwood, Brendan Hassett, Yuri Tschinkel
+\documentclass[lang=cn, color=blue, 11pt, a4paper, usesamecnt, section]{elegantbook}
+
+\usepackage{mathtools}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{float}
+\graphicspath{{figs/}}
+
+% CJK 字体: 原稿用 Linux 字体族 (Noto Serif CJK SC + AR PL KaitiM GB)。
+% 本机 (Windows) 无这两族, 改用系统自带的 Noto Serif SC / KaiTi; 粗体由 fontspec 合成。
+% 在装有原字体的机器 (Linux/Mac) 上编译时, 把 \agwinfontstrue 改为 \agwinfontsfalse。
+\newif\ifagwinfonts
+\agwinfontstrue
+\ifagwinfonts
+  \setCJKmainfont{Noto Serif SC}[ItalicFont=KaiTi]
+  \setCJKsansfont{Noto Sans SC}
+  \setCJKfamilyfont{zhkai}{KaiTi}
+\else
+  \setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={AR PL KaitiM GB}]
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKfamilyfont{zhkai}{AR PL KaitiM GB}
+\fi
+
+% ElegantBook 自带 theorem/definition/lemma/proposition/corollary;
+% 以下环境在原书中有编号引用, 补成同计数器的彩色定理框
+% (remark/example/exercise 需先取消模板自带的无编号版本)
+\let\remark\relax \let\endremark\relax
+\let\example\relax \let\endexample\relax
+\let\exercise\relax \let\endexercise\relax
+\elegantnewtheorem{remark}{注}{thmstyle}{rem}
+\elegantnewtheorem{example}{例}{defstyle}{ex}
+\elegantnewtheorem{exercise}{习题}{defstyle}{exe}
+\elegantnewtheorem{conjecture}{猜想}{thmstyle}{con}
+\elegantnewtheorem{notation}{记号}{defstyle}{not}
+\elegantnewtheorem{thmdef}{定理与定义}{thmstyle}{thd}
+\elegantnewtheorem{hypothesis}{假设}{thmstyle}{hyp}
+\elegantnewtheorem{question}{问题}{thmstyle}{que}
+% （hypothesis/question 原在 p01b/p01c 各自定义，现移至此处统一定义，避免拼装重复定义报错。）
+
+% 公式编号默认：每篇文章内连续阿拉伯数字 (1), (2), ...（Darmon 等 9 章原书如此）；
+% 按节编号的 6 章（ch07, ch08, ch09, ch10, ch13, ch19）在该章第一个 part 开头自行加：
+%   \counterwithin{equation}{section}
+%   \renewcommand{\theequation}{\thesection.\arabic{equation}}
+% 其后接 plain 章时，第一个 part 开头加：
+%   \counterwithout{equation}{section}
+%   \renewcommand{\theequation}{\arabic{equation}}
+
+% 各篇文章节号自成体系（第 1、2、3 节），定理号按节编（如定理 1.1）；
+% book 类默认 \thesection 带章号前缀，故全书统一改为阿拉伯数字节号。
+\renewcommand{\thesection}{\arabic{section}}
+
+% 模板定理类环境共享同一计数器，但个别章节（如 ch02）原书各类环境
+% （定理/定义/引理/命题/注记）各自按节独立编号（定理 1.1、定义 1.1、
+% 引理 1.1 并存）；此类章节在每个定理类环境前用 \setthmnum{n-1} 把
+% 计数器拨到所需编号再开环境，以复现原书编号。\setthmnum 只在此定义，
+% 各 part 文件里不要再定义（重复定义会在拼装时报错）。
+\newcommand{\setthmnum}[1]{\setcounter{ELEGANT@samecnt}{#1}}
+\renewcommand{\theequation}{\arabic{equation}}
+
+% 数学算子
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\dive}{div}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\scal}{scal}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\dvol}{dvol}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Sha}{Sha}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+% \ker, \dim, \deg, \gcd 已由 amsmath 定义，勿重复声明
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\Alb}{Alb}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\codim}{codim}
+% \dim, \deg, \gcd 已由 amsmath 定义，勿重复声明
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\height}{ht}
+
+% elegantbook 的 proof 环境没有 \qedhere (amsthm 才有); 正文多处在 align* 末尾用它
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qedhere}{\ifmmode\tag*{\qedsymbol}\else\hfill\qedsymbol\fi}
+
+% 模板强制加载 biblatex, 但本书沿用传统 thebibliography;
+% 把 \cite 恢复为经典行为: 读.aux 里的 \bibcite 数字编号 + 可选页注
+\makeatletter
+\DeclareRobustCommand{\cite}[2][]{%
+\@ifundefined{b@#2}{[?]}{%
+\ifx\relax#1\relax[\csname b@#2\endcsname]\else[\csname b@#2\endcsname,\ #1]\fi}}
+\makeatother
+
+% 允许第三遍断行时多拉伸, 减少行内公式溢出到页边的 overfull
+\setlength{\emergencystretch}{3em}
+
+% elegantbook 的 proof 不带可选标题; 正文多处用 \begin{proof}[标题],
+% 恢复 amsthm 行为 (标题替代默认的“证明”二字)
+\let\proof\relax \let\endproof\relax
+\newenvironment{proof}[1][\proofname]{%
+\par\noindent\textbf{\color{second}#1\;}\color{black!90}\cfs}{\par}
+
+% 译注环境 (绿色小字块, 译者注)
+\newenvironment{translatornote}{%
+\par\small\color{green!50!black}\noindent}{\par}
+
+% 参考文献标题用中文“参考文献”（勿另加 \section*{参考文献}）
+\AtBeginDocument{\renewcommand{\bibname}{参考文献}}
+
+% 封面信息
+\title{算术几何}
+\subtitle{Arithmetic Geometry}
+\author{Henri Darmon, David A. Ellwood, Brendan Hassett, Yuri Tschinkel 编}
+\institute{Clay Mathematics Institute Summer School, July 17--Aug. 11, 2006, G\"ottingen}
+\date{Clay Mathematics Proceedings, Volume 8, 2009}
+\bioinfo{附注}{原书由美国数学会与克雷数学研究所出版。中文译本仅供学习参考。}
+\cover{cover.jpg}
+
+\begin{document}
+
+\maketitle
+
+% 前言部分: 译者说明 + 目录 + 引言 + 关于封面
+\frontmatter
+\include{chapters/translator_note}
+\tableofcontents
+\include{chapters/introduction}
+\include{chapters/about_cover}
+
+% 正文
+\mainmatter
+
+\part{曲线}
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+\include{chapters/ch06}
+\include{chapters/ch07}
+\include{chapters/ch08}
+\include{chapters/ch09}
+
+\part{曲面}
+\include{chapters/ch10}
+\include{chapters/ch11}
+\include{chapters/ch12}
+
+\part{高维簇}
+\include{chapters/ch13}
+\include{chapters/ch14}
+\include{chapters/ch15}
+\include{chapters/ch16}
+\include{chapters/ch17}
+\include{chapters/ch18}
+\include{chapters/ch19}
+
+\end{document}
+
+%% 修理工 2026-11-28（审校修复）：hypothesis/question 环境定义由 p01b/p01c 移入导言区统一定义。
