@@ -31,16 +31,16 @@
 
 | 层 | 内容 | 现在 |
 |---|---|---|
-| L0 语料 | 142 部译注 / 51,009 段 / 417 万汉字 / 2,214 术语 | 已有 |
-| L1 陈述 | 页码锚定中文陈述 + 依赖 + formalizable 状态 | 43 张 Lean 卡 + 1,764 张资料卡 |
-| L2 形式化 | full / skeleton / gap 三轨 | 43 卡 = 21 certified（多为 shadow）+ 22 gap；8 个 `.lean`，全文件编译 exit=0 |
+| L0 语料 | 156 部译注 / 51,496 段 / 421 万汉字 / 2,400 术语 | 已有 |
+| L1 陈述 | 页码锚定中文陈述 + 依赖 + formalizable 状态 | 47 张 Lean 卡 + 1,990 张资料卡 |
+| L2 形式化 | full / skeleton / gap 三轨 | 47 卡 = 21 certified（多为 shadow）+ 26 gap；12 个 `.lean`，全文件编译 exit=0 |
 | L3 沙盒 | Docker + 编译/判分 API + 任务生成器 | **动工**：复现工程文件已进仓（`datasets/leanstmt/lean/`），Docker/CI 见 `docs/04_形式化立项_2026-11-27.md` |
 | L4 对局 | 复谱 / 补步 / 对译 / 出题 + 段位榜 | 设计阶段 |
 
 ## 现在有什么
 
-- `datasets/leanstmt/`：43 张卡（21 certified + 22 gap），8 个 Lean 文件，Lean 4.36.0 + mathlib d33c49ca（已钉死，`lakefile.lean` 在 `lean/` 下，一条命令可复现）。
-- `datasets/`：1,676 张资料卡（42 集），含 GLC 154 卡、nLab DAG 67 卡等。
+- `datasets/leanstmt/`：47 张卡（21 certified + 26 gap），12 个 Lean 文件，Lean 4.36.0 + mathlib d33c49ca（已钉死，`lakefile.lean` 在 `lean/` 下，一条命令可复现）。
+- `datasets/`：1,990 张资料卡（55 集），含 GLC 154 卡、nLab DAG 67 卡等。
 - `11_card_audit/`：100 张抽样审计（32 卡 / 104 处）、GLC 154 卡全量（25 卡 / 56 处）、每日 20 卡外部核验。
 - `kb/`：SQLite 2,938 卡 + FTS；`kb/DESIGN_claim_graph.md` 检索设计草案。
 - `shuyi/formal/`：Lean 工程（ShuyiFormal），含 lakefile / lean-toolchain / lake-manifest。
