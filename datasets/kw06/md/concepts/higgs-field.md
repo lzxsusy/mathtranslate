@@ -23,17 +23,11 @@
 
 ## 核心公式
 
-$$
-$\varphi=\varphi_z\,dz\in H^0(C,K_C\otimes\mathrm{ad}E)$$F-\varphi\wedge\varphi=0,\qquad D\varphi=D\star\varphi=0$$\nu_I=0\iff\bar\partial_A\varphi=0,\qquad \nu_J=0\iff F(A+\mathrm{i}\varphi)=0$
-$$
+$\varphi=\varphi_z\,dz\in H^0(C,K_C\otimes\mathrm{ad}E)$
 
-$$
 $F-\varphi\wedge\varphi=0,\qquad D\varphi=D\star\varphi=0$
-$$
 
-$$
 $\nu_I=0\iff\bar\partial_A\varphi=0,\qquad \nu_J=0\iff F(A+\mathrm{i}\varphi)=0$
-$$
 
 ## 定理与证明（或缺口）
 

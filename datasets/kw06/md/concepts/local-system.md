@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$\rho:\pi_1(C)\to G_{\mathbb C}$$X_pB\simeq B\otimes V_p,\qquad V_p\ \text{为平坦丛的纤维}$
-$$
+$\rho:\pi_1(C)\to G_{\mathbb C}$
 
-$$
 $X_pB\simeq B\otimes V_p,\qquad V_p\ \text{为平坦丛的纤维}$
-$$
 
 ## 定理与证明（或缺口）
 

@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$$Q^2=0,\qquad T_{\mu\nu}=\{Q,b_{\mu\nu}\}$$$$\delta_{\text{度规}}I=\{Q,\cdots\}\ \Longrightarrow\ Z\ \text{与度规无关}$$
-$$
+$$Q^2=0,\qquad T_{\mu\nu}=\{Q,b_{\mu\nu}\}$$
 
-$$
 $$\delta_{\text{度规}}I=\{Q,\cdots\}\ \Longrightarrow\ Z\ \text{与度规无关}$$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -48,7 +44,7 @@ $$
 
 沿曲面 $C$ 移动算符插入点（一种度规改变）使作用量改变 BRST-平凡项 $\{Q,\cdot\}$，故 $Q$-上同调类不变，并在 $C$ 上给出平坦联络。
 
-> 证明状态：**gap**。原文 p.97 在讨论 7-单值性时断言『this changes the underlying action by a BRST-trivial term {Q, ·}』，p.171 在 OPE 处重申，均未给证明。
+> 证明状态：**gap**。原文 p.97 在讨论 $V_p$ 沿 $C$ 移动时的单值性时断言『this changes the underlying action by a BRST-trivial term {Q, ·}』，p.171 在 OPE 处重申，均未给证明。
 
 出处：`B p.97`
 

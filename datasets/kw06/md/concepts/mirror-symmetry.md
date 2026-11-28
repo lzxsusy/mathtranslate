@@ -18,18 +18,14 @@
 
 1. 它是 §5 的主结论，把四维 S-对偶在二维的残余变成几何对偶：$A\leftrightarrow B$。
 2. SYZ 图像把它几何化：Hitchin 纤维化的一般纤维是复环面，$S$ 给出 $\Xi:\mathcal B\to{}^L\mathcal B$ 与纤维上的对偶环面互换。
-3. Table 2 给出六种膜类型的互换表，是 §9–§11 里逐项对照的依据。
-4. 对单边（simply-laced）单 Lie 型，$n_g=1$ 且 $\Xi$ 为恒等（Witten 2015 中相应表述差一个与规范耦合常数有关的 Higgs 场重标度，见其脚注 13），镜像对的差异藏在纤维的复结构里。
+3. Table 2 给出六种模型（$I,J,K$ 三种复结构 × A/B 两种模型）在 S-对偶下的互换表，是 §9–§11 里逐项对照的依据。
+4. 对单边（simply-laced）单 Lie 型，$n_g=1$ 且 $\Xi$ 为恒等（p.76），镜像对的差异藏在纤维的复结构里。
 
 ## 核心公式
 
-$$
-$B_J(M_H(G,C))\ \cong\ A_K(M_H({}^LG,C))$$\Psi\ \mapsto\ -\frac{1}{n_g\Psi},\qquad \Psi=\infty\ \leftrightarrow\ \Psi=0$
-$$
+$B_J(M_H(G,C))\ \cong\ A_K(M_H({}^LG,C))$
 
-$$
 $\Psi\ \mapsto\ -\frac{1}{n_g\Psi},\qquad \Psi=\infty\ \leftrightarrow\ \Psi=0$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -52,7 +48,7 @@ $$
 
 - 把镜像对称说成两个流形同构；它只是两套二维量子场论的等价，几何上体现为 Hitchin 纤维化的对偶环面。
 - 把 $I$（$\varphi\mapsto\mathrm i\varphi$）与 $S$（换 $\Psi$、换对偶群）混为一谈。
-- 以为 SYZ 的 $\Xi$ 总是非平凡；单边（simply-laced）单 Lie 型时它就是恒等映射（KW2006 p.77）。
+- 以为 SYZ 的 $\Xi$ 总是非平凡；单边（simply-laced）单 Lie 型时它就是恒等映射（KW2006 p.76）。
 
 ## 相关卡
 

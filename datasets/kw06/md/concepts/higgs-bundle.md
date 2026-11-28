@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$\varphi\in H^0(C,K_C\otimes\mathrm{ad}E),\qquad T^*_E M=H^0(C,K_C\otimes\mathrm{ad}E)$$M_H\supset T^*M,\qquad T_E M=H^1(C,\mathrm{ad}E)$
-$$
+$\varphi\in H^0(C,K_C\otimes\mathrm{ad}E),\qquad T^*_E M=H^0(C,K_C\otimes\mathrm{ad}E)$
 
-$$
 $M_H\supset T^*M,\qquad T_E M=H^1(C,\mathrm{ad}E)$
-$$
 
 ## 定理与证明（或缺口）
 

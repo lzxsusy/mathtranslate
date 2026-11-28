@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart TD
-    subgraph 4d["四维：N=4 SYM"]
-        N4["N=4 SYM<br/>场内容、16 超荷<br/>B p.6"] --> TAU["τ = θ/2π + 4πi/g²<br/>B p.8"]
+    subgraph FOURD["四维：N=4 SYM"]
+        N4["N=4 SYM<br/>场内容、16 超荷<br/>B p.6"] --> TAU["τ = θ/2π + 4πi/g²<br/>B p.10 eq (2.12)"]
         TAU --> SDUAL["S-对偶 τ→−1/(n_g τ)<br/>G ↔ ^LG<br/>B p.11"]
         SDUAL --> GNO["GNO 对偶群 = ^LG<br/>B p.3"]
     end
@@ -22,25 +22,27 @@ flowchart TD
         MH --> HFIB["Hitchin 纤维化<br/>完全可积<br/>B p.53"]
     end
 
-    subgraph 2D["二维：sigma 模型与膜"]
+    subgraph TWOD["二维：sigma 模型与膜"]
         MH --> SIGMA["2d 拓扑 sigma 模型<br/>target = M_H<br/>B p.58"]
         SIGMA --> AB["A-模型 / B-模型<br/>B p.61"]
-        AB --> MIR["Ψ=∞ 时：S-对偶 = 镜像<br/>B p.70"]
-        MIR --> BRANE["A-膜 / B-膜<br/>B p.80"]
+        AB --> MIR["Ψ=∞ 时：S 给 B_J(G)≅A_K(^LG)<br/>再复合 φ↦iφ 才得镜像（同复结构 J）<br/>B p.70"]
+        MIR --> BRANE["A-膜 / B-膜<br/>B p.77"]
     end
 
     subgraph OPS["线算子与特征膜"]
         BRANE --> WIL["Wilson 算子<br/>B p.79"]
         BRANE --> THT["'t Hooft 算子<br/>B p.81"]
         WIL --> EIG["特征膜 XB ≅ B⊗V<br/>B p.95"]
-        THT --> ELE["电特征膜 = 局部系统<br/>π₁(C) → ^LG_C<br/>B p.122"]
+        WIL --> ELE["电特征膜 = 局部系统<br/>π₁(C) → ^LG_C<br/>B p.122"]
+        THT --> MAG["磁特征膜 = type F 膜<br/>Hitchin 纤维 + 平坦 CP 丛<br/>B p.122/p.184"]
     end
 
     subgraph GL["Langlands 一侧"]
-        ELE --> HECKE["Hecke 修改<br/>B p.128"]
+        HECKE["Hecke 修改<br/>B p.128"]
         HECKE --> GR["仿射 Grassmannian<br/>B p.145"]
         GR --> BOG["Bogomolny 方程<br/>修改空间 = 解空间<br/>B p.155"]
         HECKE --> EIGS["Hecke 特征层<br/>B p.135"]
+        MAG --> EIGS
         AB --> DMOD["A-膜 ⇒ D-模<br/>c.c. 膜、开弦代数<br/>B p.185"]
         DMOD --> EIGS
     end
@@ -67,7 +69,7 @@ flowchart TD
 | 二维块 | `a-model` `b-model` `mirror-symmetry` `a-brane` `b-brane` | 56–78 |
 | 算子块 | `wilson-operator` `thooft-operator` `eigenbrane` | 78–123 |
 | Langlands 块 | `hecke-operator` `affine-grassmannian` `bogomolny-equation` `d-module` `canonical-coisotropic-brane` | 123–207 |
-| 汇合处 | `geometric-langlands` `hecke-eigensheaf` | 2–5, 207–222 |
+| 汇合处 | `geometric-langlands` `hecke-eigensheaf` | 2–5, 207–221 |
 
 ## 三个最容易搭错的地方
 

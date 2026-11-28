@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$\mu_I=-\frac{1}{2\pi}\int_C\mathrm{Tr}\,\epsilon\,(F-\varphi\wedge\varphi)$$M_H=\mathcal W/\!/\!/G=\vec\mu^{-1}(0)/G$
-$$
+$\mu_I=-\frac{1}{2\pi}\int_C\mathrm{Tr}\,\epsilon\,(F-\varphi\wedge\varphi)$
 
-$$
 $M_H=\mathcal W/\!/\!/G=\vec\mu^{-1}(0)/G$
-$$
 
 ## 定理与证明（或缺口）
 

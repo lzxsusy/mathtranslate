@@ -24,17 +24,11 @@
 
 ## 核心公式
 
-$$
-$\pi:M_H\to B,\qquad (E,\varphi)\mapsto(P_1(\varphi),\dots,P_r(\varphi)),\qquad B=\bigoplus_{i=1}^{r}H^0(C,K_C^{d_i})$$\dim_{\mathbb C}B=(g-1)\dim G=\frac{1}{2}\dim_{\mathbb C}M_H,\qquad \sum_{i=1}^{r}(2d_i-1)=\dim G$$G=SU(2):\qquad B=H^0(C,K_C^2),\qquad \pi(E,\varphi)=\mathrm{Tr}\,\varphi^2$
-$$
+$\pi:M_H\to B,\qquad (E,\varphi)\mapsto(P_1(\varphi),\dots,P_r(\varphi)),\qquad B=\bigoplus_{i=1}^{r}H^0(C,K_C^{d_i})$
 
-$$
 $\dim_{\mathbb C}B=(g-1)\dim G=\frac{1}{2}\dim_{\mathbb C}M_H,\qquad \sum_{i=1}^{r}(2d_i-1)=\dim G$
-$$
 
-$$
 $G=SU(2):\qquad B=H^0(C,K_C^2),\qquad \pi(E,\varphi)=\mathrm{Tr}\,\varphi^2$
-$$
 
 ## 定理与证明（或缺口）
 

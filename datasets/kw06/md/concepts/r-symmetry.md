@@ -6,7 +6,7 @@
 
 ## 一句话
 
-作用在超荷上的内部对称群；$\mathcal N=4$ 时为 $\mathrm{SU}(4)_R\cong\mathrm{Spin}(6)$，扭化就是把它的一个 $U(1)$ 嵌进自旋群，其中心 $I$ 也标定 S-对偶的相因子。
+作用在超荷上的内部对称群；$\mathcal N=4$ 时为 $\mathrm{SU}(4)_R\cong\mathrm{Spin}(6)$，扭化就是把 $\mathrm{SU}(2)_\ell\times\mathrm{SU}(2)_r$ 对角嵌入自旋群，与之交换的 $U(1)_K$ 保留下来；其中心 $I$ 也标定 S-对偶的相因子。
 
 ## 定义
 
@@ -18,24 +18,20 @@ R-对称是作用在超荷上、与时空对称群交换的内部对称群。四
 
 1. 扭化的定义就是把 R-对称的一部分与自旋群对角嵌入，不了解 $\mathrm{SU}(4)_R$ 就无法写出 GL 扭化。
 2. $\mathrm{SU}(4)_R$ 的中心 $I$ 作用在超荷的相因子上，使 $\hat\varphi$ 只定义到 $\hat\varphi+\pi/2$，这决定 S-对偶双覆盖的结构。
-3. 它把超荷分成 $4$ 与 $\bar4$，对应 $(2,1,4)\oplus(1,2,\bar4)$ 的表示分解，是扭化后超荷分类的依据。
-4. 对偶变换被要求与 $\mathrm{SU}(4)_R$ 交换，这是一条实质选择，固定了超荷相因子。
+3. 它把超荷分成 $4$ 与 $\bar4$，对应 $(2,1,\bar4)\oplus(1,2,4)$ 的表示分解，是扭化后超荷分类的依据。
+4. 对偶变换可以定义成与 $\mathrm{SU}(4)_R$ 交换，这是一条规范化选择，固定了超荷相因子。
 
 ## 核心公式
 
-$$
-$$\mathrm{Spin}(6)\cong\mathrm{SU}(4)_R,\qquad (2,1,4)\oplus(1,2,\bar4)$$$$I:\ \mathbf4\mapsto\ii\,\mathbf4,\qquad \bar{\mathbf4}\mapsto-\ii\,\bar{\mathbf4},\qquad \hat\varphi\to\hat\varphi+\frac{\pi}{2}$$
-$$
+$$\mathrm{Spin}(6)\cong\mathrm{SU}(4)_R,\qquad (2,1,\bar4)\oplus(1,2,4)$$
 
-$$
-$$I:\ \mathbf4\mapsto\ii\,\mathbf4,\qquad \bar{\mathbf4}\mapsto-\ii\,\bar{\mathbf4},\qquad \hat\varphi\to\hat\varphi+\frac{\pi}{2}$$
-$$
+$$I:\ \mathbf4\mapsto\mathrm{i}\,\mathbf4,\qquad \bar{\mathbf4}\mapsto-\mathrm{i}\,\bar{\mathbf4},\qquad \hat\varphi\to\hat\varphi+\frac{\pi}{2}$$
 
 ## 定理与证明（或缺口）
 
 ### 对偶变换可与 $\mathrm{SU}(4)_R$ 交换
 
-设 $\gamma\in\Gamma$ 为 S-对偶变换。$\gamma$ 与庞加莱群交换，且可乘一个 $\mathrm{SU}(4)_R$ 元素使其与 $\mathrm{SU}(4)_R$ 交换；于是 $\gamma$ 在 $4$ 与 $\bar4$ 超荷上按 $e^{\ii\hat\varphi}$ 与 $e^{-\ii\hat\varphi}$ 作用。
+设 $\gamma\in\Gamma$ 为 S-对偶变换。$\gamma$ 与庞加莱群交换，且可乘一个 $\mathrm{SU}(4)_R$ 元素使其与 $\mathrm{SU}(4)_R$ 交换；于是 $\gamma$ 在 $4$ 与 $\bar4$ 超荷上按 $e^{\mathrm{i}\hat\varphi}$ 与 $e^{-\mathrm{i}\hat\varphi}$ 作用。
 
 1. 共轭作用给出 $\mathrm{SU}(4)_R$ 的一个自同构。
    - *为什么*：$\gamma$ 是理论的自同构，把 R-对称群映到自身。
@@ -48,7 +44,7 @@ $$
 
 ### 中心 $I$ 的作用
 
-$\mathrm{SU}(4)_R$ 的中心由 $I$ 生成，$I$ 在 $4$ 上作用为 $\ii$、在 $\bar4$ 上为 $-\ii$；故 $\hat\varphi$ 定义到 $\hat\varphi+\pi/2$。
+$\mathrm{SU}(4)_R$ 的中心由 $I$ 生成，$I$ 在 $4$ 上作用为 $\mathrm{i}$、在 $\bar4$ 上为 $-\mathrm{i}$；故 $\hat\varphi$ 定义到 $\hat\varphi+\pi/2$。
 
 > 证明状态：**gap**。原文 p.14 直接陈述该中心作用（$\mathrm{SU}(4)$ 表示论事实），未给证明。
 
@@ -56,9 +52,9 @@ $\mathrm{SU}(4)_R$ 的中心由 $I$ 生成，$I$ 在 $4$ 上作用为 $\ii$、�
 
 ## 常见误解
 
-- 把 R-对称当成与时空无关的普通内部对称：它的指标与超荷的时空手征性绑定，$(2,1,4)\oplus(1,2,\bar4)$ 的配对才关键。
-- 以为中心元 $I$ 是单位：$I$ 在 $4$ 与 $\bar4$ 上分别为 $\pm\ii$，且 $I^2=(-1)^F$，这正是 S-对偶需要双覆盖的原因。
-- 以为扭化用到整个 $\mathrm{SU}(4)_R$：实际只用一个 $U(1)_K$，剩下的 $\mathrm{SU}(2)_\ell\times\mathrm{SU}(2)_r$ 仍保留。
+- 把 R-对称当成与时空无关的普通内部对称：它的指标与超荷的时空手征性绑定，$(2,1,\bar4)\oplus(1,2,4)$ 的配对才关键。
+- 以为中心元 $I$ 是单位：$I$ 在 $4$ 与 $\bar4$ 上分别为 $\pm\mathrm{i}$，且 $I^2=(-1)^F$，这正是 S-对偶需要双覆盖的原因。
+- 以为扭化只用到 $U(1)_K$（或用到整个 $\mathrm{SU}(4)_R$）：实际嵌入的是 $\mathrm{SU}(2)_\ell\times\mathrm{SU}(2)_r$，$U(1)_K$ 是与之交换、被保留下来的那一个。
 
 ## 相关卡
 

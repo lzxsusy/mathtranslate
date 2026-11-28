@@ -23,13 +23,9 @@ Hecke 算子在 $C$ 的点 $z$ 处修改 $G$-丛：给定型 $^Lw$，取在 $z$ 
 
 ## 核心公式
 
-$$
-$E'\big|_{C\setminus z}\cong E\big|_{C\setminus z}$$L_+\cong L_-\otimes\mathcal O(p_0)^m\quad (G=\mathrm U(1))$
-$$
+$E'\big|_{C\setminus z}\cong E\big|_{C\setminus z}$
 
-$$
 $L_+\cong L_-\otimes\mathcal O(p_0)^m\quad (G=\mathrm U(1))$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -37,14 +33,7 @@ $$
 
 在 $\mathbb R\times C$ 上插入 't Hooft 算子 $T(^Lw)$ 等价于在对应点对丛做型 $^Lw$ 的 Hecke 修改；$U(1)$ 时 $T(m)$ 就是扭 $\mathcal O(p_0)^m$。
 
-1. 把 't Hooft 的奇点沿 $C$ 展开成时间无关的丛族 $E_y$。
-   - *为什么*：取 Bogomolny 方程的时间平移不变解，$E_y$ 是 $y$ 处的丛。
-2. $E_y$ 的全纯型在算子外不变，只在 $p_0$ 处跳变。
-   - *为什么*：算子外没有奇点，丛的同构类不能改变。
-3. $U(1)$ 时 $L_+\otimes L_-^{-1}$ 在 $p_0$ 外平凡，故等于 $\mathcal O(p_0)^q$，$q$ 是零点阶。
-   - *为什么*：全纯线丛由除子决定，$p_0$ 外平凡只能扭 $p_0$ 的幂。
-4. 由同调关系 $D=C_+-C_--S$ 是边界得 $0=q_+-m-q_-$，故 $q=m$。
-   - *为什么*：$c_1$ 在边界上的积分为零，而在 $S^2$ 上的积分为磁荷 $m$。
+> 证明状态：**sketch**。原文对 $U(1)$ 给出完整论证（p.130–131），$U(N)$ 经极大环面逐项作用（p.132）；一般 $G$ 只以 ${}^LG$ 的表示与 Hecke 修改相对照，未在 §9.1 逐步证明。
 
 出处：`B p.130–131 eq (9.10)`
 

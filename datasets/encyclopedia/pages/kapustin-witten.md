@@ -112,7 +112,7 @@ $M_H$ 是超凯勒流形，有一族复结构 $I_w$（$w\in\mathbb{CP}^1$），�
 
 > $\Psi=\frac{\tau+\bar\tau}{2}+\frac{\tau-\bar\tau}{2}\cdot\frac{t-t^{-1}}{t+t^{-1}}$
 
-于是整族二维理论实际是一维族，参数 $\Psi\in\mathbb{CP}^1$；不同 $t$（乃至不同 $\tau$）只要给出同一个 $\Psi$，物理就相同。两个值特别重要{{card:kw/deriv/canonical-parameter}}（§3.2, 印刷 p.25；§5.3, 印刷 p.70）：
+于是整族二维理论实际是一维族，参数 $\Psi\in\mathbb{CP}^1$；不同 $t$（乃至不同 $\tau$）只要给出同一个 $\Psi$，物理就相同（无插入的闭流形上；若插入 Wilson/'t~Hooft 线，还依赖电/磁通量标签）。两个值特别重要{{card:kw/deriv/canonical-parameter}}（§3.2, 印刷 p.25；§5.3, 印刷 p.70）：
 
 - $\Psi=\infty$：$t=\pm\mathrm i$，二维理论是复结构 $J$ 下的 B-模型；此时 (3.29) 等价于 $A+\mathrm i\varphi$ 复平坦，即四维流形上的复平坦 $G_{\mathbb C}$ 联络；
 - $\Psi=0$：$t=1$、$\theta=0$，二维理论是复结构 $K$ 下的 A-模型。

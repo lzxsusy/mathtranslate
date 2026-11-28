@@ -10,9 +10,9 @@
 
 ## 定义
 
-Wilson 算子是沿曲面 $S$ 的 order 算子 $W(R,S)=\mathrm{Tr}_R P\exp(-\oint_S\mathcal A)$，在 $\Psi=\infty$（$t=\pm\mathrm i$）取 $\mathcal A=A+\mathrm i\phi$。此时 BPS 方程蕴含 $A$ 平坦，故 holonomy 与度规无关；它作用在膜上把 Chan–Paton 丛扭上 $E_q(R)$。
+Wilson 算子是沿一维环路 $S$ 的 order 算子 $W(R,S)=\mathrm{Tr}_R P\exp(-\oint_S\mathcal A)$，在 $\Psi=\infty$（$t=\pm\mathrm i$）取 $\mathcal A=A+\mathrm i\phi$。此时 BPS 方程蕴含 $A$ 平坦，故 holonomy 与度规无关；它作用在膜上把 Chan–Paton 丛扭上 $E_q(R)$。
 
-**记号**：$R$：$G$ 的表示；$S$：曲面（二维极限中是 $C$ 上的点）；$\mathcal A$：复化联络；$E_q(R)$：Wilson 线在点 $q$ 处决定的向量丛。
+**记号**：$R$：$G$ 的表示；$S$：一维环路（二维极限中可化为 $\Sigma$ 中的环路，或 $p\times S'$ 型的点状算子）；$\mathcal A$：复化联络；$E_q(R)$：Wilson 线在点 $q$ 处决定的向量丛。
 
 ## 要点（为什么需要它）
 
@@ -23,13 +23,9 @@ Wilson 算子是沿曲面 $S$ 的 order 算子 $W(R,S)=\mathrm{Tr}_R P\exp(-\oin
 
 ## 核心公式
 
-$$
-$W(R,S)=\mathrm{Tr}_R\,P\exp\left(-\oint_S\mathcal A\right),\qquad \mathcal A=A+\mathrm i\phi\ \ (t=\mathrm i)$$W_q(R):\ \mathcal U\ \mapsto\ \mathcal U\otimes E_q(R)$
-$$
+$W(R,S)=\mathrm{Tr}_R\,P\exp\left(-\oint_S\mathcal A\right),\qquad \mathcal A=A+\mathrm i\phi\ \ (t=\mathrm i)$
 
-$$
 $W_q(R):\ \mathcal U\ \mapsto\ \mathcal U\otimes E_q(R)$
-$$
 
 ## 定理与证明（或缺口）
 

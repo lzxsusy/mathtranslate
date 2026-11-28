@@ -21,7 +21,7 @@
 
 | # | 步骤 | 为什么 | 出处 | 可信度 |
 |---|---|---|---|---|
-| 1 | $W$ 上取平度量 eq (4.2)，它使 $W$ 成为平坦超凯勒流形，带三个平移不变复结构 $I,J,K$；线性组合给出 $\mathbb{CP}^1$ 族 eq (4.6)。 | 不先把 $W$ 认成超凯勒流形，就没有三个矩映射可写，也谈不上超凯勒商。 | `B p.41` | A·原文明确写了 |
+| 1 | $W$ 上取平度量 eq (4.2)，它使 $W$ 成为平坦超凯勒流形，带三个平移不变复结构 $I,J,K$；线性组合给出 $\mathbb{CP}^1$ 族 eq (4.6)。 | 不先把 $W$ 认成超凯勒流形，就没有三个矩映射可写，也谈不上超凯勒商。 | `B p.41–43` | A·原文明确写了 |
 | 2 | $I_w$ 的全纯坐标为 $A_z-w\varphi_z$ 与 $A_{\bar z}+w^{-1}\varphi_{\bar z}$；$w=-i$ 给 $J$、$w=1$ 给 $K$，$I_0=I$、$I_\infty=-I$，故 $\mathbb{CP}^1$ 族覆盖三个标准复结构。 | 这一步决定后面「在哪个复结构里看什么」；不把 $I,J,K$ 与 $w$ 对应起来，$I$-全纯与 $J$-全纯会混淆。 | `B p.43 eq (4.6)` | A·原文明确写了 |
 | 3 | 三个矩映射 eq (4.11)：$\mu_I=-\frac{1}{2\pi}\int_C\mathrm{Tr}\,\epsilon(F-\varphi\wedge\varphi)$，$\mu_J,\mu_K$ 由 $D\varphi$ 的对称与反对称组合给出；$\mu_I=\mu_J=\mu_K=0$ 模去规范群 $G$ 即 $M_H=W///G$。 | $\mu_I=0$ 就是 $F-\varphi\wedge\varphi=0$，$\mu_J=\mu_K=0$ 就是 $D\varphi=D^*\varphi=0$；三个零点合起来才等于 Hitchin 方程。 | `B p.46 eq (4.11)` | A·原文明确写了 |
 | 4 | 在 $I$ 中全纯条件是 $\nu_I=\mu_J+i\mu_K=0$，等价于 $\bar\partial\varphi=0$，即 $\varphi\in H^0(C,K_C\otimes\mathrm{ad}E)$，$(E,\varphi)$ 称 Hitchin 对。 | $I$ 中的全纯对象正是 Hitchin 对；这一步把模空间与 Higgs 丛的语言接起来，是 §4.2 稳定性讨论的入口。 | `B p.49 eq (4.20)` | A·原文明确写了 |

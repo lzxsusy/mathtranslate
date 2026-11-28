@@ -12,7 +12,7 @@
 
 S-对偶猜想断言四维 $\mathcal N=4$ 超杨–米尔斯理论存在一个量子对称 $S$，它把 $\tau$ 变为 $-1/(n_g\tau)$、把规范群 $G$ 换成 Langlands 对偶群 ${}^LG$ 并交换电与磁荷；$S$ 与经典对称 $T:\tau\mapsto\tau+1$ 一起生成子群 $\Gamma\subset\mathrm{SL}(2,\mathbb R)$。
 
-**记号**：$n_g$ 为 lacing number（$ADE$ 为 1，$B,C,F_4$ 为 2，$G_2$ 为 3）；$\tau=\theta/2\pi+4\pi\ii/e^2$；$\Gamma$ 为 $\mathrm{SL}(2,\mathbb Z)$ 或其非单边变体。
+**记号**：$n_g$ 为 lacing number（$ADE$ 为 1，$B,C,F_4$ 为 2，$G_2$ 为 3）；$\tau=\theta/2\pi+4\pi\mathrm{i}/e^2$；$\Gamma$ 为 $\mathrm{SL}(2,\mathbb Z)$ 或其非单边变体。
 
 ## 要点（为什么需要它）
 
@@ -23,23 +23,17 @@ S-对偶猜想断言四维 $\mathcal N=4$ 超杨–米尔斯理论存在一个�
 
 ## 核心公式
 
-$$
-$$S=\begin{pmatrix}0&1\\-1&0\end{pmatrix}:\quad \tau\mapsto-\frac{1}{\tau},\qquad T:\ \tau\mapsto\tau+1$$$$\exp\big(-\ii\hat\varphi(\gamma)\big)=\Big(\frac{|c\tau+d|}{c\tau+d}\Big)^{1/2},\qquad \gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$$$$\tau\mapsto\frac{a\tau+b}{c\tau+d},\qquad (\tilde m,\tilde n)\mapsto(\tilde m,\tilde n)M^{-1}$$
-$$
+$$S=\begin{pmatrix}0&1\\-1&0\end{pmatrix}:\quad \tau\mapsto-\frac{1}{\tau},\qquad T:\ \tau\mapsto\tau+1$$
 
-$$
-$$\exp\big(-\ii\hat\varphi(\gamma)\big)=\Big(\frac{|c\tau+d|}{c\tau+d}\Big)^{1/2},\qquad \gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$$
-$$
+$$\exp\big(-\mathrm{i}\hat\varphi(\gamma)\big)=\Big(\frac{|c\tau+d|}{c\tau+d}\Big)^{1/2},\qquad \gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$$
 
-$$
 $$\tau\mapsto\frac{a\tau+b}{c\tau+d},\qquad (\tilde m,\tilde n)\mapsto(\tilde m,\tilde n)M^{-1}$$
-$$
 
 ## 定理与证明（或缺口）
 
 ### S-对偶猜想
 
-四维 $\mathcal N=4$ 理论在 $\tau\mapsto-1/(n_g\tau)$ 下等价于以 ${}^LG$ 为规范群、电与磁互换的理论；该对称把 Coulomb 分支上的 $\mathrm{SL}(2,\mathbb Z)$ 作用提升为全理论的对称。
+四维 $\mathcal N=4$ 理论在 $\tau\mapsto-1/(n_g\tau)$ 下等价于以 ${}^LG$ 为规范群、电与磁互换的理论；该对称与 $T$ 一起生成 $\Gamma\subset\mathrm{SL}(2,\mathbb R)$（单边时 $\Gamma=\mathrm{SL}(2,\mathbb Z)$），并把 Coulomb 分支上的作用提升为全理论的对称。
 
 > 证明状态：**gap**。原文 p.11 明确称为『S-duality conjecture』；p.15 只给出低能有效理论上的 $\mathrm{SL}(2,\mathbb Z)$ 作用与中心荷变换，未给证明。
 

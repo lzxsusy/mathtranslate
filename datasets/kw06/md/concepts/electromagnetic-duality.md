@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$$e^2\longleftrightarrow\frac{16\pi^2}{e^2},\qquad G\longleftrightarrow{}^LG$$$$\tau=\frac{\theta}{2\pi}+\frac{4\pi\ii}{e^2},\qquad S:\ \tau\mapsto-\frac1\tau$$
-$$
+$$e^2\longleftrightarrow\frac{16\pi^2}{e^2},\qquad G\longleftrightarrow{}^LG$$
 
-$$
-$$\tau=\frac{\theta}{2\pi}+\frac{4\pi\ii}{e^2},\qquad S:\ \tau\mapsto-\frac1\tau$$
-$$
+$$\tau=\frac{\theta}{2\pi}+\frac{4\pi\mathrm{i}}{e^2},\qquad S:\ \tau\mapsto-\frac1\tau$$
 
 ## 定理与证明（或缺口）
 

@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$XB\simeq B\otimes V$$X_pB\simeq B\otimes V_p,\qquad V_p\ \text{为}\ C\ \text{上平坦向量丛的纤维}$
-$$
+$XB\simeq B\otimes V$
 
-$$
 $X_pB\simeq B\otimes V_p,\qquad V_p\ \text{为}\ C\ \text{上平坦向量丛的纤维}$
-$$
 
 ## 定理与证明（或缺口）
 

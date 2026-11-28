@@ -18,18 +18,14 @@
 
 1. B-模型依赖复结构、A-模型依赖辛结构：同一超凯勒流形换一个复结构就换一种拓扑场论，这是 §4.3 到 §5 的机制。
 2. $M_H$ 上的 $I,J,K$ 各有角色：$I$ 是计算用的（希格斯丛、代数纤维化），$J$ 是物理 B-模型用的，$K$ 对应 A-模型一侧。
-3. 只有 $J$（以及 $-J$）不依赖 $C$ 的复结构，所以 §4.3 用 $J$ 讲与 $C$ 无关的几何。
+3. 三个辛形式的 $C$-依赖并不一致：$\omega_J$ 依赖 $C$ 的复结构而 $\omega_I,\omega_K$ 不依赖；$\Omega$ 则相反，$\Omega_J$ 不依赖而 $\Omega_I,\Omega_K$ 依赖（p.44）。§4.3 的纤维化仍在 $I$ 下讲；$J,K$ 用来陈述 $M$（p.52）与 Hitchin 纤维（p.56）的 Lagrange 性。
 4. 复结构一换，「全纯」的含义就变：同一个实 1-形式 $\varphi$ 在 $I$ 下全纯，换到 $J$ 下就不再全纯。
 
 ## 核心公式
 
-$$
-$I^2=-1,\qquad I_w=\frac{(1-|w|^2)\,I+\mathrm{i}(w-\bar w)\,J+(w+\bar w)\,K}{1+|w|^2}$$I_0=I,\qquad I_{-\mathrm{i}}=J,\qquad I_1=K,\qquad I_\infty=-I$
-$$
+$I^2=-1,\qquad I_w=\frac{(1-|w|^2)\,I+\mathrm{i}(w-\bar w)\,J+(w+\bar w)\,K}{1+|w|^2}$
 
-$$
 $I_0=I,\qquad I_{-\mathrm{i}}=J,\qquad I_1=K,\qquad I_\infty=-I$
-$$
 
 ## 定理与证明（或缺口）
 

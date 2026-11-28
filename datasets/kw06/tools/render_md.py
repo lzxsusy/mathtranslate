@@ -61,11 +61,11 @@ def render_concept(c, cards):
     L += [f"{i}. {x}" for i, x in enumerate(c.get("key_points", []), 1)]
     L.append("")
     if c.get("formulas"):
-        L += ["## 核心公式\n", "$$"]
-        L += ["".join(c["formulas"])]
-        L += ["$$\n"]
-        for f in c["formulas"][1:]:
-            L += ["$$", f, "$$\n"]
+        # 公式在 JSON 里已自带定界符（$$...$$ 或 $...$），此处只逐条落段落，
+        # 不再补包裹层，避免渲染出 $$ / $$…$$$$…$$ / $$ 这类嵌套坏块。
+        L += ["## 核心公式\n"]
+        for f in c["formulas"]:
+            L += [f, ""]
     if c.get("theorems"):
         L += ["## 定理与证明（或缺口）\n"]
         for t in c["theorems"]:

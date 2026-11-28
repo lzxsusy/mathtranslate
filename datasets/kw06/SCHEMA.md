@@ -111,7 +111,7 @@
 | `gaps` | 推导卡 | 数组（可为空，但若任一步 provenance ≠ A，应至少 1 条） |
 | `pitfalls` | 是 | ≥2 条 |
 | `related` | 是 | 数组，元素是卡 id，必须能在本数据集里解析（`O` 总览卡可指向任意卡） |
-| `sources` | 是 | ≥1 条；`text` ∈ `A`(Frenkel 2009) / `B`(K–W 2006) / `C`(Witten 2008) / `D`(Ben-Zvi 综述)；`pages` 是两个整数且 `2 ≤ pages[0] ≤ pages[1] ≤ 222`（A/C/D 用各自 PDF 页，凡引用 B 都用印刷页）；`anchor` 形如 `B p.38 eq (4.1)` 或 `C p.6` |
+| `sources` | 是 | ≥1 条；`text` ∈ `A`(Frenkel 2009) / `B`(K–W 2006) / `C`(Witten 2008) / `D`(Ben-Zvi 综述)；`pages` 是两个整数且 `2 ≤ pages[0] ≤ pages[1] ≤ 221`（A/C/D 用各自 PDF 页，凡引用 B 都用印刷页；B 的正文是印刷页 2–221，222 起是参考文献）；`anchor` 形如 `B p.38 eq (4.1)` 或 `C p.6` |
 | `rights` | 是 | 固定 `rewritten`（原创改写，不复制原文长段） |
 | `status` | 是 | `draft`（AI 自检未过）或 `dev`（AI 自检通过，待人类认证）；**不许写 `prod`/`train`** |
 | `provenance_note` | 是 | 一句话说明本卡的 A/B/C 构成与最没把握处 |

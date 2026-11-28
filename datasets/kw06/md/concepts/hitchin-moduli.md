@@ -6,11 +6,11 @@
 
 ## 一句话
 
-Hitchin 方程 $F-\varphi\wedge\varphi=0,\ D\star\varphi=0$ 的解模规范群得到的空间 $M_H(G,C)$：复维 $(2g-2)\dim G$ 的超凯勒流形，是紧化后二维 sigma 模型的靶空间。
+Hitchin 方程 $F-\varphi\wedge\varphi=0,\ D\varphi=0,\ D\star\varphi=0$ 的解模规范群得到的空间 $M_H(G,C)$：复维 $(2g-2)\dim G$ 的超凯勒流形，是紧化后二维 sigma 模型的靶空间。
 
 ## 定义
 
-给定紧 Riemann 面 $C$（$g>1$）与紧半单群 $G$，$M_H(G,C)$ 是 Hitchin 方程 $F-\varphi\wedge\varphi=0,\ D\star\varphi=0$ 的解空间模去规范群作用得到的模空间。$g>1$ 时它的复维是 $(2g-2)\dim G$，并带超凯勒结构；它一般非紧、带奇点，奇点对应可约解。
+给定紧 Riemann 面 $C$（$g>1$）与紧半单群 $G$，$M_H(G,C)$ 是 Hitchin 方程 $F-\varphi\wedge\varphi=0,\ D\varphi=0,\ D\star\varphi=0$ 的解空间模去规范群作用得到的模空间。$g>1$ 时它的复维是 $(2g-2)\dim G$，并带超凯勒结构；它一般非紧、带奇点，奇点对应可约解。
 
 **记号**：$M_H=M_H(G,C)$；$\mathcal W$：所有 $(A,\varphi)$ 构成的仿射空间；$M_H=\mathcal W/\!/\!/G$；$\dim_{\mathbb C}M_H=(2g-2)\dim G$。
 
@@ -24,13 +24,9 @@ Hitchin 方程 $F-\varphi\wedge\varphi=0,\ D\star\varphi=0$ 的解模规范群�
 
 ## 核心公式
 
-$$
-$\dim_{\mathbb C}M_H=(2g-2)\dim G,\qquad \dim_{\mathbb R}M_H=4(g-1)\dim G$$M_H=\mathcal W/\!/\!/G=\{\mu_I=\mu_J=\mu_K=0\}/G$
-$$
+$\dim_{\mathbb C}M_H=(2g-2)\dim G,\qquad \dim_{\mathbb R}M_H=4(g-1)\dim G$
 
-$$
 $M_H=\mathcal W/\!/\!/G=\{\mu_I=\mu_J=\mu_K=0\}/G$
-$$
 
 ## 定理与证明（或缺口）
 

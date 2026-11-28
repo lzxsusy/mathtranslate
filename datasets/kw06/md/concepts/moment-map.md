@@ -23,23 +23,17 @@
 
 ## 核心公式
 
-$$
-$\iota_{V(\epsilon)}\omega=\delta\mu_\epsilon$$\mu_I=-\frac{1}{2\pi}\int_C\mathrm{Tr}\,\epsilon\,(F-\varphi\wedge\varphi)$$\nu_I:=\mu_J+\mathrm{i}\mu_K,\qquad \nu_I=0\iff\bar\partial_A\varphi=0$
-$$
+$\iota_{V(\epsilon)}\omega=\delta\mu_\epsilon$
 
-$$
 $\mu_I=-\frac{1}{2\pi}\int_C\mathrm{Tr}\,\epsilon\,(F-\varphi\wedge\varphi)$
-$$
 
-$$
 $\nu_I:=\mu_J+\mathrm{i}\mu_K,\qquad \nu_I=0\iff\bar\partial_A\varphi=0$
-$$
 
 ## 定理与证明（或缺口）
 
 ### $\omega_J,\omega_K$ 的正合性与矩映射
 
-存在规范不变的泛函 $\lambda_J,\lambda_K$ 使 $\omega_J=\delta\lambda_J$、$\omega_K=\delta\lambda_K$；而 $\omega_I=\omega_I'+\delta\lambda_I$，其中 $\omega_I'=-(1/4\pi)\int_C\mathrm{Tr}\,\delta A\wedge\delta A$ 的上同调类是 determinant line bundle 的曲率。
+存在规范不变的泛函 $\lambda_J,\lambda_K$ 使 $\omega_J=\delta\lambda_J$、$\omega_K=\delta\lambda_K$；而 $\omega_I=\omega_I'+\delta\lambda_I$，其中 $\omega_I'=-(1/4\pi)\int_C\mathrm{Tr}\,\delta A\wedge\delta A$；对单连通的 $G$，$M$ 上存在 determinant line bundle $L$，其第一陈类在 de Rham 上同调中由 $\omega_I'/2\pi$ 代表。
 
 > 证明状态：**sketch**。原文 p.45 给出 $\lambda$ 的显式式并称可直接验证，未逐项写出变分计算；$\omega_I'$ 的上同调陈述只给结论。
 

@@ -23,13 +23,9 @@ GNO 对偶群 ${}^LG$ 指规范理论中承载磁荷的群：电核取值于 $G$
 
 ## 核心公式
 
-$$
-$$\Lambda_{\rm w}({}^LG)=\Lambda_{\rm cw}(G),\qquad \Lambda_{\rm cw}({}^LG)=\Lambda_{\rm w}(G)$$$$\mathrm{SU}(N)\longleftrightarrow\mathrm{PSU}(N)=\mathrm{SU}(N)/\mathbb Z_N$$
-$$
+$$\Lambda_{\rm w}({}^LG)=\Lambda_{\rm cw}(G),\qquad \Lambda_{\rm cw}({}^LG)=\Lambda_{\rm w}(G)$$
 
-$$
 $$\mathrm{SU}(N)\longleftrightarrow\mathrm{PSU}(N)=\mathrm{SU}(N)/\mathbb Z_N$$
-$$
 
 ## 定理与证明（或缺口）
 

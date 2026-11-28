@@ -23,13 +23,9 @@ Langlands 对偶群 ${}^LG$ 是根数据 $(X^*,X_*,\dots)$ 取对偶所得的群
 
 ## 核心公式
 
-$$
-$$\Lambda_{\rm rt}({}^LG)=\Lambda^\vee_{\rm rt}(G),\qquad \Lambda_{\rm w}({}^LG)=\Lambda^\vee_{\rm w}(G)$$$$\mathrm{SU}(N)\leftrightarrow\mathrm{PSU}(N),\qquad \mathrm{Sp}(n)\leftrightarrow\mathrm{SO}(2n+1)$$
-$$
+$$\Lambda_{\rm rt}({}^LG)=\Lambda^\vee_{\rm rt}(G),\qquad \Lambda_{\rm w}({}^LG)=\Lambda^\vee_{\rm w}(G)$$
 
-$$
 $$\mathrm{SU}(N)\leftrightarrow\mathrm{PSU}(N),\qquad \mathrm{Sp}(n)\leftrightarrow\mathrm{SO}(2n+1)$$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -45,7 +41,7 @@ GNO/Langlands 对偶给出：$\mathrm{U}(N)\leftrightarrow\mathrm{U}(N)$、$\mat
 
 $S$ 变换在非单边群上为 $\tau\mapsto-1/(n_g\tau)$，$n_g=2$ 对 $F_4$、$n_g=3$ 对 $G_2$；这反映根与余根长度之比。
 
-> 证明状态：**sketch**。原文 p.11 只给出结果与矩阵 (2.17)，未证明；p.13 说也可由 BPS 质量公式看出。
+> 证明状态：**sketch**。原文 p.11 只给出结果与矩阵 (2.17)，未证明；p.12 说也可由 BPS 质量公式看出（并提及 Hecke 群）。
 
 出处：`B p.11 eq (2.17)`
 

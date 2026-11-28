@@ -4,7 +4,7 @@ Kapustin–Witten《Electric–Magnetic Duality and the Geometric Langlands Prog
 
 一张卡只回答一个问题：**概念卡**回答「这是什么、为什么需要、哪里会错」，**推导卡**回答「这条论证是怎么一步步走通的、每步凭什么」。
 
-- 底本：`B` = Kapustin–Witten 2006（印刷页 2–222）；参考 `A` = Frenkel 2009（arXiv:0906.2747）、`C` = Witten 2008（arXiv:0802.0999）、`D` = Ben-Zvi 的电磁对偶与 Langlands 课程笔记。
+- 底本：`B` = Kapustin–Witten 2006（PDF 231 页；印刷页 1 = 目录，正文 2–221，参考文献 222–230；卡内一律标印刷页）；参考 `A` = Frenkel 2009（arXiv:0906.2747）、`C` = Witten 2008（arXiv:0802.0999）、`D` = Ben-Zvi 的电磁对偶与 Langlands 课程笔记。
 - 规模：**67 张** —— 40 张概念卡 + 27 张推导卡。
 - 权利：全部 `rights: "rewritten"`。文字是改写；公式照录；出处逐条标印刷页；**不收录原文段落**。
 
@@ -46,6 +46,14 @@ python tools/audit_pages.py --src <本机 source/text>   # anchor 与页文本�
 python tools/build_index.py                    # 重建 index.jsonl
 python tools/render_md.py                      # 重建 md/
 ```
+
+## 校订（2026-11-27）
+
+- 范围：67 张卡逐卡回 `B` 原页（印刷页）核对，另做 5 路分轨审读 + 3 路独立交叉复核。
+- 内容：修正页码/公式号错配、把原文条件抽掉或写反的陈述、指代错误（如把 Hitchin 纤维的 Lagrange 性挂到 p.52、把 $\mathrm{Bun}_G$ 等同于 $M(G,C)$），并标注原文自身前后不一之处（如 p.198 与 p.207 的膜型别）。
+- 格式：统一 `\mathrm{i}` / `\mathrm{d}` 等宏，修复「核心公式」块重复包裹 `$$` 的渲染问题，`sources.section` 归一为 `§x.y` / `§x.y–§z.w`，并校正越界页域。
+- 复检：`tools/lint_cards.py --strict` 0 error；公式号逐条比对 170 处 0 问题；节–页相容性检查仅余「节标题在页中间」的已知边界项。
+- 错案记录：[`AUDIT-2026-11-27.md`](AUDIT-2026-11-27.md) 逐条给出「错版/对版/为什么错/判据/原文/外部核对」，并分析机器失效的四个系统性接口（文本抽取、页码锚、条件压缩、模型先验）。
 
 已知限制：
 

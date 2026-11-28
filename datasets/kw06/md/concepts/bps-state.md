@@ -23,13 +23,9 @@ BPS 态是满足 $M=|Z|$ 的粒子态，其中 $Z$ 是超代数中心荷。这�
 
 ## 核心公式
 
-$$
-$$\{Q^i_{\dot A},Q^j_{\dot B}\}=\epsilon_{\dot A\dot B}\epsilon^{ij}Z$$$$Z=\sqrt{\frac{2}{\operatorname{Im}\tau}}\,\tilde\varphi\cdot(\tilde n+\tau\tilde m),\qquad M=|Z|$$
-$$
+$$\{Q^i_{\dot A},Q^j_{\dot B}\}=\epsilon_{\dot A\dot B}\epsilon^{ij}Z$$
 
-$$
 $$Z=\sqrt{\frac{2}{\operatorname{Im}\tau}}\,\tilde\varphi\cdot(\tilde n+\tau\tilde m),\qquad M=|Z|$$
-$$
 
 ## 定理与证明（或缺口）
 

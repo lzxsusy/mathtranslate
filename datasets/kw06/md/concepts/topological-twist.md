@@ -19,21 +19,15 @@
 1. 没有它就没有标量超荷、没有 $Q^2=0$、也没有 $Q$-上同调，全文技术前提在此。
 2. $\mathcal N=4$ 有三种不等价扭化，只有第三种（GL 扭化）与几何 Langlands 有关，故选哪种是实质性的。
 3. $\kappa$ 的选择保留一个 $U(1)_K$，扭化后的超荷带 $K$ 荷，这允许 $(u,v)$ 组成的 $\mathbb{CP}^1$ 族存活。
-4. 扭化后场重新组合成两个一形式与两个复标量，这是 Hitchin 方程与 $\Psi$ 参数的出发点。
+4. 扭化后场重新组合成两个一形式（$A_\mu,\varphi_\mu$）与一个复标量 $\sigma$（连同其共轭 $\bar\sigma$，共两个实标量），这是 Hitchin 方程与 $\Psi$ 参数的出发点。
 
 ## 核心公式
 
-$$
-$$\mathrm{Spin}'(4)=(1\times\kappa)(\mathrm{Spin}(4))\subset\mathrm{Spin}(4)\times\mathrm{Spin}(6)$$$$6_v=\wedge^2 4=(2,2)_0\oplus(1,1)_2\oplus(1,1)_{-2}$$$$\Gamma_{0145}\epsilon=\epsilon,\qquad \Gamma_{2367}\epsilon=\epsilon,\qquad \Gamma_{89}\epsilon=-\ii\epsilon$$
-$$
+$$\mathrm{Spin}'(4)=(1\times\kappa)(\mathrm{Spin}(4))\subset\mathrm{Spin}(4)\times\mathrm{Spin}(6)$$
 
-$$
 $$6_v=\wedge^2 4=(2,2)_0\oplus(1,1)_2\oplus(1,1)_{-2}$$
-$$
 
-$$
-$$\Gamma_{0145}\epsilon=\epsilon,\qquad \Gamma_{2367}\epsilon=\epsilon,\qquad \Gamma_{89}\epsilon=-\ii\epsilon$$
-$$
+$$\Gamma_{0145}\epsilon=\epsilon,\qquad \Gamma_{2367}\epsilon=\epsilon,\qquad \Gamma_{89}\epsilon=-\mathrm{i}\epsilon$$
 
 ## 定理与证明（或缺口）
 
@@ -47,7 +41,7 @@ $\mathcal N=4$ 超杨–米尔斯理论有三种不等价扭化；两种给出 D
 
 ### 六维向量表示的分解
 
-在 $\kappa$ 下 $4$ 分解为 $(2,1)_1\oplus(1,2)_{-1}$；取 $\wedge^2$ 得 $6_v=\wedge^2 4=(2,2)_0\oplus(1,1)_2\oplus(1,1)_{-2}$，故六个标量变成一个伴随一形式与两个复标量 $\sigma,\bar\sigma$。
+在 $\kappa$ 下 $4$ 分解为 $(2,1)_1\oplus(1,2)_{-1}$；取 $\wedge^2$ 得 $6_v=\wedge^2 4=(2,2)_0\oplus(1,1)_2\oplus(1,1)_{-2}$，故六个标量变成一个伴随一形式与两个实标量，即一个复标量 $\sigma$ 及其共轭 $\bar\sigma$。
 
 1. 把 $\mathrm{SU}(4)_R$ 的 $4$ 按 $\mathrm{SU}(2)_\ell\times\mathrm{SU}(2)_r\times U(1)_K$ 写成 $(2,1)_1\oplus(1,2)_{-1}$。
    - *为什么*：这是 $\kappa$ 的定义方式：$\mathrm{SU}(2)_\ell\times\mathrm{SU}(2)_r$ 嵌入 $\mathrm{SU}(4)_R$ 后余下 $U(1)_K$（原文 p.18–19）。

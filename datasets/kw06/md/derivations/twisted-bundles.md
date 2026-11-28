@@ -6,7 +6,7 @@
 
 ## 一句话
 
-universal bundle 的粘接障碍由 $\zeta=\xi(E_{ad})\in H^2(W,Z)$ 度量；$\zeta$ 分解为三部分，$m_0$ 决定 $M_H(G_{ad})$ 的分支、$e_0$ 给出平坦 $B$-场与 twisted Chan-Paton 丛，$S$ 交换 $(e_0,m_0)$。
+universal bundle 的粘接障碍由 $\zeta=\xi(E_{ad})\in H^2(M_H(G_{ad},C),Z)$ 度量；$\xi(E)=(\Phi\times1)^*\zeta$ 按 Künneth 分解为三部分，$m_0$ 决定 $M_H(G_{ad})$ 的分支、$e_0$ 给出平坦 $B$-场与 twisted Chan-Paton 丛，$S$ 交换 $(e_0,m_0)$。
 
 ## 目标
 
@@ -15,22 +15,22 @@ universal bundle 的粘接障碍由 $\zeta=\xi(E_{ad})\in H^2(W,Z)$ 度量；$\z
 ## 前提
 
 - B p.107 eq (7.12)：粘接三重积 $\Theta_{ki}\Theta_{jk}\Theta_{ij}=f_{ijk}\in Z$ 是 universal bundle 的障碍。
-- B p.108 eq (7.13)：$\zeta=\xi(E_{ad})\in H^2(W,Z)$。
+- B p.108 eq (7.13)：$f_{ijk}$ 合成二维闭链，给出 $\zeta=\xi(E_{ad})$；p.109 明写 $\zeta\in H^2(M_H(G_{ad},C),\mathbb Z)$。
 
 ## 推导链
 
 | # | 步骤 | 为什么 | 出处 | 可信度 |
 |---|---|---|---|---|
 | 1 | universal bundle 的局部粘接函数 $\Theta_{ij}$ 在三重交上乘积为 $f_{ijk}\in Z$，给出上链；对伴随丛 $E_{ad}$ 该上链自动消失，所以障碍只在表示非平凡时出现。 | 伴随表示的中心作用是平凡的，这解释了为什么 $G_{ad}$ 情形无障碍而一般表示会被阻。 | `B p.107 eq (7.12)` | A·原文明确写了 |
-| 2 | 障碍由 $\zeta=\xi(E_{ad})\in H^2(W,Z)$ 刻画；对表示 $\rho$，粘接函数变为 $\rho(f_{ijk})\in H^2(W,U(1))$，得到的丛 $E_\rho$ 是 twisted 丛。 | 把障碍通过 $\rho$ 送到 $U(1)$ 才能把「不能整体粘接」表现为一个可计算的 twist 类。 | `B p.109 eq (7.16)` | A·原文明确写了 |
-| 3 | 按 $W=\Sigma\times C$ 的 Künneth 分解，$\xi(E)=\xi_{2,0}+\xi_{1,1}+\xi_{0,2}$，三个分量分别在 $H^2(\Sigma)$、$H^1(\Sigma,H^1(C))$、$H^2(C)$ 中。 | 只有这个分解才能把四维的 twist 翻译成二维理论里的电、磁数据。 | `B p.110 eq (7.18)` | A·原文明确写了 |
+| 2 | 障碍由 $\zeta=\xi(E_{ad})\in H^2(M_H(G_{ad},C),\mathbb Z)$ 刻画；对表示 $\rho$，粘接函数变为 $\rho(f_{ijk})$，构成元素 $\rho(\zeta)\in H^2(M_H(G_{ad},C),U(1))$，得到的丛 $E_\rho$ 是 twisted 丛。 | 把障碍通过 $\rho$ 送到 $U(1)$ 才能把「不能整体粘接」表现为一个可计算的 twist 类。 | `B p.109 eq (7.17)` | A·原文明确写了 |
+| 3 | 按 $M=\Sigma\times C$ 的 Künneth 分解，$\xi(E)=\xi_{2,0}+\xi_{1,1}+\xi_{0,2}$，三个分量分别在 $H^2(\Sigma)$、$H^1(\Sigma,H^1(C))$、$H^2(C)$ 中。 | 只有这个分解才能把四维的 twist 翻译成二维理论里的电、磁数据。 | `B p.110 eq (7.18)` | A·原文明确写了 |
 | 4 | 由于 $\xi(E)=(\Phi\times1)^*\zeta$，可写 $a=a_0+a_1$、$m=m_0+m_1$ 并有 $\xi_{2,0}=a_0$、$\xi_{0,2}=m_0$；$m_0$ 标出 $M_H(G_{ad})$ 的连通分支。 | $\xi_{0,2}$ 是唯一只依赖 $C$ 的分量，故它必须承担「区分分支」的角色。 | `B p.110 eq (7.22)` | A·原文明确写了 |
 | 5 | 其余数据：$e_0\in Z$、$e_1\in H^1(C,Z)$；$e_0$ 给出平坦 $B$-场 $b_{e_0}=e_0(\zeta)$，有 $B$-场时 Chan-Paton 丛变为 twisted 丛。 | $e_0$ 是磁分支上的电相位，它只能以平坦 $B$-场的方式进入膜的世界 volume 理论。 | `B p.111 eq (7.23)` | A·原文明确写了 |
 | 6 | $S$ 交换这两个标签：$(e_0,m_0)\mapsto(-m_0,e_0)$；同时把 Hitchin 纤维 $F$ 上的膜送到对偶纤维 ${}^L\tilde F$ 上的 twisted 膜。 | 这正是 Hausel–Thaddeus 的 twisted 对偶在本文语言中的形式。 | `B p.111 eq (7.24)` | A·原文明确写了 |
 
 ## 结论
 
-universal bundle 的粘接障碍是 $\zeta=\xi(E_{ad})\in H^2(W,Z)$，经表示 $\rho$ 得 twisted 丛。按 Künneth 分解 $\xi(E)=\xi_{2,0}+\xi_{1,1}+\xi_{0,2}$，$m_0$ 标出 $M_H(G_{ad})$ 的分支，$e_0$ 给出平坦 $B$-场与 twisted Chan-Paton 丛。$S$ 交换 $(e_0,m_0)$，并把 $F$ 上的膜送到 ${}^L\tilde F$ 上的 twisted 膜，即 twisted 对偶。
+universal bundle 的粘接障碍是 $\zeta=\xi(E_{ad})\in H^2(M_H(G_{ad},C),Z)$，经表示 $\rho$ 得 twisted 丛。按 Künneth 分解 $\xi(E)=\xi_{2,0}+\xi_{1,1}+\xi_{0,2}$，$m_0$ 标出 $M_H(G_{ad})$ 的分支，$e_0$ 给出平坦 $B$-场与 twisted Chan-Paton 丛。$S$ 交换 $(e_0,m_0)$，并把 $F$ 上的膜送到 ${}^L\tilde F$ 上的 twisted 膜，即 twisted 对偶。
 
 ## 缺口
 

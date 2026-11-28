@@ -23,13 +23,9 @@ $Q$-闭模 $Q$-恰当得到的商空间；扭化理论的物理态与算子就�
 
 ## 核心公式
 
-$$
-$$H_Q=\ker Q\,/\,\operatorname{im}Q,\qquad Q^2=0$$$$[Q,\mathcal O]\sim0\quad(\text{在 }H_Q\text{ 中})$$
-$$
+$$H_Q=\ker Q\,/\,\operatorname{im}Q,\qquad Q^2=0$$
 
-$$
 $$[Q,\mathcal O]\sim0\quad(\text{在 }H_Q\text{ 中})$$
-$$
 
 ## 定理与证明（或缺口）
 

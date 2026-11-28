@@ -10,7 +10,7 @@
 
 ## 定义
 
-超凯勒流形是带相容度量 $g$ 与三个两两正交复结构 $I,J,K$ 的流形：$IJ=-JI=K$ 并循环成立，且 $g$ 对 $I,J,K$ 都是 Kähler 度量。等价地，每个复结构下都有闭的全纯辛形式（如 $\Omega_I=\omega_J+\mathrm{i}\omega_K$，$d\Omega_I=0$），和乐群含于 $\mathrm{Sp}(k)$。其实维数为 $4k$。
+超凯勒流形是带相容度量 $g$ 与三个两两正交复结构 $I,J,K$ 的流形：$IJ=-JI=K$ 并循环成立，且 $g$ 对 $I,J,K$ 都是 Kähler 度量。等价地，每个复结构下都有闭的全纯辛形式（如 $\Omega_I=\omega_J+\mathrm{i}\omega_K$，$d\Omega_I=0$），和乐群含于 $\mathrm{Sp}(k)$。实维数为 $4k$。
 
 **记号**：$(X,g,I,J,K)$；$\omega_I=g(I\cdot,\cdot)$；$\Omega_I=\omega_J+\mathrm{i}\omega_K$；$\dim_{\mathbb C}X=2k$，实维 $4k$。
 
@@ -19,17 +19,13 @@
 1. 复结构不唯一：任意单位向量 $(a,b,c)$ 给复结构 $aI+bJ+cK$，构成 $\mathbb{CP}^1$ 一族，物理上正是选扭化参数的自由度。
 2. 二维 $(4,4)$ 超对称要求靶空间超凯勒：左右手可以各选一个复结构，这是 A/B 模型与 T-对偶的几何根源。
 3. $M_H$ 与 $\mathcal W$ 都是超凯勒流形（$\mathcal W$ 还是平坦的），所以 $M_H$ 上能定义三个辛形式与三个矩映射。
-4. 在 $M_H$ 情形，$\omega_J$ 依赖 $C$ 的复结构，而 $\omega_I$、$\omega_K$ 不依赖，这决定了 §4.3 用哪个复结构讲纤维化。
+4. 在 $M_H$ 情形，$\omega_J$ 依赖 $C$ 的复结构，而 $\omega_I$、$\omega_K$ 不依赖（$\Omega_J$ 与它们相反，p.44）；§4.3 的纤维化在 $I$ 下讲；$J,K$ 用于 $M$（p.52）与 Hitchin 纤维（p.56）的 Lagrange 性。
 
 ## 核心公式
 
-$$
-$IJ=-JI=K,\qquad JK=-KJ=I,\qquad KI=-IK=J$$\Omega_I:=\omega_J+\mathrm{i}\omega_K,\qquad d\Omega_I=0,\qquad \mathrm{Hol}(g)\subseteq\mathrm{Sp}(k)$
-$$
+$IJ=-JI=K,\qquad JK=-KJ=I,\qquad KI=-IK=J$
 
-$$
 $\Omega_I:=\omega_J+\mathrm{i}\omega_K,\qquad d\Omega_I=0,\qquad \mathrm{Hol}(g)\subseteq\mathrm{Sp}(k)$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -37,9 +33,9 @@ $$
 
 在 $C$ 上所有 $(A,\varphi)$ 构成的仿射空间 $\mathcal W$ 上，(4.2) 的平度量连同 (4.3)–(4.5) 定义的常系数线性复结构 $I,J,K$ 使其成为平坦超凯勒流形。
 
-> 证明状态：**sketch**。原文 p.42–43 只写出四元数关系与「可 readily verified」，未展开 $(1,1)$ 型的计算。
+> 证明状态：**sketch**。原文 p.41–42 只写出四元数关系与「可 readily verified」，未展开 $(1,1)$ 型的计算。
 
-出处：`B p.43`
+出处：`B p.41–42`
 
 ### 三个辛形式的复结构依赖
 

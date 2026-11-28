@@ -6,11 +6,11 @@
 
 ## 一句话
 
-空间充满的 rank-1 A-膜，曲率由几何唯一决定：$F=(\Im\tau)\omega_J$ 且 $(\omega^{-1}F)^2=-1$；开弦代数是微分算子，是 §11 的翻译器。
+空间充满的 rank-1 A-膜，曲率由几何确定：$F=(\Im\tau)\omega_J$（或反号），$(\omega^{-1}F)^2=-1$；开弦代数是微分算子，是 §11 的翻译器。
 
 ## 定义
 
-典范余各向同性膜（c.c. 膜）是 $M_H(G,C)$ 上空间充满的 rank-1 A-膜，其 Chan–Paton 线丛曲率满足 $(\omega^{-1}F)^2=-1$。取 $\omega=(\Im\tau)\omega_K$ 时唯一解为 $F=(\Im\tau)\omega_J$，由 $I,J,K$ 唯一决定，故称典范。
+典范余各向同性膜（c.c. 膜）是 $M_H(G,C)$ 上空间充满的 rank-1 A-膜，其 Chan–Paton 线丛曲率满足 $(\omega^{-1}F)^2=-1$。取 $\omega=(\Im\tau)\omega_K$ 时取典范解 $F=(\Im\tau)\omega_J$、$\hat N=\omega^{-1}F=I$（另有 $F,\hat N$ 反号的解；(11.4) 的 $a\omega_J+b\omega_I$ 一般不恰当、周期也非 $2\pi$ 整数，不能用来构造 A-膜）。$G$ 单连通时 c.c. 膜唯一，否则差一个平坦线丛的扭转（p.186）。
 
 **记号**：$\omega_I,\omega_J,\omega_K$：三个复结构对应的辛形式；$\tau$：$C$ 的模参数；$F$：Chan–Paton 线丛曲率。
 
@@ -23,28 +23,17 @@
 
 ## 核心公式
 
-$$
-$(\omega^{-1}F)^2=-1$$F=(\Im\tau)\omega_J,\qquad \alpha=\frac{\Im\tau}{2\pi}\int_C|\dd^2z|\,\mathrm{Tr}\left(\phi_z\delta A_{\bar z}+\phi_{\bar z}\delta A_z\right)$
-$$
+$(\omega^{-1}F)^2=-1$
 
-$$
-$F=(\Im\tau)\omega_J,\qquad \alpha=\frac{\Im\tau}{2\pi}\int_C|\dd^2z|\,\mathrm{Tr}\left(\phi_z\delta A_{\bar z}+\phi_{\bar z}\delta A_z\right)$
-$$
+$F=(\Im\tau)\omega_J,\qquad \alpha=\frac{\Im\tau}{2\pi}\int_C|\mathrm{d}^2z|\,\mathrm{Tr}\left(\phi_z\delta A_{\bar z}+\phi_{\bar z}\delta A_z\right)$
 
 ## 定理与证明（或缺口）
 
-### c.c. 膜的曲率由几何唯一决定
+### c.c. 膜的曲率由几何确定（差定向）
 
 满足 $(\omega^{-1}F)^2=-1$ 的空间充满 rank-1 A-膜在 $M_H$ 上只有 $F=\pm(\Im\tau)\omega_J$（相差定向）；一般解 $(\Im\tau)(a\omega_J+b\omega_I)$、$a^2+b^2=1$ 在 $b\ne0$ 时不恰当且周期非 $2\pi$ 整数倍，不能定义膜。
 
-1. 条件 (11.1) 等价于 $\hat N=\omega^{-1}F$ 为近复结构，且 $\omega-\mathrm iF$ 全纯辛。
-   - *为什么*：(11.1) 就是 $\hat N^2=-1$，配合 $F$ 闭得全纯性。
-2. 故 $\omega$ 必须是某全纯辛形式的实部；在 $M_H$ 上取 $\omega=(\Im\tau)\omega_K$，则 $F=(\Im\tau)\omega_J$ 给出解。
-   - *为什么*：该 $\omega$ 正是全纯辛形式的实部。
-3. $\omega_J$ 在 $M_H$ 上恰当，故 $F=\dd\alpha$ 是平凡线丛上的曲率。
-   - *为什么*：恰当形式的周期为零，可定义整体联络。
-4. 一般解得 $b=0$：$b\ne0$ 时 $\omega-\mathrm iF$ 不恰当且周期非整。
-   - *为什么*：否则线丛与联络不存在。
+> 证明状态：**sketch**。原文 p.185–186 给出必要条件（$\omega$ 须是全纯辛形式的实部）、解 (11.2)，并以恰当性/整性排除 (11.4) 族；唯一性只以「If G is simply-connected … the c.c. brane is unique」一句断言，未展开论证，故记 sketch。
 
 出处：`B p.185–186 eq (11.4)`
 

@@ -6,13 +6,13 @@
 
 ## 一句话
 
-三维单极子方程 $F=\star\dd_A\phi$；在 $\mathbb R\times C$ 上给定左右边界条件后，其解空间模规范等于 Hecke 修改空间。
+三维单极子方程 $F=\star\mathrm{d}_A\phi$；在 $\mathbb R\times C$ 上给定左右边界条件后，其解空间模规范等于 Hecke 修改空间。
 
 ## 定义
 
-Bogomolny 方程是 $F=\star\,\dd_A\phi_0$，即 $\mathbb R^4$ 上平移不变瞬子方程在三维的约化，也就是标准的 BPS 单极子方程。在 $W=\mathbb R\times C$ 上，$C_-$ 固定丛 $E_-$、$C_+$ 令 $\phi_0=0$ 并取协变 Neumann 条件，解模规范后给出 $E_-\to E_+$ 的 Hecke 修改。
+Bogomolny 方程是 $F=\star\,\mathrm{d}_A\phi_0$，即 $\mathbb R^4$ 上平移不变瞬子方程在三维的约化，也就是标准的 BPS 单极子方程。在 $W=\mathbb R\times C$ 上，$C_-$ 固定丛 $E_-$、$C_+$ 令 $\phi_0=0$ 并取协变 Neumann 条件，解模规范后给出 $E_-\to E_+$ 的 Hecke 修改。
 
-**记号**：$A$：规范场；$\phi_0$：伴随标量（$\phi=\phi_0\dd s$）；$\star$：三维 Hodge 星。
+**记号**：$A$：规范场；$\phi_0$：伴随标量（$\phi=\phi_0\mathrm{d} s$）；$\star$：三维 Hodge 星。
 
 ## 要点（为什么需要它）
 
@@ -23,13 +23,9 @@ Bogomolny 方程是 $F=\star\,\dd_A\phi_0$，即 $\mathbb R^4$ 上平移不变�
 
 ## 核心公式
 
-$$
-$F=\star\,\dd_A\phi_0$$\iota_nF=0,\qquad \phi_0=0\quad (C_+)$
-$$
+$F=\star\,\mathrm{d}_A\phi_0$
 
-$$
 $\iota_nF=0,\qquad \phi_0=0\quad (C_+)$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -37,7 +33,7 @@ $$
 
 以 $E_-$、$E_+$ 为左右边界条件的 Bogomolny 方程解（模规范）与 $E_-\to E_+$ 的 Hecke 修改一一对应，两者有相同复结构，且解的指标等于 $\Delta_{^Lw}$。
 
-> 证明状态：**sketch**。原文 p.162 只说这“给出一个精确框架”，且只在复结构意义上成立；辛结构沿 $y$ 改变，完整对应还依赖 Pauly–Kronheimer 的指标计算。
+> 证明状态：**sketch**。原文 p.162 只说这“给出一个精确框架”，且只在复结构意义上成立；辛结构沿 $y$ 改变，完整对应还依赖 Pauly 的指标计算（Kronheimer 只提供等变瞬子的构造）。
 
 出处：`B p.162`
 
@@ -57,4 +53,4 @@ $$
 - B p.148–150（B p.148–150）
 - B p.162（B p.162）
 
-> 说明：A=原文 p.127 的方程、p.148–150 的边界条件、p.162 的复结构等同；B=把解空间与修改空间一一对应；C=指标公式归给 Pauly–Kronheimer（原文只引）。
+> 说明：A=原文 p.127 的方程、p.148–150 的边界条件、p.162 的复结构等同；B=把解空间与修改空间一一对应；C=指标公式归给 Pauly（Kronheimer 只提供等变瞬子的构造，原文 p.154–155）。

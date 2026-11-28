@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$J_+=-J_-=J,\qquad (1-\mathrm iJ)\partial\Phi=0$$\Psi=0:\quad \text{A-模型，靶空间 }M_H({}^LG,C)\text{，复结构 }K$
-$$
+$J_+=-J_-=J,\qquad (1-\mathrm iJ)\bar\partial\Phi=0$
 
-$$
 $\Psi=0:\quad \text{A-模型，靶空间 }M_H({}^LG,C)\text{，复结构 }K$
-$$
 
 ## 定理与证明（或缺口）
 

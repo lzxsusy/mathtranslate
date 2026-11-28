@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$$T_{\mu\nu}=\{Q,b_{\mu\nu}\},\qquad Q^2=0$$$$I_2=-\Big(\frac{t-t^{-1}}{e^2(t+t^{-1})}-\frac{\ii\theta}{8\pi^2}\Big)\int_M\mathrm{Tr}\,F\wedge F$$
-$$
+$$T_{\mu\nu}=\{Q,b_{\mu\nu}\},\qquad Q^2=0$$
 
-$$
-$$I_2=-\Big(\frac{t-t^{-1}}{e^2(t+t^{-1})}-\frac{\ii\theta}{8\pi^2}\Big)\int_M\mathrm{Tr}\,F\wedge F$$
-$$
+$$I_2=-\Big(\frac{t-t^{-1}}{e^2(t+t^{-1})}-\frac{\mathrm{i}\theta}{8\pi^2}\Big)\int_M\mathrm{Tr}\,F\wedge F$$
 
 ## 定理与证明（或缺口）
 
@@ -37,7 +33,7 @@ $$
 
 扭化后的作用量 $I=I_0+I_1+I_2$ 的度规变化可写成 $\delta_t(\cdots)$（$Q$-恰当），且 $I_2$ 不含度规；故在闭四维流形上无插入的配分函数不依赖度规。
 
-> 证明状态：**sketch**。原文 p.35 只断言『the change in I in a change in the metric is of the form δt(...)』与『I is the action of a topological field theory』，未展开配分函数不变性的证明；以下步骤为我们的整理。
+> 证明状态：**sketch**。原文 p.35 只断言『the change in I in a change in the metric of M is of the form δt(...)』与『I is the action of a topological field theory』，未展开配分函数不变性的证明；以下步骤为我们的整理。
 
 出处：`B p.35 eq (3.49)`
 
@@ -52,8 +48,8 @@ $$
 ## 常见误解
 
 - 把『拓扑场论』理解为完全不含度规：度规仍出现在中间步骤，只是其变化是 $Q$-恰当的。
-- 以为所有 $t$ 给出同一个二维理论：$t=\pm\ii$ 对应 B-模型型、实 $t$ 对应 A-模型型，复结构不同。
-- 忘记扭化破坏幺正性：此类 TQFT 只在欧氏号差下有意义。
+- 以为所有 $t$ 给出同一个二维理论：$t=\pm\mathrm{i}$ 对应 B-模型型、实 $t$ 对应 A-模型型，复结构不同。
+- 以为扭化在洛伦兹号差下同样好用：原文 p.16 说 TQFT 最自然在欧氏号差下构造，本文的 twisting 在洛伦兹号差下并不好用。
 
 ## 相关卡
 

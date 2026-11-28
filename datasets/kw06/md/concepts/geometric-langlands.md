@@ -10,7 +10,7 @@
 
 ## 定义
 
-几何 Langlands 对应断言：$C$ 上 $^L G$ 的局部系统（等价地 $\mathrm{Bun}_{{}^LG}$ 上的 D-模）与 $\mathrm{Bun}_G$ 上的 Hecke 特征层（holonomic D-模）之间存在自然对应。本文用扭化 $\mathcal N=4$ 理论的 S-对偶与膜范畴给出它的物理来源，但只处理非分歧情形。
+几何 Langlands 对应断言：$C$ 上 $^L G$ 的局部系统（即 $\pi_1(C)$ 的同态）与稳定丛模空间 $M(G,C)$ 上的 Hecke 特征层（同时是 D-模）之间存在自然的对应。原文随即指出：Hecke 算子会把丛带出稳定域，因此真正要构造的是全体 $G$-丛的栈 $\mathrm{Bun}_G(C)$ 上的 D-模（p.184）。本文用扭化 $\mathcal N=4$ 理论的 S-对偶与膜范畴给出它的物理来源，只处理非分歧情形。
 
 **记号**：$^L G$：Langlands 对偶群；$\mathrm{Bun}_G$：$G$-丛的模栈；$\vartheta$：$\pi_1(C)\to{}^LG_{\mathbb C}$ 的同态。
 
@@ -18,18 +18,14 @@
 
 1. 它是全文的靶心：§1 列为第四个主要想法，§8–§11 逐步搭物理实现。
 2. 它把规范理论翻译成表示论：$^L G$ 局部系统对应 $\mathrm{Bun}_G$ 上的 Hecke 特征层。
-3. 本文的贡献是把 Hecke 特征层实现为磁特征膜（type F），但 type F 住在 $M_H(G,C)$、D-模住在 $M(G,C)$，还缺一环。
+3. 本文的贡献是把 Hecke 特征层实现为磁特征膜（type F），但 type F 住在 $M_H(G,C)$、而 D-模应住在 $\mathrm{Bun}_G$（全体丛的栈；只在稳定部分才是 $M(G,C)$），还缺一环。
 4. 严格陈述与证明属于几何 Langlands 文献；本文给的是物理动机与一致性检验。
 
 ## 核心公式
 
-$$
-$\vartheta:\pi_1(C)\to{}^LG_{\mathbb C}\ \longleftrightarrow\ \mathcal F_\vartheta\in \mathrm{D}\text{-}\mathrm{mod}(\mathrm{Bun}_G)$$\mathbb H_x^V(\mathcal F_\vartheta)\cong V\otimes\mathcal F_\vartheta$
-$$
+$\vartheta:\pi_1(C)\to{}^LG_{\mathbb C}\ \longleftrightarrow\ \mathcal F_\vartheta\in \mathrm{D}\text{-}\mathrm{mod}(\mathrm{Bun}_G)$
 
-$$
 $\mathbb H_x^V(\mathcal F_\vartheta)\cong V\otimes\mathcal F_\vartheta$
-$$
 
 ## 定理与证明（或缺口）
 

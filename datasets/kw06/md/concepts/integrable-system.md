@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$H_{\alpha,i}=\int_C\alpha\wedge P_i(\varphi),\qquad \alpha\in H^1(C,K_C^{1-d_i})$$\{H_{\alpha,i},H_{\beta,j}\}_{\Omega_I}=0,\qquad G=SU(2):\quad H_a=\int_C\alpha_a\wedge\mathrm{Tr}\,\varphi^2$
-$$
+$H_{\alpha,i}=\int_C\alpha\wedge P_i(\varphi),\qquad \alpha\in H^1(C,K_C^{1-d_i})$
 
-$$
 $\{H_{\alpha,i},H_{\beta,j}\}_{\Omega_I}=0,\qquad G=SU(2):\quad H_a=\int_C\alpha_a\wedge\mathrm{Tr}\,\varphi^2$
-$$
 
 ## 定理与证明（或缺口）
 

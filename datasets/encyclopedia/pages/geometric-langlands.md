@@ -123,7 +123,7 @@ compiled_from:
   - id: glc/concept/laumon-sheaf
     hash: f004110a67877e62
   - id: glc/concept/vanishing-theorem
-    hash: 4db8a3f1aa34c9eb
+    hash: 0ca8f845e327ee73
   - id: glc/concept/whittaker-conservativity
     hash: 21fbeb31a3294d17
   - id: glc1/concept/automorphic-category
@@ -158,7 +158,7 @@ compiled_from:
 
 # 几何 Langlands 对应是什么：从谱定理到五部曲
 
-> 本页是新版综述（v1.0，2026-11-27）。底本 Ben-Zvi 2026 负责叙事骨架，Scholze 2026 Bourbaki 1252 中译负责证明主线，陈麟 2023 讲义中译补技术细节，Laumon 2002 与 GLC I–V 作历史层。读法：概念旁的 card 宏打开资料卡；段末的〔…〕是出处，§0.6 给出简称到仓库文件的映射。旧页（以 Laumon 2002 为底本）已归档为 [v0.3](work/geometric-langlands-v0.3-2026-11-27.md)。
+> 本页是新版综述（v1.0.1，2026-11-27）。底本 Ben-Zvi 2026 负责叙事骨架，Scholze 2026 Bourbaki 1252 中译负责证明主线，陈麟 2023 讲义中译补技术细节，Laumon 2002 与 GLC I–V 作历史层。读法：概念旁的 card 宏打开资料卡；段末的〔…〕是出处，§0.6 给出简称到仓库文件的映射。旧页（以 Laumon 2002 为底本）已归档为 [v0.3](work/geometric-langlands-v0.3-2026-11-27.md)。
 
 ## 0 导读
 
@@ -166,19 +166,19 @@ compiled_from:
 
 几何 Langlands 对应（GLC）是**自守层的代数谱定理**：Bun_G 上的自守层可以分解为「单色」对象，这些对象同时对角化 Hecke 算子的作用，而对应的「颜色」或「频率」就是 Ĝ-局部系统 {{card:bzg/concept/glc-overview}}。底本摘要的原话是：它断言一类称为自守层的微分方程可分解为单色对象，后者对角化自然对称（Hecke 算子）的作用，并描述相应的颜色或频率（Langlands 参数）〔BZ26 p.1〕。
 
-三件事要立刻钉住。其一，「对角化」是字面的：Hecke 算子构成一族两两交换的函子，交换性保证同时对角化存在。其二，特征值不是数，而是**局部系统**——一个几何对象；把「数」换成「空间」，正是整个理论从经典跨到几何的那一步。其三，被分解的不是某一个层，而是整个层范畴，所以 GLC 的结论是范畴等价，不是逐个对象的配对 {{card:bzg/concept/glc-statement}}〔BZ26 p.13 §2.5〕。
+三件事要立刻钉住。其一，「对角化」是字面的：Hecke 算子构成一族两两交换的函子，交换性是对角化的前提，但联合对角化不是交换性的形式推论——还要求每个算子本身可对角化（半单）；在 GLC 里这一步由谱作用定理实现，不是从交换性推出的。其二，特征值不是数，而是**局部系统**——一个几何对象；把「数」换成「空间」，正是整个理论从经典跨到几何的那一步。其三，被分解的不是某一个层，而是整个层范畴，所以 GLC 的结论是范畴等价，不是逐个对象的配对 {{card:bzg/concept/glc-statement}}〔BZ26 p.13 §2.5〕。
 
 ### 0.2 两个模空间、两个范畴、两个方向
 
 A 侧（automorphic，问题侧）是 Bun_G，即 X 上 G-丛的模叠；GL_n 时它就是秩 n 向量丛的模叠 {{card:bzg/concept/bun-g}}。它扮演经典情形里「空间」的角色，要做的则是这个空间上的调和分析：把层按对称性拆开〔BZ26 p.7 §1.4.3〕〔BZ26 p.9 §2.2〕。B 侧（spectral，答案侧）是 Loc_Ĝ，即 Ĝ-局部系统的模叠——基本群到 Ĝ 的表示空间，扮演频率空间或颜色空间 {{card:bzg/concept/loc-g-betti}}；de Rham 版取带平坦联络的 Ĝ-丛，与 Betti 版解析上相同、代数上不同 {{card:bzg/concept/loc-g-derham}}〔BZ26 p.11 §2.3〕。
 
-两个范畴因此是：自守侧 Shv(Bun_G)（de Rham 版为 D-mod(Bun_G)），谱侧 QCoh(Loc_Ĝ)，精确形式换成 IndCoh_𝒩(Loc_Ĝ) {{card:bzg/concept/indicoh-nilpotent-support}}。方向是「谱侧 → 自守侧」：给一个 Ĝ-局部系统 E，得到 Bun_G 上一个以 E 为特征值的 Hecke 特征层 Aut_E；整体形式把这个逐点构造升级为函子〔BZ26 p.13 §2.5〕〔CL23 书页 5（PDF 10）〕。
+两个范畴因此是：自守侧 Shv(Bun_G)（de Rham 版为 D-mod(Bun_G)），谱侧 QCoh(Loc_Ĝ)，精确形式换成 IndCoh_𝒩(Loc_Ĝ) {{card:bzg/concept/indicoh-nilpotent-support}}。逐点构造的方向是「谱侧 → 自守侧」：给一个 Ĝ-局部系统 $E$，得到 $\operatorname{Bun}_G$ 上一个以 $E$ 为特征值的 Hecke 特征层 $\operatorname{Aut}_E$。但整体定理的函子方向相反：$L_G$ 把自守侧送到谱侧，谱作用则让 $\operatorname{QCoh}(\operatorname{Loc}_{\hat G})$ 作用在自守范畴上，给出自守→谱的整体结构；不要把逐点构造当成 $L_G$ 的同向升级〔BZ26 p.13 §2.5〕〔CL23 书页 5（PDF 10）〕。
 
 方向在两侧并不对称。数域 Langlands 里 Galois 侧是神秘的、自守侧是已知的，信息从自守流向 Galois；GLC 里两侧都是代数量，方向被拉平了〔BZ26 p.8 §1.4.4〕。
 
 ### 0.3 为什么叫「几何」
 
-经典 Langlands 的舞台是数域 F 与其绝对 Galois 群，对象是 G(F) 的表示；GLC 同时换掉三样东西：数域换成 ℂ 上的光滑射影曲线 X（等价地，紧 Riemann 面），表示换成 X 上的层，Galois 表示换成基本群到 Ĝ 的局部系统〔BZ26 p.6–7 §1.4〕。所以「几何」不是修饰词，而是说这套对应住在曲线、层、模叠这三件几何物件上，不住在数域与表示上。
+经典 Langlands 的舞台是数域 F 与其绝对 Galois 群，对象是 $G(\mathbb A_F)$ 的自守表示（$G(F)$ 作为离散子群作用）；GLC 同时换掉三样东西：数域换成 ℂ 上的光滑射影曲线 X（等价地，紧 Riemann 面），表示换成 X 上的层，Galois 表示换成基本群到 Ĝ 的局部系统〔BZ26 p.6–7 §1.4〕。所以「几何」不是修饰词，而是说这套对应住在曲线、层、模叠这三件几何物件上，不住在数域与表示上。
 
 Weil 罗塞塔把这件事讲得最清楚：三栏并置——数域、F_q 上的函数域、代数闭域上的曲线，同一套猜想各有版本，第三栏就是几何版〔SCH26 p.1–2〕。函数域那一栏说明了曲线为何自然：它和 ℂ 上的曲线共享同一套「点—局部域—整体域」结构〔SCH26 p.7–8〕。第三栏能做得更细，是因为在 ℂ 上「层」与「局部系统」都是代数几何对象，可以谈范畴、谈六函子，而不只是谈迹函数〔BZ26 p.8 §2.1〕。
 
@@ -243,11 +243,11 @@ Fourier 变换让谱定理变成可算的：x 侧的平移变成 t 侧乘 e^{2π
 
 阿贝尔情形（G = GL₁ 或环面）里，Hecke 算子就是「按点修改丛」，谱侧是 Pic 或对偶环面，Fourier–Mukai 直接给出对应；GL₁ 的无分歧几何类域论已经是定理 {{card:glc/concept/geometric-class-field-theory}}〔BZ26 p.12 §2.4〕〔CL23 书页 2–3（PDF 7–8）〕。非阿贝尔的困难在于：修改丛不再由点参数化，而要取仿射 Grassmann 簇 Gr = LG/LG₊；其 LG₊-轨道（等价于双陪集 LG₊\LG/LG₊）对应 Ĝ 的不可约表示（最高权）〔BZ26 p.14 §3.1〕。
 
-于是 Ĝ 出现了，而且是被「逼」出来的：Hecke 算子要交换，球 Hecke 范畴 Sph_G 就必须是交换幺半范畴；几何 Satake 说的是张量范畴等价 Sph_G ≃ Rep(Ĝ)；Hecke 算子的联合特征值则由 Ĝ-局部系统（Loc_Ĝ）参数化 {{card:bzg/concept/geometric-satake}}〔BZ26 p.16 §3.3〕〔BZ26 p.17 §3.5〕。这条链是：Hecke 族交换 ⇒ 同时对角化 ⇒ 谱侧是 Ĝ-局部系统。底本说得更重——「GLC 给出 Ĝ 从哪来的根本描述」〔BZ26 p.6–7 §1.4〕。这里只留一句预告：对偶群可以从交换性里读出来，而交换性的来源是 factorization algebra 提供的隐藏结构，留给 §3。
+于是 Ĝ 出现了，而且是被「逼」出来的：Hecke 算子要交换，球 Hecke 范畴 Sph_G 就必须是交换幺半范畴；几何 Satake 说的是张量范畴等价 Sph_G ≃ Rep(Ĝ)；Hecke 算子的联合特征值则由 Ĝ-局部系统（Loc_Ĝ）参数化 {{card:bzg/concept/geometric-satake}}〔BZ26 p.16 §3.3〕〔BZ26 p.17 §3.5〕。这里的关键不是「交换 ⇒ 对角化」的形式推理：几何 Satake 把 $\operatorname{Sph}_G$ 识别为 $\operatorname{Rep}(\hat G)$，谱作用再把联合特征值实现为 $\operatorname{Loc}_{\hat G}$。底本说得更重——「GLC 给出 Ĝ 从哪来的根本描述」〔BZ26 p.6–7 §1.4〕。这里只留一句预告：对偶群可以从交换性里读出来，而交换性的来源是 factorization algebra 提供的隐藏结构，留给 §3。
 
 ### 1.5 与经典 Langlands 的关系
 
-几何版不是经典版的替代，而是它在函数域一栏的范畴化。经典陈述配对「G(F) 的尖点表示」与「Galois 表示（或 L-参数）」；几何陈述配对「Bun_G 上的层范畴」与「Loc_Ĝ 上的（指示）凝聚范畴」〔BZ26 p.7 §1.4.3〕〔SCH26 p.1–2〕。前者里的每个不可约对象对应后者里的一个单色对象（Hecke 特征层），但后者还多出可约对象、导出结构与非单色层——这些正是几何版多出来的信息〔CL23 书页 3（PDF 8）〕。函数域情形的经典 Langlands（GL_n）已由 Drinfeld 与 Lafforgue 定理化〔LAU02 906--1〕；几何侧 char 0 的主定理是另一条线：两者是同一罗塞塔的两栏，不是谁蕴含谁〔SCH26 p.7–9〕。
+几何版不是经典版的替代，而是它在函数域一栏的范畴化。经典陈述配对「$G(\mathbb A_F)$ 的尖点自守表示（尖点性由沿真抛物子群的常数项定义）」与「Galois 表示（或 L-参数）」；几何陈述配对「Bun_G 上的层范畴」与「Loc_Ĝ 上的（指示）凝聚范畴」〔BZ26 p.7 §1.4.3〕〔SCH26 p.1–2〕。前者里的每个不可约对象对应后者里的一个单色对象（Hecke 特征层），但后者还多出可约对象、导出结构与非单色层——这些正是几何版多出来的信息〔CL23 书页 3（PDF 8）〕。函数域情形的经典 Langlands（GL_n）已由 Drinfeld 与 Lafforgue 定理化〔LAU02 906--1〕；几何侧 char 0 的主定理是另一条线：两者是同一罗塞塔的两栏，不是谁蕴含谁〔SCH26 p.7–9〕。
 
 ### 本节思路图
 
@@ -321,7 +321,7 @@ Betti 版是特征簇：Loc^B_Ĝ(C) = {(A_i,B_i) ∈ Ĝ^{2g} : ∏_{i=1}^{g} [A_
 
 de Rham 版是带平坦联络的 Ĝ-丛 {{card:bzg/concept/loc-g-derham}}。它是 Bun_Ĝ 某个拟紧开子集上的仿射丛（扭曲余切丛）；解析上与 Betti 一致（Riemann–Hilbert），代数上更「胖」，甚至不仿射。g=1、G=GL₁ 时两版一个是 (ℂ^×)²、一个是椭圆曲线上的 ℂ-丛，Serre 的例子〔BZ26 p.11 §2.3〕。
 
-为什么不是 QCoh(Loc_Ĝ)？QCoh 只记得「向量丛式」对象，而自守侧含摩天楼型的奇点对象：没有有限向量丛分解，只能作为「广义函数」出现。IndCoh 正是补这个缺口的扩张，它允许奇异支撑，Hom 与张量积都与 QCoh 不同 {{card:bzg/concept/indicoh-nilpotent-support}}〔BZ26 p.21–22 §5.1〕。
+为什么不是 $\operatorname{QCoh}(\operatorname{Loc}_{\hat G})$？$\operatorname{QCoh}$ 的紧对象是完美复形（向量丛），而谱侧需要允许奇异点上的摩天楼型凝聚层：它们仍是拟凝聚层，但不是完美复形、没有有限向量丛分解，只能作为「广义函数」出现。$\operatorname{IndCoh}$ 把紧对象扩大到所有凝聚层，补的就是这个缺口；再叠加 §2.6 的幂零奇异支撑条件，才得到 $\operatorname{IndCoh}_{\mathcal N}$ {{card:bzg/concept/indicoh-nilpotent-support}}〔BZ26 p.21–22 §5.1〕。
 
 那为什么也不是整个 IndCoh？因为并非所有方向的奇性都该允许。[AG15] 定出的条件是奇异支撑落在 Loc_Ĝ 的整体幂零锥 𝒩 内：SS(F) ⊂ 𝒩。只允许幂零方向的奇性，不许环面方向——GL₁ 时幂零锥只剩零截面，IndCoh_𝒩 退回 QCoh，与早已懂透的经典情形吻合。记这个子范畴为 IndCoh_𝒩(Loc_Ĝ)，它把 QCoh 收作零奇异支撑的那一部分 {{card:bzg/concept/indicoh-nilpotent-support}}〔BZ26 p.21 §5.1〕。
 
@@ -341,7 +341,7 @@ GL₁（以及环面）是最简单、能从头走到尾的情形，也是检验
 
 把两侧接起来，主定理的精确形式是 Shv(Bun_G) ≃ IndCoh_𝒩(Loc_Ĝ)。它对两套 flavor 各成立一次：de Rham 侧左边是 DMod(Bun_G)，Betti 侧左边是 Shv_𝒩(Bun_G)。定理的另一半是作用相容——谱侧 QCoh(Loc_Ĝ) 经 spectral action 作用于 Shv(Bun_G)，等价把它送到 IndCoh_𝒩(Loc_Ĝ) 的自然张量积作用 {{card:bzg/concept/glc-statement}}〔BZ26 p.21–22 §5.1〕。
 
-底本 §2.5 先给的其实是 QCoh 版，并立刻自注 not quite correct as stated，把修正指向 §5.1〔BZ26 p.13 §2.5〕。所以引用时必须带上 𝒩：写成 QCoh(Loc_Ĝ) 是弱形式，写成 IndCoh(Loc_Ĝ) 则丢掉幂零支撑条件、范畴太大，两种写法都会把定理说成假的。
+底本 §2.5 先给的其实是 QCoh 版，并立刻自注 not quite correct as stated，把修正指向 §5.1〔BZ26 p.13 §2.5〕。所以引用时必须带上 𝒩：写成 $\operatorname{QCoh}(\operatorname{Loc}_{\hat G})$ 按字面不成立（底本自注 not quite correct as stated），不是可用的弱化版本，写成 IndCoh(Loc_Ĝ) 则丢掉幂零支撑条件、范畴太大，两种写法都会把定理说成假的。
 
 证明状态要分两栏写，不能合并。char 0 已经是定理，由五篇论文合成（[GR24a]、[ABC⁺24b]、[CCF⁺24]、[ABC⁺24a]、[GR24b]）〔BZ26 p.13 §2.5〕。char p 只有条件版本：要求 p 相对 G 充分大，且 p 不是 G 的挠素数（SCH26 脚注写明），并把 Loc_Ĝ 换成开闭子叠 LocSys′_Ĝ；LocSys′ ≠ LocSys，条件版本不能当无条件定理用〔SCH26 p.14 §2 脚注 15〕。细节归 §7。
 
@@ -399,7 +399,7 @@ flowchart LR
 
 记号接着 §2，不再推导：$\operatorname{Hck}_n(X)$ 参数化三元组 $(x,L'\subset L)$，两张图 $p:\operatorname{Hck}\to\operatorname{Fib}$、$(q,p'):\operatorname{Hck}\to X\times\operatorname{Fib}$，$H(K)=(q,p')_*p^*K[n-1]$；$(q,p')$ 的相对维数 $n-1$ 就是移位的来源〔LAU02 906--7〕；要记住三件事〔BZ26 p.14 §3.1〕。
 
-其一，$\hat G$ 在此只是组合对象：$x$ 处的修改由双陪集 $\operatorname{Gr}=LG_+\backslash LG/LG_+$ 参数化，高斯消元的变体给出这些轨道与「对偶环面特征的 Weyl 轨道」的一一对应，再经最高权到 $\hat G$ 的不可约表示；此处的 $\hat G$ 只是「有对偶环面、同一 Weyl 群」的产物〔BZ26 p.14 §3.1〕。
+其一，$\hat G$ 在此只是组合对象：$x$ 处的修改由仿射 Grassmann 簇 $\operatorname{Gr}=LG/LG_+$ 参数化；其 $LG_+$-轨道（等价于双陪集 $LG_+\backslash LG/LG_+$）与「对偶环面特征的 Weyl 轨道」一一对应（高斯消元的变体给出这一对应），再经最高权到 $\hat G$ 的不可约表示；此处的 $\hat G$ 只是「有对偶环面、同一 Weyl 群」的产物〔BZ26 p.14 §3.1〕。
 
 其二，双陪集没有结合乘法，线性化之后才有：测度上得到 Hecke 代数，换成层得到 $\operatorname{Sph}_G=\operatorname{Shv}(\operatorname{Gr})^{LG_+}$ 与 $F*G=m_!(F\boxtimes G)$ {{card:bzg/concept/spherical-hecke-category}}〔BZ26 p.15 §3.1〕。
 
@@ -538,7 +538,7 @@ flowchart TD
 
 ### 5.4 枢纽：ambidexterity
 
-**为什么难。** 它不是一条估计，而是一个 (∞,2)-范畴的伴随陈述：L^cusp 有两个伴随，要证它们差扭相等。BZ26 把 §5.1 整节叫「先做一点泛函分析」：D(Bun_G) 要像范畴 Hilbert 空间那样自对偶，谱侧才只能取 IndCoh（广义函数），奇异支撑对应波前集；ambidexterity 就是这套分析里「算子与其伴随可逆」的性质，故 §5.5 称它「更精细的泛函分析」〔BZ26 p.21–22 §5.1；p.26 §5.5〕。「全证明里技术门槛最高的一步」是编者判断（BZ26 只说它更精细、并为它单列一篇，未明说最难）。若当技术引理，就会以为单射加满射已经足够；两个半句之间差的正是这个伴随同构，所以它单列一篇。
+**为什么难。** 它不是一条估计，而是一个 (∞,2)-范畴的伴随陈述：L^cusp 有两个伴随，要证它们差扭相等。BZ26 把 §5.1 整节叫「先做一点泛函分析」：D(Bun_G) 要像范畴 Hilbert 空间那样自对偶，谱侧才只能取 IndCoh（广义函数），奇异支撑对应波前集；ambidexterity 说的是 $L^{cusp}$ 的左、右伴随存在，并在对偶识别下相差同一个扭转而同构；它不是「算子与其伴随可逆」，故 §5.5 称它「更精细的泛函分析」〔BZ26 p.21–22 §5.1；p.26 §5.5〕。「全证明里技术门槛最高的一步」是编者判断（BZ26 只说它更精细、并为它单列一篇，未明说最难）。若当技术引理，就会以为单射加满射已经足够；两个半句之间差的正是这个伴随同构，所以它单列一篇。
 
 **旧 FGV 路线是另一条链。** Laumon 层 L_E → Fourier–Deligne → 消没定理（d > nk(2g−2) 时 Av_E^d = 0）⇒ 洁净性 j_{k,!}F_k ≅ j_{k,*}F_k（IC 的 ! 与 * 延拓一致）→ 沿 Drinfeld 的 Y^n_d 下降得 Aut_E〔CL23 书页 37–40（PDF 42–45）§5.7–§6.2〕{{card:glc/concept/laumon-sheaf}}{{card:glc/concept/vanishing-theorem}}{{card:glc/concept/cleanness-theorem}}{{card:sy0246/concept/main-theorem-fgv}}。它的逻辑型是「对每个 oper 参数造对象」，核心投入是消失估计；新路线的逻辑型是「证函子是等价」，核心投入是伴随同构。两条链共享 Whittaker 与消没的技术遗产，但新路线不是旧链的延长：命题类型与收口工具都换了——Beilinson 投影子与 IndCoh_Nilp 扮演旧路线里 IC 与洁净性的角色。
 

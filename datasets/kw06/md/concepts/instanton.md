@@ -16,20 +16,16 @@
 
 ## 要点（为什么需要它）
 
-1. 它给 $\theta$ 角物理意义：路径积分按 $e^{\ii\theta k}$ 加权不同瞬子扇区，$\theta$ 的 $2\pi$ 周期由此而来。
+1. 它给 $\theta$ 角物理意义：路径积分按 $e^{\mathrm{i}\theta k}$ 加权不同瞬子扇区，$\theta$ 的 $2\pi$ 周期由此而来。
 2. 消失定理说明 $t\ne0,\infty$ 时解空间不受瞬子数影响，这是配分函数 $t$ 无关性的关键。
-3. $t=0,\infty$ 对应瞬子/反瞬子极限，是 A-模型与 B-模型分界的几何线索。
+3. $t=0,\infty$ 是退化端点（瞬子/反瞬子分支的极限），对应复结构 $I$ 与 $-I$ 下的 A-模型；B-模型出现在 $t=\pm\mathrm i$。
 4. 瞬子数也是四维拓扑荷，与 't Hooft 线的磁荷及单极子冒泡密切相关。
 
 ## 核心公式
 
-$$
-$$k=\frac1{8\pi^2}\int_M\mathrm{Tr}\,F\wedge F\in\mathbb Z$$$$\int_M\mathrm{Tr}\,F\wedge F=\int_M\mathrm{Tr}\big[V_+(t)\wedge V_+(-t^{-1})+V_-(t)\wedge V_-(-t^{-1})\big]$$
-$$
+$$k=\frac1{8\pi^2}\int_M\mathrm{Tr}\,F\wedge F\in\mathbb Z$$
 
-$$
 $$\int_M\mathrm{Tr}\,F\wedge F=\int_M\mathrm{Tr}\big[V_+(t)\wedge V_+(-t^{-1})+V_-(t)\wedge V_-(-t^{-1})\big]$$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -57,7 +53,7 @@ $$
 3. $f(t)=(t-t^{-1})/(t+t^{-1})$ 的唯一极小在 $t=0$、唯一极大在 $t=\infty$，故 $t\ne0,\infty$ 无解。
    - *为什么*：$f$ 的单调性；原文 p.30 末句。
 
-出处：`B p.30 eq (3.34)`
+出处：`B p.29 eq (3.34)`
 
 ## 常见误解
 
@@ -73,6 +69,6 @@ $$
 
 - B p.10（B p.10）
 - B p.28（B p.28 eq (3.32)）
-- B p.30（B p.30 eq (3.34)）
+- B p.29（B p.29 eq (3.34)）
 
-> 说明：A=原文：瞬子数=第二陈数 (p.10)、定理 1 与恒等式 (3.32) (p.28)、定理 1' 与 (3.34) (p.30)；C=整理：summary、key_points、pitfalls 与两条定理的步骤措辞（原文给了证明骨架，故标 complete）。
+> 说明：A=原文：瞬子数=第二陈数 (p.10)、定理 1 与恒等式 (3.32) (p.28)、定理 1' 与 (3.34) (p.29)；C=整理：summary、key_points、pitfalls 与两条定理的步骤措辞（原文给了证明骨架，故标 complete）。

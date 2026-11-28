@@ -10,9 +10,9 @@
 
 ## 定义
 
-仿射 Grassmannian 是形式圆盘上 $G_{\mathbb C}$-丛平凡化的空间：$\mathrm{Gr}_G=G_{\mathbb C}((z))/G_{\mathbb C}[[z]]$，本文也写成 $G_{\mathbb C}(X)/G_{\mathbb C}(\mathcal O)$，其中 $X$ 是 $C$ 上的有理函数域、$\mathcal O$ 是 $p_0$ 处的局部环。它参数化在一点外有固定平凡化的丛，即 Hecke 修改。
+仿射 Grassmannian 是形式圆盘上 $G_{\mathbb C}$-丛平凡化的空间：$\mathrm{Gr}_G=G_{\mathbb C}((z))/G_{\mathbb C}[[z]]$，本文也写成 $G_{\mathbb C}(X)/G_{\mathbb C}(\mathcal O)$，其中 $X$ 是 $C^*$ 上全纯、并可亚纯延拓到 $\mathbb{CP}^1$ 的函数环，$\mathcal O$ 是 $U_0\simeq\mathbb C$ 上全纯函数的环。它参数化在一点外有固定平凡化的丛，即 Hecke 修改。
 
-**记号**：$X$：$C$ 上有理函数域；$\mathcal O$：$p_0$ 处局部环；$^Lw$：$^L G$ 的权。
+**记号**：$X$：$C^*$ 上全纯、可亚纯延拓到 $\mathbb{CP}^1$ 的函数环；$\mathcal O$：$U_0\simeq\mathbb C$ 上全纯函数环；$^Lw$：$^L G$ 的权。
 
 ## 要点（为什么需要它）
 
@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$\mathrm{Gr}_G=G_{\mathbb C}((z))/G_{\mathbb C}[[z]]=G_{\mathbb C}(X)/G_{\mathbb C}(\mathcal O)$$g_{ji}(z)=z^{-m_j}f_{ji}(z),\qquad \dim Y({}^Lw)=\Delta_{{}^Lw}=\sum_{i<j}(a_i-a_j)$
-$$
+$\mathrm{Gr}_G=G_{\mathbb C}((z))/G_{\mathbb C}[[z]]=G_{\mathbb C}(X)/G_{\mathbb C}(\mathcal O)$
 
-$$
 $g_{ji}(z)=z^{-m_j}f_{ji}(z),\qquad \dim Y({}^Lw)=\Delta_{{}^Lw}=\sum_{i<j}(a_i-a_j)$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -37,7 +33,7 @@ $$
 
 $\mathbb{CP}^1$ 上 rank-$N$ 丛连同 $p_0$ 外的固定全纯平凡化由过渡函数 $g(z)$ 决定；模去 $p_0$ 邻域的平凡化（即 $G_{\mathbb C}(\mathcal O)$）后正是 $\mathrm{Gr}_G$，权 $^Lw=(m_1,\dots,m_N)$ 的修改对应 $g_{ji}=z^{-m_j}\delta_{ji}$ 的轨道。
 
-> 证明状态：**sketch**。原文 p.146 只给同构陈述与过渡函数的直观说明，未证严格等价；一般 $G$ 的 (9.34) 也是陈述。
+> 证明状态：**sketch**。原文 p.146 只给同构陈述与过渡函数的直观说明，未证严格等价；一般 $G$ 的 (9.34)（p.148）也是陈述。
 
 出处：`B p.146 eq (9.31)`
 

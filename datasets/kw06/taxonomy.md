@@ -15,7 +15,7 @@
 | B | 扭化与拓扑 | 方法：GL 扭化、一族 4d TFT、$\mathbb{CP}^1$ 参数族、消失定理、$\Psi$ | 16–38 |
 | C | 舞台：曲线与模空间 | 场地：Riemann 面、Higgs 丛、$\mathcal M_H$ 超凯勒商、Hitchin 纤维化、可积性 | 38–56 |
 | D | 二维、膜与算子 | 接口：2d sigma 模型、A/B-模型、镜像、A/B-膜、Wilson/'t Hooft 算子、特征膜 | 56–123 |
-| E | Langlands 与翻译器 | 结论：Hecke 修改与特征层、仿射 Grassmannian、Bogomolny、c.c. 膜、D-模、§12 检查表 | 123–222 |
+| E | Langlands 与翻译器 | 结论：Hecke 修改与特征层、仿射 Grassmannian、Bogomolny、c.c. 膜、D-模、§12 检查表 | 123–221 |
 
 ## `related` 的语义
 

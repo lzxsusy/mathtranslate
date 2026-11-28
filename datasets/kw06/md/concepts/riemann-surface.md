@@ -19,17 +19,13 @@
 1. 整条论证链的几何舞台：$G$-丛、Hitchin 方程、Hecke 算子都定义在 $C$ 上，$M_H$ 随 $(G,C)$ 变化。
 2. 取 $g>1$ 使半单群的一般平坦联络不可约，于是 $M_H$ 的一般点光滑，奇点（可约解）只占低维。
 3. 复维为 1 是关键：$(0,2)$-形式空间为零，$\bar\partial^2=0$ 自动成立，所以任意联络都给出全纯丛结构。
-4. 紧性往下传：$C$ 紧、$M=\Sigma\times C$ 紧，紧化与 Hitchin 纤维的紧性都依赖它。
+4. $C$ 紧是 Hitchin 纤维（环面）紧的前提；$\Sigma$ 可紧可非紧（如 $\mathbb R^2$），$M=\Sigma\times C$ 只在 $\Sigma$ 紧时紧（p.38）。
 
 ## 核心公式
 
-$$
-$\dim_{\mathbb C}H^0(C,K_C^{\,n})=(2n-1)(g-1)\quad(n\ge 1)$$M=\Sigma\times C,\qquad g=\mathrm{genus}(C)>1$
-$$
+$\dim_{\mathbb C}H^0(C,K_C^{\,n})=(2n-1)(g-1)\quad(n\ge 2)$
 
-$$
 $M=\Sigma\times C,\qquad g=\mathrm{genus}(C)>1$
-$$
 
 ## 定理与证明（或缺口）
 

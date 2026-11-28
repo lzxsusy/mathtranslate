@@ -10,7 +10,7 @@
 
 ## 定义
 
-四维 $\mathcal N=4$ 超对称杨–米尔斯理论由十维超对称杨–米尔斯理论作维数约化得到：十维的规范场给出一规范场，正手征旋量给出四个外尔费米子，再加六个实标量，共 16 个超荷。它的 R-对称群为 $\mathrm{SU}(4)_R\cong\mathrm{Spin}(6)$，复耦合为 $\tau=\theta/2\pi+4\pi\ii/e^2$。
+四维 $\mathcal N=4$ 超对称杨–米尔斯理论由十维超对称杨–米尔斯理论作维数约化得到：十维的规范场给出一规范场，正手征旋量给出四个外尔费米子，再加六个实标量，共 16 个超荷。它的 R-对称群为 $\mathrm{SU}(4)_R\cong\mathrm{Spin}(6)$，复耦合为 $\tau=\theta/2\pi+4\pi\mathrm{i}/e^2$。
 
 **记号**：$G$ 紧致规范群；$e$ 规范耦合；$\theta$ 角；$\tau$ 复耦合；$M_H(G,C)$ 为 Hitchin 模空间。
 
@@ -23,13 +23,9 @@
 
 ## 核心公式
 
-$$
-$$I_4=\frac1{e^2}\int d^4x\,\mathrm{Tr}\Big(\frac12 F_{\mu\nu}F^{\mu\nu}+\sum_{i=1}^6 D_\mu\phi_iD^\mu\phi_i+\frac12\sum_{i,j=1}^6[\phi_i,\phi_j]^2\Big)$$$$\{\bar Q_{AX},Q^Y_{\dot A}\}=\delta^X_Y\sum_{\mu=0}^3\Gamma^\mu_{A\dot A}P_\mu,\qquad \{Q,Q\}=\{\bar Q,\bar Q\}=0$$
-$$
+$$I_4=\frac1{e^2}\int d^4x\,\mathrm{Tr}\Big(\frac12 F_{\mu\nu}F^{\mu\nu}+\sum_{i=1}^6 D_\mu\phi_iD^\mu\phi_i+\frac12\sum_{i,j=1}^6[\phi_i,\phi_j]^2\Big)$$
 
-$$
 $$\{\bar Q_{AX},Q^Y_{\dot A}\}=\delta^X_Y\sum_{\mu=0}^3\Gamma^\mu_{A\dot A}P_\mu,\qquad \{Q,Q\}=\{\bar Q,\bar Q\}=0$$
-$$
 
 ## 定理与证明（或缺口）
 
@@ -37,9 +33,9 @@ $$
 
 十维超对称杨–米尔斯理论（规范场加一个正手征旋量）约化到四维后，给出一个规范场、四个外尔费米子与六个实标量，共 16 个超荷，按 $(2,1,\bar4)\oplus(1,2,4)$ 变换。
 
-> 证明状态：**sketch**。原文 p.7–11 只说『most easily constructed by dimensional reduction』并列出四维表示，未逐步推导场内容；此条为按原文整理的物理陈述。
+> 证明状态：**sketch**。原文 p.6 说 $\mathcal N=4$ 理论『most easily constructed by dimensional reduction』；p.9 明确写出取场与 $x^4,\dots,x^9$ 无关的约化（十维规范场给四维规范场，$A_{i+4}$ 给六个标量），p.9–10 给出 (2.10) 的场内容与 (2.14) 的表示。此条按原文整理，未补量子化细节。
 
-出处：`B p.7–10（eq (2.14) 在 p.10）`
+出处：`B p.7–10 eq (2.14)`
 
 ### 四维 $\mathcal N=4$ 超代数
 
