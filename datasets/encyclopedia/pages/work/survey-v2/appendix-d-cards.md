@@ -55,6 +55,8 @@
 - {{card:kw/concept/hecke-eigensheaf}} — **Hecke 特征层** — $\mathrm{Bun}_G$ 上的层 $\mathcal F$，被 Hecke 算子作用后满足 $\mathbb H_x^V(\mathcal F)\cong V_E|_x\otimes\mathcal F$（族形式 $\mathbb H^V(\mathcal F)\cong V_E\boxtimes\mathcal F$）；它是几何 Langlands 中局部系统那一端的像。
 - {{card:kw/concept/canonical-coisotropic-brane}} — **典范余各向同性膜（c.c. 膜）** — 空间充满的 rank-1 A-膜，曲率由几何确定：$F=(\Im\tau)\omega_J$（或反号），$(\omega^{-1}F)^2=-1$；开弦代数是微分算子，是 §11 的翻译器。
 - {{card:bzg/concept/physics-s-duality}} — **S-对偶、Kapustin–Witten 与 3-流形** — Kapustin–Witten 说明 GLC 来自 4d $\mathcal N=4$ 超 Yang–Mills 的 S-对偶，经扭曲与降维得到 2d TQFT 的边界条件范畴。
+- {{card:frenkel09/concept/gauge-theory-langlands-bridge}} — **规范场论–几何 Langlands 桥** — F09 的物理路线：4d $\mathcal N=4$ 的 S-对偶 (4.1) → 拓扑扭化/紧化 → Hitchin 纤维的镜像 (5.2) → 膜/线算子/三角 (5.3) → Nahm/Arthur 与 6d 起源。
+- {{card:frenkel09/deriv/sdual-to-triangle}} — **从 S-对偶到等价三角** — 把 F09 的四步推导拆开：S-对偶换 $G\leftrightarrow{}^LG$、扭化给出 2d TQFT、镜像把 B-膜送到 A-膜、$B_{cc}$ 与 (5.4) 把 A-膜送到 D-模；竖边未严格化。
 - {{card:glc/concept/restricted-local-systems}} — **受限局部系统叠** — de Rham 之外层论里替换 $\operatorname{LocSys}_{\check G}$ 的受限叠，用取值在 $\operatorname{QLisse}(X)$ 里的张量函子描述。
 - {{card:bzg/concept/dolbeault-glc}} — **Dolbeault 几何 Langlands** — Dolbeault GLC：Higgs_G 与 Higgs_Ǧ 上的凝聚层等价，即 Hitchin 系统的 SYZ 镜像。
 - {{card:bzg/concept/quantum-glc}} — **量子几何 Langlands** — 量子 GLC 是 GLC 的形变：用扭曲 $D$-模/量子群替换通常层范畴，关于 $G$ 与 $\check G$ 对称。

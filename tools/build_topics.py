@@ -36,7 +36,7 @@ TOPIC_SLUGS = ("geometric-langlands", "kapustin-witten", "langlands-program")
 # 与几何 Langlands 直接相关、但不在 SY02 主线里的工程（物理侧、镜像对称、讲义）
 GL_EXTRA = ("SY01-07", "SY05-25", "SY03-20", "SY99-02")
 # 资料卡集（用于专题页统计）
-GL_CARD_SETS = ("benzvi_glc", "glc", "glc1", "kw06", "raskin_glc", "sy0246")
+GL_CARD_SETS = ("benzvi_glc", "glc", "glc1", "kw06", "raskin_glc", "sy0246", "frenkel09")
 
 # 五部曲与正特征论文（2024–2025），外部 arXiv 原文
 FIVE_PAPERS = [

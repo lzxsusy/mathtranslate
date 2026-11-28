@@ -31,6 +31,7 @@
 | `geoq/` | 单章资料卡：概念卡 + 例子卡 + 框架地图 + 使用说明 + 生产工作流 | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `pathintegral/` | 单章资料卡（第 2 章路径积分）：概念卡 + 例子卡 + 框架地图 + 使用说明 + 生产工作流 | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `kw06/` | 单篇论文资料卡（Kapustin–Witten 2006）：概念卡 + 推导卡 + 骨架图 + 渲染 Markdown | 一张可独立使用的卡（JSON） | 单卡 3,000 字 |
+| `frenkel09/` | 单篇论文资料卡（Frenkel《规范场论与朗兰兹对偶》，Séminaire Bourbaki 1010，arXiv:0906.2747v1，32 页；与 SY02-51 中译注本同批）：**2 张卡**（1 概念 + 1 推导），E 轨，`dev` + `source-only`，逐卡锚 F09 节/页/式；首卡串 S-对偶 → 扭化/紧化 → Hitchin 镜像 → 三角 → Nahm/Arthur/6d | 一张可独立使用的卡（JSON） | 单卡 3,000 字 |
 | `csw/` | 单篇论文资料卡（Witten 1989，Chern–Simons / Jones 多项式）：31 张概念卡 + 9 张例子卡 + 依赖图 + 生产工作流 | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `glc/` | 整本讲义资料卡（陈麟《几何 Langlands 讲义》，16 章）：154 张概念卡，逐卡经外部核验（`verification.jsonl` 记对齐结论与核验页面） | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `benzvi_glc/` | 单篇综述资料卡（Ben-Zvi《What is the Geometric Langlands Correspondence about?》，arXiv:2605.23167v1，34 页）：42 张概念卡，六轨 O/A–E，全部 `reviewed` + `source-only`，逐卡锚到节与页；用于定位 GLC 陈述、证明架构与可形式化切口 | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
