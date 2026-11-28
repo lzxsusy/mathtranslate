@@ -76,7 +76,7 @@
 | RELEASE_REGISTER + `03_translations_meta/SY02-50/` | 投稿信息已写；登记待跑 `tools/build_release_register.py` |
 | 双远端推送（Gitee / AtomGit） | 待推 |
 
-统计：正文 48,840 汉字，tex 源码 8,870 行；译注 20 条（`\yizhu`/`\yizhuw`），原文脚注 23 条（`\ofn`）。
+统计：正文 48,840 汉字，tex 源码 8,870 行；译注 22 条（`\yizhu`/`\yizhuw`），原文脚注 23 条（`\ofn`）。
 
 ## 6. 验收
 
