@@ -79,6 +79,7 @@
 | **几何 Langlands 专题导航**（综述、已译文献 + 源码、阅读路线） | [`site/gl/index.html`](site/gl/index.html) |
 | **综述多版本浏览**（当前版 v2.0.2 与历史版本） | [`site/gl/geometric-langlands.html`](site/gl/geometric-langlands.html) |
 | 百科专题页（几何 Langlands / Kapustin–Witten / Langlands 纲领） | [`site/topics/index.html`](site/topics/index.html) |
+| 几何 Langlands 纯 Markdown 索引（仓库网页可直接读，不用站点） | [`GL-INDEX.md`](GL-INDEX.md) |
 
 站点主体是纯静态 HTML，不需要服务器、也不需要插件；专题长页里的数学公式通过 MathJax 的 CDN 排版（联网时最完整，离线打开会显示 TeX 源码）。综述的历史版本完整快照在 [`datasets/encyclopedia/pages/versions/`](datasets/encyclopedia/pages/versions/)，发布规则见其中的 `VERSIONS.md`。
 
