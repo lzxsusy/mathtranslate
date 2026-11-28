@@ -42,7 +42,7 @@ def clean_tex(s: str) -> str:
     """把常见 LaTeX 包裹降成可读文本，但保留 $...$ 里的公式原样。"""
     s = s.replace("\\\\", "\\")
     s = re.sub(r"\\on\{([^{}]*)\}", r"\1", s)
-    s = re.sub(r"\\b([A-Za-z]+)", r"\1", s)          # \bZ → Z（黑体宏当普通字母）
+    s = re.sub(r"\\b([A-Z])(?![A-Za-z])", r"\1", s)  # \bZ → Z（只处理黑体单字母，别吃掉 \boxtimes）
     s = re.sub(r"\\(?:mathrm|operatorname|text|mathcal|mathbb|mathfrak|mathbf)\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\m?[Oo]m?\b", "O", s)               # \mO → O
     return s.strip()
@@ -117,8 +117,9 @@ def from_gen2_json(path: Path, work: str) -> list[dict]:
     cid = str(d["id"])
     kind = KIND_MAP.get(str(d.get("type") or "").lower(), "note")
     status = STATUS_MAP.get(str(d.get("status") or "").lower(), "draft")
-    pages = [int(p) for p in (d.get("pages") or []) if isinstance(p, (int, float))][:30]
-    pdf_pages = [int(p) for p in (d.get("pdf_pages") or []) if isinstance(p, (int, float))][:30]
+    src = d.get("source") if isinstance(d.get("source"), dict) else {}
+    pages = [int(p) for p in (d.get("pages") or src.get("pages") or []) if isinstance(p, (int, float))][:30]
+    pdf_pages = [int(p) for p in (d.get("pdf_pages") or src.get("pdf_pages") or []) if isinstance(p, (int, float))][:30]
 
     # 正文：优先 summary，再拼 definition / proof / steps 的正文
     parts = [d.get("summary") or ""]
@@ -168,7 +169,7 @@ def from_gen2_json(path: Path, work: str) -> list[dict]:
         title=clean_tex(str(d.get("title") or cid)), aliases=aliases,
         summary=summary, pages=pages,
         prereqs=[str(x) for x in (d.get("prereqs") or [])][:20],
-        sources=srcs, evidence_quote=str(d.get("evidence_quote") or "")[:200],
+        sources=srcs, evidence_quote=str(d.get("evidence_quote") or src.get("quote") or "")[:200],
         status=status,
         review={"drafter": "gen2", "reviewer": "", "blindtest": "pending",
                 "rounds": 2 if status == "verified" else (1 if status == "checked" else 0)},
