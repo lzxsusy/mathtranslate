@@ -12,6 +12,7 @@ r"""把仓库里的条目渲染成静态站点 `site/`——不克隆也能看�
     site/cards/index.html  全部资料卡统一入口（按系列/类型/状态筛选）
     site/corpus.html       语料样例（按包/环境抽样，带 flags）
     site/terms.html        术语基全表（可搜索）
+    site/plan.html         几何 Langlands 讲座每日翻译计划（清点/评分/队列）
     site/compliance.html   许可与合规口径（LIKE LICENSE §0–§1）
     site/catalog.json      机器可读目录
     site/assets/style.css  共享样式
@@ -30,6 +31,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from build_topics import build_topics  # noqa: E402  专题综述页 / 版本页 / 几何 Langlands 导航
 
 THEMES = {
     "01": ("镜像对称与同调镜像对称", "Mirror Symmetry & HMS"),
@@ -105,8 +108,8 @@ def parse_meta(pid):
     if not os.path.isfile(p):
         return info
     txt = io.open(p, encoding="utf-8", errors="replace").read()
-    for key, pat in (("orig", r"^-\s*原文题名：\s*(.+)$"), ("author", r"^-\s*原作者：\s*(.+)$"),
-                     ("kind", r"^-\s*类型：\s*(.+)$"), ("pub", r"^-\s*出版/底本信息：\s*(.+)$")):
+    for key, pat in (("orig", r"^-\s*原文题名：[ \t]*(\S.*)$"), ("author", r"^-\s*原作者：[ \t]*(\S.*)$"),
+                     ("kind", r"^-\s*类型：[ \t]*(\S.*)$"), ("pub", r"^-\s*出版/底本信息：[ \t]*(\S.*)$")):
         m = re.search(pat, txt, re.M)
         if m:
             info[key] = m.group(1).strip()
@@ -178,6 +181,22 @@ def load_terms():
     return rows
 
 
+def load_tsv(name):
+    """读 `_meta/*.tsv`；文件不存在时返回空表（站点不报错）。"""
+    p = os.path.join(ROOT, "_meta", name)
+    if not os.path.isfile(p):
+        return []
+    with io.open(p, encoding="utf-8-sig") as f:
+        return [r for r in csv.DictReader(f, delimiter="\t")]
+
+
+def to_int(v, default=0):
+    try:
+        return int(str(v).strip())
+    except Exception:
+        return default
+
+
 CSS = """
 :root{--bg:#0b0f15;--panel:#111823;--panel2:#151e2b;--line:rgba(255,255,255,.09);
 --txt:#e8eef8;--txt2:#a6b6cc;--txt3:#7d8ea6;--brand:#4d7cfe;--brand2:#6f97ff;--accent:#3ddad0}
@@ -227,11 +246,26 @@ padding:1px 6px;border-radius:6px}
 code.m{color:#cfe0ff;background:rgba(77,124,254,.12);border:1px solid rgba(77,124,254,.18)}
 details{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 16px;margin:9px 0}
 summary{cursor:pointer;font-size:15px}
+.plan{background:linear-gradient(135deg,rgba(77,124,254,.18),rgba(61,218,208,.07));
+border:1px solid rgba(77,124,254,.38);border-radius:18px;padding:20px 22px;margin:18px 0 6px}
+.plan .kicker{color:var(--accent);font-size:12px;letter-spacing:.04em}
+.plan h3{margin:6px 0 8px;font-size:20px;line-height:1.45}
+.plan p{margin:0 0 12px;color:var(--txt2);font-size:14px}
+.plan .nums{display:flex;gap:26px;flex-wrap:wrap;margin:12px 0 14px}
+.plan .nums b{display:block;font-size:23px;color:#fff;line-height:1.2}
+.plan .nums span{color:var(--txt3);font-size:12px}
+.plan .cta{display:inline-block;background:var(--brand);color:#fff;border-radius:10px;
+padding:8px 15px;font-size:13.5px;font-weight:600}
+.plan .cta:hover{background:var(--brand2);color:#fff}
+.plan .next{margin-top:12px;color:var(--txt3);font-size:12.5px}
+.plan .next b{color:var(--txt2);font-weight:500}
+.pill.warn{border-color:rgba(255,190,90,.55);color:#ffd08a}
 """
 
 MATHJAX = ""
 
-NAV = ('<nav class="meta"><a href="index.html">总览</a><a href="p/index.html">工程</a>'
+NAV = ('<nav class="meta"><a href="index.html">总览</a><a href="gl/index.html">专题</a>'
+       '<a href="plan.html">计划</a><a href="p/index.html">工程</a>'
        '<a href="cards/index.html">资料卡</a><a href="corpus.html">语料</a>'
        '<a href="terms.html">术语</a><a href="compliance.html">许可</a></nav>')
 
@@ -327,6 +361,13 @@ def build():
         })
     cards = load_cards()
     terms = load_terms()
+    inventory = load_tsv("几何Langlands讲座清点.tsv")
+    plan = load_tsv("每日翻译计划.tsv")
+    plan_items = [r for r in plan if r.get("verdict") != "排除"]
+    n_translated = sum(1 for r in inventory if r.get("status") == "已译")
+    n_untranslated = sum(1 for r in inventory if r.get("status") == "待译")
+    n_excluded = sum(1 for r in inventory if r.get("status") == "排除")
+    n_plan_days = sum(to_int(r.get("days")) for r in plan_items)
     n_src = sum(1 for p in projs if p["tex"])
     # 与 make_stats.py 的口径一致：排除 MANIFEST.json / _build_summary.json 两个自指文件
     total_files = stnum("repo.tracked_files", 0) or len(tracked())
@@ -370,6 +411,116 @@ def build():
                         % (esc(t.get("foreign")), esc(t.get("lang")), esc(t.get("zh")), esc(t.get("status")))
                         for t in terms[:8])
 
+    def status_pill(s):
+        cls = {"已译": "a", "已完成": "a", "待译": "b", "排队": "b",
+               "今日开工": "warn", "进行中": "warn", "排除": "c"}.get(s, "c")
+        return '<span class="pill %s">%s</span>' % (cls, esc(s))
+
+    plan_home = ""
+    if plan_items:
+        first = plan_items[0]
+        upcoming = plan_items[1:4]
+        next_txt = " · ".join("%s %s" % (esc(r.get("start_date", "")), esc(r.get("title_zh", "")))
+                              for r in upcoming)
+        plan_home = """<h2 class="sec">每日翻译计划 · 几何 Langlands 讲座</h2>
+<div class="plan">
+<div class="kicker">2026-11-28 起 · 每天 23:06 · 第 %s 篇今日开工</div>
+<h3>今天开第 %s 篇：%s《%s》</h3>
+<p>微信讲座包清点出 18 篇唯一文献：%d 篇已译、%d 篇待译。筛出 %d 篇，按“短篇先行、长篇连载”排成 %d 天；
+今天从 %d 页的 %s 开始，先跑通流水线，再攻 GLC V 与 474 页的 BSV。</p>
+<div class="nums">
+<div><b>%d</b><span>已译</span></div>
+<div><b>%d</b><span>建议译</span></div>
+<div><b>%d</b><span>排除</span></div>
+<div><b>%d</b><span>天排期</span></div>
+</div>
+<a class="cta" href="plan.html">看完整 %d 篇队列与筛选理由 →</a>
+<div class="next">接下来：<b>%s</b></div>
+</div>""" % (esc(first.get("seq", "")), esc(first.get("seq", "")), esc(first.get("author", "")),
+              esc(first.get("title_zh", "")), n_translated, n_untranslated, len(plan_items),
+              n_plan_days, to_int(first.get("pages")), esc(first.get("author", "")),
+              n_translated, len(plan_items), n_excluded, n_plan_days, len(plan_items), next_txt)
+
+    inv_rows = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+        % (esc(r.get("no", "")), esc(r.get("title_zh", "")), esc(r.get("author", "")),
+           esc(r.get("pages", "")), status_pill(r.get("status", "")), esc(r.get("project", "")),
+           esc(r.get("note", "")))
+        for r in inventory)
+
+    score_rows = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+        % (esc(r.get("title_zh", "")), esc(r.get("author", "")), esc(r.get("pages", "")),
+           esc(r.get("score", "")), status_pill(r.get("verdict", "")))
+        for r in plan)
+
+    queue_rows = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+        % (esc(r.get("seq", "")), esc(r.get("start_date", "")), esc(r.get("days", "")),
+           esc(r.get("project", "")), esc(r.get("title_zh", "")), esc(r.get("pages", "")),
+           status_pill(r.get("status", "")))
+        for r in plan_items)
+
+    plan_page = """<h2 class="sec">清点：18 篇唯一文献</h2>
+<p class="lead">来源是微信讲座包里的 19 个 PDF；Ben-Zvi 的《什么是几何朗兰兹对应》有两份同文，
+去重后 <b>18 篇</b>。仓内已译 %d 篇，待译 %d 篇，排除 %d 篇（Witten 的 PIRSA 幻灯片，83 页几乎无文字层）。</p>
+<div class="stats">
+<div class="stat"><b>18</b><span>唯一文献</span></div>
+<div class="stat"><b>%d</b><span>仓内已译</span></div>
+<div class="stat"><b>%d</b><span>建议译</span></div>
+<div class="stat"><b>%d</b><span>排除</span></div>
+<div class="stat"><b>%d</b><span>天排期</span></div>
+</div>
+<table><tr><th>#</th><th>文献</th><th>作者</th><th>页</th><th>状态</th><th>工程</th><th>备注</th></tr>%s</table>
+
+<h2 class="sec">评分与结论</h2>
+<p class="lead">10 分卡五维：原创性 / 技术密度 / 体量 / 不可替代 / 可用性，各 0–2，加分最多 +1；
+≥6 进第一批，4–5 备选，&lt;4 不收。逐条理由见仓内 <code>04_playbook/30_几何Langlands讲座每日翻译计划_2026-11.md</code>。</p>
+<table><tr><th>文献</th><th>作者</th><th>页</th><th>分</th><th>结论</th></tr>%s</table>
+
+<h2 class="sec">每日队列（%d 篇，%d 天）</h2>
+<p class="lead">每天 23:06（Asia/Shanghai）开工。短篇当天收；长篇按天连载，连载期间不另起新篇。
+GLC V 用 arXiv v3 62 页（zip 内是 v2 54 页）；BSV 用 2024-09 版 474 页（zip 内是 2023-07 版 451 页）。</p>
+<table><tr><th>序</th><th>开工日</th><th>天</th><th>工程</th><th>文献</th><th>页</th><th>状态</th></tr>%s</table>
+
+<h2 class="sec">每天 23:06 的七步流程</h2>
+<div class="card"><div class="meta">目标 4 小时；04:00 硬收工，未完成写 handoff</div>
+<ol>
+<li><b>交接</b>：读计划 TSV、BRIEF、STYLE_GUIDE、昨日 handoff；跑 <code>check_memo_gate.py</code>。</li>
+<li><b>底本</b>：确认版本 → 复制到 <code>langlands_src/</code> → <code>translate_kit.py prep --pages-per-chunk 5</code> → 契约卡。</li>
+<li><b>通读</b>：整篇读，写 <code>通读笔记.md</code> 与 <code>疑点清单.md</code>；过 G0 五项闸门。</li>
+<li><b>术语</b>：抽词 → 查 termbase 与同系列旧译 → <code>glossary.tsv</code>，新译名标 candidate。</li>
+<li><b>分块译</b>：5 页/块，逐块写 <code>chunks/chunk-XX.tex</code>；每块完成即编译，不攒错。</li>
+<li><b>质检</b>：xelatex 三遍 0 error；<code>translate_kit.py check</code>、<code>check_numbers.py</code>、<code>make_stats.py --check</code>。</li>
+<li><b>回填</b>：BRIEF / CHANGELOG / RELEASE_REGISTER / 台账 / 计划 TSV；重建站点；只挑本工程文件提交，推 AtomGit。</li>
+</ol></div>
+
+<h2 class="sec">首日任务：SY02-51</h2>
+<div class="card"><div class="meta">2026-11-28 · 32 页 · Frenkel《规范理论与朗兰兹对偶》</div>
+<p>建 <code>08_source_code/SY02-51_规范理论与朗兰兹对偶/</code>，从 SY02-35 复制 BRIEF、STYLE_GUIDE、main.tex 骨架；
+底本用 <code>langlands_src/frenkel-gauge-theory-langlands-bourbaki-0906.2747.pdf</code>（arXiv:0906.2747v1）。
+先保引言与第 1 节（'t Hooft 算子与 S-对偶）的质量，其余块留 handoff。</p>
+<p>为什么首篇是它：32 页、独立、Bourbaki 体例完整；与已译 KW（SY02-37）和 CFT（SY03-21）构成物理三连；
+当天可交付，能立刻验证“每日一篇”的流水线。</p>
+</div>
+
+<h2 class="sec">风险与例外</h2>
+<table><tr><th>风险</th><th>处理</th></tr>
+<tr><td>版本拿错（GLC V v2/v3、BSV 451/474）</td><td>开译前在 BRIEF 写“版本 + 页数 + SHA256”；prep 后用 pdfinfo 复核</td></tr>
+<tr><td>Fargues zip 件损坏</td><td>只用 HAL 修复版；BRIEF 注明“zip 件不可用，HAL v2 替代”</td></tr>
+<tr><td>课程笔记非作者定稿（Raskin）</td><td>BRIEF 标“scribe 记录，非定稿”；译注保留“原文如此”</td></tr>
+<tr><td>幻灯片/无文字层</td><td>一票否决；不因作者名气破例</td></tr>
+<tr><td>长篇拖垮日更</td><td>长篇期间不另起新篇；04:00 硬收工；未完成写 handoff</td></tr>
+<tr><td>仓库本来 dirty</td><td>只加本工程与本计划文件；推送前 git status 复核，绝不 git add -A</td></tr>
+</table>
+<p class="lead">机器可读：<code>_meta/几何Langlands讲座清点.tsv</code>、<code>_meta/每日翻译计划.tsv</code>；
+完整规则：仓内 <code>04_playbook/30_几何Langlands讲座每日翻译计划_2026-11.md</code>。</p>
+""" % (n_translated, n_untranslated, n_excluded, n_translated, len(plan_items), n_excluded,
+       n_plan_days, inv_rows, score_rows, len(plan_items), n_plan_days, queue_rows)
+    write_page(out, "plan.html", "每日翻译计划", plan_page, desc=(
+        "几何 Langlands 讲座包清点与每日翻译计划：18 篇唯一文献、7 篇已译、10 篇建议译、1 篇排除，"
+        "按每天 23:06 的队列推进。"))
+
     body = """
 <div class="stats">
 <div class="stat"><b>%d</b><span>部译注工程</span></div>
@@ -382,9 +533,18 @@ def build():
 <p class="lead">这是一个中文数学译注库：把镜像对称、几何朗兰兹、量子场论、辛几何等方向的讲义与专著
 逐段译成中文，并附术语表、资料卡与可编译 LaTeX 源码。<b>不用克隆</b>——本页与下列页面直接给出内容样例；
 要全文/全量数据时再取仓库。</p>
+<!--PLAN-->
 
 <h2 class="sec">按主线浏览</h2>
 <div class="themes">%s</div>
+
+<h2 class="sec">专题综述与导航</h2>
+<div class="themes">
+<a class="tcard" href="gl/index.html"><h3>几何 Langlands 纲领</h3><div class="en">Geometric Langlands</div>
+<div class="cnt">长篇中文综述 · 已译文献与源码索引 · 历史版本</div></a>
+<a class="tcard" href="topics/index.html"><h3>全部专题页</h3><div class="en">Encyclopedia topics</div>
+<div class="cnt">百科 topic 页的静态渲染版 · 无需插件</div></a>
+</div>
 
 <h2 class="sec">资料卡样例（共 %d 张，<a href="cards/index.html">全部入口</a>）</h2>
 %s
@@ -411,6 +571,7 @@ def build():
     body = (body.replace("{n_para}", fmtn(total_paras))
                 .replace("{n_term}", fmtn(len(terms)))
                 .replace("{n_cand}", fmtn(sum(1 for t in terms if t.get("status") == "candidate"))))
+    body = body.replace("<!--PLAN-->", plan_home)
     ds_ld = {"@context": "https://schema.org", "@type": "Dataset",
              "name": "数译 Shuyi · 中文数学译注语料与资料卡",
              "alternateName": "Shuyi Chinese mathematical corpus",
@@ -590,6 +751,10 @@ q.oninput=()=>{const v=q.value.toLowerCase();rows.forEach(r=>r.style.display=r.d
     write_page(out, "compliance.html", "许可与合规", comp, desc=(
         "数译的三层许可口径、五条红线与可训练范围（自产层 CC BY 4.0；译文层不代原作者授权）。"))
 
+    # ---------- 专题综述与导航：百科 topic 页 + 综述版本页 + 几何 Langlands 导航 ----------
+    topic_info = build_topics(ROOT, out, projs, reg, page, write_page)
+    print("topics: %(topics)d pages, %(gl_versions)d survey versions -> %(gl_hub)s" % topic_info)
+
     # ---------- 爬虫/大模型发现层：robots、sitemap、llms.txt ----------
     pages_found = []
     for dirpath, _dirs, fnames in os.walk(out):
@@ -649,7 +814,7 @@ Sitemap: %s/sitemap.xml
     urls = "".join(
         '<url><loc>%s/%s</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq>'
         '<priority>%s</priority></url>\n'
-        % (SITE_BASE, pth, today, "1.0" if pth in ("index.html", "cards/index.html", "corpus.html", "terms.html") else "0.7")
+        % (SITE_BASE, pth, today, "1.0" if pth in ("index.html", "plan.html", "cards/index.html", "corpus.html", "terms.html") else "0.7")
         for pth in pages_found)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
@@ -666,11 +831,14 @@ Sitemap: %s/sitemap.xml
 
 ## 站点（可直接读，无需克隆）
 - [总览](%s/index.html): 规模、主线、语料与卡片样例、三条使用路径
+- [每日翻译计划](%s/plan.html): 几何 Langlands 讲座包清点、评分与每日队列
 - [工程总表](%s/p/index.html): 全部译注工程（底本、作者、源码、段落数、许可分级）
 - [资料卡](%s/cards/index.html): 定义/定理/校正/例子/陈述/注记，按系列与类型筛选
 - [语料样例](%s/corpus.html): 段落级中文语料（带公式与环境类型）
 - [术语基](%s/terms.html): 外文 / 中文 / 语种 / 状态 / 来源工程
 - [许可与合规](%s/compliance.html): 三层许可、五条红线、可训练范围
+- [几何 Langlands 专题](%s/gl/index.html): 长篇中文综述、已译文献与源码索引、历史版本（无需插件）
+- [百科专题页](%s/topics/index.html): 百科 topic 页的静态渲染版
 
 ## 数据（仓库内 JSONL / JSON）
 - [zh_paragraphs.jsonl](https://github.com/lzxsusy/mathtranslate/raw/master/01_corpus_zh/zh_paragraphs.jsonl): 段落级中文语料，字段见 DATASHEET.md
@@ -683,7 +851,8 @@ Sitemap: %s/sitemap.xml
 - 仓库：https://github.com/lzxsusy/mathtranslate （Gitee/AtomGit 有镜像）
 - 引用元数据：CITATION.cff；数据集 DOI：见 .zenodo.json（归档后回填）
 """ % (len(projs), fmtn(total_paras), fmtn(n_term), fmtn(n_card),
-       SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE)
+       SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE,
+       SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE)
     io.open(os.path.join(out, "llms.txt"), "w", encoding="utf-8", newline="\n").write(llms)
 
     llms_full = """# 数译 Shuyi — llms-full

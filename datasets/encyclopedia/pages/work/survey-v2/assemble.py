@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""assemble.py — 把 survey-v2 各节装配成百科 topic 页面（staging）。
+
+用法：
+    python assemble.py            # 生成 _assembled.md（不碰正式页）
+    python assemble.py --check    # 只做一致性统计，不写文件
+    python assemble.py --write    # 写入正式页 datasets/encyclopedia/pages/geometric-langlands.md
+
+装配项：s0-guide.md → s1-rosetta.md → s2-statement.md → s3-proof.md →
+        s4-physics.md → s5-outlook.md → appendix-a-chronology.md →
+        appendix-b-terms.md → appendix-c-literature.md →
+        appendix-d-cards.md → appendix-e-proof-map.md
+
+front matter 的 compiled_from 由正文实际出现的 {{card:ID}} 生成，
+hash = sha256(卡 JSON 文件) 前 16 位；与 check_survey.py 的算法一致。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[4]  # .../gitee_shuyi  (work/survey-v2 -> pages/work/survey-v2)
+
+SECTIONS = [
+    "s0-guide.md",
+    "s1-rosetta.md",
+    "s2-statement.md",
+    "s3-proof.md",
+    "s4-physics.md",
+    "s5-outlook.md",
+    "appendix-a-chronology.md",
+    "appendix-b-terms.md",
+    "appendix-c-literature.md",
+    "appendix-d-cards.md",
+    "appendix-e-proof-map.md",
+]
+
+CARD_RE = re.compile(r"\{\{card:([^}]+)\}\}")
+CITE_RE = re.compile(r"〔[^〕]+〕")
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+TITLE = "几何 Langlands 纲领：综述与导航"
+NOTE = (
+    "本页是 v2.0.2 长篇综述与导航（2026-11-28 两轮独立审稿后定稿：§0 扩写、二级简称表、附录 D 公式修复、页码与缩写规范；第二轮修 M4 页码与 §0.2.1 的 Perf 例子，状态 reviewed）。叙事底本：D. Ben-Zvi, "
+    "*What is the Geometric Langlands Correspondence about?*"
+    "（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；"
+    "证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；"
+    "技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；"
+    "物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。"
+    "概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。"
+)
+
+
+def card_index() -> dict[str, Path]:
+    idx: dict[str, Path] = {}
+    for f in (REPO / "datasets").glob("*/cards/**/*.json"):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        cid = d.get("id")
+        if cid:
+            idx[cid] = f
+    return idx
+
+
+def load_sections(missing: list[str]) -> list[str]:
+    out: list[str] = []
+    for name in SECTIONS:
+        p = HERE / name
+        if not p.exists():
+            missing.append(name)
+            continue
+        text = p.read_text(encoding="utf-8").strip()
+        # 去掉可能误带的 YAML front matter
+        if text.startswith("---"):
+            end = text.find("\n---", 3)
+            if end > 0:
+                text = text[end + 4 :].strip()
+        out.append(text)
+    return out
+
+
+def build_front_matter(cards: dict[str, Path], used: list[str]) -> str:
+    lines = [
+        "---",
+        "id: page/geometric-langlands",
+        f"title: {TITLE}",
+        "aliases:",
+        "  - 几何 Langlands 纲领",
+        "  - 几何 Langlands 对应",
+        "  - geometric Langlands correspondence",
+        "  - geometric Langlands program",
+        "  - 几何朗兰兹纲领",
+        "kind: topic",
+        "status: reviewed",
+        "version: 2.0.2",
+        "reviewed_by:",
+        "  - lead",
+        "reviewed_on: 2026-11-28",
+        "related:",
+        "  - page/kapustin-witten",
+        "  - page/langlands-program",
+        "entries:",
+        "  - geometry/geometric-langlands",
+        "  - geometry/bun-n",
+        "  - geometry/local-system",
+        "  - geometry/hecke-eigensheaf",
+        "  - geometry/hecke-correspondence",
+        "  - geometry/perverse-sheaf",
+        "  - geometry/verdier-duality",
+        "  - geometry/geometric-satake",
+        "  - geometry/geometric-class-field-theory",
+        "  - geometry/picard-variety",
+        "  - geometry/abel-jacobi",
+        "  - geometry/affine-grassmannian",
+        "  - algebra/langlands-correspondence",
+        "  - algebra/hecke-operator",
+        "parents:",
+        "  - page/langlands-program",
+        "order: 20",
+        f"note: {NOTE}",
+        "compiled_from:",
+    ]
+    for cid in used:
+        p = cards.get(cid)
+        if p is None:
+            lines.append(f"  - id: {cid}")
+            lines.append("    hash: MISSING")
+            continue
+        h = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+        lines.append(f"  - id: {cid}")
+        lines.append(f"    hash: {h}")
+    lines.append("---")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    check_only = "--check" in sys.argv
+    write_page = "--write" in sys.argv
+
+    missing: list[str] = []
+    sections = load_sections(missing)
+    body = "\n\n".join(sections) + "\n"
+
+    used: list[str] = []
+    seen: set[str] = set()
+    for m in CARD_RE.finditer(body):
+        cid = m.group(1).strip()
+        if cid not in seen:
+            seen.add(cid)
+            used.append(cid)
+
+    cards = card_index()
+    unknown = [c for c in used if c not in cards]
+
+    fm = build_front_matter(cards, used)
+    page = fm + "\n\n" + body
+
+    cjk = len(CJK_RE.findall(body))
+    cites = len(CITE_RE.findall(body))
+    print(f"sections: {len(sections)}/{len(SECTIONS)}" + (f"  MISSING: {', '.join(missing)}" if missing else ""))
+    print(f"chars(no fm): {len(body)}  CJK: {cjk}  citations 〔…〕: {cites}")
+    print(f"cards: {len(used)} unique / {len(CARD_RE.findall(body))} refs; unknown {len(unknown)}")
+    if unknown:
+        print("  UNKNOWN CARDS:")
+        for c in unknown:
+            print(f"    {c}")
+
+    if check_only:
+        return 0 if not missing and not unknown else 1
+
+    out = HERE / "_assembled.md"
+    out.write_text(page, encoding="utf-8")
+    print(f"wrote {out}")
+
+    if write_page:
+        target = REPO / "datasets/encyclopedia/pages/geometric-langlands.md"
+        target.write_text(page, encoding="utf-8")
+        print(f"wrote {target}")
+
+    return 0 if not missing and not unknown else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

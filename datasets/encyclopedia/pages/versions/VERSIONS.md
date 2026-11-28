@@ -1,0 +1,19 @@
+# 综述版本索引：几何 Langlands 纲领
+
+本目录保存 `datasets/encyclopedia/pages/geometric-langlands.md` 的历史快照。站点
+`site/gl/` 会把每个版本渲染成独立页面，供直接浏览与对比。
+
+| 版本 | 日期 | 状态 | 文件 | 说明 |
+|---|---|---|---|---|
+| 2.0.2 | 2026-11-28 | reviewed | `geometric-langlands-v2.0.2-2026-11-28.md` | 当前版：两轮独立审稿后定稿（罗塞塔/历史 → 现代陈述 → 五部曲 → 物理侧 → 展望，附录 A–E） |
+| 1.0.1 | 2026-11-28 | draft | `geometric-langlands-v1.0.1-2026-11-28.md` | 归档旧稿：8 节 + 附录 A–C，物理侧仅接口，已由 2.0.2 取代 |
+
+## 版本发布规则
+
+1. 修改 `pages/geometric-langlands.md`（canonical 页）并定稿后，把新文件完整复制为
+   `versions/geometric-langlands-v<版本>-<日期>.md`；
+2. 在本目录 `VERSIONS.json` 的 `versions` 数组**头部**插入新条目（version/date/status/file/label/summary）；
+3. 重跑 `python tools/build_site.py`：站点会自动重建 `site/gl/` 下的版本页与版本表；
+4. 旧版本文件不删除——保留全部历史，供引用与对照。
+
+机器可读的版本清单在 `VERSIONS.json`；本文件供人直接阅读。

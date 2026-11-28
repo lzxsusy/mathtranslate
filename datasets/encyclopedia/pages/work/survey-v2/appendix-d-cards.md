@@ -1,0 +1,66 @@
+## 附录 D　资料卡索引
+
+本页正文共引用 **60** 张资料卡，按首次出现排序。卡片文件分布在 `datasets/benzvi_glc/`、`datasets/glc/`、`datasets/glc1/`、`datasets/kw06/`、`datasets/raskin_glc/` 之下；`{card:…}` 宏就是指向它们的链接。
+
+- {{card:bzg/concept/glc-overview}} — **几何 Langlands 对应：非阿贝尔的范畴 Fourier 变换** — 曲线 $C$ 上 $G$-丛的自守层范畴与对偶群 $\check G$ 的谱侧范畴之间的等价，是 Fourier 变换的非阿贝尔、范畴化版本。
+- {{card:bzg/concept/function-field-langlands}} — **函数域 Langlands 与 Weil 罗塞塔** — 函数域 Langlands 通过 Frobenius 迹把几何 Langlands 的范畴分解退化为经典自守形式分解。
+- {{card:bzg/concept/dual-group}} — **Langlands 对偶群 $\check G$ 与根数据** — 对偶群 $\check G$ 由 $G$ 的根数据对偶得到：交换特征格与余权格，并交换根与余根。
+- {{card:bzg/concept/spectral-theorem}} — **谱定理：自伴算子与直积分** — Hilbert 空间上的自伴算子可以西等价于“乘以 $t$”的算子，空间分解为 $\mathbb R$ 上的直积分。
+- {{card:bzg/concept/categorical-fourier}} — **范畴化 Fourier 与 Fourier–Mukai 核** — 把积分核换成核层，积分变换就变成 Fourier–Mukai 函子；这是几何 Langlands 中“对偶”的技术原型。
+- {{card:glc1/concept/automorphic-category}} — **自守范畴 $\operatorname{D\!-\!mod}^{1/2}(\operatorname{Bun}_G)$** — 几何 Langlands 的自守侧：$\operatorname{Bun}_G$ 上按 $\det_{\operatorname{Bun}_G}$ 的平方根 gerbe 扭曲的 D 模范畴，本篇的主要研究对象。
+- {{card:glc/concept/global-langlands-functor}} — **整体 Langlands 函子与重整化目标** — $\mathbb L_G$ 落在幂零支撑 IndCoh，粗影 $\mathbb L_G^0$ 落在 QCoh，且 $\mathbb L_G^0=\Psi\circ\mathbb L_G$（$\Psi$ 遗忘）。
+- {{card:bzg/concept/picard-jacobian}} — **$\operatorname{Pic}(C)$、$\operatorname{Jac}(C)$ 与度数** — Pic(C) ≅ Z × Jac(C)；Jac(C) 是 2g 维复环面，实同构于 (S^1)^{2g}。
+- {{card:bzg/concept/gl1-derham-glc}} — **$GL_1$ 的 de Rham 几何 Langlands** — GL_1 的 de Rham GLC：Jac(C) 上的 D-模等价于 Loc^{dR}_{GL_1} 上的凝聚层。
+- {{card:bzg/concept/hecke-operators}} — **Hecke 函子：在一点修改丛** — Hecke 函子在一点 $x$ 修改 $G$-丛，并用 $\check G$ 的表示给出一族作用在 $\operatorname{Shv}(\operatorname{Bun}_G)$ 上的算子。
+- {{card:glc/concept/hecke-eigensheaf-general}} — **Hecke 特征层（一般 $G$）** — 若 $\mathcal{F}\in D(\operatorname{Bun}_G)$ 对每个 $V$ 有同构 $H_V(\mathcal{F})\simeq V_E\boxtimes\mathcal{F}$，则称它以 $E$ 为特征值。
+- {{card:bzg/concept/geometric-satake}} — **几何 Satake 等价** — 几何 Satake 断言 $\operatorname{Sph}_G\simeq \operatorname{Rep}(\check G)$ 为对称 monoidal 等价，从而由几何数据重构对偶群。
+- {{card:glc/concept/categorical-langlands-conjecture}} — **范畴形式的几何 Langlands 猜想** — de Rham 情形下 $\operatorname{DMod}(\operatorname{Bun}_G)$ 与谱侧幂零奇异支撑的 ind-凝聚层范畴之间的等价（char 0 已证）。
+- {{card:glc/concept/restricted-spectral-stack}} — **受限谱叠 $\operatorname{LocSys}^{\mathrm{restr}}_{\check G}$** — 由带右 $t$-正合条件的幺半函子给出的点函子所定义的谱叠，是可构造与 $\ell$-进情形中正确的谱对象。
+- {{card:glc/concept/betti-spectral-stack}} — **Betti 谱叠 $\operatorname{Maps}(Y,B\check G)$** — 由点函子 $S\mapsto\operatorname{Maps}(S\times Y,B\check G)$ 刻画的谱叠；$Y=X(\mathbb C)$ 时就是 Betti 局部系统叠。
+- {{card:glc/concept/derham-betti-elliptic-mismatch}} — **椭圆曲线上 de Rham 与 Betti 局部系统的分歧** — 对 $G=\mathbb G_m$、$X=E$，de Rham 侧是 $E^\vee$ 上的 $\mathbb A^1$-丛，Betti 侧是 $\mathbb G_m^2$；Riemann–Hilbert 只识别复点。
+- {{card:glc1/concept/indcoherent-nilpotent-support}} — **幂零奇异支撑与 $\operatorname{IndCoh}_{\operatorname{Nilp}}$** — 谱侧的层范畴：$\operatorname{IndCoh}_{\operatorname{Nilp}}(\operatorname{LS}_{{}^LG})$，经 $\Psi$ 在最终余连通处等同于拟凝聚层。
+- {{card:glc/concept/ind-coherent-sheaves}} — **ind-凝聚层与完美复形的差异** — 奇异导出叠上 $\operatorname{Perf}\subsetneq\operatorname{Coh}$，完备化后 $\operatorname{QCoh}\subsetneq\operatorname{IndCoh}$。
+- {{card:glc/concept/nilpotent-singular-support}} — **谱侧的幂零奇异支撑** — 由切复形定出 $\operatorname{Sing}(\operatorname{LocSys}_{\check G})$ 的点 $(E,\nabla,A)$，再要求 $A_x$ 逐点幂零得 $\mathrm{Nilp}$。
+- {{card:glc/concept/global-nilpotent-cone}} — **全局幂零锥** — 余切叠 $T^*\operatorname{Bun}_G=\operatorname{Higgs}_G$ 在 Hitchin 映射下零纤维；去掉正则轨迹的 $\mathrm{Nilp}_{\mathrm{irreg}}$ 恰对应反温和对象。
+- {{card:glc/concept/hecke-lisse-sheaves}} — **Hecke 光滑层与幂零奇异支撑** — 所有迭代 Hecke 变换都沿曲线方向局部常值的层；在 Betti 情形，这与幂零奇异支撑等价。
+- {{card:glc1/conjecture/glc-conjecture}} — **几何 Langlands 猜想（de Rham 与 Betti 两种陈述）** — 断言 Langlands 函子 $L_G$ 是等价；de Rham 与 Betti 两个版本在本篇被证明互相等价。
+- {{card:glc/concept/cuspidal-de-rham}} — **尖点 de Rham 形式（猜想）** — de Rham 侧应在 $\operatorname{DMod}_{\mathrm{coh}}(\operatorname{Bun}_G)$ 尖点部分与 $\operatorname{Coh}$ 的不可约局部系统侧间有 $t$-正合等价。
+- {{card:bzg/concept/proof-map}} — **五篇论文的证明架构** — 无分歧 GLC 的证明由五篇论文组成：构造 Langlands 函子、Kac–Moody 构造尖点层、Eisenstein 归纳、ambidexterity、重数一。
+- {{card:bzg/concept/spectral-action}} — **谱作用定理** — QCoh(Loc_Ǧ) 作用在 Shv(Bun_G) 上，特征值由 Ǧ-局部系统给出。
+- {{card:bzg/concept/indicoh-nilpotent-support}} — **$\operatorname{IndCoh}_{\mathcal N}$ 与幂零奇异支撑** — $\operatorname{IndCoh}_{\mathcal N}(\operatorname{Loc}_{\check G})$ 是允许“广义函数”的层范畴，只保留幂零方向上的奇异支撑。
+- {{card:glc/concept/categorical-trace}} — **范畴迹** — 对可对偶 DG 范畴与自函子，仿向量空间迹的公式定义、落在 $\operatorname{Vect}$ 中的对象。
+- {{card:glc/concept/frobenius-twisted-trace}} — **Frobenius 扭曲的迹与谱分解** — 把 $\operatorname{Fr}$ 与迭代 Hecke 变换复合后的范畴迹（取值于 $\operatorname{QLisse}(X^I)$）猜想为相应 shtuka 模空间的上同调。
+- {{card:glc/concept/whittaker-conservativity}} — **Whittaker 系数的保守性** — 限制到温和部分后，重整化 Whittaker 系数函子保守——系数为零则对象本身为零；de Rham 与受限（Betti／可构造）两种形式各有一条。
+- {{card:glc/concept/whittaker-equivalence}} — **Whittaker 形式与 oper 上的 IndCoh** — 临界 Whittaker 范畴 $\simeq\operatorname{IndCoh}(\operatorname{Op}_{\check G}(D^\times))$；再加「局部系统延拓到 $D$」即得 FLE 的谱侧。
+- {{card:glc/concept/eisenstein-compatibility}} — **Eisenstein 函子的 Langlands 相容性** — 图表 (16.1)：自守 Eisenstein 函子 $\operatorname{Eis}_P$ 与谱侧 $\operatorname{Eis}^{\mathrm{spec}}_{\check P}$ 在 Langlands 函子下相容。
+- {{card:glc/concept/eisenstein-reduction}} — **Eisenstein 生成的子范畴与尖点归约** — 设真 Levi 的 Langlands 等价已成立，则 $\mathbb L_G$ 在 Eisenstein 直和因子上是等价 (16.5)，整体问题归约到尖点部分。
+- {{card:bzg/concept/kac-moody-opers}} — **Kac–Moody 局部化与 opers** — 用临界水平 Kac–Moody 表示与 Beilinson–Bernstein 局部化构造尖点层；其对偶参数是 opers。
+- {{card:glc/concept/factorization-fle}} — **因子化 FLE 与谱 Poincaré 函子** — 定理 15.2.1 的 Ran 空间版本：临界 KL 范畴在 Ran 上等价于非分歧 oper 上的 IndCoh，与局部化相容。
+- {{card:glc/concept/double-adjunction}} — **双伴随性与自对偶代数** — 定理 16.8.1：尖点函子的左、右伴随典范等价；由此 $\mathcal A_{G,\mathrm{irr}}$ 完美且自对偶。
+- {{card:glc/concept/cuspidal-conservativity}} — **尖点函子的保守性** — 定理 16.7.1：$\mathbb L_{G,\mathrm{cusp}}$ 保守；配合左伴随，只需识别单子 $\mathbb L_{G,\mathrm{cusp}}\mathbb L^L_{G,\mathrm{cusp}}$ 为恒等。
+- {{card:glc/concept/km-whittaker-duality}} — **Kac–Moody–Whittaker 对偶与常数项相容性** — 常数项相容性 (16.2) 需用 KM–Whittaker 对偶：临界 KL 范畴之间的函子由半无限上同调给出。
+- {{card:glc/concept/hecke-eigensheaf-oper}} — **Beilinson–Drinfeld 定理：$\operatorname{Aut}_\sigma$ 是 Hecke 特征层** — 对每个 $V\in\operatorname{Rep}(\check G)$，$H_{V,x}$ 在 $\operatorname{Aut}_\sigma$ 上等于张量 $V_{\sigma,x}$，故它是 Hecke 特征层。
+- {{card:kw/concept/n4-sym-theory}} — **$\mathcal N=4$ 超对称杨–米尔斯理论** — 十维超对称杨–米尔斯降维得到的四维最大超对称规范理论：16 个超荷、$\mathrm{SU}(4)_R$ R-对称与复耦合 $\tau$；本文对它作拓扑扭化、紧化并读出几何 Langlands。
+- {{card:kw/concept/s-duality}} — **S-对偶** — 四维 $\mathcal N=4$ 的强弱对偶猜想：$\tau\mapsto-1/(n_g\tau)$，同时把 $G$ 换成 ${}^LG$、电换磁；它与 $T:\tau\mapsto\tau+1$ 生成离散群 $\Gamma$。
+- {{card:kw/concept/gno-dual-group}} — **GNO 对偶群** — Goddard–Nuyts–Olive 对偶群：电核取 $G$ 的权格、磁核取对偶群 ${}^LG$ 的权格（即 $G$ 的余权格）；它把电磁对偶翻译成群论，也就是 Langlands 对偶群。
+- {{card:kw/concept/topological-twist}} — **拓扑扭化** — 把自旋群对角嵌入自旋群×R-对称群，重新分解超荷表示，使某个超荷成为标量并平方为零；不是截断，理论仍是同一个 $\mathcal N=4$。
+- {{card:kw/deriv/canonical-parameter}} — **典范参数 Ψ：定义、S 作用与消去 t** — 从拓扑项系数 eq (3.49) 出发，把 $t$ 与 $\tau$ 的组合定义为 $\Psi$ eq (3.50)；作用量写成 $I=\delta_tV+(i\Psi/4\pi)\int\mathrm{Tr}F\wedge F$，再用 $\delta'_t=\delta_t/\sqrt{1+t^2}$ 证明物理只依赖 $\Psi$，$S,T$ 在 $\Psi$ 上是 Möbius 变换。
+- {{card:kw/concept/hitchin-moduli}} — **Hitchin 模空间** — Hitchin 方程 $F-\varphi\wedge\varphi=0,\ D\varphi=0,\ D\star\varphi=0$ 的解模规范群得到的空间 $M_H(G,C)$：复维 $(2g-2)\dim G$ 的超凯勒流形，是紧化后二维 sigma 模型的靶空间。
+- {{card:kw/concept/hyperkahler-manifold}} — **超凯勒流形** — 带三个复结构 $I,J,K$（满足四元数关系）与相容度量、且三个辛形式都闭的流形；超凯勒性使同一流形上有一整族复结构，是二维 A/B 模型可以互换的几何前提。
+- {{card:kw/concept/hitchin-fibration}} — **Hitchin 纤维化** — 把 $(E,\varphi)$ 送到 Casimir 不变量的映射 $\pi:M_H\to B$：底与一般纤维的复维都占一半、一般纤维是复环面，使其成为完全可积系统，也是 SYZ 镜像的几何基础。
+- {{card:kw/concept/mirror-symmetry}} — **镜像对称（本文版本）** — 二维 sigma 模型的等价：A-模型与 B-模型互换。本文中 S-对偶把它实现为 $B_J(M_H(G))\cong A_K(M_H({}^LG))$，再复合 $I$ 得 $J$ 中的镜像对。
+- {{card:kw/concept/thooft-operator}} — **'t Hooft 算子** — 规范理论的 disorder 算子：指定经典场奇点再积分；$U(1)$ 时按磁荷 $m$ 分类，一般群按 $^L G$ 的不可约表示 $^L R$ 分类，记 $T(^L R,S)$。
+- {{card:kw/concept/affine-grassmannian}} — **仿射 Grassmannian** — 把丛在一点外固定平凡化后，Hecke 修改的空间就是仿射 Grassmannian $\mathrm{Gr}_G=G_{\mathbb C}((z))/G_{\mathbb C}[[z]]$；权 $^Lw$ 标号其 Schubert 胞腔。
+- {{card:kw/concept/eigenbrane}} — **特征膜（eigenbrane）** — 线算子的特征膜：存在向量空间 $V$ 使 $XB\simeq B\otimes V$；特征值是向量空间而非数，交换的算子可同时有特征膜，$V$ 随基点连成平坦丛。
+- {{card:kw/concept/hecke-eigensheaf}} — **Hecke 特征层** — $\mathrm{Bun}_G$ 上的层 $\mathcal F$，被 Hecke 算子作用后满足 $\mathbb H_x^V(\mathcal F)\cong V_E|_x\otimes\mathcal F$（族形式 $\mathbb H^V(\mathcal F)\cong V_E\boxtimes\mathcal F$）；它是几何 Langlands 中局部系统那一端的像。
+- {{card:kw/concept/canonical-coisotropic-brane}} — **典范余各向同性膜（c.c. 膜）** — 空间充满的 rank-1 A-膜，曲率由几何确定：$F=(\Im\tau)\omega_J$（或反号），$(\omega^{-1}F)^2=-1$；开弦代数是微分算子，是 §11 的翻译器。
+- {{card:bzg/concept/physics-s-duality}} — **S-对偶、Kapustin–Witten 与 3-流形** — Kapustin–Witten 说明 GLC 来自 4d $\mathcal N=4$ 超 Yang–Mills 的 S-对偶，经扭曲与降维得到 2d TQFT 的边界条件范畴。
+- {{card:glc/concept/restricted-local-systems}} — **受限局部系统叠** — de Rham 之外层论里替换 $\operatorname{LocSys}_{\check G}$ 的受限叠，用取值在 $\operatorname{QLisse}(X)$ 里的张量函子描述。
+- {{card:bzg/concept/dolbeault-glc}} — **Dolbeault 几何 Langlands** — Dolbeault GLC：Higgs_G 与 Higgs_Ǧ 上的凝聚层等价，即 Hitchin 系统的 SYZ 镜像。
+- {{card:bzg/concept/quantum-glc}} — **量子几何 Langlands** — 量子 GLC 是 GLC 的形变：用扭曲 $D$-模/量子群替换通常层范畴，关于 $G$ 与 $\check G$ 对称。
+- {{card:bzg/concept/ramified-glc}} — **分歧几何 Langlands** — 分歧 GLC 允许局部系统在标记点有极点/分歧；Bezrukavnikov 的 tame 几何 Satake 给出部分框架，但一般情形仍 open。
+- {{card:bzg/concept/local-langlands}} — **局部 Langlands 与 Fargues–Scholze** — 局部 Langlands 把 $G(F)$ 的表示范畴与 Langlands 参数联系起来；Fargues–Scholze 把它实现为 Fargues–Fontaine 曲线上的几何 Langlands。
+- {{card:bzg/concept/relative-langlands}} — **相对 Langlands 与 periods** — 相对 Langlands 研究自守形式上的“测量”（periods），并把它们与谱侧的对应测量匹配；L-函数只是其中一例。
+- {{card:glc/concept/fundamental-local-equivalence}} — **基本局部等价（预期形式）** — 临界 Kazhdan–Lusztig 范畴预期等价于 $\operatorname{Op}^{\mathrm{unr}}_{\check G,x}$ 上的 $\operatorname{IndCoh}$；§14.5 构造只用到真空生成部分。
+
+**怎么用这张表。** 每张卡是对应文献某一节的中文重写（`rights: rewritten`），带原文页码与 `[[条目]]` 互链；它不是本页的替代品，而是「想深挖某一句」时的入口。若本页与卡片冲突，以原始文献（附录 C 的 BZ26/SCH26/CL23 页码）为准，并回报勘误。
