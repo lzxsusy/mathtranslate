@@ -9,7 +9,7 @@ aliases:
   - 几何朗兰兹纲领
 kind: topic
 status: reviewed
-version: 2.0.4
+version: 2.0.5
 reviewed_by:
   - lead
 reviewed_on: 2026-11-29
@@ -34,7 +34,7 @@ entries:
 parents:
   - page/langlands-program
 order: 20
-note: 本页是 v2.0.4 长篇综述与导航（2026-11-29 在 v2.0.3 基础上补 F09 的两幅图：§4.9 等价三角 (5.3) 与 §4.10 §6.1 对偶奇异 Hitchin 纤维，站点改为直接嵌入图片；状态 reviewed）。叙事底本：D. Ben-Zvi, *What is the Geometric Langlands Correspondence about?*（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。
+note: 本页是 v2.0.5 长篇综述与导航（2026-11-29 在 v2.0.4 基础上补 Ben-Zvi 综述的三幅艺术插图：§1.3 Mellin 变换、§2.2 Bun_G 的尖点分层、§2.4 Hitchin 纤维化与整体幂零锥；图注均标 BZ26 图号、版权与撤下声明；状态 reviewed）。叙事底本：D. Ben-Zvi, *What is the Geometric Langlands Correspondence about?*（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。
 compiled_from:
   - id: bzg/concept/glc-overview
     hash: 6c1bc851d5ef9680
@@ -390,6 +390,10 @@ L-函数是这套对应的度量衡。一个自守 L-函数在收敛域内是 Eu
 
 几何读者熟悉的入口是有限维谱定理的范畴化版本。给一个有限维向量空间 $V$ 与一个自同态 $H$，就等价于给 $\mathbb{C}_t$（即 $\mathbb{A}^1_t$；BZ26 用 $\mathbb{C}_t$ 记 $t$-轴）上的一个代数族，即一个拟凝聚层；这就是代数谱定理给出的范畴等价 $\{V,H\}\leftrightarrow \mathrm{QCoh}(\mathbb{A}^1_t)$〔BZ26 §1.3 p.4〕。再往前走一步：$\mathbb{Z}$ 的表示范畴等价于 $\mathbb{C}^\times_t$ 上的拟凝聚层，这就是 Betti Mellin 变换；在 de Rham 侧是 $\mathbb{C}^\times_z$ 上的 D-模与 $\mathrm{QCoh}(\mathbb{C}_s/\mathbb{Z})$ 的等价〔BZ26 §1.3.2–1.3.3 p.5–6〕。这些玩具模型说明「谱侧」就是「特征值取值的空间」，而 $\hat G$ 在几何侧的登场方式，正是把这个「特征值空间」从 $\mathbb{C}^\times$ 升级为一个局部系统叠。
 
+![BZ26 Figure 1：Mellin 变换的视觉隐喻](assets/bz26-fig1-mellin.jpg)
+
+*图 1-1：BZ26 Figure 1——「谱」把单色局部系统送到它们的「颜色」；白色摩天层对应「白光」。这是 Mellin 变换的视觉隐喻，不是证明。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 1；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+
 在几何设定里，对偶群通过两条定理出现。第一条是几何 Satake：球 Hecke 范畴 $\mathrm{Sph}_G=\mathrm{Shv}(\mathrm{Gr}_G)^{L^+G}$ 作为对称单子范畴等价于 $\mathrm{Rep}(\hat G)$〔SCH26 定理 2.4 p.14；BZ26 §3.3 p.16〕。第二条是谱作用：$\bigotimes_{x\in X}\mathrm{Sph}_x$ 在层范畴上的作用经过 $\mathrm{QCoh}(\mathrm{LocSys}_{\hat G})$ 分解，于是「Hecke 联合特征值」被替换为「$\hat G$-局部系统」〔SCH26 定理 2.7 p.16；BZ26 §3.5 p.17〕。换句话说，$\hat G$ 不是从数论里搬来的装饰，它就是 Hecke 算子族的谱空间；几何 Langlands 的「现代陈述」就是把「$A(M/\Gamma)$ 的谱分解」升级为「$D(\mathrm{Bun}_G)$ 在 $\mathrm{LocSys}_{\hat G}$ 上的分解」。
 
 {{card:bzg/concept/dual-group}}
@@ -560,6 +564,10 @@ flowchart TB
 
 $\mathrm{Bun}_G$ 的几何性质决定了陈述的技术形态，值得逐条记住。（a）它不拟紧：按 $\deg$ 有无穷多分支，且存在逐次线丛扩张构成的「尾巴」，类似模曲线的尖点〔BZ26 §2.2.2 p.9–10〕。（b）它不是簇而是叠：每个点带自同构群（自同构群是 $G$ 的中心化子），这使层范畴必须用导出/叠的语言。
 
+![BZ26 Figure 2：Bun_G 的尖点与分层](assets/bz26-fig2-bung-cusps.jpg)
+
+*图 2-1：BZ26 Figure 2——$\mathrm{Bun}_G$ 的「泪滴」主体与逐层尖点：Codim 0 是主分层，Codim 1 出现 Levi 尾巴，Codim 2 继续退化。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 2；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+
 为什么不能只用普通范畴？因为 Hecke 函子只有在同调意义下才有正确的复合与交换性：$\mathrm{Hck}$ 上的卷积只是「相干同伦意义下的」乘法，取同伦不变量之后才得到严格结合的结构。这正是导出范畴与 $(\infty,1)$-范畴进入陈述的原因；六函子形式化必须整体搬运，不是偏好，而是使「修改丛」的复合能够结合。（c）它有按 Levi 子群的分层，最不紧的部分纤维化到 $\mathrm{Bun}_T$，这些分层正是 Eisenstein 级数的几何来源，也是 §3 按 Levi 归纳的对象。
 
 关于亏格的提醒：定理 2.11 与 2.12 的**陈述本身不限亏格**；证明的关键步骤有额外假设——§4 的局部系统几何排除 $\mathbb{P}^1$ 并要求 $g\ge 1$，§9 的 Whittaker 显式化要求 $g\ge2$，§12 的尖点收口至少要求 $g\ge2$ 且排除 $g=2$、$G=A_1$ 的情形〔据 SCH26 §4 p.23、§9 p.41–42、§12 p.52 转述〕。引用定理时若底曲线亏格不满足，应说明是特例或退化情形。（d）它虽然不紧，但光滑：光滑性保证 $D(\mathrm{Bun}_G)$ 自对偶，且与六函子形式化中 $(^!, ^*)$ 的选取无关〔SCH26 注 3.1 p.20〕——这一点与谱侧形成鲜明对比，谱侧的 $\mathrm{LocSys}_{\hat G}$ 并不光滑。
@@ -625,6 +633,10 @@ de Rham 版本是代数几何版本：$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}(X)
 为什么 $k\notin \mathrm{Perf}$？$\mathrm{Perf}(Y)$ 的对象是完美复形，而 $k$ 作为 $k[\varepsilon]$-模需要无穷长的自由分解（$\varepsilon$ 的度数 $-1$ 使相关 Ext 群无限维），所以它相干但不完美；$\mathrm{Coh}_0\simeq \mathrm{Perf}$ 说的正是「奇异支撑落在零截面时，相干与完美重合」〔CL23 第 10 章 p.53–55〕。$\mathrm{IndCoh}(Y)$ 是 $\mathrm{Coh}(Y)$ 的 Ind-完备化，它与 $\mathrm{QCoh}(Y)$ 的差别正好来自这些非完美相干层。
 
 「奇异支撑」是什么，需要给一个可操作的图像。对 $Y$ 上的相干层 $F$，奇异支撑 $\mathrm{SS}(F)\subset T^*Y$ 是微局部意义下「$F$ 在余切方向上的传播方向」的集合；它总是锥，且包含零截面。它和微分方程的特征簇是同一件事：D-模的特征簇、层论中的奇异支撑、以及 Hitchin 纤维化里的整体幂零锥，是同一现象的三种语言〔BZ26 §4.2 p.19–20〕。谱侧要用的锥 $\mathrm{Nilp}\subset T^*\mathrm{LocSys}_{\hat G}$ 是「整体幂零锥」：把 Hitchin 纤维化写在 $\mathrm{LocSys}_{\hat G}$ 上，取 Hitchin 映射的零纤维；它的一个分量就是 $\mathrm{Bun}_{\hat G}$ 的零截面，而整个 $\mathrm{LocSys}_{\hat G}$ 在 Hitchin 底上退化到它〔BZ26 §4.1 p.18–19〕。
+
+![BZ26 Figure 3：Hitchin 纤维化](assets/bz26-fig3-hitchin-fibration.jpg)
+
+*图 2-2：BZ26 Figure 3——$\mathrm{Bun}_G$（左上）、余切纤维、Hitchin 纤维的环状体、零纤维中的整体幂零锥 $\mathrm{Nilp}$（左下），以及底部薄片标出的 Whittaker 层微支撑。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 3；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
 还有一处术语陷阱：Betti 自守侧也有一个叫「幂零支撑」的条件（作用在 $\mathrm{Bun}_G$ 的层上），它与谱侧的幂零奇异支撑只是名字相似、内容无关；BZ26 用「remarkably, not closely related」提醒读者不要合并〔BZ26 §5.1 p.22 脚注〕。辨析「幂零」时必须说清是哪一侧。
 

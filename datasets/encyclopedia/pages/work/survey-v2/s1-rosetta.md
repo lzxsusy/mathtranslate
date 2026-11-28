@@ -61,6 +61,10 @@ L-函数是这套对应的度量衡。一个自守 L-函数在收敛域内是 Eu
 
 几何读者熟悉的入口是有限维谱定理的范畴化版本。给一个有限维向量空间 $V$ 与一个自同态 $H$，就等价于给 $\mathbb{C}_t$（即 $\mathbb{A}^1_t$；BZ26 用 $\mathbb{C}_t$ 记 $t$-轴）上的一个代数族，即一个拟凝聚层；这就是代数谱定理给出的范畴等价 $\{V,H\}\leftrightarrow \mathrm{QCoh}(\mathbb{A}^1_t)$〔BZ26 §1.3 p.4〕。再往前走一步：$\mathbb{Z}$ 的表示范畴等价于 $\mathbb{C}^\times_t$ 上的拟凝聚层，这就是 Betti Mellin 变换；在 de Rham 侧是 $\mathbb{C}^\times_z$ 上的 D-模与 $\mathrm{QCoh}(\mathbb{C}_s/\mathbb{Z})$ 的等价〔BZ26 §1.3.2–1.3.3 p.5–6〕。这些玩具模型说明「谱侧」就是「特征值取值的空间」，而 $\hat G$ 在几何侧的登场方式，正是把这个「特征值空间」从 $\mathbb{C}^\times$ 升级为一个局部系统叠。
 
+![BZ26 Figure 1：Mellin 变换的视觉隐喻](assets/bz26-fig1-mellin.jpg)
+
+*图 1-1：BZ26 Figure 1——「谱」把单色局部系统送到它们的「颜色」；白色摩天层对应「白光」。这是 Mellin 变换的视觉隐喻，不是证明。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 1；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+
 在几何设定里，对偶群通过两条定理出现。第一条是几何 Satake：球 Hecke 范畴 $\mathrm{Sph}_G=\mathrm{Shv}(\mathrm{Gr}_G)^{L^+G}$ 作为对称单子范畴等价于 $\mathrm{Rep}(\hat G)$〔SCH26 定理 2.4 p.14；BZ26 §3.3 p.16〕。第二条是谱作用：$\bigotimes_{x\in X}\mathrm{Sph}_x$ 在层范畴上的作用经过 $\mathrm{QCoh}(\mathrm{LocSys}_{\hat G})$ 分解，于是「Hecke 联合特征值」被替换为「$\hat G$-局部系统」〔SCH26 定理 2.7 p.16；BZ26 §3.5 p.17〕。换句话说，$\hat G$ 不是从数论里搬来的装饰，它就是 Hecke 算子族的谱空间；几何 Langlands 的「现代陈述」就是把「$A(M/\Gamma)$ 的谱分解」升级为「$D(\mathrm{Bun}_G)$ 在 $\mathrm{LocSys}_{\hat G}$ 上的分解」。
 
 {{card:bzg/concept/dual-group}}

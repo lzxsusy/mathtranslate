@@ -44,6 +44,10 @@
 
 $\mathrm{Bun}_G$ 的几何性质决定了陈述的技术形态，值得逐条记住。（a）它不拟紧：按 $\deg$ 有无穷多分支，且存在逐次线丛扩张构成的「尾巴」，类似模曲线的尖点〔BZ26 §2.2.2 p.9–10〕。（b）它不是簇而是叠：每个点带自同构群（自同构群是 $G$ 的中心化子），这使层范畴必须用导出/叠的语言。
 
+![BZ26 Figure 2：Bun_G 的尖点与分层](assets/bz26-fig2-bung-cusps.jpg)
+
+*图 2-1：BZ26 Figure 2——$\mathrm{Bun}_G$ 的「泪滴」主体与逐层尖点：Codim 0 是主分层，Codim 1 出现 Levi 尾巴，Codim 2 继续退化。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 2；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+
 为什么不能只用普通范畴？因为 Hecke 函子只有在同调意义下才有正确的复合与交换性：$\mathrm{Hck}$ 上的卷积只是「相干同伦意义下的」乘法，取同伦不变量之后才得到严格结合的结构。这正是导出范畴与 $(\infty,1)$-范畴进入陈述的原因；六函子形式化必须整体搬运，不是偏好，而是使「修改丛」的复合能够结合。（c）它有按 Levi 子群的分层，最不紧的部分纤维化到 $\mathrm{Bun}_T$，这些分层正是 Eisenstein 级数的几何来源，也是 §3 按 Levi 归纳的对象。
 
 关于亏格的提醒：定理 2.11 与 2.12 的**陈述本身不限亏格**；证明的关键步骤有额外假设——§4 的局部系统几何排除 $\mathbb{P}^1$ 并要求 $g\ge 1$，§9 的 Whittaker 显式化要求 $g\ge2$，§12 的尖点收口至少要求 $g\ge2$ 且排除 $g=2$、$G=A_1$ 的情形〔据 SCH26 §4 p.23、§9 p.41–42、§12 p.52 转述〕。引用定理时若底曲线亏格不满足，应说明是特例或退化情形。（d）它虽然不紧，但光滑：光滑性保证 $D(\mathrm{Bun}_G)$ 自对偶，且与六函子形式化中 $(^!, ^*)$ 的选取无关〔SCH26 注 3.1 p.20〕——这一点与谱侧形成鲜明对比，谱侧的 $\mathrm{LocSys}_{\hat G}$ 并不光滑。
@@ -109,6 +113,10 @@ de Rham 版本是代数几何版本：$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}(X)
 为什么 $k\notin \mathrm{Perf}$？$\mathrm{Perf}(Y)$ 的对象是完美复形，而 $k$ 作为 $k[\varepsilon]$-模需要无穷长的自由分解（$\varepsilon$ 的度数 $-1$ 使相关 Ext 群无限维），所以它相干但不完美；$\mathrm{Coh}_0\simeq \mathrm{Perf}$ 说的正是「奇异支撑落在零截面时，相干与完美重合」〔CL23 第 10 章 p.53–55〕。$\mathrm{IndCoh}(Y)$ 是 $\mathrm{Coh}(Y)$ 的 Ind-完备化，它与 $\mathrm{QCoh}(Y)$ 的差别正好来自这些非完美相干层。
 
 「奇异支撑」是什么，需要给一个可操作的图像。对 $Y$ 上的相干层 $F$，奇异支撑 $\mathrm{SS}(F)\subset T^*Y$ 是微局部意义下「$F$ 在余切方向上的传播方向」的集合；它总是锥，且包含零截面。它和微分方程的特征簇是同一件事：D-模的特征簇、层论中的奇异支撑、以及 Hitchin 纤维化里的整体幂零锥，是同一现象的三种语言〔BZ26 §4.2 p.19–20〕。谱侧要用的锥 $\mathrm{Nilp}\subset T^*\mathrm{LocSys}_{\hat G}$ 是「整体幂零锥」：把 Hitchin 纤维化写在 $\mathrm{LocSys}_{\hat G}$ 上，取 Hitchin 映射的零纤维；它的一个分量就是 $\mathrm{Bun}_{\hat G}$ 的零截面，而整个 $\mathrm{LocSys}_{\hat G}$ 在 Hitchin 底上退化到它〔BZ26 §4.1 p.18–19〕。
+
+![BZ26 Figure 3：Hitchin 纤维化](assets/bz26-fig3-hitchin-fibration.jpg)
+
+*图 2-2：BZ26 Figure 3——$\mathrm{Bun}_G$（左上）、余切纤维、Hitchin 纤维的环状体、零纤维中的整体幂零锥 $\mathrm{Nilp}$（左下），以及底部薄片标出的 Whittaker 层微支撑。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 3；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
 还有一处术语陷阱：Betti 自守侧也有一个叫「幂零支撑」的条件（作用在 $\mathrm{Bun}_G$ 的层上），它与谱侧的幂零奇异支撑只是名字相似、内容无关；BZ26 用「remarkably, not closely related」提醒读者不要合并〔BZ26 §5.1 p.22 脚注〕。辨析「幂零」时必须说清是哪一侧。
 

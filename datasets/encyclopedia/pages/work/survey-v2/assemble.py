@@ -45,7 +45,7 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 TITLE = "几何 Langlands 纲领：综述与导航"
 NOTE = (
-    "本页是 v2.0.4 长篇综述与导航（2026-11-29 在 v2.0.3 基础上补 F09 的两幅图：§4.9 等价三角 (5.3) 与 §4.10 §6.1 对偶奇异 Hitchin 纤维，站点改为直接嵌入图片；状态 reviewed）。叙事底本：D. Ben-Zvi, "
+    "本页是 v2.0.5 长篇综述与导航（2026-11-29 在 v2.0.4 基础上补 Ben-Zvi 综述的三幅艺术插图：§1.3 Mellin 变换、§2.2 Bun_G 的尖点分层、§2.4 Hitchin 纤维化与整体幂零锥；图注均标 BZ26 图号、版权与撤下声明；状态 reviewed）。叙事底本：D. Ben-Zvi, "
     "*What is the Geometric Langlands Correspondence about?*"
     "（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；"
     "证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；"
@@ -98,7 +98,7 @@ def build_front_matter(cards: dict[str, Path], used: list[str]) -> str:
         "  - 几何朗兰兹纲领",
         "kind: topic",
         "status: reviewed",
-        "version: 2.0.4",
+        "version: 2.0.5",
         "reviewed_by:",
         "  - lead",
         "reviewed_on: 2026-11-29",
