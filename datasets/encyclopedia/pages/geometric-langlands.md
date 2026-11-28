@@ -649,7 +649,7 @@ Eisenstein 与 Kac–Moody 就位后，只剩尖点部分：它等于常数项�
 
 ### 7.4 物理接口
 
-S-对偶读法属《超对称场论》卷（Kapustin–Witten），本页只留接口，不解释任何物理{{card:bzg/concept/physics-s-duality}}。
+S-对偶读法属物理侧，完整叙述见配套页 [Kapustin–Witten 理论：电磁对偶如何导出几何 Langlands](kapustin-witten.md)：N=4 超杨–米尔斯 → GL 扭化 → 沿 C 紧化 → Hitchin 模空间的镜像 → 't Hooft 算子 = Hecke 算子 → c.c. 膜给 D-模。它给的是物理机制与一致性论证，不是证明；数学侧的证明见 §5–§6。本页只留这一句接口{{card:bzg/concept/physics-s-duality}}。
 
 ### 本节思路图
 

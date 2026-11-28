@@ -3,6 +3,28 @@
 > **历史快照**（2026-11-21）：日志按日期如实保留，其中统计数字（工程数、段数、页数、体积）为当日口径，不再回改；引用请以 `_meta/stats.json` + `_meta/口径.md` 为准。
 
 
+## 2026-11-28 · 百科页《几何 Langlands 对应是什么》v1.0 重写（Ben-Zvi 2026 底本 + Scholze 1252 主线）
+
+- 重写 `datasets/encyclopedia/pages/geometric-langlands.md`（v0.3 → v1.0.1，790 行 / 约 84 KB）：
+  底本换成 David Ben-Zvi, *What is the Geometric Langlands Correspondence about?*
+  (AMS Current Events Bulletin, arXiv:2605.23167v1, 2026)，证明主线换成 Peter Scholze,
+  Séminaire Bourbaki 1252 (2026) 中译（SY02-45），细节接陈麟讲义（SY02-33）与 Laumon 906（SY02-46）。
+  旧 v0.3（Laumon 2002 底本）归档到 `work/geometric-langlands-v0.3-2026-11-27.md`；
+  `kapustin-witten.md`、`langlands-program.md` 两个旧导航页保留不动。
+- 结构：0 导读 / 1 命题形状 / 2 陈述 / 3 为什么 / 4 具体化 / 5 证明地图 / 6 证明细节 / 7 现状，
+  附录 A 年表、B 资料卡索引、C 总证明图；5 张分节 mermaid + 1 张总图。
+- 导航：正文 95 处 `{{card:…}}` 指向 60 张唯一资料卡（取自 benzvi_glc、glc、raskin_glc、sy0246），
+  出处 202 个〔…〕标记，全部落到仓库内可追溯的中译 PDF / 底本页；`compiled_from` 60 条
+  （sha256 前 16 位）与正文、附录 B 三方集合相等；`check_survey.py` 报 0 missing、0 dead link。
+- 流程：5 名起草者分写 §0–1 / §2 / §3–4 / §5 / §6–7（各带资料卡表、出处对照、mermaid、易错点），
+  lead 统稿（work/survey-v1/assemble.py），再派 2 名独立审校（R1 覆盖 §0–4、R2 覆盖 §5–end）。
+  R1 报 30 条（P0 1 / P1 17 / P2 12），R2 报 P1 6 + P2 一批；已逐条修掉 P0 与全部 P1，
+  P2 一并处理；报告留在 `work/survey-v1/reports/`，交接见 `work/survey-v1/HANDOFF.md`。
+- 遗留：§2.3 的 FGV 一栏仍标「仓库无中译，待核」；§5.4「技术门槛最高」等为编者判断（已标注）；
+  R2 后的修改未二次全量送审；`check_survey.py` 的 entries 解析对 front matter 恒报 0（工具 bug）。
+- 综述页后经独立校对入库（`ff43465f`）；物理侧统一见下条。
+- 物理侧统一（同日）：`kapustin-witten.md` v0.1 → v1.0.0，保留为综述页的物理配套导航：两页互链并写明分工（数学页给定理、物理页给机制）；9 条 `compiled_from` 由 `pending` 换成真实 sha256 前 16 位（其中 `kw/concept/canonical-parameter` 更正为 `kw/deriv/canonical-parameter`）；8 处插入 kw06 卡宏；新增 §15 资料卡索引；出处页脚统一为「中译 p.14，原版 p.19–20」，并删去仓库外绝对路径。综述页 §7.4 改为约 150 字的接口段；`langlands-program.md` 增物理侧入口。验证：KW 9 卡 / 13 词条 / 9 条 hash 全对，三页本地链接 0 dead；脚本 `work/survey-v1/unify_kw.py`。
+
 ## 2026-11-27 · SY02-48 Ben-Zvi《几何 Langlands》（UT Austin M390C 2021 春）课程讲义中译
 
 - 新增工程 `08_source_code/SY02-48_Ben-Zvi几何Langlands课程讲义/`：David Ben-Zvi 讲授、Arun Debray
