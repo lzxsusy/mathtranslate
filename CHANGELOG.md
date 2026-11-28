@@ -23,7 +23,7 @@
 - 遗留：§2.3 的 FGV 一栏仍标「仓库无中译，待核」；§5.4「技术门槛最高」等为编者判断（已标注）；
   R2 后的修改未二次全量送审；`check_survey.py` 的 entries 解析对 front matter 恒报 0（工具 bug）。
 - 综述页后经独立校对入库（`ff43465f`）；物理侧统一见下条。
-- 物理侧统一（同日）：`kapustin-witten.md` v0.1 → v1.0.0，保留为综述页的物理配套导航：两页互链并写明分工（数学页给定理、物理页给机制）；9 条 `compiled_from` 由 `pending` 换成真实 sha256 前 16 位（其中 `kw/concept/canonical-parameter` 更正为 `kw/deriv/canonical-parameter`）；8 处插入 kw06 卡宏；新增 §15 资料卡索引；出处页脚统一为「中译 p.14，原版 p.19–20」，并删去仓库外绝对路径。综述页 §7.4 改为约 150 字的接口段；`langlands-program.md` 增物理侧入口。验证：KW 9 卡 / 13 词条 / 9 条 hash 全对，三页本地链接 0 dead；脚本 `work/survey-v1/unify_kw.py`。
+- 物理侧统一（同日）：`kapustin-witten.md` v0.1 → v1.0.0，保留为综述页的物理配套导航：两页互链并写明分工（数学页给定理、物理页给机制）；9 条 `compiled_from` 由 `pending` 换成真实 sha256 前 16 位（其中 `kw/concept/canonical-parameter` 更正为 `kw/deriv/canonical-parameter`）；8 处插入 kw06 卡宏；新增 §15 资料卡索引；出处页脚统一为「中译 p.14，原版 p.19–20」，并删去仓库外绝对路径。综述页 §7.4 改为约 150 字的接口段；`langlands-program.md` 增物理侧入口。验证：KW 9 卡 / 13 词条 / 9 条 hash 全对，三页本地链接 0 dead；脚本 `work/survey-v1/unify_kw.py`；§12/§14 另补仓库内中译注本（SY02-37，176 页、216 条译注）与分层解经（SEM-0604151，219 页、1330 个页锚）的落点链接。
 
 ## 2026-11-27 · SY02-48 Ben-Zvi《几何 Langlands》（UT Austin M390C 2021 春）课程讲义中译
 

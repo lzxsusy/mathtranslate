@@ -34,7 +34,7 @@ rights: rewritten
 
 # Kapustin–Witten 理论：电磁对偶如何导出几何 Langlands
 
-> 本页是[几何 Langlands 综述](geometric-langlands.md)的物理侧配套稿（两页统稿版，2026-11-28）。数学页讲对应是什么、怎么证；本页只讲一件事：Kapustin 与 Witten 在 2006 年怎样用四维 $\mathcal N=4$ 超杨–米尔斯理论的电磁对偶“导出”这个对应，以及这条推导在哪里停下。
+> 本页是[几何 Langlands 综述](geometric-langlands.md)的物理侧配套稿（两页统稿版，2026-11-28）。数学页讲对应是什么、怎么证；本页只讲一件事：Kapustin 与 Witten 在 2006 年怎样用四维 $\mathcal N=4$ 超杨–米尔斯理论的电磁对偶“导出”这个对应，以及这条推导在哪里停下。底本中译注本与分层解经的仓库位置见 §14。
 
 ## 0 一句话
 
@@ -244,7 +244,7 @@ KW 在导言里把全文压缩成六条（印刷 p.4–5）：
 
 ## 12 证据
 
-本页所有 KW 引文都以 2006 年原文（arXiv:hep-th/0604151）为准；页码为印刷页，换算关系是“PDF 页 = 印刷页 + 1”。
+本页所有 KW 引文都以 2006 年原文（arXiv:hep-th/0604151）为准；页码为印刷页，换算关系是“PDF 页 = 印刷页 + 1”。仓库内的逐条落点有两份：中译注本 [KW06_电磁对偶与几何Langlands纲领_中译注本_v1.0.pdf](<../../../08_source_code/SY02-37_电磁对偶与几何Langlands纲领（Kapustin–Witten）/成品/KW06_电磁对偶与几何Langlands纲领_中译注本_v1.0.pdf>)（176 页、216 条译注；节号与 362 个编号公式均与原文一一对应，[源码](<../../../08_source_code/SY02-37_电磁对偶与几何Langlands纲领（Kapustin–Witten）/源码/>)在 `08_source_code/SY02-37_…/源码/`，术语表 111 条）与分层解经 [WIT-0604151-EMDGL_exegesis.pdf](../../../05_seminar_witten/seminars/SEM-0604151/deliverables/WIT-0604151-EMDGL_exegesis.pdf)（219 页、1330 个原文页锚，另有 46 页导读讲义）。本页引注的「印刷 p.N」与这两份的节号、页锚一一对应，可逐条落页。
 
 | 本页位置 | KW 位置 | 依据 |
 |---|---|---|
@@ -272,6 +272,8 @@ KW 在导言里把全文压缩成六条（印刷 p.4–5）：
 ## 14 引用与出处
 
 - A. Kapustin, E. Witten, *Electric–Magnetic Duality and the Geometric Langlands Program*, arXiv:[hep-th/0604151](https://arxiv.org/abs/hep-th/0604151)，231 页。本页页码均为印刷页：**PDF 页 = 印刷页 + 1**；逐页文本抽取与逐条核对记录见 `datasets/kw06/AUDIT-2026-11-27.md`（本页引文均已对原文逐字复核）。
+- **本仓库中译注本**：`08_source_code/SY02-37_电磁对偶与几何Langlands纲领（Kapustin–Witten）/` —— [成品 PDF](<../../../08_source_code/SY02-37_电磁对偶与几何Langlands纲领（Kapustin–Witten）/成品/KW06_电磁对偶与几何Langlands纲领_中译注本_v1.0.pdf>)（176 页）与[翻译源码](<../../../08_source_code/SY02-37_电磁对偶与几何Langlands纲领（Kapustin–Witten）/源码/>)；节号、公式编号与原文一致（362/362 逐字核对通过），译注 216 条，术语表 `工程文件/GLOSSARY.tsv` 111 条。
+- **本仓库分层解经**：`05_seminar_witten/seminars/SEM-0604151/` —— [解经 PDF](../../../05_seminar_witten/seminars/SEM-0604151/deliverables/WIT-0604151-EMDGL_exegesis.pdf)（219 页、1330 个原文页锚、91 张结构卡）与[46 页导读讲义](<../../../05_seminar_witten/seminars/SEM-0604151/lecture_notes/deliverables/Kapustin-Witten理论导读讲义_v1.0.pdf>)。
 - nLab, *Kapustin–Witten TQFT*：[ncatlab.org/nlab/show/Kapustin-Witten+TQFT](https://ncatlab.org/nlab/show/Kapustin-Witten+TQFT)；本地转储 `07_refs_nlab/pages/Kapustin-Witten_TQFT.md`。
 - A. Kapustin, *Lecture notes on topological field theory and geometric Langlands*：[ctqm.au.dk/research/MCS/LectureNotesKapustin.pdf](https://ctqm.au.dk/research/MCS/LectureNotesKapustin.pdf)（Hitchin 方程的两种写法，见 §13）。
 - UCLA 镜像对称讲义 `mirror.pdf`（(3.133)–(3.139)、`t = ±i` 与 B-模型的对应）。
