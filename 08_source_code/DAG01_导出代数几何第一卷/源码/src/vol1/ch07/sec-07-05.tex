@@ -1,0 +1,914 @@
+% source: vol1 p.373-387
+% 本节使用的局部记号（\providecommand，避免与前后节冲突）
+\providecommand{\Corr}{\mathrm{Corr}}
+\providecommand{\Grid}{\mathrm{Grid}}
+\providecommand{\Gridp}{{}^{\prime}\Grid}
+\providecommand{\Seq}{\mathrm{Seq}}
+\providecommand{\Sq}{\mathrm{Sq}}
+\providecommand{\Cu}{\mathrm{Cu}}
+\providecommand{\Adm}{\mathit{adm}}
+\providecommand{\Vrt}{\mathit{vert}}
+\providecommand{\Horiz}{\mathit{horiz}}
+\providecommand{\CoAdm}{\mathit{co\text{-}adm}}
+\providecommand{\Isom}{\mathit{isom}}
+\providecommand{\defGrid}{\mathrm{defGrid}}
+\providecommand{\defQ}{\mathrm{defQ}}
+% 十二节点三维图 (5.10)、(5.12)、(5.13) 的公共边；节点名 A..F, A1..F1 需先放置
+\newcommand{\chSevenTwelveEdges}{%
+  \draw[->] (A)--(B); \draw[->] (A)--(C);
+  \draw[->] (B)--(D); \draw[->] (B)--(E);
+  \draw[->] (C)--(E); \draw[->] (C)--(F);
+  \draw[->] (A1)--(B1); \draw[->] (A1)--(C1);
+  \draw[->] (B1)--(D1); \draw[->] (B1)--(E1);
+  \draw[->] (C1)--(E1); \draw[->] (C1)--(F1);
+  \draw[->] (A)--(A1); \draw[->] (B)--(B1);
+  \draw[->] (C)--(C1); \draw[->] (D)--(D1);
+  \draw[->] (E)--(E1); \draw[->] (F)--(F1);}
+
+\section{由分解构造的函子}
+
+本节将描述第二个结果：它允许从一个 $(\infty,2)$-对应范畴出发的函子出发，（典范地）把它扩张为从更大的 $(\infty,2)$-对应范畴出发的函子。
+
+这一设定在实践中出现于：我们希望把 $!$-拉回构造为函子
+\begin{equation}
+(\Sch_{\mathrm{aft}})^{\op}\to\DGCat_{\mathrm{cont}},
+\tag{5.1}
+\end{equation}
+起点是函子
+\[
+\Sch_{\mathrm{aft}}\to\DGCat_{\mathrm{cont}},\qquad
+X\rightsquigarrow\IndCoh(X),\qquad
+(X\xrightarrow{f}Y)\rightsquigarrow f^{\IndCoh}_{*}.
+\]
+想法是：若 $f$ 是紧合态射，$f^{!}$ 应当是 $f^{\IndCoh}_{*}$ 的右伴随；若 $f$ 是开浸入，$f^{!}$ 应当是 $f^{\IndCoh}_{*}$ 的左伴随。对一般的 $f$，我们希望把它分解为 $f_1\circ f_2$，其中 $f_2$ 是开浸入、$f_1$ 是紧合态射。挑战在于以函子方式（即在 $\infty$-范畴的语境中）建立 $f^{!}$ 与此类分解的无关性。
+
+然而，即使定义函子 (5.1) 的原始问题不涉及对应 $2$-范畴，这一构造也必然要用到一个这样的 $2$-范畴（特别地，在关键一步我们将引用已建立的定理 4.1.3）。
+
+\subrun{5.1}{源的设定}
+在本小节中，我们将描述本节目标——扩张程序——所涉及的对应范畴。
+
+\pnum{5.1.1}
+我们从 $(\infty,1)$-范畴 $\cC$ 连同三类 $1$-态射 $(\Vrt,\Horiz,\Adm)$ 的数据出发，如 \S1.1.1 所述。
+
+我们再固定一个类 $\CoAdm\subset\Horiz$，使得三元组 $(\Vrt,\CoAdm,\Isom)$ 也满足 \S1.1.1 的条件。
+
+我们假设 $\Horiz$ 与 $\CoAdm$ 也满足「三选二」性质。也就是说，对一对可复合的态射 $\beta_1,\beta_2$，若 $\beta_1$ 与 $\beta_1\circ\beta_2$ 都属于 $\Horiz$（相应地，$\CoAdm$），则 $\beta_2$ 也属于。
+
+\pnum{5.1.2}
+现在我们对二元组 $(\CoAdm,\Adm)$ 施加下述附加条件。也就是说，我们要求：对笛卡尔图表
+\begin{equation}
+\begin{tikzcd}
+c\times_{c'}c \arrow[r,"\delta_1"] \arrow[d,"\delta_2"'] & c \arrow[d,"\delta"] \\
+c \arrow[r,"\delta"'] & c',
+\end{tikzcd}
+\tag{5.2}
+\end{equation}
+其中 $\delta\in\Adm\cap\CoAdm$，映射 $\delta_1$ 与 $\delta_2$ 都是同构。换言之，我们要求图表
+\[
+\begin{tikzcd}
+c \arrow[r,"\id"] \arrow[d,"\id"'] & c \arrow[d,"\delta"] \\
+c \arrow[r,"\delta"'] & c'
+\end{tikzcd}
+\]
+是笛卡尔的。等价地，我们要求每个映射 $\delta\in\Adm\cap\CoAdm$ 都是单态射。
+
+\pnum{5.1.3}
+应当牢记的例子是 $\cC=\Sch_{\mathrm{aft}}$，其中 $\Vrt=\Horiz$ 为所有态射，$\Adm$ 为紧合态射，$\CoAdm$ 为开浸入。此时，类 $\Adm\cap\CoAdm$ 由连通分支之并的浸入组成。
+
+\pnum{5.1.4}
+现在我们对类 $\Adm$、$\CoAdm$ 与 $\Horiz$ 之间的关系施加下述关键条件。
+
+对 $\Horiz$ 中的 $1$-态射 $\alpha:c_0\to c_1$，考虑 $(\infty,1)$-范畴 $\mathrm{Factor}(\alpha)$，其对象为
+\[
+c_0\xrightarrow{\epsilon}\bar{c}_0\xrightarrow{\gamma}c_1,
+\]
+其中 $\epsilon\in\CoAdm$、$\gamma\in\Adm$；其态射为交换图表
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+& \bar{c}'_0 \arrow[dr,"\gamma'"] \arrow[dd,"\beta"] & \\
+c_0 \arrow[ur,"\epsilon'"] \arrow[dr,"\epsilon''"'] & & c_1 \\
+& \bar{c}''_0 \arrow[ur,"\gamma''"'] &
+\end{tikzcd}
+\]
+注意，由「三选二」性质，态射 $\beta$ 自动属于 $\Adm$。
+
+我们施加的条件是：对任意 $\Horiz$ 中的 $\alpha:c_0\to c_1$，范畴 $\mathrm{Factor}(\alpha)$ 可缩。
+
+\subrun{5.2}{函子的设定}
+在本小节中，我们将描述所考虑的从对应范畴出发的函子的类型，并陈述定理 5.2.4。
+
+\pnum{5.2.1}
+设 $\cS$ 是一个 $(\infty,2)$-范畴。我们从函子
+\[
+\Phi^{\Adm}_{\Vrt;\Adm}:\Corr(\cC)^{\Adm}_{\Vrt;\Adm}\to\cS
+\]
+与
+\[
+\Phi^{\Isom}_{\Vrt;\CoAdm}:\Corr(\cC)^{\Isom}_{\Vrt;\CoAdm}\to\cS
+\]
+出发，并给出相应函子的等同
+\[
+\Phi^{\Adm}_{\Vrt;\Adm}|_{\cC_{\Vrt}}\simeq\Phi^{\Isom}_{\Vrt;\CoAdm}|_{\cC_{\Vrt}}.
+\]
+记
+\[
+\Phi:=\Phi^{\Adm}_{\Vrt;\Adm}|_{\cC_{\Vrt}}.
+\]
+注意，由定理 3.2.2，函子 $\Phi^{\Adm}_{\Vrt;\Adm}$ 由 $\Phi$ 唯一重构，且它存在当且仅当 $\Phi$ 满足关于 $\Adm\subset\Vrt$ 的左 Beck--Chevalley 条件。因此，上述数据由 $\Phi^{\Isom}_{\Vrt;\CoAdm}$ 唯一决定。
+
+在下文中，我们将把限制
+\[
+\Phi^{\Isom}_{\Vrt;\CoAdm}|_{(\cC_{\CoAdm})^{\op}}
+\]
+记作 $\Phi^{*}_{\CoAdm}$，并把限制
+\[
+\Phi^{\Adm}_{\Vrt;\Adm}|_{(\cC_{\Adm})^{\op}}
+\]
+记作 $\Phi^{!}_{\Adm}$。\footnote{译者注：原文第一个限制式写作 $\Phi_{\Vrt;\CoAdm}|_{(\cC_{\CoAdm})^{\op}}$，漏掉了上标 $\Isom$；译文按定义补足，参见勘误表。}
+
+\pnum{5.2.2}
+现在我们对 $\Phi^{\Isom}_{\Vrt;\CoAdm}$ 施加下述附加条件：设
+\begin{equation}
+\begin{tikzcd}
+c_{0,1} \arrow[r,"\epsilon_0"] \arrow[d,"\gamma_1"'] & c_{0,0} \arrow[d,"\gamma_0"] \\
+c_{1,1} \arrow[r,"\epsilon_1"'] & c_{1,0}
+\end{tikzcd}
+\tag{5.3}
+\end{equation}
+是笛卡尔图表，其中 $\epsilon_i\in\CoAdm$、$\gamma_i\in\Adm$。考虑由同构
+\[
+\Phi(\gamma_1)\circ\Phi^{*}_{\CoAdm}(\epsilon_0)
+\simeq\Phi^{*}_{\CoAdm}(\epsilon_1)\circ\Phi(\gamma_0)
+\]
+经伴随得到的 $2$-态射
+\begin{equation}
+\Phi^{*}_{\CoAdm}(\epsilon_0)\circ\Phi^{!}_{\Adm}(\gamma_0)
+\to\Phi^{!}_{\Adm}(\gamma_1)\circ\Phi^{*}_{\CoAdm}(\epsilon_1),
+\tag{5.4}
+\end{equation}
+后者是 $\Phi^{\Isom}_{\Vrt;\CoAdm}$ 数据的一部分。我们要求：对如上所有笛卡尔图表，(5.4) 都是同构。
+
+\pnum{5.2.3}
+我们断言：
+
+\begin{theorem}[5.2.4]
+沿
+\[
+\Corr(\cC)^{\Isom}_{\Vrt;\CoAdm}\to\Corr(\cC)^{\Adm}_{\Vrt;\Horiz}
+\]
+的限制，定义了函子
+\[
+\Phi^{\Adm}_{\Vrt;\Horiz}:\Corr(\cC)^{\Adm}_{\Vrt;\Horiz}\to\cS
+\]
+的空间，与满足下述条件的函子
+\[
+\Phi^{\Isom}_{\Vrt;\CoAdm}:\Corr(\cC)^{\Isom}_{\Vrt;\CoAdm}\to\cS
+\]
+的空间之间的一个同构：$\Phi:=\Phi^{\Isom}_{\Vrt;\CoAdm}|_{\cC_{\Vrt}}$ 满足关于 $\Adm\subset\Vrt$ 的左 Beck--Chevalley 条件，且 \S5.2.2 中的条件成立。
+\end{theorem}
+
+\subrun{5.3}{定理 5.2.4 的证明，初步评注}
+在本小节中，我们将解释定理 5.2.4 证明的策略。
+
+\pnum{5.3.1}
+首先，我们来实现容易的方向。也就是说，我们将证明：若从函子
+\[
+\Phi^{\Adm}_{\Vrt;\Horiz}:\Corr(\cC)^{\Adm}_{\Vrt;\Horiz}\to\cS
+\]
+出发，则由限制所得的函子
+\[
+\Phi^{\Isom}_{\Vrt;\CoAdm}:\Corr(\cC)^{\Isom}_{\Vrt;\CoAdm}\to\cS
+\]
+满足关于 $\Adm\subset\Vrt$ 的左 Beck--Chevalley 条件，且 \S5.2.2 中的条件成立。
+
+首先，$\Phi$ 满足关于 $\Adm\subset\Vrt$ 的左 Beck--Chevalley 条件这一事实，可由定理 3.2.2（的容易方向）推出。
+
+对如上所述的 $\Phi^{\Adm}_{\Vrt;\Horiz}$，令 $\Phi^{!}$ 表示限制
+\[
+\Phi^{\Adm}_{\Vrt;\Horiz}|_{(\cC_{\Horiz})^{\op}}.
+\]
+按假设，
+\[
+\Phi^{!}|_{(\cC_{\CoAdm})^{\op}}\simeq\Phi^{*}_{\CoAdm},
+\qquad
+\Phi^{!}|_{(\cC_{\Adm})^{\op}}\simeq\Phi^{!}_{\Adm}.
+\]
+此外，对笛卡尔图表 (5.3)，（同）态射
+\[
+\Phi(\gamma_1)\circ\Phi^{!}(\epsilon_0)\to\Phi^{!}(\epsilon_1)\circ\Phi(\gamma_0)
+\]
+是由同构
+\[
+\Phi^{!}(\epsilon_0)\circ\Phi^{!}(\gamma_0)
+\simeq\Phi^{!}(\gamma_0\circ\epsilon_0)
+\simeq\Phi^{!}(\epsilon_1\circ\gamma_1)
+\simeq\Phi^{!}(\gamma_1)\circ\Phi^{!}(\epsilon_1)
+\]
+经伴随得到的。特别地，后者等于 $2$-态射 (5.4)，因此 (5.4) 也是同构。
+
+\pnum{5.3.2}
+我们现在来处理定理 5.2.4 的困难方向。由定理 2.1.3，函子 $\Phi^{\Adm}_{\Vrt;\Horiz}$ 的数据，等价于一个双单纯空间映射
+\begin{equation}
+\defGrid_{\bullet,\bullet}(\cC)^{\Adm}_{\Vrt;\Horiz}\to\Sq_{\bullet,\bullet}(\cS)
+\tag{5.5}
+\end{equation}
+的数据，且满足定理 2.1.3 的附加条件。
+
+给定 $\Phi^{\Isom}_{\Vrt;\CoAdm}$，我们将分三步作出 (5.5)：
+
+\emph{Step A.} 首先把初始函子
+\[
+\Phi^{\Isom}_{\Vrt;\CoAdm}:\Corr(\cC)^{\Isom}_{\Vrt;\CoAdm}\to\cS
+\]
+扩张为函子
+\begin{equation}
+\Phi^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}:\Corr(\cC)^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}\to\cS.
+\tag{5.6}
+\end{equation}
+(5.6) 中函子 $\Phi^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}$ 的存在性与唯一性，可由定理 5.2.4 的假设与定理 4.1.3 立即推出。
+
+\emph{Step B.} 我们将引入一个双单纯范畴 $\mathrm{Factor}_{\bullet,\bullet}(\cC)$，并配备一个双单纯函子
+\begin{equation}
+\mathrm{Factor}_{\bullet,\bullet}(\cC)\to\defGrid_{\bullet,\bullet}(\cC)^{\Adm}_{\Vrt;\Horiz}.
+\tag{5.7}
+\end{equation}
+我们将用 $\Phi^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}$ 构造一个双单纯函子 $\Phi^{\mathrm{Factor}}_{\bullet,\bullet}$：
+\begin{equation}
+\Phi^{\mathrm{Factor}}_{m,n}:\mathrm{Factor}_{m,n}(\cC)\to\Sq_{m,n}(\cS).
+\tag{5.8}
+\end{equation}
+
+\emph{Step C.} 最后，我们将使用 \S5.1.4 中的「分解空间可缩」条件，证明每个函子
+\begin{equation}
+\mathrm{Factor}_{m,n}(\cC)\to\defGrid_{m,n}(\cC)^{\Adm}_{\Vrt;\Horiz}
+\tag{5.9}
+\end{equation}
+都有可缩的纤维。\footnote{特别地，$|\mathrm{Factor}_{m,n}(\cC)|\simeq\defGrid_{m,n}(\cC)^{\Adm}_{\Vrt;\Horiz}$，其中记号 $|-|$ 如第 1 章 \S2.1.5 所述。}这将蕴涵：双单纯函子 $\Phi^{\mathrm{Factor}}_{\bullet,\bullet}$ 唯一地经由投影 (5.7) 分解出所求的双单纯映射 (5.5)。
+
+\subrun{5.4}{Step B：引言}
+\pnum{5.4.1}
+我们把范畴 $\mathrm{Factor}_{m,n}(\cC)$ 定义为
+\[
+\Maps([m]\times([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}},\cC)
+\]
+的一个 $1$-全子范畴，如下所述。
+
+在对象层面，我们取那些满足下述条件的图表 $\mathbf{c}$：
+\begin{enumerate}[label=(\arabic*)]
+\item 映射 $c^{i,j,k}\to c^{i+1,j,k}$ 属于 $\Vrt$；
+\item 映射 $c^{i,j,k}\to c^{i,j-1,k}$ 属于 $\CoAdm$；
+\item 映射 $c^{i,j,k}\to c^{i,j,k-1}$ 属于 $\Adm$；
+\item 方块
+\[
+\begin{tikzcd}
+c^{i,j,k} \arrow[r] \arrow[d] & c^{i,j-1,k} \arrow[d] \\
+c^{i+1,j,k} \arrow[r] & c^{i+1,j-1,k}
+\end{tikzcd}
+\]
+的笛卡尔性缺陷属于 $\Adm\cap\CoAdm$。
+\end{enumerate}
+
+作为 $1$-态射，我们允许图表之间的那些映射 $\mathbf{c}\to\mathbf{c}'$，使得映射
+\[
+c^{i,j,k}\to c'^{i,j,k}
+\]
+属于 $\Adm$，且当 $j=k$ 时是同构。
+
+\pnum{5.4.2}
+例如，当 $m=1$、$n=2$ 时，$\mathrm{Factor}_{m,n}(\cC)$ 的对象是图表
+\begin{equation}
+\begin{tikzpicture}[scale=0.85, every node/.style={inner sep=1pt,fill=white,font=\scriptsize}, baseline=(current bounding box.center)]
+\coordinate (A) at (0,6.8);
+\coordinate (B) at (-1.5,5.4);
+\coordinate (C) at (1.5,5.4);
+\coordinate (D) at (-3.0,4.0);
+\coordinate (E) at (0,4.0);
+\coordinate (F) at (3.0,4.0);
+\coordinate (A1) at (0.9,2.6);
+\coordinate (B1) at (-0.6,1.2);
+\coordinate (C1) at (2.4,1.2);
+\coordinate (D1) at (-2.1,0.0);
+\coordinate (E1) at (0.9,0.0);
+\coordinate (F1) at (3.9,0.0);
+\chSevenTwelveEdges
+\node at (A) {$c_{0,0,2}$};
+\node at (B) {$c_{0,1,2}$};
+\node at (C) {$c_{0,0,1}$};
+\node at (D) {$c_{0,2,2}$};
+\node at (E) {$c_{0,1,1}$};
+\node at (F) {$c_{0,0,0}$};
+\node at (A1) {$c_{1,0,2}$};
+\node at (B1) {$c_{1,1,2}$};
+\node at (C1) {$c_{1,0,1}$};
+\node at (D1) {$c_{1,2,2}$};
+\node at (E1) {$c_{1,1,1}$};
+\node at (F1) {$c_{1,0,0}$};
+\end{tikzpicture}
+\tag{5.10}
+\end{equation}
+其中长斜箭头属于 $\Vrt$，东北指向的箭头属于 $\CoAdm$，东南指向的箭头属于 $\Adm$。\footnote{译者注：原图顶部节点的标签作 $c_{1,0,2}$，与下方节点重复；按 \S5.4.1 的记号及图 (5.12)，此处应为 $c_{0,0,2}$。译文径改，参见勘误表。}
+
+\pnum{5.4.3}
+函子
+\[
+\mathrm{Factor}_{m,n}(\cC)\to\Grid_{m,n}(\cC)^{\Adm}_{\Vrt;\Horiz}
+\]
+由对角嵌入
+\[
+[n]^{\op}\to[n]^{\op}\times[n]^{\op}
+\]
+得到。
+
+\pnum{5.4.4}
+为实现 Step B，我们需要构造函子
+\[
+\Phi^{\mathrm{Factor}}_{m,n}:\mathrm{Factor}_{m,n}(\cC)\to\Sq_{m,n}(\cS),
+\]
+使它对 $([n],[m])\in\Delta^{\op}\times\Delta^{\op}$ 具有函子性。
+
+\pnum{5.4.5}
+让我们解释 $m=2$、$n=1$ 时这一构造的想法。也就是说，对 (5.10) 型的图表，我们希望附上一个图表
+\begin{equation}
+\begin{tikzcd}[row sep=large,column sep=large]
+s_{0,2,2} \arrow[dr,double] & s_{0,1,1} \arrow[l] \arrow[dr,double] & s_{0,0,0} \arrow[l] \\
+s_{1,2,2} \arrow[u] & s_{1,1,1} \arrow[l] \arrow[u] & s_{1,0,0} \arrow[l] \arrow[u]
+\end{tikzcd}
+\tag{5.11}
+\end{equation}
+我们将分几步来做。首先，从 (5.10) 出发，我们将用函子 $\Phi^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}$ 产生一个图表
+\begin{equation}
+\begin{tikzpicture}[scale=0.85, every node/.style={inner sep=1pt,fill=white,font=\scriptsize}, baseline=(current bounding box.center)]
+\coordinate (A) at (0,6.8);
+\coordinate (B) at (-1.5,5.4);
+\coordinate (C) at (1.5,5.4);
+\coordinate (D) at (-3.0,4.0);
+\coordinate (E) at (0,4.0);
+\coordinate (F) at (3.0,4.0);
+\coordinate (A1) at (0.9,2.6);
+\coordinate (B1) at (-0.6,1.2);
+\coordinate (C1) at (2.4,1.2);
+\coordinate (D1) at (-2.1,0.0);
+\coordinate (E1) at (0.9,0.0);
+\coordinate (F1) at (3.9,0.0);
+\chSevenTwelveEdges
+\node at (A) {$s_{0,0,2}$};
+\node at (B) {$s_{0,1,2}$};
+\node at (C) {$s_{0,0,1}$};
+\node at (D) {$s_{0,2,2}$};
+\node at (E) {$s_{0,1,1}$};
+\node at (F) {$s_{0,0,0}$};
+\node at (A1) {$s_{1,0,2}$};
+\node at (B1) {$s_{1,1,2}$};
+\node at (C1) {$s_{1,0,1}$};
+\node at (D1) {$s_{1,2,2}$};
+\node at (E1) {$s_{1,1,1}$};
+\node at (F1) {$s_{1,0,0}$};
+\end{tikzpicture}
+\tag{5.12}
+\end{equation}
+（这里方块未必交换，但沿适当的面有 $2$-态射。）其中沿长斜箭头取 $1$-态射 $\Phi$，沿西南指向的箭头取 $1$-态射 $\Phi^{*}_{\CoAdm}$，沿东南指向的箭头取 $1$-态射 $\Phi$。
+
+从图表 (5.12) 出发，沿东南指向的箭头取右伴随，我们得到图表
+\begin{equation}
+\begin{tikzpicture}[scale=0.85, every node/.style={inner sep=1pt,fill=white,font=\scriptsize}, baseline=(current bounding box.center)]
+\coordinate (A) at (0,6.8);
+\coordinate (B) at (-1.5,5.4);
+\coordinate (C) at (1.5,5.4);
+\coordinate (D) at (-3.0,4.0);
+\coordinate (E) at (0,4.0);
+\coordinate (F) at (3.0,4.0);
+\coordinate (A1) at (0.9,2.6);
+\coordinate (B1) at (-0.6,1.2);
+\coordinate (C1) at (2.4,1.2);
+\coordinate (D1) at (-2.1,0.0);
+\coordinate (E1) at (0.9,0.0);
+\coordinate (F1) at (3.9,0.0);
+\chSevenTwelveEdges
+\draw[->,double] (A)--(C); \draw[->,double] (B)--(E);
+\draw[->,double] (C)--(F); \draw[->,double] (A1)--(C1);
+\draw[->,double] (B1)--(E1); \draw[->,double] (C1)--(F1);
+\node at (A) {$s_{0,0,2}$};
+\node at (B) {$s_{0,1,2}$};
+\node at (C) {$s_{0,0,1}$};
+\node at (D) {$s_{0,2,2}$};
+\node at (E) {$s_{0,1,1}$};
+\node at (F) {$s_{0,0,0}$};
+\node at (A1) {$s_{1,0,2}$};
+\node at (B1) {$s_{1,1,2}$};
+\node at (C1) {$s_{1,0,1}$};
+\node at (D1) {$s_{1,2,2}$};
+\node at (E1) {$s_{1,1,1}$};
+\node at (F1) {$s_{1,0,0}$};
+\end{tikzpicture}
+\tag{5.13}
+\end{equation}
+最后，所求的图表 (5.11) 由图表 (5.13) 取对角（即令第 $2$、第 $3$ 个指标相等）得到。
+
+\subrun{5.5}{Step B：准备}
+为准备 Step B，我们需要对 Step A 中构造的函子 $\Phi^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}$ 作某种操作。
+
+\pnum{5.5.1}
+让我们解释想要构造什么。
+
+设给定一个函子
+\[
+c:[l]^{\op}\times[m]\times[n]^{\op}\to\cC,
+\]
+使得：
+\begin{enumerate}[label=(\arabic*)]
+\item 映射 $c^{l',m',n'}\to c^{l',m',n'-1}$ 属于 $\CoAdm$；
+\item 映射 $c^{l',m',n'}\to c^{l',m'+1,n'}$ 属于 $\Vrt$；
+\item 映射 $c^{l',m',n'}\to c^{l'-1,m',n'}$ 属于 $\Adm$；
+\item 对每个 $n'$，方块
+\[
+\begin{tikzcd}
+c^{l',m',n'} \arrow[r] \arrow[d] & c^{l'-1,m',n'} \arrow[d] \\
+c^{l',m'+1,n'} \arrow[r] & c^{l'-1,m'+1,n'}
+\end{tikzcd}
+\]
+是笛卡尔的；
+\item 对每个 $m'$，方块
+\[
+\begin{tikzcd}
+c^{l',m',n'} \arrow[r] \arrow[d] & c^{l'-1,m',n'} \arrow[d] \\
+c^{l',m',n'-1} \arrow[r] & c^{l'-1,m',n'-1}
+\end{tikzcd}
+\]
+的笛卡尔性缺陷属于 $\Adm\cap\CoAdm$；
+\item 对每个 $l'$，方块
+\[
+\begin{tikzcd}
+c^{l',m',n'} \arrow[r] \arrow[d] & c^{l',m',n'-1} \arrow[d] \\
+c^{l',m'+1,n'} \arrow[r] & c^{l',m'+1,n'-1}
+\end{tikzcd}
+\]
+的笛卡尔性缺陷属于 $\Adm\cap\CoAdm$。
+\end{enumerate}
+
+我们断言，对任何这样的 $c$，都可以附上一个函子
+\[
+s:[m]\circledast[n]\circledast[l]\to\cS,
+\]
+使得：
+\begin{enumerate}[label=(\arabic*)]
+\item 对每个 $l',m',n'$，有 $s^{m',n',l'}=\Phi(c^{l',m',n'})$；
+\item 对每个 $l',m'$，$1$-态射 $s^{m',n'-1,l'}\to s^{m',n',l'}$ 由对箭头 $c^{l',m',n'}\to c^{l',m',n'-1}$ 应用 $\Phi^{*}_{\CoAdm}$ 得到；
+\item 对每个 $m',n'$，态射 $s^{m',n',l'-1}\to s^{m',n',l'}$ 由对箭头 $c^{l',m',n'}\to c^{l'-1,m',n'}$ 应用 $\Phi^{!}_{\Adm}$ 得到；
+\item 对每个 $l',n'$，态射 $s^{m',n',l'}\to s^{m'+1,n',l'}$ 由对箭头 $c^{l',m',n'}\to c^{l',m'+1,n'}$ 应用 $\Phi$ 得到；
+\item 对每个 $m'$，图表
+\[
+\begin{tikzcd}
+s^{m',n',l'} & s^{m',n'-1,l'} \arrow[l] \\
+s^{m',n',l'-1} \arrow[u] & s^{m',n'-1,l'-1} \arrow[l] \arrow[u]
+\end{tikzcd}
+\]
+中的 $2$-态射是同构。
+\end{enumerate}
+
+现在解释如何做到这一点。
+
+\pnum{5.5.2}
+首先，由定理 2.1.3 与 \S2.3.5，函子 $\Phi^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}$ 给出 $\Spc^{\Delta^{\op}\times\Delta^{\op}\times\Delta^{\op}}$ 中的一个映射
+\begin{equation}
+\begin{aligned}
+&\Maps(([l]^{\op}\times[m])\times[n]^{\op},\cC)^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}
+\to\Maps(([l]^{\op}\times[m])\circledast[n],\cS)\\
+&\qquad\to\Maps([l]^{\op}\circledast[m]\circledast[n],\cS).
+\end{aligned}
+\tag{5.14}
+\end{equation}
+令
+\[
+\Maps^{\Adm}(([l]^{\op}\times[m])\times[n]^{\op},\cC)^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}
+\subset\Maps(([l]^{\op}\times[m])\times[n]^{\op},\cC)^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}
+\]
+为下述图表所成的子空间：对每个固定的 $0\le m'\le m$ 与 $0\le n'\le n$，映射
+\[
+c^{l',m',n'}\to c^{l'-1,m',n'}
+\]
+属于 $\Adm$（对 $0\le l'-1<l'\le l$）。
+
+\pnum{5.5.3}
+由关于 $\Phi$ 的假设，$\Maps^{\Adm}(([l]^{\op}\times[m])\times[n]^{\op},\cC)^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}$ 在映射 (5.14) 下的像，属于子空间
+\[
+\Maps_0([l]^{\op}\circledast[m]\circledast[n],\cS)
+\subset\Maps([l]^{\op}\circledast[m]\circledast[n],\cS),
+\]
+后者由这样的函子组成：对每个固定的 $0\le m'\le m$ 与 $0\le n'\le n$，$1$-态射
+\[
+s^{l',m',n'}\to s^{l'-1,m',n'}
+\]
+都有右伴随（对 $0\le l'-1<l'\le l$）。
+
+由第 12 章推论 3.1.7，我们有典范地定义的映射
+\[
+\Maps_0([l]^{\op}\circledast[m]\circledast[n],\cS)
+\to\Maps([m]\circledast[n]\circledast[l],\cS).
+\]
+于是，我们得到 $\Spc^{\Delta^{\op}\times\Delta^{\op}\times\Delta^{\op}}$ 中的一个映射
+\begin{equation}
+\Maps^{\Adm}(([l]^{\op}\times[m])\times[n]^{\op},\cC)^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}
+\to\Maps([m]\circledast[n]\circledast[l],\cS),
+\tag{5.15}
+\end{equation}
+它对 $([l],[m],[n])\in\Delta^{\op}\times\Delta^{\op}\times\Delta^{\op}$ 具有函子性。
+
+我们断言：
+
+\begin{proposition}[5.5.4]
+映射 (5.15) 的像属于 $\Maps([m]\circledast([n]\times[l]),\cS)$。
+\end{proposition}
+
+\begin{proof}
+命题的陈述等价于下述陈述：设
+\[
+\begin{tikzcd}
+c_0 \arrow[r,"\epsilon"] \arrow[d,"\gamma_0"'] & c_1 \arrow[d,"\gamma_1"] \\
+c'_0 \arrow[r,"\epsilon'"'] & c'_1
+\end{tikzcd}
+\]
+是交换图表，其竖直映射属于 $\Adm$、水平映射属于 $\CoAdm$（此时其笛卡尔性缺陷自动属于 $\Adm\cap\CoAdm$，见下文引理 5.6.2）。考虑由映射
+\[
+\Phi(\gamma_0)\circ\Phi^{*}_{\CoAdm}(\epsilon)
+\to\Phi^{*}_{\CoAdm}(\epsilon')\circ\Phi(\gamma_1)
+\]
+经伴随得到的 $2$-态射
+\begin{equation}
+\Phi^{*}_{\CoAdm}(\epsilon)\circ\Phi^{!}_{\Adm}(\gamma_1)
+\to\Phi^{!}_{\Adm}(\gamma_0)\circ\Phi^{*}_{\CoAdm}(\epsilon'),
+\tag{5.16}
+\end{equation}
+后者是 $\Phi^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}$ 所提供数据的一部分。断言是：(5.16) 是同构。
+
+上述陈述可分为两种情形。其一是上述图表为笛卡尔的情形；此时该断言与 \S5.2.2 中关于 $\Phi^{\Isom}_{\Vrt;\CoAdm}$ 的假设一致。第二种情形是我们面对形如
+\begin{equation}
+\begin{tikzcd}
+c \arrow[r,"\id"] \arrow[d,"\id"'] & c \arrow[d,"\delta"] \\
+c \arrow[r,"\delta"'] & c'
+\end{tikzcd}
+\tag{5.17}
+\end{equation}
+的图表，其中 $\delta\in\Adm\cap\CoAdm$。但由 \S5.1.2 的条件，这样的图表自动是笛卡尔的。
+\end{proof}
+
+\begin{remark}[5.5.5]
+注意，由图表 (5.17) 可推出：对 $\delta\in\Adm\cap\CoAdm$，我们有典范同构
+\begin{equation}
+\Phi^{!}_{\Adm}(\delta)\simeq\Phi^{*}_{\CoAdm}(\delta),
+\tag{5.18}
+\end{equation}
+它由下述性质唯一刻画：同构
+\[
+\id\simeq\Phi^{*}_{\CoAdm}(\delta)\circ\Phi(\delta)
+\]
+定义伴随的单位。
+\end{remark}
+
+\subrun{5.6}{Step B：构造}
+我们现在把 \S5.4.5 中描述的想法变成正式的构造。也就是说，我们将定义函子
+\[
+\Phi^{\mathrm{Factor}}_{\bullet,\bullet}:\mathrm{Factor}_{\bullet,\bullet}(\cC)\to\Sq_{\bullet,\bullet}(\cS).
+\]
+这将结合 \S5.5 的构造与定理 2.1.3 证明中所用的操作，即我们将使用 cluster。
+
+\pnum{5.6.1}
+用 $\defGrid^{\Vrt}_{m,n}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm}$ 表示下述双单纯 $(\infty,1)$-范畴。对每个 $m,n$，$(\infty,1)$-范畴
+$\defGrid^{\Vrt}_{m,n}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm}$ 是
+\[
+\Maps([m]^{\op}\times[n]^{\op},\cC)
+\]
+的一个 $1$-全子范畴。
+
+其对象是满足下述条件的交换图表 $c$：
+\begin{enumerate}[label=(\arabic*)]
+\item 映射 $c^{i,j}\to c^{i,j-1}$ 属于 $\Adm$；
+\item 映射 $c^{i,j}\to c^{i-1,j}$ 属于 $\CoAdm$。
+\end{enumerate}
+作为 $1$-态射，我们允许图表之间的那些映射 $c\to c'$，它们满足：
+\begin{enumerate}[label=(\arabic*)]
+\item 对每个 $i$ 与 $j$，映射 $c^{i,j}\to c'^{i,j}$ 属于 $\Vrt$；
+\item 对固定的 $j$，方块
+\[
+\begin{tikzcd}
+c^{i,j} \arrow[r] \arrow[d] & c^{i-1,j} \arrow[d] \\
+c'^{i,j} \arrow[r] & c'^{i-1,j}
+\end{tikzcd}
+\]
+的笛卡尔性缺陷属于 $\Adm\cap\CoAdm$。
+\end{enumerate}
+
+我们指出：
+
+\begin{lemma}[5.6.2]
+对交换方块
+\[
+\begin{tikzcd}
+c_0 \arrow[r] \arrow[d] & c_1 \arrow[d] \\
+c'_0 \arrow[r] & c'_1,
+\end{tikzcd}
+\]
+若其竖直映射属于 $\Adm$、水平映射属于 $\Vrt$ 或 $\Horiz$（相应地，水平映射属于 $\CoAdm$、竖直映射属于 $\Vrt$），则其笛卡尔性缺陷属于 $\Adm$（相应地，属于 $\CoAdm$）。
+\end{lemma}
+
+\begin{proof}
+由类 $\CoAdm$ 与 $\Adm$ 的「三选二」性质推出。
+\end{proof}
+
+于是，我们得到典范同构
+\[
+\Seq_l(\defGrid^{\Vrt}_{m,n}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm})
+\simeq\Maps^{\Adm}(([n]^{\op}\times[l])\times[m]^{\op},\cC)^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm},
+\]
+记号 $\Maps^{\Adm}(-,{-})^{\Adm\cap\CoAdm}_{\Vrt;\CoAdm}$ 见 \S5.5.2。
+
+因此，由命题 5.5.4，我们得到映射
+\begin{equation}
+\Seq_l(\defGrid^{\Vrt}_{m,n}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm})
+\to\Maps([l]\circledast([m]\times[n]),\cS),
+\tag{5.19}
+\end{equation}
+它对 $([l],[m],[n])\in\Delta^{\op}\times\Delta^{\op}\times\Delta^{\op}$ 具有函子性。
+
+\pnum{5.6.3}
+设 $Q$ 是一个 cluster，其含义见 \S2.6.2。设 $Q$ 为 $Q$ 底层的范畴。我们类似地定义 $(\infty,1)$-范畴
+\[
+\defQ^{\Vrt}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm},
+\]
+使得当 $Q=(\{0,\dots,m\}\times\{0,\dots,n\})^{\op}$ 时还原出上述 $\defGrid^{\Vrt}_{m,n}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm}$。
+
+如 \S2.7 那样，映射 (5.19) 给出映射
+\begin{equation}
+\Seq_l(\defQ^{\Vrt}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm})\to\Maps([l]\circledast Q^{\op},\cS),
+\tag{5.20}
+\end{equation}
+它对 $[l]\in\Delta^{\op}$ 与 cluster $Q$ 具有函子性。
+
+换言之，我们得到典范地定义的函子
+\begin{equation}
+\defQ^{\Vrt}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm}\to\Funct(Q^{\op},\cS)^{\mathrm{right\text{-}lax}},
+\tag{5.21}
+\end{equation}
+它们以函子方式依赖于 $Q$。
+
+\pnum{5.6.4}
+取 $Q=((\{0,\dots,n\}\times\{0,\dots,n\})_{\ge\mathrm{dgnl}})^{\op}$，由 (5.21) 我们得到映射
+\[
+\defGrid^{\Vrt}_{n,n}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm}
+\to\Funct(([n]\times[n])_{\ge\mathrm{dgnl}},\cS)^{\mathrm{right\text{-}lax}},
+\]
+再与对角嵌入 $[n]\to([n]\times[n])_{\ge\mathrm{dgnl}}$ 复合，得到映射
+\begin{equation}
+\defGrid^{\Vrt}_{n,n}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm}
+\to\Funct([n],\cS)^{\mathrm{right\text{-}lax}}.
+\tag{5.22}
+\end{equation}
+注意，我们有一个恒同地定义的函子
+\[
+\Seq_l(\mathrm{Factor}_{m,n}(\cC))
+\to\Maps([l]\times[m],\defGrid^{\Vrt}_{n,n}(\cC)^{\Adm\cap\CoAdm}_{\CoAdm,\Adm}).
+\]
+与 (5.22) 复合，我们得到函子
+\[
+\begin{aligned}
+\Seq_l(\mathrm{Factor}_{m,n}(\cC))
+&\to\Maps([l]\times[m],\Funct([n],\cS)^{\mathrm{right\text{-}lax}})\\
+&=\Maps(([l]\times[m])\circledast[n],\cS)
+\to\Maps([l]\circledast[m]\circledast[n],\cS)\\
+&=\Seq_l(\Funct([m]\circledast[n],\cS)^{\mathrm{right\text{-}lax}}),
+\end{aligned}
+\]
+也就是说，得到函子
+\begin{equation}
+\mathrm{Factor}_{m,n}(\cC)\to\Funct([m]\circledast[n],\cS)^{\mathrm{right\text{-}lax}}.
+\tag{5.23}
+\end{equation}
+我们断言：
+
+\begin{lemma}[5.6.5]
+函子 (5.23) 把 $\mathrm{Factor}_{m,n}(\cC)$ 中的每个箭头送到
+$\Funct([m]\circledast[n],\cS)^{\mathrm{right\text{-}lax}}$ 中的同构。
+\end{lemma}
+
+\begin{proof}
+由下述条件推出：对 $\mathrm{Factor}_{m,n}(\cC)$ 中对象之间的映射，即函子
+\[
+[m]\times([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}\to\cC
+\]
+之间的自然变换，所诱导的函子
+\[
+[m]\times[n]^{\op}\to[m]\times([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}\to\cC
+\]
+的自然变换是同构。
+\end{proof}
+
+\pnum{5.6.6}
+上述引理蕴涵：函子 (5.23) 经由
+\[
+(\Funct([m]\circledast[n],\cS)^{\mathrm{right\text{-}lax}})^{\mathrm{Spc}}
+\simeq\Maps([m]\circledast[n],\cS)=:\Sq_{m,n}(\cS)
+\]
+分解。所得的函子
+\[
+\mathrm{Factor}_{m,n}(\cC)\to\Sq_{m,n}(\cS)
+\]
+就是 (5.8) 中所求的函子 $\Phi^{\mathrm{Factor}}_{m,n}$。
+
+\subrun{5.7}{Step C}
+\pnum{5.7.1}
+我们先解释 $m=0$、$n=1$ 时证明的想法。此时，范畴 $\mathrm{Factor}_{0,1}(\cC)$ 的对象是图表
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+& c_{0,1} \arrow[dr,"\gamma"] & \\
+c_{1,1} \arrow[ur,"\epsilon"] & & c_{0,0}
+\end{tikzcd}
+\]
+其态射由图表
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+& c_{0,1} \arrow[dr,"\gamma"] \arrow[dd,"\beta_{0,1}" description] & \\
+c_{1,1} \arrow[ur,"\epsilon"] \arrow[dd,"\beta_{0,0}"'] & & c_{0,0} \arrow[dd,"\beta_{1,1}"] \\
+& c'_{0,1} \arrow[dr,"\gamma'"] & \\
+c'_{1,1} \arrow[ur,"\epsilon'"] & & c'_{0,0}
+\end{tikzcd}
+\]
+给出，其中 $\beta_{0,0}$ 与 $\beta_{1,1}$ 是同构，而 $\beta_{0,1}\in\Adm$。
+
+范畴 $\defGrid_{0,1}(\cC)^{\Adm}_{\Vrt,\Horiz}$ 是箭头 $c_0\xrightarrow{\alpha}c_1$ 的空间。因此我们看到，函子
+\[
+\mathrm{Factor}_{0,1}(\cC)\to\defGrid_{0,1}(\cC)^{\Adm}_{\Vrt,\Horiz}
+\]
+在给定 $(c_0\xrightarrow{\alpha}c_1)\in\defGrid_{0,1}(\cC)^{\Adm}_{\Vrt,\Horiz}$ 上的纤维，正是 \S5.1.4 中的范畴 $\mathrm{Factor}(\alpha)$。
+
+于是，纤维的可缩性由 \S5.1.4 的假设推出。一般情形的证明将是一个相当直接的组合游戏。
+
+\pnum{5.7.2}
+Step C 的证明将对 $m$ 作归纳。我们将进行归纳步，因为归纳的起点（即 $m=0$ 的情形）类似但更简单。于是，我们假设断言对 $m-1$ 成立，现在过渡到 $m$ 的情形。
+
+考虑映射
+\[
+\defGrid_{m,n}(\cC)^{\Adm}_{\Vrt,\Horiz}\to\defGrid_{m-1,n}(\cC)^{\Adm}_{\Vrt,\Horiz},
+\]
+它由沿
+\[
+[m-1]\times[n]\to[m]\times[n]
+\]
+的限制给出，其中 $[m-1]\to[m]$ 由 $i\mapsto i+1$ 给出。
+
+注意，所得的映射
+\[
+\mathrm{Factor}_{m,n}(\cC)\to
+\defGrid_{m,n}(\cC)^{\Adm}_{\Vrt,\Horiz}
+\underset{\defGrid_{m-1,n}(\cC)^{\Adm}_{\Vrt,\Horiz}}{\times}
+\mathrm{Factor}_{m-1,n}(\cC)
+\]
+是余笛卡尔纤维化。因此，由归纳，只需证明它有可缩的纤维。
+
+固定对象
+\[
+d\in\defGrid_{m,n}(\cC)^{\Adm}_{\Vrt,\Horiz}
+\underset{\defGrid_{m-1,n}(\cC)^{\Adm}_{\Vrt,\Horiz}}{\times}
+\mathrm{Factor}_{m-1,n}(\cC),
+\]
+我们将分析 $\mathrm{Factor}_{m,n}(\cC)$ 在该对象上的纤维，记此纤维为 $C$。
+
+\pnum{5.7.3}
+用 $c$ 表示由 $d$ 沿
+\[
+\{1\}\times[n]^{\op}\to[m]\times[n]^{\op}
+\]
+限制所得的 $\Maps([n]^{\op},\cC)$ 的对象。用 $c'$ 表示由 $d$ 沿
+\[
+\{0\}\times([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}
+\to[m-1]\times([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}
+\]
+限制所得的 $\Maps(([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}},\cC)$ 的对象。再沿
+\[
+[n]^{\op}\to([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}
+\]
+进一步限制，用 $c'$ 表示所得的 $\Maps([n]^{\op},\cC)$ 的对象。
+
+注意，$d$ 的数据给出一个映射
+\begin{equation}
+c\to c'.
+\tag{5.24}
+\end{equation}
+范畴 $C$ 是函子（记作 $c$）
+\[
+([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}\to\cC
+\]
+所成范畴的一个 $1$-全子范畴；这些函子配备其沿
+$[n]^{\op}\to([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}$ 的限制与 $c$ 的等同，以及到 $c'$ 的自然变换（经由自然变换 (5.24) 与等同 $c'|_{[n]^{\op}}\simeq c'$ 相容）。
+
+范畴 $C$ 通过施加下述条件得到。在对象层面，我们要求：
+\begin{enumerate}[label=(\arabic*)]
+\item 所有映射 $c^{i,j}\to c^{i-1,j}$ 属于 $\CoAdm$；
+\item 所有映射 $c^{i,j-1}\to c^{i,j-1}$ 属于 $\Adm$；
+\item 所有映射 $c^{i,j}\to c'^{i,j}$ 属于 $\Vrt$；
+\item 方块
+\[
+\begin{tikzcd}
+c^{i,j} \arrow[r] \arrow[d] & c^{i-1,j} \arrow[d] \\
+c'^{i,j} \arrow[r] & c'^{i-1,j}
+\end{tikzcd}
+\]
+的笛卡尔性缺陷属于 $\Adm\cap\CoAdm$。
+\end{enumerate}
+在态射层面，我们允许映射 $c\to\tilde{c}$，使得对所有 $i,j$，映射
+\[
+c^{i,j}\to\tilde{c}^{i,j}
+\]
+属于 $\Adm$。
+
+\pnum{5.7.4}
+对 $0\le n'\le n$，用 $C^{\le n'}$ 表示 $C$ 的下述变体：我们考虑的不是从
+$([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}$ 到 $\cC$ 的函子，而是定义在全子范畴
+\[
+([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl},\le\mathrm{dgnl}+n'}
+\subset([n]^{\op}\times[n]^{\op})_{\ge\mathrm{dgnl}}
+\]
+上的函子，该全子范畴由满足 $j\le i+n'$ 的 $(i,j)$ 张成。
+
+例如，对 $n'=n$，有 $C^{\le n}=C$；对 $n'=0$，有 $C^{\le n}=\{*\}$。限制给出函子 $C^{\le n'}\to C^{\le n'-1}$。我们将用归纳证明范畴 $C^{\le n'}$ 可缩。我们将使用下述引理：
+
+\begin{lemma}[5.7.5]
+设 $F:D_1\to D_2$ 是 $(\infty,1)$-范畴之间的函子。假设：
+\begin{enumerate}[label=(\alph*)]
+\item 对每个 $d_2\in D_2$，范畴 $D_1\times_{D_2}\{d_2\}$ 可缩；
+\item 对每个 $d_1\in D_1$ 与态射 $\beta:d'_2\to F(d_1)$，范畴
+\[
+(d'_1\in D_1,\ \alpha:d'_1\to d_1,\ F(\alpha)\simeq\beta)
+\]
+可缩。
+\end{enumerate}
+则 $F$ 诱导同伦型之间的同构。
+\end{lemma}
+
+\pnum{5.7.6}
+我们将证明函子
+\[
+C^{\le n'}\to C^{\le n'-1}
+\]
+满足引理 5.7.5 的条件。我们将检验条件 (a)；条件 (b) 类似。
+
+\pnum{5.7.7}
+固定对象 $c^{\le n'-1}\in C^{\le n'-1}$。$C^{\le n'}$ 的纤维是下述范畴（记作 $C_i$，指标 $0\le i\le n-n'-1$）的积：
+
+对每个 $i$，范畴 $C_i$ 是态射
+\[
+c^{i+1,i+n'}\to c^{i,i+n'-1}
+\]
+（它是 $c^{\le n'-1}$ 数据的一部分）的分解
+\[
+c^{i+1,i+n'}\xrightarrow{\epsilon}c^{i,i+n'}\xrightarrow{\gamma}c^{i,i+n'-1}
+\]
+所成的范畴，配备交换图表
+\[
+\begin{tikzcd}[column sep=large]
+c^{i+1,i+n'} \arrow[r] \arrow[d] & c^{i,i+n'} \arrow[r] \arrow[d,"\beta"] & c^{i,i+n'-1} \arrow[d] \\
+c'^{i+1,i+n'} \arrow[r] & c'^{i,i+n'} \arrow[r] & c'^{i,i+n'-1}
+\end{tikzcd}
+\]
+的数据，使得：
+\begin{enumerate}[label=(\arabic*)]
+\item $\epsilon\in\CoAdm$；
+\item $\gamma\in\Adm$；
+\item $\beta\in\Vrt$；
+\item 外方块
+\[
+\begin{tikzcd}
+c^{i+1,i+n'} \arrow[r] \arrow[d] & c^{i,i+n'-1} \arrow[d] \\
+c'^{i+1,i+n'} \arrow[r] & c'^{i,i+n'-1}
+\end{tikzcd}
+\]
+的交换数据来自 $c^{\le n-1}$；
+\item 左方块
+\[
+\begin{tikzcd}
+c^{i+1,i+n'} \arrow[r] \arrow[d,"\beta"'] & c^{i,i+n'} \arrow[d] \\
+c'^{i+1,i+n'} \arrow[r] & c'^{i,i+n'}
+\end{tikzcd}
+\]
+的笛卡尔性缺陷属于 $\Adm\cap\CoAdm$。
+\end{enumerate}
+我们断言，每个范畴 $C_i$ 都可缩。
+
+\pnum{5.7.8}
+记
+\[
+\tilde{c}^{i,i+n'}:=c'^{i,i+n'}\times_{c'^{i,i+n'-1}}c^{i,i+n'-1}.
+\]
+则 $C_i$ 是映射
+\[
+\alpha:c^{i+1,i+n'}\to\tilde{c}^{i,i+n'}
+\]
+的分解范畴 $\mathrm{Factor}(\alpha)$，即分解
+\[
+c^{i+1,i+n'}\to c^{i,i+n'}\to\tilde{c}^{i,i+n'}
+\]
+所成的范畴，其中映射 $c^{i+1,i+n'}\to c^{i,i+n'}$ 属于 $\CoAdm$，而映射
+$c^{i,i+n'}\to\tilde{c}^{i,i+n'}$ 属于 $\Adm$。
+
+然而我们注意到，态射
+$c^{i+1,i+n'}\to c^{i,i+n'-1}$ 与
+$c'^{i,i+n'}\to c'^{i,i+n'-1}$
+都属于 $\Horiz$。因此，由「三选二」性质，态射 $\alpha$ 也属于 $\Horiz$。于是，由 \S5.1.4 的假设，范畴 $\mathrm{Factor}(\alpha)$ 可缩。

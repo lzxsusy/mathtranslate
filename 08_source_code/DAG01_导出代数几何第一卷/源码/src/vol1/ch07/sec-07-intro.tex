@@ -1,0 +1,573 @@
+% source: vol1 p.324-335
+% 本文件内使用的局部记号宏（\providecommand，避免与后续节冲突）
+\providecommand{\GRID}{\mathrm{Grid}}
+\providecommand{\GRIDpp}{{}^{\prime\prime}\GRID}
+\providecommand{\GRIDp}{{}^{\prime}\GRID}
+\providecommand{\CORR}{\mathrm{Corr}}
+\providecommand{\SEQ}{\mathrm{Seq}}
+\providecommand{\SQ}{\mathrm{Sq}}
+\providecommand{\CU}{\mathrm{Cu}}
+\providecommand{\DGNL}{\geq\mathrm{dgnl}}
+\providecommand{\Dmod}{\mathrm{Dmod}}
+\emergencystretch=1.5em
+
+\section*{导言}
+
+本章包含本书两项主要创新之一：从对应（correspondence）的 $(\infty,2)$-范畴出发的函子（另一项是 inf-概形的概念）。
+
+「对应 $(\infty,2)$-范畴」这一想法，作为编码满足基变换（base change）的双变（bi-variant）函子的一种方式，是 J.~Lurie 告诉我们的。因此，在某种意义上我们是在实现他的提议；尽管我们对「对应 $(\infty,2)$-范畴」这一定义的处理方式，与他最初设想的并不相同。\footnote{Lurie 的想法是：以拟范畴为起点，用单纯集以组合的方式把它构造出来；而我们的做法不依赖于 $(\infty,1)$-范畴的某个特定模型。}
+
+\subrun{0.1}{为什么需要它？}
+\pnum{0.1.1}
+假设给定一个 $(\infty,1)$-范畴 $\cC$，并令 $\cS$ 为一个目标 $(\infty,1)$-范畴。
+
+我们希望以函子的方式表达：拥有一个满足基变换的双变赋值
+\[
+c\in\cC\rightsquigarrow\Phi(c)\in\cS
+\]
+意味着什么。
+
+换言之，我们希望有一个函子
+\[
+\Phi:\cC\to\cS,
+\]
+同时还有一个函子
+\[
+\Phi^!:\cC^{\op}\to\cS,
+\]
+二者按如下方式相互作用：
+\begin{enumerate}[label=(\arabic*)]
+\item 在对象层面：对每个 $c\in\cC$，给定一个同构 $\Phi(c)\simeq\Phi^!(c)$。
+\item 每当我们有一个笛卡尔方块
+\begin{equation}
+\begin{tikzcd}
+\bc_{0,1} \arrow[r,"\alpha_0"] \arrow[d,"\beta_1"'] & \bc_{0,0} \arrow[d,"\beta_0"]\\
+\bc_{1,1} \arrow[r,"\alpha_1"'] & \bc_{1,0},
+\end{tikzcd}
+\tag{0.1}
+\end{equation}
+我们希望对它\emph{给定}一个基变换同构
+\begin{equation}
+\Phi(\beta_1)\circ\Phi^!(\alpha_0)\simeq\Phi^!(\alpha_1)\circ\Phi(\beta_0).
+\tag{0.2}
+\end{equation}
+\end{enumerate}
+
+我们强调：一般而言，对 $\cC$ 中的态射 $\gamma:c\to c'$ 且 $\cS=\CatOne$，两个 1-态射
+\[
+\Phi(\gamma):\Phi(c)\to\Phi(c') \qquad\text{与}\qquad \Phi^!(\gamma):\Phi(c')\to\Phi(c)
+\]
+并不互为任何一侧的伴随；因此 (0.2) 中先验地不存在任一方向的对射。
+
+应当记住的一个例子是：$\cC=\Sch_{\mathrm{aft}}$、$\cS=\CatOne$，取 $\Phi(S)=\IndCoh(S)$，并把态射 $(S_1\xrightarrow{f}S_2)$ 分别送到
+\[
+f^{\IndCoh}_*:\IndCoh(S_1)\to\IndCoh(S_2) \qquad\text{与}\qquad f^!:\IndCoh(S_2)\to\IndCoh(S_1).
+\]
+
+\pnum{0.1.2}
+一个挑战在于：就连表达上述数据 (1)、(2) 的\emph{函子性}是什么意思，都不容易。我们给出一个典型例子，说明人们为什么需要它。
+
+比如说，我们希望把函子
+\[
+\IndCoh:\Sch_{\mathrm{aft}}\to\CatOne
+\]
+延拓为函子
+\[
+\IndCoh:(\PreStk_{\mathrm{laft}})_{\mathrm{sch}}\to\CatOne,
+\]
+其中 $(\PreStk_{\mathrm{laft}})_{\mathrm{sch}}$ 是 $\PreStk_{\mathrm{laft}}$ 的 1-全子范畴，在其中我们把态射限制为概形的（schematic）映射。
+
+换言之，我们希望给预叠之间的概形映射 $\cY_1\xrightarrow{f}\cY_2$ 指派一个函子
+\[
+f^{\IndCoh}_*:\IndCoh(\cY_1)\to\IndCoh(\cY_2),
+\]
+并希望这一指派在 $\infty$-范畴的意义下具有函子性。
+
+按定义，对 $\cY\in\PreStk_{\mathrm{laft}}$，有
+\[
+\IndCoh(\cY):=\lim_{Y\in(\Sch_{\mathrm{aft}})_{/\cY}}\IndCoh(Y),
+\]
+其中对 $\cY$ 上的映射 $Y'\xrightarrow{g}Y''$，相应的函子 $\IndCoh(Y'')\to\IndCoh(Y')$ 是 $g^!$。
+
+对每个 $Y_1\to\cY_1$，令 $Y_2:=Y_1\underset{\cY_1}{\times}Y_1$；由于已假定 $f$ 是概形的，它是一个概形。再令 $\tilde f$ 记由此得到的映射 $Y_1\to Y_2$。
+
+所要的函子 $f^{\IndCoh}_*$ 由\emph{相容}的一族函子
+\[
+\tilde f^{\IndCoh}_*:\IndCoh(Y_1)\to\IndCoh(Y_2)
+\]
+给出，而相容性恰好由基变换同构来编码。
+
+我们将在第 8 章 §6 中详细实施这一构造。
+
+\pnum{0.1.3}
+当然，若 $\cS$ 是普通范畴，则可以用手写下 §0.1.1 中数据 (1)、(2) 所需的相容性条件：对每个笛卡尔方块 (0.1) 指定自然变换 (0.2)，并要求：对一个笛卡尔图
+\[
+\begin{tikzcd}[column sep=large]
+\bc_{0,2} \arrow[r,"\alpha'_0"] \arrow[d,"\beta_2"'] & \bc_{0,1} \arrow[r,"\alpha''_0"] \arrow[d,"\beta_1"'] & \bc_{0,0} \arrow[d,"\beta_0"]\\
+\bc_{1,2} \arrow[r,"\alpha'_1"'] & \bc_{1,1} \arrow[r,"\alpha''_1"'] & \bc_{1,0},
+\end{tikzcd}
+\]
+所得的两个自然同构
+\[
+\Phi(\beta_2)\circ\Phi^!(\alpha'_0)\circ\Phi^!(\alpha''_0)\rightrightarrows\Phi^!(\alpha'_1)\circ\Phi^!(\alpha''_1)\circ\Phi(\beta_0)
+\]
+相等；并且，对每个笛卡尔图
+\[
+\begin{tikzcd}
+\bc_{0,1} \arrow[r,"\alpha_0"] \arrow[d,"\beta'_1"'] & \bc_{0,0} \arrow[d,"\beta'_0"]\\
+\bc_{1,1} \arrow[r,"\alpha_1"'] \arrow[d,"\beta''_1"'] & \bc_{1,0} \arrow[d,"\beta''_0"]\\
+\bc_{2,1} \arrow[r,"\alpha_2"'] & \bc_{2,0}
+\end{tikzcd}
+\]
+也类似。
+
+但若 $\cS$ 是 $\infty$-范畴，则「相等」一词必须替换为「一个指定的同伦」，于是对每个 $m,n$，我们都需要为 $(m\times n)$-图指定无穷多个同伦的数据。
+
+\pnum{0.1.4}
+话虽如此，要在 $\infty$-范畴的层面表述上述数据，有一个现成的办法。下面是其中一种可能：我们指定一个\emph{双单纯空间}之间的映射（即范畴 $\Spc^{\Delta^{\op}\times\Delta^{\op}}$ 中的一个映射），它是下列两个对象之间的映射：
+
+源是 $\Spc^{\Delta^{\op}\times\Delta^{\op}}$ 中这样的对象：它把 $([m],[n])\in\Delta^{\op}\times\Delta^{\op}$ 送到 $\Maps([m]\times[n],\cC)$ 中由笛卡尔图构成的全子空间。
+
+靶是把 $([m],[n])\in\Delta^{\op}\times\Delta^{\op}$ 简单地送到 $\Maps([m]\times[n],\cS)$ 的那个对象。
+
+这是一个合法的表述；我们将证明（见定理 2.1.3）它与我们将「正式」采用的那一个等价。它的缺点在于：$\Spc^{\Delta^{\op}\times\Delta^{\op}}$ 中一个映射的数据看起来并不像 $\infty$-范畴之间函子的数据（不过上面提到的定理 2.1.3 说，它实际上与后者等价）。
+
+\pnum{0.1.5}
+下面是另一种进路，也是本书将取作定义的那一个。具体地说，我们将引入一个 $(\infty,1)$-范畴，记作 $\CORR(\cC)$，而我们的数据就简单地是从 $\CORR(\cC)$ 到 $\cS$ 的函子。
+
+为定义 $\CORR(\cC)$，回忆（第 10 章 §1.2）：一个 $(\infty,1)$-范畴 $\cD$ 的数据，等价于一个完备 Segal 空间
+\[
+\SEQ_{\bullet}(\cD)\in\Spc^{\Delta^{\op}},\qquad \SEQ_n(\cD)=\Maps([n],\cD)
+\]
+的数据。
+
+对所要的 $(\infty,1)$-范畴 $\CORR(\cC)$，我们取相应的对象 $\SEQ_{\bullet}(\CORR(\cC))$ 为如下定义的完备 Segal 空间，记作 $\GRID^{\DGNL}_{\bullet}(\cC)$。我们令 $\GRID^{\DGNL}_{n}(\cC)$ 为满足「每个内方块都笛卡尔」的函子
+\[
+([n]\times[n]^{\op})^{\DGNL}\to\cC
+\]
+所构成的空间。
+
+这里 $([n]\times[n]^{\op})^{\DGNL}$ 是普通范畴，等于 $[n]\times[n]^{\op}$ 中由对象 $(\{i\},\{j\})$（$i\leq j$）张成的全子范畴。
+
+注意 $\CORR(\cC)$ 接收一对函子
+\[
+\cC\to\CORR(\cC)\leftarrow\cC^{\op},
+\]
+它们分别对应于投影
+\[
+[n]\leftarrow([n]\times[n]^{\op})^{\DGNL}\to[n]^{\op}.
+\]
+
+\pnum{0.1.6}
+于是，例如 $\CORR(\cC)$ 的对象空间等于 $\cC$ 的对象空间。$\CORR(\cC)$ 中 1-态射的空间是图
+\begin{equation}
+\begin{tikzcd}
+\bc_{0,1} \arrow[r] \arrow[d] & \bc_{0,0}\\
+\bc_{1,1}
+\end{tikzcd}
+\tag{0.3}
+\end{equation}
+的空间。二次复合的空间是图
+\[
+\begin{tikzcd}
+\bc_{0,2} \arrow[r] \arrow[d] & \bc_{0,1} \arrow[r] \arrow[d] & \bc_{0,0}\\
+\bc_{1,2} \arrow[r] \arrow[d] & \bc_{1,1}\\
+\bc_{2,2}
+\end{tikzcd}
+\]
+的空间，其中方块
+\[
+\begin{tikzcd}
+\bc_{0,2} \arrow[r] \arrow[d] & \bc_{0,1} \arrow[d]\\
+\bc_{1,2} \arrow[r] & \bc_{1,1}
+\end{tikzcd}
+\]
+是笛卡尔的。
+
+\pnum{0.1.7}
+若靶 $\cS$ 是普通范畴，则容易验证：函子
+\[
+\CORR(\cC)\to\cS
+\]
+的数据，等价于 §0.1.4 中那样的双单纯映射的数据。
+
+若 $\cS$ 是一般的 $(\infty,1)$-范畴，这样的等价就是上面提到的定理 2.1.3（的一个特例）的内容。
+
+\subrun{0.2}{我们真正需要它的原因}
+\pnum{0.2.1}
+上面是为了解释：如果我们想要一个带基变换的双变函子，为什么需要类似对应范畴的东西。然而，我们其实是出于另一个理由才被引向考虑范畴 $\CORR(\cC)$ 的。
+
+也就是说，我们只是想把 $\IndCoh^!$ 定义成一个函子
+\begin{equation}
+(\Sch_{\mathrm{aft}})^{\op}\to\CatOne
+\tag{0.4}
+\end{equation}
+它把 $S\in\IndCoh$ 送到范畴 $\IndCoh(S)$，\footnote{译者注：原文此处作「$S\in\IndCoh$」，按上下文应为「$S\in\Sch_{\mathrm{aft}}$」。}并把态射 $S_1\xrightarrow{f}S_2$ 送到函子
+\[
+f^!:\IndCoh(S_2)\to\IndCoh(S_1).
+\]
+
+问题（至少自 Hartshorne 的《Residues and duality》以来便已知）在于：对任意的态射 $f$，函子 $f^!$ 不与任何东西伴随。
+
+具体地说：当 $f$ 真时，$f^!$ 是 $f^{\IndCoh}_*$ 的\emph{右}伴随；当 $f$ 是开浸入时，$f^!$ 是 $f^{\IndCoh}_*$ 的\emph{左}伴随。一般情况下，把 $f$ 分解为复合 $f=f_1\circ f_2$（其中 $f_2$ 是开浸入、$f_1$ 真），并定义
+\[
+f^!:=\bigl((f_2)^{\IndCoh}_*\bigr)^L\circ\bigl((f_1)^{\IndCoh}_*\bigr)^R.
+\]
+
+\pnum{0.2.2}
+这给出了单个态射 $f$ 的 $f^!$ 的一个合法定义，且不难证明它与 $f=f_1\circ f_2$ 的分解无关。然而，要让这一构造具有函子性（也就是说，让 (0.4) 中的 $\IndCoh$ 成为一个函子），就成了一个挑战。
+
+例如，我们来看看一个简单的复合 $f'\circ f''$ 会遇到什么。我们写
+\[
+f'=f'_1\circ f'_2 \qquad\text{与}\qquad f''=f''_1\circ f''_2.
+\]
+那么，为证明
+\[
+(f'\circ f'')^!\simeq(f'')^!\circ(f')^!,
+\]
+我们将需要证明
+\[
+(f''_1)^!\circ(f'_2)^!\simeq g^!\circ h^!,
+\]
+其中 $f'_2\circ f''_1=h\circ g$，$g$ 是开浸入、$h$ 真（而 $f''_1$ 原本是紧合态射、$f'_2$ 原本是开浸入，所以我们需要做一次交换）。
+
+可以想见，在 $\infty$-范畴的情形下这会变得相当繁复地组合化，因为那里需要对任意 $n$ 考虑 $n$ 重复合。
+
+\pnum{0.2.3}
+现在，事实证明「从对应范畴出发的函子」这一概念为处理上述问题提供了方便的框架。
+
+然而有一个前提：上面定义的 $(\infty,1)$-范畴 $\CORR(\cC)$ 还不够。我们需要把它放大为一个 $(\infty,2)$-范畴，即允许不可逆的 2-态射。
+
+这并不奇怪：在 $f^!$ 的构造中我们诉诸\emph{伴随函子}这一概念，而后者是一个 2-范畴概念；也就是说，它内蕴于 $(\infty,2)$-范畴 $\mathbf{1}\text{-}\mathbf{Cat}$，而非 $(\infty,1)$-范畴 $\CatOne$。
+
+\pnum{0.2.4}
+给定 $\cC$ 中一类 1-态射，记作 $adm$，满足一些合理的条件（见 §1.1.1），我们将给它附上一个 $(\infty,2)$-范畴 $\CORR(\cC)^{\mathrm{adm}}$，使得其底层的 $(\infty,1)$-范畴就是上面所定义的 $\CORR(\cC)$。
+
+在 $\cC=\Sch_{\mathrm{aft}}$ 的例子中，我们取 $adm$ 为紧合态射类。
+
+我们来解释 $\CORR(\cC)^{\mathrm{adm}}$ 的想法。如上所说，$\CORR(\cC)^{\mathrm{adm}}$ 中的 1-态射是图 (0.3)。给定这样一个 1-态射，以及同样两个对象之间的另一个 1-态射
+\[
+\begin{tikzcd}
+\bc'_{0,1} \arrow[r] \arrow[d] & \bc_0\\
+\bc_1,
+\end{tikzcd}
+\]
+从前一个到后一个的 2-态射是一个交换图
+\[
+\begin{tikzcd}[row sep=large, column sep=large]
+\bc_{0,1} \arrow[rr] \arrow[dr,"\gamma"'] \arrow[ddr] & & \bc_0\\
+& \bc'_{0,1} \arrow[ur] \arrow[d] & \\
+& \bc_1 &
+\end{tikzcd}
+\]
+且 $\gamma\in adm$。
+
+\pnum{0.2.5}
+为了在 $\infty$-范畴的世界里展开这一定义，我们采用第 10 章 §2 中解释的 $(\infty,2)$-范畴的进路。也就是说，我们将把一个 $(\infty,2)$-范畴 $\mathbf{T}$ 的数据，理解为相应的对象
+\[
+\SEQ_{\bullet}(\mathbf{T})\in\CatOne^{\Delta^{\op}}.
+\]
+
+对所要的 $(\infty,2)$-范畴 $\CORR(\cC)^{\mathrm{adm}}$，我们取 $\CatOne^{\Delta^{\op}}$ 中相应的对象为单纯 $(\infty,1)$-范畴 $\GRIDpp^{\DGNL}_{\bullet}(\cC)^{\mathrm{adm}}$，其定义如下。
+
+对任意 $n$，$\GRIDpp^{\DGNL}_{n}(\cC)^{\mathrm{adm}}$ 底层的空间等于 $\GRID^{\DGNL}_{n}(\cC)$（理应如此，因为我们想要 $(\CORR(\cC)^{\mathrm{adm}})^{\CatOne}=\CORR(\cC)$）。现在，$\GRIDpp^{\DGNL}_{n}(\cC)^{\mathrm{adm}}$ 定义为
+\[
+\Funct\bigl(([n]\times[n]^{\op})^{\DGNL},\cC\bigr)
+\]
+中的一个 1-全子范畴，其中作为 1-态射，我们只允许自然变换 $\bc\to\bc'$，使得对每个 $i,j$，相应的映射
+\[
+\bc_{i,j}\to\bc'_{i,j}
+\]
+属于类 $adm$，且当 $i=j$ 时它是同构。
+
+\pnum{0.2.6}
+下面是关于函子 $\IndCoh$ 可以证明的定理（它是定理 3.2.2、4.1.3 与 5.2.4 的组合），见 §0.3.7：
+
+\begin{theorem}[0.2.7]
+存在唯一确定的函子
+\begin{equation}
+\IndCoh^{\mathrm{proper}}_{\mathrm{all};\mathrm{all}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}\to\CatOne,
+\tag{0.5}
+\end{equation}
+它沿
+\[
+\Sch_{\mathrm{aft}}\to\CORR(\Sch_{\mathrm{aft}})\to\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}
+\]
+的限制，等同于函子
+\[
+\IndCoh:\Sch_{\mathrm{aft}}\to\CatOne.
+\]
+所要的函子
+\[
+\IndCoh^!:(\Sch_{\mathrm{aft}})^{\op}\to\CatOne
+\]
+由 (0.5) 中的函子 $\IndCoh^{\mathrm{proper}}_{\mathrm{all};\mathrm{all}}$ 沿
+\[
+(\Sch_{\mathrm{aft}})^{\op}\to\CORR(\Sch_{\mathrm{aft}})\to\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}
+\]
+的限制得到。
+\end{theorem}
+
+\subrun{0.3}{本章做了什么？}
+\pnum{0.3.1}
+在 §1 中我们定义对应的 $(\infty,2)$-范畴。
+
+这里的设置比 §0.1 与 §0.2 中描述的略为一般（而这一推广对于我们将在随后各节中展开的内容是必要的）。也就是说，除 $adm$ 之外，我们再选择 $\cC$ 中另外两类态射，分别记作 $vert$ 与 $horiz$，使得 $adm\subset vert\cap horiz$。
+
+我们限制 $\CORR(\cC)^{\mathrm{adm}}$ 中 1-态射的类，只允许形如
+\[
+\begin{tikzcd}
+\bc_{0,1} \arrow[r,"\alpha"] \arrow[d,"\beta"'] & \bc_0\\
+\bc_1
+\end{tikzcd}
+\]
+的图，其中 $\alpha\in horiz$、$\beta\in vert$。
+
+我们把所得的 $(\infty,2)$-范畴记作 $\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}$。它带有一对函子
+\[
+\cC_{\mathrm{vert}}\to\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}\leftarrow(\cC_{\mathrm{horiz}})^{\op}.
+\]
+
+我们显式描述单纯范畴
+\[
+\GRIDpp^{\DGNL}_{\bullet}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}=\SEQ_{\bullet}\bigl(\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}\bigr),
+\]
+\[
+\GRIDp^{\DGNL}_{\bullet}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}=\mathrm{SeqPair}_{\bullet}\bigl(\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}},\cC_{\mathrm{adm}}\bigr)
+\]
+与
+\[
+\GRID^{\DGNL}_{\bullet}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}=\mathrm{SeqPair}_{\bullet}\bigl(\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}},\cC_{\mathrm{vert}}\bigr).
+\]
+对每个 $[n]\in\Delta$，这些范畴中的每一个都是
+\[
+\Funct\bigl(([n]\times[n]^{\op})^{\DGNL},\cC\bigr)
+\]
+内的 1-全子范畴。三者有相同的底层空间，记作 $\GRID^{\DGNL}_{n}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}$。它的对象是 $\cC$ 中对象构成的半网格，其中每个内方块都笛卡尔、所有竖箭头属于 $vert$、所有横箭头属于 $horiz$。
+
+\pnum{0.3.2}
+指定一个函子
+\begin{equation}
+\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}\to\cS,
+\tag{0.6}
+\end{equation}
+（其中 $\cS$ 是另一个 $(\infty,2)$-范畴）等价于指定下列任一版本的双单纯空间之间的映射：
+\[
+\SEQ_{\bullet}\bigl(\GRIDpp^{\DGNL}_{\bullet}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}\bigr)\to\SQ_{\bullet,\bullet}(\cS),
+\]
+\[
+\SEQ_{\bullet}\bigl(\GRIDp^{\DGNL}_{\bullet}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}\bigr)\to\SQ_{\bullet,\bullet}(\cS)
+\]
+或
+\[
+\SEQ_{\bullet}\bigl(\GRID^{\DGNL}_{\bullet}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}\bigr)\to\SQ_{\bullet,\bullet}(\cS).
+\]
+
+在 §2 中我们给出「指定 (0.6) 中那样的函子」所需的另外两种表述。这些表述用于随后各节所讨论的各个结果的证明，那些结果确立了「从给定的具有指定性质的对应范畴出发的函子」的存在性与唯一性。
+
+这两种表述中的第一种，是用双单纯空间之间的映射
+\[
+\mathrm{defGrid}_{\bullet,\bullet}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}\to\SQ_{\bullet,\bullet}(\cS)
+\]
+给出的。
+
+$\mathrm{defGrid}_{m,n}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}$ 与空间 $\GRID^{\DGNL}_{n}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}$ 的主要差别在于：$\mathrm{defGrid}_{m,n}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}$ 的对象是函子
+\[
+[m]\times[n]^{\op}\to\cC.
+\]
+也就是说，这里处理的是完整的 $(m\times n)$-网格，而非半网格。这与 §0.1.4 中「如何以函子的方式刻画基变换」的最初想法是同一精神。
+
+第二种描述涉及一个双单纯范畴，记作 $\GRID_{\bullet,\bullet}(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}$；精确的陈述我们请读者参见 §2.2。
+
+\pnum{0.3.3}
+我们现在提出如下问题：究竟如何构造一个从给定的对应范畴 $\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert};\mathrm{horiz}}$ 出发的函子？
+
+在 §3 中我们陈述并证明定理 3.2.2，它给出这一问题的一个回答（而且很可能，任何从对应范畴出发的函子最终都归结为该定理所描述的范式）。
+
+也就是说，假设有一个范畴 $\cC$，带有一类 1-态射 $horiz$（具有一定合理性质），以及一个函子
+\[
+\Phi:\cC\to\cS,
+\]
+其中 $\cS$ 是某个 $(\infty,2)$-范畴。假定这个函子具有如下性质：\footnote{我们强调这是一个性质，而不是额外的一份数据。}对 $horiz$ 中的每个箭头 $\bc\xrightarrow{\alpha}\bc'$，1-态射
+\[
+\Phi(\bc)\xrightarrow{\Phi(\alpha)}\Phi(\bc')
+\]
+有右伴随。此外，假定这些右伴随对 1-态射
+\[
+\Phi(\bd)\xrightarrow{\Phi(\beta)}\Phi(\bd'),\qquad (\bd\xrightarrow{\beta}\bd')\in\cC
+\]
+满足基变换性质。
+
+考虑 $(\infty,2)$-范畴 $\CORR(\cC)^{\mathrm{horiz}}_{\mathrm{all},\mathrm{horiz}}$。定理 3.2.2 的陈述是：存在唯一确定的函子
+\[
+\Phi^{\mathrm{horiz}}_{\mathrm{all},\mathrm{horiz}}:\CORR(\cC)^{\mathrm{horiz}}_{\mathrm{all},\mathrm{horiz}}\to\cS,
+\]
+它与 $\cC\to\CORR(\cC)^{\mathrm{horiz}}_{\mathrm{all},\mathrm{horiz}}$ 的复合，等同于初始的函子 $\Phi$。
+
+例如，若从函子
+\[
+\IndCoh:\Sch_{\mathrm{aft}}\to\CatOne
+\]
+出发，上述定理允许我们把它（唯一地）延拓为函子
+\[
+\IndCoh^{\mathrm{proper}}_{\mathrm{all},\mathrm{proper}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}_{\mathrm{all},\mathrm{proper}}\to\CatOne
+\]
+以及延拓为函子
+\[
+\IndCoh^{\mathrm{open}}_{\mathrm{all},\mathrm{open}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{open}}_{\mathrm{all},\mathrm{open}}\to(\CatOne)^{2\text{-}\mathrm{op}}.
+\]
+
+\pnum{0.3.4}
+在 §4 中我们证明定理 4.1.3，它是本章两个基本定理中的第一个，\footnote{第 8 章中还会给出几个此类定理。}它们说的是：从一个给定的 $(\infty,2)$-范畴的对应范畴出发的函子，有典范的方式延拓到更大的一个。
+
+设 $adm'\supset adm$ 是更大的一类态射，满足如下假定：对 $adm'$ 中任意 $\gamma:\bc\to\bc'$，对角态射
+\[
+\bc\to\bc\underset{\bc'}{\times}\bc
+\]
+属于 $adm$。
+
+此时定理 4.1.3 说：沿 $\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert},\mathrm{horiz}}\to\CORR(\cC)^{\mathrm{adm}'}_{\mathrm{vert},\mathrm{horiz}}$ 的限制，定义了一个全忠实嵌入，从函子
+\[
+\CORR(\cC)^{\mathrm{adm}'}_{\mathrm{vert},\mathrm{horiz}}\to\cS
+\]
+的空间，到函子
+\[
+\CORR(\cC)^{\mathrm{adm}}_{\mathrm{vert},\mathrm{horiz}}\to\cS
+\]
+的空间。此外，我们给出这个全忠实嵌入的本质像的显式描述。
+
+\pnum{0.3.5}
+下面是定理 4.1.3 的一些典型应用：
+
+(i) 取 $\cC=\Sch_{\mathrm{aft}}$、$adm'=open$，并令 $adm=isom$，于是
+\[
+\CORR(\Sch_{\mathrm{aft}})^{\mathrm{isom}}_{\mathrm{all},\mathrm{all}}=\CORR(\Sch_{\mathrm{aft}})_{\mathrm{all},\mathrm{all}}=\CORR(\Sch_{\mathrm{aft}})
+\]
+就是 §0.1.5 中对应的 $(\infty,1)$-范畴。我们得到：函子
+\[
+\IndCoh^{\mathrm{open}}_{\mathrm{all},\mathrm{all}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{open}}_{\mathrm{all},\mathrm{all}}\to(\CatOne)^{2\text{-}\mathrm{op}}
+\]
+的数据，等价于它沿 $\CORR(\Sch_{\mathrm{aft}})\to\CORR(\Sch_{\mathrm{aft}})^{\mathrm{open}}_{\mathrm{all},\mathrm{all}}$ 的限制
+\[
+\IndCoh_{\mathrm{all},\mathrm{all}}:\CORR(\Sch_{\mathrm{aft}})_{\mathrm{all},\mathrm{all}}\to\CatOne
+\]
+的数据。
+
+(i') 同上，但考虑对
+\[
+\CORR(\Sch_{\mathrm{aft}})_{\mathrm{all},\mathrm{open}}:=\CORR(\Sch_{\mathrm{aft}})^{\mathrm{isom}}_{\mathrm{all},\mathrm{open}}\subset\CORR(\Sch_{\mathrm{aft}})^{\mathrm{open}}_{\mathrm{all},\mathrm{open}}
+\]
+以及函子
+\[
+\IndCoh^{\mathrm{open}}_{\mathrm{all},\mathrm{open}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{open}}_{\mathrm{all},\mathrm{open}}\to(\CatOne)^{2\text{-}\mathrm{op}}.
+\]
+
+(ii) 取 $\cC=\Sch_{\mathrm{aft}}$、$adm'=proper$，并令 $adm=closed$ 为闭浸入类。于是定理 4.1.3 推出：函子
+\[
+\IndCoh^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}\to\CatOne
+\]
+的数据，可以由它沿 $\CORR(\Sch_{\mathrm{aft}})^{\mathrm{closed}}_{\mathrm{all},\mathrm{all}}\to\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}$ 的限制
+\[
+\IndCoh^{\mathrm{closed}}_{\mathrm{all},\mathrm{all}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{closed}}_{\mathrm{all},\mathrm{all}}\to\CatOne
+\]
+唯一地恢复。
+
+(ii') 同样适用于 $\cC=\mathrm{clSch}$ 且所论函子为
+\[
+\Dmod^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}:\CORR(\mathrm{clSch}_{\mathrm{aft}})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}\to\CatOne
+\]
+的情形。
+
+(iii) 取 $\cC=\mathrm{clSch}$、$adm'=closed$，而 $adm=isom$，于是
+\[
+\CORR(\mathrm{clSch})^{\mathrm{isom}}_{\mathrm{all},\mathrm{all}}=\CORR(\mathrm{clSch})_{\mathrm{all},\mathrm{all}}=\CORR(\mathrm{clSch})
+\]
+是对应的 $(\infty,1)$-范畴。我们从函子
+\[
+\Dmod^{\mathrm{closed}}_{\mathrm{all},\mathrm{all}}:\CORR(\mathrm{clSch})^{\mathrm{closed}}_{\mathrm{all},\mathrm{all}}\to\CatOne
+\]
+出发，并得出结论：它可以由它沿函子 $\CORR(\mathrm{clSch})_{\mathrm{all},\mathrm{all}}\to\CORR(\mathrm{clSch})^{\mathrm{closed}}_{\mathrm{all},\mathrm{all}}$ 的限制
+\[
+\Dmod_{\mathrm{all},\mathrm{all}}:\CORR(\mathrm{clSch})_{\mathrm{all},\mathrm{all}}\to\CatOne
+\]
+唯一地恢复。
+
+注意，把 (ii') 与 (iii) 结合起来，我们得到：函子
+\[
+\Dmod^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}:\CORR(\mathrm{clSch})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}\to\CatOne
+\]
+的数据，可以由它沿 $\CORR(\mathrm{clSch})_{\mathrm{all},\mathrm{all}}\to\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}$\footnote{译者注：原文此处的目标写作 $\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}$；按上下文（上一段的函子定义在 $\CORR(\mathrm{clSch})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}$ 上），目标应为 $\CORR(\mathrm{clSch})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}$。这里照原样译出，并在勘误表中登记。} 的限制
+\[
+\Dmod_{\mathrm{all},\mathrm{all}}:\CORR(\mathrm{clSch})_{\mathrm{all},\mathrm{all}}\to\CatOne
+\]
+唯一地恢复。
+
+\begin{remark}[0.3.6]
+要点在于：在 (iii) 中我们在范畴 $\mathrm{clSch}$ 中取纤维积，而在该范畴中，对闭浸入 $S\to S'$，映射
+\[
+S\to S\underset{S'}{\times}S
+\]
+是同构（这在 $\Sch$ 中当然完全不对）。另一方面，如果我们试图考虑从范畴 $\mathrm{clSch}$ 出发的 $\IndCoh$，它将不满足基变换。
+\end{remark}
+
+\pnum{0.3.7}
+在 §5 中我们证明两个延拓结果中的第二个，即定理 5.2.4。正是这个定理允许我们从
+\[
+\IndCoh:\Sch_{\mathrm{aft}}\to\CatOne
+\]
+出发，构造函子
+\[
+\IndCoh^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}\to\CatOne.
+\]
+
+在这一定理中，我们从四类态射 $vert$、$horiz$ 以及 $adm$、$co\text{-}adm$ 出发，附带一些合理假定。应当记住的例子是 $\cC=\Sch_{\mathrm{aft}}$、$vert=horiz=all$、$adm=proper$、$co\text{-}adm=open$。
+
+我们从函子
+\begin{equation}
+\Phi_{vert,co\text{-}adm}:\CORR(\cC)_{vert,co\text{-}adm}\to\cS^{\CatOne},
+\tag{0.7}
+\end{equation}
+出发，并希望把它延拓为函子
+\begin{equation}
+\Phi^{adm}_{vert,horiz}:\CORR(\cC)^{adm}_{vert,horiz}\to\cS.
+\tag{0.8}
+\end{equation}
+
+定理 5.2.4 说：在对 $horiz$、$adm$ 与 $co\text{-}adm$ 的某个假定之下，沿 $\CORR(\cC)^{adm}_{vert,horiz}\to\CORR(\cC)_{vert,co\text{-}adm}$ 的限制，定义了从函子 (0.8) 的空间到函子 (0.7) 的空间的一个全忠实映射，并显式描述了它的本质像。
+
+对我们这些态射类的假定是：对给定的 1-态射 $\bc_0\xrightarrow{\alpha}\bc_1$，它形如
+\[
+\bc_0\xrightarrow{\epsilon}\bc_0\xrightarrow{\gamma}\bc_1,\qquad \epsilon\in co\text{-}adm,\ \gamma\in adm
+\]
+的分解构成的范畴是\emph{可缩}的。
+
+在我们的主要应用中，我们从函子
+\[
+\IndCoh^{\mathrm{open}}_{\mathrm{all},\mathrm{open}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{open}}_{\mathrm{all},\mathrm{open}}\to(\CatOne)^{2\text{-}\mathrm{op}}
+\]
+出发（它是由 $\IndCoh:\Sch_{\mathrm{aft}}\to\CatOne$ 唯一地构造出来的，见 §0.3.3）；把它限制为函子
+\[
+\IndCoh_{\mathrm{all},\mathrm{open}}:\CORR(\Sch_{\mathrm{aft}})_{\mathrm{all},\mathrm{open}}\to\CatOne
+\]
+（这一限制不丢失信息，见上文 §0.3.5 中的例 (i')）；最后应用定理 5.2.4 把 $\IndCoh_{\mathrm{all},\mathrm{open}}$ 延拓为所要的函子
+\[
+\IndCoh^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}:\CORR(\Sch_{\mathrm{aft}})^{\mathrm{proper}}_{\mathrm{all},\mathrm{all}}\to\CatOne.
+\]
+
+\pnum{0.3.8}
+我们应当说明：如果只对构造函子
+\[
+\IndCoh^!:(\Sch_{\mathrm{aft}})^{\op}\to\CatOne
+\]
+感兴趣，那么用定理 5.2.4 的一个大大简化的版本就够了。
+
+也就是说，从函子 (0.7) 出发，我们可以先把它限制到 $\CORR(\cC)_{adm,co\text{-}adm}$，然后应用定理 4.1.3 得到一个函子
+\[
+\CORR(\cC)^{adm\cap co\text{-}adm}_{adm,co\text{-}adm}\to\cS.
+\]
+再对该函子使用证明中步骤 B 与 C 的一个大大简化的版本，便可得到所要的函子
+\[
+\Phi^!:(\cC_{horiz})^{\op}\to\cS.
+\]
+
+不过我们要指出：刚才描述的这两个步骤都丢失信息；而定理 5.2.4 中的那一个不丢失。

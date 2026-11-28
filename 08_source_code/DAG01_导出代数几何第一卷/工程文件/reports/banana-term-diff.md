@@ -1,0 +1,160 @@
+# TERMINOLOGY vs 香蕉空间 en 字段：中文名不一致
+
+- **ind-completion**
+  - 本表：ind-完备化
+  - 香蕉空间：`归纳完备化`
+- **cofinal**
+  - 本表：共尾
+  - 香蕉空间：`共尾 (∞,1)-函子`
+- **t-structure**
+  - 本表：t-结构
+  - 香蕉空间：`t 结构`
+- **connective / coconnective**
+  - 本表：连通 / 余连通
+  - 香蕉空间：`连合对象`
+- **totalization**
+  - 本表：全化
+  - 香蕉空间：`几何实现（单纯对象）`
+- **Čech nerve**
+  - 本表：Čech 神经
+  - 香蕉空间：`Čech 脉`
+- **twisted arrow category**
+  - 本表：扭曲箭头范畴
+  - 香蕉空间：`扭箭头范畴`
+- **left fibration / right fibration**
+  - 本表：左纤维化 / 右纤维化
+  - 香蕉空间：`左纤维化`
+- **Cartesian fibration / coCartesian fibration**
+  - 本表：笛卡尔纤维化 / 余笛卡尔纤维化
+  - 香蕉空间：`推出纤维化`
+- **Kan extension**
+  - 本表：Kan 延拓
+  - 香蕉空间：`Kan 扩张`
+- **monadic**
+  - 本表：单子的
+  - 香蕉空间：`单子性`
+- **covering**
+  - 本表：覆盖
+  - 香蕉空间：`景`
+- **stack**
+  - 本表：栈
+  - 香蕉空间：`伴随求值`、`叠`
+- **Artin stack**
+  - 本表：Artin 栈
+  - 香蕉空间：`代数叠`
+- **Deligne–Mumford stack**
+  - 本表：Deligne–Mumford 栈
+  - 香蕉空间：`Deligne–Mumford 叠`
+- **closed embedding**
+  - 本表：闭浸入
+  - 香蕉空间：`闭嵌入`
+- **n-coconnective prestack / scheme / stack**
+  - 本表：n-余连通预栈 / 概形 / 栈
+  - 香蕉空间：`概形`、`伴随求值`、`叠`
+- **quasi-compact**
+  - 本表：拟紧
+  - 香蕉空间：`凝聚意象`
+- **quasi-separated**
+  - 本表：拟分离
+  - 香蕉空间：`凝聚意象`
+- **smooth / smooth morphism**
+  - 本表：光滑 / 光滑态射
+  - 香蕉空间：`光滑态射`
+- **ﬂat / ﬂat morphism**
+  - 本表：平坦 / 平坦态射
+  - 香蕉空间：`平坦态射`
+- **proper morphism**
+  - 本表：真态射
+  - 香蕉空间：`紧合态射`
+- **closed**
+  - 本表：闭
+  - 香蕉空间：`变量`
+- **six-functor formalism**
+  - 本表：六函子形式化
+  - 香蕉空间：`六函子理论`
+- **ﬁltered object**
+  - 本表：滤过对象
+  - 香蕉空间：`滤链`
+- **Lie algebra**
+  - 本表：李代数
+  - 香蕉空间：`Lie 代数`
+- **operad**
+  - 本表：操作子
+  - 香蕉空间：`算畴`
+- **variety**
+  - 本表：簇
+  - 香蕉空间：`代数簇`
+- **abelian variety**
+  - 本表：阿贝尔簇
+  - 香蕉空间：`Abel 簇`
+- **equivalence**
+  - 本表：等价
+  - 香蕉空间：`等价（类型论）`
+
+# 命中且同名
+
+- homotopy category — 同伦范畴 → 同伦范畴
+- groupoid — 群胚 → 群胚
+- Kan complex — Kan 复形 → Kan 复形
+- complete Segal space — 完备 Segal 空间 → 完备 Segal 空间
+- double category — 双范畴 → 双范畴
+- ind-completion — ind-完备化 → 归纳完备化
+- cofinal — 共尾 → 共尾 (∞,1)-函子
+- t-structure — t-结构 → t 结构
+- connective / coconnective — 连通 / 余连通 → 连合对象
+- totalization — 全化 → 几何实现（单纯对象）
+- geometric realization — 几何实现 → 几何实现、几何实现（单纯集）
+- Čech nerve — Čech 神经 → Čech 脉
+- twisted arrow category — 扭曲箭头范畴 → 扭箭头范畴
+- left fibration / right fibration — 左纤维化 / 右纤维化 → 左纤维化
+- Cartesian fibration / coCartesian fibration — 笛卡尔纤维化 / 余笛卡尔纤维化 → 推出纤维化
+- Kan extension — Kan 延拓 → Kan 扩张
+- adjoint functor — 伴随函子 → 伴随函子
+- monad — 单子 → 单子
+- monadic — 单子的 → 单子性
+- Barr–Beck–Lurie theorem — Barr–Beck–Lurie 定理 → Barr–Beck–Lurie 定理
+- sheaf — 层 → 层
+- descent — 下降 → cd 结构、下降
+- covering — 覆盖 → 景
+- stack — 栈 → 伴随求值、叠
+- Artin stack — Artin 栈 → 代数叠
+- Deligne–Mumford stack — Deligne–Mumford 栈 → Deligne–Mumford 叠
+- scheme — 概形 → 概形
+- closed embedding — 闭浸入 → 闭嵌入
+- n-coconnective prestack / scheme / stack — n-余连通预栈 / 概形 / 栈 → 概形、伴随求值、叠
+- quasi-compact — 拟紧 → 凝聚意象
+- quasi-separated — 拟分离 → 凝聚意象
+- smooth / smooth morphism — 光滑 / 光滑态射 → 光滑态射
+- ﬂat / ﬂat morphism — 平坦 / 平坦态射 → 平坦态射
+- proper morphism — 真态射 → 紧合态射
+- monomorphism — 单态射 → 单态射
+- closed — 闭 → 变量
+- projection formula — 投影公式 → 投影公式
+- six-functor formalism — 六函子形式化 → 六函子理论
+- Serre duality — Serre 对偶 → Serre 对偶
+- Poincaré duality — Poincaré 对偶 → Poincaré 对偶
+- Weil restriction — Weil 限制 → Weil 限制
+- tangent space — 切空间 → 切空间
+- ﬁltered object — 滤过对象 → 滤链
+- D-module — D-模 → D-模
+- Lie algebra — 李代数 → Lie 代数
+- operad — 操作子 → 算畴
+- associative algebra — 结合代数 → 结合代数
+- commutative algebra — 交换代数 → 交换代数、交换代数（代数结构）
+- variety — 簇 → 代数簇
+- algebraic variety — 代数簇 → 代数簇
+- curve — 曲线 → 曲线
+- abelian variety — 阿贝尔簇 → Abel 簇
+- divisor — 除子 → 除子
+- vector bundle — 向量丛 → 向量丛
+- moduli space — 模空间 → 模空间
+- ﬁeld — 域 → 域
+- ring — 环 → 环
+- ideal — 理想 → 理想
+- completion — 完备化 → 完备化
+- derived category — 导出范畴 → 导出范畴
+- triangulated category — 三角范畴 → 三角范畴
+- morphism — 态射 → 态射
+- equivalence — 等价 → 等价（类型论）
+- full subcategory — 全子范畴 → 全子范畴
+- space / spaces — 空间 → 空间

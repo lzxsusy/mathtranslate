@@ -1,0 +1,23 @@
+- stack → ['伴随求值', '叠']
+- prestack → None
+- algebraic stack → ['代数叠']
+- Artin stack → ['代数叠']
+- Deligne-Mumford stack → ['Deligne–Mumford 叠']
+- closed embedding → ['闭嵌入']
+- open embedding → None
+- closed immersion → ['闭浸入']
+- operad → ['算畴']
+- proper morphism → ['紧合态射']
+- six-functor formalism → ['六函子理论']
+- Kan extension → ['Kan 扩张']
+- twisted arrow category → ['扭箭头范畴']
+- Cech nerve → None
+- ind-completion → ['归纳完备化']
+- t-structure → ['t 结构']
+- abelian variety → ['Abel 簇']
+- Lie algebra → ['Lie 代数']
+- variety → ['代数簇']
+- monadic → ['单子性']
+- filtered object → ['滤链']
+- cofinal → ['共尾 (∞,1)-函子']
+- totalization → ['几何实现（单纯对象）']

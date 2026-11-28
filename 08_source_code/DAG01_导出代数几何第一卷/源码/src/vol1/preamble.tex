@@ -1,0 +1,281 @@
+% ============================================================
+%  DAG I 中文版共享导言区
+%  由 main.tex 与 tools/check_chapter.py 共同 \input
+% ============================================================
+
+% ---------- 页面 ----------
+\usepackage{geometry}
+\geometry{a4paper,left=2.6cm,right=2.6cm,top=2.8cm,bottom=2.8cm}
+\linespread{1.12}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{4em}
+
+% ---------- 字体（Windows 自带 Noto） ----------
+\setCJKmainfont{NotoSerifSC-VF.ttf}[
+  Path=C:/Windows/Fonts/,
+  AutoFakeBold=2.2,
+  AutoFakeSlant=0.18
+]
+\setCJKsansfont{NotoSansSC-VF.ttf}[
+  Path=C:/Windows/Fonts/,
+  AutoFakeBold=2.0
+]
+\setCJKmonofont{NotoSansSC-VF.ttf}[Path=C:/Windows/Fonts/]
+
+% ---------- 数学 ----------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}
+\tikzcdset{row sep=small,column sep=small}
+
+% ---------- 表格 / 列表 ----------
+\usepackage{array,booktabs,longtable,multirow}
+\usepackage{enumitem}
+\usepackage{multicol}
+\setlist{nosep,leftmargin=2em}
+
+% ---------- 颜色 / 链接 / 索引 ----------
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[unicode,bookmarksnumbered,bookmarksopen]{hyperref}
+\hypersetup{
+  pdftitle={导出代数几何 第一卷：对应与对偶},
+  pdfauthor={Dennis Gaitsgory, Nick Rozenblyum},
+  pdfsubject={中文译本},
+}
+% PDF 书签里的数学：给常用宏提供纯文本替身，避免书签出现乱码
+\pdfstringdefDisableCommands{%
+  \def\infty{∞}%
+  \def\QCoh{QCoh}%
+  \def\IndCoh{IndCoh}%
+  \def\CatStcc{1-Cat(St,cocmpl,cont)}%
+  \def\Sq{Sq}%
+  \def\bullet{•}%
+}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\usepackage{makeidx}
+\makeindex
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO]{\small\nouppercase{\rightmark}}
+\fancyhead[RE]{\small\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ---------- 目录深度 ----------
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+% 节标题左对齐（原书风格）
+\ctexset{
+  section/format = \Large\bfseries\raggedright,
+  part/pagestyle = empty,
+}
+
+% 节号与原书一致：节 = 1,2,…；小节 = 1.1,1.2,…
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\makeatother
+
+% ---------- 定理环境（可选参数 = 原文编号） ----------
+\newcounter{dagthm}[section]
+\newcounter{dagsub}
+\makeatletter
+\def\dag@setsub#1.#2\relax{\setcounter{dagsub}{#2}}
+\makeatother
+\newcommand{\dagthmnum}[1]{%
+  \if\relax\detokenize{#1}\relax
+    \thesection.\arabic{dagsub}.\arabic{dagthm}%
+  \else
+    #1%
+  \fi
+}
+\newcommand{\newdagenv}[2]{%
+  \newenvironment{#1}[1][]{%
+    \par\addvspace{0.55em}%
+    \refstepcounter{dagthm}%
+    \noindent\textbf{#2\ \dagthmnum{##1}}\quad\ignorespaces
+  }{\par\addvspace{0.55em}}%
+}
+
+\newdagenv{theorem}{定理}
+\newdagenv{proposition}{命题}
+\newdagenv{lemma}{引理}
+\newdagenv{corollary}{推论}
+\newdagenv{definition}{定义}
+\newdagenv{example}{例}
+\newdagenv{remark}{注}
+\newdagenv{observation}{观察}
+\newdagenv{conjecture}{猜想}
+\newdagenv{question}{问题}
+\newdagenv{construction}{构造}
+\newdagenv{convention}{约定}
+\newdagenv{notation}{记号}
+\newdagenv{warning}{警告}
+\newdagenv{exercise}{练习}
+
+% 证明环境
+\renewenvironment{proof}[1][证明]{%
+  \par\addvspace{0.4em}%
+  \noindent\textbf{#1.}\quad\ignorespaces
+}{%
+  \hfill$\square$\par\addvspace{0.4em}%
+}
+
+% 原文式编号小段，如 \pnum{1.1.1}
+\newcommand{\pnum}[1]{%
+  \par\noindent\textbf{#1.}\quad\ignorespaces
+}
+
+% 导言中的黑体小标题，如 \runhead{0.1. 为什么是 (∞,1)-范畴？}
+\newcommand{\runhead}[1]{%
+  \par\addvspace{0.7em}%
+  \noindent\textbf{#1}\par\nobreak\vspace{0.15em}%
+}
+
+% 原文式段首黑体小节标题，如 \subrun{1.1}{基础}
+% #1 = 原文编号， #2 = 标题（含标点）
+\newcommand{\subrun}[2]{%
+  \par\addvspace{0.5em}%
+  \expandafter\csname dag@setsub\endcsname#1\relax
+  \setcounter{dagthm}{0}%
+  \noindent\textbf{#1.}\ \textbf{#2}\quad\ignorespaces
+}
+
+% 仅当文件存在时 input（便于分章并行）
+\newcommand{\inputif}[1]{%
+  \IfFileExists{#1.tex}{\input{#1}}{}%
+}
+
+% ---------- 常用记号 ----------
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbb{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbb{Z}}
+% 小写黑体（对象）；避开 \bf、\bm 等已有命令
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bd}{\mathbf{d}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bl}{\mathbf{l}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bo}{\mathbf{o}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bs}{\mathbf{s}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bz}{\mathbf{z}}
+
+\DeclareMathOperator{\QCoh}{QCoh}
+\DeclareMathOperator{\IndCoh}{IndCoh}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Pro}{Pro}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Maps}{Maps}
+\DeclareMathOperator{\Funct}{Funct}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Sch}{Sch}
+\DeclareMathOperator{\Aff}{Aff}
+\DeclareMathOperator{\PreStk}{PreStk}
+\DeclareMathOperator{\Stk}{Stk}
+\DeclareMathOperator{\Shv}{Shv}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\Vect}{Vect}
+\DeclareMathOperator{\Set}{Set}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Cat}{Cat}
+\DeclareMathOperator{\DGCat}{DGCat}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+
+\newcommand{\CatOne}{1\text{-}\mathrm{Cat}}
+\newcommand{\CatTwo}{2\text{-}\mathrm{Cat}}
+
+% 常用文本宏
+\newcommand{\ie}{即}
+\newcommand{\cf}{参见}
+\newcommand{\DAG}{\textsf{DAG}}
