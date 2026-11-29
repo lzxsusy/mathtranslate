@@ -192,7 +192,7 @@ def _render_markdown(md, md2html, loc="gl"):
     imgs = []
 
     def stash_img(m):
-        imgs.append(m.group(0))
+        imgs.append(m.group(0).replace("../assets/", "assets/"))
         return "@@IMG%d@@" % (len(imgs) - 1)
 
     md = re.sub(r"!\[[^\]]*\]\([^)\s]+\)", stash_img, md)
