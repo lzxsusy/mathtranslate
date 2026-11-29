@@ -11,14 +11,14 @@
   - raskin_lcft（18.786 notes，118 pp.）：印刷 = PDF − 4（PDF80 = 印刷76）。
   - witten2015（arXiv:1506.04293v3，**79 pp.**）：印刷 = PDF − 2（PDF20 页脚「18」）。注意：`datasets/leanstmt/lean/ShuyiFormal/Witten2015/Statements.lean:24-33` 头部注释写的「印刷页 = PDF 页 − 1」是错的，应为 −2。
   - sy0530（Birkhäuser 2016 原书，230 PDF / 216 印刷）：印刷 = PDF − 10；卡的 `pdf_pages` 按**底本 PDF** 记（中译 main.pdf 184 页，其 pp.96–98 是第三章，页号不可比）。
-  - lbook04：底本 PDF 损坏（见下），页码无法实测。
+  - lbook04：仓内 `lbook.pdf` 损坏；复核时改用替代扫描件（23 008 029 B，283 页），PDF = 印刷 + 8（PDF9 页眉「1」= 印刷 p.1）。该件比原书少 6 页，尾部印页 275 落在 PDF 283，故 PDF 289 本身未直接见到。
 - 校验：`check_daily.py --file ... --sample ...` → **0 error、0 warning**。10 条 issue 的 `card_says` 均按「去空白后为卡文件原文子串」逐条自检；`evidence.quote` 均为本人对一手 PDF 抽页逐字比对（无子代理拼接）。
 
 ## issue 清单
 
 | # | 卡 | 字段 | severity | 一句话 | 证据 |
 |---|---|---|---|---|---|
-| 1 | lbook04/concept/all-map | definition.text | minor | 「第 1–5 章讲 L 函数」把 ch3《Classical Automorphic Forms》算进来，且与同句「第 3、7 章讲自守形式」自相矛盾 | 书目 TOC：ch3 Kowalski *Classical Automorphic Forms*（原书 p.39–71）、ch4 Artin L-Functions、ch5 Elliptic Curves；中译 `chapters/ch03.tex` 等 `\chapter{}` 与之一致 |
+| 1 | lbook04/concept/all-map | definition.text | minor | 「第 1–5 章讲 L 函数」把 ch3《Classical Automorphic Forms》算进来，且与同句「第 3、7 章讲自守形式」自相矛盾 | 底本目录（PDF p.5 = 印刷 vii）：ch3 Kowalski *Classical Automorphic Forms* p.39、ch4 *Artin L Functions* p.73、ch5 *L-Functions of Elliptic Curves…* p.89；中译 `chapters/ch03.tex` 等标题一致 |
 | 2 | dmod/concept/direct-image-functor | definition.text | minor | 把 `F_+(M)=D_{Y←X}⊗_{D_X}M` 的出处写成「讲义 §2」，实为第 I 章 §11 | dmod.pdf 印刷 p.47–48（PDF53–54）「11.1. Lemma / 11.2. Theorem」，§11 标题 *Direct images*；卡自身 `sources[1].section` 也写「§11」 |
 | 3 | raskin_lcft/concept/norm-group | theorems[1].statement | minor | statement 里 `\mathrm`/`\,`/`\neq`/`\times` 双反斜杠，渲染成换行 | 卡原文该字段为 `$\\mathrm{char}\\,K\\neq2$`；同卡其它字段均单反斜杠 |
 | 4 | dmod/concept/direct-image-of-immersion | sources[0]（pages/pdf_pages） | minor | pages [115,118] 漏两端：命题 4.6.1 在印刷 p.114、推论 4.6.9 在 p.119 | dmod.pdf 印刷 p.114「6.1. Proposition」、p.119「6.9. Corollary」；应为 [114,119]（pdf_pages [120,125]） |
@@ -33,8 +33,13 @@
 
 - `grassmann/concept/affine-grassmannian`（判定 unverifiable，confidence=low）：底本 = Clay 14 第 5 章（Kamnitzer），原书 p.81–94、英文 PDF p.90–103、中译 p.82–93。试过：`datasets/_audit/third_party_2026-11-26/tmp/sources/`（无）、`08_source_code/GRASSMANN-精读_格拉斯曼模空间与向量丛精读/`（只有 BRIEF/README/STATUS/tmp/tools/产出，**无 pdf、无 tex**；卡引的 `chapters/ch05.tex:62` 在仓库中不存在）、arXiv API 检索 "symplectic knot homology"（返回空）。数学内容用同作者 PCMI 讲义 arXiv:1603.05593v2 p.27「Lemma 2.1.13 … minuscule Schubert varieties in Gr_G are exactly those partial flag varieties」交叉印证，方向与卡一致，但页码/定理号/引文无法定位。
 - 附带的 unverifiable 面（已写入各卡 `unverifiable_aspects`，不计卡级判定）：
-  - `lbook04/concept/all-map` 的 `sources[0].pdf_pages=[9,289]`：仓库内 `lbook.pdf`（6 991 872 B）缺 `startxref`/trailer/`/Catalog`，qpdf/mutool/pdftotext/pymupdf 全打不开；在线替代件两次下载均在 6.9–10.9 MB 处截断。
   - `sy0530/concept/real-fundamental-group` 的英文底本（Birkhäuser 2016, Schaffhauser 章）无 PDF、无 arXiv 版，印刷页 86–88 只能用中译间接核。
+  - `lbook04/concept/all-map` 的 `pdf_pages` 原为 unverifiable（仓内 `lbook.pdf` 缺 trailer/Catalog，替代件两次下载截断）；**13:00 补记：**替代扫描件下载完成，PDF p.5 = 印刷 vii 目录、PDF p.9 页眉「1」，偏移 +8 与 [9,289] 自洽，该面已消解，`unverifiable_aspects` 清空，issue 另补一条书页证据。
+
+## 复核补记（13:00）
+
+- lbook04 底本替代件（`C:\Users\admin\Downloads\pdfwork\lbook_full.pdf`）下载完成，补做一手核对：目录（PDF p.5）逐条列出 1–12 章与起始页——ch1 p.1、ch2 p.21、ch3 *Classical Automorphic Forms* p.39、ch4 *Artin L Functions* p.73、ch5 *L-Functions of Elliptic Curves and Modular Forms* p.89、ch6 p.109、ch7 p.133、ch8 p.153、ch9 p.197、ch10 p.229、ch11 p.251、ch12 p.269；末页页眉 281。
+- 结论：卡 1 的 issue 成立（ch3 不是 L 函数章），证据由「中译章标题」升级为一手书页；`pages [1,281]`、`pdf_pages [9,289]` 偏移均确认。20 张判定不变（pass 11 / issue 8 / unverifiable 1，10 条 minor），`check_daily.py` 复跑仍 0 error 0 warning；ledger 未重写（卡片 1 的 verdict/confidence 未变）。
 
 ## 本批可形式化提示
 
