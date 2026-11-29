@@ -11,4 +11,5 @@
 - 工程文档：`BRIEF.md`、`STYLE_GUIDE.md`、`work/通读笔记.md`、`work/疑点清单.tsv`（未解 = 0）、`work/glossary.tsv`（86 条）、`work/definitions.tsv`（12 条）、6 张已审译前契约。
 - 质量门：`translate_kit.py gate` 通过；`translate_kit.py check` 全部通过（黑名单 0、译注来源缺失 0、引用闭合、无残留标记）。
 - 交付：`工程文件/成品/SY02-62_从六维看几何Langlands（Witten）_中译注本.pdf`、`03_translations_meta/SY02-62/投稿信息.md`、`RELEASE_REGISTER.csv` 登记。
+- 资料卡（2026-11-29 补）：`datasets/witten09/` 30 张 `concept`（每张带印刷页、逐字英文引文、`pages/pNNN.txt` 锚点），`index.jsonl` / `verification.jsonl` / `md/index.md` 由工具生成；`card_spec_check.py --set witten09 --strict` 通过（hard=0、warn=0）。工程内 `资料卡/` 五件套：`00-速览.md`、`01-结果清单.md`、`02-论证地图.md`、`03-条款索引.md`、`04-术语文献勘误.md`、`05-原文勘误详注.md`。页码口径更正为“印刷页 = PDF 页”（原记录误作 PDF−1）。
 - 状态：v1.0 已完成。

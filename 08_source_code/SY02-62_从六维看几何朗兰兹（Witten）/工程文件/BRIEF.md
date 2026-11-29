@@ -14,6 +14,7 @@
 - 译前契约：`工程文件/work/contracts/ch01..ch06.md`，均已审
 - 质量门：`translate_kit.py gate` + `check`；xelatex 三遍，0 error / 0 Overfull / 0 Missing character
 - 成品：`工程文件/成品/SY02-62_从六维看几何Langlands（Witten）_中译注本.pdf`
+- 资料卡：`datasets/witten09/` 30 张（`card_spec_check --set witten09 --strict` hard=0）；工程内 `资料卡/` 五件套
 - 投稿信息：`03_translations_meta/SY02-62/投稿信息.md`
 - 状态：**已完成**（2026-11-29，v1.0）
 
