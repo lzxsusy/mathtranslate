@@ -2,8 +2,10 @@
 
 usage: python gen_notes_map.py [--align alignment.jsonl]
 
-章节清单与编号取自 源码/sections/*.tex 的 \\subsection 与 main.aux 的 \\newlabel
-（pipeline/labels.json），因此表里的编号与讲义正文逐字一致。
+The subsection list and numbering come from 源码/sections/*.tex (\\subsection) and
+main.aux (\\newlabel, copied to pipeline/labels.json), so the table matches the
+notes text verbatim.  Which subsections are "covered" is read off alignment.jsonl,
+not hard-coded, so the same script serves every part (and partial runs).
 """
 import argparse
 import json
@@ -14,19 +16,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths  # noqa: E402
 
 SUBS = [
-    ('1.1', '第一讲', '层论', '未讲'),
-    ('1.2', '第一讲', '几何类域论，亦称「交换几何 Langlands」', '未讲'),
-    ('1.3', '第一讲', '非交换理论', '未讲'),
-    ('2.1', '第二讲', '尖点性', '未讲'),
-    ('2.2', '第二讲', '系数', '未讲'),
-    ('3.1', '第三讲', '系数（续）', '未讲'),
-    ('3.2', '第三讲', 'Fourier 变换', '未讲'),
-    ('3.3', '第三讲', '几何 Langlands 对应', '未讲'),
-    ('4.1', '第四讲', 'Hecke 函子', '未讲'),
-    ('4.2', '第四讲', 'Hecke 性质', '未讲'),
-    ('4.3', '第四讲', '几何 Langlands 对应', '部分：仅在 §5.2 中回顾 thm:gl-general'),
-    ('5.1', '第五讲', 'Whittaker 系数', '本次录像主体之一'),
-    ('5.2', '第五讲', '范畴化的几何 Langlands 等价', '本次录像主体之一'),
+    ('1.1', '第一讲', '层论'),
+    ('1.2', '第一讲', '几何类域论，亦称「交换几何 Langlands」'),
+    ('1.3', '第一讲', '非交换理论'),
+    ('2.1', '第二讲', '尖点性'),
+    ('2.2', '第二讲', '系数'),
+    ('3.1', '第三讲', '系数（续）'),
+    ('3.2', '第三讲', 'Fourier 变换'),
+    ('3.3', '第三讲', '几何 Langlands 对应'),
+    ('4.1', '第四讲', 'Hecke 函子'),
+    ('4.2', '第四讲', 'Hecke 性质'),
+    ('4.3', '第四讲', '几何 Langlands 对应'),
+    ('5.1', '第五讲', 'Whittaker 系数'),
+    ('5.2', '第五讲', '范畴化的几何 Langlands 等价'),
 ]
 KIND_ZH = {'theorem': '定理', 'definition': '定义', 'example': '例', 'remark': '注',
            'construction': '构造', 'corollary': '推论', 'exercise': '练习',
@@ -39,8 +41,7 @@ def ts(t):
 
 
 def spans(rows, anchor):
-    hits = [r for r in rows if r['anchor'] == anchor]
-    return hits
+    return [r for r in rows if r['anchor'] == anchor]
 
 
 def main():
@@ -50,28 +51,46 @@ def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap_ = args.align if os.path.isabs(args.align) else os.path.join(root, args.align)
     rows = [json.loads(l) for l in open(ap_, encoding='utf-8') if l.strip()]
-    labels = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'labels.json'), encoding='utf-8'))
+    labels = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         'labels.json'), encoding='utf-8'))
 
-    L = ['# notes_map：讲义《射影曲线上的几何 Langlands》与 2025-07-11 录像的对应', '',
-         '录像（B 站 BV1FrugzBEj2，84:08）是这组讲义的**第五讲**：',
-         '开头黑板写「Motto: Rep(Ĝ)_Ran lets us glue all the Whittaker coefficients」，',
-         '结尾在 rem:concrete 处致谢组织者，与 `源码/sections/s05-whittaker.tex` 逐条对得上。',
-         '§1、§2、§3、§4 不在本录像中（§4.3 的 thm:gl-general 被以「昨天讲过的具体定理」方式回顾），',
-         '下表逐节写明。', '',
-         '页码为讲义原文页码（BRIEF 表口径：讲 5 = p16–18；tex 里的 `\\srcpage` 标 15/17，见 README）。', '',
-         '## 逐节总表', '',
-         '| 节 | 讲次 | 标题 | 录像情况 |', '| --- | --- | --- | --- |']
-    for sub, lec, title, state in SUBS:
-        L.append('| §%s | %s | %s | %s |' % (sub, lec, title, state))
+    info = paths.INFO
+    covered = {r['section'] for r in rows}
+    secs = [s[0] for s in SUBS if s[0] in covered]
+    t0, t1 = ts(rows[0]['t0']), ts(rows[-1]['t1'])
+    partial = rows[-1]['t1'] < info['seconds'] - 120
+
+    L = ['# notes_map：讲义《射影曲线上的几何 Langlands》与 Hadamard 2026 %s录像的对应'
+         % info['lecture'], '',
+         '录像（B 站 `BV1pKwNzrEKK` 分 P %s，%s）对应这组讲义；本次覆盖 %s–%s，'
+         '内容落在 %s。' % (info['ratio'], info['duration'], t0, t1,
+                          '、'.join('§' + s for s in secs) or '（无）')]
+    if partial:
+        L.append('这是 90 分钟切分的第一段，余下 %s–%s 次日续做；本表与英中对照只统计本段。'
+                 % (t1, ts(info['seconds'])))
+    L.append('表中的「讲次」是讲义自身的讲次编号，不是 Hadamard 系列的第几讲；'
+             '本讲是系列第 %s 讲，按录像内容覆盖 %s。'
+             % (info['ratio'], '、'.join('§' + s for s in secs) or '（无）'))
+    L += ['', '页码为讲义原文页码（tex 里 `\\srcpage{N}` 的页码 +1，见 README「页码口径」）。', '',
+          '## 逐节总表', '',
+          '| 节 | 讲次 | 标题 | 录像情况 |', '| --- | --- | --- | --- |']
+    for sub, lec, title in SUBS:
+        if sub in covered:
+            n = len([r for r in rows if r['section'] == sub])
+            st = '本次录像 %d 块' % n
+        else:
+            st = '未讲'
+        L.append('| §%s | %s | %s | %s |' % (sub, lec, title, st))
     L.append('')
 
-    for sub in ('5.1', '5.2'):
+    for sub in secs:
         items = [x for x in labels if x['sub'] == sub]
-        # 按录像里出现的先后排，讲义编号顺序与讲者顺序不同时（5.1.2/5.1.3）以
-        # 说话顺序为准，读者顺着读才不会跳
+
+        # 按录像里出现的先后排；讲义编号顺序与讲者顺序不同时以说话顺序为准
         def _t(x):
             h = [r['t0'] for r in rows if r['anchor'] == x['label']]
             return min(h) if h else 1e9
+
         items = sorted(items, key=_t)
         L += ['## §%s 逐条对应' % sub, '',
               '| 编号 | 锚点 | 类型 | 标题 | 块 | 时间 | 页 |',
@@ -80,17 +99,23 @@ def main():
             hits = spans(rows, it['label'])
             if not hits:
                 L.append('| %s | `%s` | %s | %s | — | — | %s |'
-                         % (it['number'], it['label'], KIND_ZH.get(it['kind'], it['kind']),
+                         % (it['number'], it['label'],
+                            KIND_ZH.get(it['kind'], it['kind']),
                             it['title'] or '', it['pdfpage']))
                 continue
             ids = [h['id'] for h in hits]
             blk = '%d–%d' % (min(ids), max(ids)) if len(ids) > 1 else str(ids[0])
             L.append('| %s | `%s` | %s | %s | %s | %s–%s | %s |'
-                     % (it['number'], it['label'], KIND_ZH.get(it['kind'], it['kind']),
+                     % (it['number'], it['label'],
+                        KIND_ZH.get(it['kind'], it['kind']),
                         (it['title'] or '').replace('|', '\\|')[:28], blk,
                         ts(hits[0]['t0']), ts(hits[-1]['t1']), hits[0]['page']))
-        L += ['', '节首的引子段落（讲义里没有 `\\label`）挂在 `sec:%s` 上，块：%s。'
-              % (sub, ', '.join(str(r['id']) for r in rows if r['anchor'] == 'sec:' + sub) or '—'), '']
+        intro = [r['id'] for r in rows if r['anchor'] == 'sec:' + sub]
+        if intro:
+            L += ['', '节首的引子段落（讲义里没有 `\\label`）挂在 `sec:%s` 上，块：%s。'
+                  % (sub, ', '.join(str(i) for i in intro)), '']
+        else:
+            L.append('')
 
     aside = [r for r in rows if not r['anchor']]
     L += ['## 钉不上讲义的段（`kind=aside`，共 %d 块）' % len(aside), '',
@@ -102,7 +127,8 @@ def main():
                     r['en'][:46].replace('|', '/') + '…'))
     L.append('')
     open(paths.NOTES_MAP, 'w', encoding='utf-8').write('\n'.join(L))
-    print('notes_map.md written: %d subsections, %d aside blocks -> %s' % (len(SUBS), len(aside), paths.NOTES_MAP))
+    print('notes_map.md written: %d subsections covered (%s), %d aside blocks -> %s'
+          % (len(secs), ', '.join(secs), len(aside), paths.NOTES_MAP))
 
 
 if __name__ == '__main__':

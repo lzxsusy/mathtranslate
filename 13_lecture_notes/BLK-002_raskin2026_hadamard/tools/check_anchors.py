@@ -20,9 +20,14 @@ import paths  # noqa: E402
 SRC = paths.SRC
 
 SEC_ANCHOR = {
+    'sec:1.1': r'\subsection{层论}',
+    'sec:1.2': r'\subsection{几何类域论，亦称「交换几何 Langlands」}',
+    'sec:1.3': r'\subsection{非交换理论}',
+    'sec:4.1': r'\subsection{Hecke 函子}',
+    'sec:4.2': r'\subsection{Hecke 性质}',
+    'sec:4.3': r'\subsection{几何 Langlands 对应}',
     'sec:5.1': r'\subsection{Whittaker 系数}',
     'sec:5.2': r'\subsection{范畴化的几何 Langlands 等价}',
-    'sec:4.3': r'\subsection{几何 Langlands 对应}',
 }
 
 

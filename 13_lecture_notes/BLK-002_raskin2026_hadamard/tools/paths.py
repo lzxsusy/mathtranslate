@@ -24,6 +24,17 @@ DATASET = os.path.join(REPO, 'datasets', 'raskin_glc', 'index.jsonl')
 PART = os.environ.get('BLK_PART', 'p1')
 TAG = 'BLK-002_%s' % PART
 
+# 每讲的元数据（标题卡与 B 站分 P 核对过；日期只精确到月，逐讲讲次见 README）
+META = {
+    'p1': {'lecture': '第 1 讲', 'ratio': '1/6', 'duration': '02:01:41', 'seconds': 7301},
+    'p2': {'lecture': '第 2 讲', 'ratio': '2/6', 'duration': '01:47:46', 'seconds': 6466},
+    'p3': {'lecture': '第 3 讲', 'ratio': '3/6', 'duration': '02:06:59', 'seconds': 7619},
+    'p4': {'lecture': '第 4 讲', 'ratio': '4/6', 'duration': '02:00:33', 'seconds': 7233},
+    'p5': {'lecture': '第 5 讲', 'ratio': '5/6', 'duration': '02:14:04', 'seconds': 8044},
+    'p6': {'lecture': '第 6 讲', 'ratio': '6/6', 'duration': '02:11:41', 'seconds': 7901},
+}
+INFO = META[PART]
+
 SOURCE = os.path.join(BLK, 'source', PART)
 ALIGN = os.path.join(SOURCE, '%s_alignment.jsonl' % TAG)
 BLOCKS = os.path.join(SOURCE, '%s_blocks.jsonl' % TAG)

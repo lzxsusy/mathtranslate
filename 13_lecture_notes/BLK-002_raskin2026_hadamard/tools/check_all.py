@@ -60,13 +60,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--align', default=paths.ALIGN)
     ap.add_argument('--map', default=paths.NOTES_MAP)
+    ap.add_argument('--partial', action='store_true',
+                    help='90 分钟第一段：录像中途结束，跳过「结尾 3 分钟有 aside」这一项')
     args = ap.parse_args()
     fails = 0
 
     rows = load_jsonl(args.align)
     blocks = load_jsonl(paths.BLOCKS)
     # 原始 ASR 是 pretty-printed 的 JSON 数组（沿用 elliott 的 .jsonl 命名）
-    json.load(open(paths.ASR_JSON, encoding='utf-8'))
+    # p1 的原始转写沿用旧名 .jsonl；asr.py 现在写 .json，两种都接受
+    asr = paths.ASR_JSON
+    if not os.path.exists(asr):
+        asr = asr[:-1]  # .jsonl -> .json
+    json.load(open(asr, encoding='utf-8'))
     json.load(open(paths.ASR_FIXED, encoding='utf-8'))
 
     # 1 ---------------------------------------------------------------- 结构
@@ -139,9 +145,10 @@ def main():
     closing = [r for r in rows if r['t1'] > rows[-1]['t1'] - 180]
     lost = [r['id'] for r in opening if not r['anchor'] and r['kind'] != 'aside']
     tail_aside = any(r['kind'] == 'aside' for r in closing)
-    if not lost and tail_aside:
-        fails += ok(6, '开头结尾', '开场 %d 块都有交代；结尾 %s 有 aside'
-                    % (len(opening), [r['id'] for r in closing]))
+    if not lost and (tail_aside or args.partial):
+        fails += ok(6, '开头结尾', '开场 %d 块都有交代；结尾 %s %s'
+                    % (len(opening), [r['id'] for r in closing],
+                       '（partial：不查致谢）' if args.partial and not tail_aside else '有 aside'))
     else:
         fails += fail(6, '开头结尾', '开场无交代的块 %s；结尾 aside=%s' % (lost, tail_aside))
 

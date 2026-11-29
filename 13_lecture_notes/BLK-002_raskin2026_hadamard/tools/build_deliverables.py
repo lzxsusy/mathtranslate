@@ -17,9 +17,19 @@ import paths  # noqa: E402
 DATASET = paths.DATASET
 
 SEC_TITLE = {
+    '1.1': '§1.1 层论',
+    '1.2': '§1.2 几何类域论',
+    '1.3': '§1.3 非交换理论',
+    '2.1': '§2.1 尖点性',
+    '2.2': '§2.2 系数',
+    '3.1': '§3.1 系数（续）',
+    '3.2': '§3.2 Fourier 变换',
+    '3.3': '§3.3 几何 Langlands 对应',
+    '4.1': '§4.1 Hecke 函子',
+    '4.2': '§4.2 Hecke 性质',
+    '4.3': '§4.3 几何 Langlands 对应',
     '5.1': '§5.1 Whittaker 系数',
     '5.2': '§5.2 范畴化的几何 Langlands 等价',
-    '4.3': '§4.3 几何 Langlands 对应（本讲中以回顾形式出现）',
 }
 KIND_ZH = {'theorem': '定理', 'definition': '定义', 'example': '例', 'remark': '注',
            'construction': '构造', 'corollary': '推论', 'exercise': '练习',
@@ -47,10 +57,21 @@ def main():
     ap_ = args.align if os.path.isabs(args.align) else os.path.join(root, args.align)
     rows = [json.loads(l) for l in open(ap_, encoding='utf-8') if l.strip()]
 
+    info = paths.INFO
+    title_en = ('# Sam Raskin，Hadamard 讲座 2026（2026-03），几何 Langlands 的若干方面 · '
+                '%s（%s）— 英文转写' % (info['lecture'], info['ratio']))
+    cov = '全讲时长 %s（%d s）；本文件覆盖 %s–%s' % (
+        info['duration'], info['seconds'], ts(rows[0]['t0']), ts(rows[-1]['t1']))
+    if rows[-1]['t1'] < info['seconds'] - 120:
+        cov += '（第一段，90 分钟处切分；余下 %s–%s 次日续做）' % (
+            ts(rows[-1]['t1']), ts(info['seconds']))
+    cov += '。'
+
     # ---- en
-    out = ['# Sam Raskin, 2025-07-11, 射影曲线上的几何 Langlands（第 5 讲）— 英文转写',
+    out = [title_en,
            '',
-           '时长 84:08（5048 s）。英文为 faster-whisper large-v3 转写 + `asr/asr_fixes.tsv` 纠错后的结果，',
+           cov,
+           '英文为 faster-whisper large-v3 转写 + `%s_fixes.tsv` 纠错后的结果，' % paths.TAG,
            '口语未做书面化改写；黑板上写出的公式在文中按纯文本记号出现（`Bun_G`、`coeff_D`、`Rep(G∨)_Ran`…）。',
            '逐块元数据（页码、节、锚点、资料卡）见 `alignment.jsonl`。', '']
     cur = None
@@ -66,7 +87,7 @@ def main():
         '\n'.join(out).rstrip() + '\n')
 
     # ---- en + zh
-    out = ['# Sam Raskin, 2025-07-11, 射影曲线上的几何 Langlands（第 5 讲）— 英中对照',
+    out = [title_en.replace('— 英文转写', '— 英中对照'),
            '',
            '英文＝转写纠错稿，中文＝对照讲义术语表（`glossary.tsv`，185 条冻结）译出，每块一行元数据。',
            '听不清处以 `〔?〕` 标出。', '']

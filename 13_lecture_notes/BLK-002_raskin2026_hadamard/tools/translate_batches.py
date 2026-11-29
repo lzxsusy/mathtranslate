@@ -44,6 +44,8 @@ def main():
     ap.add_argument('--per', type=int, default=11)
     ap.add_argument('--out', default=paths.TRANS)
     ap.add_argument('--blocks', default=paths.BLOCKS)
+    ap.add_argument('--until', type=float, default=None,
+                    help='partial run: only blocks starting before this second')
     args = ap.parse_args()
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,6 +65,8 @@ def main():
         os.remove(old)
 
     units = [json.loads(l) for l in open(blocks_path, encoding='utf-8') if l.strip()]
+    if args.until is not None:
+        units = [u for u in units if u['t0'] < args.until]
     k = 0
     for s in range(0, len(units), args.per):
         chunk = units[s:s + args.per]

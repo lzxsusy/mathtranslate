@@ -23,9 +23,12 @@ API = 'https://api.bilibili.com/x/player/playurl'
 
 
 def playurl(cid):
-    q = urllib.parse.urlencode({'bvid': BV, 'cid': cid, 'qn': 64, 'fnval': 16,
-                                'fourk': 1, 'platform': 'html5'})
-    req = urllib.request.Request(API + '?' + q, headers={'User-Agent': UA})
+    # platform=pc is what still returns `dash` unauthenticated (html5 now hands
+    # back a single mp4 `durl`); the best representation stays 480p either way.
+    q = urllib.parse.urlencode({'bvid': BV, 'cid': cid, 'qn': 80, 'fnval': 4048,
+                                'fourk': 1, 'platform': 'pc'})
+    req = urllib.request.Request(API + '?' + q, headers={
+        'User-Agent': UA, 'Referer': 'https://www.bilibili.com/video/' + BV})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode('utf-8'))
 
@@ -37,7 +40,9 @@ def best(dash, kind):
 
 
 def grab(url, out):
-    subprocess.check_call(['curl', '-sSL', '-A', UA, '-o', out, url])
+    subprocess.check_call(['curl', '-sSL', '-A', UA,
+                           '-e', 'https://www.bilibili.com/video/' + BV,
+                           '-o', out, url])
     return os.path.getsize(out)
 
 

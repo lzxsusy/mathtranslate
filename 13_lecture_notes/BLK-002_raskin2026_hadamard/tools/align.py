@@ -85,16 +85,27 @@ SPEC_RANGES = [
 ]
 
 
-def build_spec(blocks):
+def build_spec(blocks, ranges):
     """seg-range table -> {block id: (section, anchor, kind, page, cards, conf)}."""
     spec = {}
     for b in blocks:
         s0 = b['segs'][0]
-        hit = [r for r in SPEC_RANGES if r[0] <= s0 <= r[1]]
+        hit = [r for r in ranges if r[0] <= s0 <= r[1]]
         if not hit:
             raise SystemExit('no SPEC range for block %s (seg %s)' % (b['id'], s0))
         spec[b['id']] = hit[0][2:]
     return spec
+
+
+def load_ranges(path):
+    """Import a SPEC_RANGES table from another python file."""
+    import importlib.util
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    p = path if os.path.isabs(path) else os.path.join(root, path)
+    spec = importlib.util.spec_from_file_location('blk_spec', p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.SPEC_RANGES
 
 ORDER = ['id', 't0', 't1', 'page', 'section', 'anchor', 'kind', 'en', 'zh',
          'cards', 'confidence']
@@ -147,6 +158,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--blocks', default=paths.BLOCKS)
     ap.add_argument('--out', default=paths.ALIGN)
+    ap.add_argument('--spec', default=None,
+                    help='python file with a SPEC_RANGES table; default: the p1 table in this file')
+    ap.add_argument('--until', type=float, default=None,
+                    help='partial run: keep only blocks starting before this second')
     args = ap.parse_args()
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -154,7 +169,12 @@ def main():
     op = args.out if os.path.isabs(args.out) else os.path.join(root, args.out)
     blocks = [json.loads(l) for l in open(bp, encoding='utf-8') if l.strip()]
 
-    spec = build_spec(blocks)
+    ranges = load_ranges(args.spec) if args.spec else SPEC_RANGES
+    if args.until is not None:
+        blocks = [b for b in blocks if b['t0'] < args.until]
+        for i, b in enumerate(blocks):
+            b['id'] = i
+    spec = build_spec(blocks, ranges)
 
     # keep translations that already exist, so re-running does not wipe them
     old = {}
@@ -171,7 +191,8 @@ def main():
                      'section': sec, 'anchor': anchor, 'kind': kind, 'en': b['en'],
                      'zh': old.get(b['id'], ''), 'cards': cards, 'confidence': conf})
 
-    rows, split = tail_split(rows, blocks, root, old)
+    # a partial run stops mid-lecture: the closing thanks are not in these rows
+    rows, split = (rows, 0) if args.until else tail_split(rows, blocks, root, old)
     with open(op, 'w', encoding='utf-8') as f:
         for row in rows:
             f.write(json.dumps({k: row[k] for k in ORDER}, ensure_ascii=False) + '\n')
@@ -180,7 +201,8 @@ def main():
     print('%d blocks -> %s; %d anchored, %d aside (anchor=null); %d cards hit%s'
           % (len(rows), os.path.basename(op), len(rows) - n_aside, n_aside,
              len({c for v in spec.values() for c in v[4]}),
-             '；末尾致谢已切出为 aside' if split else ''))
+             '；末尾致谢已切出为 aside' if split else
+             ('；partial（前 %.0f s）' % args.until if args.until else '')))
 
 
 if __name__ == '__main__':
