@@ -23,25 +23,31 @@
 ```
 13_lecture_notes/
   README.md                      本文件（专栏索引）
-  VLN-<三位序号>_<姓氏><年份>_<短题>/
+  VLN-<三位序号>_<姓氏><年份>_<短题>/    幻灯片类
     README.md                    元数据卡 + 产物清单 + 复现命令
     notes/main.tex               笔记源码（xelatex/ctexart）
     notes/VLN-xxx_讲义笔记_v1.pdf 成稿 PDF（自撰，随仓公开）
     source/                      语料：逐页 markdown、blocks jsonl、ASR srt/json
     tools/                       本条用的提取脚本（可从模板改）
     _local/                      只在本机：录像、关键帧、原 deck 页面图（gitignore）
+  BLK-<三位序号>_<姓氏><年份>_<短题>/    黑板类（无讲义页，见规程 §1.1）
+    README.md                    同上，但「讲义规模」栏改写板书覆盖的小节与块数
+    source/                      ASR 原始/纠错/切块/锚点对齐/英中对照（无人读版 notes/ 时可省）
+    tools/                       转写 + 锚点对齐流水线
 ```
 
-编号只增不改，`VLN-001` 起。`_local/` 一律不进仓库（见下"红线"）。
+编号只增不改，`VLN-001` / `BLK-001` 各自起。`_local/` 一律不进仓库（见下"红线"）。
 
 ## 现有条目
 
 | 编号 | 讲者 | 题名 | 时长 | 页数 | 块数 | 等级 | 笔记 |
 |---|---|---|---|---|---|---|---|
 | [VLN-001](VLN-001_witten2021_branes_gl/) | Edward Witten（IAS） | Quantization by Branes and Geometric Langlands | 02:04:53 | 228 | 109 | B | [PDF](VLN-001_witten2021_branes_gl/notes/VLN-001_讲义笔记_v1.pdf) |
+| [BLK-001](BLK-001_raskin2025_glpc/) | Sam Raskin（Columbia） | Geometric Langlands for projective curves · 第五讲 | 01:24:08 | —（黑板） | 89 | B | [英中对照](BLK-001_raskin2025_glpc/source/BLK-001_corpus_en_zh.md) |
 
 「页数」是录像里 deck 的实际页数；"块数"是按讲者翻页与逐步显示（build）折叠后的内容块数。
-两者不等是正常的：讲者常在同一页停很久，也会一口气翻过去。
+两者不等是正常的：讲者常在同一页停很久，也会一口气翻过去。黑板类（`BLK-`）没有讲义页，
+「页数」栏写"—"，改在 README 的「讲义规模」里写**被讲到的讲义小节与块数**。
 
 ## 准入标准
 

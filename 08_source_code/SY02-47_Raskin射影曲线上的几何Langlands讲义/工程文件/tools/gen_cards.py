@@ -167,9 +167,19 @@ def md_of(card) -> str:
     return "\n".join(lines)
 
 
+def video_links() -> dict:
+    """13_lecture_notes/BLK-001 生成的「卡片 ↔ 视频时间轴」索引（可缺省）。"""
+    p = OUT / "video_links.jsonl"
+    if not p.exists():
+        return {}
+    return {r["card"]: {k: r[k] for k in ("source", "url", "blocks", "blocks_count", "t0", "t1", "hhmm")}
+            for r in (json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip())}
+
+
 def main():
     cards = all_cards()
     OUT.mkdir(parents=True, exist_ok=True)
+    vids = video_links()
     index = []
     ver = []
     for c in cards:
@@ -190,6 +200,7 @@ def main():
             "pages": pages_of(c),
             "path": rel,
             "status": c["status"],
+            **({"video": vids[c["id"]]} if c["id"] in vids else {}),
         })
         v = c.get("verification", {})
         ver.append({
