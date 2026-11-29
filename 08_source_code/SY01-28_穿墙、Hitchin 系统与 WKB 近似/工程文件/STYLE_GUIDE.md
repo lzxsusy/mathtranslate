@@ -62,6 +62,7 @@
 | abelianization | 阿贝尔化 | 原文 §5.2 起（谱网络/平坦联络的） |
 | Novikov ring | 诺维科夫环 | 原文 §5 与附录（KS 的 DT 进路） |
 | lamination | 叶层 | 冻结表已有（状态「待议」），本篇沿用「叶层」 |
+| foliation / WKB foliation | **叶状结构** / WKB 叶状结构 | 原文 §6 起 34 处；动词用「被…叶化」。**不得**写成「叶层」（叶层专指 lamination，原文本篇未出现） |
 | flip / juggle / pop / omnipop | **保留拉丁原文**，不译 | 原文 §5.9；omnipop = 同时对全部顶点作 pop |
 | Higgs bundle | Higgs 丛 | 摘要、§4.2 |
 | decorated / ideal / limit triangulation | 装饰三角剖分 / 理想三角剖分 / 极限三角剖分 | 原文 §5、§5.9 |
