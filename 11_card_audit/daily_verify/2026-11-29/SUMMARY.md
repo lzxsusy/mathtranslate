@@ -53,6 +53,6 @@
 
 - **工作树 playbook 与工具不一致**：`11_card_audit/DAILY_VERIFICATION_PLAYBOOK.md` 在工作树里被改写成 126 行的「漂移监控」版，删掉了 §4 找源、§5 A1–A8/B1–B6/C1–C6 检查清单、§6 判定、§7 JSONL schema、§10 SUMMARY 模板；但 `tools/sample_daily.py`、`tools/check_daily.py` 仍按 HEAD 的 v1.0 schema 校验，定时任务提示词也引用 §7/§10。本轮按 **HEAD 版 v1.0** 执行（`git show HEAD:11_card_audit/DAILY_VERIFICATION_PLAYBOOK.md`），工作树文件未改动。
 - **11-28 跑批已补完**（13:40）：`11_card_audit/daily_verify/2026-11-28/` 已落 `records.jsonl`（20 行，pass 8 / issue 10 / unverifiable 2；17 条 issue：critical 1、major 5、minor 11）与 `SUMMARY.md`，ledger 补 20 行。该轮 critical 是 `lawrge/concept/derived-satake`（定理 7.10 的 symmetric monoidal 被写成「不是对称幺半」）。
-- 核验本身对 `datasets/**` 零改动；本轮 commit 只含 `11_card_audit/daily_verify/2026-11-29/` 与 `11_card_audit/daily_verify/ledger.jsonl`。
+- 核验本身对 `datasets/**` 零改动。提交分三次：`6f137440` 只含 `2026-11-29/` 与 ledger（首次 20 行）；`a349af3b` 为 lbook 补核；`633f7360` 同时含 **2026-11-28 补跑全部产物**（records/SUMMARY/notes/sample）与本目录的卡 1 更正、ledger 补到 60 行。`MANIFEST.json` 由 `.githooks/pre-commit` 自动重生成。
 - 一手件全部落在仓库外临时目录 `C:\Users\admin\Downloads\pdfwork\`（raskin_lcft / raskin_glc / cdm1111.2087 / aprodu_farkas / witten2015 / lbook 替代件），未入库。
 - 复跑命令：`python 11_card_audit/daily_verify/tools/check_daily.py --file 11_card_audit/daily_verify/2026-11-29/records.jsonl --sample 11_card_audit/daily_verify/2026-11-29/sample.json`。
