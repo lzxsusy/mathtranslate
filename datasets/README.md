@@ -62,6 +62,7 @@
 
 | `yao17/` | 单篇讲义资料卡（Zijian Yao《Notes on Local Langlands for GLn》，哈佛 2017 秋学习讨论班讲义，自印，36 页；与 SY02-43 中译注本 37 页同批）：**29 张卡**（23 概念 + 6 推导），五轨 O（总览与主陈述）/A（Weil–Deligne 侧）/B（自守侧）/C（分类与不变量）/D（惯性 Langlands 与类型）；每卡带原文印刷页锚（1–36，底本 PDF 页 = 印刷页），`anchor` 形如 `A p.8`；底本 11 条编号脚注、§3.4 与 §3.5.1–§3.6.2 的留白、§5–§6 只有标题，均逐条入卡；全部 `dev` + `rewritten` | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `sy02-31/` | 整本论文集资料卡（*The Langlands Program II: Geometrization of the Langlands Correspondence*，PSPM 112.2，AMS 2025，六篇论文，印刷页 1–568；与 SY02-31 全书译注本同批）：**67 张卡**（65 概念 + 2 推导），六轨 `§1`–`§6`（Dat / Zhu / Fargues–Scholze / Emerton–Gee–Hellmann / Ben-Zvi–Chen–Helm–Nadler / Feng–Harris）；每卡带底本印刷页、`pdf_pages = pages + 13`、逐字英文 `quote` 与中译本 `chunks/ch-aN-MM.tex:行号` 锚；全部 `dev` + `rewritten` | 一张可独立使用的卡（JSON） | 单卡 12 KB |
+| `gw08/` | 单篇论文资料卡（Gaiotto–Witten《N=4 超杨–米尔斯理论中的超对称边界条件》，arXiv:0804.2902v2，2008-07-16，89 页，J. Stat. Phys. 135 (2009) 789；与 [SY02-54](../08_source_code/SY02-54_超对称边界条件（Gaiotto–Witten）/) 中译注本同批）：**64 张卡**（51 概念 + 13 推导），四轨 `§1`–`§4`（§2 与 §3 各配 1–3 张推导卡）；每卡带底本印刷页（3–87）、`pdf_pages = pages + 1`、逐字英文 `quote`、中译本 `源码/chunks/ch-aN-MM.tex:行号` 锚与 `provenance_note`；与旧流水线 `ggl21/`（同一篇的 13 卡）并存、互不覆盖；`card_spec_check --strict` hard=0/legacy=0/warn=0，quote 与 anchor 双校验 0 失败；全部 `dev` + `rewritten` | 一张可独立使用的卡（JSON） | 单卡 12 KB |
 
 `bench/` 与训练集严格隔离：出题时不得使用 `parallel/`、`deepread/` 中已出现的同一段落。
 
@@ -102,6 +103,7 @@ datasets/
 ├── ags/                       # 单篇论文资料卡：Arinkin–Gaitsgory《凝聚层的奇异支撑与几何 Langlands 猜想》（34 卡：26 概念 + 5 推导 + 3 勘误，九轨 A–I，dev/source-only）
 ├── yao17/                     # 单篇讲义资料卡：Yao《Notes on Local Langlands for GLn》（23 概念 + 6 推导，五轨 O/A–D）
 ├── sy02-31/                   # 整本论文集资料卡：The Langlands Program II（6 篇，67 卡 = 65 概念 + 2 推导，六轨 §1–§6）
+├── gw08/                      # 单篇论文资料卡：Gaiotto–Witten arXiv:0804.2902（64 卡 = 51 概念 + 13 推导，四轨 §1–§4，与 SY02-54 同批）
 ├── math/<pkg>.<split>.jsonl   # 数学推理条目（主力）
 ├── parallel/<pkg>.<split>.jsonl
 ├── deepread/<pkg>.<split>.jsonl
