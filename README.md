@@ -77,7 +77,7 @@
 | 2,400 条术语基（可搜索） | [`site/terms.html`](site/terms.html) |
 | 三层许可与五条合规红线 | [`site/compliance.html`](site/compliance.html) |
 | **几何 Langlands 专题导航**（综述、已译文献 + 源码、阅读路线） | [`site/gl/index.html`](site/gl/index.html) |
-| **综述多版本浏览**（当前版 v2.0.2 与历史版本） | [`site/gl/geometric-langlands.html`](site/gl/geometric-langlands.html) |
+| **综述多版本浏览**（当前版 v2.0.6 与历史版本） | [`site/gl/geometric-langlands.html`](site/gl/geometric-langlands.html) |
 | 百科专题页（几何 Langlands / Kapustin–Witten / Langlands 纲领） | [`site/topics/index.html`](site/topics/index.html) |
 | 几何 Langlands 纯 Markdown 索引（仓库网页可直接读，不用站点） | [`GL-INDEX.md`](GL-INDEX.md) |
 
