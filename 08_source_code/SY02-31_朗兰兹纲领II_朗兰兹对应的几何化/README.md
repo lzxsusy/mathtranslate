@@ -43,6 +43,7 @@ xelatex main.tex && xelatex main.tex && xelatex main.tex
 | `工程文件/reports/` | 六篇分篇报告与编译审计 |
 | `资料卡/` | 00 速览、01 概念、02 命题、03 论证链、04 术语文献勘误 |
 | `对齐卡/` | 形式化对齐卡 |
+| 机器可读卡集 | [`datasets/sy02-31/`](../../datasets/sy02-31/README.md)：67 张 JSON 卡（65 概念 + 2 推导），资料卡规范 v1.0 |
 
 ## 页锚与编号
 

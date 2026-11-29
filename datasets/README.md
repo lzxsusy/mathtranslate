@@ -60,6 +60,7 @@
 | `lawrge24/` | 单篇研讨会笔记资料卡（Ben-Zvi–Sakellaridis–Venkatesh《Relative Langlands Duality》，LAWRGE 2024 NOTES，2024-12-03，73 页，15 讲，无 arXiv；与 SY02-15 中译注本 65 页同批）：**47 张卡**（41 概念 + 6 推导），六轨 O（总览）/A（TQFT 与算术–拓扑字典）/B（raviolo、Hecke、Satake）/C（球簇与对偶群）/D（Plancherel 与局部范畴化）/E（周期层、L-层与例子）；每卡锚原文 PDF 页，`quote` 逐字对 `工程文件/work/原文/chNN.txt` 校验；全部 `draft`；5 轨审计覆盖 45 卡/123 断言（supported 74/partial 35/unverifiable 9/conflict 5，5 条 conflict 已改卡），余 2 张推导卡为卡内推导（E3）（原文自述不完整、未校订，不作外部定理级宣称） | 一张可独立使用的卡（JSON） | 单卡 3,000 字 |
 
 | `yao17/` | 单篇讲义资料卡（Zijian Yao《Notes on Local Langlands for GLn》，哈佛 2017 秋学习讨论班讲义，自印，36 页；与 SY02-43 中译注本 37 页同批）：**29 张卡**（23 概念 + 6 推导），五轨 O（总览与主陈述）/A（Weil–Deligne 侧）/B（自守侧）/C（分类与不变量）/D（惯性 Langlands 与类型）；每卡带原文印刷页锚（1–36，底本 PDF 页 = 印刷页），`anchor` 形如 `A p.8`；底本 11 条编号脚注、§3.4 与 §3.5.1–§3.6.2 的留白、§5–§6 只有标题，均逐条入卡；全部 `dev` + `rewritten` | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
+| `sy02-31/` | 整本论文集资料卡（*The Langlands Program II: Geometrization of the Langlands Correspondence*，PSPM 112.2，AMS 2025，六篇论文，印刷页 1–568；与 SY02-31 全书译注本同批）：**67 张卡**（65 概念 + 2 推导），六轨 `§1`–`§6`（Dat / Zhu / Fargues–Scholze / Emerton–Gee–Hellmann / Ben-Zvi–Chen–Helm–Nadler / Feng–Harris）；每卡带底本印刷页、`pdf_pages = pages + 13`、逐字英文 `quote` 与中译本 `chunks/ch-aN-MM.tex:行号` 锚；全部 `dev` + `rewritten` | 一张可独立使用的卡（JSON） | 单卡 12 KB |
 
 `bench/` 与训练集严格隔离：出题时不得使用 `parallel/`、`deepread/` 中已出现的同一段落。
 
@@ -99,6 +100,7 @@ datasets/
 ├── benzvi_glc/                # 单篇综述资料卡：Ben-Zvi《What is the Geometric Langlands Correspondence about?》（42 概念卡，六轨 O/A–E，source-only）
 ├── ags/                       # 单篇论文资料卡：Arinkin–Gaitsgory《凝聚层的奇异支撑与几何 Langlands 猜想》（34 卡：26 概念 + 5 推导 + 3 勘误，九轨 A–I，dev/source-only）
 ├── yao17/                     # 单篇讲义资料卡：Yao《Notes on Local Langlands for GLn》（23 概念 + 6 推导，五轨 O/A–D）
+├── sy02-31/                   # 整本论文集资料卡：The Langlands Program II（6 篇，67 卡 = 65 概念 + 2 推导，六轨 §1–§6）
 ├── math/<pkg>.<split>.jsonl   # 数学推理条目（主力）
 ├── parallel/<pkg>.<split>.jsonl
 ├── deepread/<pkg>.<split>.jsonl
