@@ -28,7 +28,7 @@
 
 这里还有一个措辞要点：主定理的正式表述不是「存在范畴等价」，而是「存在 $D_{\mathrm{qc}}(\mathrm{LocSys}_{\hat G})$-线性的 $(\infty,1)$-范畴等价」〔SCH26 猜想 2.10 p.17–18〕。$D_{\mathrm{qc}}$-线性把两侧的作用范畴固定在等价里：自守侧的 Hecke 作用与谱侧的张量积作用必须一一对应；$(\infty,1)$ 则提醒所有构造只到相干同伦为止。这两个修饰词不是技术装饰，去掉之后陈述会弱到无法用于计算。
 
-最后交代两个函子的名字，避免读文献时混淆：$L_G$ 是 Langlands 函子（自守 → 谱），它的右伴随通常记作 $L_G^R$，在文献中也叫粗 Langlands 函子的导出版本；$\mathrm{CT}$ 与 $\mathrm{Eis}$ 是常数项与 Eisenstein 函子，它们构成第二组伴随 $\mathrm{Eis}\dashv\mathrm{CT}$。主定理的「与 Eisenstein/常数项相容」指的就是这两组伴随在等价下互相对应；写证明地图时把这几组箭头摆清楚，比记住三十个定理编号有用得多〔SCH26 定义 9.2 p.42；定理 10.1 p.47〕。
+最后交代几个函子的名字，避免读文献时混淆：$L_G$ 是 Langlands 函子（自守 → 谱），de Rham 情形其定义域是完整的 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$、靶是 $\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\hat G})$〔GLC I §0.1.2–0.1.4〕。粗 Langlands 函子 $L_G^{\mathrm{coarse}}$ **不是**「$L_G$ 的右伴随」：它一方面由 $\Psi_{\mathrm{Nilp},\{0\}}\circ L_G\simeq L_G^{\mathrm{coarse}}$ 给出（$\Psi$ 是忘记幂零支撑的粗化函子），另一方面是谱作用温度化函子 $L^L_{G,\mathrm{temp}}:\mathrm{QCoh}(\mathrm{LocSys}_{\hat G})\to D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)_{\mathrm{temp}}$ 的右伴随〔GLC I §1.4.5〕。$L_G$ 自己的右伴随是另一个函子 $L_G^R$，在 ambidexterity（GLC IV）里出现；$\mathrm{CT}$ 与 $\mathrm{Eis}$ 是常数项与 Eisenstein 函子，它们构成第二组伴随 $\mathrm{Eis}\dashv\mathrm{CT}$。主定理的「与 Eisenstein/常数项相容」指的就是这两组伴随在等价下互相对应；写证明地图时把这几组箭头摆清楚，比记住三十个定理编号有用得多〔SCH26 定义 9.2 p.42；定理 10.1 p.47〕。
 
 最后要区分「点」与「面」。点层是 Hecke 特征层：对某个 $\hat G$-局部系统 $\sigma$，$F$ 满足 $\mathrm{Hck}_x^V(F)\cong F\boxtimes V_{\sigma_x}$，这是 §1.6 定义的对象。一般层不是特征层，它可以写成特征层的「直积分」；主定理的强度正在于它同时覆盖点层与一般层：谱侧的 $\mathrm{IndCoh}_{\mathrm{Nilp}}$ 里既有对应点层的摩天层，也有对应一般层的「分布」。BZ26 用一句话概括这种关系：$\mathrm{Bun}_G$ 上的层是「$G$ 的表示的 $\mathbb{C}$-类比」——把曲线换成一个点时，$\mathrm{Bun}_G$ 变成带 $G$ 作用的点，层就退化成 $G$ 的线性表示〔BZ26 §2.5 p.14〕。
 
@@ -44,7 +44,7 @@
 
 $\mathrm{Bun}_G$ 的几何性质决定了陈述的技术形态，值得逐条记住。（a）它不拟紧：按 $\deg$ 有无穷多分支，且存在逐次线丛扩张构成的「尾巴」，类似模曲线的尖点〔BZ26 §2.2.2 p.9–10〕。（b）它不是簇而是叠：每个点带自同构群（自同构群是 $G$ 的中心化子），这使层范畴必须用导出/叠的语言。
 
-![BZ26 Figure 2：Bun_G 的尖点与分层](assets/bz26-fig2-bung-cusps.jpg)
+![BZ26 Figure 2：Bun_G 的尖点与分层](../assets/bz26-fig2-bung-cusps.jpg)
 
 *图 2-1：BZ26 Figure 2——$\mathrm{Bun}_G$ 的「泪滴」主体与逐层尖点：Codim 0 是主分层，Codim 1 出现 Levi 尾巴，Codim 2 继续退化。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 2；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
@@ -60,7 +60,7 @@ $D(\mathrm{Bun}_G)$ 的结构也要交代。它紧生成；紧对象由各分层
 
 具体地说，取 $\Theta$ 为 $X$ 上的 theta 特征，满足 $\Theta^{\otimes 2}\cong \Omega^1_X$；自守侧真正的范畴是按 $\Theta$ 的平方根 gerbe 扭曲的 D-模 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$，而记号 $D(\mathrm{Bun}_G)$ 是它的简写〔GLC I 定理 1.6.2〕。写陈述与归一化时都必须还原这个扭转，否则中心特征会差一个平方根，Whittaker 归一化也会错位。
 
-两个基本例子。$G=\mathrm{GL}_n$ 时 $\mathrm{Bun}_{G}$ 按度数分解为 $\mathbb{Z}$ 个连通分支，每个分支是有限型叠；$G=\mathbb{G}_m$ 时 $\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，是最简单也是唯一可以完整算出的情形（§2.7）。为什么必须用完整的 $\mathrm{Bun}_G$ 而不能只取半稳定部分？因为半稳定商是奇异的，而且不被 Hecke 算子保持；完整的 $\mathrm{Bun}_G$ 虽然不紧，但光滑、有分层，恰好让层论可以工作〔BZ26 §2.2.2 p.9–10〕。
+两个基本例子。$G=\mathrm{GL}_n$ 时 $\mathrm{Bun}_{G}$ 按度数分解为 $\mathbb{Z}$ 个连通分支，每个分支局部有限型但**不**拟紧（存在由逐次扩张形成的无穷「尾巴」，Harder–Narasimhan 分层让丛逃向无穷）〔BZ26 §2.2.2 p.9–10〕；$G=\mathbb{G}_m$ 时 $\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，是最简单也是唯一可以完整算出的情形（§2.7）。为什么必须用完整的 $\mathrm{Bun}_G$ 而不能只取半稳定部分？因为半稳定商是奇异的，而且不被 Hecke 算子保持；完整的 $\mathrm{Bun}_G$ 虽然不紧，但光滑、有分层，恰好让层论可以工作〔BZ26 §2.2.2 p.9–10〕。
 
 「$D(\mathrm{Bun}_G)$ 是自守函数空间的范畴化」这句话有定理支撑：在 étale 设定下，取 Frobenius 迹的自然映射 $\mathrm{tr}(\mathrm{Fr}|D(\mathrm{Bun}_G))\to A_c(\mathrm{Bun}_G(\mathbb{F}_q))$ 是同构，而且定义 $D(\mathrm{Bun}_G)$ 的关键一步正是「只取幂零奇异支撑的层」〔SCH26 定理 2.2 p.12〕。但不要把这句话读反：层范畴比函数空间大得多，取迹只是其中一条退回函数的路，绝大多数层没有经典函数对应〔SCH26 注 2.3 p.13〕。
 
@@ -112,9 +112,9 @@ de Rham 版本是代数几何版本：$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}(X)
 
 为什么 $k\notin \mathrm{Perf}$？$\mathrm{Perf}(Y)$ 的对象是完美复形，而 $k$ 作为 $k[\varepsilon]$-模需要无穷长的自由分解（$\varepsilon$ 的度数 $-1$ 使相关 Ext 群无限维），所以它相干但不完美；$\mathrm{Coh}_0\simeq \mathrm{Perf}$ 说的正是「奇异支撑落在零截面时，相干与完美重合」〔CL23 第 10 章 p.53–55〕。$\mathrm{IndCoh}(Y)$ 是 $\mathrm{Coh}(Y)$ 的 Ind-完备化，它与 $\mathrm{QCoh}(Y)$ 的差别正好来自这些非完美相干层。
 
-「奇异支撑」是什么，需要给一个可操作的图像。对 $Y$ 上的相干层 $F$，奇异支撑 $\mathrm{SS}(F)\subset T^*Y$ 是微局部意义下「$F$ 在余切方向上的传播方向」的集合；它总是锥，且包含零截面。它和微分方程的特征簇是同一件事：D-模的特征簇、层论中的奇异支撑、以及 Hitchin 纤维化里的整体幂零锥，是同一现象的三种语言〔BZ26 §4.2 p.19–20〕。谱侧要用的锥 $\mathrm{Nilp}\subset T^*\mathrm{LocSys}_{\hat G}$ 是「整体幂零锥」：把 Hitchin 纤维化写在 $\mathrm{LocSys}_{\hat G}$ 上，取 Hitchin 映射的零纤维；它的一个分量就是 $\mathrm{Bun}_{\hat G}$ 的零截面，而整个 $\mathrm{LocSys}_{\hat G}$ 在 Hitchin 底上退化到它〔BZ26 §4.1 p.18–19〕。
+「奇异支撑」是什么，需要给一个可操作的图像。对 $Y$ 上的相干层 $F$，奇异支撑 $\mathrm{SS}(F)\subset T^*Y$ 是微局部意义下「$F$ 在余切方向上的传播方向」的集合；它总是锥，且包含零截面。它和微分方程的特征簇是同一件事：D-模的特征簇、层论中的奇异支撑、以及 Hitchin 纤维化里的整体幂零锥，是同一现象的三种语言〔BZ26 §4.2 p.19–20〕。谱侧要用的锥 $\mathrm{Nilp}\subset T^*\mathrm{LocSys}_{\hat G}$ 是「整体幂零锥」，它的自然栖息地其实是 Higgs 侧：Hitchin 纤维化定义在 $\mathrm{Higgs}_{\hat G}=T^*\mathrm{Bun}_{\hat G}$ 上，$\mathrm{Nilp}=\mathrm{Hitch}^{-1}(0)$ 是其中的整体幂零锥（零截面 $\mathrm{Bun}_{\hat G}$ 是它的一个不可约分量）；$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}$ 通过 $\mathbb{C}^\times$-退化极限落入 $\mathrm{Higgs}_{\hat G}$，锥沿此退化被搬到 $T^*\mathrm{LocSys}_{\hat G}$〔BZ26 §4.1 p.18–19〕。
 
-![BZ26 Figure 3：Hitchin 纤维化](assets/bz26-fig3-hitchin-fibration.jpg)
+![BZ26 Figure 3：Hitchin 纤维化](../assets/bz26-fig3-hitchin-fibration.jpg)
 
 *图 2-2：BZ26 Figure 3——$\mathrm{Bun}_G$（左上）、余切纤维、Hitchin 纤维的环状体、零纤维中的整体幂零锥 $\mathrm{Nilp}$（左下），以及底部薄片标出的 Whittaker 层微支撑。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 3；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
@@ -196,7 +196,7 @@ GLC I 的贡献正是把「自守到谱」的函子造出来并证明归一化�
 
 **（1）半密度扭转不是装饰。** 常见误读：主定理就是 $D(\mathrm{Bun}_G)\simeq \mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\hat G})$，两侧都是「普通」层范畴，半密度扭转可以忽略。正确读法：自守侧的自然对象是按平方根 gerbe 扭曲的 D-模 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$，这个扭转把 $\hat G$ 的中心特征与自守侧的中心特征对齐；省略它会让陈述在中心元作用下差一个特征，归一化也随之不成立。陈述里的「$D(\mathrm{Bun}_G)$」是简写，完整写法必须带上扭转〔GLC I 定理 1.6.2；SCH26 注 3.1 p.20〕。
 
-**（2）两套「不可约」约定不同。** 常见误读：「不可约 $\hat G$-局部系统」就是「不可约表示」，所以逐点对应只处理不可约对象。正确读法：谱侧的「不可约」是局部系统作为代数叠对象的不可约性，而自守侧的「不可约」是不可约自守表示/单层；两套约定在尖点处才吻合。更关键的是，主定理覆盖所有对象，不只是不可约对象：可约局部系统对应的是谱侧的非摩天层，它们的纤维维数大于一。把主定理读成「不可约 ↔ 不可约」会丢掉 Eisenstein 现象〔CL23 猜想 1.3.1 p.8；SCH26 注 12.1 p.53〕。
+**（2）两套「不可约」约定不同。** 常见误读：「不可约 $\hat G$-局部系统」就是「不可约表示」，所以逐点对应只处理不可约对象。正确读法：谱侧的「不可约」是局部系统作为代数叠对象的不可约性，而自守侧的「不可约」是不可约自守表示/单层；两套约定在尖点处才吻合。更关键的是，主定理覆盖所有对象，不只是不可约对象：可约局部系统仍是 $\mathrm{LocSys}_{\hat G}$ 中的一个参数点，对应的 Hecke 特征层在谱侧是更一般的对象，不必是摩天层；可约性与「尖点/非尖点」的关系需要更细的局部–整体分析，本页不展开。把主定理读成「不可约 ↔ 不可约」会丢掉 Eisenstein 现象〔CL23 猜想 1.3.1 p.8；SCH26 注 12.1 p.53〕。
 
 **（3）$\mathrm{LocSys}'$ 不是临时补丁。** 常见误读：定理 2.12 里的 $\mathrm{LocSys}'$ 只是为了表述方便，真定理当然是 $\mathrm{LocSys}'=\mathrm{LocSys}$。正确读法：$\mathrm{LocSys}'$ 是证明中真实出现的开闭子叠，其补集来自混合特征 étale 奇异支撑理论的缺陷；人们确实预期相等，但目前只对 $\mathrm{SL}_n$ 证明。引用正特征定理时必须写 $\mathrm{LocSys}'$，不能悄悄换成 $\mathrm{LocSys}$〔SCH26 定理 2.12 p.18；§2 p.18〕。
 
@@ -220,13 +220,13 @@ GLC I 的贡献正是把「自守到谱」的函子造出来并证明归一化�
 
 ### 2.7 最小可计算例子：G_m 与尖点
 
-结论先行：$G=\mathbb{G}_m$ 是唯一能把主定理两侧都写出来的情形；此时 $\hat G=\mathbb{G}_m$，幂零锥退化为零截面，$\mathrm{IndCoh}_{\mathrm{Nilp}}=\mathrm{QCoh}$，主定理退化为经典的 Fourier–Mukai 等价。把它算一遍，可以看到「谱参数 = 局部单值」这句话的精确含义。
+结论先行：$G=\mathbb{G}_m$ 是唯一能把主定理两侧都写出来的情形；此时 $\hat G=\mathbb{G}_m$，幂零锥退化为零截面，$\mathrm{IndCoh}_{\mathrm{Nilp}}=\mathrm{QCoh}$，主定理退化为经典的 Fourier–Mukai 等价。把它算一遍，可以看到「谱参数 = 点 $x$ 处的纤维求值」这句话的精确含义。
 
 底数侧：$\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，$\mathrm{Jac}(X)$ 是 $g$ 维阿贝尔簇〔BZ26 §2.2.1 p.9〕。谱侧（Betti）：$\mathrm{LocSys}_{\mathbb{G}_m}(X)=\mathrm{Hom}(\pi_1(X),\mathbb{C}^\times)\cong (\mathbb{C}^\times)^{2g}$；de Rham 侧则是 $\mathrm{Jac}(X)$ 上的一个 $\mathbb{C}^{g}$-丛（纤维是 $H^{0}(X,\Omega^{1}_{X})$）；$g=1$ 时它就是 BZ26 所说的 Serre 复曲面（$\mathbb{C}$-丛 over 椭圆曲线，复维 $2$）〔BZ26 §2.3 p.11；SCH26 注 6.1 p.34–35〕。
 
 先做维度检查。左侧 $D\mathrm{Mod}(\mathrm{Pic}(X))$ 的「参数数目」是 $2g$：$g$ 个来自 $\mathrm{Jac}(X)$ 的模，$g$ 个来自平坦联络的模（D-模的特征簇方向）。右侧 $\mathrm{LocSys}_{\mathbb{G}_m}$ 的维数是 $2g$（Betti 版本是 $2g$ 维环面）。两边维数吻合，这是 Fourier–Mukai 等价存在的第一层理由；Laumon–Rothstein 把它变成了定理：$D\mathrm{Mod}(\mathrm{Jac}(X))\cong \mathrm{QCoh}(\mathrm{LocSys}^{\mathrm{dR}}_{\mathbb{G}_m}(X))$，即 Mukai 对偶阿贝尔簇上导出 Fourier 变换的增强版〔BZ26 §2.4.1 p.12–13〕。
 
-再做特征层计算。对每个 $\sigma\in \mathrm{Hom}(\pi_1(X),\mathbb{C}^\times)$，几何类域论给出 $\mathrm{Pic}(X)$ 上的秩一局部系统 $\mathrm{Aut}_\sigma$，其单值由 Abel–Jacobi 映射 $\pi_1(\mathrm{Jac}(X))\to \pi_1(X)^{\mathrm{ab}}$ 与 $\sigma$ 复合得到〔CL23 定理 1.1.5 p.7；BZ26 §2.4 p.12〕。Hecke 特征性在这里就是：对每个 $x$，Hecke 函子作用在 $\mathrm{Aut}_\sigma$ 上等于乘以 $\sigma$ 在 $x$ 处的单值。在 Fourier–Mukai 变换下，$\mathrm{Aut}_\sigma$ 对应到 $\mathrm{LocSys}_{\mathbb{G}_m}$ 上 $\sigma$ 处的摩天层；于是「Hecke 对角化」在谱侧就是「摩天层是 $\mathrm{QCoh}$ 的秩一对象」。这就是 §1.5 那个玩具例子的范畴版本，也是主定理在 $g=1$ 时的全部内容。
+再做特征层计算。对每个 $\sigma\in \mathrm{Hom}(\pi_1(X),\mathbb{C}^\times)$，几何类域论给出 $\mathrm{Pic}(X)$ 上的秩一局部系统 $\mathrm{Aut}_\sigma$，其单值由 Abel–Jacobi 映射 $\pi_1(\mathrm{Jac}(X))\to \pi_1(X)^{\mathrm{ab}}$ 与 $\sigma$ 复合得到〔CL23 定理 1.1.5 p.7；BZ26 §2.4 p.12〕。Hecke 特征性在这里就是：对每个 $x$，Hecke 函子作用在 $\mathrm{Aut}_\sigma$ 上等于乘以 $\sigma$ 在 $x$ 处的纤维求值。在 Fourier–Mukai 变换下，$\mathrm{Aut}_\sigma$ 对应到 $\mathrm{LocSys}_{\mathbb{G}_m}$ 上 $\sigma$ 处的摩天层；于是「Hecke 对角化」在谱侧就是「摩天层是 $\mathrm{QCoh}$ 的秩一对象」。这就是 §1.5 那个玩具例子的范畴版本，也是主定理在 $g=1$ 时的全部内容。
 
 为什么 $\mathrm{GL}_1$ 情形 $\mathrm{IndCoh}_{\mathrm{Nilp}}=\mathrm{QCoh}$？因为 $\hat G=\mathbb{G}_m$ 的幂零锥只有零元：$\hat{\mathfrak g}=\mathbb{C}$ 上唯一的幂零元是 $0$，所以整体幂零锥是零截面；奇异支撑限制在零截面等价于「局部自由」，其 Ind-完备化就是 $\mathrm{QCoh}$（$\mathrm{Ind}\,\mathrm{Perf}=\mathrm{QCoh}$）〔CL23 第 10 章 p.53–55〕。对一般 $G$，$\mathrm{Nilp}$ 有正维数，$\mathrm{IndCoh}_{\mathrm{Nilp}}$ 才严格大于 $\mathrm{QCoh}$。
 
@@ -238,7 +238,7 @@ GLC I 的贡献正是把「自守到谱」的函子造出来并证明归一化�
 
 最后把 $g=1$ 的数值摆出来：$X$ 为椭圆曲线时，$\mathrm{Jac}(X)\cong X$，$\pi_1(X)=\mathbb{Z}^2$，$\mathrm{LocSys}_{\mathbb{G}_m}(X)=(\mathbb{C}^\times)^2$，$\mathrm{Aut}_\sigma$ 的「特征值」是一对 $(s,t)\in(\mathbb{C}^\times)^2$。三组数——$\mathrm{Pic}$ 的度数、$X$ 上的两个单值、$\mathrm{Jac}$ 的两个周期——在 Abel–Jacobi 与 Fourier–Mukai 下互相转换。
 
-再往下一步：$\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 是 $\mathbb{Z}^{2g}$-分次的向量空间范畴，Fourier–Mukai 把度数方向的平移变成与一个坐标的特征相乘，把联络方向的平移变成与另一个坐标的特征相乘；于是「Hecke 对角化」在谱侧就是「分次结构」。$g=1$ 时两个坐标 $(s,t)$ 分别是绕 $X$ 两个基本圈的单值，$\mathrm{Aut}_{(s,t)}$ 在度数为 $d$ 的分支上的单值通过 Abel–Jacobi 映射由 $(s,t)$ 与 $d$ 决定〔CL23 定理 1.1.5 p.7〕。这是能完全手算的对应，也是检验归一化是否正确的最快方式。
+再往下一步：$\mathrm{Rep}(\mathbb{Z}^{2g})$（即 $\mathbb{Z}^{2g}$-分次的向量空间范畴）经 Fourier–Mukai 与 $\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 等价，Fourier–Mukai 把度数方向的平移变成与一个坐标的特征相乘，把联络方向的平移变成与另一个坐标的特征相乘；于是「Hecke 对角化」在谱侧就是「分次结构」。$g=1$ 时两个坐标 $(s,t)$ 分别是绕 $X$ 两个基本圈的单值，$\mathrm{Aut}_{(s,t)}$ 在度数为 $d$ 的分支上的单值通过 Abel–Jacobi 映射由 $(s,t)$ 与 $d$ 决定〔CL23 定理 1.1.5 p.7〕。这是能完全手算的对应，也是检验归一化是否正确的最快方式。
 
 Fourier–Mukai 核在这里可以具体写：$\mathrm{Pic}(X)\times\mathrm{LocSys}_{\mathbb{G}_m}(X)$ 上的核是「普遍局部系统」——在点 $(\mathcal{L},\sigma)$ 处的纤维是 $\sigma$ 沿 $\mathcal{L}$ 的平移。$g=1$ 时这个核就是椭圆曲线上的 Poincaré 线丛配上平坦联络；于是 $D\mathrm{Mod}(X)\to\mathrm{QCoh}((\mathbb{C}^\times)^2)$ 的积分变换就是「沿 $(\mathbb{C}^\times)^2$ 做 Fourier 变换」。这也是为什么 §2.4 的「谱作用 = 张量积」在最简单情形可以完全手算：核的几何就是平移。这是整篇综述里唯一一个不需要任何导出代数几何就能完全写出的例子，也是检验任何陈述是否正确的最快试金石。
 
@@ -271,7 +271,7 @@ flowchart LR
         L --- I
     end
     D -- "L_G" --> I
-    I -- "L_G^R（粗函子）" --> D
+    I -- "L_G^R（右伴随）" --> D
     DN -. "幂零支撑" .- I
     Q -. "光滑时相等" .- I
 ```

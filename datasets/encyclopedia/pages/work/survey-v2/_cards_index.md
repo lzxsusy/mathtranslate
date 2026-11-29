@@ -37,7 +37,7 @@
 
 - {{card:bzg/concept/hecke-operators}} — Hecke 函子：在一点修改丛 — Hecke 函子在一点 $x$ 修改 $G$-丛，并用 $\check G$ 的表示给出一族作用在 $\operatorname{Shv}(\operatorname{Bun}_G)$ 上的算子。
 
-- {{card:bzg/concept/picard-jacobian}} — $\operatorname{Pic}(C)$、$\operatorname{Jac}(C)$ 与度数 — Pic(C) ≅ Z × Jac(C)；Jac(C) 是 2g 维复环面，实同构于 (S^1)^{2g}。
+- {{card:bzg/concept/picard-jacobian}} — $\operatorname{Pic}(C)$、$\operatorname{Jac}(C)$ 与度数 — Pic(C) ≅ Z × Jac(C)；Jac(C) 是复维 g 的阿贝尔簇（作为实拓扑群是环面 (S^1)^{2g}）。作为叠 Bun_{G_m} 还带 G_m 自同构，Z×Jac 是粗化层面的写法。
 
 - {{card:bzg/concept/spherical-hecke-category}} — 球 Hecke 范畴 $\operatorname{Sph}_G$ — $\operatorname{Sph}_G=\operatorname{Shv}(\operatorname{Gr}_G)^{LG_+}$ 是 $LG_+$-等变层范畴，带卷积 monoidal 结构。
 

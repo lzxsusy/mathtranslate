@@ -5,7 +5,8 @@
 
 | 版本 | 日期 | 状态 | 文件 | 说明 |
 |---|---|---|---|---|
-| 2.0.5 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.5-2026-11-29.md` | 当前版：在 2.0.4 基础上嵌入 Ben-Zvi 2026 的三幅手绘插图（Mellin 变换、Bun_G 尖点分层、Hitchin 纤维化） |
+| 2.0.6 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.6-2026-11-29.md` | 当前版：盲审清单 B 逐条核验后的勘误版——按版本分开 de Rham/Betti 自守范畴、修正 GL₁ 维数与「单值/纤维求值」术语、Hitchin 放回 Higgs 侧、补粗函子伴随与 SU(2)↔SO(3)，新增附录 F 正负对照 |
+| 2.0.5 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.5-2026-11-29.md` | 上一版：嵌入 Ben-Zvi 2026 的三幅手绘插图（Mellin 变换、Bun_G 尖点分层、Hitchin 纤维化） |
 | 2.0.4 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.4-2026-11-29.md` | 上一版：嵌入 F09 三角 (5.3) 与 §6.1 对偶奇异纤维图，站点支持图片 |
 | 2.0.3 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.3-2026-11-29.md` | 上一版：在 2.0.2 上回填 Frenkel 2009 物理细节（§4.9 三角、§4.10 Nahm/Arthur/6d），新增 frenkel09 两张卡 |
 | 2.0.2 | 2026-11-28 | reviewed | `geometric-langlands-v2.0.2-2026-11-28.md` | 上一版：两轮独立审稿后定稿（罗塞塔/历史 → 现代陈述 → 五部曲 → 物理侧 → 展望，附录 A–E） |

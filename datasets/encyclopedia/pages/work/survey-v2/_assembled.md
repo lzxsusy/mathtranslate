@@ -9,7 +9,7 @@ aliases:
   - 几何朗兰兹纲领
 kind: topic
 status: reviewed
-version: 2.0.5
+version: 2.0.6
 reviewed_by:
   - lead
 reviewed_on: 2026-11-29
@@ -34,7 +34,7 @@ entries:
 parents:
   - page/langlands-program
 order: 20
-note: 本页是 v2.0.5 长篇综述与导航（2026-11-29 在 v2.0.4 基础上补 Ben-Zvi 综述的三幅艺术插图：§1.3 Mellin 变换、§2.2 Bun_G 的尖点分层、§2.4 Hitchin 纤维化与整体幂零锥；图注均标 BZ26 图号、版权与撤下声明；状态 reviewed）。叙事底本：D. Ben-Zvi, *What is the Geometric Langlands Correspondence about?*（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。
+note: 本页是 v2.0.6 长篇综述与导航（2026-11-29 根据盲审清单 B 逐条核原文后的勘误版：按 de Rham/Betti 分开自守范畴、修正 GL₁ 维数与「单值/纤维求值」术语、把 Hitchin 纤维化放回 Higgs 侧、补 SU(2)↔SO(3) 与粗 Langlands 函子的伴随关系；全部改动列在附录 F「勘误与正负对照」；状态 reviewed）。v2.0.5 已含 Ben-Zvi 综述的三幅艺术插图（绘者 Elliot Kienzle，画廊 https://chessapig.github.io/art/langlands）：§1.3 Mellin 变换、§2.2 Bun_G 的尖点分层、§2.4 Hitchin 纤维化与整体幂零锥；图注均标 BZ26 图号、版权与撤下声明。叙事底本：D. Ben-Zvi, *What is the Geometric Langlands Correspondence about?*（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。
 compiled_from:
   - id: bzg/concept/glc-overview
     hash: 6c1bc851d5ef9680
@@ -51,7 +51,7 @@ compiled_from:
   - id: glc/concept/global-langlands-functor
     hash: 8b261e1a71005460
   - id: bzg/concept/picard-jacobian
-    hash: 4597f63886928c6e
+    hash: d86f80e10edc7740
   - id: bzg/concept/gl1-derham-glc
     hash: d8bfe4c35304ca06
   - id: bzg/concept/hecke-operators
@@ -390,7 +390,7 @@ L-函数是这套对应的度量衡。一个自守 L-函数在收敛域内是 Eu
 
 几何读者熟悉的入口是有限维谱定理的范畴化版本。给一个有限维向量空间 $V$ 与一个自同态 $H$，就等价于给 $\mathbb{C}_t$（即 $\mathbb{A}^1_t$；BZ26 用 $\mathbb{C}_t$ 记 $t$-轴）上的一个代数族，即一个拟凝聚层；这就是代数谱定理给出的范畴等价 $\{V,H\}\leftrightarrow \mathrm{QCoh}(\mathbb{A}^1_t)$〔BZ26 §1.3 p.4〕。再往前走一步：$\mathbb{Z}$ 的表示范畴等价于 $\mathbb{C}^\times_t$ 上的拟凝聚层，这就是 Betti Mellin 变换；在 de Rham 侧是 $\mathbb{C}^\times_z$ 上的 D-模与 $\mathrm{QCoh}(\mathbb{C}_s/\mathbb{Z})$ 的等价〔BZ26 §1.3.2–1.3.3 p.5–6〕。这些玩具模型说明「谱侧」就是「特征值取值的空间」，而 $\hat G$ 在几何侧的登场方式，正是把这个「特征值空间」从 $\mathbb{C}^\times$ 升级为一个局部系统叠。
 
-![BZ26 Figure 1：Mellin 变换的视觉隐喻](assets/bz26-fig1-mellin.jpg)
+![BZ26 Figure 1：Mellin 变换的视觉隐喻](../assets/bz26-fig1-mellin.jpg)
 
 *图 1-1：BZ26 Figure 1——「谱」把单色局部系统送到它们的「颜色」；白色摩天层对应「白光」。这是 Mellin 变换的视觉隐喻，不是证明。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 1；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
@@ -446,15 +446,15 @@ Galois 侧的「Fourier 变换」也随之升级。经典情形下 Fourier 变�
 
 结论先行：$\mathrm{GL}_1$ 是唯一一个「$\mathrm{QCoh}$ 就够、不需要 IndCoh 与幂零支撑」的玩具模型；它的对应就是几何类域论，而且是一条定理。把这条定理写成公式，可以看清几何 Langlands 三个版本之间的差别从何而来。
 
-底数侧先算清楚。对曲线 $X$，$\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)$，并且 $\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，其中 $\mathrm{Jac}(X)$ 是 $2g$ 维复环面，实同构于 $(S^1)^{2g}$〔BZ26 §2.2.1 p.9〕。Abel–Jacobi 映射把 $\mathrm{Jac}(X)$ 与 $\pi_1(X)$ 的交换化连起来；这就是「度」与「单值」之间的桥梁。
+底数侧先算清楚。对曲线 $X$，$\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)$，并且 $\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，其中 $\mathrm{Jac}(X)$ 是复维 $g$ 的阿贝尔簇（作为实拓扑群是 $2g$ 维环面 $(S^1)^{2g}$）〔BZ26 §2.2.1 p.9〕。严格说，作为叠 $\mathrm{Bun}_{\mathbb{G}_m}$ 还带有 $\mathbb{G}_m$ 的自同构；$\mathbb{Z}\times\mathrm{Jac}(X)$ 是其忽略自同构后的粗化/刚性化层面，BZ26 指出在 Jacobian 情形忽略这同一个 $\mathbb{C}^\times$ 是无害的〔BZ26 §2.2.2 p.9–10〕。Abel–Jacobi 映射把 $\mathrm{Jac}(X)$ 与 $\pi_1(X)$ 的交换化连起来；这就是「度」与「单值」之间的桥梁。
 
-几何类域论（Deligne）说：每个秩一局部系统 $\sigma$，在 $\mathrm{Pic}_{X/k}$ 上存在本质上唯一的 Hecke 特征层 $\mathrm{Aut}_\sigma$，且 $\mathrm{Aut}_\sigma$ 本身是局部系统〔CL23 定理 1.1.5 p.7〕。用范畴的话说，$\mathrm{Aut}_\sigma$ 是 $D(\mathrm{Pic})$ 中的对象，满足 Hecke 特征性：对每个点 $x$，把 Hecke 对应的拉回作用在 $\mathrm{Aut}_\sigma$ 上，得到 $\sigma_x\boxtimes \mathrm{Aut}_\sigma$，其中 $\sigma_x$ 是 $\sigma$ 在 $x$ 处的局部单值。这个「特征性 + 相容性」正是 Hecke 特征层的定义模板〔CL23 定义 1.1.3 p.6〕，后面 $1.6$ 会把 $\sigma_x$ 换成整个 $\hat G$-局部系统。
+几何类域论（Deligne）说：每个秩一局部系统 $\sigma$，在 $\mathrm{Pic}_{X/k}$ 上存在本质上唯一的 Hecke 特征层 $\mathrm{Aut}_\sigma$，且 $\mathrm{Aut}_\sigma$ 本身是局部系统〔CL23 定理 1.1.5 p.7〕。用范畴的话说，$\mathrm{Aut}_\sigma$ 是 $D(\mathrm{Pic})$ 中的对象，满足 Hecke 特征性：对每个点 $x$，把 Hecke 对应的拉回作用在 $\mathrm{Aut}_\sigma$ 上，得到 $\sigma_x\boxtimes \mathrm{Aut}_\sigma$，其中 $\sigma_x$ 是 $\sigma$ 在点 $x$ 处的**纤维（求值）**：谱作用把表示 $V$ 送到 $\mathrm{Loc}_{\hat G}$ 上的局部常值族，其在局部系统 $E$ 处的纤维为 $(V)_E|_x$〔BZ26 §3.2 p.15–16 脚注 7；SCH26 定理 2.7 p.16〕。这个「特征性 + 相容性」正是 Hecke 特征层的定义模板〔CL23 定义 1.1.3 p.6〕，后面 $1.6$ 会把 $\sigma_x$ 换成整个 $\hat G$-局部系统。
 
 两个等价形式值得并排记住。其一，$D(\mathrm{Pic})\cong \mathrm{QCoh}(\mathrm{LocSys}_{\mathbb{G}_m})$，这是 $\mathrm{GL}_1$ 的主定理；其二，在这个等价下，$\mathrm{Aut}_\sigma$ 对应到 $\mathrm{LocSys}_{\mathbb{G}_m}$ 上 $\sigma$ 处的摩天层（skyscraper），也就是说「特征层」在谱侧就是「取一个点」〔BZ26 §2.4 p.12〕。Abel–Jacobi 相容性是这条对应最漂亮的部分：$\mathrm{Loc}(\mathrm{Jac}(X))=\mathrm{Rep}(\mathbb{Z}^{2g})$ 与 $\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 的等价把 $\mathrm{Jac}$ 上秩一局部系统送到 $X$ 上对应局部系统处的摩天层〔BZ26 §2.4 p.12〕。
 
 可算片段：取 $X$ 为椭圆曲线（$g=1$）。Betti 侧，$\mathrm{LocSys}_{\mathbb{G}_m}(X)=\mathrm{Hom}(\pi_1(X),\mathbb{C}^\times)\cong (\mathbb{C}^\times)^2$，因为 $\pi_1(X)\cong \mathbb{Z}^2$；de Rham 侧，$\mathrm{LocSys}^{\mathrm{dR}}_{\mathbb{G}_m}(X)$ 是椭圆曲线上的一个 $\mathbb{C}$-丛，即 Serre 讨论过的非仿射曲面〔BZ26 §2.3 p.11〕。两侧拓扑上都是「2 维」，但一侧仿射、一侧非仿射，代数结构不同。Laumon–Rothstein 证明 $D\mathrm{Mod}(\mathrm{Jac}(X))\cong \mathrm{QCoh}(\mathrm{LocSys}^{\mathrm{dR}}_{\mathbb{G}_m}(X))$，它正是 Mukai 对偶阿贝尔簇上导出 Fourier 变换的增强版〔BZ26 §2.4.1 p.12–13〕。这个例子把「Betti 与 de Rham 的几何 Langlands 不是同一个猜想」摆在了明处，也是 §2.3 三版本对照表的动机。
 
-把 $g=1$ 的例子再往前推一步，可以看见「特征值 = 局部单值」是怎么落地的。$\pi_1(X)$ 的两个生成元 $a,b$ 满足 $aba^{-1}b^{-1}=1$，所以 Betti 侧的一个 $\sigma$ 由一对数 $(s,t)\in(\mathbb{C}^\times)^2$ 给出。Abel–Jacobi 把 $\pi_1(\mathrm{Jac}(X))$ 送到 $\pi_1(X)$ 的交换化，于是 $\mathrm{Aut}_\sigma$ 是 $\mathrm{Jac}(X)$ 上的秩一局部系统，其单值由 $(s,t)$ 决定；在 Fourier–Mukai 变换下，它对应到 $\mathrm{QCoh}((\mathbb{C}^\times)^2)$ 中 $(s,t)$ 处的摩天层。此时 Hecke 函子在谱侧化为一维乘法：乘以 $\sigma$ 在 $x$ 处的局部单值。一个范畴等价的整个内容，在这个玩具例子里就是「局部系统 ↔ 摩天层，Hecke 作用 ↔ 乘法」这两行字。
+把 $g=1$ 的例子再往前推一步，可以看见「特征值 = 纤维求值」是怎么落地的。$\pi_1(X)$ 的两个生成元 $a,b$ 满足 $aba^{-1}b^{-1}=1$，所以 Betti 侧的一个 $\sigma$ 由一对数 $(s,t)\in(\mathbb{C}^\times)^2$ 给出。Abel–Jacobi 把 $\pi_1(\mathrm{Jac}(X))$ 送到 $\pi_1(X)$ 的交换化，于是 $\mathrm{Aut}_\sigma$ 是 $\mathrm{Jac}(X)$ 上的秩一局部系统，其单值由 $(s,t)$ 决定；在 Fourier–Mukai 变换下，它对应到 $\mathrm{QCoh}((\mathbb{C}^\times)^2)$ 中 $(s,t)$ 处的摩天层。此时 Hecke 函子在谱侧化为一维乘法：乘以 $\sigma$ 在 $x$ 处的纤维求值。一个范畴等价的整个内容，在这个玩具例子里就是「局部系统 ↔ 摩天层，Hecke 作用 ↔ 乘法」这两行字。
 
 为什么 $\mathrm{GL}_1$ 特殊？因为 $\hat G=\mathbb{G}_m$ 的幂零锥是零截面，$\mathrm{LocSys}_{\mathbb{G}_m}$ 是光滑的，「幂零奇异支撑」条件自动退化为「允许全部拟凝聚层」；更精确的说法是 $\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\mathbb{G}_m})=\mathrm{Ind}\,\mathrm{Perf}=\mathrm{QCoh}$。对一般 $G$，$\mathrm{LocSys}_{\hat G}$ 非光滑，$\mathrm{IndCoh}_{\mathrm{Nilp}}$ 严格大于 $\mathrm{QCoh}$，这才是 §2.4 要处理的核心技术困难。
 
@@ -548,7 +548,7 @@ flowchart TB
 
 这里还有一个措辞要点：主定理的正式表述不是「存在范畴等价」，而是「存在 $D_{\mathrm{qc}}(\mathrm{LocSys}_{\hat G})$-线性的 $(\infty,1)$-范畴等价」〔SCH26 猜想 2.10 p.17–18〕。$D_{\mathrm{qc}}$-线性把两侧的作用范畴固定在等价里：自守侧的 Hecke 作用与谱侧的张量积作用必须一一对应；$(\infty,1)$ 则提醒所有构造只到相干同伦为止。这两个修饰词不是技术装饰，去掉之后陈述会弱到无法用于计算。
 
-最后交代两个函子的名字，避免读文献时混淆：$L_G$ 是 Langlands 函子（自守 → 谱），它的右伴随通常记作 $L_G^R$，在文献中也叫粗 Langlands 函子的导出版本；$\mathrm{CT}$ 与 $\mathrm{Eis}$ 是常数项与 Eisenstein 函子，它们构成第二组伴随 $\mathrm{Eis}\dashv\mathrm{CT}$。主定理的「与 Eisenstein/常数项相容」指的就是这两组伴随在等价下互相对应；写证明地图时把这几组箭头摆清楚，比记住三十个定理编号有用得多〔SCH26 定义 9.2 p.42；定理 10.1 p.47〕。
+最后交代几个函子的名字，避免读文献时混淆：$L_G$ 是 Langlands 函子（自守 → 谱），de Rham 情形其定义域是完整的 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$、靶是 $\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\hat G})$〔GLC I §0.1.2–0.1.4〕。粗 Langlands 函子 $L_G^{\mathrm{coarse}}$ **不是**「$L_G$ 的右伴随」：它一方面由 $\Psi_{\mathrm{Nilp},\{0\}}\circ L_G\simeq L_G^{\mathrm{coarse}}$ 给出（$\Psi$ 是忘记幂零支撑的粗化函子），另一方面是谱作用温度化函子 $L^L_{G,\mathrm{temp}}:\mathrm{QCoh}(\mathrm{LocSys}_{\hat G})\to D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)_{\mathrm{temp}}$ 的右伴随〔GLC I §1.4.5〕。$L_G$ 自己的右伴随是另一个函子 $L_G^R$，在 ambidexterity（GLC IV）里出现；$\mathrm{CT}$ 与 $\mathrm{Eis}$ 是常数项与 Eisenstein 函子，它们构成第二组伴随 $\mathrm{Eis}\dashv\mathrm{CT}$。主定理的「与 Eisenstein/常数项相容」指的就是这两组伴随在等价下互相对应；写证明地图时把这几组箭头摆清楚，比记住三十个定理编号有用得多〔SCH26 定义 9.2 p.42；定理 10.1 p.47〕。
 
 最后要区分「点」与「面」。点层是 Hecke 特征层：对某个 $\hat G$-局部系统 $\sigma$，$F$ 满足 $\mathrm{Hck}_x^V(F)\cong F\boxtimes V_{\sigma_x}$，这是 §1.6 定义的对象。一般层不是特征层，它可以写成特征层的「直积分」；主定理的强度正在于它同时覆盖点层与一般层：谱侧的 $\mathrm{IndCoh}_{\mathrm{Nilp}}$ 里既有对应点层的摩天层，也有对应一般层的「分布」。BZ26 用一句话概括这种关系：$\mathrm{Bun}_G$ 上的层是「$G$ 的表示的 $\mathbb{C}$-类比」——把曲线换成一个点时，$\mathrm{Bun}_G$ 变成带 $G$ 作用的点，层就退化成 $G$ 的线性表示〔BZ26 §2.5 p.14〕。
 
@@ -564,7 +564,7 @@ flowchart TB
 
 $\mathrm{Bun}_G$ 的几何性质决定了陈述的技术形态，值得逐条记住。（a）它不拟紧：按 $\deg$ 有无穷多分支，且存在逐次线丛扩张构成的「尾巴」，类似模曲线的尖点〔BZ26 §2.2.2 p.9–10〕。（b）它不是簇而是叠：每个点带自同构群（自同构群是 $G$ 的中心化子），这使层范畴必须用导出/叠的语言。
 
-![BZ26 Figure 2：Bun_G 的尖点与分层](assets/bz26-fig2-bung-cusps.jpg)
+![BZ26 Figure 2：Bun_G 的尖点与分层](../assets/bz26-fig2-bung-cusps.jpg)
 
 *图 2-1：BZ26 Figure 2——$\mathrm{Bun}_G$ 的「泪滴」主体与逐层尖点：Codim 0 是主分层，Codim 1 出现 Levi 尾巴，Codim 2 继续退化。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 2；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
@@ -580,7 +580,7 @@ $D(\mathrm{Bun}_G)$ 的结构也要交代。它紧生成；紧对象由各分层
 
 具体地说，取 $\Theta$ 为 $X$ 上的 theta 特征，满足 $\Theta^{\otimes 2}\cong \Omega^1_X$；自守侧真正的范畴是按 $\Theta$ 的平方根 gerbe 扭曲的 D-模 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$，而记号 $D(\mathrm{Bun}_G)$ 是它的简写〔GLC I 定理 1.6.2〕。写陈述与归一化时都必须还原这个扭转，否则中心特征会差一个平方根，Whittaker 归一化也会错位。
 
-两个基本例子。$G=\mathrm{GL}_n$ 时 $\mathrm{Bun}_{G}$ 按度数分解为 $\mathbb{Z}$ 个连通分支，每个分支是有限型叠；$G=\mathbb{G}_m$ 时 $\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，是最简单也是唯一可以完整算出的情形（§2.7）。为什么必须用完整的 $\mathrm{Bun}_G$ 而不能只取半稳定部分？因为半稳定商是奇异的，而且不被 Hecke 算子保持；完整的 $\mathrm{Bun}_G$ 虽然不紧，但光滑、有分层，恰好让层论可以工作〔BZ26 §2.2.2 p.9–10〕。
+两个基本例子。$G=\mathrm{GL}_n$ 时 $\mathrm{Bun}_{G}$ 按度数分解为 $\mathbb{Z}$ 个连通分支，每个分支局部有限型但**不**拟紧（存在由逐次扩张形成的无穷「尾巴」，Harder–Narasimhan 分层让丛逃向无穷）〔BZ26 §2.2.2 p.9–10〕；$G=\mathbb{G}_m$ 时 $\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，是最简单也是唯一可以完整算出的情形（§2.7）。为什么必须用完整的 $\mathrm{Bun}_G$ 而不能只取半稳定部分？因为半稳定商是奇异的，而且不被 Hecke 算子保持；完整的 $\mathrm{Bun}_G$ 虽然不紧，但光滑、有分层，恰好让层论可以工作〔BZ26 §2.2.2 p.9–10〕。
 
 「$D(\mathrm{Bun}_G)$ 是自守函数空间的范畴化」这句话有定理支撑：在 étale 设定下，取 Frobenius 迹的自然映射 $\mathrm{tr}(\mathrm{Fr}|D(\mathrm{Bun}_G))\to A_c(\mathrm{Bun}_G(\mathbb{F}_q))$ 是同构，而且定义 $D(\mathrm{Bun}_G)$ 的关键一步正是「只取幂零奇异支撑的层」〔SCH26 定理 2.2 p.12〕。但不要把这句话读反：层范畴比函数空间大得多，取迹只是其中一条退回函数的路，绝大多数层没有经典函数对应〔SCH26 注 2.3 p.13〕。
 
@@ -632,9 +632,9 @@ de Rham 版本是代数几何版本：$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}(X)
 
 为什么 $k\notin \mathrm{Perf}$？$\mathrm{Perf}(Y)$ 的对象是完美复形，而 $k$ 作为 $k[\varepsilon]$-模需要无穷长的自由分解（$\varepsilon$ 的度数 $-1$ 使相关 Ext 群无限维），所以它相干但不完美；$\mathrm{Coh}_0\simeq \mathrm{Perf}$ 说的正是「奇异支撑落在零截面时，相干与完美重合」〔CL23 第 10 章 p.53–55〕。$\mathrm{IndCoh}(Y)$ 是 $\mathrm{Coh}(Y)$ 的 Ind-完备化，它与 $\mathrm{QCoh}(Y)$ 的差别正好来自这些非完美相干层。
 
-「奇异支撑」是什么，需要给一个可操作的图像。对 $Y$ 上的相干层 $F$，奇异支撑 $\mathrm{SS}(F)\subset T^*Y$ 是微局部意义下「$F$ 在余切方向上的传播方向」的集合；它总是锥，且包含零截面。它和微分方程的特征簇是同一件事：D-模的特征簇、层论中的奇异支撑、以及 Hitchin 纤维化里的整体幂零锥，是同一现象的三种语言〔BZ26 §4.2 p.19–20〕。谱侧要用的锥 $\mathrm{Nilp}\subset T^*\mathrm{LocSys}_{\hat G}$ 是「整体幂零锥」：把 Hitchin 纤维化写在 $\mathrm{LocSys}_{\hat G}$ 上，取 Hitchin 映射的零纤维；它的一个分量就是 $\mathrm{Bun}_{\hat G}$ 的零截面，而整个 $\mathrm{LocSys}_{\hat G}$ 在 Hitchin 底上退化到它〔BZ26 §4.1 p.18–19〕。
+「奇异支撑」是什么，需要给一个可操作的图像。对 $Y$ 上的相干层 $F$，奇异支撑 $\mathrm{SS}(F)\subset T^*Y$ 是微局部意义下「$F$ 在余切方向上的传播方向」的集合；它总是锥，且包含零截面。它和微分方程的特征簇是同一件事：D-模的特征簇、层论中的奇异支撑、以及 Hitchin 纤维化里的整体幂零锥，是同一现象的三种语言〔BZ26 §4.2 p.19–20〕。谱侧要用的锥 $\mathrm{Nilp}\subset T^*\mathrm{LocSys}_{\hat G}$ 是「整体幂零锥」，它的自然栖息地其实是 Higgs 侧：Hitchin 纤维化定义在 $\mathrm{Higgs}_{\hat G}=T^*\mathrm{Bun}_{\hat G}$ 上，$\mathrm{Nilp}=\mathrm{Hitch}^{-1}(0)$ 是其中的整体幂零锥（零截面 $\mathrm{Bun}_{\hat G}$ 是它的一个不可约分量）；$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}$ 通过 $\mathbb{C}^\times$-退化极限落入 $\mathrm{Higgs}_{\hat G}$，锥沿此退化被搬到 $T^*\mathrm{LocSys}_{\hat G}$〔BZ26 §4.1 p.18–19〕。
 
-![BZ26 Figure 3：Hitchin 纤维化](assets/bz26-fig3-hitchin-fibration.jpg)
+![BZ26 Figure 3：Hitchin 纤维化](../assets/bz26-fig3-hitchin-fibration.jpg)
 
 *图 2-2：BZ26 Figure 3——$\mathrm{Bun}_G$（左上）、余切纤维、Hitchin 纤维的环状体、零纤维中的整体幂零锥 $\mathrm{Nilp}$（左下），以及底部薄片标出的 Whittaker 层微支撑。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 3；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
@@ -716,7 +716,7 @@ GLC I 的贡献正是把「自守到谱」的函子造出来并证明归一化�
 
 **（1）半密度扭转不是装饰。** 常见误读：主定理就是 $D(\mathrm{Bun}_G)\simeq \mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\hat G})$，两侧都是「普通」层范畴，半密度扭转可以忽略。正确读法：自守侧的自然对象是按平方根 gerbe 扭曲的 D-模 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$，这个扭转把 $\hat G$ 的中心特征与自守侧的中心特征对齐；省略它会让陈述在中心元作用下差一个特征，归一化也随之不成立。陈述里的「$D(\mathrm{Bun}_G)$」是简写，完整写法必须带上扭转〔GLC I 定理 1.6.2；SCH26 注 3.1 p.20〕。
 
-**（2）两套「不可约」约定不同。** 常见误读：「不可约 $\hat G$-局部系统」就是「不可约表示」，所以逐点对应只处理不可约对象。正确读法：谱侧的「不可约」是局部系统作为代数叠对象的不可约性，而自守侧的「不可约」是不可约自守表示/单层；两套约定在尖点处才吻合。更关键的是，主定理覆盖所有对象，不只是不可约对象：可约局部系统对应的是谱侧的非摩天层，它们的纤维维数大于一。把主定理读成「不可约 ↔ 不可约」会丢掉 Eisenstein 现象〔CL23 猜想 1.3.1 p.8；SCH26 注 12.1 p.53〕。
+**（2）两套「不可约」约定不同。** 常见误读：「不可约 $\hat G$-局部系统」就是「不可约表示」，所以逐点对应只处理不可约对象。正确读法：谱侧的「不可约」是局部系统作为代数叠对象的不可约性，而自守侧的「不可约」是不可约自守表示/单层；两套约定在尖点处才吻合。更关键的是，主定理覆盖所有对象，不只是不可约对象：可约局部系统仍是 $\mathrm{LocSys}_{\hat G}$ 中的一个参数点，对应的 Hecke 特征层在谱侧是更一般的对象，不必是摩天层；可约性与「尖点/非尖点」的关系需要更细的局部–整体分析，本页不展开。把主定理读成「不可约 ↔ 不可约」会丢掉 Eisenstein 现象〔CL23 猜想 1.3.1 p.8；SCH26 注 12.1 p.53〕。
 
 **（3）$\mathrm{LocSys}'$ 不是临时补丁。** 常见误读：定理 2.12 里的 $\mathrm{LocSys}'$ 只是为了表述方便，真定理当然是 $\mathrm{LocSys}'=\mathrm{LocSys}$。正确读法：$\mathrm{LocSys}'$ 是证明中真实出现的开闭子叠，其补集来自混合特征 étale 奇异支撑理论的缺陷；人们确实预期相等，但目前只对 $\mathrm{SL}_n$ 证明。引用正特征定理时必须写 $\mathrm{LocSys}'$，不能悄悄换成 $\mathrm{LocSys}$〔SCH26 定理 2.12 p.18；§2 p.18〕。
 
@@ -740,13 +740,13 @@ GLC I 的贡献正是把「自守到谱」的函子造出来并证明归一化�
 
 ### 2.7 最小可计算例子：G_m 与尖点
 
-结论先行：$G=\mathbb{G}_m$ 是唯一能把主定理两侧都写出来的情形；此时 $\hat G=\mathbb{G}_m$，幂零锥退化为零截面，$\mathrm{IndCoh}_{\mathrm{Nilp}}=\mathrm{QCoh}$，主定理退化为经典的 Fourier–Mukai 等价。把它算一遍，可以看到「谱参数 = 局部单值」这句话的精确含义。
+结论先行：$G=\mathbb{G}_m$ 是唯一能把主定理两侧都写出来的情形；此时 $\hat G=\mathbb{G}_m$，幂零锥退化为零截面，$\mathrm{IndCoh}_{\mathrm{Nilp}}=\mathrm{QCoh}$，主定理退化为经典的 Fourier–Mukai 等价。把它算一遍，可以看到「谱参数 = 点 $x$ 处的纤维求值」这句话的精确含义。
 
 底数侧：$\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，$\mathrm{Jac}(X)$ 是 $g$ 维阿贝尔簇〔BZ26 §2.2.1 p.9〕。谱侧（Betti）：$\mathrm{LocSys}_{\mathbb{G}_m}(X)=\mathrm{Hom}(\pi_1(X),\mathbb{C}^\times)\cong (\mathbb{C}^\times)^{2g}$；de Rham 侧则是 $\mathrm{Jac}(X)$ 上的一个 $\mathbb{C}^{g}$-丛（纤维是 $H^{0}(X,\Omega^{1}_{X})$）；$g=1$ 时它就是 BZ26 所说的 Serre 复曲面（$\mathbb{C}$-丛 over 椭圆曲线，复维 $2$）〔BZ26 §2.3 p.11；SCH26 注 6.1 p.34–35〕。
 
 先做维度检查。左侧 $D\mathrm{Mod}(\mathrm{Pic}(X))$ 的「参数数目」是 $2g$：$g$ 个来自 $\mathrm{Jac}(X)$ 的模，$g$ 个来自平坦联络的模（D-模的特征簇方向）。右侧 $\mathrm{LocSys}_{\mathbb{G}_m}$ 的维数是 $2g$（Betti 版本是 $2g$ 维环面）。两边维数吻合，这是 Fourier–Mukai 等价存在的第一层理由；Laumon–Rothstein 把它变成了定理：$D\mathrm{Mod}(\mathrm{Jac}(X))\cong \mathrm{QCoh}(\mathrm{LocSys}^{\mathrm{dR}}_{\mathbb{G}_m}(X))$，即 Mukai 对偶阿贝尔簇上导出 Fourier 变换的增强版〔BZ26 §2.4.1 p.12–13〕。
 
-再做特征层计算。对每个 $\sigma\in \mathrm{Hom}(\pi_1(X),\mathbb{C}^\times)$，几何类域论给出 $\mathrm{Pic}(X)$ 上的秩一局部系统 $\mathrm{Aut}_\sigma$，其单值由 Abel–Jacobi 映射 $\pi_1(\mathrm{Jac}(X))\to \pi_1(X)^{\mathrm{ab}}$ 与 $\sigma$ 复合得到〔CL23 定理 1.1.5 p.7；BZ26 §2.4 p.12〕。Hecke 特征性在这里就是：对每个 $x$，Hecke 函子作用在 $\mathrm{Aut}_\sigma$ 上等于乘以 $\sigma$ 在 $x$ 处的单值。在 Fourier–Mukai 变换下，$\mathrm{Aut}_\sigma$ 对应到 $\mathrm{LocSys}_{\mathbb{G}_m}$ 上 $\sigma$ 处的摩天层；于是「Hecke 对角化」在谱侧就是「摩天层是 $\mathrm{QCoh}$ 的秩一对象」。这就是 §1.5 那个玩具例子的范畴版本，也是主定理在 $g=1$ 时的全部内容。
+再做特征层计算。对每个 $\sigma\in \mathrm{Hom}(\pi_1(X),\mathbb{C}^\times)$，几何类域论给出 $\mathrm{Pic}(X)$ 上的秩一局部系统 $\mathrm{Aut}_\sigma$，其单值由 Abel–Jacobi 映射 $\pi_1(\mathrm{Jac}(X))\to \pi_1(X)^{\mathrm{ab}}$ 与 $\sigma$ 复合得到〔CL23 定理 1.1.5 p.7；BZ26 §2.4 p.12〕。Hecke 特征性在这里就是：对每个 $x$，Hecke 函子作用在 $\mathrm{Aut}_\sigma$ 上等于乘以 $\sigma$ 在 $x$ 处的纤维求值。在 Fourier–Mukai 变换下，$\mathrm{Aut}_\sigma$ 对应到 $\mathrm{LocSys}_{\mathbb{G}_m}$ 上 $\sigma$ 处的摩天层；于是「Hecke 对角化」在谱侧就是「摩天层是 $\mathrm{QCoh}$ 的秩一对象」。这就是 §1.5 那个玩具例子的范畴版本，也是主定理在 $g=1$ 时的全部内容。
 
 为什么 $\mathrm{GL}_1$ 情形 $\mathrm{IndCoh}_{\mathrm{Nilp}}=\mathrm{QCoh}$？因为 $\hat G=\mathbb{G}_m$ 的幂零锥只有零元：$\hat{\mathfrak g}=\mathbb{C}$ 上唯一的幂零元是 $0$，所以整体幂零锥是零截面；奇异支撑限制在零截面等价于「局部自由」，其 Ind-完备化就是 $\mathrm{QCoh}$（$\mathrm{Ind}\,\mathrm{Perf}=\mathrm{QCoh}$）〔CL23 第 10 章 p.53–55〕。对一般 $G$，$\mathrm{Nilp}$ 有正维数，$\mathrm{IndCoh}_{\mathrm{Nilp}}$ 才严格大于 $\mathrm{QCoh}$。
 
@@ -758,7 +758,7 @@ GLC I 的贡献正是把「自守到谱」的函子造出来并证明归一化�
 
 最后把 $g=1$ 的数值摆出来：$X$ 为椭圆曲线时，$\mathrm{Jac}(X)\cong X$，$\pi_1(X)=\mathbb{Z}^2$，$\mathrm{LocSys}_{\mathbb{G}_m}(X)=(\mathbb{C}^\times)^2$，$\mathrm{Aut}_\sigma$ 的「特征值」是一对 $(s,t)\in(\mathbb{C}^\times)^2$。三组数——$\mathrm{Pic}$ 的度数、$X$ 上的两个单值、$\mathrm{Jac}$ 的两个周期——在 Abel–Jacobi 与 Fourier–Mukai 下互相转换。
 
-再往下一步：$\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 是 $\mathbb{Z}^{2g}$-分次的向量空间范畴，Fourier–Mukai 把度数方向的平移变成与一个坐标的特征相乘，把联络方向的平移变成与另一个坐标的特征相乘；于是「Hecke 对角化」在谱侧就是「分次结构」。$g=1$ 时两个坐标 $(s,t)$ 分别是绕 $X$ 两个基本圈的单值，$\mathrm{Aut}_{(s,t)}$ 在度数为 $d$ 的分支上的单值通过 Abel–Jacobi 映射由 $(s,t)$ 与 $d$ 决定〔CL23 定理 1.1.5 p.7〕。这是能完全手算的对应，也是检验归一化是否正确的最快方式。
+再往下一步：$\mathrm{Rep}(\mathbb{Z}^{2g})$（即 $\mathbb{Z}^{2g}$-分次的向量空间范畴）经 Fourier–Mukai 与 $\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 等价，Fourier–Mukai 把度数方向的平移变成与一个坐标的特征相乘，把联络方向的平移变成与另一个坐标的特征相乘；于是「Hecke 对角化」在谱侧就是「分次结构」。$g=1$ 时两个坐标 $(s,t)$ 分别是绕 $X$ 两个基本圈的单值，$\mathrm{Aut}_{(s,t)}$ 在度数为 $d$ 的分支上的单值通过 Abel–Jacobi 映射由 $(s,t)$ 与 $d$ 决定〔CL23 定理 1.1.5 p.7〕。这是能完全手算的对应，也是检验归一化是否正确的最快方式。
 
 Fourier–Mukai 核在这里可以具体写：$\mathrm{Pic}(X)\times\mathrm{LocSys}_{\mathbb{G}_m}(X)$ 上的核是「普遍局部系统」——在点 $(\mathcal{L},\sigma)$ 处的纤维是 $\sigma$ 沿 $\mathcal{L}$ 的平移。$g=1$ 时这个核就是椭圆曲线上的 Poincaré 线丛配上平坦联络；于是 $D\mathrm{Mod}(X)\to\mathrm{QCoh}((\mathbb{C}^\times)^2)$ 的积分变换就是「沿 $(\mathbb{C}^\times)^2$ 做 Fourier 变换」。这也是为什么 §2.4 的「谱作用 = 张量积」在最简单情形可以完全手算：核的几何就是平移。这是整篇综述里唯一一个不需要任何导出代数几何就能完全写出的例子，也是检验任何陈述是否正确的最快试金石。
 
@@ -791,7 +791,7 @@ flowchart LR
         L --- I
     end
     D -- "L_G" --> I
-    I -- "L_G^R（粗函子）" --> D
+    I -- "L_G^R（右伴随）" --> D
     DN -. "幂零支撑" .- I
     Q -. "光滑时相等" .- I
 ```
@@ -851,7 +851,7 @@ flowchart LR
 
 **第 3 步 · 自守侧范畴化（§2，p.11–19）**。定理 2.2 说明层范畴确实是函数空间的范畴化：$\mathrm{tr}(\mathrm{Fr}\mid D(\mathrm{Bun}_G))\cong\mathcal{A}_c(\mathrm{Bun}_G(\mathbb{F}_q))$〔SCH26 定理 2.2 p.12〕。注意它的关键前提——$D(\mathrm{Bun}_G)$ 必须取带幂零奇异支撑的层，这是 Laumon 1987 第 6 节的洞见〔SCH26 §2 p.12〕，也是第 4 步的伏笔。同一步给出谱作用的存在：$D_{\mathrm{qc}}(\mathrm{LocSys}_{\hat G})$ 作用在 $D(\mathrm{Bun}_G)$ 上并细化 Hecke 作用〔SCH26 定理 2.7 p.16〕。注 2.8 点明其含义：自守形式空间从 $\mathbb{T}$-模提升为 $\mathrm{LocSys}_{\hat G}$ 上的模，这就已经是「自守 $\to$ Galois」方向〔SCH26 注 2.8 p.16〕。这一步的分量在注 2.3 里有一句提纲挈领的话：几何 Langlands 用范畴做代数，最终证出的是 Arthur–Ramanujan 这类具体数论陈述〔SCH26 注 2.3 p.13〕；Raskin 2025 已宣布与 Gaitsgory、V. Lafforgue 合作的推论，即函数域情形的 Arthur–Ramanujan〔SCH26 §1 p.9〕。换句话说，第 3 步不是「准备」，而是把「函数空间的范畴化」单独证掉。
 
-**第 4 步 · 选对子范畴（§3，p.19–23）**。全 $D(\mathrm{Bun}_G)$ 太大，几何 Langlands 对全范畴并不成立〔SCH26 §3 p.21〕。定理 3.4 给出子范畴的三重刻画：幂零奇异支撑 $\iff$ Hecke-lisse $\iff$ 属于 $\mathrm{Ind}\,D(\mathrm{Bun}_G)^{\mathrm{prim}}$，并把这个全子范畴记作 $D_{\mathrm{Nilp}}(\mathrm{Bun}_G)$〔SCH26 定理 3.4 p.21〕。证明路线不对称：(2)$\Rightarrow$(1) 是 AGKRRV 2020b 的定理 14.4.4，(2)$\Rightarrow$(3) 要等第 6 步的投影子〔据 SCH26 定理 3.4 p.21 转述〕。同一步的注 3.1–3.3 交代六函子形式化的两套约定：作者自承对 $(-^!, -_*)$ 那一套「只有表面理解」，本报告改用 $(-^*, -_!)$ 以便与 D-模六函子相容，但这个选择对 GLC 等价不重要〔SCH26 注 3.1–3.3 p.20–21〕。值得单独记下的是三种刻画各自服务于谁：几何学家用 (1)，因为奇异支撑是 Hitchin 系统的语言；表示论学家用 (2)，因为它把问题化成 Hecke 算子在 $X$ 方向的局部常值性；形式化学家用 (3)，因为 prim 是六函子里不需要额外几何输入的那个定义。三种语言能互相翻译，才是这一步被称为「选对子范畴」而不是「定义一个子范畴」的原因。
+**第 4 步 · 选对子范畴（§3，p.19–23）**。先说要选什么：de Rham 情形自守侧取的是**完整**的 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$——SCH26 明说这里「不取 (ind-)holonomic 子范畴」〔SCH26 §3 p.23〕；需要取子范畴的是 Betti/étale 情形，那里正确的自守范畴是 $D_{\mathrm{Nilp}}(\mathrm{Bun}_G)\subset D(\mathrm{Bun}_G)$〔SCH26 §2 p.17；§3 p.22〕。定理 3.4 给出子范畴的三重刻画：幂零奇异支撑 $\iff$ Hecke-lisse $\iff$ 属于 $\mathrm{Ind}\,D(\mathrm{Bun}_G)^{\mathrm{prim}}$，并把这个全子范畴记作 $D_{\mathrm{Nilp}}(\mathrm{Bun}_G)$〔SCH26 定理 3.4 p.21〕。证明路线不对称：(2)$\Rightarrow$(1) 是 AGKRRV 2020b 的定理 14.4.4，(2)$\Rightarrow$(3) 要等第 6 步的投影子〔据 SCH26 定理 3.4 p.21 转述〕。同一步的注 3.1–3.3 交代六函子形式化的两套约定：作者自承对 $(-^!, -_*)$ 那一套「只有表面理解」，本报告改用 $(-^*, -_!)$ 以便与 D-模六函子相容，但这个选择对 GLC 等价不重要〔SCH26 注 3.1–3.3 p.20–21〕。值得单独记下的是三种刻画各自服务于谁：几何学家用 (1)，因为奇异支撑是 Hitchin 系统的语言；表示论学家用 (2)，因为它把问题化成 Hecke 算子在 $X$ 方向的局部常值性；形式化学家用 (3)，因为 prim 是六函子里不需要额外几何输入的那个定义。三种语言能互相翻译，才是这一步被称为「选对子范畴」而不是「定义一个子范畴」的原因。
 
 **第 5 步 · 谱作用的三种强度（§4–§5，p.23–33）**。Betti 情形：给出 $D_{\mathrm{qc}}(\mathrm{LocSys}_{\hat G}^{\mathrm{Betti}})$ 作用，等价于给出关于 $I$ 函子式的幺半正合函子 $\mathrm{Rep}(\hat G^I)\to\mathrm{End}(\mathcal{C})^{B\pi_1^I}$〔SCH26 定理 5.1 p.26〕，而 $D_{\mathrm{Nilp}}$ 上的作用由此得到〔SCH26 推论 5.3 p.28〕。de Rham 情形难得多的：定理 5.9 说 $D(\mathrm{Bun}_G)$ 作为 $\mathrm{LocSys}^{\mathrm{dR,Gest}}_{\hat G}$ 上的范畴层支撑在子空间 $\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}\hookrightarrow\mathrm{LocSys}^{\mathrm{dR,Gest}}_{\hat G}$ 上，等价地，$D_{\mathrm{qc}}(*/\hat G)_{\mathrm{Ran}}$ 的作用经过 Verdier 商分解〔SCH26 定理 5.9 p.32〕。这一步是分水岭：Betti 与 étale 的谱作用「本质上是形式废话」，de Rham 的谱作用用到了 Kac–Moody 局部化，因而是非平凡定理〔SCH26 注 2.9 p.17〕。三种强度还各有一句技术注脚：命题 5.8 说 $D_{\mathrm{qc}}(*/\hat G)_{\mathrm{Ran}}$ 满足 1-affine 性，这是把谱作用写成范畴层的前提〔SCH26 命题 5.8 p.31〕；注 5.10 解释 de Rham 情形为什么不能指望更强的结论——取 lisse 对象的函子不与基变换交换，所以「沿 $X^I$ 局部常值」这种精确刻画在 de Rham 没有对应物；注 5.11 则承认，至今不知道如何用生成元与关系把 $\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}$ 从 $\mathrm{LocSys}^{\mathrm{dR,Gest}}_{\hat G}$ 里切出来〔SCH26 注 5.10–5.11 p.32–33〕。
 
@@ -910,9 +910,9 @@ flowchart TD
 
 ### 3.4 $D_{\mathrm{Nilp}}$ 与 ambidexterity
 
-结论先行：主定理只在 $D_{\mathrm{Nilp}}(\mathrm{Bun}_G)$ 上成立，而这个子范畴有三种等价刻画；六函子形式化与 ambidexterity 的作用，是让这三种刻画可以互相翻译——把「几何条件」（奇异支撑）换成可计算的「Hecke 条件」（沿曲线局部常值）。
+结论先行：主定理在 de Rham 情形定义在完整的 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$ 上；在 Betti/étale 情形，正确的自守范畴取 $D_{\mathrm{Nilp}}(\mathrm{Bun}_G)$，这个子范畴有三种等价刻画；六函子形式化与 ambidexterity 的作用，是让这三种刻画可以互相翻译——把「几何条件」（奇异支撑）换成可计算的「Hecke 条件」（沿曲线局部常值）。
 
-为什么全范畴不行，可以给一个直观理由（严格地说，这不构成证明）：Eisenstein 级数给出连续谱，若允许全 $D(\mathrm{Bun}_G)$，谱侧就必须承载连续族的「广义函数」，而 $\mathrm{QCoh}$ 只承载多项式型对象，两边不可能等价。定理 3.4 把该留的部分精确地切出来：$A\in D(\mathrm{Bun}_G)$ 满足以下三条之一（在 $p$ 对 $G$ 充分大且非挠时三者等价）——(1) 幂零奇异支撑，即奇异支撑落在 $T^*\mathrm{Bun}_G=\mathrm{Higgs}_G$ 的幂零锥（Hitchin 零纤维）里；(2) Hecke-lisse，即对所有 $V\in\mathrm{Rep}(\hat G)$，$T_V(A)\in D(\mathrm{Bun}_G\times X)$ 沿 $X$ 局部常值；(3) $A\in\mathrm{Ind}\,D(\mathrm{Bun}_G)^{\mathrm{prim}}$〔SCH26 定理 3.4 p.21〕。
+为什么 Betti/étale 情形缩小范畴不会漏掉对象，可以给一个直观理由（严格地说，这不构成证明）：Eisenstein 级数给出连续谱，若允许全 $D(\mathrm{Bun}_G)$，谱侧就必须承载连续族的「广义函数」，而 $\mathrm{QCoh}$ 只承载多项式型对象，两边不可能等价。定理 3.4 把该留的部分精确地切出来：$A\in D(\mathrm{Bun}_G)$ 满足以下三条之一（在 $p$ 对 $G$ 充分大且非挠时三者等价）——(1) 幂零奇异支撑，即奇异支撑落在 $T^*\mathrm{Bun}_G=\mathrm{Higgs}_G$ 的幂零锥（Hitchin 零纤维）里；(2) Hecke-lisse，即对所有 $V\in\mathrm{Rep}(\hat G)$，$T_V(A)\in D(\mathrm{Bun}_G\times X)$ 沿 $X$ 局部常值；(3) $A\in\mathrm{Ind}\,D(\mathrm{Bun}_G)^{\mathrm{prim}}$〔SCH26 定理 3.4 p.21〕。
 
 三条各有用处。条件 (1) 是几何的，连接 Hitchin 系统与微局部理论；条件 (2) 是可算的，它只说 Hecke 作用没有在 $X$ 方向产生非平凡变化；条件 (3) 是形式的，prim 指在 $*$-拉回下稳定的对象，属于六函子形式化的语言。证明路线也不对称：(1)$\Rightarrow$(2) 用奇异支撑对光滑拉回与固有前推的良好性（Nadler–Yun 2019 的定理 5.2.1、6.1.1）；(3)$\Rightarrow$(2) 先用 Heyer–Mann 2024 的引理 4.4.18(ii) 把 prim 对象归约到紧对象，再用「固有 $X$ 上 prim $\iff$ 可对偶」（推论 4.5.18）把 $p_!(B\otimes T_V(A))$ 压成局部系统；(2)$\Rightarrow$(1) 则是 AGKRRV 2020b 的定理 14.4.4；(2)$\Rightarrow$(3) 要等第 6 步的投影子〔据 SCH26 定理 3.4 p.21 转述〕。
 
@@ -920,7 +920,7 @@ flowchart TD
 
 六函子形式化的角色常被误解。注 3.1–3.3 交代的是「用哪套约定」：作者选择 $(-^*, -_!)$ 而不是 AGKRRV 2020b 的 $(-^!, -_*)$，理由是前者与 D-模六函子相容；两套在紧对象层只差 Verdier 对偶，而 $\mathrm{Bun}_G$ 光滑，所以 $D(\mathrm{Bun}_G)$ 与选择无关〔SCH26 注 3.1–3.3 p.20–21〕。作者甚至自承对另一套「只有表面理解」——这句话值得记住：§3 读起来抽象，是因为形式化被当成黑箱用，真正要的是那三条刻画。
 
-ambidexterity 一词在这里第一次出现，但它的用处在 §12。字面意思是「左右伴随同时存在且相同」；在 §3 它已经是条件 (3) 的技术基础（prim 的稳定性），在 §12 它是尖点收口的枢纽：尖点函子的左伴随与右伴随同构，才能把单子的平凡性化成可算的自对偶问题〔SCH26 §12 p.52；CL23 定理 16.8.1 p.81〕。最后给一个反例说明 (2)$\ne$(3)：Betti 情形下 $D_{\mathrm{Nilp}}$ 仍刻画 Hecke-lisse 层，却不蕴含 prim；玩具模型是 $S^1$ 上的 $D(*/\mathbb{Z})\subset D(S^1)$——$\mathbb{G}_m$ 的结构层是紧对象，但它的茎是无穷维的，不是 prim〔据 SCH26 §3 p.21 转述〕。为什么 Betti 与 étale 有这样的差别？至少可以指出一条线索（以下是一种直观解释）：Betti 情形整个 $D(\mathrm{Bun}_G)$ 本身就是 $D_{\mathrm{Nilp}}(\mathrm{Bun}_G)$〔SCH26 注 2.9 p.17〕，于是 Hecke-lisse 条件对全范畴成立、不再有筛选作用；而 prim 是更强的有限性条件——$S^1$ 的例子说明，一个对象可以在每点都有无穷维茎却不违反 Hecke-lisse。étale 与 de Rham 情形多了 Frobenius 或 D-模结构，局部系统与茎的对应更紧，两条件才重新对上；定理 3.4 要求 $p$ 充分大且非挠，正是为了让 étale 的六函子形式化与 $\mathrm{Ind}\,D^{\mathrm{prim}}$ 的刻画能兼容。
+ambidexterity 一词在这里第一次出现，但它的用处在 §12。字面意思是「左右伴随同时存在且相同」；在 §3 它已经是条件 (3) 的技术基础（prim 的稳定性），在 §12 它是尖点收口的枢纽：尖点函子的左伴随与右伴随同构，才能把单子的平凡性化成可算的自对偶问题〔SCH26 §12 p.52；CL23 定理 16.8.1 p.81〕。最后给一个反例说明 (2)$\ne$(3)：Betti 情形下 $D_{\mathrm{Nilp}}$ 仍刻画 Hecke-lisse 层，却不蕴含 prim；玩具模型是 $S^1$ 上的 $D(*/\mathbb{Z})\subset D(S^1)$——$\mathbb{G}_m$ 的结构层是紧对象，但它的茎是无穷维的，不是 prim〔据 SCH26 §3 p.21 转述〕。为什么 Betti 与 étale 有这样的差别？至少可以指出一条线索（以下是一种直观解释）：Betti 情形下 BZN 隔离出的正确范畴正是 $D_{\mathrm{Nilp}}(\mathrm{Bun}_G)$，它是 $D(\mathrm{Bun}_G)$ 的真全子范畴〔SCH26 §2 p.17；§3 p.22〕；在该子范畴上幂零奇异支撑与 Hecke-lisse 等价，故 Hecke-lisse 不再额外筛选，而 prim 是更强的有限性条件——$S^1$ 的例子说明，一个对象可以在每点都有无穷维茎却不违反 Hecke-lisse。étale 与 de Rham 情形多了 Frobenius 或 D-模结构，局部系统与茎的对应更紧，两条件才重新对上；定理 3.4 要求 $p$ 充分大且非挠，正是为了让 étale 的六函子形式化与 $\mathrm{Ind}\,D^{\mathrm{prim}}$ 的刻画能兼容。
 
 ### 3.5 Beilinson 谱投影子与 Frobenius 迹
 
@@ -1112,7 +1112,7 @@ $$\hat\tau=-\frac{1}{n_g\tau}$$
 
 这里有一个概念上的转折，值得单独说明，因为它是 KW06 全部工作的起点。GNO 与 Montonen–Olive 谈论的是**态**：给定一个规范理论，它的粒子谱里同时有电荷与磁荷，对偶把两者互换。KW06 的新意在于把 GNO 对偶重新解释为关于**算子**的陈述：Wilson 线算子按 $G$ 的表示分类，'t Hooft 线算子按 Ĝ 的表示分类，$S$-对偶把这两族算子互换，而算子作用在二维的膜上——于是「对偶」从「两个理论的粒子谱相同」变成「两个理论作用于同一批膜的方式相同」。同一个 GNO 对偶，在数学上就是 Langlands 对偶群，在物理上就是 $S$-对偶，在二维就是镜像对称；三句话说的是同一个群论事实〔KW06 §1, p.2–5；§6, p.78–102〕。
 
-一个可手算的核验能让「强–弱对偶」变得具体。取 $G=SU(2)$、$\theta=0$，则 $\tau=4\pi i/g^{2}$，$S$ 作用给 $\hat\tau=-1/\tau=i g^{2}/(4\pi)$；把它写成 $4\pi i/\hat g^{2}$ 即得 $\hat g=4\pi/g$。于是 $g^{2}=4\pi$ 是自对偶点：$W$ 玻色子的质量 $m_W=gv$ 与磁单极子的质量 $m_{\text{mon}}=(4\pi/g)v$ 在此相等，都等于 $\sqrt{4\pi}\,v$〔KW06 §2, p.6–15〕。Montonen–Olive 猜想说的就是这件事：在自对偶点上，「基本」粒子与「拓扑」粒子无法区分，因此 $G$ 与 Ĝ 的理论应当是同一个理论。
+一个可手算的核验能让「强–弱对偶」变得具体。取 $G=SU(2)$、$\theta=0$，则 $\tau=4\pi i/g^{2}$，$S$ 作用给 $\hat\tau=-1/\tau=i g^{2}/(4\pi)$；把它写成 $4\pi i/\hat g^{2}$ 即得 $\hat g=4\pi/g$。于是 $g^{2}=4\pi$ 是自偶点：$W$ 玻色子的质量 $m_W=gv$ 与磁单极子的质量 $m_{\text{mon}}=(4\pi/g)v$ 在此相等，都等于 $\sqrt{4\pi}\,v$〔KW06 §2, p.6–15〕。（这里 $SU(2)$ 的 Langlands 对偶群是 $SO(3)=PSU(2)$，所以 $G$ 与 $\hat G$ 在 Lie 代数层面相同、整体形式不同〔KW06 §1, p.2–5；§2, p.6–15〕。）Montonen–Olive 猜想说的就是这件事：在自对偶点上，「基本」粒子与「拓扑」粒子无法区分，因此 $G$ 与 Ĝ 的理论应当是同一个理论。
 
 把这一节的物理量翻译成数学量，得到第一张小表（§4.6 会给出完整的四列大表）：
 
@@ -1318,7 +1318,7 @@ c.c. 膜的定义是几何的：它支在整个 $\mathcal{M}_H$ 上，其 Chan-P
 
 F09 还把这个两步翻译画成一个三角 (5.3)：上边是镜像对称 (5.2)，下边是范畴 Langlands (3.1)，竖边是 $A$-膜到 $D$-模的翻译 (5.4)。三角的价值不在新增一条定理，而在把「物理对偶」与「几何对应」的分工摆清楚：镜像负责把 $B$-膜搬到 $A$-膜，$B_{cc}$ 负责把 $A$-膜搬到 $D$-模，复合才是几何 Langlands。F09 明确说竖边「has not yet been made mathematically rigorous」；所以这个三角是路线图，不是证明〔F09 §5.3, p.18–19〕。
 
-![F09 的三角 (5.3)：B-膜、A-膜与 D-模](assets/f09-triangle.svg)
+![F09 的三角 (5.3)：B-膜、A-膜与 D-模](../assets/f09-triangle.svg)
 
 *图 4-1：F09 的三角 (5.3)，据 p.18–19 重画；三条边分别是 (5.2)、(5.4)、(3.1)。*
 
@@ -1345,7 +1345,7 @@ F09 还把这个两步翻译画成一个三角 (5.3)：上边是镜像对称 (5.
 
 还有一块物理侧完全没有覆盖、但数学已经处理得很深的内容：**内窥（endoscopy）**。在 F09 的叙述里，最温和的一类奇点来自「带有限自同构群的平坦 Ĝ-丛」——在经典 Langlands 里正是内窥对象，用于稳定迹公式。最简单的例子是 $\hat G=PGL_2$ 里的 $O_2=\mathbb{Z}_2\ltimes\mathbb{C}^{\times}$：把平坦 $PGL_2$-丛约化到 $O_2$ 后，自同构群是 $\mathbb{Z}_2$，对应的点是 $\mathrm{LocSys}_{\hat G}$ 的 $\mathbb{Z}_2$-orbifold 点；该点处的 $B$-膜范畴是 $\mathrm{Rep}(\mathbb{Z}_2)$，有两个不可约对象 $B_\pm$。在 $A$-模型一侧，对偶的 Hitchin 纤维分裂成两个不可约分支 $F_1,F_2$，各带一个「分数」$A$-膜；两个分支无法区分——这个表面矛盾由等价函子里一个非平凡的 $\mathbb{Z}_2$-gerbe 扭曲化解，而这正说明 KW 的框架在奇异纤维处失效、需要推广。F09 还用椭圆曲线给出了二维图像：$B$ 侧纤维是一条带二重点的射影直线，$A$ 侧是两个交于两点的 $\mathbb{P}^{1}$〔F09 §6.1, p.22–24〕。物理上，内窥对应「更多的边界条件/规范群对偶」；F09 §6.2 把它与更一般边界条件的 $S$-对偶、以及 Arthur 的 $SL_2$ 联系起来〔F09 §6.2, p.25–28〕。这些内容超出 KW06 的射程，也是「物理图像不完备」最清楚的证据。
 
-![F09 §6.1 的对偶奇异 Hitchin 纤维](assets/f09-singular-fibers.png)
+![F09 §6.1 的对偶奇异 Hitchin 纤维](../assets/f09-singular-fibers.png)
 
 *图 4-2：F09 §6.1（p.23）的对偶奇异纤维。左：$A$-模型侧，$G=SL_2$，两条 $\mathbb{P}^{1}$ 在两点相交；右：$B$-模型侧，${}^LG=SO_3$，带二重点的射影直线。据原图重排，仅作示意。*
 
@@ -1806,7 +1806,7 @@ flowchart TB
 
 ## 附录 D　资料卡索引
 
-本页正文共引用 **60** 张资料卡，按首次出现排序。卡片文件分布在 `datasets/benzvi_glc/`、`datasets/glc/`、`datasets/glc1/`、`datasets/kw06/`、`datasets/raskin_glc/` 之下；`{card:…}` 宏就是指向它们的链接。
+本页正文共引用 **62** 张资料卡，按首次出现排序。卡片文件分布在 `datasets/benzvi_glc/`、`datasets/glc/`、`datasets/glc1/`、`datasets/kw06/`、`datasets/raskin_glc/` 之下；`{card:…}` 宏就是指向它们的链接。
 
 - {{card:bzg/concept/glc-overview}} — **几何 Langlands 对应：非阿贝尔的范畴 Fourier 变换** — 曲线 $C$ 上 $G$-丛的自守层范畴与对偶群 $\check G$ 的谱侧范畴之间的等价，是 Fourier 变换的非阿贝尔、范畴化版本。
 - {{card:bzg/concept/function-field-langlands}} — **函数域 Langlands 与 Weil 罗塞塔** — 函数域 Langlands 通过 Frobenius 迹把几何 Langlands 的范畴分解退化为经典自守形式分解。
@@ -1815,7 +1815,7 @@ flowchart TB
 - {{card:bzg/concept/categorical-fourier}} — **范畴化 Fourier 与 Fourier–Mukai 核** — 把积分核换成核层，积分变换就变成 Fourier–Mukai 函子；这是几何 Langlands 中“对偶”的技术原型。
 - {{card:glc1/concept/automorphic-category}} — **自守范畴 $\operatorname{D\!-\!mod}^{1/2}(\operatorname{Bun}_G)$** — 几何 Langlands 的自守侧：$\operatorname{Bun}_G$ 上按 $\det_{\operatorname{Bun}_G}$ 的平方根 gerbe 扭曲的 D 模范畴，本篇的主要研究对象。
 - {{card:glc/concept/global-langlands-functor}} — **整体 Langlands 函子与重整化目标** — $\mathbb L_G$ 落在幂零支撑 IndCoh，粗影 $\mathbb L_G^0$ 落在 QCoh，且 $\mathbb L_G^0=\Psi\circ\mathbb L_G$（$\Psi$ 遗忘）。
-- {{card:bzg/concept/picard-jacobian}} — **$\operatorname{Pic}(C)$、$\operatorname{Jac}(C)$ 与度数** — Pic(C) ≅ Z × Jac(C)；Jac(C) 是 2g 维复环面，实同构于 (S^1)^{2g}。
+- {{card:bzg/concept/picard-jacobian}} — **$\operatorname{Pic}(C)$、$\operatorname{Jac}(C)$ 与度数** — Pic(C) ≅ Z × Jac(C)；Jac(C) 是复维 g 的阿贝尔簇（作为实拓扑群是环面 (S^1)^{2g}）。作为叠 Bun_{G_m} 还带 G_m 自同构，Z×Jac 是粗化层面的写法。
 - {{card:bzg/concept/gl1-derham-glc}} — **$GL_1$ 的 de Rham 几何 Langlands** — GL_1 的 de Rham GLC：Jac(C) 上的 D-模等价于 Loc^{dR}_{GL_1} 上的凝聚层。
 - {{card:bzg/concept/hecke-operators}} — **Hecke 函子：在一点修改丛** — Hecke 函子在一点 $x$ 修改 $G$-丛，并用 $\check G$ 的表示给出一族作用在 $\operatorname{Shv}(\operatorname{Bun}_G)$ 上的算子。
 - {{card:glc/concept/hecke-eigensheaf-general}} — **Hecke 特征层（一般 $G$）** — 若 $\mathcal{F}\in D(\operatorname{Bun}_G)$ 对每个 $V$ 有同构 $H_V(\mathcal{F})\simeq V_E\boxtimes\mathcal{F}$，则称它以 $E$ 为特征值。
@@ -1859,10 +1859,10 @@ flowchart TB
 - {{card:kw/concept/affine-grassmannian}} — **仿射 Grassmannian** — 把丛在一点外固定平凡化后，Hecke 修改的空间就是仿射 Grassmannian $\mathrm{Gr}_G=G_{\mathbb C}((z))/G_{\mathbb C}[[z]]$；权 $^Lw$ 标号其 Schubert 胞腔。
 - {{card:kw/concept/eigenbrane}} — **特征膜（eigenbrane）** — 线算子的特征膜：存在向量空间 $V$ 使 $XB\simeq B\otimes V$；特征值是向量空间而非数，交换的算子可同时有特征膜，$V$ 随基点连成平坦丛。
 - {{card:kw/concept/hecke-eigensheaf}} — **Hecke 特征层** — $\mathrm{Bun}_G$ 上的层 $\mathcal F$，被 Hecke 算子作用后满足 $\mathbb H_x^V(\mathcal F)\cong V_E|_x\otimes\mathcal F$（族形式 $\mathbb H^V(\mathcal F)\cong V_E\boxtimes\mathcal F$）；它是几何 Langlands 中局部系统那一端的像。
+- {{card:frenkel09/concept/gauge-theory-langlands-bridge}} — **（标题缺失）** — （摘要缺失）
+- {{card:frenkel09/deriv/sdual-to-triangle}} — **（标题缺失）** — （摘要缺失）
 - {{card:kw/concept/canonical-coisotropic-brane}} — **典范余各向同性膜（c.c. 膜）** — 空间充满的 rank-1 A-膜，曲率由几何确定：$F=(\Im\tau)\omega_J$（或反号），$(\omega^{-1}F)^2=-1$；开弦代数是微分算子，是 §11 的翻译器。
 - {{card:bzg/concept/physics-s-duality}} — **S-对偶、Kapustin–Witten 与 3-流形** — Kapustin–Witten 说明 GLC 来自 4d $\mathcal N=4$ 超 Yang–Mills 的 S-对偶，经扭曲与降维得到 2d TQFT 的边界条件范畴。
-- {{card:frenkel09/concept/gauge-theory-langlands-bridge}} — **规范场论–几何 Langlands 桥** — F09 的物理路线：4d $\mathcal N=4$ 的 S-对偶 (4.1) → 拓扑扭化/紧化 → Hitchin 纤维的镜像 (5.2) → 膜/线算子/三角 (5.3) → Nahm/Arthur 与 6d 起源。
-- {{card:frenkel09/deriv/sdual-to-triangle}} — **从 S-对偶到等价三角** — 把 F09 的四步推导拆开：S-对偶换 $G\leftrightarrow{}^LG$、扭化给出 2d TQFT、镜像把 B-膜送到 A-膜、$B_{cc}$ 与 (5.4) 把 A-膜送到 D-模；竖边未严格化。
 - {{card:glc/concept/restricted-local-systems}} — **受限局部系统叠** — de Rham 之外层论里替换 $\operatorname{LocSys}_{\check G}$ 的受限叠，用取值在 $\operatorname{QLisse}(X)$ 里的张量函子描述。
 - {{card:bzg/concept/dolbeault-glc}} — **Dolbeault 几何 Langlands** — Dolbeault GLC：Higgs_G 与 Higgs_Ǧ 上的凝聚层等价，即 Hitchin 系统的 SYZ 镜像。
 - {{card:bzg/concept/quantum-glc}} — **量子几何 Langlands** — 量子 GLC 是 GLC 的形变：用扭曲 $D$-模/量子群替换通常层范畴，关于 $G$ 与 $\check G$ 对称。
@@ -1902,3 +1902,50 @@ flowchart TD
 2. **三根虚线**是「先信一次」的外部输入：没有五部曲的构造、没有 Færgeman–Raskin 的保守性、没有 Kac–Moody 局部化，这张图是断的。文中凡引这三处，都要写明它们在本页之外。
 3. **尖点收口**是唯一同时用到「谱侧几何（$\mathrm{LocSys}$ 的整体截面很少）」与「自守侧显式计算（Whittaker 层的自同态）」的一步，所以它是五部曲 V 的标题，也是整条链最脆弱的一环。
 4. **CL23 的五部件**（第 16 章，p.76–83）与图中节点一一对应：粗函子 $L_G^0$、重整化提升、Eisenstein 相容、Eisenstein 归纳、尖点收尾；区别只在 CL23 把「谱作用」当作已备工具，没有再拆。
+
+## 附录 F 勘误与正负对照（v2.0.6）
+
+2026-11-29，本综述收到一份针对 v2.0.4/v2.0.5 的独立盲审（审稿记录见 `datasets/encyclopedia/pages/work/survey-v2/_REVIEW-v3.md` 一并归档的清单 B；审稿人给出的行号对应旧版，本页按**内容**定位）。我们逐条回原文核对：成立的就改，并在此留下「旧说法—为何错—新说法—依据」四列对照；不成立或无法判定的单列说明。v2.0.6 的全部实质改动都出自这张表。
+
+### F.1 正负对照表
+
+| 编号 | 旧说法（v2.0.5） | 判定 | 新说法（v2.0.6） | 依据 |
+| --- | --- | --- | --- | --- |
+| B1 | §3 多处笼统说「主定理只对 $D_{\mathrm{Nilp}}(\mathrm{Bun}_G)$ 成立」「全 $D(\mathrm{Bun}_G)$ 太大，几何 Langlands 对全范畴并不成立」 | 成立 | de Rham 情形自守侧是**完整**的 $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$，不取 (ind-)holonomic 子范畴；需要取 $D_{\mathrm{Nilp}}$ 的是 Betti/étale 情形 | GLC I §0.1.2–0.1.4（$L_G$ 与 $L_{G,\mathrm{coarse}}$ 定义域均为 $D$-$\mathrm{mod}^{1/2}(\mathrm{Bun}_G)$）；SCH26 §3 p.23（de Rham 取完整导出范畴）；SCH26 §2 p.17、§3 p.22（Betti 的 $D_{\mathrm{Nilp}}$） |
+| B2a | 「$\mathrm{Jac}(X)$ 是 $2g$ 维复环面」 | 成立 | 「复维 $g$ 的阿贝尔簇；作为实拓扑群是 $2g$ 维环面 $(S^1)^{2g}$」 | BZ26 §2.2.1 p.9：torus of dimension $g$，$\mathrm{Jac}(C)\cong(S^1)^{2g}$ |
+| B2b | 「$\sigma$ 在 $x$ 处的局部单值」「特征值 = 局部单值」 | 成立 | 「$\sigma$ 在点 $x$ 处的**纤维（求值）**」「特征值 = 纤维求值」 | BZ26 §3.2 p.15–16 脚注 7：谱作用把表示 $V$ 送到局部常值族，其在局部系统 $E$ 处的纤维由 $x$ 处求值给出；SCH26 定理 2.7 p.16 |
+| B2c | 「$\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)\cong\mathbb{Z}\times\mathrm{Jac}(X)$」未提自同构 | 部分成立 | 补一句：作为叠还带 $\mathbb{G}_m$ 自同构，$\mathbb{Z}\times\mathrm{Jac}$ 是粗化/刚性化层面；BZ26 指出 Jacobian 情形忽略这同一个 $\mathbb{C}^\times$ 无害 | BZ26 §2.2.2 p.9–10；§2.4 p.12 脚注 5 |
+| B2d | 「$\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 是 $\mathbb{Z}^{2g}$-分次的向量空间范畴」 | 成立 | 「$\mathrm{Rep}(\mathbb{Z}^{2g})$（即 $\mathbb{Z}^{2g}$-分次向量空间范畴）经 Fourier–Mukai 与 $\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 等价」 | BZ26 §2.4 p.12：$\mathrm{Loc}(\mathrm{Jac}(X))=\mathrm{Rep}(\mathbb{Z}^{2g})$ 与 $\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 的等价 |
+| B2e | 同一段里把 de Rham 自守侧接到 Betti 谱侧 $(\mathbb{C}^\times)^2$ | 成立 | 明确 de Rham 谱侧为 $\mathrm{LocSys}^{\mathrm{dR}}_{\mathbb{G}_m}(X)$（$g=1$ 时是椭圆曲线上的 $\mathbb{C}$-丛/Szpiro 曲面），Betti 谱侧才是 $(\mathbb{C}^\times)^2$，并标明切换点 | BZ26 §2.3 p.11、§2.4.1 p.12–13 |
+| B3 | 「可约局部系统对应非摩天层、纤维维数大于一」 | 部分成立（措辞过强） | 删去「非摩天层、纤维维数大于一」，改为「可约局部系统仍是 $\mathrm{LocSys}$ 中的参数点，对应更一般的对象；可约性与尖点/非尖点的关系需更细的局部–整体分析」；最终措辞列为本页的专家邮件素材（见 F.3） | SCH26 猜想 2.10 p.17–18（覆盖所有对象）；SCH26 注 12.1 p.53 |
+| B4 | 把 Hitchin 纤维化/零纤维写在 $\mathrm{LocSys}_{\hat G}$ 上 | 成立 | Hitchin 映射定义在 $\mathrm{Higgs}_{\hat G}=T^*\mathrm{Bun}_{\hat G}$ 上，$\mathrm{Nilp}=\mathrm{Hitch}^{-1}(0)$ 在 Higgs 侧；$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}$ 经 $\mathbb{C}^\times$-退化极限落入 $\mathrm{Higgs}_{\hat G}$ | BZ26 §4.1 p.18–19 |
+| 附注 1 | 「$\mathrm{Bun}_{GL_n}$ 每个分支是有限型叠」 | 成立 | 「每个分支局部有限型但**不**拟紧（有无穷尾巴）」 | BZ26 §2.2.2 p.9–10：connected components are not (quasi)compact |
+| 附注 2 | 手算只写 $G=SU(2)$ 与 $\hat g=4\pi/g$，未点明对偶群 | 成立 | 补「$SU(2)$ 的 Langlands 对偶群是 $SO(3)=PSU(2)$，故 $G$ 与 $\hat G$ Lie 代数相同、整体形式不同」 | KW06 §1 p.2–5、§2 p.6–15；GNO=Langlands 对偶群 |
+| 附注 3 | 「$L_G$ 的右伴随……叫粗 Langlands 函子的导出版本」 | 成立 | 粗函子 $L_G^{\mathrm{coarse}}=\Psi_{\mathrm{Nilp},\{0\}}\circ L_G$，同时是谱作用温度化函子 $L^L_{G,\mathrm{temp}}$ 的右伴随；$L_G$ 自己的右伴随是 $L_G^R$（ambidexterity 中出现） | GLC I §0.1.4（关系式）、§1.4.5（右伴随）；SCH26 定义 9.2 p.42、定理 10.1 p.47 |
+
+### F.2 函子与伴随关系（改对后的版本）
+
+| 函子 | 定义域 → 靶 | 角色 |
+| --- | --- | --- |
+| $L_G$ | $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)\to\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\hat G})$ | Langlands 函子；de Rham 主定理断言它是等价 |
+| $L_G^{\mathrm{coarse}}$ | $D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)\to\mathrm{QCoh}(\mathrm{LocSys}_{\hat G})$ | $\Psi_{\mathrm{Nilp},\{0\}}\circ L_G$；也是 $L^L_{G,\mathrm{temp}}$ 的右伴随 |
+| $L_G^R$ | $\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\hat G})\to D\mathrm{Mod}^{1/2}(\mathrm{Bun}_G)$ | $L_G$ 的右伴随（ambidexterity 语境） |
+| $\mathrm{Eis}^P_!$ | $M$ 侧层范畴 → $\mathrm{Bun}_G$ | Eisenstein；与常数项 $\mathrm{CT}^{P^-}_!$ 构成第二组伴随 |
+| $P$ | $D(\mathrm{Bun}_G)\to D_{\mathrm{Nilp}}(\mathrm{Bun}_G)$ | Beilinson 谱投影子；保紧对象但非伴随 |
+
+### F.3 未决与专家邮件素材
+
+- **B3 的可约情形措辞**：可约局部系统对应的谱侧对象「一般长什么样」需要局部–整体分析（Eisenstein/尖点对应、$L$-包），本页只做了保守陈述。合适的提问：*For a reducible $\hat G$-local system $\sigma$ in the de Rham setting, what is the precise shape of the spectral-side object (e.g. as an object of $\mathrm{IndCoh}_{\mathrm{Nilp}}$ supported at $\sigma$), and how does it decompose according to the Eisenstein/parabolic structure?*
+- **Bun_{G_m} 的叠结构**：忽略 $\mathbb{G}_m$ 自同构的「粗化」在 $\mathrm{GL}_1$ 主定理的归一化中是否需要额外 twist，可由专家确认；本页按 BZ26 的处理（Jacobian 情形无害）保守写出。
+- 审稿意见中标注「第四版不要按这三条改」的三条具体内容未附原文，本页未处理；若后续拿到清单会并入下一次勘误。
+- 数据源与公式排版：附录 D 的卡片摘要来自资料卡 JSON；卡片 `bzg/concept/picard-jacobian` 的 summary 曾写「2g 维复环面」，本版已同步改为「复维 g（实维 2g）」。
+
+### F.4 插图来源与致谢
+
+- 图 1-1（Mellin 变换）、图 2-2（$\mathrm{Bun}_G$ 的尖点与 Hitchin 纤维化）等三幅 Ben-Zvi 综述插图，绘者为 **Elliot Kienzle**，出自其 Langlands 画廊：<https://chessapig.github.io/art/langlands>；原图随 David Ben-Zvi, *What is the Geometric Langlands Correspondence about?*, AMS Current Events Bulletin（arXiv:2605.23167v1, 2026）发表，版权归原作者与绘者，本页按引用与教学用途使用，权利人通知即撤。
+- 图 4-x（F09 三角与对偶奇异纤维）出自 Frenkel, *Gauge theory and Langlands duality*（Bourbaki n° 1010, arXiv:0906.2747）的示意图，版权归原作者。
+- 站点渲染版（`site/gl/geometric-langlands.html`）由 `tools/build_topics.py` 生成，图片从 `datasets/encyclopedia/assets/` 复制到 `site/gl/assets/`；仓库内 Markdown 预览时图片路径相对 `site/gl/` 解析。
+
+### F.5 审稿记录
+
+- 第一轮结论 `_REVIEW-v2.md`、第二轮 `_REVIEW-v2-round2.md`、本次盲审清单 B（截图与要点）与三份审稿记录一并留档；回复按 B1–B6、S1–S6、M1–M8 与原编号逐条给出。

@@ -1,6 +1,6 @@
 ## 附录 D　资料卡索引
 
-本页正文共引用 **60** 张资料卡，按首次出现排序。卡片文件分布在 `datasets/benzvi_glc/`、`datasets/glc/`、`datasets/glc1/`、`datasets/kw06/`、`datasets/raskin_glc/` 之下；`{card:…}` 宏就是指向它们的链接。
+本页正文共引用 **62** 张资料卡，按首次出现排序。卡片文件分布在 `datasets/benzvi_glc/`、`datasets/glc/`、`datasets/glc1/`、`datasets/kw06/`、`datasets/raskin_glc/` 之下；`{card:…}` 宏就是指向它们的链接。
 
 - {{card:bzg/concept/glc-overview}} — **几何 Langlands 对应：非阿贝尔的范畴 Fourier 变换** — 曲线 $C$ 上 $G$-丛的自守层范畴与对偶群 $\check G$ 的谱侧范畴之间的等价，是 Fourier 变换的非阿贝尔、范畴化版本。
 - {{card:bzg/concept/function-field-langlands}} — **函数域 Langlands 与 Weil 罗塞塔** — 函数域 Langlands 通过 Frobenius 迹把几何 Langlands 的范畴分解退化为经典自守形式分解。
@@ -9,7 +9,7 @@
 - {{card:bzg/concept/categorical-fourier}} — **范畴化 Fourier 与 Fourier–Mukai 核** — 把积分核换成核层，积分变换就变成 Fourier–Mukai 函子；这是几何 Langlands 中“对偶”的技术原型。
 - {{card:glc1/concept/automorphic-category}} — **自守范畴 $\operatorname{D\!-\!mod}^{1/2}(\operatorname{Bun}_G)$** — 几何 Langlands 的自守侧：$\operatorname{Bun}_G$ 上按 $\det_{\operatorname{Bun}_G}$ 的平方根 gerbe 扭曲的 D 模范畴，本篇的主要研究对象。
 - {{card:glc/concept/global-langlands-functor}} — **整体 Langlands 函子与重整化目标** — $\mathbb L_G$ 落在幂零支撑 IndCoh，粗影 $\mathbb L_G^0$ 落在 QCoh，且 $\mathbb L_G^0=\Psi\circ\mathbb L_G$（$\Psi$ 遗忘）。
-- {{card:bzg/concept/picard-jacobian}} — **$\operatorname{Pic}(C)$、$\operatorname{Jac}(C)$ 与度数** — Pic(C) ≅ Z × Jac(C)；Jac(C) 是 2g 维复环面，实同构于 (S^1)^{2g}。
+- {{card:bzg/concept/picard-jacobian}} — **$\operatorname{Pic}(C)$、$\operatorname{Jac}(C)$ 与度数** — Pic(C) ≅ Z × Jac(C)；Jac(C) 是复维 g 的阿贝尔簇（作为实拓扑群是环面 (S^1)^{2g}）。作为叠 Bun_{G_m} 还带 G_m 自同构，Z×Jac 是粗化层面的写法。
 - {{card:bzg/concept/gl1-derham-glc}} — **$GL_1$ 的 de Rham 几何 Langlands** — GL_1 的 de Rham GLC：Jac(C) 上的 D-模等价于 Loc^{dR}_{GL_1} 上的凝聚层。
 - {{card:bzg/concept/hecke-operators}} — **Hecke 函子：在一点修改丛** — Hecke 函子在一点 $x$ 修改 $G$-丛，并用 $\check G$ 的表示给出一族作用在 $\operatorname{Shv}(\operatorname{Bun}_G)$ 上的算子。
 - {{card:glc/concept/hecke-eigensheaf-general}} — **Hecke 特征层（一般 $G$）** — 若 $\mathcal{F}\in D(\operatorname{Bun}_G)$ 对每个 $V$ 有同构 $H_V(\mathcal{F})\simeq V_E\boxtimes\mathcal{F}$，则称它以 $E$ 为特征值。
@@ -53,10 +53,10 @@
 - {{card:kw/concept/affine-grassmannian}} — **仿射 Grassmannian** — 把丛在一点外固定平凡化后，Hecke 修改的空间就是仿射 Grassmannian $\mathrm{Gr}_G=G_{\mathbb C}((z))/G_{\mathbb C}[[z]]$；权 $^Lw$ 标号其 Schubert 胞腔。
 - {{card:kw/concept/eigenbrane}} — **特征膜（eigenbrane）** — 线算子的特征膜：存在向量空间 $V$ 使 $XB\simeq B\otimes V$；特征值是向量空间而非数，交换的算子可同时有特征膜，$V$ 随基点连成平坦丛。
 - {{card:kw/concept/hecke-eigensheaf}} — **Hecke 特征层** — $\mathrm{Bun}_G$ 上的层 $\mathcal F$，被 Hecke 算子作用后满足 $\mathbb H_x^V(\mathcal F)\cong V_E|_x\otimes\mathcal F$（族形式 $\mathbb H^V(\mathcal F)\cong V_E\boxtimes\mathcal F$）；它是几何 Langlands 中局部系统那一端的像。
+- {{card:frenkel09/concept/gauge-theory-langlands-bridge}} — **（标题缺失）** — （摘要缺失）
+- {{card:frenkel09/deriv/sdual-to-triangle}} — **（标题缺失）** — （摘要缺失）
 - {{card:kw/concept/canonical-coisotropic-brane}} — **典范余各向同性膜（c.c. 膜）** — 空间充满的 rank-1 A-膜，曲率由几何确定：$F=(\Im\tau)\omega_J$（或反号），$(\omega^{-1}F)^2=-1$；开弦代数是微分算子，是 §11 的翻译器。
 - {{card:bzg/concept/physics-s-duality}} — **S-对偶、Kapustin–Witten 与 3-流形** — Kapustin–Witten 说明 GLC 来自 4d $\mathcal N=4$ 超 Yang–Mills 的 S-对偶，经扭曲与降维得到 2d TQFT 的边界条件范畴。
-- {{card:frenkel09/concept/gauge-theory-langlands-bridge}} — **规范场论–几何 Langlands 桥** — F09 的物理路线：4d $\mathcal N=4$ 的 S-对偶 (4.1) → 拓扑扭化/紧化 → Hitchin 纤维的镜像 (5.2) → 膜/线算子/三角 (5.3) → Nahm/Arthur 与 6d 起源。
-- {{card:frenkel09/deriv/sdual-to-triangle}} — **从 S-对偶到等价三角** — 把 F09 的四步推导拆开：S-对偶换 $G\leftrightarrow{}^LG$、扭化给出 2d TQFT、镜像把 B-膜送到 A-膜、$B_{cc}$ 与 (5.4) 把 A-膜送到 D-模；竖边未严格化。
 - {{card:glc/concept/restricted-local-systems}} — **受限局部系统叠** — de Rham 之外层论里替换 $\operatorname{LocSys}_{\check G}$ 的受限叠，用取值在 $\operatorname{QLisse}(X)$ 里的张量函子描述。
 - {{card:bzg/concept/dolbeault-glc}} — **Dolbeault 几何 Langlands** — Dolbeault GLC：Higgs_G 与 Higgs_Ǧ 上的凝聚层等价，即 Hitchin 系统的 SYZ 镜像。
 - {{card:bzg/concept/quantum-glc}} — **量子几何 Langlands** — 量子 GLC 是 GLC 的形变：用扭曲 $D$-模/量子群替换通常层范畴，关于 $G$ 与 $\check G$ 对称。

@@ -61,7 +61,7 @@ L-函数是这套对应的度量衡。一个自守 L-函数在收敛域内是 Eu
 
 几何读者熟悉的入口是有限维谱定理的范畴化版本。给一个有限维向量空间 $V$ 与一个自同态 $H$，就等价于给 $\mathbb{C}_t$（即 $\mathbb{A}^1_t$；BZ26 用 $\mathbb{C}_t$ 记 $t$-轴）上的一个代数族，即一个拟凝聚层；这就是代数谱定理给出的范畴等价 $\{V,H\}\leftrightarrow \mathrm{QCoh}(\mathbb{A}^1_t)$〔BZ26 §1.3 p.4〕。再往前走一步：$\mathbb{Z}$ 的表示范畴等价于 $\mathbb{C}^\times_t$ 上的拟凝聚层，这就是 Betti Mellin 变换；在 de Rham 侧是 $\mathbb{C}^\times_z$ 上的 D-模与 $\mathrm{QCoh}(\mathbb{C}_s/\mathbb{Z})$ 的等价〔BZ26 §1.3.2–1.3.3 p.5–6〕。这些玩具模型说明「谱侧」就是「特征值取值的空间」，而 $\hat G$ 在几何侧的登场方式，正是把这个「特征值空间」从 $\mathbb{C}^\times$ 升级为一个局部系统叠。
 
-![BZ26 Figure 1：Mellin 变换的视觉隐喻](assets/bz26-fig1-mellin.jpg)
+![BZ26 Figure 1：Mellin 变换的视觉隐喻](../assets/bz26-fig1-mellin.jpg)
 
 *图 1-1：BZ26 Figure 1——「谱」把单色局部系统送到它们的「颜色」；白色摩天层对应「白光」。这是 Mellin 变换的视觉隐喻，不是证明。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 1；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
@@ -117,15 +117,15 @@ Galois 侧的「Fourier 变换」也随之升级。经典情形下 Fourier 变�
 
 结论先行：$\mathrm{GL}_1$ 是唯一一个「$\mathrm{QCoh}$ 就够、不需要 IndCoh 与幂零支撑」的玩具模型；它的对应就是几何类域论，而且是一条定理。把这条定理写成公式，可以看清几何 Langlands 三个版本之间的差别从何而来。
 
-底数侧先算清楚。对曲线 $X$，$\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)$，并且 $\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，其中 $\mathrm{Jac}(X)$ 是 $2g$ 维复环面，实同构于 $(S^1)^{2g}$〔BZ26 §2.2.1 p.9〕。Abel–Jacobi 映射把 $\mathrm{Jac}(X)$ 与 $\pi_1(X)$ 的交换化连起来；这就是「度」与「单值」之间的桥梁。
+底数侧先算清楚。对曲线 $X$，$\mathrm{Bun}_{\mathbb{G}_m}=\mathrm{Pic}(X)$，并且 $\mathrm{Pic}(X)\cong \mathbb{Z}\times \mathrm{Jac}(X)$，其中 $\mathrm{Jac}(X)$ 是复维 $g$ 的阿贝尔簇（作为实拓扑群是 $2g$ 维环面 $(S^1)^{2g}$）〔BZ26 §2.2.1 p.9〕。严格说，作为叠 $\mathrm{Bun}_{\mathbb{G}_m}$ 还带有 $\mathbb{G}_m$ 的自同构；$\mathbb{Z}\times\mathrm{Jac}(X)$ 是其忽略自同构后的粗化/刚性化层面，BZ26 指出在 Jacobian 情形忽略这同一个 $\mathbb{C}^\times$ 是无害的〔BZ26 §2.2.2 p.9–10〕。Abel–Jacobi 映射把 $\mathrm{Jac}(X)$ 与 $\pi_1(X)$ 的交换化连起来；这就是「度」与「单值」之间的桥梁。
 
-几何类域论（Deligne）说：每个秩一局部系统 $\sigma$，在 $\mathrm{Pic}_{X/k}$ 上存在本质上唯一的 Hecke 特征层 $\mathrm{Aut}_\sigma$，且 $\mathrm{Aut}_\sigma$ 本身是局部系统〔CL23 定理 1.1.5 p.7〕。用范畴的话说，$\mathrm{Aut}_\sigma$ 是 $D(\mathrm{Pic})$ 中的对象，满足 Hecke 特征性：对每个点 $x$，把 Hecke 对应的拉回作用在 $\mathrm{Aut}_\sigma$ 上，得到 $\sigma_x\boxtimes \mathrm{Aut}_\sigma$，其中 $\sigma_x$ 是 $\sigma$ 在 $x$ 处的局部单值。这个「特征性 + 相容性」正是 Hecke 特征层的定义模板〔CL23 定义 1.1.3 p.6〕，后面 $1.6$ 会把 $\sigma_x$ 换成整个 $\hat G$-局部系统。
+几何类域论（Deligne）说：每个秩一局部系统 $\sigma$，在 $\mathrm{Pic}_{X/k}$ 上存在本质上唯一的 Hecke 特征层 $\mathrm{Aut}_\sigma$，且 $\mathrm{Aut}_\sigma$ 本身是局部系统〔CL23 定理 1.1.5 p.7〕。用范畴的话说，$\mathrm{Aut}_\sigma$ 是 $D(\mathrm{Pic})$ 中的对象，满足 Hecke 特征性：对每个点 $x$，把 Hecke 对应的拉回作用在 $\mathrm{Aut}_\sigma$ 上，得到 $\sigma_x\boxtimes \mathrm{Aut}_\sigma$，其中 $\sigma_x$ 是 $\sigma$ 在点 $x$ 处的**纤维（求值）**：谱作用把表示 $V$ 送到 $\mathrm{Loc}_{\hat G}$ 上的局部常值族，其在局部系统 $E$ 处的纤维为 $(V)_E|_x$〔BZ26 §3.2 p.15–16 脚注 7；SCH26 定理 2.7 p.16〕。这个「特征性 + 相容性」正是 Hecke 特征层的定义模板〔CL23 定义 1.1.3 p.6〕，后面 $1.6$ 会把 $\sigma_x$ 换成整个 $\hat G$-局部系统。
 
 两个等价形式值得并排记住。其一，$D(\mathrm{Pic})\cong \mathrm{QCoh}(\mathrm{LocSys}_{\mathbb{G}_m})$，这是 $\mathrm{GL}_1$ 的主定理；其二，在这个等价下，$\mathrm{Aut}_\sigma$ 对应到 $\mathrm{LocSys}_{\mathbb{G}_m}$ 上 $\sigma$ 处的摩天层（skyscraper），也就是说「特征层」在谱侧就是「取一个点」〔BZ26 §2.4 p.12〕。Abel–Jacobi 相容性是这条对应最漂亮的部分：$\mathrm{Loc}(\mathrm{Jac}(X))=\mathrm{Rep}(\mathbb{Z}^{2g})$ 与 $\mathrm{QCoh}((\mathbb{C}^\times)^{2g})$ 的等价把 $\mathrm{Jac}$ 上秩一局部系统送到 $X$ 上对应局部系统处的摩天层〔BZ26 §2.4 p.12〕。
 
 可算片段：取 $X$ 为椭圆曲线（$g=1$）。Betti 侧，$\mathrm{LocSys}_{\mathbb{G}_m}(X)=\mathrm{Hom}(\pi_1(X),\mathbb{C}^\times)\cong (\mathbb{C}^\times)^2$，因为 $\pi_1(X)\cong \mathbb{Z}^2$；de Rham 侧，$\mathrm{LocSys}^{\mathrm{dR}}_{\mathbb{G}_m}(X)$ 是椭圆曲线上的一个 $\mathbb{C}$-丛，即 Serre 讨论过的非仿射曲面〔BZ26 §2.3 p.11〕。两侧拓扑上都是「2 维」，但一侧仿射、一侧非仿射，代数结构不同。Laumon–Rothstein 证明 $D\mathrm{Mod}(\mathrm{Jac}(X))\cong \mathrm{QCoh}(\mathrm{LocSys}^{\mathrm{dR}}_{\mathbb{G}_m}(X))$，它正是 Mukai 对偶阿贝尔簇上导出 Fourier 变换的增强版〔BZ26 §2.4.1 p.12–13〕。这个例子把「Betti 与 de Rham 的几何 Langlands 不是同一个猜想」摆在了明处，也是 §2.3 三版本对照表的动机。
 
-把 $g=1$ 的例子再往前推一步，可以看见「特征值 = 局部单值」是怎么落地的。$\pi_1(X)$ 的两个生成元 $a,b$ 满足 $aba^{-1}b^{-1}=1$，所以 Betti 侧的一个 $\sigma$ 由一对数 $(s,t)\in(\mathbb{C}^\times)^2$ 给出。Abel–Jacobi 把 $\pi_1(\mathrm{Jac}(X))$ 送到 $\pi_1(X)$ 的交换化，于是 $\mathrm{Aut}_\sigma$ 是 $\mathrm{Jac}(X)$ 上的秩一局部系统，其单值由 $(s,t)$ 决定；在 Fourier–Mukai 变换下，它对应到 $\mathrm{QCoh}((\mathbb{C}^\times)^2)$ 中 $(s,t)$ 处的摩天层。此时 Hecke 函子在谱侧化为一维乘法：乘以 $\sigma$ 在 $x$ 处的局部单值。一个范畴等价的整个内容，在这个玩具例子里就是「局部系统 ↔ 摩天层，Hecke 作用 ↔ 乘法」这两行字。
+把 $g=1$ 的例子再往前推一步，可以看见「特征值 = 纤维求值」是怎么落地的。$\pi_1(X)$ 的两个生成元 $a,b$ 满足 $aba^{-1}b^{-1}=1$，所以 Betti 侧的一个 $\sigma$ 由一对数 $(s,t)\in(\mathbb{C}^\times)^2$ 给出。Abel–Jacobi 把 $\pi_1(\mathrm{Jac}(X))$ 送到 $\pi_1(X)$ 的交换化，于是 $\mathrm{Aut}_\sigma$ 是 $\mathrm{Jac}(X)$ 上的秩一局部系统，其单值由 $(s,t)$ 决定；在 Fourier–Mukai 变换下，它对应到 $\mathrm{QCoh}((\mathbb{C}^\times)^2)$ 中 $(s,t)$ 处的摩天层。此时 Hecke 函子在谱侧化为一维乘法：乘以 $\sigma$ 在 $x$ 处的纤维求值。一个范畴等价的整个内容，在这个玩具例子里就是「局部系统 ↔ 摩天层，Hecke 作用 ↔ 乘法」这两行字。
 
 为什么 $\mathrm{GL}_1$ 特殊？因为 $\hat G=\mathbb{G}_m$ 的幂零锥是零截面，$\mathrm{LocSys}_{\mathbb{G}_m}$ 是光滑的，「幂零奇异支撑」条件自动退化为「允许全部拟凝聚层」；更精确的说法是 $\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\mathbb{G}_m})=\mathrm{Ind}\,\mathrm{Perf}=\mathrm{QCoh}$。对一般 $G$，$\mathrm{LocSys}_{\hat G}$ 非光滑，$\mathrm{IndCoh}_{\mathrm{Nilp}}$ 严格大于 $\mathrm{QCoh}$，这才是 §2.4 要处理的核心技术困难。
 
