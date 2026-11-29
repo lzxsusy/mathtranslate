@@ -1,0 +1,88 @@
+# BLK-002 · Raskin 2026-03 Hadamard 讲座 · 几何 Langlands 的若干方面（六讲）
+
+> 黑板讲座（无讲义页、无官方字幕）→ 英中对照语料，与 `08_source_code/SY02-47_...讲义` 的章节逐块对齐。
+> 与 `BLK-001` 同一作者、同一主线；六讲共 12.4 小时，按分讲（`source/p1..p6`）落地，本 README 是系列级总卡。
+
+## 元数据卡（§4，系列级）
+
+| 字段 | 值 |
+| --- | --- |
+| `id` | `BLK-002` |
+| 题名 | Some aspects of the geometric Langlands program（Hadamard Lectures 2026，共 6 讲） |
+| 讲者/机构 | Sam Raskin / Yale University（Faculty of Arts and Sciences） |
+| 场合 | Hadamard Lectures，2026-03-11 至 03-18 |
+| 来源 | Bilibili `BV1pKwNzrEKK`（6 P，UP 主「筑桥者Hagi」；无官方字幕） |
+| 总时长 | 12 小时 22 分 44 秒（44564 s） |
+| 分讲 | 1/6 7301 s ｜ 2/6 6466 s ｜ 3/6 7619 s ｜ 4/6 7233 s ｜ 5/6 8044 s ｜ 6/6 7901 s |
+| 语言 | 音轨 en；语料 en + zh |
+| 提取日期 | 2026-11-29 起（每日一单元，见 `13_lecture_notes/视频语料排队_2026-11.md`） |
+| 工具链 | PyAV 19.0.2 解码 / faster-whisper 1.2.1 `large-v3`（CUDA, float16）/ 人工纠错表 + 逐块锚点判定 / 子代理分批翻译 |
+| 质量等级 | **B（未核）** |
+| 权利 | 转写、对齐、译文：CC BY 4.0；原视频音轨与画面**不入仓**（`_local/` 已 gitignore） |
+
+## 分讲进度
+
+| 分讲 | 时长 | 视频 cid | 状态 | 产物 |
+| --- | ---: | --- | --- | --- |
+| 1/6 | 02:01:41 | 36633380661 | **完成**（B 级，115 块） | `source/p1/` |
+| 2/6 | 01:47:46 | 36656514640 | 排队 | — |
+| 3/6 | 02:06:59 | 36678993563 | 排队 | — |
+| 4/6 | 02:00:33 | 36751150012 | 排队 | — |
+| 5/6 | 02:14:04 | 36776249857 | 排队 | — |
+| 6/6 | 02:11:41 | 36844864971 | 排队 | — |
+
+## p1 规模与质量（2026-11-29）
+
+| 指标 | 值 |
+| --- | --- |
+| 时长 / 覆盖 | 02:01:44（0.0–7295.4 s，121.6 分钟成块） |
+| ASR | 206 段 / 12542 词（原始，未清洗） |
+| 纠错表 | 67 条规则，命中 50 条、131 处替换 |
+| 块 | 115 块，均 62 s |
+| 英文 / 中文 | 12539 词 / 66844 字符；中文 22570 字符 |
+| 锚点 | 12 个（100% 可在讲义 tex 里 grep 到），70 块锚住，45 块 `aside` |
+| 置信度 | high 68 / medium 44 / low 3 |
+| 页码分布 | p3: 40 · p4: 5 · p12: 20 · p13: 4 · p15: 17 · p18: 29 |
+| 小节分布 | §1.1: 45 · §4.1: 24 · §4.2: 14 · §4.3: 3 · §5.2: 29（§1.2/1.3/2.x/3.x 本讲未讲） |
+| 资料卡 | 6 张（`categorical-geometric-langlands`、`correction/perverse-lisse-swap`、`correction/holonomic-vs-holomorphic`、`correction/rep-g-vs-rep-gdual`、`concept/geometric-satake`、`concept/hecke-eigensheaf`） |
+| 听不清 | 20 处 `〔?〕` |
+| 自检 | `tools/check_all.py` 6/6 |
+
+**页码口径**：`page` 取讲义 tex 里 `\srcpage{N}` 的页码 +1（与 BLK-001 同一口径）。§1.1 → p3、§4.1 → p12、§4.2/§4.3 → p15、§5.2 → p18。
+
+**p1 已知问题**（写进每块的 `confidence`）：
+
+1. ASR 术语错得厉害，靠 67 条纠错规则压到可用；残留（`chiral`、`unmarked` 一类）多为讲者口语与数学混说，未强改。
+2. §5.2 页码按 `\srcpage{17}`+1 = p18 记，讲义正文该节实际跨 p17–18；块级只记起始页。
+3. 45 块 `aside` 多为观众提问、镜子对称类比、场论闲谈；其中 3 块 `confidence=low`（D-module 与无限秩局部系统的混淆讲者自己也没说清）。
+4. 观众提问的应答里人名（Maxime、Andre 一类）照音记，未核。
+5. 第 1 讲是六讲导论，讲了他的个人路线，与讲义 §1.1 只是「同题不同版」——锚点标到最近的小节，不改写讲义。
+
+
+## 目录
+
+| 路径 | 内容 |
+| --- | --- |
+| `source/p<N>/BLK-002_p<N>_asr.jsonl` | 原始 ASR 段（**不做修正**） |
+| `source/p<N>/BLK-002_p<N>_asr.srt` | 同上，SRT 字幕（原始） |
+| `source/p<N>/BLK-002_p<N>_fixes.tsv` | 人工纠错表（真制表符，`wrong<TAB>right`） |
+| `source/p<N>/BLK-002_p<N>_asr_fixed.json` | 纠错后的段（派生，可重跑） |
+| `source/p<N>/BLK-002_p<N>_blocks.jsonl` | 按长度/静音切块（t0/t1/segs/en） |
+| `source/p<N>/BLK-002_p<N>_alignment.jsonl` | **主产物**：块 × {id,t0,t1,page,section,anchor,kind,en,zh,cards,confidence} |
+| `source/p<N>/BLK-002_p<N>_corpus_en.md` | 人读版（英文，带时间戳与锚点） |
+| `source/p<N>/BLK-002_p<N>_corpus_en_zh.md` | 人读版（英中对照，带时间戳与锚点） |
+| `source/p<N>/BLK-002_p<N>_notes_map.md` | 讲义各小节 ↔ 视频块 / 卡片 |
+| `source/p<N>/BLK-002_p<N>_cards_hits.jsonl` | 语料里被讲到的 `datasets/raskin_glc` 资料卡 |
+| `tools/` | 流水线脚本（见 `tools/README.md`，无本机绝对路径；`BLK_PART=p1` 选分讲） |
+| `_local/` | gitignore：视频、音频、抽帧、ASR 模型、翻译批次 |
+
+## 复现（以 p1 为例）
+
+```bash
+export BLK_WORK=$PWD/_local BLK_PART=p1 BLK_MODEL=.../models/large-v3
+BLK_BATCH=4 python tools/asr.py $BLK_WORK/had/audio/p1.m4s $BLK_WORK/had/asr/p1 1800   # 6G 显存只够 batch=4
+python tools/fix_asr.py $BLK_WORK/had/asr/p1.json source/p1/BLK-002_p1_asr_fixed.json
+python tools/make_blocks.py source/p1/BLK-002_p1_asr_fixed.json source/p1/BLK-002_p1_blocks.jsonl 340
+python tools/align.py && python tools/translate_batches.py --per 15
+python tools/collect_zh.py && python tools/build_deliverables.py && python tools/check_all.py
+```
