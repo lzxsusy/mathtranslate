@@ -40,6 +40,7 @@ sy02-31/
   README.md            本文件
   SCHEMA.md            字段与校验口径
   MAP.md               印刷页 → 卡片（由 tools/gen_map.py 生成）
+  NOTES.md             待复核清单（24 条，按六轨）
   cards/concepts/*.json
   cards/derivations/*.json
   index.jsonl          由 tools/gen_index.py 生成
