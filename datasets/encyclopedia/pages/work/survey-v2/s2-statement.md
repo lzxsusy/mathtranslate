@@ -46,7 +46,7 @@ $\mathrm{Bun}_G$ 的几何性质决定了陈述的技术形态，值得逐条记
 
 ![BZ26 Figure 2：Bun_G 的尖点与分层](../assets/bz26-fig2-bung-cusps.jpg)
 
-*图 2-1：BZ26 Figure 2——$\mathrm{Bun}_G$ 的「泪滴」主体与逐层尖点：Codim 0 是主分层，Codim 1 出现 Levi 尾巴，Codim 2 继续退化。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 2；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+*图 2-1（BZ26 Figure 2）：**绘者官方图说**——$\mathrm{Bun}_G$ 的分层：Codim 0 是主分层，Codim 1 出现 Levi 尾巴，Codim 2 继续退化，每一层的边界由上一层构成。它强调 $\mathrm{Bun}_G$ 的「泪滴」整体形状与非拟紧性：最外层并不封闭，尖点方向可以无限逃逸，这正是 (a) 中「尾巴」的视觉对应。示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 2；绘者 Elliot Kienzle 的官方图说见 <https://chessapig.github.io/art/langlands#slide=3bun-g>；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
 为什么不能只用普通范畴？因为 Hecke 函子只有在同调意义下才有正确的复合与交换性：$\mathrm{Hck}$ 上的卷积只是「相干同伦意义下的」乘法，取同伦不变量之后才得到严格结合的结构。这正是导出范畴与 $(\infty,1)$-范畴进入陈述的原因；六函子形式化必须整体搬运，不是偏好，而是使「修改丛」的复合能够结合。（c）它有按 Levi 子群的分层，最不紧的部分纤维化到 $\mathrm{Bun}_T$，这些分层正是 Eisenstein 级数的几何来源，也是 §3 按 Levi 归纳的对象。
 
@@ -116,7 +116,7 @@ de Rham 版本是代数几何版本：$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}(X)
 
 ![BZ26 Figure 3：Hitchin 纤维化](../assets/bz26-fig3-hitchin-fibration.jpg)
 
-*图 2-2：BZ26 Figure 3——$\mathrm{Bun}_G$（左上）、余切纤维、Hitchin 纤维的环状体、零纤维中的整体幂零锥 $\mathrm{Nilp}$（左下），以及底部薄片标出的 Whittaker 层微支撑。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 3；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+*图 2-2（BZ26 Figure 3）：**绘者官方图说**（The Hitchin fibration and the Whittaker sheaf）——① $\mathrm{Bun}_G$ 出现在 Hitchin 模空间内部；② $\mathrm{Bun}_G$ 住在幂零锥里，但不是整个幂零锥；③ $\mathrm{Bun}_G$「接近」一个环面：Hitchin 纤维化附近的纤维是环面；④ Whittaker 层支撑在 Hitchin 截面上，它不与 $\mathrm{Bun}_G$ 相交，而与幂零锥的另一个不可约分量相交；⑤ Whittaker 层在几何 Langlands 的谱分解中扮演「白色」——所以绘者把它画成一片白色麦田（Whittaker 的字面意是「白色田野」，white field）。这张图解释了为什么 §2.4 说幂零支撑落在谱侧、§3.2 说 Whittaker 层是最「白」（最尖）的层。示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 3；绘者 Elliot Kienzle 的官方图说见 <https://chessapig.github.io/art/langlands#slide=2hitchin>；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
 还有一处术语陷阱：Betti 自守侧也有一个叫「幂零支撑」的条件（作用在 $\mathrm{Bun}_G$ 的层上），它与谱侧的幂零奇异支撑只是名字相似、内容无关；BZ26 用「remarkably, not closely related」提醒读者不要合并〔BZ26 §5.1 p.22 脚注〕。辨析「幂零」时必须说清是哪一侧。
 

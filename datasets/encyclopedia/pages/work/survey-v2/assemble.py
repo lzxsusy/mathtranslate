@@ -46,7 +46,7 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 TITLE = "几何 Langlands 纲领：综述与导航"
 NOTE = (
-    "本页是 v2.0.6 长篇综述与导航（2026-11-29 根据盲审清单 B 逐条核原文后的勘误版：按 de Rham/Betti 分开自守范畴、修正 GL₁ 维数与「单值/纤维求值」术语、把 Hitchin 纤维化放回 Higgs 侧、补 SU(2)↔SO(3) 与粗 Langlands 函子的伴随关系；全部改动列在附录 F「勘误与正负对照」；状态 reviewed）。v2.0.5 已含 Ben-Zvi 综述的三幅艺术插图（绘者 Elliot Kienzle，画廊 https://chessapig.github.io/art/langlands）：§1.3 Mellin 变换、§2.2 Bun_G 的尖点分层、§2.4 Hitchin 纤维化与整体幂零锥；图注均标 BZ26 图号、版权与撤下声明。叙事底本：D. Ben-Zvi, "
+    "本页是 v2.0.7 长篇综述与导航（2026-11-29 根据盲审清单 B 逐条核原文后的勘误版：按 de Rham/Betti 分开自守范畴、修正 GL₁ 维数与「单值/纤维求值」术语、把 Hitchin 纤维化放回 Higgs 侧、补 SU(2)↔SO(3) 与粗 Langlands 函子的伴随关系；全部改动列在附录 F「勘误与正负对照」；状态 reviewed）。v2.0.5 已含 Ben-Zvi 综述的三幅艺术插图（绘者 Elliot Kienzle，画廊 https://chessapig.github.io/art/langlands）：§1.3 Mellin 变换、§2.2 Bun_G 的尖点分层、§2.4 Hitchin 纤维化与整体幂零锥；图注均标 BZ26 图号、版权与撤下声明；v2.0.7 将绘者 Elliot Kienzle 的官方图说（Mellin 谱分解、Bun_G 分层、Hitchin 纤维化与 Whittaker 层「白色麦田」）译入图注并给出画廊锚点。叙事底本：D. Ben-Zvi, "
     "*What is the Geometric Langlands Correspondence about?*"
     "（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；"
     "证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；"
@@ -99,7 +99,7 @@ def build_front_matter(cards: dict[str, Path], used: list[str]) -> str:
         "  - 几何朗兰兹纲领",
         "kind: topic",
         "status: reviewed",
-        "version: 2.0.6",
+        "version: 2.0.7",
         "reviewed_by:",
         "  - lead",
         "reviewed_on: 2026-11-29",

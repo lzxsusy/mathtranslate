@@ -37,7 +37,8 @@
 
 ### F.4 插图来源与致谢
 
-- 图 1-1（Mellin 变换）、图 2-2（$\mathrm{Bun}_G$ 的尖点与 Hitchin 纤维化）等三幅 Ben-Zvi 综述插图，绘者为 **Elliot Kienzle**，出自其 Langlands 画廊：<https://chessapig.github.io/art/langlands>；原图随 David Ben-Zvi, *What is the Geometric Langlands Correspondence about?*, AMS Current Events Bulletin（arXiv:2605.23167v1, 2026）发表，版权归原作者与绘者，本页按引用与教学用途使用，权利人通知即撤。
+- 图 1-1（Mellin 变换）、图 2-1（$\mathrm{Bun}_G$ 分层）、图 2-2（Hitchin 纤维化与 Whittaker 层）三幅 Ben-Zvi 综述插图，绘者为 **Elliot Kienzle**，出自其 Langlands 画廊：<https://chessapig.github.io/art/langlands>；原图随 David Ben-Zvi, *What is the Geometric Langlands Correspondence about?*, AMS Current Events Bulletin（arXiv:2605.23167v1, 2026）发表，版权归原作者与绘者，本页按引用与教学用途使用，权利人通知即撤。
+- 绘者对三幅图的官方图说标题分别是 **The Mellin transform on Sheaves**（`#slide=1mellin`：层上 Mellin 变换是 $\mathrm{Loc}(\mathbb{C}^\times)$ 与 $\mathrm{QCoh}(\mathbb{C}^\times)$ 的范畴等价；绘者画成字面「谱分解」，局部系统拆成各光谱、覆叠局部系统送单点、摩天层=「白光」）、**Moduli space of $G$-bundles**（`#slide=3bun-g`：强调分层，每一层的边界由上一层构成）、**The Hitchin fibration and the Whittaker sheaf**（`#slide=2hitchin`：$\mathrm{Bun}_G$ 出现在 Hitchin 模空间内部、住在幂零锥里但不等于整个锥、附近纤维是环面、Whittaker 层支撑在 Hitchin 截面上且与 $\mathrm{Bun}_G$ 不相交、它在谱分解中扮演「白色」故画成白色麦田）。本版已把这三段官方图说译入正文图注（图 1-1、2-1、2-2），并在图注给出画廊锚点。
 - 图 4-x（F09 三角与对偶奇异纤维）出自 Frenkel, *Gauge theory and Langlands duality*（Bourbaki n° 1010, arXiv:0906.2747）的示意图，版权归原作者。
 - 站点渲染版（`site/gl/geometric-langlands.html`）由 `tools/build_topics.py` 生成，图片从 `datasets/encyclopedia/assets/` 复制到 `site/gl/assets/`；仓库内 Markdown 预览时图片路径相对 `site/gl/` 解析。
 

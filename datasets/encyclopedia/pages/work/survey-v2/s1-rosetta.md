@@ -63,7 +63,7 @@ L-函数是这套对应的度量衡。一个自守 L-函数在收敛域内是 Eu
 
 ![BZ26 Figure 1：Mellin 变换的视觉隐喻](../assets/bz26-fig1-mellin.jpg)
 
-*图 1-1：BZ26 Figure 1——「谱」把单色局部系统送到它们的「颜色」；白色摩天层对应「白光」。这是 Mellin 变换的视觉隐喻，不是证明。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 1；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+*图 1-1（BZ26 Figure 1）：**绘者官方图说**——左边是 $\mathrm{Loc}(\mathbb{C}^\times)$，局部系统画成 $\mathbb{C}^\times$ 上的覆叠；右边是谱侧 $\mathrm{QCoh}(\mathbb{C}^\times)$。层上的 Mellin 变换是两个范畴之间的等价，绘者把它画成字面意义的「谱分解」：每个局部系统被拆成它的各个「光谱」；对应有限覆叠的局部系统在谱映射下被送到单点；摩天层扮演「白光」，它分解到每一种光谱各一份。读图时把「颜色」换成「局部系统的单值/谱参数」，就是 §2 里 Hecke 特征值的几何版本。这是视觉隐喻，不是证明。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 1；绘者 Elliot Kienzle 的官方图说见 <https://chessapig.github.io/art/langlands#slide=1mellin>；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
 在几何设定里，对偶群通过两条定理出现。第一条是几何 Satake：球 Hecke 范畴 $\mathrm{Sph}_G=\mathrm{Shv}(\mathrm{Gr}_G)^{L^+G}$ 作为对称单子范畴等价于 $\mathrm{Rep}(\hat G)$〔SCH26 定理 2.4 p.14；BZ26 §3.3 p.16〕。第二条是谱作用：$\bigotimes_{x\in X}\mathrm{Sph}_x$ 在层范畴上的作用经过 $\mathrm{QCoh}(\mathrm{LocSys}_{\hat G})$ 分解，于是「Hecke 联合特征值」被替换为「$\hat G$-局部系统」〔SCH26 定理 2.7 p.16；BZ26 §3.5 p.17〕。换句话说，$\hat G$ 不是从数论里搬来的装饰，它就是 Hecke 算子族的谱空间；几何 Langlands 的「现代陈述」就是把「$A(M/\Gamma)$ 的谱分解」升级为「$D(\mathrm{Bun}_G)$ 在 $\mathrm{LocSys}_{\hat G}$ 上的分解」。
 

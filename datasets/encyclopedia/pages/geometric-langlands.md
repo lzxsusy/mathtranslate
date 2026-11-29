@@ -9,7 +9,7 @@ aliases:
   - 几何朗兰兹纲领
 kind: topic
 status: reviewed
-version: 2.0.6
+version: 2.0.7
 reviewed_by:
   - lead
 reviewed_on: 2026-11-29
@@ -34,7 +34,7 @@ entries:
 parents:
   - page/langlands-program
 order: 20
-note: 本页是 v2.0.6 长篇综述与导航（2026-11-29 根据盲审清单 B 逐条核原文后的勘误版：按 de Rham/Betti 分开自守范畴、修正 GL₁ 维数与「单值/纤维求值」术语、把 Hitchin 纤维化放回 Higgs 侧、补 SU(2)↔SO(3) 与粗 Langlands 函子的伴随关系；全部改动列在附录 F「勘误与正负对照」；状态 reviewed）。v2.0.5 已含 Ben-Zvi 综述的三幅艺术插图（绘者 Elliot Kienzle，画廊 https://chessapig.github.io/art/langlands）：§1.3 Mellin 变换、§2.2 Bun_G 的尖点分层、§2.4 Hitchin 纤维化与整体幂零锥；图注均标 BZ26 图号、版权与撤下声明。叙事底本：D. Ben-Zvi, *What is the Geometric Langlands Correspondence about?*（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。
+note: 本页是 v2.0.7 长篇综述与导航（2026-11-29 根据盲审清单 B 逐条核原文后的勘误版：按 de Rham/Betti 分开自守范畴、修正 GL₁ 维数与「单值/纤维求值」术语、把 Hitchin 纤维化放回 Higgs 侧、补 SU(2)↔SO(3) 与粗 Langlands 函子的伴随关系；全部改动列在附录 F「勘误与正负对照」；状态 reviewed）。v2.0.5 已含 Ben-Zvi 综述的三幅艺术插图（绘者 Elliot Kienzle，画廊 https://chessapig.github.io/art/langlands）：§1.3 Mellin 变换、§2.2 Bun_G 的尖点分层、§2.4 Hitchin 纤维化与整体幂零锥；图注均标 BZ26 图号、版权与撤下声明；v2.0.7 将绘者 Elliot Kienzle 的官方图说（Mellin 谱分解、Bun_G 分层、Hitchin 纤维化与 Whittaker 层「白色麦田」）译入图注并给出画廊锚点。叙事底本：D. Ben-Zvi, *What is the Geometric Langlands Correspondence about?*（AMS Current Events Bulletin / arXiv:2605.23167v1，2026）；证明底本：P. Scholze, *Geometric Langlands*（Séminaire Bourbaki n°1252，2026）中译；技术底本：陈麟《几何 Langlands 理论导论》中译、Laumon 2002 Bourbaki 906 中译；物理侧底本：Kapustin–Witten 2006 中译、Witten 2008 中译、Frenkel 2009 Bourbaki 中译。概念旁的资料卡宏（card 宏，ID 见附录 D）指向资料卡，〔…〕标记指向仓库内文献页，简称与页码基准见 §0.5 与附录 C。
 compiled_from:
   - id: bzg/concept/glc-overview
     hash: 6c1bc851d5ef9680
@@ -392,7 +392,7 @@ L-函数是这套对应的度量衡。一个自守 L-函数在收敛域内是 Eu
 
 ![BZ26 Figure 1：Mellin 变换的视觉隐喻](../assets/bz26-fig1-mellin.jpg)
 
-*图 1-1：BZ26 Figure 1——「谱」把单色局部系统送到它们的「颜色」；白色摩天层对应「白光」。这是 Mellin 变换的视觉隐喻，不是证明。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 1；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+*图 1-1（BZ26 Figure 1）：**绘者官方图说**——左边是 $\mathrm{Loc}(\mathbb{C}^\times)$，局部系统画成 $\mathbb{C}^\times$ 上的覆叠；右边是谱侧 $\mathrm{QCoh}(\mathbb{C}^\times)$。层上的 Mellin 变换是两个范畴之间的等价，绘者把它画成字面意义的「谱分解」：每个局部系统被拆成它的各个「光谱」；对应有限覆叠的局部系统在谱映射下被送到单点；摩天层扮演「白光」，它分解到每一种光谱各一份。读图时把「颜色」换成「局部系统的单值/谱参数」，就是 §2 里 Hecke 特征值的几何版本。这是视觉隐喻，不是证明。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 1；绘者 Elliot Kienzle 的官方图说见 <https://chessapig.github.io/art/langlands#slide=1mellin>；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
 在几何设定里，对偶群通过两条定理出现。第一条是几何 Satake：球 Hecke 范畴 $\mathrm{Sph}_G=\mathrm{Shv}(\mathrm{Gr}_G)^{L^+G}$ 作为对称单子范畴等价于 $\mathrm{Rep}(\hat G)$〔SCH26 定理 2.4 p.14；BZ26 §3.3 p.16〕。第二条是谱作用：$\bigotimes_{x\in X}\mathrm{Sph}_x$ 在层范畴上的作用经过 $\mathrm{QCoh}(\mathrm{LocSys}_{\hat G})$ 分解，于是「Hecke 联合特征值」被替换为「$\hat G$-局部系统」〔SCH26 定理 2.7 p.16；BZ26 §3.5 p.17〕。换句话说，$\hat G$ 不是从数论里搬来的装饰，它就是 Hecke 算子族的谱空间；几何 Langlands 的「现代陈述」就是把「$A(M/\Gamma)$ 的谱分解」升级为「$D(\mathrm{Bun}_G)$ 在 $\mathrm{LocSys}_{\hat G}$ 上的分解」。
 
@@ -566,7 +566,7 @@ $\mathrm{Bun}_G$ 的几何性质决定了陈述的技术形态，值得逐条记
 
 ![BZ26 Figure 2：Bun_G 的尖点与分层](../assets/bz26-fig2-bung-cusps.jpg)
 
-*图 2-1：BZ26 Figure 2——$\mathrm{Bun}_G$ 的「泪滴」主体与逐层尖点：Codim 0 是主分层，Codim 1 出现 Levi 尾巴，Codim 2 继续退化。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 2；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+*图 2-1（BZ26 Figure 2）：**绘者官方图说**——$\mathrm{Bun}_G$ 的分层：Codim 0 是主分层，Codim 1 出现 Levi 尾巴，Codim 2 继续退化，每一层的边界由上一层构成。它强调 $\mathrm{Bun}_G$ 的「泪滴」整体形状与非拟紧性：最外层并不封闭，尖点方向可以无限逃逸，这正是 (a) 中「尾巴」的视觉对应。示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 2；绘者 Elliot Kienzle 的官方图说见 <https://chessapig.github.io/art/langlands#slide=3bun-g>；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
 为什么不能只用普通范畴？因为 Hecke 函子只有在同调意义下才有正确的复合与交换性：$\mathrm{Hck}$ 上的卷积只是「相干同伦意义下的」乘法，取同伦不变量之后才得到严格结合的结构。这正是导出范畴与 $(\infty,1)$-范畴进入陈述的原因；六函子形式化必须整体搬运，不是偏好，而是使「修改丛」的复合能够结合。（c）它有按 Levi 子群的分层，最不紧的部分纤维化到 $\mathrm{Bun}_T$，这些分层正是 Eisenstein 级数的几何来源，也是 §3 按 Levi 归纳的对象。
 
@@ -636,7 +636,7 @@ de Rham 版本是代数几何版本：$\mathrm{LocSys}^{\mathrm{dR}}_{\hat G}(X)
 
 ![BZ26 Figure 3：Hitchin 纤维化](../assets/bz26-fig3-hitchin-fibration.jpg)
 
-*图 2-2：BZ26 Figure 3——$\mathrm{Bun}_G$（左上）、余切纤维、Hitchin 纤维的环状体、零纤维中的整体幂零锥 $\mathrm{Nilp}$（左下），以及底部薄片标出的 Whittaker 层微支撑。它是示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 3；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
+*图 2-2（BZ26 Figure 3）：**绘者官方图说**（The Hitchin fibration and the Whittaker sheaf）——① $\mathrm{Bun}_G$ 出现在 Hitchin 模空间内部；② $\mathrm{Bun}_G$ 住在幂零锥里，但不是整个幂零锥；③ $\mathrm{Bun}_G$「接近」一个环面：Hitchin 纤维化附近的纤维是环面；④ Whittaker 层支撑在 Hitchin 截面上，它不与 $\mathrm{Bun}_G$ 相交，而与幂零锥的另一个不可约分量相交；⑤ Whittaker 层在几何 Langlands 的谱分解中扮演「白色」——所以绘者把它画成一片白色麦田（Whittaker 的字面意是「白色田野」，white field）。这张图解释了为什么 §2.4 说幂零支撑落在谱侧、§3.2 说 Whittaker 层是最「白」（最尖）的层。示意画，不是精确的几何定理。图源：Ben-Zvi, arXiv:2605.23167v1, Figure 3；绘者 Elliot Kienzle 的官方图说见 <https://chessapig.github.io/art/langlands#slide=2hitchin>；版权归原作者与绘者，按引用与教学用途使用，权利人通知即撤。*
 
 还有一处术语陷阱：Betti 自守侧也有一个叫「幂零支撑」的条件（作用在 $\mathrm{Bun}_G$ 的层上），它与谱侧的幂零奇异支撑只是名字相似、内容无关；BZ26 用「remarkably, not closely related」提醒读者不要合并〔BZ26 §5.1 p.22 脚注〕。辨析「幂零」时必须说清是哪一侧。
 
@@ -1942,7 +1942,8 @@ flowchart TD
 
 ### F.4 插图来源与致谢
 
-- 图 1-1（Mellin 变换）、图 2-2（$\mathrm{Bun}_G$ 的尖点与 Hitchin 纤维化）等三幅 Ben-Zvi 综述插图，绘者为 **Elliot Kienzle**，出自其 Langlands 画廊：<https://chessapig.github.io/art/langlands>；原图随 David Ben-Zvi, *What is the Geometric Langlands Correspondence about?*, AMS Current Events Bulletin（arXiv:2605.23167v1, 2026）发表，版权归原作者与绘者，本页按引用与教学用途使用，权利人通知即撤。
+- 图 1-1（Mellin 变换）、图 2-1（$\mathrm{Bun}_G$ 分层）、图 2-2（Hitchin 纤维化与 Whittaker 层）三幅 Ben-Zvi 综述插图，绘者为 **Elliot Kienzle**，出自其 Langlands 画廊：<https://chessapig.github.io/art/langlands>；原图随 David Ben-Zvi, *What is the Geometric Langlands Correspondence about?*, AMS Current Events Bulletin（arXiv:2605.23167v1, 2026）发表，版权归原作者与绘者，本页按引用与教学用途使用，权利人通知即撤。
+- 绘者对三幅图的官方图说标题分别是 **The Mellin transform on Sheaves**（`#slide=1mellin`：层上 Mellin 变换是 $\mathrm{Loc}(\mathbb{C}^\times)$ 与 $\mathrm{QCoh}(\mathbb{C}^\times)$ 的范畴等价；绘者画成字面「谱分解」，局部系统拆成各光谱、覆叠局部系统送单点、摩天层=「白光」）、**Moduli space of $G$-bundles**（`#slide=3bun-g`：强调分层，每一层的边界由上一层构成）、**The Hitchin fibration and the Whittaker sheaf**（`#slide=2hitchin`：$\mathrm{Bun}_G$ 出现在 Hitchin 模空间内部、住在幂零锥里但不等于整个锥、附近纤维是环面、Whittaker 层支撑在 Hitchin 截面上且与 $\mathrm{Bun}_G$ 不相交、它在谱分解中扮演「白色」故画成白色麦田）。本版已把这三段官方图说译入正文图注（图 1-1、2-1、2-2），并在图注给出画廊锚点。
 - 图 4-x（F09 三角与对偶奇异纤维）出自 Frenkel, *Gauge theory and Langlands duality*（Bourbaki n° 1010, arXiv:0906.2747）的示意图，版权归原作者。
 - 站点渲染版（`site/gl/geometric-langlands.html`）由 `tools/build_topics.py` 生成，图片从 `datasets/encyclopedia/assets/` 复制到 `site/gl/assets/`；仓库内 Markdown 预览时图片路径相对 `site/gl/` 解析。
 

@@ -5,7 +5,8 @@
 
 | 版本 | 日期 | 状态 | 文件 | 说明 |
 |---|---|---|---|---|
-| 2.0.6 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.6-2026-11-29.md` | 当前版：盲审清单 B 逐条核验后的勘误版——按版本分开 de Rham/Betti 自守范畴、修正 GL₁ 维数与「单值/纤维求值」术语、Hitchin 放回 Higgs 侧、补粗函子伴随与 SU(2)↔SO(3)，新增附录 F 正负对照 |
+| 2.0.7 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.7-2026-11-29.md` | 当前版：三幅 Ben-Zvi 插图的图注补入绘者 Elliot Kienzle 的官方图说（Mellin 谱分解 / Bun_G 分层 / Hitchin 纤维化与 Whittaker 层「白色麦田」），并加画廊锚点；附录 F.4 同步 |
+| 2.0.6 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.6-2026-11-29.md` | 上一版：盲审清单 B 逐条核验后的勘误版——按版本分开 de Rham/Betti 自守范畴、修正 GL₁ 维数与「单值/纤维求值」术语、Hitchin 放回 Higgs 侧、补粗函子伴随与 SU(2)↔SO(3)，新增附录 F 正负对照 |
 | 2.0.5 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.5-2026-11-29.md` | 上一版：嵌入 Ben-Zvi 2026 的三幅手绘插图（Mellin 变换、Bun_G 尖点分层、Hitchin 纤维化） |
 | 2.0.4 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.4-2026-11-29.md` | 上一版：嵌入 F09 三角 (5.3) 与 §6.1 对偶奇异纤维图，站点支持图片 |
 | 2.0.3 | 2026-11-29 | reviewed | `geometric-langlands-v2.0.3-2026-11-29.md` | 上一版：在 2.0.2 上回填 Frenkel 2009 物理细节（§4.9 三角、§4.10 Nahm/Arthur/6d），新增 frenkel09 两张卡 |
