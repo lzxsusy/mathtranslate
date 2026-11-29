@@ -1,11 +1,11 @@
 """把 BLK-001 的对齐结果压成「卡片 ↔ 视频时间轴」的索引。
 
-usage: python gen_video_links.py [--out <datasets/raskin_glc/video_links.jsonl>]
+usage: python gen_video_links.py [--out <13_lecture_notes/cards/raskin_glc_video_links.jsonl>]
 
 输入：source/BLK-001_cards_hits.jsonl（哪张卡出现在哪些块）
       source/BLK-001_alignment.jsonl（块 → t0/t1）
 输出：每张卡一行 {card, source, url, blocks, blocks_count, t0, t1, hhmm}
-      由 `datasets/.../工程文件/tools/gen_cards.py` 在重建 index.jsonl 时并入 `video` 字段。
+      只落在 13_lecture_notes/cards/ 下，**不并入 datasets/**（视频派生物与正常数据集隔离）。
 """
 import argparse
 import json
@@ -25,7 +25,8 @@ def hhmm(t):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default=os.path.join(os.path.dirname(paths.DATASET), 'video_links.jsonl'))
+    ap.add_argument('--out', default=os.path.normpath(
+        os.path.join(paths.BLK, '..', 'cards', 'raskin_glc_video_links.jsonl')))
     args = ap.parse_args()
 
     rows = [json.loads(l) for l in open(paths.ALIGN, encoding='utf-8') if l.strip()]

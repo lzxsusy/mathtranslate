@@ -1,5 +1,12 @@
 # 13_lecture_notes · 视频讲义笔记专栏
 
+> ## ⚠️ 测试项目：整栏可搬走
+>
+> - **性质**：本栏是**测试项目**，产物只服务于「录像 → 英中对照语料」实验，不是正式语料。
+> - **隔离**：与正常语料完全隔离——`08_source_code/`、`01_corpus_zh/`、`datasets/` 中没有任何文件引用本栏；本栏只读取 `datasets/` 的资料卡做核对，产物（含视频锚点索引）全部落在本栏 `cards/`。
+> - **整栏撤除**：`git rm -r 13_lecture_notes`（或把整个目录移出仓）后，只需回滚 `00_README.md` 目录表里本栏那一行，以及 `04_playbook/24`、`04_playbook/32` 中提到本栏的段落，其余不受影响。
+> - **现有条目**：VLN-001、BLK-001、BLK-002（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
+
 本专栏收**视频形式**的数学讲义（会议报告、系列课、暑期学校），把「只有录像」的知识变成
 可检索、可引用、可训练的文本：**逐页幻灯片转写 + 讲者原话摘录 + 时间轴**。
 
@@ -23,6 +30,8 @@
 ```
 13_lecture_notes/
   README.md                      本文件（专栏索引）
+  queue/                         队列与候选 TSV（视频语料队列、PACM 讲座/课程候选）
+  cards/                         视频锚点索引（从 datasets/ 移入，只作建卡参考）
   VLN-<三位序号>_<姓氏><年份>_<短题>/    幻灯片类
     README.md                    元数据卡 + 产物清单 + 复现命令
     notes/main.tex               笔记源码（xelatex/ctexart）
@@ -44,6 +53,7 @@
 |---|---|---|---|---|---|---|---|
 | [VLN-001](VLN-001_witten2021_branes_gl/) | Edward Witten（IAS） | Quantization by Branes and Geometric Langlands | 02:04:53 | 228 | 109 | B | [PDF](VLN-001_witten2021_branes_gl/notes/VLN-001_讲义笔记_v1.pdf) |
 | [BLK-001](BLK-001_raskin2025_glpc/) | Sam Raskin（Columbia） | Geometric Langlands for projective curves · 第五讲 | 01:24:08 | —（黑板） | 89 | B | [英中对照](BLK-001_raskin2025_glpc/source/BLK-001_corpus_en_zh.md) |
+| [BLK-002](BLK-002_raskin2026_hadamard/) | Sam Raskin（Columbia） | Hadamard 讲座：几何 Langlands 的若干方面 · 6 讲 | 12:22:44（p1 02:01:44） | —（黑板） | 115（p1） | B | [p1 英中对照](BLK-002_raskin2026_hadamard/source/p1/BLK-002_p1_corpus_en_zh.md) |
 
 「页数」是录像里 deck 的实际页数；"块数"是按讲者翻页与逐步显示（build）折叠后的内容块数。
 两者不等是正常的：讲者常在同一页停很久，也会一口气翻过去。黑板类（`BLK-`）没有讲义页，
@@ -51,9 +61,9 @@
 
 ## 排队与每日节拍
 
-手上的视频不止这两条，队列账本在 [`视频语料排队_2026-11.md`](视频语料排队_2026-11.md) 与
-`_meta/视频语料队列.tsv`（当前 20 条：Gaitsgory 2021 八讲、Gan 2025 两讲、Simpson 2024 三讲、
-Lin Chen 2023 前七讲）。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
+手上的视频不止这三条，队列账本在 [`视频语料排队_2026-11.md`](视频语料排队_2026-11.md) 与
+[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 26 条：Gaitsgory 2021 八讲、Gan 2025 两讲、
+Simpson 2024 三讲、Lin Chen 2023 前七讲）。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
 不追进度。PACM 来源的录像**只做中文导读**（页面明写不得转载），不做逐字稿；只有可自由引用的
 公开讲座才走 `BLK-`/逐页转写的全量路线。
 

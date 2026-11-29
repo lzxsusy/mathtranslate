@@ -36,13 +36,3 @@ python tools/card_spec_check.py --set raskin_glc --strict
 ```
 
 `related` 只指向本集内已存在的 id；`rights` 统一为 `rewritten`（中文重述，不复制原文）。
-
-## 视频锚点（2026-11-29 起）
-
-`index.jsonl` 里被讲到的卡多一个 `video` 字段，指向 `13_lecture_notes/BLK-001_raskin2025_glpc/`
-（2025-07-11 讲座的 89 块对齐语料）：`{source, url, blocks, blocks_count, t0, t1, hhmm}`。
-
-来源是 `video_links.jsonl`（同目录），由 `BLK-001_raskin2025_glpc/tools/gen_video_links.py` 生成，
-再由本工程的 `工程文件/tools/gen_cards.py` 在重建索引时并入——**不要手改 `index.jsonl`**。
-
-18 张卡里 9 张有 `video`；另外 9 张的内容在讲座没讲到的小节（§1–§4），因此没有视频锚点。
