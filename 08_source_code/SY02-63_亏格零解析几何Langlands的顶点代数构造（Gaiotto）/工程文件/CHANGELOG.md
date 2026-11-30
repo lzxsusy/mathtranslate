@@ -26,6 +26,10 @@
 - RELEASE_REGISTER 行、`_meta/每日翻译计划.tsv`、`_meta/几何Langlands讲座清点.tsv`、站点与统计。
 - 资料卡：待补（下一步）。
 
-### 待办
+### 资料卡（2026-11-30）
 
-- 30 张 concept 卡 + `资料卡/` 五件套；完成后更新投稿信息与 BRIEF。
+- 新建 `datasets/gaiotto21/`：`cards/concepts/` 30 张 concept 卡（A 批 §1–§2.2、B 批 §2.2–§3.1、C 批 §3.2–§5.1），`index.jsonl`、`verification.jsonl`、`md/` 全部生成。
+- `tools/cardlib.py` 自动锚定 `工程文件/work/pages/pNNN.txt` 并核对逐字引文；页码口径“印刷页 = PDF 页 − 1”。
+- `python tools/card_spec_check.py --set gaiotto21 --strict` → `cards=30 hard=0 warn=0`。
+- 工程内 `资料卡/`：`00-速览`、`01-结果清单`、`02-论证地图`、`03-条款索引`、`04-术语文献勘误`、`05-原文勘误详注`。
+- 投稿信息“资料卡”条目、BRIEF 同步更新。
