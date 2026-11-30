@@ -13,4 +13,5 @@
 - **20:26 术语统一**：`totally imaginary` 由「全虚」改为「纯虚（totally imaginary）」，`ch05.tex` 五处。
 - **20:27 定稿编译**：19 页、0 error、0 Overfull/Underfull、0 Missing character、无 hyperref 警告。
 - **20:30 工程文件**：`BRIEF.md`、`STYLE_GUIDE.md`、`work/glossary.tsv`、`work/reader-notes.md`、`work/疑点清单.tsv`、`work/fulltext.txt`、`work/pages/p01–p15.txt` 落盘。
-- **20:40 资料卡**：24 张，`cards/` 五件套 + `kb JSONL`；待复制进发布仓、登记 catalog、提交。
+- **20:40 资料卡**：25 张，`cards/` 五件套 + `kb JSONL`。
+- **20:50 发布**：复制进 `08_source_code/SY02-65_扭子族与几何Langlands谱簇/`（工程文件、源码、资料卡、成品、初译稿），登记 `RELEASE_REGISTER.csv` 与 `site/catalog.json`；提交 `27926ef0`，推送 AtomGit 与 Gitee。

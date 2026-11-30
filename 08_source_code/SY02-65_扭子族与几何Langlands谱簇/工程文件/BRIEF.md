@@ -83,4 +83,4 @@
 
 - 2026-11-30：建立工程；`tools/translate_pages.py` 用本机 Ollama `qwen25-7b:latest` 逐页初译，草稿存 `drafts/pageNN.txt`（15 页，质量只作对照）。
 - 2026-11-30：8 个 chunk 全部完成并逐句校订；xelatex 三遍，19 页，0 error、0 Overfull/Underfull、0 Missing character、无 hyperref 警告。
-- 2026-11-30：资料卡 24 张（`cards/` md 五件套 + kb JSONL）与 `工程文件/` 完成；待复制进发布仓、登记 catalog、git 提交。
+- 2026-11-30：资料卡 25 张（`cards/` md 五件套 + kb JSONL）与 `工程文件/` 完成；已复制进发布仓 `08_source_code/SY02-65_扭子族与几何Langlands谱簇/`，登记 `RELEASE_REGISTER.csv` 与 `site/catalog.json`，并推送 AtomGit（main）与 Gitee（master）。
