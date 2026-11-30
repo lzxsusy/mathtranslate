@@ -32,11 +32,15 @@ opaque RankOneLocalSystem (X : Type) : Type
 opaque PicZero (X : Type) : Type
 
 /-- 占位：Abel–Jacobi 态射 $\varphi\colon X\to\mathrm{Pic}^0(X)$，
-$x\mapsto\mathcal O_X([x]-[x_0])$。 -/
-opaque abelJacobi (X : Type) : X → PicZero X
+$x\mapsto\mathcal O_X([x]-[x_0])$。
 
-/-- 占位：沿态射 $f$ 的拉回 $f^*$（逆变）。 -/
-opaque pullback {Y Z : Type} : (Y → Z) → RankOneLocalSystem Z → RankOneLocalSystem Y
+用 `axiom` 而非 `opaque`：Lean 的 `opaque` 要求结果的类型可合成 `Nonempty`，
+而 `X → PicZero X` 在 `X` 可能为空时合成不出；缺口本身已在卡片里登记，
+这里用 `axiom` 让「没有这个定义」在 `#print axioms` 里可见。 -/
+axiom abelJacobi (X : Type) : X → PicZero X
+
+/-- 占位：沿态射 $f$ 的拉回 $f^*$（逆变）。同上，用 `axiom` 绕过 `opaque` 的 `Nonempty` 要求。 -/
+axiom pullback {Y Z : Type} : (Y → Z) → RankOneLocalSystem Z → RankOneLocalSystem Y
 
 /-- 占位：在原点处刚性化（$\mathrm{Aut}_E$ 在原点的纤维被平凡化）。 -/
 opaque RigidifiedAtOrigin {X : Type} : RankOneLocalSystem (PicZero X) → Prop

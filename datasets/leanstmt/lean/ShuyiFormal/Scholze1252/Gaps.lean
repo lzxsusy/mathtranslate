@@ -1,3 +1,5 @@
+import Mathlib
+
 /-
   Peter Scholze, "Geometric Langlands [after Gaitsgory, Raskin, …]",
   Séminaire Bourbaki, 78e année (2025–2026), n° 1252, Mars 2026 —— 陈述层形式化（缺口 GAP）。
