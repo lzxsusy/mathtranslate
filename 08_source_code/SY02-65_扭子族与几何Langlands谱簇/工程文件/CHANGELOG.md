@@ -15,3 +15,4 @@
 - **20:30 工程文件**：`BRIEF.md`、`STYLE_GUIDE.md`、`work/glossary.tsv`、`work/reader-notes.md`、`work/疑点清单.tsv`、`work/fulltext.txt`、`work/pages/p01–p15.txt` 落盘。
 - **20:40 资料卡**：25 张，`cards/` 五件套 + `kb JSONL`。
 - **20:50 发布**：复制进 `08_source_code/SY02-65_扭子族与几何Langlands谱簇/`（工程文件、源码、资料卡、成品、初译稿），登记 `RELEASE_REGISTER.csv` 与 `site/catalog.json`；提交 `27926ef0`，推送 AtomGit 与 Gitee。
+- **20:44 小模型方法论与机器验收**：写 `04_playbook/35_本地小模型辅助翻译方法论_v1.md`（模型只做对照层、成本停用规则、源文/译文质量分级）、`templates/小模型逐段翻译_prompt模板.md`、`tools/smallmodel_qa.py`；对 15 页初译跑验收（10 绿 / 3 黄 / 2 红；p01 术语黑名单 6 处，p09 输出 27 字即截断），报告存 `工程文件/work/qa_2026-11-30.md`、`工程文件/work/qa_2026-11-30.json`。
