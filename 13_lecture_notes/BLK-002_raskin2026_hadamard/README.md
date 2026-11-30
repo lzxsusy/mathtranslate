@@ -25,7 +25,7 @@
 | 分讲 | 时长 | 视频 cid | 状态 | 产物 |
 | --- | ---: | --- | --- | --- |
 | 1/6 | 02:01:41 | 36633380661 | **完成**（B 级，115 块） | `source/p1/` |
-| 2/6 | 01:47:46 | 36656514640 | **进行中**（第一段 0–01:31:15，83 块） | `source/p2/` |
+| 2/6 | 01:47:46 | 36656514640 | **完成**（B 级，100 块） | `source/p2/` |
 | 3/6 | 02:06:59 | 36678993563 | 排队 | — |
 | 4/6 | 02:00:33 | 36751150012 | 排队 | — |
 | 5/6 | 02:14:04 | 36776249857 | 排队 | — |
@@ -58,30 +58,30 @@
 4. 观众提问的应答里人名（Maxime、Andre 一类）照音记，未核。
 5. 第 1 讲是六讲导论，讲了他的个人路线，与讲义 §1.1 只是「同题不同版」——锚点标到最近的小节，不改写讲义。
 
-## p2 规模与质量（2026-11-29，第一段）
+## p2 规模与质量（2026-11-29 起，全讲跨两日）
 
 | 指标 | 值 |
 | --- | --- |
-| 时长 / 覆盖 | 01:47:46（本段 0.0–5475.0 s，91.3 分钟；5400 s 切点取完整句，余下次日） |
+| 时长 / 覆盖 | 01:47:46（0.0–6457.7 s，107.6 分钟成块；5400 s 处按完整句切两段：11-29 做 0–01:31:15 的 83 块，11-30 续完余下 17 块） |
 | ASR | 168 段 / 9926 词（原始，未清洗） |
 | 纠错表 | 115 条规则，命中 52 条、163 处替换 |
-| 块 | 83 块（全讲切 100 块，本段取前 83 块），均 66 s |
-| 英文 / 中文 | 8314 词 / 44303 字符；中文 10921 字 |
-| 锚点 | 14 个（100% 可在讲义 tex 里 grep 到），77 块锚住，6 块 `aside` |
-| 置信度 | high 46 / medium 37 / low 0 |
-| 页码分布 | p18: 54 · p16: 25 · p3: 2 · p12: 2 |
-| 小节分布 | §5.2: 54 · §5.1: 25 · §1.1: 2 · §4.1: 2（§2、§3 本讲未讲） |
+| 块 | 100 块，均 65 s |
+| 英文 / 中文 | 9929 词 / 53534 字符；中文 19274 字 |
+| 锚点 | 15 个（100% 可在讲义 tex 里 grep 到），93 块锚住，7 块 `aside` |
+| 置信度 | high 51 / medium 49 / low 0 |
+| 页码分布 | p18: 71 · p16: 25 · p3: 2 · p12: 2 |
+| 小节分布 | §5.2: 71 · §5.1: 25 · §1.1: 2 · §4.1: 2（§2、§3 本讲未讲） |
 | 资料卡 | 5 张（`categorical-geometric-langlands`、`coefficient-functor`、`whittaker-coefficient`、`hecke-eigensheaf`、`fourier-deligne-transform`） |
-| 听不清 | 19 处 `〔?〕` |
-| 自检 | `tools/check_all.py --partial` 6/6 |
+| 听不清 | 22 处 `〔?〕` |
+| 自检 | `tools/check_all.py` 6/6（全量） |
 
 **p2 已知问题**：
 
-1. 只做了第一段（到 01:31:15）；余下 01:31:15–01:47:46 与结尾致谢次日续做，因此自检用 `--partial`，不查结尾致谢。
+1. 全讲 01:47:46，超过 100 分钟单元上限，按 90 分钟切两段：11-29 做 0–01:31:15（83 块），11-30 续完 01:31:15–01:47:46（17 块）；两段合起来才是完整一讲。
 2. 讲者本讲没有讲 §2、§3；实际内容是 §1.1/§4.1 的回顾 + §5.2 范畴化 Langlands + §5.1 Whittaker 系数。`notes_map` 表里的「讲次」是**讲义自身**的讲次编号，不是 Hadamard 系列第几讲。
-3. ASR 对 `G∨`、`Shv`、`LocSys`、`QCoh` 一类记号错得较散，115 条纠错规则压到可用；残留 19 处 `〔?〕` 集中在观众提问和讲者自我打断处。
+3. ASR 对 `G∨`、`Shv`、`LocSys`、`QCoh` 一类记号错得较散，115 条纠错规则压到可用；残留 22 处 `〔?〕` 集中在观众提问和讲者自我打断处。
 4. §5.1 页码按 `\srcpage{15}`+1 = p16，§5.2 按 `\srcpage{17}`+1 = p18；块级只记起始页。
-5. 翻译子代理对 `spun-in omega`、`GM`、`LG_coarse`、`Xi-fun-loxis` 等按上下文归一（`Bun_N^Ω`、`G_m`、`LG_coarse`、`X^I`/`LocSys`），未逐字保留 ASR 原样。
+5. 翻译子代理对 `spun-in omega`、`GM`、`LG_coarse`、`Xi-fun-loxis` 等按上下文归一（`Bun_N^Ω`、`G_m`、`LG_coarse`、`X^I`/`LocSys`），未逐字保留 ASR 原样；ASR 把人名念错处（`Kesselman-Schlake`/`Kesselman-Schleicher`）按上下文还原为 Casselman–Shalika 并加一次 `〔?〕`。
 
 
 ## 目录
@@ -112,10 +112,11 @@ python tools/align.py && python tools/translate_batches.py --per 15
 python tools/collect_zh.py && python tools/build_deliverables.py && python tools/check_all.py
 ```
 
-p2 的第一段（90 分钟切分）多了三个参数：
+p2 的锚点表在 `tools/spec_p2.py`，分批用 `--per 14`；全讲（100 块）跨两日续做时，第一段可加 `--until 5400` 只取前 83 块，次日去掉 `--until` 全量重跑（`align.py` 按 id 保留已译 `zh`）：
 
 ```bash
-BLK_PART=p2 python tools/align.py --spec tools/spec_p2.py --until 5400
-BLK_PART=p2 python tools/translate_batches.py --per 14 --until 5400
-BLK_PART=p2 python tools/check_all.py --partial
+BLK_PART=p2 python tools/align.py --spec tools/spec_p2.py
+BLK_PART=p2 python tools/translate_batches.py --per 14
+BLK_PART=p2 python tools/collect_zh.py && BLK_PART=p2 python tools/build_deliverables.py
+BLK_PART=p2 python tools/gen_notes_map.py && BLK_PART=p2 python tools/check_all.py
 ```

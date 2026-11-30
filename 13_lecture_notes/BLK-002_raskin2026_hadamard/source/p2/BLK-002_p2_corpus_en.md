@@ -1,6 +1,6 @@
 # Sam Raskin，Hadamard 讲座 2026（2026-03），几何 Langlands 的若干方面 · 第 2 讲（2/6）— 英文转写
 
-全讲时长 01:47:46（6466 s）；本文件覆盖 00:00:00–01:31:15（第一段，90 分钟处切分；余下 01:31:15–01:47:46 次日续做）。
+全讲时长 01:47:46（6466 s）；本文件覆盖 00:00:00–01:47:38。
 英文为 faster-whisper large-v3 转写 + `BLK-002_p2_fixes.tsv` 纠错后的结果，
 口语未做书面化改写；黑板上写出的公式在文中按纯文本记号出现（`Bun_G`、`coeff_D`、`Rep(G∨)_Ran`…）。
 逐块元数据（页码、节、锚点、资料卡）见 `alignment.jsonl`。
@@ -351,3 +351,71 @@ like if you imagine y was a finite set and you replace QCoh with functions then 
 **[01:29:14–01:31:15]** p18 · §5.2 · `cor:coeff-factors` · 构造
 
 is equivalent to giving a functor actually from QCoh of LS, G∨ de Rham, tensor D-modules on bun G, to vect. And so the one I'm going to choose is the following. So I take the spectral action, and then I take this first Whittaker. coefficient. And so that gives me a pairing from here to here, and therefore a functor like LG course. So if you unwind a little, this LG course is really the unique quasico of locusis, duram, linear functor, so that the following diagram commutes. So basically the diagram that I wrote up there.
+
+**[01:31:23–01:31:54]** p18 · §5.2 · `thm:LG` · 定理
+
+So in other words, there's just some kind of general formalism. It's like very concrete mathematics that maybe comes out sounding a little bit abstract, but it's really just saying the two ingredients I've told you so far about geometric Langlands are enough to characterize this coarse functor. It's somehow exactly the data of a coarse functor like this. So there was this spectral action, and then there was this functor, and then it uniquely lifts.
+
+**[01:31:58–01:33:13]** p18 · §5.2 · `thm:LG` · 定理
+
+And if you think about quasi-co is not that different from IndCoh, which I encourage you generally to do, then we're almost there. And the more precise statement is that there's a sort of theorem which is pretty mild when you're wrapping your head around these things. There exists a unique functor to IndCoh. I'm going to put Nilp, but it doesn't matter. It could have been IndCoh also. The same statement would work. It's just not really the Langlands functor. I just want to give a feeling for what's happening. There exists a unique lift like this. So this is this projection down to QCoh of Luxus.
+
+**[01:33:13–01:34:49]** p18 · §5.2 · `thm:LG` · 定理
+
+G∨ that we discussed last time. And this is this LG course. And this is supposed to have the property that compact objects, so to say small objects in D-modules on 1G, map to bounded below objects. QCoh, LSG check linear, or is that going to be automatic? That's going to be automatic. Yeah. Because, like, the linearity is just about perfect complexes here. Can't fail. Yep. But if you said that linearity, would you then be able to remove your subset? No, no, no. No? Okay. Well, I mean, maybe, like, super a posteriori. Okay, so, but, okay, here's what I'm saying. So, suppose you had an equivalence. Just, someone hands it to you.
+
+**[01:34:49–01:35:15]** p18 · §5.2 · `thm:LG` · 定理
+
+So you can take compact objects in, like, D modules on bun G. Those are going to map to compact objects here. In particular, they're like just some coherent sheaves. They are bounded from below. So that's the way I think about this assertion, is it's just saying, like, if you want a functor that sends compacts to compacts, then there's only a unique possible way to fill in the diagram. But I'm saying something more...
+
+**[01:35:15–01:35:53]** p18 · §5.2 · `thm:LG` · 注
+
+like stupider which is I don't need to know it sends compacts to compacts which kind of saying like it's now a well-posed question so it Basically, just knowing this LG course, I want to say, it's a well-posed question. So you take compact objects and D-modules on Bun_G, those map to some objects here, I want it to map isomorphically onto this Coh_Nilp that we talked about yesterday. That's what geometric Langland says at this point, and I'm just sort of rephrasing that in terms of big categories. And I'm saying that in order to get the functor at the level of big categories, I need to know somehow very little. I need to know something like... So...
+
+**[01:35:53–01:37:47]** p18 · §5.2 · `thm:LG` · 注
+
+Proving the existence, you really do have to do some kind of actual cohomological estimates with these Whittaker coefficients of sheaves on Bun_G. So there is something to prove here. That's what the content is. Yeah. Yeah. I definitely don't know any such assertions and I don't think that's the right I don't think that's... There are questions to ask in that sort of direction. I know the kind of thing you're saying, but I don't think that's exactly the right setup for those kinds of problems. So for each class of steps, Qo can be described as bound with the whole object in particular? Yes. Oh, it's not. I thought that's what you were using here. Oh, sorry, I mean as a sub... Sorry, what did I want to say?
+
+**[01:37:47–01:38:54]** p18 · §5.2 · `thm:LG` · 注
+
+I need that eventually, but, yeah. So, in other words, my argument that... Okay, so, okay, maybe I... Okay, so there were two things. So one was, I was kind of trying to say that if you think about geometric Langlands as an equivalence on small objects, then we're done just with this LG course, we didn't need anything else. So this LG course was enough to characterize the geometric Langlands equivalence just by itself. Now what geometric Langlands should say is compact objects here map to this code Nilp isomorphically.
+
+**[01:38:54–01:40:11]** p18 · §5.2 · `thm:LG` · 注
+
+but I don't want to just deal with small objects because then I can't do all my functors and I can't prove all my theorems so I'm rephrasing it this way instead and it does have some content but so here's so yeah so let me give the the a little bit more discussion so let me say that first that this that Drinfeld and Gaitsgory prove that d-modules on Bun_G is compactly generated which is a more serious theorem than it maybe sounds like. And so now what I'm saying is the following. So giving this functor lg to this IndCoh_Nilp, this is equivalent to giving a functor from d-modules on Bun_G compact to an IndCoh_Nilp. So these are the compact objects for me. Just by ind-extending, that's the universal property of
+
+**[01:40:11–01:40:53]** p18 · §5.2 · `thm:LG` · 注
+
+That's how compactly generated categories work. So this is the restriction. God, I'm going to... My restriction of LG. But now what I've... My hypothesis is that... Oh, sorry. I understand the question I wanted to ask. So when is it true that unbounded below objects in core is the same as category? What is that? So each step is true that bounded below objects in IndCoh...
+
+**[01:40:53–01:41:24]** p18 · §5.2 · `thm:LG` · 注
+
+are the same as bounded double objects with quasi-coherent? Oh, that's true for any like algebraic stack. Okay. So nothing specific about Luxus? No, no. Yeah. The only thing where I would use something specific about Luxus is I really know quasi-coherent is compactly generated using this like spectral localisation functor we wrote down earlier. That's one place where every so often I don't want to lean on general theory and just say I really know that there are enough perfect complexes. It's probably...
+
+**[01:41:25–01:42:26]** p18 · §5.2 · `rem:proof` · 注
+
+probably there are more efficient arguments but yeah and so I do want to highlight for like arithmetically minded people that that somehow for me this is like a big miracle it's a real point of departure versus like the classical theory of automorphic forms so if you think what this functor is doing it's recording the data of all the Whittaker coefficients of a d-module like that's some sort of Kesselman-Schlake thing but like this basically knows the data of like acting like if you think what the ingredients are is like acting by a sheaf which is basically the same as acting by some Hecke functor and then taking the basic Whittaker coefficient and that's what Kesselman-Schleicher tells you is how to interpret that in terms of some other Whittaker coefficients of your automorphic sheaf in particular things like the constant sheaf are sent to zero under this functor in the case of non-abelian groups and so
+
+**[01:42:26–01:43:53]** p18 · §5.2 · `rem:proof` · 注
+
+But... What I'm saying is that just by some sort of categorical nonsense, this playing with small objects and big objects and t-structures, you actually don't really need that problem, because just using the Whittaker models, you can actually reconstruct the functor itself. And that's, for me, it's a very serious point. It's a serious point. For example, in the Fargues–Scholze setting, what this is saying is that there's a Whittaker Just using Whittaker models, you can uniquely characterize the local Langlands correspondence, which is sort of a surprising statement if you think about things in terms of their classical formulations. Sam, I'm sorry, could you remind me what the plus means? Eventually co-connective. Eventually co-connective, thank you. Yeah, so cohomologically bounded from below, finitely many homology.
+
+**[01:43:53–01:44:41]** p18 · §5.2 · `rem:proof` · 注
+
+I know, it's just, yeah. Yeah. Yeah, I guess the content of the existence statement is that compact objects here map into the plus category down here. Other questions?
+
+**[01:44:56–01:45:37]** p18 · §5.2 · `rem:proof` · 注
+
+I mean, I can comment that, in fact, the argument that shows that this maps into D+, actually also shows it maps into the bounded derived category, so you don't really need to worry. Okay, great. No, but the, yeah, the, like, the difference between these two things are infinitely connective objects, and so, yeah. Okay, other questions? Yeah, so...
+
+**[01:45:40–01:46:11]** p18 · §5.2 · `rem:proof` · 注
+
+Yeah, I guess, again, I want to say this, I really want to emphasise this point that, like, you know, for people who work in p-adic groups, like, there's sort of a big role which is played by, like, the work of Kazhdan–Lusztig on affine Hecke algebras, and then that really got reinterpreted by Bezrukavnikov, who went much, much further, with collaborators also, and one of the real starting points for that subject is, again, that you can really reconstruct everything
+
+**[01:46:11–01:46:42]** p18 · §5.2 · `rem:proof` · 注
+
+from the Whittaker model. And you can think of that, like maybe it's not exactly written in that way, but you can think of that as kind of essentially the same mechanism of playing with t-structures and big objects versus small objects and tells you that geometrically, that categorically, really the Whittaker model somehow has within it a lot more information than it does classically. Suitably understood.
+
+**[01:46:43–01:47:38]** p18 · §5.2 · 题外
+
+Okay, and so now I guess I also want to say just ditto étale and Betti settings. So we obtain these Langlands functors. And now what the geometric Langlands conjecture says is that, you know, well, it says that these various functors are in equivalence. Let me not write it on the board. Okay, I think I think that's probably a good stopping point for today so maybe we should stop 10 minutes early and yeah let's leave it there and we'll kind of go on next time so okay thanks everyone
