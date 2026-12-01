@@ -1,0 +1,194 @@
+% preamble.tex —— SY02-71《量子朗兰兹对应》（Gaitsgory 2007）中文译注本 导言区
+% 引擎：XeLaTeX（ctexbook）；要求 0 error / 0 undefined / 0 缺字
+\documentclass[11pt,a4paper,UTF8,fontset=windows,openany,oneside]{ctexbook}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{geometry}
+\geometry{a4paper,top=2.4cm,bottom=2.4cm,left=2.6cm,right=2.6cm,
+  marginparwidth=1.35cm,marginparsep=0.18cm,headsep=0.5cm,footskip=0.9cm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{cd,arrows.meta,positioning}
+\usepackage{tikz-cd}
+\usepackage[shortlabels]{enumitem}
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,
+  citecolor=blue!45!black]{hyperref}
+% 章标题与节标题里含数学时，PDF 书签串会出错；统一关掉书签，保留正文与目录超链接。
+
+% ---------- 版式 ----------
+\linespread{1.18}
+\setlength{\parskip}{0.15em}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{3em}
+\tolerance=3000
+\hbadness=4000
+\ctexset{
+  chapter/format = \Large\bfseries\centering,
+  chapter/name = {},
+  chapter/number = {},
+  chapter/beforeskip = 1.2em,
+  chapter/afterskip = 1.0em,
+  section/format = \large\bfseries\raggedright,
+  subsection/format = \normalsize\bfseries\raggedright,
+  subsubsection/format = \normalsize\bfseries\raggedright,
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 量子朗兰兹对应（Gaitsgory 2007）}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% 节号沿用原文（1–6）：底本用 amsart 的 \section，本译本用无编号章 + 手写号，
+% 以保证章标题里能印出「1」「2」…「6」而目录、页眉同时可用。
+\makeatletter
+% \mysection{1}{标题}      —— 另起一页印节标题（1–6 节及后文都用这个）
+% \mysection*{1}{标题}     —— 不另起页（只给第 1 节用：此时正文首页由
+%                             \pagenumbering{arabic} 已经在上一页清页之后开好，
+%                             再 \clearpage 一次就会多出一张空白页）
+\newcommand{\mysection}{\@ifstar{\mysection@nopage}{\mysection@newpage}}
+\newcommand{\mysection@newpage}[2]{\clearpage\mysection@body{#1}{#2}}
+\newcommand{\mysection@nopage}[2]{\mysection@body{#1}{#2}}
+\newcommand{\mysection@body}[2]{%
+  \thispagestyle{plain}%
+  \@makeschapterhead{#1\quad #2}%
+  \@afterheading
+  \addcontentsline{toc}{chapter}{#1\quad #2}%
+  \markboth{#2}{#2}%
+}
+\makeatother
+
+
+% ---------- 去掉 book 类 openany 下仍会插入的空白页 ----------
+% book.cls 的 \frontmatter/\mainmatter 内部调用 \cleardoublepage，即使 openany
+% 也会在奇数页后补一张空白页（本书仅 20 页，空白页很刺眼），故令其退化为 \clearpage。
+\let\cleardoublepage\clearpage
+
+% ---------- 页锚：原文页码标在切口侧 ----------
+% 底本 11 页，印刷页码 = PDF 页码，无偏移。
+% 用法：\ysrc{4} 表示其后的正文对应底本 p.4。
+\newcommand{\ysrc}[1]{\marginpar{\raggedleft\scriptsize\color{black!55}[#1]}%
+  \hypertarget{src:#1}{}}
+
+% ---------- 段落编号（底本 1.1、1.2、… 的段首编号） ----------
+\newcommand{\pn}[1]{\par\medskip\noindent\textbf{#1.}\hspace{0.35em}\ignorespaces}
+
+% ---------- 定理类环境：编号一律手写，与底本严格一致 ----------
+\newtheorem{iconj}{猜想}
+\newtheorem{ithm}{定理}
+\newtheorem{iprop}{命题}
+\newtheorem{ilem}{引理}
+\newtheorem{idefn}{定义}
+\newtheorem{irem}{注}
+\newtheorem{iexam}{例}
+\newenvironment{conj}[1]{\renewcommand{\theiconj}{#1}\begin{iconj}}{\end{iconj}}
+\newenvironment{thm}[1]{\renewcommand{\theithm}{#1}\begin{ithm}}{\end{ithm}}
+\newenvironment{prop}[1]{\renewcommand{\theiprop}{#1}\begin{iprop}}{\end{iprop}}
+\newenvironment{lem}[1]{\renewcommand{\theilem}{#1}\begin{ilem}}{\end{ilem}}
+\newenvironment{defn}[1]{\renewcommand{\theidefn}{#1}\begin{idefn}}{\end{idefn}}
+\newenvironment{rem}[1]{\renewcommand{\theirem}{#1}\begin{irem}}{\end{irem}}
+\newenvironment{exam}[1]{\renewcommand{\theiexam}{#1}\begin{iexam}}{\end{iexam}}
+\renewenvironment{proof}[1][证明]{\par\medskip\noindent\textit{#1.}\hspace{0.4em}}{\hfill$\square$\par\medskip}
+
+% ---------- 参考文献 ----------
+% 参考文献：\item[AB] 给出条目代号，条目代号左对齐、正文悬挂缩进，条目之间留白
+\newenvironment{refs}{\begin{list}{}{\leftmargin=3.2em\labelwidth=2.3em\labelsep=0.9em
+  \itemindent=0pt\parsep=0.35em\topsep=0.4em\small\raggedright}}{\end{list}}
+
+% ---------- 译注 ----------
+\newcommand{\tn}[1]{\footnote{译者注：#1}}
+% 独立成段的「译注」与「校勘」
+\newenvironment{ynote}{\par\smallskip\noindent{\small\color{black!70}【译注】\ }}{\par\smallskip}
+\newenvironment{jiaokan}{\par\smallskip\noindent{\small\color{black!70}【校勘】\ }}{\par\smallskip}
+
+% ---------- 数学宏（通用） ----------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\GGG}{\mathcal{G}}
+\newcommand{\XX}{\mathcal{X}}
+\newcommand{\TS}{\mathcal{T}}
+\newcommand{\isom}{\xrightarrow{\ \sim\ }}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\ol}{\overline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\ie}{\emph{i.e.}\ }
+\newcommand{\cf}{cf.\ }
+\newcommand{\eps}{\varepsilon}
+
+% ---------- 数学宏（本篇专用） ----------
+\DeclareMathOperator{\Bun}{Bun}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Loc}{Loc}
+\DeclareMathOperator{\Poinc}{Poinc}
+\DeclareMathOperator{\Whit}{Whit}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Fl}{Fl}
+\DeclareMathOperator{\HC}{HC}
+\DeclareMathOperator{\QCoh}{QCoh}
+\DeclareMathOperator{\Conn}{Conn}
+\DeclareMathOperator{\LocSys}{LocSys}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Vect}{Vect}
+\DeclareMathOperator{\wtv}{wt}
+% 群与其对偶
+\newcommand{\Gd}{\check{G}}
+\newcommand{\Td}{\check{T}}
+\newcommand{\Bd}{\check{B}}
+\newcommand{\Nd}{\check{N}}
+\newcommand{\Id}{\check I}
+% 李代数
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\frakgch}{\check{\mathfrak{g}}}
+\newcommand{\frakn}{\mathfrak{n}}
+\newcommand{\fraknch}{\check{\mathfrak{n}}}
+\newcommand{\frakb}{\mathfrak{b}}
+\newcommand{\frakbch}{\check{\mathfrak{b}}}
+\newcommand{\frakh}{\mathfrak{h}}
+% 手性代数 / W-代数
+\newcommand{\Wg}[1]{\mathcal{W}^{#1}_{\frakg}}
+\newcommand{\Wgd}[1]{\mathcal{W}^{#1}_{\frakgch}}
+% 仿射 Kac–Moody 代数
+\newcommand{\gh}[1]{\widehat{\mathfrak{g}}_{#1}}
+\newcommand{\ghd}[1]{\widehat{\check{\mathfrak{g}}}_{#1}}
+\newcommand{\ghs}[1]{\widehat{\mathfrak{g}}^{#1}}
+\newcommand{\ghds}[1]{\widehat{\check{\mathfrak{g}}}^{#1}}
+% 2-函子
+\newcommand{\PsiG}{\Psi^{c,-\frac{1}{c}}_{G\to\Gd}}
+\newcommand{\PsiGd}[1]{\Psi^{#1}_{G\to\Gd}}
+\newcommand{\PhiG}{\Phi_{G\to\Gd}}
+% 常见组合
+\newcommand{\Dmod}[1]{\DD^{#1}}
+\newcommand{\GrG}{\mathrm{Gr}_G}
+\newcommand{\FlG}{\mathrm{Fl}_G}
