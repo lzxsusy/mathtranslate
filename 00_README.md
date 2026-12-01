@@ -23,7 +23,7 @@
 | `06_sessions_raw/` | 全量会话语料（脱敏、zst 压缩） | **4 个分片 / <!--stats:session_bytes|mb-->144.6 MB<!--/stats-->**（Release 附件），仓库只留抽取脚本与分片说明；消息条数与字符数属当日快照，重构后不再在文档里手写 |
 | `07_originals/` | 原文获取指引与书目信息（**不含原文 PDF**） | 本库不发布、不托管、不给原文直链；arXiv 原文请到 arXiv 按编号获取，图书请走出版社/图书馆 |
 | `08_source_code/` | **<!--stats:projects.total-->173<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->160<!--/stats--> 部带 `源码/*.tex`；13 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/03-21/05-19/05-20/05-21/05-22`） |
-| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->72<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
+| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->73<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,431<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
 | `MEMORANDUM_01_论证精读与语料生产.md` | **强制前置读本**：精读与语料生产的科学规程（七条铁律、七级证据、三席三轮协议、unit 八字段、八道闸门、十条红线） | 任何人/智能体开工前必须通读；与任务书冲突时以它为准；网页版 `site/memo.html` |
 | `PLAYBOOK_02_AMS量子场与弦习题推理链_v1.md` | **任务规程**：AMS《量子场与弦》习题课——角色、L0–L5 提示阶梯、卡点冻结、C1–C8 归因、`exercise.jsonl` schema、每周 90 分钟时间盒 | 只用于习题课线；上游是 MEMORANDUM-01；网页版 `site/playbook-ams.html` |
 | `09_thinking/` | AI 思考链的筛选、审计与上传：L0 raw → L1 候选卡 → L2 人工批准链 → L3 审计报告；硬纪律 R1–R12 | 2026-11-20 新建；工具 `tools/thinking_audit.py`；只上传人批准的链，raw reasoning 不入库 |
@@ -42,7 +42,7 @@
 | `06_sessions_raw/` 的 4 个 `.zst` 分片 | <!--stats:session_bytes|mb-->144.6 MB<!--/stats--> | 拼接与校验见 `06_sessions_raw/_分片说明.md` |
 | `03_translations_meta/<编号>/成品/` 的 41 部预印本成品 PDF | <!--stats:pdf.bytes|mb-->50.8 MB<!--/stats--> | 仅限 arXiv / 开放许可底本；逐部直链见 `03_translations_meta/_PDF清单.tsv` |
 
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->19,483<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->605.0 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->19,526<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->605.3 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 
 ## 合规
 

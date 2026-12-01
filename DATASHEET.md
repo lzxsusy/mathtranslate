@@ -1,6 +1,6 @@
 # Dataset Card · 数译中文数学译注语料
 
-> 版本 `v1.7.0`（2026-12-01；数字改由 `_meta/stats.json` 占位符自动刷新：**<!--stats:projects.total-->173<!--/stats--> 部工程 / <!--stats:datasets.sets-->72<!--/stats--> 个数据集 / <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡**；v1.6.0 为 156 部 / 55 集 / 1,990 卡（历史快照，勿引用），v1.5.1 为 144 部 / 47 集 / 1,807 卡，v1.5.0 为 143/46/1,777，v1.4.0 新增 `grassmann/` 90 卡；统计自 v1.3.0 起从 `_meta/stats.json` 单一来源取数）· 维护者：超对称梦想家（chaoduicheng）
+> 版本 `v1.7.0`（2026-12-01；数字改由 `_meta/stats.json` 占位符自动刷新：**<!--stats:projects.total-->173<!--/stats--> 部工程 / <!--stats:datasets.sets-->73<!--/stats--> 个数据集 / <!--stats:datasets.cards_total-->2,431<!--/stats--> 张资料卡**；v1.6.0 为 156 部 / 55 集 / 1,990 卡（历史快照，勿引用），v1.5.1 为 144 部 / 47 集 / 1,807 卡，v1.5.0 为 143/46/1,777，v1.4.0 新增 `grassmann/` 90 卡；统计自 v1.3.0 起从 `_meta/stats.json` 单一来源取数）· 维护者：超对称梦想家（chaoduicheng）
 > 仓库：<https://atomgit.com/lzxSUSUY/mathtranslate> · 镜像：<https://gitee.com/supersymmetry-dream-home/shuyi>
 
 ## 1. 这是什么
@@ -16,7 +16,7 @@
 | 权威层 | `08_source_code/` | **<!--stats:projects.total-->173<!--/stats--> 部工程**的 LaTeX 源码 + 工程文档（其中 **<!--stats:projects.with_tex-->160<!--/stats--> 部带 LaTeX 源码**；13 部无源码，只有成品 PDF 或译本正文） |
 | 衍生层 | `01_corpus_zh/`、`02_trajectories/`、`06_sessions_raw/`（分片在 Release 附件）、`03_translations_meta/` | 语料、轨迹、会话、元数据与术语 |
 | 规范层 | `01_corpus_zh/数语规范/` | **术语 <!--stats:norm.terms-->2,687<!--/stats--> 条 / 记号 76 条 / 冲突 <!--stats:norm.conflicts-->140<!--/stats--> 组 / 宏 <!--stats:norm.macros-->800<!--/stats--> 个**；三份规范（术语+记号、中文语体、对齐卡） |
-| 卡片层 | `datasets/` | **<!--stats:datasets.sets-->72<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡**；其中 `leanstmt/` 是 **47 条自然语言↔Lean 4 对齐卡**（21 certified + 26 gap） |
+| 卡片层 | `datasets/` | **<!--stats:datasets.sets-->73<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,431<!--/stats--> 张资料卡**；其中 `leanstmt/` 是 **47 条自然语言↔Lean 4 对齐卡**（21 certified + 26 gap） |
 | 过程层 | `04_playbook/`、`05_seminar_witten/`、`10_gmn_series/` | 翻译纪律、审校报告、研讨班与 GMN 系列的研究笔记 |
 | 参考层 | `07_refs_nlab/` | nLab 条目摘要 120 条 + 替代来源卡 37 份 + 110 条来源真实性抽查；几何 Langlands 线的术语与引文底账 |
 
@@ -118,7 +118,7 @@ schema 已统一（`_normalize_schema.py`）：`flags` 恒为数组（可为空�
   title        = {数译：中文数学译注文献库（v1.3.0）},
   year         = {2026},
   howpublished = {\url{https://atomgit.com/lzxSUSUY/mathtranslate}},
-  note         = {<!--stats:projects.total-->173<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段中文数学语料 / <!--stats:termbase.total-->2,400<!--/stats--> 条术语 / <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡 / 47 条中文↔Lean 对齐卡 / <!--stats:trajectories-->402<!--/stats--> 条 agent 轨迹}
+  note         = {<!--stats:projects.total-->173<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段中文数学语料 / <!--stats:termbase.total-->2,400<!--/stats--> 条术语 / <!--stats:datasets.cards_total-->2,431<!--/stats--> 张资料卡 / 47 条中文↔Lean 对齐卡 / <!--stats:trajectories-->402<!--/stats--> 条 agent 轨迹}
 }
 ```
 
