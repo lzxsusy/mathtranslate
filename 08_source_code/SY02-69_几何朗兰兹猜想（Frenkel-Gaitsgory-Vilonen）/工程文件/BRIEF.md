@@ -24,7 +24,7 @@
 - 术语：见 `工程文件/work/glossary.tsv`（约 90 条，全部冻结）
 - 质量门：`translate_kit.py gate` + `check`；xelatex 三遍，0 error / 0 Overfull / 0 Missing character
 - 成品：`工程文件/成品/SY02-69_几何朗兰兹猜想（FGV）_中译注本.pdf`
-- 状态：**进行中**（2026-11-30 第 1 夜完成 p1–p20，分册一 25 页已交付，gate/check 通过、0 error/0 Overfull/0 Missing character；第 2 夜续 p21–p41，第 3 夜续 p42–p54 与总校）
+- 状态：**进行中**（2026-11-30 第 1 夜完成 p1–p20，分册一 26 页已交付，gate/check 通过、0 error/0 Overfull/0 Missing character；第 2 夜续 p21–p41，第 3 夜续 p42–p54 与总校）
 
 ## 与原文的边界
 
