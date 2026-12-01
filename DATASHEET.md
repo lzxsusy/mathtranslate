@@ -27,7 +27,7 @@
 
 ## 2. 来源与授权
 
-- 底本分布（`RELEASE_REGISTER.csv` 台账，逐部登记，合计 **<!--stats:sources.rows-->178<!--/stats--> 行**；类型分布见 `_meta/stats.json` 的 `sources.by_type`）。
+- 底本分布（`RELEASE_REGISTER.csv` 台账，逐部登记，合计 **<!--stats:sources.rows-->174<!--/stats--> 行**；类型分布见 `_meta/stats.json` 的 `sources.by_type`）。
 - 发布物**不含任何原文**；不发布原文 PDF，不提供原文下载直链，不托管扫描件或页面图。
 - **许可分两层**（完整条款见 [`LICENSE`](./LICENSE)）：
   - **自产层**（元数据、术语、工程文档、方法、轨迹、站点、脚本、资料卡与对齐卡）：**CC BY 4.0**，署名即可，欢迎训练、研究与商用。

@@ -42,11 +42,11 @@
 | `06_sessions_raw/` 的 4 个 `.zst` 分片 | <!--stats:session_bytes|mb-->144.6 MB<!--/stats--> | 拼接与校验见 `06_sessions_raw/_分片说明.md` |
 | `03_translations_meta/<编号>/成品/` 的 41 部预印本成品 PDF | <!--stats:pdf.bytes|mb-->50.8 MB<!--/stats--> | 仅限 arXiv / 开放许可底本；逐部直链见 `03_translations_meta/_PDF清单.tsv` |
 
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->20,210<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->613.2 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->20,228<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->613.8 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 
 ## 合规
 
-四级发布模型与 9 条红线见 [`COMPLIANCE.md`](./COMPLIANCE.md)：L1 自产全公开、L2 译文公开受限、L3 成品仅外链、L4 原本/扫描件/影印件禁入。每部底本的权利状态、成品去向登记在 [`RELEASE_REGISTER.csv`](./RELEASE_REGISTER.csv)（<!--stats:sources.rows-->178<!--/stats--> 行，逐部有台账；其中 1 条为尚未入库的 `SY02-25`，见 `_meta/资产清点.md`）；提交前的自动检查由 `tools/check_compliance.py` 与 `tools/check_numbers.py` 完成。2026-11-16 的独立评估与整改记录见 [`ASSESSMENT_2026-11-16.md`](./ASSESSMENT_2026-11-16.md)（历史快照）。
+四级发布模型与 9 条红线见 [`COMPLIANCE.md`](./COMPLIANCE.md)：L1 自产全公开、L2 译文公开受限、L3 成品仅外链、L4 原本/扫描件/影印件禁入。每部底本的权利状态、成品去向登记在 [`RELEASE_REGISTER.csv`](./RELEASE_REGISTER.csv)（<!--stats:sources.rows-->174<!--/stats--> 行，逐部有台账；其中 1 条为尚未入库的 `SY02-25`，见 `_meta/资产清点.md`）；提交前的自动检查由 `tools/check_compliance.py` 与 `tools/check_numbers.py` 完成。2026-11-16 的独立评估与整改记录见 [`ASSESSMENT_2026-11-16.md`](./ASSESSMENT_2026-11-16.md)（历史快照）。
 
 ## 数据来源与生成方式
 
