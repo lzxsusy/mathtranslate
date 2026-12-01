@@ -1,0 +1,251 @@
+% =============================================================================
+%  导言区：中文译注本《归纳凝聚层》
+%  原文：D. Gaitsgory, "Ind-coherent sheaves",
+%        arXiv:1105.4857（v7 2012-09-22，v8 2018-05-28），124 pp.
+%  编译：xelatex main.tex（两遍；目录稳定后第三遍）
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[UTF8, fontset=fandol, heading=true]{ctex}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.6cm,bottom=2.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,decorations.pathmorphing}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,
+            linkcolor=blue!45!black,
+            citecolor=blue!45!black,
+            urlcolor=blue!45!black]{hyperref}
+
+\linespread{1.15}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[3]
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{摘要}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape 归纳凝聚层}
+\fancyhead[R]{\small\itshape\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+% article 类默认把节标题转成大写（\MakeUppercase），会把 Gorenstein 变成 GORENSTEIN；
+% 中文标题也不该被改形，这里直接关掉，页眉保持原样。
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{\thesection\quad #1}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% ---------------------------------------------------------------------------
+% 数学宏：与原文记号逐一对应，保证公式可逐符号对照
+% ---------------------------------------------------------------------------
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Ccat}{\mathcal{C}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Maps}{\operatorname{Maps}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\on}{\operatorname}
+\newcommand{\Too}{\longrightarrow}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\ot}{\leftarrow}
+\newcommand{\oT}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\ \sim\ }}
+\newcommand{\IndCoh}{\mathrm{IndCoh}}
+\newcommand{\QCoh}{\mathrm{QCoh}}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Spc}{\mathrm{Spc}}
+\newcommand{\DGCat}{\mathrm{DGCat}}
+\newcommand{\DGCatcont}{\mathrm{DGCat}_{\mathrm{cont}}}
+\newcommand{\PreStk}{\mathrm{PreStk}}
+\newcommand{\Sch}{\mathrm{Sch}}
+\newcommand{\DGSch}{\mathrm{DGSch}}
+\newcommand{\Stk}{\mathrm{Stk}}
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dg}{\mathrm{dg}}
+% 上标 ! 与 *（Gaitsgory 的两种拉回），用 \bang / \star 以免与数学星号混淆
+\newcommand{\bang}{!}
+\newcommand{\push}{_{*}}
+\newcommand{\pull}{^{!}}
+% 伴随记号
+\newcommand{\adj}{\dashv}
+
+% ---------------------------------------------------------------------------
+% 编号体例：原文小节内「段落 / 定义 / 定理」共用同一序号（1.1.1, 1.1.2, …），
+% 故中译本不启用自动编号，一律显式传入原编号，保证与原文及交叉引用一一对应。
+%   \begin{gnum}{1.1.1} … \end{gnum}        编号段落
+%   \begin{definition}[1.1.2] …             定义（陈述体楷排）
+%   theorem / lemma / proposition / corollary / remark / example / construction /
+%   conjecture / notation / claim / exercise —— 同样接受可选编号
+% 公式一律 \begin{equation*}\tag{1.1} … \end{equation*}（编号照抄原文）。
+% ---------------------------------------------------------------------------
+\newcommand{\gnumhead}[2]{\par\medskip\noindent\textbf{#1\if\relax\detokenize{#2}\relax\else\ #2\fi.}\hspace{0.5em}\ignorespaces}
+\NewDocumentEnvironment{gnum}{m}{\gnumhead{}{#1}}{\par\medskip}
+
+\NewDocumentCommand{\mkstenv}{m m}{%
+  \NewDocumentEnvironment{#1}{o}{\par\medskip\noindent\textbf{#2\IfValueT{##1}{\ ##1}.}\hspace{0.5em}\itshape\ignorespaces}{\par\medskip}%
+}
+\mkstenv{definition}{定义}
+\mkstenv{theorem}{定理}
+\mkstenv{lemma}{引理}
+\mkstenv{proposition}{命题}
+\mkstenv{corollary}{推论}
+\mkstenv{remark}{注}
+\mkstenv{example}{例}
+\mkstenv{construction}{构造}
+\mkstenv{conjecture}{猜想}
+\mkstenv{notation}{记号}
+\mkstenv{claim}{断言}
+\mkstenv{exercise}{练习}
+\mkstenv{question}{问题}
+
+% ---------------------------------------------------------------------------
+% 术语首现：\term{中文}{English} → 中文（English）；\term* 只出中文
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\term}{s m m}{\IfBooleanTF{#1}{#2}{#2（#3）}}
+
+% ---------------------------------------------------------------------------
+% 四类译者方框（可一键关闭）
+% ---------------------------------------------------------------------------
+\newif\ifshowyizhu
+\showyizhutrue
+\newcounter{yizhu}
+
+\newenvironment{yizhu}[1][]{%
+    \refstepcounter{yizhu}%
+    \par\medskip
+    \ifshowyizhu
+        \begin{tcolorbox}[enhanced, breakable,
+            colback=orange!4!white, colframe=orange!55!black,
+            boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+            title={\small\textbf{译注 \theyizhu\if\relax\detokenize{#1}\relax\else\ ——#1\fi}},
+            fonttitle=\bfseries, coltitle=black, colbacktitle=orange!12!white,
+            toptitle=1pt, bottomtitle=1pt]
+    \fi
+}{%
+    \ifshowyizhu
+        \end{tcolorbox}%
+    \fi
+    \par\smallskip
+}
+
+\newif\ifshowconcept
+\showconcepttrue
+
+\newenvironment{conceptbox}[1]{%
+    \par\medskip
+    \ifshowconcept
+        \begin{tcolorbox}[enhanced, breakable,
+            colback=violet!3!white, colframe=violet!55!black,
+            boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+            title={\small\textbf{概念卡片：#1}\quad{\footnotesize（译者所加）}},
+            fonttitle=\bfseries, coltitle=black, colbacktitle=violet!12!white,
+            toptitle=1pt, bottomtitle=1pt]
+    \fi
+}{%
+    \ifshowconcept
+        \end{tcolorbox}%
+    \fi
+    \par\medskip
+}
+
+\newif\ifshowkey
+\showkeytrue
+
+\newenvironment{keytakeaways}{%
+    \par\medskip
+    \ifshowkey
+        \begin{tcolorbox}[enhanced, breakable,
+            colback=blue!3!white, colframe=blue!35!black,
+            boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+            title={\small\textbf{本节重点}\quad{\footnotesize（译者所加）}},
+            fonttitle=\bfseries, coltitle=black, colbacktitle=blue!10!white,
+            toptitle=1pt, bottomtitle=1pt]
+    \fi
+    \begin{itemize}[leftmargin=1.4em,itemsep=0.15em,topsep=2pt]
+}{%
+    \end{itemize}%
+    \ifshowkey
+        \end{tcolorbox}%
+    \fi
+    \par\medskip
+}
+
+\newif\ifshowkanwu
+\showkanwutrue
+\newcounter{kanwu}
+
+\newenvironment{kanwu}[1][]{%
+    \refstepcounter{kanwu}%
+    \par\medskip
+    \ifshowkanwu
+        \begin{tcolorbox}[enhanced, breakable,
+            colback=red!3!white, colframe=red!50!black,
+            boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+            title={\small\textbf{校勘 \thekanwu\if\relax\detokenize{#1}\relax\else\ ——#1\fi}},
+            fonttitle=\bfseries, coltitle=black, colbacktitle=red!10!white,
+            toptitle=1pt, bottomtitle=1pt]
+    \fi
+}{%
+    \ifshowkanwu
+        \end{tcolorbox}%
+    \fi
+    \par\medskip
+}
