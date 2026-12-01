@@ -17,7 +17,7 @@
 | 项 | 内容 |
 | --- | --- |
 | 文件 | `deliverable/SY02-73_可因子化层笔记_译注本.pdf` |
-| 页数 | 28 页（前置 i–vi：扉页、目录、内容提要 ii、译者说明 iii–vi；正文 1–21） |
+| 页数 | 27 页（前置 i–vi：扉页、目录、内容提要 ii、译者说明 iii–vi；正文 1–21） |
 | 编译 | MiKTeX xelatex，两遍，0 error / 0 Overfull / 0 Underfull |
 | 源码 | `源码/main.tex`、`preamble.tex`、`front/{preface,translator}.tex`、`chunks/ch-a1-01…ch-a7-01, ch-refs.tex` |
 
