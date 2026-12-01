@@ -50,7 +50,7 @@
 | `sy0117/` | 整本专著资料卡（Bocklandt《同调镜像对称性浅入门》中译二轮校订本，CUP 2021，LMS Student Texts 99）：**36 张卡**（24 概念 + 12 勘误）；**每张概念卡至少 1 条批注**（易错预警 / 含糊点拨 / 背景直觉）；锚到中译本源码行号（`chapters/chNN.tex:A-B`）；全部 `reviewed` + `source-only`，不发布 PDF | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `gw06/` | 单篇论文资料卡（Gukov–Witten《规范理论、分歧与几何朗兰兹纲领》中译校订本，arXiv:hep-th/0612073v2，160 页）：57 张概念卡 + 18 张勘误卡，覆盖 §1–§6 与附录 A；**每卡 3 条批注**（易错预警 / 含糊点拨 / 背景直觉）；锚到中译本源码行号（`源码/sections/sNN-*.tex:A-B`），印刷页 = PDF 页 − 1；全部 `reviewed` + `source-only`，不发布 PDF | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `bdh/` | 整本专著资料卡（Beilinson–Drinfeld《Hitchin 可积系统的量子化与 Hecke 特征层》中译校订本，作者自印 To appear，386 页，与 SY02-14 同批）：29 张概念卡 + 14 张勘误卡，覆盖 §0–§10 与参考文献；**每张概念卡至少 2 条批注**（易错预警 / 含糊点拨 / 背景直觉）；锚到中译本源码行号（`源码/chapters/chNN.tex:A-B`），`pages` = `pdf_pages`（本书 PDF 页 = 印刷页，偏移 0）；全部 `reviewed` + `source-only`，不发布 PDF | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
-| `leanstmt/` | 自然语言 ↔ Lean 陈述对照语料：39 张陈述卡（21 certified + 18 gap；Witten 2015 ×12 + Witten 2008 ×14 + GNO 1977 ×13），每卡含原文页/式锚、规范化中英陈述、Lean 4 语句、mathlib 依赖、假设、盲验回译、`verification.jsonl` 机器可复算；`lean/` 存源码快照，`tools/` 可一键复跑 | 一条可编译、可复算的陈述 | 单卡 3,000 字 |
+| `leanstmt/` | 自然语言 ↔ Lean 陈述对照语料：47 张陈述卡（21 certified + 26 gap；Witten 2015 ×12 + Witten 2008 ×14 + GNO 1977 ×13），每卡含原文页/式锚、规范化中英陈述、Lean 4 语句、mathlib 依赖、假设、盲验回译、`verification.jsonl` 机器可复算；`lean/` 存源码快照，`tools/` 可一键复跑 | 一条可编译、可复算的陈述 | 单卡 3,000 字 |
 | `kshms/` | 整本讲义资料卡（Kontsevich–Soibelman《同调镜像对称与环面纤维化》*Homological mirror symmetry and torus fibrations*，arXiv:math/0011041v2，66 页；与译本 SY01-25 同批）：**83 张卡** = 条款卡 73（定义 23 / 定理 4 / 命题 15 / 引理 3 / 推论 1 / 猜想 5 / 注 22）+ 勘误卡 10；每卡带原文页码与译本锚点 | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `ggl19/` | 单篇论文资料卡（Kapustin《量子几何朗兰兹对偶、规范理论与平坦联络模空间的量子化》arXiv:0811.3264，18 页，GGL 合集 #19）：**12 张卡**（8 概念 + 4 推导），`terms.tsv` 与 `excerpts.md` 随卡；`status=dev` | 一张可独立使用的卡（JSON） | 单卡 3,000 字 |
 | `kp08/` | 单篇论文资料卡（Kapustin《量子几何朗兰兹对偶、规范理论与平坦联络模空间的量子化》arXiv:0811.3264v1，18 页；与 SY02-57 中译注本同批，是 `ggl19/` 的 v1.0 重做）：**30 张卡**（23 概念 + 7 推导），八轨 `§1`–`§6.3`；每卡带印刷页锚（封面为印刷页 0，`pdf_pages = pages + 1`）、逐字英文 `quote` 与中译 chunk 行号锚；`strict` hard=0/warn=0，quote 与 anchor 双校验 0 失败；全部 `dev` + `rewritten` | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
@@ -95,7 +95,7 @@ datasets/
 ├── gw06/                      # 单篇论文资料卡：Gukov–Witten《规范理论、分歧与几何朗兰兹纲领》（57 概念 + 18 勘误，每卡 3 条批注）
 ├── functoriality/             # 单篇论文资料卡：Abouzaid–Bottman《范畴辛几何中的函子性》（概念/推导/勘误，四轨 A–D，42 张交换图）
 ├── gtgl15/                    # 单篇论文资料卡：Witten 2015《More On Gauge Theory And Geometric Langlands》（概念/推导，六轨 A–E+O）
-├── leanstmt/                  # 自然语言 ↔ Lean 陈述对照语料（Witten 2015 ×12 + 2008 ×14 + GNO 1977 ×13；21 certified + 18 gap）
+├── leanstmt/                  # 自然语言 ↔ Lean 陈述对照语料（Witten 2015 ×12 + 2008 ×14 + GNO 1977 ×13；21 certified + 26 gap）
 ├── cdm14/                     # 单篇论文资料卡：Gaitsgory–Rozenblyum《晶体与 D-模》（概念/推导，八轨 A–G+O）
 ├── bdh/                       # 整本专著资料卡：Beilinson–Drinfeld《Hitchin 可积系统的量子化与 Hecke 特征层》（29 概念 + 14 勘误）
 ├── kshms/                     # 讲义资料卡：Kontsevich–Soibelman《同调镜像对称与环面纤维化》（条款卡 73 + 勘误 10）

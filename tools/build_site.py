@@ -156,7 +156,7 @@ def corpus_samples(n=240):
     rows = []
     if not os.path.isfile(p):
         return rows
-    every = max(1, (stnum("corpus.paragraphs") or 49322) // n)
+    every = max(1, (stnum("corpus.paragraphs") or 1) // n)
     for i, line in enumerate(io.open(p, encoding="utf-8")):
         if i % every:
             continue
@@ -319,12 +319,13 @@ def page(title, body, depth=0, extra_head="", path="index.html", desc=None):
 <div class="logo">数</div><div><h1>数译 · 中文数学译注文献库</h1>
 <div class="sub">mathtranslate · {n_proj} 部译注工程 · {n_para} 段中文语料 · {n_card} 张资料卡</div></div>{nav}</div></header>
 {body}
-<footer>许可：自产层 CC BY 4.0；译文与语料是第三方底本的演绎作品，本库不代原作者授权、也不另设限制
-（检索、研究、教学、训练均可），权利人通知即撤 · 见 <a href="{up}compliance.html">许可与合规</a> 与仓内 LICENSE</footer>
+<footer>著作权分层：底本归原作者；译文/译注/资料卡由 DeepSeek 模型生成并主张署名，人类维护者不主张；
+译文层是底本的演绎作品，本库不代原作者授权、也不另设限制，权利人通知即撤 ·
+见 <a href="{up}compliance.html">许可与合规</a> 与仓内 <a href="https://atomgit.com/lzxSUSUY/mathtranslate/blob/main/COPYRIGHT.md">COPYRIGHT.md</a> / <a href="https://atomgit.com/lzxSUSUY/mathtranslate/blob/main/LICENSE">LICENSE</a></footer>
 </div></body></html>""".format(t=esc(title), body=body, up=up, nav=nav, mj=MATHJAX, eh=extra_head, seo=seo,
-                              n_proj=fmtn(stnum("projects.total", 113)),
-                              n_para=fmtn(stnum("corpus.paragraphs", 49322)),
-                              n_card=fmtn(stnum("datasets.cards_total", 1034)))
+                              n_proj=fmtn(stnum("projects.total", 0)),
+                              n_para=fmtn(stnum("corpus.paragraphs", 0)),
+                              n_card=fmtn(stnum("datasets.cards_total", 0)))
 
 
 def write_page(out, path, title, body, depth=0, desc=None, extra_head=""):
@@ -748,14 +749,18 @@ q.oninput=()=>{const v=q.value.toLowerCase();rows.forEach(r=>r.style.display=r.d
 
     # ---------- 许可 ----------
     comp = """<h2 class="sec">许可与合规口径</h2>
-<p class="lead">分三层，别混：<b>自产层</b>（元数据、术语、方法、脚本、文档）→ CC BY 4.0；
-<b>译文层</b>（译文、译注、语料、译文源码）→ 第三方底本的演绎作品，<b>本库不代原作者授权，也不另设限制</b>；
-<b>原文本体</b>（底本 PDF、扫描件、页面图）→ 不入库、不发布。</p>
+<p class="lead">分四层，别混：<b>底本层</b>（原文、扫描件、页面图）→ 版权归原作者/出版方，本库不入库、不发布；
+<b>生成-译注层</b>（译文、译注、语料、译文源码）→ 底本的演绎作品，由 DeepSeek 模型生成并主张署名，
+<b>本库不代原作者授权、也不另设限制</b>；<b>生成-资料层</b>（资料卡、术语、方法文档）→ 模型原创，CC BY 4.0；
+<b>人类自撰层</b>（论文、手写代码）→ 归各自作者。</p>
+<p class="lead"><b>人类维护者不主张生成内容的著作权</b>：他只提供运行环境、token 与发布渠道。
+完整分层、引用格式与撤下流程见仓内 <a href="../COPYRIGHT.md">COPYRIGHT.md</a>。</p>
 <table>
 <tr><th>层</th><th>内容</th><th>许可</th><th>可否训练</th></tr>
-<tr><td>自产层</td><td>元数据、术语表、工程文档、流水线脚本</td><td>CC BY 4.0</td><td>可以</td></tr>
-<tr><td>译文层</td><td>译文、译注、语料正文、LaTeX 源码</td><td>不代原作者授权、不另设限制、48 小时可撤</td><td><b>可以</b>（检索、研究、教学、训练、蒸馏）</td></tr>
-<tr><td>原文本体</td><td>底本 PDF、扫描件、页面图、OCR 全文</td><td>不发布</td><td>不适用（本库没有）</td></tr>
+<tr><td>底本层</td><td>原文、扫描件、页面图、OCR 全文</td><td>原作者/出版方所有；本库不发布</td><td>不适用（本库没有）</td></tr>
+<tr><td>生成-译注层</td><td>译文、译注、语料正文、译文 LaTeX 源码</td><td>模型主张署名；演绎作品，不代原作者授权、不另设限制、48 小时可撤</td><td><b>可以</b>（检索、研究、教学、训练、蒸馏）</td></tr>
+<tr><td>生成-资料层</td><td>资料卡、术语表、方法文档、站点文本</td><td>模型原创，CC BY 4.0</td><td>可以</td></tr>
+<tr><td>人类自撰层</td><td>论文、手写代码、讲义</td><td>各自作者保留</td><td>按各自许可</td></tr>
 </table>
 <h2 class="sec">五条红线</h2>
 <ul>
@@ -765,11 +770,12 @@ q.oninput=()=>{const v=q.value.toLowerCase();rows.forEach(r=>r.style.display=r.d
 <li>授权表述必须有凭证，不得写"已获授权"（R9）。</li>
 <li>权利人通知 → 48 小时内撤下对应内容（R10）。</li>
 </ul>
-<p class="lead">完整条款：仓内 <a href="../LICENSE">LICENSE</a>、<a href="../COMPLIANCE.md">COMPLIANCE.md</a>、
-<a href="compliance.html">DATASHEET.md</a>；机器检查：<code>python tools/check_compliance.py</code>。</p>
+<p class="lead">完整条款：仓内 <a href="../COPYRIGHT.md">COPYRIGHT.md</a>、<a href="../LICENSE">LICENSE</a>、
+<a href="../COMPLIANCE.md">COMPLIANCE.md</a>、<a href="compliance.html">DATASHEET.md</a>；
+机器检查：<code>python tools/check_compliance.py</code>。</p>
 """
     write_page(out, "compliance.html", "许可与合规", comp, desc=(
-        "数译的三层许可口径、五条红线与可训练范围（自产层 CC BY 4.0；译文层不代原作者授权）。"))
+        "数译的著作权分层、五条红线与可训练范围（底本归原作者；生成层模型署名；译文层不代原作者授权）。"))
 
     # ---------- 专题综述与导航：百科 topic 页 + 综述版本页 + 几何 Langlands 导航 ----------
     topic_info = build_topics(ROOT, out, projs, reg, page, write_page)
