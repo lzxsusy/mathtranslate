@@ -43,7 +43,7 @@
 | Proposition 1.22 | `prop:1.22` → 命题 1.22 | 命题 |
 | Proposition 1.23 | `prop:1.23` → 命题 1.23 | 命题 |
 
-节标题：`\section{曲线}`（1.）→ `\subsection{adic 曲线}`（1.1）→ `\subsubsection*{1.1.1. 等特征情形}` / `1.1.2. 不等特征情形` → `\subsection{等特征与不等特征的联系}`（1.2）→ `\subsection{菱形乘积公式}`（1.3）→ `1.3.1. 菱形` / `1.3.2. 乘积公式` → `\subsection{untilt 作为曲线上的 Cartier 除子}`（1.4）→ `1.4.1. 等特征情形` / `1.4.2. 不等特征情形` / `1.4.3. 若干 Hilbert 菱形`。原文 §1.5「The schematical curve」标题不属本块，未写。
+节标题：`\section{曲线}`（1.）→ `\subsection{adic 曲线}`（1.1）→ `\subsubsection*{1.1.1. 等特征情形}` / `1.1.2. 不等特征情形` → `\subsection{等特征与不等特征的联系}`（1.2）→ `\subsection{菱形乘积公式}`（1.3）→ `1.3.1. 菱形` / `1.3.2. 乘积公式` → `\subsection{untilt 作为曲线上的 Cartier 除子}`（1.4）→ `1.4.1. 等特征情形` / `1.4.2. 不等特征情形` / `1.4.3. 若干 Hilbert 钻石`。原文 §1.5「The schematical curve」标题不属本块，未写。
 
 ## 3. 译注
 
@@ -58,7 +58,7 @@
 | 5 | p.7 定义 1.8(1) | untilt 与倾斜互逆（不译） | A：Def 1.8；I：glossary |
 | 6 | p.9 「前完满空间」 | pre-perfectoid 指的是基变换后完满 | A：原文 §1.3.2 p.9 |
 | 7 | p.9 「Weierstrass 分解」 | 次数 1 本原元 = 单位×(π−a) = 次数 1 Cartier 除子 | A：原文 §1.4.1 p.9 |
-| 8 | p.10 「Hilbert 菱形」 | 对应曲线的 d 次对称积 | A：原文 §1.4.3 p.10 |
+| 8 | p.10 「Hilbert 钻石」 | 对应曲线的 d 次对称积 | A：原文 §1.4.3 p.10 |
 | 9 | p.5 `[ϖ_F]=0` | 疑为 `[ϖ_R]` 之误（照原样） | 译者按（无外部依据） |
 | 10 | p.5 「§1.1.2 的所有性质」 | 疑为 §1.1.1 之误（照原样） | 译者按（无外部依据） |
 | 11 | p.6 「of E is perfectoid」 | of 当为 or（按 or 译） | 译者按（无外部依据） |

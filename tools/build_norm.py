@@ -145,7 +145,19 @@ def load_terms() -> list[dict]:
                     "note": clean(note),
                 }
             )
-    return [r for r in rows if r["foreign"] and r["zh"]]
+    terms = [r for r in rows if r["foreign"] and r["zh"]]
+    # 几何 Langlands v2 总表：同一外文只保留总表译名，覆盖各工程旧冻结值。
+    canon_path = os.path.join(CORPUS, "数语规范", "几何Langlands术语表_v2.tsv")
+    if os.path.exists(canon_path):
+        canon = {}
+        for cells in read_tsv(canon_path)[1:]:
+            if len(cells) >= 2 and cells[0].strip() and cells[1].strip():
+                canon[nk(cells[0])] = cells[1].strip()
+        for r in terms:
+            key = nk(r["foreign"])
+            if key in canon:
+                r["zh"] = canon[key]
+    return terms
 
 
 def merge_terms(rows: list[dict]) -> list[dict]:
