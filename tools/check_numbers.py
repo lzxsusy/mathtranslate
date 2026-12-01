@@ -42,6 +42,29 @@ FILES = sorted({os.path.normpath(p) for p in FILES})
 HIST_MARK = "历史快照"
 UNIT = r"(?:部|张|个|段|条|页|行|组|篇|份|集|门|MB|GB|万)"
 
+# 指标各自的量词：历史值只在该指标自己的量词后算命中。
+# 否则「152 页」「153 个单元」「156 条译注」这类页码/局部计数会被 projects.* 的历史值误伤
+# （2026-12-01 加：SY02-66 提交时 14 处误报全部来自跨指标量词）。
+UNIT_BY_KEY = {
+    "projects.": r"部",
+    "translation_meta.": r"部",
+    "datasets.cards_total": r"张",
+    "datasets.sets": r"个",
+    "corpus.": r"段",
+    "repo.tracked_files": r"个",
+    "repo.tracked_bytes": r"(?:MB|GB)",
+    "termbase": r"条",
+    "sources.rows": r"行",
+    "norm.conflicts": r"个",
+}
+
+
+def unit_for(key):
+    for pref, u in UNIT_BY_KEY.items():
+        if key.startswith(pref) if pref.endswith(".") else key == pref:
+            return u
+    return UNIT
+
 # 硬编码退役模式：(正则, 指标键或 None, 说明)
 # 指标键只用来在报告里显示「现为 X」；不参与匹配。
 RETIRED = [
@@ -186,7 +209,7 @@ def main():
                     if abs(v) < 100:
                         continue
                     num = fmt_num(v)
-                    pat = re.escape(num) + r"\s*" + UNIT
+                    pat = re.escape(num) + r"\s*" + unit_for(key)
                     for m in re.finditer(pat, ln):
                         hint = "现为 %s" % make_stats.fmt_value(cur[key], None) if key in cur else ""
                         hits.append((i, m.group(0), "历史值（%s）" % key, hint))
