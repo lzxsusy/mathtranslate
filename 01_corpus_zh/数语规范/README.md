@@ -1,4 +1,9 @@
-# 数语规范 v1.0
+# 数语规范 v2.0
+
+> **2026-12-01 v2.0（几何 Langlands 专版）**：新增 `几何Langlands术语表_v2.tsv`（146 条）与
+> `术语对照_香蕉空间_v2.tsv`；`术语对齐声明.md` 已改为“总表约束正文”，不再沿用 v1.0 的
+> “旧工程只登记、不改正文”。本轮已对 627 个 `.tex` 做 5,443 处术语替换，并补 3,395 处
+> 拉丁词/汉字间空格；覆盖 691 个文件、`+32,164 / −8,583` 行；详见 `analysis/glossary_coverage_report.md`。
 
 > 数译的「术语 + 记号 + 写法」总规范。本目录是**规范**，同目录的 `TERMS.tsv` / `SYMBOLS.tsv` /
 > `CONFLICTS.tsv` / `MACROS.tsv` / `INDEX.md` 是**由 `tools/build_norm.py` 从源表生成的观测结果**。

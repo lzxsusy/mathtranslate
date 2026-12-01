@@ -191,7 +191,9 @@ def main() -> int:
             detail = "；".join(f"{o}×{c}" for o, _, c in hits)
             print(f"  {tex.relative_to(root)}：{n} 处（{detail}）")
             if args.write:
-                shutil.copy2(tex, tex.with_suffix(tex.suffix + ".bak"))
+                bak = tex.with_suffix(tex.suffix + ".bak")
+                if not bak.exists():
+                    shutil.copy2(tex, bak)
                 tex.write_text(new_text, encoding="utf-8")
 
     print("\n" + "=" * 60)

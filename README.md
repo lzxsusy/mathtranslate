@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 译文 | 底本译成中文译注本，公式逐符号核对原文页面 | <!--stats:projects.total-->166<!--/stats--> 部译注工程（<!--stats:projects.with_tex-->153<!--/stats--> 部带 LaTeX 源码） | 主体完成，仍在补 |
 | 资料卡 | 一部译本拆成可单独拿起的卡（概念/定理/例子），带页码与前提 | <!--stats:datasets.cards_total-->2,362<!--/stats--> 张卡 / <!--stats:datasets.sets-->69<!--/stats--> 个数据集 | 已成形，正在扩 |
-| 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 <!--stats:norm.terms-->2,687<!--/stats--> 条、冲突 <!--stats:norm.conflicts-->140<!--/stats--> 组、宏 <!--stats:norm.macros-->743<!--/stats--> 个 | v1.0 首次成文 |
+| 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 <!--stats:norm.terms-->2,776<!--/stats--> 条、冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组、宏 <!--stats:norm.macros-->786<!--/stats--> 个 | v1.0 首次成文 |
 | 对齐卡 | 一条中文陈述 ↔ 一条 Lean 4 命题，由编译器判定 | `datasets/leanstmt/` 47 条（21 certified + 26 gap） | 试点，2026-Q1 目标 100 条 certified |
 
 为什么把后两层当重心：**术语不统一，形式化就无法映射；陈述不成卡，中文数学就只能被阅读，
@@ -123,7 +123,7 @@
 | number field | en | 数域 | confirmed | B/nLab | nLab `function field` |
 | function field | en | 函数域 | confirmed | B | nLab `function field` |
 
-全表 **<!--stats:termbase.total-->2,400<!--/stats--> 条**（confirmed 564 / candidate 1,836；en 1,847 / ja 325 / other 228），可在 [`site/terms.html`](site/terms.html) 里搜；另有 `01_corpus_zh/数语规范/TERMS.tsv` **<!--stats:norm.terms-->2,687<!--/stats--> 条**术语规范表（含 <!--stats:norm.conflicts-->140<!--/stats--> 组冲突待裁决），两套口径的差别见 `_meta/口径.md`。
+全表 **<!--stats:termbase.total-->2,400<!--/stats--> 条**（confirmed 564 / candidate 1,836；en 1,847 / ja 325 / other 228），可在 [`site/terms.html`](site/terms.html) 里搜；另有 `01_corpus_zh/数语规范/TERMS.tsv` **<!--stats:norm.terms-->2,776<!--/stats--> 条**术语规范表（含 <!--stats:norm.conflicts-->159<!--/stats--> 组冲突待裁决），两套口径的差别见 `_meta/口径.md`。
 
 <details>
 <summary><b>开工前必读：本仓内部作业规程（只想看内容的读者可跳过）</b></summary>
@@ -157,7 +157,7 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 | 指标 | 数值 |
 |---|---|
 | 译注工程 | **166** 部（其中 **153** 部带完整 LaTeX 源码） |
-| 仓库文件（git 跟踪） | 19,130 个 / **593.8 MB** |
+| 仓库文件（git 跟踪） | 19,163 个 / **597.0 MB** |
 | LaTeX 源文件 / 插图 | 3,255 个 `.tex` / 2,346 张图 |
 | 成品 PDF（预印本类） | 41 部 / **50.8 MB**（Release 附件） |
 | 中文段落语料 | **51,496** 段（唯一 49,930），其中 **44,361** 段含公式（86%）；汉字 4,205,685 字 |
@@ -318,7 +318,7 @@ Bourbaki 报告、Astérisque 专辑、arXiv 预印本、论文集（proceedings
   少数工程的根文件叫 `main.tex` 之外的名称，见该工程 `工程文件/编译说明.md`。
 - **13 部没有 LaTeX 源码**（`GRASSMANN`、`SY01-18 / 01-19 / 02-11 / 03-02 / 03-16 / 03-17 / 03-18 / 03-21 / 05-19 / 05-20 / 05-21 / 05-22`），
   这些目录只有 `投稿信息.md`（其中 `SY02-11` 的 `源码/` 是空目录）；其余 **<!--stats:projects.with_tex-->153<!--/stats--> 部**有可编译源码（`make_stats.py` 口径）。
-- **`工程文件/` 覆盖 156 部**（<!--stats:projects.total-->166<!--/stats--> 部工程中 9 部暂无；2026-11-14 从投稿包回填了 38 部缺失的 `工程文件/`，共 223 文件 / 2.8 MB；2026-11-22 起每部另有一份生成的 `00_开工必读.md`）；
+- **`工程文件/` 覆盖 157 部**（<!--stats:projects.total-->166<!--/stats--> 部工程中 9 部暂无；2026-11-14 从投稿包回填了 38 部缺失的 `工程文件/`，共 223 文件 / 2.8 MB；2026-11-22 起每部另有一份生成的 `00_开工必读.md`）；
   其余 9 部（`GRASSMANN`、`SY01-18 / 01-19 / 02-11 / 03-16 / 03-18 / 05-20 / 05-21 / 05-22`）的原始投稿包本身就没有工程文档，只有 `源码/` 或仅成品。
 - **自 2026-11-14 起，`03_translations_meta/<编号>/` 不再重复保存 `源码/` 与 `工程文件/`**：
   它们此前与 `08_source_code/<编号>_<中文名>/` 下的同名目录逐字节相同（约 45 MB 重复）。
@@ -447,10 +447,10 @@ Lean 定义；一个宏名若在两个导言区里展开不同，把陈述搬进
 
 | 产物 | 规模（2026-11-25） | 用途 |
 |---|---|---|
-| `TERMS.tsv` | **<!--stats:norm.terms-->2,687<!--/stats--> 条**术语（A 460 / B 236 / I 238 / D 1,753） | 写作时查译名；`术语ID` 是对齐卡与资料卡的外键 |
+| `TERMS.tsv` | **<!--stats:norm.terms-->2,776<!--/stats--> 条**术语（A 460 / B 236 / I 238 / D 1,753） | 写作时查译名；`术语ID` 是对齐卡与资料卡的外键 |
 | `SYMBOLS.tsv` | **76 条**记号（仅 1 部工程，覆盖是已知缺陷） | 排版与形式化时查读法、含义、出处 |
-| `CONFLICTS.tsv` | **<!--stats:norm.conflicts-->140<!--/stats--> 组**冲突（一外多中 17、一中多外 40、等级不一致 69、空格/连字符 12、命名不合规 2） | 裁定清单；高严重度组待仓主裁决 |
-| `MACROS.tsv` | **<!--stats:norm.macros-->743<!--/stats--> 个**跨工程同名不同义的宏（396 个出现在 ≥5 工程） | 形式化前先看这张表，`\R` 一个名字有 6 种定义 |
+| `CONFLICTS.tsv` | **<!--stats:norm.conflicts-->159<!--/stats--> 组**冲突（一外多中 17、一中多外 40、等级不一致 69、空格/连字符 12、命名不合规 2） | 裁定清单；高严重度组待仓主裁决 |
+| `MACROS.tsv` | **<!--stats:norm.macros-->786<!--/stats--> 个**跨工程同名不同义的宏（396 个出现在 ≥5 工程） | 形式化前先看这张表，`\R` 一个名字有 6 种定义 |
 
 三份规范：[`README.md`](01_corpus_zh/数语规范/README.md)（分级 A/B/I/D、命名、记号、四表口径）、
 [`STYLE_NL.md`](01_corpus_zh/数语规范/STYLE_NL.md)（中文数学语体：句子层、术语层、公式、译注、交付、质量闸门）、
