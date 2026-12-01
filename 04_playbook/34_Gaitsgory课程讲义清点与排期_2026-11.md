@@ -1,5 +1,6 @@
 # Gaitsgory 课程讲义合集 · 清点、缺口与排期（2026-11）
 
+> **历史快照**：文中「157 页」是当时清点的讲义页数，不是全库工程数。
 > 日期：2026-11-30 ｜ 发起：主人（m00001）｜ 执行：lead
 > 来源包：`C:\Users\admin\xwechat_files\wxid_x0ix6rgox7aq22_4797\business\favorite\temp\Gaitsgory 课程讲义合集.zip`（4,421,009 B）
 > 解压暂存：`C:\Users\admin\Downloads\_gg_lecture\`（26 个 PDF + 1 个说明 txt，合计 388 页）

@@ -33,7 +33,7 @@
 | SY02-46 | [Laumon 布尔巴基 906：Drinfeld–Langlands 对应](08_source_code/SY02-46_Laumon布尔巴基906Drinfeld-Langlands对应/) | G. Laumon, Bourbaki n° 906 |
 | SY02-47 | [Raskin：射影曲线上的几何 Langlands 讲义](08_source_code/SY02-47_Raskin射影曲线上的几何Langlands讲义/) | S. Raskin, lecture notes |
 | SY02-10 | [Ben-Zvi：几何朗兰兹对偶是什么？](08_source_code/SY02-10_几何朗兰兹对偶是什么？/) | D. Ben-Zvi, AMS Current Events Bulletin 2026 |
-| GLC I | （中译工程尚未入库） | Gaitsgory–Raskin, [arXiv:2405.03599](https://arxiv.org/abs/2405.03599) |
+| SY02-35 | [几何 Langlands 猜想 I：函子的构造](08_source_code/SY02-35_几何Langlands猜想I_函子的构造/) | Gaitsgory–Raskin, [arXiv:2405.03599](https://arxiv.org/abs/2405.03599)，中译 59 页 |
 
 ### 导论、讲义与基础（先建立语言）
 
@@ -58,7 +58,7 @@
 | SY01-07 | [几何内窥与镜像对称](08_source_code/SY01-07_几何内窥与镜像对称/) | Frenkel–Witten |
 | SY03-20 | [规范理论与几何朗兰兹续谈](08_source_code/SY03-20_规范理论与几何朗兰兹续谈/) | E. Witten |
 
-> 完整的「51 部相关工程」表（含底本、源码文件数、发布状态）在静态站点专题页：
+> 完整的「62 部相关工程」表（含底本、源码文件数、发布状态）在静态站点专题页：
 > [`site/gl/index.html`](site/gl/index.html)。工程总表：[`site/p/index.html`](site/p/index.html)。
 
 ## 3. 五篇证明原文（arXiv，本站未翻译）

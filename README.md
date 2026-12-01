@@ -12,7 +12,7 @@
 
 | 层 | 做什么 | 产物 | 现状（随 `_meta/stats.json` 自动刷新） |
 |---|---|---|---|
-| 译文 | 底本译成中文译注本，公式逐符号核对原文页面 | <!--stats:projects.total-->167<!--/stats--> 部译注工程（<!--stats:projects.with_tex-->154<!--/stats--> 部带 LaTeX 源码） | 主体完成，仍在补 |
+| 译文 | 底本译成中文译注本，公式逐符号核对原文页面 | <!--stats:projects.total-->172<!--/stats--> 部译注工程（<!--stats:projects.with_tex-->159<!--/stats--> 部带 LaTeX 源码） | 主体完成，仍在补 |
 | 资料卡 | 一部译本拆成可单独拿起的卡（概念/定理/例子），带页码与前提 | <!--stats:datasets.cards_total-->2,362<!--/stats--> 张卡 / <!--stats:datasets.sets-->69<!--/stats--> 个数据集 | 已成形，正在扩 |
 | 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 <!--stats:norm.terms-->2,776<!--/stats--> 条、冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组、宏 <!--stats:norm.macros-->786<!--/stats--> 个 | v1.0 首次成文 |
 | 对齐卡 | 一条中文陈述 ↔ 一条 Lean 4 命题，由编译器判定 | `datasets/leanstmt/` 47 条（21 certified + 26 gap） | 试点，2026-Q1 目标 100 条 certified |
@@ -33,7 +33,7 @@
 
 ## 最近更新（2026-11-24 ~ 11-28）
 
-- **新增两卷全译**：`DAG01`/`DAG02`《导出代数几何》（Gaitsgory–Rozenblyum，原书 568 + 467 页）→ 中译注本 **477 + 405 页**，153 个单元全部译完，两卷三遍 xelatex 0 error、0 缺字；编号段落逐条对应、定理带原文编号，原书笔误照译加注（errata 246 条）；术语冻结表 485 行、§9.1 新词 64 条；nLab 卡 81 张、缺口 42 条。源码与成品随仓。
+- **新增两卷全译**：`DAG01`/`DAG02`《导出代数几何》（Gaitsgory–Rozenblyum，原书 568 + 467 页）→ 中译注本 **477 + 405 页**，一百五十三个编号单元全部译完，两卷三遍 xelatex 0 error、0 缺字；编号段落逐条对应、定理带原文编号，原书笔误照译加注（errata 246 条）；术语冻结表 485 行、§9.1 新词 64 条；nLab 卡 81 张、缺口 42 条。源码与成品随仓。
 
 - **新增整本译注**：`SY02-49`《几何 Satake 讨论班讲义》（Ben-Zvi 主持、Arun Debray 记录的 UT Austin 2017 年秋学生讨论班，
   38 页底本 → 66 页中译注本；13 讲，133 条编号条款逐条对齐，43 条原注全译、11 条有源译注、54 条无外部依据译者按，
@@ -71,7 +71,7 @@
 | 想看什么 | 打开 |
 | --- | --- |
 | 总览：十三个数字、8 条主线、卡片/语料/术语样例 | [`site/index.html`](site/index.html) |
-| <!--stats:projects.total-->167<!--/stats--> 部工程总表（可按主题搜） | [`site/p/index.html`](site/p/index.html) |
+| <!--stats:projects.total-->172<!--/stats--> 部工程总表（可按主题搜） | [`site/p/index.html`](site/p/index.html) |
 | <!--stats:datasets.cards_total-->2,362<!--/stats--> 张资料卡统一入口（按系列/类型/状态筛） | [`site/cards/index.html`](site/cards/index.html) |
 | <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料里的 400 段抽样 | [`site/corpus.html`](site/corpus.html) |
 | <!--stats:termbase.total-->2,400<!--/stats--> 条术语基（可搜索） | [`site/terms.html`](site/terms.html) |
@@ -156,9 +156,9 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 
 | 指标 | 数值 |
 |---|---|
-| 译注工程 | **167** 部（其中 **154** 部带完整 LaTeX 源码） |
-| 仓库文件（git 跟踪） | 19,223 个 / **599.7 MB** |
-| LaTeX 源文件 / 插图 | 3,270 个 `.tex` / 2,346 张图 |
+| 译注工程 | **172** 部（其中 **159** 部带完整 LaTeX 源码） |
+| 仓库文件（git 跟踪） | 19,878 个 / **604.3 MB** |
+| LaTeX 源文件 / 插图 | 3,396 个 `.tex` / 2,346 张图 |
 | 成品 PDF（预印本类） | 41 部 / **50.8 MB**（Release 附件） |
 | 中文段落语料 | **51,496** 段（唯一 49,930），其中 **44,361** 段含公式（86%）；汉字 4,205,685 字 |
 | 语料覆盖 | **85** 个工程有段落入库 |
@@ -205,7 +205,7 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 - 与数学物理无关的纯组合、纯分析题目；
 - **无法溯源底本**、或只有二手转述的材料（施工纪律要求每条译注可追溯到原文页码）。
 
-### 按主题的分布（<!--stats:projects.total-->167<!--/stats--> 部译注工程，其中 <!--stats:projects.with_tex-->154<!--/stats--> 部带 LaTeX 源码）
+### 按主题的分布（<!--stats:projects.total-->172<!--/stats--> 部译注工程，其中 <!--stats:projects.with_tex-->159<!--/stats--> 部带 LaTeX 源码）
 
 | 主线 | 编号 | 部数 | 带源码 | 内容举例 |
 |---|---|---|---|---|
@@ -317,8 +317,8 @@ Bourbaki 报告、Astérisque 专辑、arXiv 预印本、论文集（proceedings
 - 装 TeX Live / MiKTeX 后进 `源码/` 跑 `xelatex main.tex` 即可重建中文译注本；
   少数工程的根文件叫 `main.tex` 之外的名称，见该工程 `工程文件/编译说明.md`。
 - **13 部没有 LaTeX 源码**（`GRASSMANN`、`SY01-18 / 01-19 / 02-11 / 03-02 / 03-16 / 03-17 / 03-18 / 03-21 / 05-19 / 05-20 / 05-21 / 05-22`），
-  这些目录只有 `投稿信息.md`（其中 `SY02-11` 的 `源码/` 是空目录）；其余 **<!--stats:projects.with_tex-->154<!--/stats--> 部**有可编译源码（`make_stats.py` 口径）。
-- **`工程文件/` 覆盖 158 部**（<!--stats:projects.total-->167<!--/stats--> 部工程中 9 部暂无；2026-11-14 从投稿包回填了 38 部缺失的 `工程文件/`，共 223 文件 / 2.8 MB；2026-11-22 起每部另有一份生成的 `00_开工必读.md`）；
+  这些目录只有 `投稿信息.md`（其中 `SY02-11` 的 `源码/` 是空目录）；其余 **<!--stats:projects.with_tex-->159<!--/stats--> 部**有可编译源码（`make_stats.py` 口径）。
+- **`工程文件/` 覆盖 163 部**（<!--stats:projects.total-->172<!--/stats--> 部工程中 9 部暂无；2026-11-14 从投稿包回填了 38 部缺失的 `工程文件/`，共 223 文件 / 2.8 MB；2026-11-22 起每部另有一份生成的 `00_开工必读.md`）；
   其余 9 部（`GRASSMANN`、`SY01-18 / 01-19 / 02-11 / 03-16 / 03-18 / 05-20 / 05-21 / 05-22`）的原始投稿包本身就没有工程文档，只有 `源码/` 或仅成品。
 - **自 2026-11-14 起，`03_translations_meta/<编号>/` 不再重复保存 `源码/` 与 `工程文件/`**：
   它们此前与 `08_source_code/<编号>_<中文名>/` 下的同名目录逐字节相同（约 45 MB 重复）。
@@ -510,7 +510,7 @@ python tools/thinking_audit.py check --require-coverage
 ## 评估与路线（2026-11-20）
 
 - [`ASSESSMENT_2026-11-20_AI消耗.md`](ASSESSMENT_2026-11-20_AI消耗.md)：33 天、200,366 次调用、¥2,437.38；¥25.7/部（原报告另算了「每页成本」，页数分母已退役，见 [`_meta/口径.md`](_meta/口径.md) §2）；输出 token 占 45.6%。
-- [`ASSESSMENT_2026-11-20_产出作用.md`](ASSESSMENT_2026-11-20_产出作用.md)：只问“有没有用”；结论是页数已过拐点，稀缺的是可验证判断（240 条核验断言、153 个校对 JSON、<!--stats:trajectories-->402<!--/stats--> 条轨迹）。
+- [`ASSESSMENT_2026-11-20_产出作用.md`](ASSESSMENT_2026-11-20_产出作用.md)：只问“有没有用”；结论是页数已过拐点，稀缺的是可验证判断（240 条核验断言、一百五十三份校对 JSON、<!--stats:trajectories-->402<!--/stats--> 条轨迹）。
 - [`04_playbook/15_形式化与自然语言对齐_2026-11.md`](04_playbook/15_形式化与自然语言对齐_2026-11.md)：算力受限下的路线——Lean 陈述层做验证器，2026-Q1 先做出 100 条 certified 的 NL↔Lean 对齐卡。
 
 > 两份 ASSESSMENT 与 AUDIT 是当日快照，数字不回改；**所有统计以 [`_meta/stats.json`](_meta/stats.json) 为准**，口径定义见 [`_meta/口径.md`](_meta/口径.md)。

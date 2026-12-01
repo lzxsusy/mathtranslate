@@ -1,0 +1,145 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 《正特征下的几何 Langlands 对应》中文译注本
+% 底本：Lin Chen, Xinwen Zhu, "Geometric Langlands in prime characteristic",
+%        arXiv:1403.3981v3 [math.AG], 1 Sep 2016, 57 pp.
+% 编译：xelatex -interaction=nonstopmode main.tex
+\documentclass[UTF8, a4paper, 11pt]{ctexart}
+
+% ---------- 宏包 ----------
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{amsxtra}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{bbm}
+\usepackage{mathrsfs}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% ---------- 字体 ----------
+\setCJKmainfont{Noto Serif SC}[AutoFakeBold=1.5, AutoFakeSlant=0.2]
+\setCJKsansfont{Noto Sans SC}[AutoFakeBold=1.5]
+\setCJKmonofont{Noto Sans SC}
+\setmonofont{Consolas}[Scale=0.9]
+
+% ---------- 版式 ----------
+\geometry{left=2.8cm, right=2.6cm, top=2.8cm, bottom=2.6cm,
+  headsep=0.6cm, footskip=0.9cm}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}}
+
+\tolerance=1500
+\emergencystretch=3em
+\hfuzz=2pt
+\raggedbottom
+
+\ctexset{section/format=\Large\bfseries\raggedright}
+
+% ---------- 原书编号 ----------
+% 原书 amsart：\section 为 1..5 与附录 A/B/C；\subsection 为 1.1；定理
+% \newtheorem{thm}[subsection] → 1.2.1；公式 \numberwithin{equation}{subsection}
+% → (1.2.1)。ctexart 的默认层级与之一致，只需把定理/公式挂到 subsection。
+\makeatletter
+\@addtoreset{equation}{subsection}
+\makeatother
+\renewcommand{\theequation}{\thesubsection.\arabic{equation}}
+\renewcommand{\theHsection}{\arabic{section}}
+
+% ---------- 定理环境（环境名与原书一致，不译） ----------
+\theoremstyle{definition}
+\newtheorem{thm}{定理}[subsection]
+\newtheorem{corollary}[thm]{推论}
+\newtheorem{lemma}[thm]{引理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{proposition}[thm]{命题}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{conjecture}[thm]{猜想}
+\newtheorem{thm-dfn}[thm]{定理-定义}
+\newtheorem*{coro}{推论}
+\newtheorem{definition}[thm]{定义}
+\newtheorem{remark}[thm]{注}
+\newtheorem{example}[thm]{例}
+
+% 原书的一个编号习惯：\section 不重置定理/公式计数器（只有 \subsection 才重置）。
+% 例：§4.4 已有 4.4.1–4.4.3，§5 第一个定理编号为 5.0.4 而非 5.0.1。
+% 新版 LaTeX 会在 \section 重置 subsection 时递归重置 thm/equation，故把两者
+% 从 subsection 的从属计数器中摘掉，改在 \subsection 命令入口手动清零。
+\usepackage{etoolbox}
+\makeatletter
+\@removefromreset{thm}{subsection}
+\@removefromreset{equation}{subsection}
+\makeatother
+\pretocmd{\subsection}{\setcounter{thm}{0}\setcounter{equation}{0}}{}{}
+
+\renewcommand{\proofname}{证明}
+\renewcommand{\qedsymbol}{$\square$}
+
+% ---------- 附录编号 ----------
+\makeatletter
+\g@addto@macro\appendix{%
+  \renewcommand{\thesection}{\Alph{section}}%
+  \renewcommand{\theHsection}{\Alph{section}}}
+\makeatother
+
+% ---------- 交叉引用（中文） ----------
+\newcommand{\thmref}[1]{定理~\ref{#1}}
+\newcommand{\lemref}[1]{引理~\ref{#1}}
+\newcommand{\propref}[1]{命题~\ref{#1}}
+\newcommand{\corref}[1]{推论~\ref{#1}}
+\newcommand{\remref}[1]{注~\ref{#1}}
+\newcommand{\defref}[1]{定义~\ref{#1}}
+\newcommand{\exref}[1]{例~\ref{#1}}
+\newcommand{\secref}[1]{第~\ref{#1}~节}
+\newcommand{\ssecref}[1]{§\ref{#1}}
+\newcommand{\sssecref}[1]{§\ref{#1}}
+
+% ---------- 译注 ----------
+\newenvironment{annote}{%
+  \par\vspace{0.35em}\begingroup\small
+  \noindent\textcolor{black!50}{\rule[-0.25em]{2.2pt}{1.1em}}\hspace{0.5em}%
+  \textsf{\textbf{译注}}\hspace{0.4em}%
+}{\par\endgroup\vspace{0.35em}}
+
+% ---------- 原论文自定义记号 ----------
+\input{macros}
+
+% ---------- 超链接 ----------
+\hypersetup{
+  colorlinks=true, linkcolor=blue!70!black, citecolor=green!50!black,
+  urlcolor=blue!70!black, bookmarks=true, bookmarksnumbered=true,
+  pdftitle={正特征下的几何 Langlands 对应（中文译注）},
+  pdfauthor={Lin Chen, Xinwen Zhu}
+}
+
+\setcounter{tocdepth}{2}
+
+\begin{document}
+
+\input{chapters/titlepage}
+\input{chapters/abstract}
+\tableofcontents
+\newpage
+
+\input{chapters/00_intro}
+\input{chapters/01_hitchin}
+\input{chapters/02_dual1}
+\input{chapters/03_dual2}
+\input{chapters/04_mult}
+\input{chapters/05_main}
+\input{chapters/06_appA}
+\input{chapters/07_appB}
+\input{chapters/08_appC}
+\input{chapters/09_refs}
+
+\end{document}

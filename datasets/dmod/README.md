@@ -5,7 +5,7 @@ Dragan Miličić《Lectures on Algebraic Theory of D-Modules》（Utah，1999 �
 每张卡都对齐**校订批注本**的源码行号，并尝试在 nLab 与 Stacks Project 中逐字找依据。
 
 - 底本：英文讲义 PDF，150 页（印刷页 = PDF 页 − 6）
-- 工作底稿：同仓库 [`08_source_code/SY07-10_D-模的代数理论讲义（Miličić）`](../../08_source_code/SY07-10_D-模的代数理论讲义（Miličić）/) 的校订批注本（153 页，含 17 条校注）
+- 工作底稿：同仓库 [`08_source_code/SY07-10_D-模的代数理论讲义（Miličić）`](../../08_source_code/SY07-10_D-模的代数理论讲义（Miličić）/) 的校订批注本（成品页数 153，含 17 条校注）
 - 卡片规范：[`SCHEMA.md`](SCHEMA.md)　生产流程：[`workflow/PRODUCTION.md`](workflow/PRODUCTION.md)　外部来源白名单：[`SOURCES.md`](SOURCES.md)
 - 总表：[`taxonomy.md`](taxonomy.md)　索引：[`index.jsonl`](index.jsonl)　核验：[`verification.jsonl`](verification.jsonl)
 
