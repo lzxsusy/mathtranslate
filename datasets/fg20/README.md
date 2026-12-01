@@ -39,6 +39,7 @@ arXiv:1805.00203v2（2020-04-02，87 页）；刊 *Communications in Number Theo
 | id | 标题 | 类型 | 原文页 |
 |---|---|---|---|
 | `fg20/concept/boundary-line-category` | 边界线范畴 $\mathcal C(T,B)$ | 概念 | p8、p9、p14 |
+| `fg20/concept/conformal-block` | 共形块与余不变量空间 | 概念 | p10、p11、p27 |
 | `fg20/concept/junction-term` | 接合（junction）：原文用词、译名取舍与接合顶点代数 | 概念 | p7、p9、p10 |
 | `fg20/concept/junction-vertex-algebra` | 接合顶点代数 $V^G_\kappa(B_1\!\to\! B_2)$ | 概念 | p9、p12、p24 |
 | `fg20/concept/self-spin` | 自旋结构：spin-ribbon 范畴、自旋顶点代数与 Spin_H 细化 | 概念 | p14、p15、p56、p62 |
@@ -51,12 +52,11 @@ arXiv:1805.00203v2（2020-04-02，87 页）；刊 *Communications in Number Theo
 | id | 标题 | 类型 | 原文页 |
 |---|---|---|---|
 | `fg20/concept/compactification-functor` | 紧化函子 $F^G_{\kappa,B}$ 与紧化映射 | 概念 | p15、p17、p29 |
-| `fg20/concept/conformal-block` | 共形块与余不变量空间 | 概念 | p10、p11、p27 |
 | `fg20/concept/duality-groupoid` | 量子对偶群胚 $G^{G}_{\kappa}$ | 概念 | p1、p20、p21、p30、p31、p45、p79 |
-| `fg20/concept/hecke-eigensheaf` | Hecke 特征层（Hecke eigensheaf） | 概念 | p2、p54、p55 |
 | `fg20/concept/npq-definition` | $N_{p,q}$ 与 $D_{p,q}$：边界条件的编号 | 概念 | p22、p23、p62 |
 | `fg20/concept/qgl-duality` | 量子几何 Langlands 对偶与对偶群胚 | 概念 | p1、p20、p29 |
 | `fg20/concept/twisted-d-module` | twisted $D$-模与 twist 参数 $\kappa$ | 概念 | p1、p8、p15、p31、p35、p40、p48、p54、p80 |
+| `fg20/conjecture/hom-coinvariants-v` | Hom–余不变量猜想（$V^G_\kappa$ 版） | 猜想 | p26、p27 |
 | `fg20/conjecture/qgl-functors` | 量子几何 Langlands 对偶函子猜想 | 猜想 | p29、p30 |
 
 ### C · 核与构造（§5–§6）
@@ -66,11 +66,11 @@ arXiv:1805.00203v2（2020-04-02，87 页）；刊 *Communications in Number Theo
 | `fg20/concept/brane` | 膜（A-膜 / B-膜）与 4d 边界条件的对应 | 概念 | p40、p41、p42、p44、p45 |
 | `fg20/concept/brane-term` | 膜（brane）：译名取舍、三复结构类型与原文用词 | 概念 | p40、p41、p42 |
 | `fg20/concept/coset-term` | 陪集（coset）：顶点代数意义与「同名异义」的两处 coset | 概念 | p50、p66、p69、p71、p72 |
+| `fg20/concept/hecke-eigensheaf` | Hecke 特征层（Hecke eigensheaf） | 概念 | p2、p54、p55 |
 | `fg20/concept/kernel-vertex-algebra` | 核顶点代数 $X_{p,q}(G)$ 与 $Y_{\kappa}(G)$ | 概念 | p31、p35、p36、p37、p38、p39、p79、p80、p81、p84 |
 | `fg20/concept/lacing-number` | 编织数（lacing number） | 概念 | p20、p38、p79、p83、p84 |
 | `fg20/concept/localization-functor` | 局部化函子 $\Delta_\kappa$ 与紧化函子 | 概念 | p45、p47、p48、p49、p50、p51、p52、p53 |
 | `fg20/concept/skyscraper-term` | 摩天层（skyscraper sheaf）：定义、与零膜的对偶及用词 | 概念 | p44、p49 |
-| `fg20/conjecture/hom-coinvariants-v` | Hom–余不变量猜想（$V^G_\kappa$ 版） | 猜想 | p26、p27 |
 | `fg20/conjecture/two-junctions` | 双接合自然同构猜想 | 猜想 | p51、p52 |
 | `fg20/deriv/kernel-construction` | 论证链二：对偶函子的核与局部化实现（§4.4–§6.5） | 推导 | p31、p34、p35、p40、p47、p50、p53 |
 
