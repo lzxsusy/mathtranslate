@@ -1,0 +1,854 @@
+\section*{引言}
+
+\ssec{概述}
+
+
+本文是共同证明几何 Langlands 猜想的五篇系列文章中的第二篇。在本文中，我们研究 Kac--Moody 局部化与 \cite{GLC1} 的整体几何 Langlands 函子之间的相互作用。我们遵循 Beilinson--Drinfeld 的方法来进行，使用手性（又称分解）同调。\zhnote{glossary.tsv 未收 chiral 条。此处沿用 Beilinson--Drinfeld 旧译「手性」；它与 factorization（分解）指同一套结构，即 chiral algebra 即 factorization algebra、chiral homology 即 factorization homology。译文按语境分别取「手性」与「分解」，不视为两个不同概念。[译者按（无外部依据）]}
+
+\sssec{}
+
+本文的主要结果在正文中作为 \thmref{t:Langlands critical compat} 出现，它说：
+
+\begin{thm}\label{t:main intro}
+存在交换图表
+ $$
+ \CD
+ \Dmod_{\crit}(\Bun_G)  @>{\BL_G}>>  \IndCoh_{\Nilp}(\LS_{\cG}) \\
+ @A{\Loc_{G,\crit}\otimes \fl}AA @AA{\Poinc^{\on{spec}}_{\cG,*}}A \\
+ \KL(G)_{\crit,\Ran} @>{\FLE_{G,\crit}}>> \IndCoh^*(\Op^{\mf}_\cG)_\Ran. 
+ \endCD
+ $$
+\end{thm}
+
+上图中出现的各项值得进一步讨论。我们将在本导言稍后部分更详细地展开，此处先给出简要概览：
+
+\begin{itemize}
+
+\item $\Dmod_{\crit}(\Bun_G)$ 是 $\Bun_G$ 上\emph{临界扭曲} D-模的范畴，最初在 \cite{BD1} 中考虑；
+
+\item $\IndCoh_{\Nilp}(\LS_{\cG})$ 在 \cite{AG} 中定义为几何 Langlands 中的谱范畴；
+ 
+\item 函子 $\BL_G$ 是 \cite{GLC1} 中所构造的\emph{Langlands 函子}；
+
+\item $\KL(G)_{\crit,\Ran}$ 是临界水平 Kazhdan--Lusztig 范畴的 Ran 空间\footnote{$X$ 的 Ran 空间参数化 $X$ 的有限点集。}版本（即临界水平的 Kac--Moody 模，它们关于弧群 $\fL^+(G)$ 可积）；
+
+\item $\Op^{\mf}_\cG$ 是分解空间，参数化形式圆盘上的局部系统，并带有穿孔圆盘上的 oper 结构；
+
+\item $\FLE_{G,\crit}$ 是临界水平的\emph{基本局部等价}。这一分解范畴之间的等价出现在 \thmref{t:critical FLE} 中，并推广了 \cite{FG2} 的逐点等价。它是本文第一部分的主要定理；
+
+\item $\Loc_{G,\crit}$ 是临界水平 Kac--Moody 局部化的函子；
+
+\item Poincaré 级数函子，记作 $\Poinc^{\on{spec}}_{\cG,*}$，在每个有限点集 $\ul{x} \in \Ran$ 上由沿对应
+\[
+\Op^{\mf}_{\cG,\ul{x}} \leftarrow 
+\Op^{\mf,\on{glob}}_{\cG,\ul{x}} \rightarrow \LS_{\cG},
+\]
+
+\noindent 的拉推给出，其中中间项参数化整体曲线 $X$ 上的局部系统，并带有 $X-\ul{x}$ 上的 oper 结构；\zhnote{原文作 Poincaré series functor，这一命名在文献中并不常见；从定义看，它是沿对应 $\Op^{\mf,\on{glob}}_{\cG}\to \LS_{\cG}$ 的拉推，起的是「级数」式的整体化作用。本译本照字面作「Poincaré 级数函子」，不改动作者用语。[译者按（无外部依据）]}
+%我们指出，该函子落在子范畴 $\QCoh(\LS_{\cG}) \subset 
+%\IndCoh_{\Nilp}(\LS_{\cG})$ 之中。 
+
+\item $\fl$ 是一个经过上同调平移的一维向量空间，在一阶近似下可以忽略。用文中定义的记号，它就是 
+$\fl^{\otimes \frac{1}{2}}_{G,N_{\rho(\omega_X)}}\otimes 
+\fl^{\otimes -1}_{N_{\rho(\omega_X)}}[-\delta_{N_{\rho(\omega_X)}}]$。
+
+\end{itemize}
+
+\sssec{}
+
+上述定理在本领域中一直处于 folklore 状态。它的主要构件曾在 2014 年会议
+「迈向几何 Langlands 猜想的证明」上讨论过。
+
+\medskip
+
+然而，某些关键的技术层面在现有文献中尚未得到处理。
+这一点最明显地体现在范畴 $\IndCoh^*(\Op^{\mf}_\cG)_\Ran$ 上，即无单值性 opers 的空间的\emph{Ran 空间}版本上的归纳凝聚层范畴（见下文 \secref{sss:mf intro}）。
+
+\sssec{}
+
+\thmref{t:main intro} 在几何 Langlands 纲领中的作用如下：
+
+\medskip
+
+函子 $\Loc_{G,\crit}$ 不是满的，但也并非离满射很远（见 \cite[Prop. 10.1.6]{Ga1}）。
+因此，理解 $\BL_G$ 与 Kac--Moody 局部化之间的相互作用，
+对于用谱的语言理解 $\Dmod_{\crit}(\Bun_G)$ 起着关键作用。
+这一想法的一个应用实例见 \remref{r:spectral action}。
+
+\sssec{证明需要什么？}
+
+如上所述，我们首先需要定义各个范畴。
+
+\medskip 
+
+其次，我们需要构造交换图表中出现的函子。其中也许最有趣的是 $\FLE_{G,\crit}$，它是
+本文第一部分的主题。我们将在下文进一步讨论。
+
+\medskip 
+
+最后，我们需要证明图表交换。归根结底，我们的做法是把两条回路都用临界水平 $\CW$-代数的手性同调
+来表达，并援引 Feigin--Frenkel 同构。
+
+\sssec{}
+
+如前所述，本文建立在 Beilinson 与 Drinfeld 的想法之上。
+
+\medskip
+
+在其开创性工作 \cite{BD1} 与 \cite{BD2} 中，Beilinson 与 Drinfeld
+引入了\emph{手性代数}——它等价于\emph{分解代数}，并在适当理解下等价于顶点代数——以及
+\emph{手性同调}的理论，作为研究\emph{局部}性质的范畴
+（如仿射 Grassmann 形上的层）与\emph{整体}性质的范畴
+（如 $\Bun_G$ 上的层）之间相互作用的工具。
+
+\medskip
+
+\thmref{t:main intro} 中出现的函子具有局部到整体的性质，
+可以看作手性同调函子的推广。正是在这个意义上，人们可以把本文视为
+\cite{BD1,BD2} 的延续。
+
+\sssec{}
+
+在撰写本文时，我们发现需要细化和完善 Beilinson--Drinfeld 原始工作的许多
+基础部分。这最终解释了本文的篇幅。
+
+\medskip
+
+这些细化中相当大的一部分，与我们（不得不）在 $\infty$-范畴中工作这一事实有关
+（而在 \cite{BD1,BD2} 中，人们大多在阿贝尔范畴中工作）。
+
+\ssec{本文做了什么？}
+
+下面我们强调本文最重要的贡献。
+
+\sssec{无单值性 opers} \label{sss:mf intro}
+
+首先，作为一个代数几何对象，$\Op^{\mf}_{\cG}$ 参数化
+一个点 $\ul{x} \in \Ran$、$x$ 处形式圆盘 $\cD_{\ul{x}}$ 上的局部系统 $\sigma$，
+以及 $\sigma$ 限制到穿孔圆盘上的 $\sigma|_{\cD^{\times}_{\ul{x}}}$ 上的一个 oper 结构。
+
+\medskip
+
+当我们固定 $X$ 上的一个点 $x\in X$ 时，相应的空间 $\Op^{\mf}_{\cG,x}$
+已在 \cite{FG2} 中引入并研究。然而，Ran 空间的版本带来了大量
+新的挑战。
+
+\medskip
+
+这个空间具有无限型，因此如何在其上定义（归纳）凝聚层
+并非一目了然。我们在 \secref{s:opers} 中解释理解 $\IndCoh^*(\Op^{\mf}_{\cG})$
+所需的相应几何。
+
+\medskip
+
+在 \secref{ss:indcoh via fact} 中，我们
+证明 $\IndCoh^*(\Op^{\mf}_{\cG})$ \emph{几乎}可以实现为分解模的范畴。
+更准确地说，在
+\secref{sss:R G Op} %%%% 其实这并不完全正确！应是前面那个子小节！！！
+中，我们定义一个分解代数 $R_{\cG,\Op} \in \Rep(\cG)$，并在 \propref{p:IndCoh Op via fact almost} 中证明：其分解模范畴
+在模去同调收敛性问题之后等价于 $\IndCoh^*(\Op^{\mf}_{\cG})$
+（更准确地说：相应的下有界范畴等价）。
+
+\sssec{临界 FLE}
+
+这一结果作为 \thmref{t:critical FLE} 出现。它断言我们有一个
+分解范畴的 t-正合等价
+%
+\[
+\FLE_{G,\crit}:\KL(G)_{\crit} \to \IndCoh^*(\Op^{\mf}_\cG).
+\]
+
+\medskip
+
+人们可以把这一等价看作 Feigin--Frenkel 同构的（大幅强化的）范畴化身。
+
+\medskip
+
+证明的思路如下：
+
+\medskip 
+
+首先，我们构造
+函子 $\FLE_{G,\crit}$。所需的构件是 Feigin 的 Drinfeld--Sokolov
+函子与 Beilinson--Drinfeld 的 opers 诞生构造。
+
+\medskip 
+
+其次，我们证明 $\FLE_{G,\crit}$ 保持紧对象
+（在适用于分解范畴的意义下）。这表达了 Drinfeld--Sokolov 约化的一个有限性性质，
+用经典的 VOA 方法并不直接可得；
+我们证明，从 \cite{Ra2} 中 $\CW$-代数的范畴构造
+（即\emph{仿射 Skryabin 定理}）出发，这一点是直接的。
+
+\medskip 
+
+由于上述紧性的保持，问题归结为
+证明 $\FLE_{G,\crit}$ 是\emph{逐点}等价。
+这是 \cite{FG2} 的一个定理。我们在此实际上重新证明了该定理，
+以说明用范畴工具研究 Kac--Moody 表示的一种更现代的观点。
+
+\medskip 
+
+即，我们证明：一般而言，对于带有
+$\fL(G)$-作用的范畴 $\bC$，$\Sph(\bC) := \bC^{\fL^+(G)}$ 的\emph{缓增商}\footnote{见 \secref{ss:temp}，该概念在那里定义。}
+$\Sph(\bC)_{\on{temp}}$ 可以由 $\Whit(\bC)$ 算法式地恢复，
+后者是 $\bC$ 的 Whittaker 模型（即相对于一个非退化特征的
+$\fL(N)$-不变量）。直观上，$\Whit(\bC)$ 应当像 $\LS_{\cG}(\cD^{\times})$ 上的层那样存在，
+而它在 $\LS_{\cG}(\cD)$ 上的截面应当恢复 $\Sph(\bC)_{\on{temp}}$；我们在 \propref{p:Sph to unr Whit} 中
+给出这类断言的一个精确表述。这一结果的关键输入是
+导出 Satake 的逐点版本。
+
+\medskip
+
+接着我们证明 $\KL(G)_{\crit} = \Sph(\hg\mod_{\crit,x})$ 等于其
+缓增商。然而，由 \cite{Ra2}，
+$$\Whit(\hg\mod_{\crit,x}) \simeq \IndCoh^*(\Op^\mer_\cG),$$
+于是由上一段便得到 FLE。
+
+\medskip
+
+总结起来：我们把临界水平的 FLE 作为导出 Satake 与仿射 Skryabin 的
+一个本质上是形式化的推论推出。
+
+\begin{rem}
+
+我们应当补充，FLE 的逐点阿贝尔范畴版本的某个特例已在 \cite{BD1} 中建立：
+
+\medskip
+
+即，在 {\it loc. cit.} 中证明了：$(\KL(G)_{\crit,x})^\heartsuit$
+中由具有\emph{正则中心特征}的模构成的子范畴，作为 $(\QCoh(\Op^\reg_{\cG,x}))^\heartsuit$-模
+由真空模自由生成。
+
+\medskip
+
+但请注意，平行的陈述在导出层面会是\emph{错的}；
+正是这一观察促使 \cite{FG2} 的作者们考虑无单值性 opers 的归纳概形，
+
+\end{rem}
+
+
+\sssec{FLE 与对偶}
+
+范畴 $\KL(G)_{\crit}$ 通过一个半无限上同调的构造典范地自对偶，
+见 \secref{sss:KL self-duality crit}。
+
+\medskip 
+
+在 \secref{s:opers} 中，我们证明 $\IndCoh^*(\Op^{\mf}_\cG)$
+典范地自对偶，
+并将之表述为一个等价
+$$\Theta_{\Op^\mf_\cG}:\IndCoh^!(\Op^{\mf}_{\cG}) \simeq \IndCoh^*(\Op^{\mf}_{\cG}).$$
+这一等价来自一个类似的等价
+$\Theta_{\Op^\mer_\cG}$，后者用全部 opers
+代替无单值性 opers；
+应当把后一个等价看作 Dhillon 在 \cite{Dh} 中所考虑的
+$\CW$-代数半无限上同调的临界极限。
+
+\medskip 
+
+在 \secref{s:FLE and duality} 中，我们证明这两个自对偶
+构造在 FLE 之下相吻合。如上所指出的，这一
+结果应当被视为 FLE 与两种半无限上同调之间的
+相容性。
+
+\sssec{局部到整体函子的形式化}
+
+我们在 \secref{s:unitality} 中发展一套公理。这些构造有一部分
+是对 Beilinson--Drinfeld 手性同调构造的抽象。
+
+\medskip 
+
+关于这些材料另有单独的一篇导引，见第 12.0 节，因此我们这里
+只作简要描述：
+
+\medskip 
+
+人们常遇到如下情形：有一个局部（分解）
+范畴 $\ul\bC^{\on{loc}}$、一个整体范畴 $\bC^{\on{glob}}$，以及
+一个\emph{局部到整体}函子 $$\sF:\bC^{\on{loc}}_{\Ran} \to \bC^{\on{glob}}.$$
+
+以下是我们心目中的例子：
+
+\begin{itemize}
+
+\item 对手性代数 $\CA$，取\footnote{严格说来，
+$\CA\mod^{\on{fact}}$ 只构成一个\emph{松弛}分解范畴。
+事实上，\secref{s:unitality} 的材料并不假定任何种类的分解结构，
+只假定在（有单位的）Ran 空间上存在适当的范畴。}
+ $\ul\bC^{\on{loc}} = \CA\mod^{\on{fact}}$、$\bC^{\on{glob}} = \Vect$，
+ 以及 $\sF = \ul{\on{C}}^{\on{fact}}_\cdot(X,\CA,-)$，即
+ 手性同调函子；
+ 
+ \medskip
+ 
+\item 取 $\ul\bC^{\on{loc}} = \KL(G)_{\kappa}$、$\bC^{\on{glob}} = 
+\Dmod_{\kappa}(\Bun_G)$，以及 $\sF = \Loc_{G,\kappa}$；
+
+\medskip
+
+\item 取 $\ul\bC^{\on{loc}} = \Whit_{\kappa}(G)$，即仿射 Grassmann 形上
+$\kappa$-扭曲 Whittaker D-模的范畴，
+$\bC^{\on{glob}} = \Dmod_{\kappa}(\Bun_G)$，以及
+$\sF = \Poinc_{G,!}$（或 $\Poinc_{G,*}$）；
+
+\medskip
+
+\item 取 $\ul\bC^{\on{loc}} = \Rep(\cG)$，
+$\bC^{\on{glob}} = \QCoh(\LS_{\cG})$，以及
+$\sF = \Loc^{\on{spec}}$，即谱局部化函子；
+
+\medskip
+
+\item 取 $\ul\bC^{\on{loc}} = \IndCoh^*(\Op^{\mf}_{\cG})$，
+$\bC^{\on{glob}} = \IndCoh(\LS_{\cG})$，以及 $\sF = \ul{\Poinc}^{\on{spec}}_{\cG,*}$
+（或 $\ul{\Poinc}^{\on{spec}}_{\cG,!}$）。
+
+\end{itemize}
+
+最后两个例子可以看作第二、第三个例子在 $\kappa\to\infty$ 时的极限。
+
+\medskip 
+
+上述每个构造的一个关键特征是它们是\emph{有单位的}，
+意思是我们的分解范畴本身是有单位的，且 $\sF$（典范地）与真空插入可交换。
+
+\medskip 
+
+下述构造起着关键作用：
+
+\medskip
+
+从一个非有单位（但\emph{松弛}有单位）的函子
+$\sF_0$ 出发，结果表明存在一个程序，可以从它典范地产生一个
+\emph{严格有单位}的局部到整体
+函子 $\sF$。
+
+\medskip 
+
+例如，对手性代数
+$\CA$，我们可以取 $\sF_0$ 为
+$$\CA\mod_{\Ran}^{\on{fact}} \xrightarrow{\oblv} \Dmod(\Ran) 
+\xrightarrow{\on{C}^\cdot_c(\Ran,-)} \Vect$$ 其中第二个函子是紧支
+de Rham 上链函子。所得的函子 $\sF$ 就是手性同调函子。也就是说，手性同调
+可以看作一个迫使
+$\sF_0$ 与真空插入可交换的泛程序。
+
+\medskip 
+
+我们在 \secref{s:unitality} 中详加讨论
+从松弛有单位到严格有单位的整体化函子的这一过渡。
+
+\begin{rem} 
+在有利的情形下，局部到整体函子的 Betti 类比具有
+TQFT 解释。即：给定一个 4 维 TQFT $Z$ 及其一个边界条件
+$\CB$，我们取 $Z(X)$ 作为 $\bC^{\on{glob}}$；
+取 $Z$ 在闭圆盘 $\cD^{\on{Betti}}$ 上的取值（把 $\CB$ 放在边界 $\partial \cD^{\on{Betti}}$
+上）作为 $\ul\bC^{\on{loc}}$；
+而对 $\ul{x} \in \Ran$，我们把 $\ul{x}$ 周围的圆盘 $\cD_{\ul{x}}^{\on{Betti}}$
+缝合进 $X \setminus (\cD_{\ul{x}}^{\on{Betti}} \setminus \partial 
+\cD_{\ul{x}}^{\on{Betti}})$，从而得到 $\sF$。
+相关讨论见 \remref{r:unitality qft}。
+\end{rem} 
+
+\sssec{局部化}
+
+在 \secref{s:loc} 中，我们构造并研究 Kac--Moody 局部化函子，
+它出现在 \thmref{t:main intro} 中。我们以环路群等变的方式来做，
+其效果是使 $\Loc_G$ 尊重 Hecke 作用。
+
+\medskip 
+
+我们复述 \cite{CF} 的一些结果。
+就 \thmref{t:main intro} 而言，
+最重要的结论是 \thmref{t:int loc over BunN kappa chi}，它
+说我们有一个交换图表
+$$
+\CD
+\Dmod_{\kappa}(\Bun_G)  @>{\on{coeff}_G^{\on{Vac,glob}}}>> \Vect \\
+@A{\Loc_{G,\kappa} \otimes \fl_{N_{\rho(\omega_X)}}[\delta_{N_{\rho(\omega_X)}}{]}}AA @AA{\ul{\on{C}}^{\on{fact}}_{\cdot}(X{,}\CW{,}-)}A \\
+\KL(G)_{\kappa,\Ran} @>{\DS^{\on{enh}}}>> \CW_{\kappa}\mod^{\on{fact}}. 
+\endCD
+$$
+%
+%\[
+%\begin{tikzcd}
+%\KL(G)_{\kappa,\Ran}
+%\arrow[d,swap,"\Loc_{G,\kappa} \otimes \fl_{N_{\rho(\omega_X)}}[\delta_{N_{\rho(\omega_X)}}{]}"] 
+%\arrow[rr,"\DS^{\on{enh}}"]
+%&&
+%\CW_{\kappa}\mod^{\on{fact}}
+%\arrow[d,"\ul{\on{C}}^{\on{fact}}_{\cdot}(X{,}\CW{,}-)"]
+% \\
+%\Dmod_{\kappa}(\Bun_G) 
+%\arrow[rr,"\on{coeff}_G^{\on{Vac,glob}}"]
+%&&
+%\Vect
+%\end{tikzcd}
+%\]
+
+\noindent 这里底部水平箭头是 Drinfeld--Sokolov 约化，右侧竖直
+箭头是手性同调，顶部水平箭头是
+\emph{真空 Whittaker 系数}函子。
+
+\medskip
+
+这一结果与 \thmref{t:main intro} 之间的相似性是显然的。
+事实上，Langlands 函子 $\BL_G$ 正是用
+$\on{coeff}_G^{\on{Vac,glob}}$ 来\emph{刻画}的，因此这一结果与
+\thmref{t:main intro} 相当接近。
+
+\sssec{临界水平的局部化与 Hecke 特征层}\label{sss:crit loc hecke intro}
+
+在 \secref{s:Hecke Loc} 中，我们证明临界水平局部化的\emph{Hecke 特征性质}。
+这一结果推广了
+\cite{BD1} 的主要定理之一；在那里 Beilinson--Drinfeld 考虑的是真空表示，
+而我们的结果允许考虑 $\KL(G)_{\crit}$ 的任意对象。
+
+\medskip 
+
+更准确地说，Feigin--Frenkel 对偶（或 FLE）使我们能把
+$\KL(G)_{\crit,\Ran}$ 看作 $\QCoh(\Op^{\mf}_{\cG})_{\Ran}$ 的模范畴。
+
+\medskip 
+
+现在设 $\Op^{\mf,\on{glob}}_{\cG}$ 为 $\Ran$ 上的空间，参数化
+$\ul{x} \in \Ran$、$X$ 上的一个 $\cG$-局部系统 $\sigma$，
+以及 $\sigma|_{X\setminus \ul{x}}$ 上的一个 oper 结构。存在
+一个显然的映射 $\Op^{\mf,\on{glob}}_{\cG} \to \Op^{\mf}_{\cG}$。
+
+\medskip 
+
+我们在 \corref{c:Hecke crit Loc ult} 中证明
+$\Loc_{G,\crit}$ 经由一个函子
+%
+\[
+\Loc_{G,\crit}^{\Op}:
+\KL(G)_{\crit,\Ran} \underset{\QCoh(\Op^{\mf}_{\cG})}{\otimes} 
+\QCoh(\Op^{\mf,\on{glob}}_{\cG}) \to \Dmod_{\crit}(\Bun_G) 
+\]
+
+\noindent 分解，该函子关于以下作用是 $\Rep(\cG)_{\Ran}$-线性的：
+
+\begin{itemize}
+
+\item $\Rep(\cG)_{\Ran}$ 通过 Hecke 作用作用在 $\Dmod_{\crit}(\Bun_G)$ 上。
+
+\item $\Rep(\cG)_{\Ran}$ 通过
+$$\Rep(\cG)_{\Ran} \overset{\Loc^{\on{spec}}_\cG}\longrightarrow \QCoh(\LS_\cG)$$ 以及沿
+同义反复映射 $\Op^{\mf,\on{glob}}_{\cG} \to \LS_\cG$ 的拉回，作用在
+$$ \KL(G)_{\crit,\Ran} \underset{\QCoh(\Op^{\mf}_{\cG})_{\Ran}}{\otimes} 
+\QCoh(\Op^{\mf,\on{glob}}_{\cG})_{\Ran}$$
+上。
+
+\end{itemize}
+
+应用 FLE，我们可以把 $\Loc_{G,\crit}^{\Op}$
+改写为函子
+%
+\[
+\IndCoh^*(\Op^{\mf}_{\cG})_{\Ran} \underset{\QCoh(\Op^{\mf}_{\cG})}{\otimes} 
+\QCoh(\Op^{\mf,\on{glob}}_{\cG}) \to \Dmod_{\crit}(\Bun_G).
+\]
+
+\noindent 有典范函子
+$$\QCoh(\Op^{\mf}_{\cG})_{\Ran} \longrightarrow
+\IndCoh^!(\Op^{\mf}_{\cG})_{\Ran} \xrightarrow{\Theta_{\Op^{\mf}_{\cG}}} 
+\IndCoh^*(\Op^{\mf}_{\cG})_{\Ran}$$ 我们可以将其与上述函子复合，
+从而得到函子
+%
+\[
+\QCoh(\Op^{\mf,\on{glob}}_{\cG}) \to \Dmod_{\crit}(\Bun_G).
+\]
+
+我们的 Hecke 性质蕴涵：该函子把
+oper $\chi \in \Op^{\mf,\on{glob}}_{\cG}$ 处的摩天楼层送到
+以 $\chi$ 底下的局部系统为特征的特征层。
+当 $\chi$ 是 $X$ 上的\emph{正则} oper 时，这就是 \cite{BD1} 的主要构造。\footnote{事实上，即使在这一情形，我们的特征层概念也比 \cite{BD1} 中的
+在同伦意义下更为稳健。}
+
+\begin{rem}
+
+Beilinson--Drinfeld 通过计算特征圈来证明他们的特征层非零。
+这不能直接应用于无单值性的情形，但可以利用 \thmref{t:main intro}，
+通过计算这些局部化 D-模的 Whittaker 系数来验证它们非零。
+
+\end{rem}
+
+\begin{rem}\label{r:spectral action}
+
+上述关于 Kac--Moody 局部化的特征性质，已在
+Drinfeld--Gaitsgory 关于 $\QCoh(\LS_{\cG})$ 在
+$\Dmod_{\crit}(\Bun_G)$ 上的\emph{谱作用}的证明中被使用，参看 \cite{Ga1} 定理 4.5.2。
+那里给出的证明基于 Kac--Moody 局部化，
+其中 \cite[Theorem 10.3.4]{Ga1} 本质上断言了上面讨论的 Hecke 性质。
+在这个意义上，本文填补了文献中的一个重要空缺。
+
+\end{rem}
+
+\ssec{本文的结构}
+
+\sssec{}
+
+总体而言，本文的展开如下。第一部分中，我们陈述并证明临界水平
+FLE，这是本文的主要局部结果。我们还考虑
+FLE 与各种对偶函子的相互作用。
+
+\medskip 
+
+第二部分考虑 \thmref{t:main intro} 中的竖直局部到整体函子
+以及 Hecke 作用。我们这里的一些主要结果
+复述了 \cite{CF} 的结果与论证。我们特别强调
+\emph{有单位}结构的作用，其基础是 \cite{BD2}、
+\cite{Ra6}、\cite{Ro2} 与 \cite{Ga4} 中的想法。
+
+\medskip 
+
+\thmref{t:main intro} 的证明依赖于手性同调及其
+一些温和的变体。由于 \cite{BD2} 主要考虑手性模的阿贝尔范畴，
+我们需要把他们的想法作一些推广到导出情形；这些内容出现在本文的附录中。
+
+\sssec{}
+
+更细致地说，本文的结构如下。
+
+\medskip 
+
+第一部分讨论局部理论：
+
+\medskip 
+
+\secref{s:Sat} 回顾几何侧与 $G$ 的仿射 Grassmann 形
+相联系的各个分解范畴，
+以及它们的谱对应物。
+这里的关键点是几何 Casselman--Shalika 公式
+（\thmref{t:geom CS}）与（导出的）几何 Satake 等价（\thmref{t:geom Satake}）。这部分材料主要取自 \cite{CR}。
+
+\medskip 
+
+在 \secref{s:KL} 中，我们讨论 Kazhdan--Lusztig 范畴及其模的
+量子 Drinfeld--Sokolov 约化。
+
+\medskip
+
+在 \secref{s:opers} 中，我们考虑各种局部 opers 空间上的
+归纳凝聚层。我们在 \secref{ss:indcoh via fact} 中用分解
+模范畴重新解释这些对象。
+
+\medskip
+
+在 \secref{s:fact alg} 中，我们解释所关心的各种分解范畴如何能
+表达为分解代数上的分解模范畴。我们以此
+定义临界水平上 Feigin--Frenkel 中心在 Kac--Moody 模上的一个\emph{范畴}作用。
+
+\medskip 
+
+\secref{s:FF} 回顾临界水平的 Feigin--Frenkel 同构以及
+Beilinson--Drinfeld 的\emph{opers 诞生}，即
+Hecke 对称性与 Feigin--Frenkel 对偶的局部相互作用。
+
+\medskip
+
+在 \secref{s:FLE} 中，我们陈述临界水平的 FLE。我们把
+该陈述归约到逐点断言，后者已在
+\cite{FG2} 中证明。我们在此还证明 FLE 的一些重要相容性。
+
+\medskip
+
+如上所述，本文还通过把关于导出 Satake 的一般考虑与
+Feigin 和 Frenkel 关于 $\CW$-代数的对偶结合起来，
+给出逐点断言的另一个证明。
+
+\medskip
+
+在 \secref{s:FLE and duality} 中，我们研究
+FLE 与其中出现的各 DG 范畴之间的自然对偶函子
+之间的相互作用。
+
+\sssec{}
+
+现在我们转向第二部分，它讨论局部到整体的构造。
+
+\medskip 
+
+\secref{s:coeff} 回顾
+Whittaker 系数函子的定义，并确立一些与它们相关的约定。
+
+\medskip
+
+在 \secref{s:loc} 中，我们引入 Kac--Moody 局部化函子 $\Loc_G$。
+
+\medskip
+
+在 \secref{s:unitality} 中，我们讨论分解范畴（或甚至只是 $\Ran$ 上的范畴）
+的局部到整体函子的公理。
+关键的构造从\emph{松弛有单位}的此类函子产生\emph{有单位}的局部到整体函子，
+抽象化了手性同调的构造。\zhnote{本译本把 unital 译作「有单位的」、lax unital 译作「松弛有单位的」、strictly unital 译作「严格有单位的」。这里的「单位」指分解结构的单位（在整体化中即真空插入），与范畴论中幺半范畴的单位同源。[译者按（无外部依据）]}
+
+\medskip
+
+\secref{s:prop Loc} 考虑 Kac--Moody 局部化
+与沿群同态 $H \to G$ 的限制/膨胀之间的相互作用。这部分材料
+先前出现在 \cite{CF} 中。
+
+\medskip
+
+在 \secref{s:loc Hecke gpd} 中，我们讨论来自第八作者学位论文的
+Kac--Moody 局部化的另一种构造。其想法是
+把 $\Bun_G$ 上的 D-模实现为带有的拟凝聚层：在 $\Ran$ 的每一点处
+带有无穷小 Hecke 等变结构。
+
+\medskip
+
+在 \secref{s:coeff Loc} 中，我们应用 \secref{s:prop Loc} 的材料，
+用临界水平 $\CW$-代数的手性同调
+来计算 Kac--Moody 表示的 Whittaker 系数。
+
+\medskip
+
+\secref{s:Hecke Loc} 为 $\Loc_G$ 构造 Hecke 等变结构。
+这可以看作 \cite[Sect. 7]{BD1} 主要
+构造的推广，它允许为
+Feigin--Frenkel 中心选取更多特征，同时为 \emph{loc. cit.} 增添同伦相容性。  
+
+\medskip
+ 
+\secref{s:ins vac reg} 包含 \thmref{t:ins vac reg} 的证明，
+这是 \secref{s:Hecke Loc} 中的一个技术要点。
+
+\medskip
+
+\secref{s:spectral Poinc} 构造函子 $\Poinc^{\on{spec}}_{\cG,*}$
+及其相对版本 $\Poinc^{\on{spec}}_{\cG,!}$。
+
+\medskip
+
+最后，\secref{s:Langlands functor} 考虑
+Langlands 函子 $\BL_G$ 与前面各节构造之间的相互作用。
+最重要的是，我们在此完成 \thmref{t:main intro}
+的证明。我们还在此证明 $\BL_G$ 与可分解的
+导出 Satake 等价相容，这一点将用于本文的续篇。
+
+\sssec{}
+
+本文依赖大量基础性材料，其中很大一部分（但不是全部）
+此前尚未写出。这些材料在本文的附录\footnote{附录由 J.~Campbell、L.~Chen、D.~Gaitsgory、K.~Lin、S.~Raskin 与 N.~Rozenblyum 合著。}
+中展开。
+
+\medskip
+
+在附录 \ref{s:IndCoh inf type} 中，我们为\emph{不}具有有限型的代数几何对象
+发展 IndCoh 理论。结果表明，有两个版本，分别记作 $\IndCoh^!(-)$
+与 $\IndCoh^*(-)$，它们在良好的情形下互为对偶。我们引入概形的一个性质，
+称为\emph{平性}，它保证这些范畴表现特别好。此外，我们引入另一个范畴，
+记作 $\QCoh_{\on{co}}(-)$，它在许多情形下有用，并且它是 $\QCoh_{\on{co}}$ 的\emph{前对偶}。\zhnote{placidity 是作者在此自设的技术条件，汉语文献中尚无定译；本译本暂作「平性」，取「性态平顺」之义，注意它与平坦性（flatness）无关。[译者按（无外部依据）]}
+
+\medskip
+
+在附录 \ref{s:fact} 中，我们讨论分解的模式。我们引入分解空间，
+并构造这类空间的例子（例如映入给定目标的环路或弧，或各种附着于形式圆盘的
+空间）。我们引入分解代数与分解模，以及它们之间的各种
+运算。本文的核心概念之一是
+\emph{分解范畴}。我们说明各种代数几何或表示论性质的范畴
+如何获得这一结构（特别是无单值性 opers 的 $\IndCoh^*(-)$
+与 Kac--Moody 表示的范畴）。
+
+\medskip
+
+在附录 \ref{s:unit} 中，我们讨论\emph{有单位性}现象。我们引入
+范畴预叠、其上的 D-模与范畴层。我们的主要例子
+是有单位的 Ran 空间。我们引入有单位与余单位的分解空间，
+以及它们的共同推广，称为「对应中有单位」的分解空间；
+正是后一概念起着最重要的作用。我们引入有单位的分解
+代数与范畴。我们强调，某些现象（如模范畴的限制）在
+有单位与非有单位的情形下表现不同，而正是前者
+支撑了本文中一些奠基性的构造。
+
+\medskip
+
+在附录 \ref{s:chiral mods} 中，我们证明描述
+某类代数几何性质的范畴为分解代数上的模的一般基本定理之一。即，
+我们证明（在下有界范畴的层面），范畴
+$\on{QCoh}_{\on{co}}(\fL_\nabla(\CY))$（这里 $\CY$ 是仿射 D-概形，而 $\fL_\nabla(\CY))$
+是它在穿孔圆盘上的水平截面的空间）与 $\CY$ 上正则函数的（交换）分解代数上的
+分解模等同。在阿贝尔范畴层面的
+等价几乎是显然的。然而在导出层面，它相当
+不平凡，并要求 $\CY$ \emph{在 D-意义下具有有限展示}。
+
+\medskip
+
+在附录 \ref{s:spec Sph fact} 中，我们解释如何把\emph{谱球面
+范畴}——即局部谱 Hecke 叠
+$\on{Hecke}_\cG^{\on{spec,loc}}$ 上的归纳凝聚层范畴——理解为分解范畴。
+问题在于 $\on{Hecke}_\cG^{\on{spec,loc}}$ 并不
+完全适合 \secref{s:IndCoh inf type} 的范式，在后者中我们可以通过一个算法式程序
+来理解 $\IndCoh(-)$。尽管如此，我们仍给出
+$\IndCoh^*(\on{Hecke}_\cG^{\on{spec,loc}})$ 的一个代数几何定义，然后把它与
+\cite{CR} 的一个表示论定义相比较。
+\medskip
+
+在附录 \ref{s:hor sect D sch} 中，我们概述（基本上是遵循 \cite{BD2}）
+仿射 D-概形 $\CY$ 的水平截面概形与
+$\CY$ 上正则函数的分解代数的分解同调之间的关系。
+
+\medskip
+
+在附录 \ref{s:from LS} 中，我们描述一个程序，它把
+$\QCoh(\LS^\mer_\cG)$ 上的模范畴对应到 $\Rep(\cG)$ 上的分解模范畴，
+并证明该函子在某个子范畴上是全忠实的。
+
+
+\medskip
+
+在附录 \ref{s:indep} 中，我们用「独立」范畴这一概念重新表述
+\secref{s:unitality} 的部分材料，该概念附着于
+有单位 Ran 空间上的一个范畴晶体。随后我们讨论分解
+幺半范畴在 DG 范畴上的各种作用概念。
+
+
+\medskip
+
+附录 \ref{s:add unit colax} 包含 \secref{s:unitality} 的一些补充材料：我们
+用有单位 Ran 空间上范畴晶体之间的左松弛函子
+来解释单位的积分插入函子。
+
+\medskip
+
+附录 \ref{s:device} 是同伦论的。这里我们引入一个装置，它使我们能够
+构造来自第 \ref{ss:action of center} 与 \ref{ss:z on KL} 节的幺半作用，
+直至\emph{相容}同伦。这些幺半作用在
+FLE 函子的定义中起关键作用。
+
+\ssec{约定与记号：一般性}
+
+\sssec{主要对象}
+
+全文中我们都在一个固定的特征 $0$ 的代数闭域 $k$ 上工作。因此，
+所有代数几何对象都定义在 $k$ 上。
+
+\medskip
+
+特别地，$X$ 是 $k$ 上的光滑射影曲线，$G$ 是 $k$ 上的约化群，
+而 $\cG$ 是 $G$ 的 Langlands 对偶。
+
+\sssec{范畴}
+
+当我们说「范畴」时，指的是 $\infty$-范畴。关于 $\infty$-范畴
+语言的约定借自 \cite[Chapter 1, Sect. 1]{GaRo3}。
+
+\sssec{}
+
+关于 DG 范畴的约定遵循 \cite[Chapter 1, Sect. 10]{GaRo3}。
+除非明确说明，DG 范畴 $\bC$ 都假定为余完备的（即含有任意直和）。
+（例外情形例如给定 $\bC$ 中的紧对象范畴，记作 $\bC^c$。）
+
+\medskip
+
+除非明确说明，给定一对 DG 范畴 $\bC_1$ 与 $\bC_2$，所谓函子 $F:\bC_1\to \bC_2$
+我们总是指\emph{连续}函子，即与任意直和（等价地，余极限）可交换的函子。
+
+\sssec{}
+
+给定带 t-结构的 DG 范畴 $\bC$，我们采用\emph{上同调}约定。即 $\bC^{\leq 0}$
+表示\emph{连通}对象的子范畴。我们用 $\bC^\heartsuit$ 表示该 t-结构的核心。
+
+%\medskip
+
+%除非另有说明，我们假定 t-结构与滤过余极限相容
+%（即范畴 $\bC^{\leq 0}$ 在滤过余极限下保持）。
+
+\sssec{} 
+
+本文关于高阶代数与导出代数几何的约定
+紧密遵循 \cite{AGKRRV}。
+
+\sssec{分解}
+
+关于 Ran 空间与\emph{分解}的约定和记号在
+\secref{s:fact} 中说明。
+
+\medskip
+
+与分解范畴相关的记号有若干：
+
+\medskip
+
+给定分解
+范畴 $\bC$，我们用 $\ul\bC$ 表示 $\Ran$ 上相应的范畴层，
+用 $\bC_\Ran$ 表示其整体截面的范畴，而对 $\CZ\to \Ran$ 用 $\bC_\CZ$ 表示
+$\ul\bC$ 到 $\CZ$ 的拉回截面的范畴。特别地，对 $k$-点 $\ul{x}\in \Ran$，
+我们用 $\bC_{\ul{x}}$ 表示 $\ul\bC$ 在 $\ul{x}$ 处的纤维。
+
+\medskip
+
+给定一对分解范畴 $\bC_1$ 与 $\bC_2$ 及其间的一个函子 $\Phi$，
+我们将区分该函子的某个性质（例如具有伴随或为等价）是在\emph{逐点}层面还是\emph{分解}层面成立。
+
+\medskip
+
+前者指该性质对相应的函子
+$$\Phi:\bC_{1,\ul{x}}\to \bC_{2,\ul{x}}$$
+对 Ran 空间的任意 $k$-点 $\ul{x}$ 成立。后者指该性质对
+$$\Phi:\bC_{1,\CZ}\to \bC_{2,\CZ}$$
+对任意预叠 $\CZ\to \Ran$ 成立（等价地，可以取 $\CZ$ 为 $\Ran$ 本身）。
+
+
+\ssec{致谢} 
+
+从上面的叙述应当可以看出，本文第二部分的大部分内容
+都可以追溯到 A.~Beilinson 与 V.~Drinfeld 记录在 \cite{BD1} 与 \cite{BD2} 中的
+想法。
+
+\medskip
+
+第一部分所呈现的 FLE 关键地依赖于 Feigin--Frenkel 同构，作为 $G$ 与 $\cG$ 之间的一条
+通道，见 \secref{s:FF}。
+
+\medskip
+
+在局部与局部到整体的构造中，\emph{分解}这一概念起着关键作用。它在表示论中的
+出现由 M.~Finkelberg、I.~Mirkovi\'c 与 V.~Schechtman 首创，随后由 A.~Beilinson 与 J.~Lurie 进一步阐明。
+
+\medskip
+
+还要单独感谢 J.~Lurie，因为他使表示论学者能够在高阶代数中工作。若只是「同伦意义下」
+工作，本文所发展的数学将无法实现。
+
+\medskip
+
+第五与第七作者感谢 IH\'ES，本文相当一部分是在那里写成的，感谢它创造了优良的
+工作环境。
+
+\medskip
+
+D.G. 的工作由 NSF 基金 DMS-2005475 资助。
+S.R. 的工作在本文撰写期间由 Sloan Research Fellowship 以及 NSF 基金 DMS-2101984 与 DMS-2416129 资助。
+
+\newpage
+
+\centerline{\bf 第一部分：局部理论}
+
+\bigskip
+
+本部分主要致力于证明一个关键的局部结果：临界 FLE。它说临界水平（对 $G$）的
+Kazhdan--Lusztig 范畴等价于穿孔圆盘上无单值性 opers 空间（对 $\cG$）上归纳凝聚层
+的范畴。
+
+\medskip
+
+FLE 涉及跨越 Langlands 之桥。也就是说，在某个时刻，我们需要知道关于
+$G$ 与 $\cG$ 之间关系的一些信息。事实上，这类结果恰好有两个来源
+（只要我们停留在 $G$ 的临界水平与 $\cG$ 的 $\infty$ 水平）：
+一是几何 Casselman--Shalika 公式（\thmref{t:geom CS}），二是 Feigin--Frenkel
+同构（\thmref{t:FF}）。二者之间的相容性由
+\thmref{t:birth} 概括。其余具有局部 Langlands 性质的结果（包括 FLE）最终都从
+这两者之一（或二者的组合）推出。
+
+\medskip
+
+一旦 FLE 得到证明，我们将在第二部分用它来建立 Langlands 函子的某种整体相容性，
+这将在本系列的后续文章中起关键作用。这一性质本质上将说明：Langlands
+函子与 Beilinson--Drinfeld 通过 Kac--Moody 局部化和
+opers 构造特征层的构造相容。
+
+\bigskip

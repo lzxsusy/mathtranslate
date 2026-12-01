@@ -13,7 +13,7 @@
 3. **但只有 10 篇值得立项**。这个包是**按 arXiv 关键词批量检索**拼出来的，23 个分类里约 **46 份与主线无关或价值过低**（Hopf 代数循环上同调被归到「Hitchin 系统」、伪有限域上的随机超图被归到「S-对偶」、仿射 Grassmannian 上的数值算法被归到「仿射 Grassmannian」）。不逐一核就照单全收，会把工程号与夜间档位全部烧掉。
 4. **立项 6 个工程（SY02-69…74），10 篇、406 页**：几何 Langlands 的**奠基论文**（FGV 2000）、**Hecke 范畴**综述三件套、**与定型性猜想**（Færgeman–Raskin）、**具体情形**（Nadler–Yun 裤子上的 SL2）、**现代主干**（Campbell–Raskin BD Grassmannian）、**谱侧**（Ben-Zvi–Nadler–Preygel + Riche）。
 5. **另一个 26 篇进候选池**（1,322 页），不立项、只在有档期空档或与当期主题接上时取用，见 §5。
-6. **排期做了重排**：新立项的 6 个插在 SY02-64 之后、BSV 长篇（SY02-60）之前；GLC V 保持在第 3 位推进不打断系列；教学层剩余 4 个（SY02-75…78）整体后移到 BSV 之后。**以 `_meta/每日翻译计划.tsv` 的 `start_date` 为准**（`seq` 是稳定编号，不是执行顺序）。
+6. **排期做了重排**：新立项的 6 个插在 SY02-64 之后、BSV 长篇（SY02-60）之前；GLC V 保持在第 3 位推进不打断系列；教学层剩余 4 个（SY02-80…78）整体后移到 BSV 之后。**以 `_meta/每日翻译计划.tsv` 的 `start_date` 为准**（`seq` 是稳定编号，不是执行顺序）。
 
 ## 1. 清点：23 个分类
 
@@ -67,10 +67,10 @@
 |---|---|---:|---:|---|
 | **SY02-69** | FGV《On the geometric Langlands conjecture》`0012255`（2000） | 54 | **10** | **奠基论文**：把 GLC 归约为消失猜想，并用 Lafforgue 的结果在有限域情形证出。仓库只有 Laumon 的 Bourbaki 转述（SY02-46）和后续 GLC I/V，**没有原文**。不读这一篇，后面 GLC II–V 的动机都是二手转述 |
 | **SY02-70** | Williamson《Parity sheaves and the Hecke category》`1801.00896`（30）＋ Elias《The Hecke category is bigraded》`2305.08278`（7）＋ Miemietz《Categorification in Representation Theory》`2608.19830`（18） | 55 | **9** | 仓库的 **Hecke 范畴 / 奇偶层 / Soergel 这一层完全空白**（170 个工程里没有一个专讲）。三篇合卷：一篇综述 + 一篇 7 页短文 + 一篇 18 页范畴化综述，正好补成一层，且总量只有 55 页 |
-| **SY02-71** | Nadler–Yun《GLC for SL(2), PGL(2) over the pair of pants》`1610.08398`（42）＋ Færgeman–Raskin《The Arinkin–Gaitsgory temperedness conjecture》`2108.02719`（11） | 53 | **9** | 一个是**能看见全貌的具体情形**（裤子分解、SL2/PGL2），一个是**缺口盘点 C 类点名**的定型性猜想，后者只有 11 页——单位成本最低的高价值缺口 |
-| **SY02-72** | Campbell–Raskin《Langlands duality on the Beilinson–Drinfeld Grassmannian》`2310.19734`（2023） | 95 | **8** | 现代 GLC 的**主干论文**：把 Langlands 对偶放到 BD Grassmannian 上。与 SY02-17（仿射 Grassmann / Satake）、SY02-57–59（DG 范畴三连）直接拼接 |
-| **SY02-73** | Raskin《On the notion of spectral decomposition in local geometric Langlands》`1511.01378` | 83 | **8** | 局部几何 Langlands 的**谱分解**，是 SY02-54（Raskin Yale 课程）的研究版；仓库正好先有课程、再补论文，顺序合适 |
-| **SY02-74** | Ben-Zvi–Nadler–Preygel《A spectral incarnation of affine character sheaves》`1312.7163`（28）＋ Riche《Kostant section, universal centralizer, and a modular derived Satake equivalence》`1411.3112`（38） | 66 | **7** | 谱侧的两块基石：仿射特征层的谱化身，与正特征/模的导出 Satake。与 SY02-49（几何 Satake 讨论班）、SY02-20（Satake 范畴迹）互为补足 |
+| **SY02-76** | Nadler–Yun《GLC for SL(2), PGL(2) over the pair of pants》`1610.08398`（42）＋ Færgeman–Raskin《The Arinkin–Gaitsgory temperedness conjecture》`2108.02719`（11） | 53 | **9** | 一个是**能看见全貌的具体情形**（裤子分解、SL2/PGL2），一个是**缺口盘点 C 类点名**的定型性猜想，后者只有 11 页——单位成本最低的高价值缺口 |
+| **SY02-77** | Campbell–Raskin《Langlands duality on the Beilinson–Drinfeld Grassmannian》`2310.19734`（2023） | 95 | **8** | 现代 GLC 的**主干论文**：把 Langlands 对偶放到 BD Grassmannian 上。与 SY02-17（仿射 Grassmann / Satake）、SY02-57–59（DG 范畴三连）直接拼接 |
+| **SY02-78** | Raskin《On the notion of spectral decomposition in local geometric Langlands》`1511.01378` | 83 | **8** | 局部几何 Langlands 的**谱分解**，是 SY02-54（Raskin Yale 课程）的研究版；仓库正好先有课程、再补论文，顺序合适 |
+| **SY02-79** | Ben-Zvi–Nadler–Preygel《A spectral incarnation of affine character sheaves》`1312.7163`（28）＋ Riche《Kostant section, universal centralizer, and a modular derived Satake equivalence》`1411.3112`（38） | 66 | **7** | 谱侧的两块基石：仿射特征层的谱化身，与正特征/模的导出 Satake。与 SY02-49（几何 Satake 讨论班）、SY02-20（Satake 范畴迹）互为补足 |
 
 **合并逻辑**：同作者/同主题的小篇合成一卷，避免把工程号花在 7 页的注记上；但每卷内篇目独立分节，译注与页锚仍逐篇对齐原文。
 
@@ -97,26 +97,26 @@
 | 开工日 | 天数 | 工程 | 篇目 | 页 | 分 |
 |---|---:|---|---|---:|---:|
 | 12-01 | 3 | **SY02-69** | FGV 奠基论文 | 54 | 10 |
-| 12-04 | 2 | **SY02-71** | Nadler–Yun + Færgeman–Raskin | 53 | 9 |
+| 12-04 | 2 | **SY02-76** | Nadler–Yun + Færgeman–Raskin | 53 | 9 |
 | 12-06 | 3 | SY02-53 | GLC V 重数一定理（不动） | 62 | 10 |
 | 12-09 | 2 | **SY02-70** | Hecke 范畴三件套 | 55 | 9 |
-| 12-11 | 4 | **SY02-72** | Campbell–Raskin | 95 | 8 |
-| 12-15 | 4 | **SY02-73** | Raskin 谱分解 | 83 | 8 |
-| 12-19 | 3 | **SY02-74** | BNP + Riche | 66 | 7 |
+| 12-11 | 4 | **SY02-77** | Campbell–Raskin | 95 | 8 |
+| 12-15 | 4 | **SY02-78** | Raskin 谱分解 | 83 | 8 |
+| 12-19 | 3 | **SY02-79** | BNP + Riche | 66 | 7 |
 | 12-22 | 3 | SY02-54 | Raskin Yale 课程 | 74 | 9 |
 | 12-25 | 4 | SY02-55 | GLC GL2 纲要 | 95 | 8 |
 | 12-29→01-01 | 4×1 | SY02-56/57/58/59 | 短篇四连 | 75 | 7–8 |
 | 01-02 | 30 | SY02-60 | BSV 相对 Langlands 对偶 | 474 | 10 |
-| 02-01→02-11 | 3+4+3+1 | SY02-75/76/77/78 | 教学层剩余四卷 | 325 | 5–8 |
+| 02-01→02-11 | 3+4+3+1 | SY02-80/76/77/78 | 教学层剩余四卷 | 325 | 5–8 |
 
-**为什么把教学层挪到最后**：SY02-75（Math 224，96 页）与 SY07-11（Miličić 局部化与约化李群）重叠明显，分数 6；SY02-76（Math 221）是习题集与学生笔记，分数 5。这两卷价值真实，但**不如一篇 54 页的奠基论文**。先补主线，教学层作为长尾。
+**为什么把教学层挪到最后**：SY02-80（Math 224，96 页）与 SY07-11（Miličić 局部化与约化李群）重叠明显，分数 6；SY02-76（Math 221）是习题集与学生笔记，分数 5。这两卷价值真实，但**不如一篇 54 页的奠基论文**。先补主线，教学层作为长尾。
 
 ## 7. 与已有工程的关系
 
 - **SY02-69** 是 SY02-35（GLC I 函子的构造）、SY02-53（GLC V 重数一）的**共同前置**；Laumon 的转述（SY02-46）读完可对照原文。
 - **SY02-70** 补的是 SY02-17（仿射 Grassmann / Satake）与 SY02-22（Springer 理论）之间缺的**Hecke 范畴**层；与 SY05-20（Chriss–Ginzburg）的 §7 对照最省力。
-- **SY02-71 / 72 / 73** 三条都落在「几何 Langlands 的证明框架」上，与 SY02-21（Dhillon 局部几何 Langlands 导论）、SY02-54（Raskin 课程）形成一个注释层。
-- **SY02-74** 与 SY02-49（几何 Satake 讨论班）、SY02-20（Satake 范畴迹）互为补足；Riche 那篇的「模导出 Satake」正是 SY02-53 正特征线需要的工具。
+- **SY02-76 / 72 / 73** 三条都落在「几何 Langlands 的证明框架」上，与 SY02-21（Dhillon 局部几何 Langlands 导论）、SY02-54（Raskin 课程）形成一个注释层。
+- **SY02-79** 与 SY02-49（几何 Satake 讨论班）、SY02-20（Satake 范畴迹）互为补足；Riche 那篇的「模导出 Satake」正是 SY02-53 正特征线需要的工具。
 
 ## 8. 没做的事
 
@@ -148,4 +148,4 @@ python tools/check_proj_numbers.py --strict  # 撞号即失败
 - 队列表对应三行的 `note` 已加 `⚠ 号段核对：…开工前须改号`。
 - **规则**：`code` 列只是占位号；开工当天跑一次 `check_proj_numbers.py`，取最小空号并回写队列表。这样并行会话再多也不会互相踩。
 
-**新收的这批号已核**：`SY02-69…74`（Langlands 论文合集）与 `SY02-75…78`（教学层，原拟 65…68，因 `SY02-65_扭子族与几何Langlands谱簇` 被并行工程占用而整体后移）。磁盘现状：SY02 已用 60 个、最大 65、空号 55/56/58/59/60。
+**新收的这批号已核**：`SY02-69…74`（Langlands 论文合集）与 `SY02-80…78`（教学层，原拟 65…68，因 `SY02-65_扭子族与几何Langlands谱簇` 被并行工程占用而整体后移）。磁盘现状：SY02 已用 60 个、最大 65、空号 55/56/58/59/60。
