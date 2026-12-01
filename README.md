@@ -13,7 +13,7 @@
 | 层 | 做什么 | 产物 | 现状（随 `_meta/stats.json` 自动刷新） |
 |---|---|---|---|
 | 译文 | 底本译成中文译注本，公式逐符号核对原文页面 | <!--stats:projects.total-->178<!--/stats--> 部译注工程（<!--stats:projects.with_tex-->165<!--/stats--> 部带 LaTeX 源码） | 主体完成，仍在补 |
-| 资料卡 | 一部译本拆成可单独拿起的卡（概念/定理/例子），带页码与前提 | <!--stats:datasets.cards_total-->2,395<!--/stats--> 张卡 / <!--stats:datasets.sets-->72<!--/stats--> 个数据集 | 已成形，正在扩 |
+| 资料卡 | 一部译本拆成可单独拿起的卡（概念/定理/例子），带页码与前提 | <!--stats:datasets.cards_total-->2,431<!--/stats--> 张卡 / <!--stats:datasets.sets-->73<!--/stats--> 个数据集 | 已成形，正在扩 |
 | 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 <!--stats:norm.terms-->2,776<!--/stats--> 条、冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组、宏 <!--stats:norm.macros-->807<!--/stats--> 个 | v1.0 首次成文 |
 | 对齐卡 | 一条中文陈述 ↔ 一条 Lean 4 命题，由编译器判定 | `datasets/leanstmt/` 47 条（21 certified + 26 gap） | 试点，2026-Q1 目标 100 条 certified |
 
@@ -57,7 +57,7 @@
   `SY02-32`《迹公式与函子性——一个纲领的开端》（法文底本，54 页，39 页中译）。
 - **全本校订**：`SY02-17`《仿射 Grassmann 簇与几何 Satake 等价》（95 页）逐行校对，补 17 条 nLab 译注、
   修 13 处文字与 22 条文献，重编译 90 页 0 error；`SY04-04`《膜与层》修 20 处并补资料卡五件套。
-- **语料与资料卡同步**：语料 <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段，资料卡 <!--stats:datasets.cards_total-->2,395<!--/stats--> 张 / <!--stats:datasets.sets-->72<!--/stats--> 个数据集，术语基 <!--stats:termbase.total-->2,400<!--/stats--> 条，
+- **语料与资料卡同步**：语料 <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段，资料卡 <!--stats:datasets.cards_total-->2,431<!--/stats--> 张 / <!--stats:datasets.sets-->73<!--/stats--> 个数据集，术语基 <!--stats:termbase.total-->2,400<!--/stats--> 条，
   Lean 对齐卡 47 条（21 certified + 26 gap）。
 - **检索侧**：本机检索插件换为 `dsh-mathnotes` v0.1（工具 `kb_locate` / `kb_get` / `kb_ctx`，
   索引 135 部讲义、110,286 个语义单元，支持「某书某节某定理」定位与原书页码）；旧 `dsh-kb` 保留可回滚。
@@ -72,7 +72,7 @@
 | --- | --- |
 | 总览：十三个数字、8 条主线、卡片/语料/术语样例 | [`site/index.html`](site/index.html) |
 | <!--stats:projects.total-->178<!--/stats--> 部工程总表（可按主题搜） | [`site/p/index.html`](site/p/index.html) |
-| <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡统一入口（按系列/类型/状态筛） | [`site/cards/index.html`](site/cards/index.html) |
+| <!--stats:datasets.cards_total-->2,431<!--/stats--> 张资料卡统一入口（按系列/类型/状态筛） | [`site/cards/index.html`](site/cards/index.html) |
 | <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料里的 400 段抽样 | [`site/corpus.html`](site/corpus.html) |
 | <!--stats:termbase.total-->2,400<!--/stats--> 条术语基（可搜索） | [`site/terms.html`](site/terms.html) |
 | 三层许可与五条合规红线 | [`site/compliance.html`](site/compliance.html) |
@@ -157,7 +157,7 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 | 指标 | 数值 |
 |---|---|
 | 译注工程 | **178** 部（其中 **165** 部带完整 LaTeX 源码） |
-| 仓库文件（git 跟踪） | 20,167 个 / **612.8 MB** |
+| 仓库文件（git 跟踪） | 20,210 个 / **613.2 MB** |
 | LaTeX 源文件 / 插图 | 3,504 个 `.tex` / 2,346 张图 |
 | 成品 PDF（预印本类） | 41 部 / **50.8 MB**（Release 附件） |
 | 中文段落语料 | **51,496** 段（唯一 49,930），其中 **44,361** 段含公式（86%）；汉字 4,205,685 字 |
@@ -165,7 +165,7 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 | 近重复标注 | 1,418 段（保留，标 `near_dup_of`） |
 | 原书页码锚点 | 4,510 段（`page_orig`） |
 | 术语基 | 2,400 条 |
-| 资料卡 | 2,395 张（72 个数据集） |
+| 资料卡 | 2,431 张（73 个数据集） |
 | 形式化陈述对齐 | 47 条（21 certified + 26 gap；11 个 `.lean`，34 处 `sorry` / 26 条声明） |
 | 精选轨迹 | 402 条 |
 | 原始会话分片 | 4 片 / **144.6 MB**（Release 附件） |
@@ -276,7 +276,7 @@ Bourbaki 报告、Astérisque 专辑、arXiv 预印本、论文集（proceedings
 | `08_source_code/` | **每部译本的完整工程**：`工程文件/`（BRIEF、构建脚本、交付清单、术语表、校对记录、逐章报告）+ `源码/`（LaTeX 源与插图） |
 | `07_refs_nlab/` | **nLab 参考资料库**（几何 Langlands 线专用）：120 条 nLab 条目摘要（含 `last_revised`，可直接写进译注来源行）+ 37 份替代来源卡（nLab 只有存根时改引 A 级教材 / MathWorld / Stacks）+ 110 条来源真实性抽查记录 |
 | `10_gmn_series/` | **GMN 系列研究与译注层**：Gaiotto–Moore–Neitzke 五篇（穿墙公式、BPS 态、超凯勒几何、红外代数）的资料卡、阅读报告、术语与索引；译文源码在 `08_source_code/` |
-| `datasets/` | **可训练数据集**（**<!--stats:datasets.sets-->72<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡**）：数学推理条目（`math/`）、原文片段↔译文↔译法理由（`parallel/`）、精读卡（`deepread/`）、高光与难证标注（`highlights/`）、事件级工作流（`traces/`）、概念图谱（`kg/`）、held-out 评测（`bench/`）、按概念组织的词条库（`encyclopedia/`）、单章资料卡（`geoq/`、`pathintegral/`、`csw/`、`glc/`、`kshms/`、`ggl19/` …）、**自然语言↔Lean 4 对齐卡（`leanstmt/`，本库未来重心）**；规则见 `datasets/README.md`，权利分 `self / arxiv / book / rewritten` 四层，`book` 只进 `_internal/` |
+| `datasets/` | **可训练数据集**（**<!--stats:datasets.sets-->73<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,431<!--/stats--> 张资料卡**）：数学推理条目（`math/`）、原文片段↔译文↔译法理由（`parallel/`）、精读卡（`deepread/`）、高光与难证标注（`highlights/`）、事件级工作流（`traces/`）、概念图谱（`kg/`）、held-out 评测（`bench/`）、按概念组织的词条库（`encyclopedia/`）、单章资料卡（`geoq/`、`pathintegral/`、`csw/`、`glc/`、`kshms/`、`ggl19/` …）、**自然语言↔Lean 4 对齐卡（`leanstmt/`，本库未来重心）**；规则见 `datasets/README.md`，权利分 `self / arxiv / book / rewritten` 四层，`book` 只进 `_internal/` |
 | `site/` | 静态站点（`site/index.html` 双击即开，无需服务器） |
 
 ## `01_corpus_zh/`：语料的形态
