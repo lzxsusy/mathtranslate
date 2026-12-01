@@ -13,6 +13,13 @@
 - **引文校验**：32 条 `evidence_quote` 全部经 `tools/check_quotes.py` 回原文核对，0 条不匹配。
 - **清理**：散落的 ch08/ch18 调试脚本移入 `tools/_scratch/`。
 
+## v1.1 勘误更正（2026-12-01）
+
+- 译注 19 由「原文号错」改为「读法辨析」：$\ka/(q\ka-1)$ 是核的扭变，$\ka/(1-q\ka)$ 是函子定义域的层级，按 §4.2 的 $F^{G,g}_\kappa\in D_{-\kappa,g(\kappa)}$ 约定二者相差一负号，并非笔误。
+- `资料卡/05-原文勘误详注.md` 改为「47 条勘误 + 1 条读法辨析（#19）」，统计段重写。
+- `资料卡/SY02-67.jsonl` 的 errata 卡同步更新。
+- 重编 86 页，0 error / 0 Overfull / 0 Underfull / 0 Missing character；发布仓推送 `8f7527c1`（AtomGit + Gitee）。
+
 ## 待办（下一版）
 
 - 若发布：更新 `C:\Users\admin\Desktop\数译发布\gitee_shuyi\RELEASE_REGISTER.csv`，push 到 AtomGit（`git push atomgit master:main`）。
