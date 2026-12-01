@@ -8,7 +8,7 @@
   §3 $\Aut_E$ 的构造（3.1–3.10）、§4 经 Whittaker 层构造 $\Aut_E$（4.1–4.14）。
 - 源码：`源码/chunks/ch01.tex`（p001–005）、`ch02.tex`（p006–010）、`ch03.tex`（p011–015）、`ch04.tex`（p016–020），
   共 41,333 字符；`源码/main.tex` 含题名页、译者说明、目录，`\input` 四块 + `refs.tex`（32 条参考文献照 p52–p53 抄录）。
-- 成品：`工程文件/成品/SY02-69_几何朗兰兹猜想（FGV）_中译注本_第一分册.pdf`（26 页）。
+- 成品：`工程文件/成品/SY02-69_几何朗兰兹猜想（FGV）_中译注本_第一分册.pdf`（25 页）。
 - 质量：`translate_kit.py gate` ✓、`check` ✓（黑名单 0、译注来源 0 缺失、引用闭合、无残留标记；
   定理类环境 13 / 原文 15 = 0.87）；xelatex 三遍 **0 error / 0 Overfull / 0 Missing character**，残留 2 处 Underfull（`refs.tex` 短行，可忽略）。
 - 登记：`03_translations_meta/SY02-69/投稿信息.md`、`RELEASE_REGISTER.csv` 一行、`_meta/每日翻译计划.tsv`（status 进行中）、
