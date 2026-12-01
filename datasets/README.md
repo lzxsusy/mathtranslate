@@ -34,6 +34,7 @@
 | `frenkel09/` | 单篇论文资料卡（Frenkel《规范场论与朗兰兹对偶》，Séminaire Bourbaki 1010，arXiv:0906.2747v1，32 页；与 SY02-51 中译注本同批）：**2 张卡**（1 概念 + 1 推导），E 轨，`dev` + `source-only`，逐卡锚 F09 节/页/式；首卡串 S-对偶 → 扭化/紧化 → Hitchin 镜像 → 三角 → Nahm/Arthur/6d | 一张可独立使用的卡（JSON） | 单卡 3,000 字 |
 | `csw/` | 单篇论文资料卡（Witten 1989，Chern–Simons / Jones 多项式）：31 张概念卡 + 9 张例子卡 + 依赖图 + 生产工作流 | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `glc/` | 整本讲义资料卡（陈麟《几何 Langlands 讲义》，16 章）：154 张概念卡，逐卡经外部核验（`verification.jsonl` 记对齐结论与核验页面） | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
+| `qlc/` | 单篇笔记资料卡（Gaitsgory《Quantum Langlands Correspondence》，未刊笔记 2007-11-13，11 页；与 SY02-71 中译注本同批）：**10 张卡**（5 概念 + 4 猜想 + 1 校勘），四轨 A/B/C/D，全部 `draft` + `source-only`，逐卡带底本页码锚；**23 条英文引文全部经脚本在底本 PDF 文本层逐字命中并核对页码**（台账 `verification_quotes.txt`）；不补底本没有的 arXiv 编号/出版状态 | 一张可独立使用的卡（JSON） | 单卡 3,000 字 |
 | `benzvi_glc/` | 单篇综述资料卡（Ben-Zvi《What is the Geometric Langlands Correspondence about?》，arXiv:2605.23167v1，34 页）：42 张概念卡，六轨 O/A–E，全部 `reviewed` + `source-only`，逐卡锚到节与页；用于定位 GLC 陈述、证明架构与可形式化切口 | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
 | `hms_lnp757/` | 专著资料卡（Springer LNP 757《Homological Mirror Symmetry: New Developments and Perspectives》，2009，281 页）：36 张卡，五轨 M/F/D/P/X，全部 `reviewed` + `source-only`，逐卡锚原书 PDF 页；补 GL 的上游（HMS、Fukaya、导出范畴、规范理论），与本数据集 `benzvi_glc`/`glc` 互链 | 一张可独立使用的卡（JSON） | 单卡 3,000 字 |
 | `ags/` | 单篇论文资料卡（Arinkin–Gaitsgory《凝聚层的奇异支撑与几何 Langlands 猜想》，arXiv:1201.6343v4，158 页；对应译本 SY02-50）：34 张卡（26 概念 + 5 推导 + 3 勘误），九轨 A–I，全部 `dev` + `source-only`，逐卡锚到译本行号与底本印刷页 | 一张可独立使用的卡（JSON，附渲染版 Markdown） | 单卡 3,000 字 |
@@ -97,6 +98,7 @@ datasets/
 ├── gtgl15/                    # 单篇论文资料卡：Witten 2015《More On Gauge Theory And Geometric Langlands》（概念/推导，六轨 A–E+O）
 ├── leanstmt/                  # 自然语言 ↔ Lean 陈述对照语料（Witten 2015 ×12 + 2008 ×14 + GNO 1977 ×13；21 certified + 26 gap）
 ├── cdm14/                     # 单篇论文资料卡：Gaitsgory–Rozenblyum《晶体与 D-模》（概念/推导，八轨 A–G+O）
+├── qlc/                       # 单篇笔记资料卡：Gaitsgory《Quantum Langlands Correspondence》（10 卡：5 概念 + 4 猜想 + 1 校勘，四轨 A–D，source-only，23 条引文逐字核过页码）
 ├── bdh/                       # 整本专著资料卡：Beilinson–Drinfeld《Hitchin 可积系统的量子化与 Hecke 特征层》（29 概念 + 14 勘误）
 ├── kshms/                     # 讲义资料卡：Kontsevich–Soibelman《同调镜像对称与环面纤维化》（条款卡 73 + 勘误 10）
 ├── ggl19/                     # 单篇论文资料卡：Kapustin arXiv:0811.3264（8 概念 + 4 推导，status=dev）
@@ -209,3 +211,4 @@ https://atomgit.com/lzxSUSUY/mathtranslate/blob/main/datasets/<...>.jsonl
 - `v0.32`（2026-11-29）：新增 `pchar/`——Lin Chen–Xinwen Zhu《Geometric Langlands in prime characteristic》（arXiv:1403.3981v3，2016-09-01，57 页）中译注本（SY02-53，63 页、24 条译注、136 个编号单元）的 **113 张资料卡**（94 概念 + 10 推导 + 8 注 + 1 例子），八轨 A–H；翻译期即在译文里预置 **113 条 `% @card` 标记**，第二组按标记逐条定位；每卡带底本印刷页锚（1–57）、逐字英文 `quote`、`源码/chapters/NN_*.tex:行号` 锚与 `provenance_note`；`card_spec_check.py --set pchar --strict` 0 hard / 0 warn、`check_slot.py --all` 0 error、`index.jsonl` 113 条、`render_md.py` 113 卡。
 - 后续见 [CHANGELOG.md](../CHANGELOG.md)。
 - `v0.28`（2026-11-27）：新增 `raskin_lcft/`——Sam Raskin 讲授、Oron Propp 整理《Lectures on Cohomological Class Field Theory》（MIT 18.786，2016 年春，23 讲，119 页 / 印刷页 1–115，经 MIT OCW 公开）中译注本（SY99-04，91 页）的 **27 张资料卡**（12 概念 + 5 推导 + 10 勘误），五轨 A（第 1–5 讲 局部类域论与希尔伯特符号）/B（第 6–12 讲 同调代数工具）/C（第 13–17 讲 无界复形 Tate 上同调与消没定理）/D（第 18 讲 范数群与 Kummer）/E（第 19–23 讲 布劳尔群与两个不等式）；印刷页 1–107 覆盖 81 页，27 个推导步骤（每步带 locator 与 A/B/C 来源）、22 条定理陈述、70 条 pitfalls、13 条 gaps；10 张勘误卡对应校对轮 22 条「原文疑误」中值得单独成卡的 10 条，全部经原 PDF 逐页核对（含 3 幅交换图复原）；`lint_cards.py --strict` 0 error、`index.jsonl` 27 条、`render_md.py` 27 卡。同批入库 `08_source_code/SY99-04_上同调类域论（Raskin 讲义）/`（91 页，讲义类，L2 公开·受限，成品随仓公开）。
+- `v0.33`（2026-12-01）：新增 `qlc/`——D. Gaitsgory《Quantum Langlands Correspondence》（未刊笔记，2007-11-13，11 页）中译注本（SY02-71，19 页、6 条校勘）的 **10 张资料卡**（5 概念 + 4 猜想 + 1 校勘），四轨 A（水平与范畴框架 §1）/B（手性范畴与局部对应 §2–§3）/C（整体对应 §4–§6）/D（校勘）；每卡带底本印刷页锚（1–11，印刷页 = PDF 页）、逐字英文 `quote`、`src:p<N>` 锚与 `provenance_note`；**23 条引文全部由脚本在底本 PDF 文本层逐字命中并反查页码**（`verification_quotes.txt`），`card_spec_check.py --set qlc` 0 hard / 0 warn（含 `--strict` 形态），`index.jsonl` 10 条。同批修正 SY02-71 译文参考文献：删去译者擅自补上的 arXiv 编号与「preprint」字样（底本只有作者与篇名），连同虚构的「编号互换」校勘注一并撤回——凡底本没有的书目信息一律留白。

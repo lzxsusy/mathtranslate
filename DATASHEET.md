@@ -1,6 +1,6 @@
 # Dataset Card · 数译中文数学译注语料
 
-> 版本 `v1.7.0`（2026-12-01；数字改由 `_meta/stats.json` 占位符自动刷新：**<!--stats:projects.total-->172<!--/stats--> 部工程 / <!--stats:datasets.sets-->69<!--/stats--> 个数据集 / <!--stats:datasets.cards_total-->2,362<!--/stats--> 张资料卡**；v1.6.0 为 156 部 / 55 集 / 1,990 卡（历史快照，勿引用），v1.5.1 为 144 部 / 47 集 / 1,807 卡，v1.5.0 为 143/46/1,777，v1.4.0 新增 `grassmann/` 90 卡；统计自 v1.3.0 起从 `_meta/stats.json` 单一来源取数）· 维护者：超对称梦想家（chaoduicheng）
+> 版本 `v1.7.0`（2026-12-01；数字改由 `_meta/stats.json` 占位符自动刷新：**<!--stats:projects.total-->178<!--/stats--> 部工程 / <!--stats:datasets.sets-->72<!--/stats--> 个数据集 / <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡**；v1.6.0 为 156 部 / 55 集 / 1,990 卡（历史快照，勿引用），v1.5.1 为 144 部 / 47 集 / 1,807 卡，v1.5.0 为 143/46/1,777，v1.4.0 新增 `grassmann/` 90 卡；统计自 v1.3.0 起从 `_meta/stats.json` 单一来源取数）· 维护者：超对称梦想家（chaoduicheng）
 > 仓库：<https://atomgit.com/lzxSUSUY/mathtranslate> · 镜像：<https://gitee.com/supersymmetry-dream-home/shuyi>
 
 ## 1. 这是什么
@@ -13,10 +13,10 @@
 
 | 层 | 目录 | 说明 |
 |---|---|---|
-| 权威层 | `08_source_code/` | **<!--stats:projects.total-->172<!--/stats--> 部工程**的 LaTeX 源码 + 工程文档（其中 **<!--stats:projects.with_tex-->159<!--/stats--> 部带 LaTeX 源码**；13 部无源码，只有成品 PDF 或译本正文） |
+| 权威层 | `08_source_code/` | **<!--stats:projects.total-->178<!--/stats--> 部工程**的 LaTeX 源码 + 工程文档（其中 **<!--stats:projects.with_tex-->165<!--/stats--> 部带 LaTeX 源码**；13 部无源码，只有成品 PDF 或译本正文） |
 | 衍生层 | `01_corpus_zh/`、`02_trajectories/`、`06_sessions_raw/`（分片在 Release 附件）、`03_translations_meta/` | 语料、轨迹、会话、元数据与术语 |
-| 规范层 | `01_corpus_zh/数语规范/` | **术语 <!--stats:norm.terms-->2,776<!--/stats--> 条 / 记号 76 条 / 冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组 / 宏 <!--stats:norm.macros-->786<!--/stats--> 个**；三份规范（术语+记号、中文语体、对齐卡） |
-| 卡片层 | `datasets/` | **<!--stats:datasets.sets-->69<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,362<!--/stats--> 张资料卡**；其中 `leanstmt/` 是 **47 条自然语言↔Lean 4 对齐卡**（21 certified + 26 gap） |
+| 规范层 | `01_corpus_zh/数语规范/` | **术语 <!--stats:norm.terms-->2,776<!--/stats--> 条 / 记号 76 条 / 冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组 / 宏 <!--stats:norm.macros-->807<!--/stats--> 个**；三份规范（术语+记号、中文语体、对齐卡） |
+| 卡片层 | `datasets/` | **<!--stats:datasets.sets-->72<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡**；其中 `leanstmt/` 是 **47 条自然语言↔Lean 4 对齐卡**（21 certified + 26 gap） |
 | 过程层 | `04_playbook/`、`05_seminar_witten/`、`10_gmn_series/` | 翻译纪律、审校报告、研讨班与 GMN 系列的研究笔记 |
 | 参考层 | `07_refs_nlab/` | nLab 条目摘要 120 条 + 替代来源卡 37 份 + 110 条来源真实性抽查；几何 Langlands 线的术语与引文底账 |
 
@@ -27,7 +27,7 @@
 
 ## 2. 来源与授权
 
-- 底本分布（`RELEASE_REGISTER.csv` 台账，逐部登记，合计 **<!--stats:sources.rows-->172<!--/stats--> 行**；类型分布见 `_meta/stats.json` 的 `sources.by_type`）。
+- 底本分布（`RELEASE_REGISTER.csv` 台账，逐部登记，合计 **<!--stats:sources.rows-->178<!--/stats--> 行**；类型分布见 `_meta/stats.json` 的 `sources.by_type`）。
 - 发布物**不含任何原文**；不发布原文 PDF，不提供原文下载直链，不托管扫描件或页面图。
 - **许可分两层**（完整条款见 [`LICENSE`](./LICENSE)）：
   - **自产层**（元数据、术语、工程文档、方法、轨迹、站点、脚本、资料卡与对齐卡）：**CC BY 4.0**，署名即可，欢迎训练、研究与商用。
@@ -92,8 +92,8 @@ schema 已统一（`_normalize_schema.py`）：`flags` 恒为数组（可为空�
 | 页码覆盖 <!--stats:corpus.page_orig-->4,510<!--/stats--> 段 | 仅部分工程的 TeX 带页锚点；SY01-23 用 `\SourceParagraph` 全量覆盖 | 其余段落无原书页码锚点 |
 | 术语 <!--stats:norm.terms-->2,776<!--/stats--> 条中 **D 级（未标级）1,753 条** | 多为抓取时自动抽出的候选，未逐条查证 | D 级不得进对齐卡；需分批提级或删除 |
 | 术语冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组未裁定 | 一外多中 17、一中多外 40、等级不一致 69、空格/连字符 12、命名不合规 2 | 跨工程合稿时仍需人工二选一 |
-| 记号表只覆盖 1 部工程 | `symbols_frozen_FUNCTORIALITY.tsv` 76 条 | 其余 <!--stats:projects.total-->172<!--/stats--> 部的记号无登记，对齐卡只能依赖 `preamble.tex` |
-| 宏跨工程同名不同义 <!--stats:norm.macros-->786<!--/stats--> 个 | `\R` 一个名字 6 种定义，`\C` 4 种 | 跨工程搬运陈述前必须按目标导言区重映射 |
+| 记号表只覆盖 1 部工程 | `symbols_frozen_FUNCTORIALITY.tsv` 76 条 | 其余 <!--stats:projects.total-->178<!--/stats--> 部的记号无登记，对齐卡只能依赖 `preamble.tex` |
+| 宏跨工程同名不同义 <!--stats:norm.macros-->807<!--/stats--> 个 | `\R` 一个名字 6 种定义，`\C` 4 种 | 跨工程搬运陈述前必须按目标导言区重映射 |
 | 原文对齐（EN↔ZH）尚未发布 | 需原文与分页 OCR 文本，本次未做 | 尚无 `align.jsonl` |
 | 对齐卡 47 条中 26 条是 gap | 陈述已写出，依赖或证明未完成；34 处 `sorry`（26 条声明）已记账 | 不能当「已验证定理」使用 |
 | 会话包未做第三方审计 | 只有自述数字与脱敏脚本 | 建议使用者自行抽样审计 |
@@ -118,7 +118,7 @@ schema 已统一（`_normalize_schema.py`）：`flags` 恒为数组（可为空�
   title        = {数译：中文数学译注文献库（v1.3.0）},
   year         = {2026},
   howpublished = {\url{https://atomgit.com/lzxSUSUY/mathtranslate}},
-  note         = {<!--stats:projects.total-->172<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段中文数学语料 / <!--stats:termbase.total-->2,400<!--/stats--> 条术语 / <!--stats:datasets.cards_total-->2,362<!--/stats--> 张资料卡 / 47 条中文↔Lean 对齐卡 / <!--stats:trajectories-->402<!--/stats--> 条 agent 轨迹}
+  note         = {<!--stats:projects.total-->178<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段中文数学语料 / <!--stats:termbase.total-->2,400<!--/stats--> 条术语 / <!--stats:datasets.cards_total-->2,395<!--/stats--> 张资料卡 / 47 条中文↔Lean 对齐卡 / <!--stats:trajectories-->402<!--/stats--> 条 agent 轨迹}
 }
 ```
 

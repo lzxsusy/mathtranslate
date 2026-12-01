@@ -1,0 +1,24 @@
+# trace · 第 29 篇（Ginzburg，alg-geom/9511007）
+
+四栏：判断点 / 依据 / 结论与理由 / 事后确认。标注「弯路」的是真实走错再改正的过程。
+
+| 判断点 | 依据 | 结论与理由 | 事后确认 |
+|---|---|---|---|
+| 页码约定：PDF 页还是印刷页 | 任务说明写「PDF 页 = 印刷页」，p005 页脚印 5、p089 是参考文献 | 全篇统一用 1..89 的 PDF 页序；`sources.pages`、`anchor`、excerpts 的 `[p.N]` 都用它 | `verify_pages.py` 按 txt/29/pNNN.txt 查 quote，全部命中（33 条 0 问题） |
+| 是否要按 GGL 排期表的 29 号建包 | MANIFEST.tsv 第 29 行：29_I_alg-geom_9511007、89 页、工程 ggl29 | 交付目录 `out/29_ggl29/`、id 前缀 `ggl29/`，与本库其他包一致 | `lint_cards.py` 用目录名 `29_ggl29` 推出 prefix `ggl29`，id 全部匹配 |
+| 弯路①：INSPIRE 元数据怎么取 | 直接 web_fetch `inspirehep.net/literature/402263` 返回空壳（页面是 JS 渲染） | 先按 XREF 记录知道 recid=402263；改抓 `inspirehep.net/api/literature/402263` 拿到 JSON：texkey Ginzburg:1995cn、89 页、被引 40、无期刊信息 | 与 arXiv abs 页的 89 页、v4 日期互相对上，notes 的「外部来源」表第 2 行即此条 |
+| 弯路②：推导卡 id 前缀 | 首稿写 `ggl29/derivation/satake-via-t-equivariant-cohomology`，lint 报「id 格式错」 | 读 `tools/lint_cards.py` 第 35 行的正则 `^{prefix}/(concept|deriv)/...$`，确认推导卡必须用 `deriv` 不是 `derivation`；批量替换后通过 | 11 张卡 lint 全绿，id 与目录（concepts/derivations）只差后缀这一处约定 |
+| 弯路③：卡片别名撞名（四轮） | `term_index.py check` 依次报：`geometric Satake equivalence`（撞 grassmann）、`global nilpotent cone`（撞 ags）、`Hecke eigen-sheaf`（撞 bdh）、`Hitchin fibration`（撞 bdh） | 每轮只改别名不改题名：geometric Satake for loop group / Nilp inside T*Bun_G / Hecke eigen-sheaf on Bun_G / global nilpotent variety Nilp，直到 0 撞名 | 最终 `term_index.py check` 输出「撞名 0 处」，且卡片 title 仍是可读的中文长题 |
+| 弯路④：p.18 的 `deg g∨_i = 2·deg P_i − 2` 是不是笔误 | 首读以为「维数 = 2degP_i − 2」与 §1.8 的 `dim g∨_i = 2degP_i − 1` 差 1，怀疑笔误 | 回读 p.18 上下文：此处的 deg 是 **分次最高权的次数**（`deg ǎ_i = deg a_i = 2 deg P_i − 2`），维数另有 `dim g∨_i = deg ǎ_i + 1`；两者自洽，**撤回**，不记 errata | notes 的「已排除」清单与 trace 均记明；卡片 `principal-nilpotent-grading` 的 formulas 只用 $h$ 与 $P_\mu(V,q)$，不依赖该式 |
+| 弯路⑤：p.19 的 $v_\lambda$「最低权」与 p.20 的 $V_\lambda^+\to\mathbb C$ 是否矛盾 | p.19 说 $v_\lambda$ 是最低权向量，p.20 的图中 $v_\lambda$ 又像线性函数 | 读 p.20 的配对 $\langle v_\lambda,\check u\cdot\bar v_\lambda\rangle$：$v_\lambda$ 与 $\bar v_\lambda$ 分别在 $V_\lambda$ 与对偶表示里，「最低权」是相对各自的 Borel 说的；不矛盾，**撤回** | notes「已排除」清单第 2 条；errata 不涉及，卡 `hopf-algebra-primitives` 不复述该措辞 |
+| p.46 的 "Theorem 1.5.3" 是否是笔误（最终定为 E1） | ① §1.5 只有 Lemma 1.5.1（p.10）、Theorem 1.5.7（p.13）、未编号猜想（p.14），没有 1.5.3；② §4 开头（p.44）说本章要证 Theorem 1.6.3，§4.5（p.50）标题即 "Proof of Theorem 1.6.3" | 两条独立证据都指向 1.6.3，判 E1（high，fixed），并在 `hopf-algebra-primitives` 的 `corrections` 登记 | lint 的 corrections↔errata 互查通过；`errata.tsv` E1 行字段齐全、依据1/依据2 均非空 |
+| p.42 结论句里的 $G$ 是否是笔误（最终定为 E2） | ① 同页 (3.10.2) 原文写 "simple roots of $G^*$ = simple roots of $G^\vee$"；② 同页 (3.10.4) $G^*Q_+=GQ^\vee_+$ 的两侧生成元；③ (3.10.1) 的格对偶只与 $G^\vee$ 相容 | 按字面 "simple roots of $G$" 读会让 (3.10.4) 与单根比较自相矛盾，判 E2（high，fixed）；两张相关卡加 `corrections` | `lint_cards.py --strict` 包级检查通过；`audit_locators.py` 不报错（E2 相关 locator 用 p.42 无式号） |
+| p.14 的 "perverse shaves"（E3） | 同段下一句即 "perverse sheaves"；p.13 定理 1.5.7 假设 (i) 写 "irreducible perverse sheaf"（[BBD] 术语） | 判 E3（high，fixed）：纯拼写，不影响任何推导；影响卡片填 `hecke-eigensheaf`（该卡讨论 L-packet 猜想） | lint 通过；errata 三行都能被 lint 的「影响卡片必须存在」规则接受 |
+| 弯路⑥：errata「影响卡片」字段写法 | 首稿用分号分隔两张卡、E3 写 `-`；lint 报「影响卡片 ... 不存在」 | 读 `check_pkg`：按**逗号** split 且每个都必须是已存在 id，`-` 不算空；改成逗号分隔、E3 指向 `ggl29/concept/hecke-eigensheaf` 后通过 | `lint_cards.py --strict` 最终 0 错误；`errata.tsv` 仍是 9 字段制表符分隔 |
+| 弯路⑦：excerpts 首稿字数不够 | 首稿三段汉字符 86/83/113，低于 150 的下限 | 补译各段前文（p.9 的 $O_\lambda$ 定义、p.13 的几何 Langlands 引入、p.72 的各向同性定义），扩到 156/191/218 汉字符 | 用正则 `[\u4e00-\u9fff]` 计数复核；三段都落在 150–400 区间 |
+| 章节边界：§4 从哪页起、§5 从哪页起 | 摘要先记 §4 p44–51；grep 到 p.50 末是 §4.5 "Proof of Theorem 1.6.3"、p.51 第 22 行才是 "5 Filtration and the q-analogue..."；§3 起于 p.29 第 20 行 "Application of the equivariant cohomology." | 骨架表按实际行位置写：§3 29–44、§4 44–51、§5 51–61、§6 61–77、附录 A 77–81、附录 B 81–87、参考文献 87–89 | notes 第 2 节的表与 txt 页逐行对上；主定理清单的页码也据此复核 |
+| 式号能不能用作 locator | OCR 把大量式号压成 `(x.y.0)`：p.1–3 全为 (0.0)，正文如 (1.5.4) 被识别成 (1.5.0)、(5.6.3)/(5.6.4) 被识别成 (5.6.0) | 只在正文明确以 `(x.y.z)` 引用式号处写式号（(3.10.3)、(3.10.4)、(6.6.1)、(6.6.3)、(5.6.3)、(5.6.4)、(1.6.1)、(1.6.4)），其余用 `p.N §x.y`；这样 locator 不会指向不存在的式号 | `audit_locators.py out/29_ggl29 29 89` 输出 "OK: all locators with eq numbers match their pages" |
+| "Theorem 1.3"（p.23）要不要记 errata | §2 开头（p.23 末）写 "This section is entirely devoted to the proof of Theorem 1.3"，§2 通篇只证 1.3.1 | 属简写而非错误编号，**不记** errata，只在 notes「已核一致」列出 | 卡片 sources 一律写 "A p.9 Theorem 1.3.1"，不用 "Theorem 1.3" |
+| quote 用什么文本源 | 先按 PDF 视觉抄写，发现连字（ﬁ/ﬂ）与 OCR 文本不同 | A 类来源的 quote 一律取自 txt/29 的逐字文本（12–120 字符、无中文），PDF 只用来核对语义 | `verify_pages.py --strict` 核对 33 条 0 问题；这正是「quote 必须能在页文本里归一化命中」的硬约束 |
+| 是否给「仿射 Grassmannian」单独建卡 | 库内 `benzvi_glc` 已有 affine-grassmannian 卡、`ggl30` 已有 convolution-product 卡 | 不重复建一般概念卡，只建本文特有的「轨道分层」（含 $\mathrm{Gr}_i$、Iwasawa、$T$-固定点）与「卷积张量结构」（含定理 1.3.1）；其余以 related 指向库内卡 | 8 概念卡 + 3 推导卡落在 8±2 / 3±1 区间；`term_index.py check` 0 撞名 |
+| 附录 A、B 要不要建卡 | 附录 A 是张量函子唯一性、附录 B 是 [BL] 等变导出范畴的摘要 | 都是引用性材料、无本文独立定理，只进 notes 与推导卡 gaps，不单独建卡 | 卡片清单与 notes §8 的选卡理由一致；lint 的 cards 计数 8/3 符合要求 |

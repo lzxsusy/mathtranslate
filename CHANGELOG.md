@@ -3,6 +3,29 @@
 > **历史快照**（2026-11-21）：日志按日期如实保留，其中统计数字（工程数、段数、页数、体积）为当日口径，不再回改；引用请以 `_meta/stats.json` + `_meta/口径.md` 为准。
 
 
+## 2026-12-01 · SY02-67 Frenkel–Gaiotto《边界条件、D-模与共形块的量子 Langlands 对偶》全译
+
+- 新增工程 `08_source_code/SY02-67_边界条件、D-模与共形块的量子 Langlands 对偶（Frenkel–Gaiotto）/`。
+  底本：Edward Frenkel & Davide Gaiotto, *Quantum Langlands dualities of boundary conditions,
+  D-modules, and conformal blocks*, arXiv:1805.00203v2（2020-04-02，**87 页**；刊
+  *Comm. Number Theory Phys.* 14 (2020) 199–313）。
+- 全文 **27 块全译**：成品 **86 页**（题名页 + 摘要 + 译者说明 + 目录 + 正文 76 页 + 参考文献 69 条），
+  中文字符 47,790；三遍 xelatex **0 error / 0 Overfull / 0 Underfull / 0 Missing character / 0 undefined**。
+- 编号全照底本：47 个编号公式、5 个猜想、6 条注、3 幅图、6 张表；§2/§9/§11 原文无编号公式，译文亦不补。
+  唯一 `\xymatrix`（§6 的 A-膜/B-膜方框图）改为 `tikzcd`。
+- **48 条译注**（`资料卡/05-原文勘误详注.md`），覆盖原文排印问题五类：虚词脱落 18、括号不配对 4、
+  符号大小写或下标 5、拼写 8、指代交叉引用 4；另列 4 条「不是原文错误」的假问题。
+- 术语 421 条（`工程文件/work/glossary.tsv`），固定短语与不译词单列；`\ka`、`\LG` 等宏沿用原文定义。
+- 资料卡：`00-速览`…`05-原文勘误详注` 五件套 + `SY02-67.jsonl` **32 张卡**
+  （1 work / 15 concept / 5 conjecture / 3 chain / 2 example / 1 definition / 4 term / 1 errata），
+  `evidence_quote` 32/32 回原文页逐字核验。卡集随后入 `datasets/fg20/`（另提交）。
+- 台账：`RELEASE_REGISTER.csv` 登记 SY02-67（arXiv 预印本，风险低，L2 公开·受限，随仓公开）；
+  `_PDF清单.tsv` 登记成品 86 页 / 836,275 B；`03_translations_meta/SY02-67/投稿信息.md` 与
+  `版权与署名.md`（stamp_copyright 生成）已就位。
+- 字体：`fontset=windows`（SimSun/SimHei）。fandol 版本 PDF 的 poppler 文本层全丢（Adobe-GB1 缺字体），
+  换字体后中文可复制检索、字体已嵌入。
+
+
 ## 2026-11-28 · DAG01/DAG02 Gaitsgory–Rozenblyum《导出代数几何》两卷全译
 
 - 新增/补完两卷工程：`08_source_code/DAG01_导出代数几何第一卷/`（477 页，12 章 77 单元）与

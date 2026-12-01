@@ -274,7 +274,7 @@ def cmd_check(args):
                 orig_n += len(env_head.findall(open(os.path.join(pages_dir, f), encoding="utf-8",
                                                     errors="replace").read()))
     tex_n = len(re.findall(
-        r"\\begin\{(theorem|lemma|proposition|corollary|definition|example|remark|claim|fact|notation)\}",
+        r"\\begin\{(theorem|lemma|proposition|corollary|definition|example|remark|claim|fact|notation|thm|lem|prop|cor|defn|exmp|rem|claim|notn|conj)\}",
         joined, re.I))
     line = f"环境数: 原文 {orig_n} 个定理/定义类标记，译文 {tex_n} 个"
     if orig_n >= 5:
