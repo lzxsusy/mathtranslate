@@ -1,6 +1,6 @@
 # math_zh —— 从 LaTeX 中译源码到可用数据集
 
-这个目录回答一个问题：**177 部数学文献的中译 LaTeX 源码，怎么变成干净、带公式、能训练/能发布的数据？**
+这个目录回答一个问题：**178 部数学文献的中译 LaTeX 源码，怎么变成干净、带公式、能训练/能发布的数据？**
 
 旧版语料 `01_corpus_zh/zh_paragraphs.jsonl` 不能直接用：历史清洗把 `\operatorname{obj}` 吞成 `\inobj`、
 把 `\overset` 毁成 `\xRightarrow{\ over }`、把 `\text{若}` 毁成 `若}`（见 `01_corpus_zh/QA_REPORT.md`）。
