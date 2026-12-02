@@ -3,8 +3,6 @@
 英文＝转写纠错稿，中文＝对照讲义术语表（`glossary.tsv`，185 条冻结）译出，每块一行元数据。
 听不清处以 `〔?〕` 标出。
 
-> 全讲 02:06:59；本文件只含第一段 00:00:11–01:30:24（91 块），余下 01:30:24–02:06:59 次日续做。
-
 
 ## §2.1 尖点性
 
@@ -586,3 +584,213 @@ IndCoh_Nilp 由 I's spec 作用到完美复形上紧生成。大致想法是，�
 > but yeah so you're saying always it's a really important algebra object yeah it's funny not to say this this is the main work you have to do let's compute this and i'm trying to say like what like what kinds of things are you um uh trying to do when like what data is is here in this ag, if you want to unwind it, yeah? Like, so, just to give a sense for it, trying to say, like, what is this object concretely? It's sort of something that, like, okay, I should think about by this duality game, where I tensor by sheaves, and then...
 
 不过，对，所以你是说它始终是个非常重要的代数对象。对，挺有意思的，别说这个——这才是你得做的主要工作——我们来算这个；我想说的是，比如你在试图做哪一类事情，比如这个 AG 里到底有什么数据，如果你想把它展开的话，对吧？那么，只是为了给个感觉，我是想说，这个对象具体是什么？它大致是那种，好吧，我应该用这套对偶把戏去想的东西，就是我用层去张它，然后……
+
+
+## §5.1 Whittaker 系数
+
+**[01:30:26–01:30:57]** p16 · §5.1 · `thm:casselman-shalika` · 注
+
+> and then take global sections. That's what determines a sheaf on quasi-coloxis and I'm saying what that really does is compute Whittaker coefficients of Hecke operators applied to the Poincaré sheaf. Some people know there's this Casselman–Shalika formula that tells you pretty explicitly what this object is. It's some other kind of Poincaré sheaf but actually what you see on the spectral side is a little inexplicit here and what you see on the geometric side is also pretty inexplicit.
+
+然后取整体截面。这决定了 quasi-co 上的一个层；我想说的是，它真正做的事情是计算 Hecke 算子作用在 Poincaré 层上所得的 Whittaker 系数。有些人知道有个 Casselman–Shalika 公式，相当明确地告诉你这个对象是什么。它是另一种 Poincaré 层，但其实你在谱侧看到的东西在这里有点不明确，在几何侧看到的也相当不明确。
+
+
+## §5.2 范畴化的几何 Langlands 等价
+
+**[01:30:57–01:33:06]** p18 · §5.2 · `rem:proof` · 注
+
+> And so it's not a priori super easy to compare the two things. Yeah, and so I want to indicate the following claim. So suppose you know that eta is an isomorphism. So then the geometric Langlands conjecture follows. Okay, so this uses some ingredients we didn't give yet, but maybe I'll still just try to indicate. So let's take this category of d-modules on Bun_G, and then I'm going to write temp here, and this is going to be the category of d-modules on Bun_G, modulo
+
+所以先验地比较这两样东西并不是特别容易。对，于是我想指出下面这个断言。假设你知道 eta 是同构，那么几何 Langlands 猜想就随之成立。好，这用到了我们还没讲的一些配料，不过也许我还是先试着说明一下。那么我们取 Bun_G 上 D-模的这个范畴，然后我在这里写下 temp，这就是 Bun_G 上 D-模的范畴，模去
+
+**[01:33:06–01:34:35]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+> the kernel of LG course. And the sort of more refined version of our theorem says that this category has a local description in terms of the sort of Hecke action on a dimaran Bun_G. or this is now the derived Hecke category and this is for any choice of point so you just so a priori this is some huge very subtle business about like global Whittaker coefficients of some automorphic sheaves but I'm saying actually you can just choose a point consider the Hecke action based at that point do some homological algebra considerations and that's going to
+
+LG_coarse 的核。而我们的定理有个更精细的版本，说的是这个范畴有一个局部描述，用作用在 Bun_G〔?〕上的那种 Hecke 作用来写——也就是现在的导出 Hecke 范畴——而且对任意选择的点都成立。所以先验地看，这是关于某些自守层的整体 Whittaker 系数的、庞大而非常微妙的事情；但我要说的是，其实你只要选一个点，考虑以该点为基础的 Hecke 作用，做些同调代数的考量，那就会
+
+**[01:34:35–01:35:44]** p18 · §5.2 · `thm:categorical-ultimate` · 定理
+
+> that's going to tell you exactly which sheaves were in the kernel of this functor and and moreover let me just say there's sort of a lot that's known about dealing with this spherical Hecke category and so this kind of makes checking properties about things in this It makes this kernel feel much more explicit. It gives you a number of tools for proving things about it. For example, that's where this theorem comes from. You check that this sort of local condition is incompatible with being cuspidal. Just one point. You choose any point at all. Yeah, it's a purely local property. Yes. Yep. Yeah, so again, maybe...
+
+那就会确切告诉你哪些层在这个函子的核里。而且，让我说一句，关于怎么处理这个球 Hecke 范畴，已知的东西相当多；所以这就让检查其中对象的性质……这让这个核感觉明确多了。它给了你一堆工具去证明关于它的事情。比如，那个定理就是从这儿来的：你验证这种局部条件与「是尖点的」不相容。只要一个点。你随便选哪一个点都行。对，它是纯粹的局部性质。对。对。对，那么再一次，也许……
+
+**[01:35:45–01:37:19]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+> not a priori obvious from the definition but it's a it's a quotient but the quotient has a left adjoint just fully faithful exactly yep yep and so then using this local description plus properties of what's called miraculous duality this is something which is due to to Drinfeld and Gaitsgory. You prove the following. With these D modules on Bun_G, and then I take the compact ones, and then I embed this into D modules on Bun_G, and then project onto this tempered category, prove that this is fully faithful. Yeah, maybe also for your question, it's worth saying that the...
+
+这从定义上看不是先验显然的，因为它是……它是一个商，但这个商有左伴随，恰好是全忠实的。对，对。所以接下来，用这个局部描述，再加上所谓「奇迹对偶」的性质——这是 Drinfeld 和 Gaitsgory 的——你证明下面这件事。有 Bun_G 上这些 D-模，然后我取紧的那些，把这个嵌入到 Bun_G 上的 D-模里，再投影到这个缓增范畴上，证明这是全忠实的。对，也许针对你的问题，还值得一提的是……
+
+**[01:37:19–01:37:54]** p18 · §5.2 · `thm:action-factors` · 构造
+
+> If I think of this as a subcategory, then the Poincaré sheaf is in there. The Poincaré sheaf is tempered. Just not a surprise. But again, it follows from this. Basically, I want to say this definition is like the worst possible definition for checking anything, and the explicit description is the good one, and what the theorem should really be thought of as saying is you define this locally, and then we say that it has this description, that it corresponds to this global Whittaker coefficients thing.
+
+如果把它想成一个子范畴，那么 Poincaré 层就在里面。Poincaré 层是缓增的。这并不奇怪。但再一次，它是从这儿推出来的。基本上我想说，这个定义大概是用来检查任何事情时最糟糕的定义，而那个显式描述才是好用的那个；而这个定理真正应该被理解成说的是：你局部地定义它，然后我们说它有这个描述，它对应这个整体 Whittaker 系数的东西。
+
+**[01:37:56–01:39:35]** p18 · §5.2 · `thm:LG` · 注
+
+> Yeah, but if you think of it as a subcategory, it's exactly the subcategory you get from these kinds of objects. So that's maybe the, again, another equivalent picture. Nope. Okay, so then you get the following picture. So there's this sort of category of sheaves on Van G that's tempered. This has some version of this LG sort of tempered, so this, like, This functor, well, is rigged. This goes to QCoh of locus G check. This is my coarse functor. So I have this functor from here to here. And what do I want to say? So this LG temp has left adjoint, which is sort of, again, acting on this
+
+对，但如果你把它想成一个子范畴，它恰好就是从这类对象得到的子范畴。所以那也许又是另一幅等价的图景。不是。好，那么你就得到下面这幅图景。有 Bun_G 上层的这个缓增范畴。它带有 LG 的某个缓增版本，所以这……这个函子，嗯，是 rigged 的〔?〕。它打到 LocSys_{G∨} 的 QCoh。这是我的粗函子。所以我有一个从这里到这里的函子。我想说什么呢？这个 LG_temp 有左伴随，大致还是作用在这个
+
+**[01:39:40–01:40:44]** p18 · §5.2 · `thm:LG` · 构造
+
+> acting on this Poincaré sheaf again, which, yeah, I should emphasise, is, like, the reason this works is because the Poincaré sheaf is tempered, if I think of this as a subcategory. And, and also this LGTemp is a conservative by the, so it sends, the only objects it sends to zero are zero. And so this is by FR result. And so the op shot is that this category of tempered D modules, the sort of job of this AG was that this is equivalent to these AG modules inside of QCoh of OXSG check. So this is what Barbeck gives you.
+
+再次作用在这个 Poincaré 层上——对，我应该强调，这件事之所以成立，是因为 Poincaré 层是缓增的，如果把它想成一个子范畴的话。而且这个 LG_temp 还是保守的，也就是说，它送到零的对象只有零。这是由 FR 的结果得到的。于是结论是：这个缓增 D-模的范畴——这个 AG 的任务就是证明它等价于 QCoh(LocSys_{G∨}) 里的这些 AG 模。这就是 Beraldo 给你的东西。
+
+**[01:40:44–01:42:17]** p18 · §5.2 · `thm:LG` · 注
+
+> simplified version of bar back in the setting tells you this exact theorem and so that implies that if eta is an equivalence then that implies that LG temp is an equivalence and so then you get the following picture so you take this B modules on Bun_G which is compact this now embeds into this wait did I say this? yeah This embeds into this category of demodules on Bun_G, tempered. This is now equivalent to QCoh of LocSys G∨. And so we end up with an embedding here. And you can ask, what's the essential image? And the essential image, basically by design, is LG, well, take a little more space. So in fact, we already,
+
+Beraldo 的简化版本，在这个情形里，告诉我们的正是这个定理。于是那蕴含：如果 eta 是等价，那么 LG_temp 就是等价。于是你得到下面这幅图景：你取 Bun_G 上 D-模的这个紧子范畴，现在它嵌入到——等等，我讲过这个吗？对——它嵌入到 Bun_G 上 D-模的缓增范畴。这个现在等价于 QCoh(LocSys_{G∨})。于是我们得到一个嵌入。你可以问，它的本质像是什么？而本质像，基本上按设计，就是 LG，嗯，多占一点地方。所以事实上，我们已经……
+
+**[01:42:17–01:43:33]** p18 · §5.2 · `thm:categorical-ultimate` · 定理
+
+> kind of no, so it's, let me say, Karubi-generated, don't even really need to say Karubi here, it's fully faithful, or generated, so it's just basically Karubi-generated by the following objects, so there's this LG course of these objects, Poincaré sheaf, and so this is the same as this spectral localisation of V, tensor with O, because I'm assuming that AG is equal to O. Let me put it as AG, and then this is loke spec of V. So in other words, these are objects which are just sort of in perf of loke cis G check. It's exactly the class of objects I get in this way. And then I have these Eisenstein series.
+
+差不多不是，所以它是，嗯，让我说，Karoubi 生成的——其实这里都不必说 Karoubi——它是全忠实的，或者说生成的，所以基本上就是由下面这些对象 Karoubi 生成：有这些对象的 LG_coarse，Poincaré 层，它等同于 V 的谱局部化张上 O，因为我假设 AG 等于 O。让我写成 AG，那么它就是 V 的 LocSys。换句话说，这些就是那种落在 Perf(LocSys_{G∨}) 里的对象。它恰好是我用这种方式得到的对象类。然后我还有这些 Eisenstein 级数。
+
+**[01:43:33–01:44:52]** p18 · §5.2 · `thm:categorical-ultimate` · 构造
+
+> of compacts, and I apply this functor here, but I said that this is some kind of spectral Eisenstein series of compacts, well, LG for M, nah, LM, of these compacts, and so, well, this is just sort of I-spec of this Coh_Nilp of Luxus M∨. And so all of these together imply that the image is exactly this Coh_Nilp. And so kind of, so one way you can imagine this story is that I would say like, I think historically what happened is that Valenson and Drinfeld said that D modules on Bun_G should be pretty close to quasi-coherent sheaves on LocSys_{G∨}. They understood that it was true for a torus, and I think that they
+
+这些紧对象上的，然后我在这里作用这个函子，但我说过这是紧对象的某种谱 Eisenstein 级数，嗯，M 的 LG——不对，L_M——这些紧对象的；那么这就只是 LocSys_{M∨} 的这个 Coh_Nilp 的 IndCoh〔?〕。所以所有这些合起来蕴含：像恰好就是这个 Coh_Nilp。于是，想象这段故事的一种方式是——我想说，按历史，实际发生的是，Vilonen 和 Drinfeld 说 Bun_G 上的 D-模应该相当接近 LocSys_{G∨} 上的拟凝聚层。他们明白对环面这是对的，而且我想他们
+
+**[01:44:52–01:45:45]** p18 · §5.2 · `rem:cohnilp` · 注
+
+> Understood at some point that if you try to start thinking about natural compatibilities of this diagram, it starts looking a little bit weird away from irreducible local systems. And then Arinkin and Gaitsgory explained that you can make this, you can replace this QCoh(LocSys) G∨ by this bigger category, IndCoh_Nilp. I guess I want to say that you could have also imagined an alternative history where instead they said that you should, well, they kind of did say this also, but that you could shrink the category on the left to these tempered objects and then say that that's equivalent on the nose to QCoh of locus Sg check. That's tempered geometric Langlands. And the tempered geometric Langlands, there's sort of, at least like in order to prove it, you don't need to say any words about Eisenstein series.
+
+在某个时候明白了：如果你开始考虑这幅图的自然相容性，那么在远离不可约局部系统的地方，它就开始显得有点怪。然后 Arinkin 和 Gaitsgory 解释说，你可以……你可以把 QCoh(LocSys_{G∨}) 换成这个更大的范畴 IndCoh_Nilp。我想说的是，你本来也可以想象另一种历史：他们不说这个，而是说——嗯，他们其实也多少说了——你可以把左边的范畴缩小到这些缓增对象，然后说它恰好等价于 LocSys_{G∨} 的 QCoh。那就是缓增几何 Langlands。而缓增几何 Langlands，至少为了证明它，你不需要对 Eisenstein 级数说任何话。
+
+**[01:45:45–01:47:08]** p18 · §5.2 · `rem:cohnilp` · 注
+
+> But then the kind of first hour of the talk about Eisenstein series was explaining that you can reconstruct the thing we call the geometric Langlands conjecture from the tempered version plus compatibility with Eisenstein series. Okay, so I wanted to explain that stuff. Questions? Yeah. It's not visible in what I've told you today. I think if I had 20 minutes, I would be able to explain that, but maybe I'll put it off until Monday. I want to explain the miracles of the de Rham situation. But so far, this outline...
+
+但前面讲 Eisenstein 级数的那头一个小时，是在解释你可以从缓增版本加上与 Eisenstein 级数的相容性，重构我们所谓的几何 Langlands 猜想。好，所以我想解释那些东西。有问题吗？对。从我今天讲的这些里看不出来。我想如果我有 20 分钟，我就能解释它，不过也许我把它推到周一。我想解释 de Rham 情形的奇迹。但到目前为止，这个纲要……
+
+**[01:47:08–01:48:15]** p18 · §5.2 · `rem:proof` · 注
+
+> You can take it to the bank or whatever. Anytime you want to prove geometric Langlands, like, this is, in any given form, I kind of claim that this is more or less what the sort of problem is, is that the most important thing is to prove that this O is equal to this AG. That's the main content of the equivalence, and then, you know, there's compatibilities with various operations you might do which are sort of additional wrinkles you can put on it but you should think of that as like as the content and yeah I guess I want to okay maybe let me make one comment about that so I was saying like in order to probe this AG again the content is computing these sorts of endomorphisms right
+
+你可以把这当作可靠的结论之类的。任何时候你想证明几何 Langlands，无论哪种形式，我大致断言问题差不多就是这个：最重要的事情是证明这个 O 等于这个 AG。那是等价的主要内容；然后，你知道，还有与你可能做的各种运算的相容性，那些是你可以给它加的额外皱褶，但你应该把那个当成内容。对，我想……好，也许让我对此作一个评论。我前面说，为了探测这个 AG，内容就是计算这类自同态，对吧。
+
+**[01:48:15–01:49:42]** p18 · §5.2 · `thm:LG` · 注
+
+> Okay, I'll leverage that into a discussion which will be useful for later. Yeah, sorry, I'm just thinking what I want to say. So let me do a kind of sample calculation. So what I want to claim, and this is going to be really in the DRAM setting, and then we'll discuss that. is that the global sections of this AG are just scalars. So for me, global sections is always R-gamma. And let me say that this is if the genus of the curve is at least 2 and the group G is adjoint. It simplifies. You can do the calculation in the non-adjoint case also, but yeah.
+
+好，我要利用这一点引出一段对后面有用的讨论。对，抱歉，我正在想我要说什么。那么让我做一个示范性的计算。我想断言的是——这真的要在 de Rham 情形里——然后我们再讨论它——就是这个 AG 的整体截面只是标量。对我来说，整体截面永远是 RΓ。让我声明：这是在曲线亏格至少为 2、群 G 是伴随群的时候。这样会简化。非伴随的情形你也可以做这个计算，不过，对。
+
+**[01:49:44–01:50:59]** p18 · §5.2 · `rem:proof` · 注
+
+> And so this is saying something about like, yeah, probing this AG. So, OK, I guess I want to make a, yeah. So here's the, so here's basically what happens. So let me give the outline. So, OK, so this group T acts on this Bun_N^Ω. That was just built into the. The definition, so any twisted version of Bun_N carries an action of t. And this Poincaré sheaf actually has a description, which follows from some standard properties of exponential sheaves, related to a formula I wrote yesterday, this Kirillov model.
+
+所以这说的正是关于……对，探测这个 AG 的事情。好，我想……对。那么这就是，基本上会发生的事情。让我给出纲要。好，群 T 作用在这个 Bun_N^Ω 上。那只是内置在……在定义里的，所以 Bun_N 的任何扭曲版本都带有 T 的作用。而这个 Poincaré 层其实有一个描述，它来自指数层的一些标准性质，和我昨天写的一个公式有关，就是那个 Kirillov 模型。
+
+
+## §5.1 Whittaker 系数
+
+**[01:50:59–01:51:52]** p16 · §5.1 · `def:whittaker0` · 构造
+
+> So, let me say this, um, this Bun_N^Ω with the circle on top is the locus where the character is non-zero. So, remember, I have this character psi, which maps down to A1, and I just take the locus where it's non-zero. And then the statement is that this Poincaré sheaf is actually always equal to the following thing. So it's J1 lower shriek of the constant, chief, oops, J1 lower star of the constant chief, followed by J2 lower shriek. This is just a, so if you think what's happening, you should take
+
+那么，让我说，嗯，这个头顶带圈的 Bun_N^Ω 就是特征非零的那个轨迹。记住，我有这个特征 psi，它打到 A1，我就取它非零的轨迹。然后陈述是：这个 Poincaré 层其实总等于下面这个东西。它是常层的 j_1 下叹号——哎，不对，是常层的 j_1 下星号，后面接 j_2 下叹号。这只是一个……所以如果你想想发生了什么，你应该取
+
+**[01:51:53–01:52:24]** p16 · §5.1 · `def:whittaker0` · 构造
+
+> The exponential sheaf here, and then you sort of first shriek push it forward down to this space, and then shriek push it forward down to this space, and I'm saying when you do that shriek push forward, you're averaging with respect to the torus here, but what you'll end up with is actually the star extension of the constant sheaf. Yep, yeah, and it's just as true in the Betti setting.
+
+这里的指数层，然后你先用下叹号前推到这个空间，再用下叹号前推到那个空间；我说的是，当你做那个下叹号前推时，你是在对这里的环面取平均，但你最终得到的其实是常层的星号延拓。对，对，而且这在 Betti 情形里同样成立。
+
+**[01:52:30–01:54:03]** p16 · §5.1 · `def:whittaker0` · 构造
+
+> Yeah, I mean, this is kind of the definition. I mean, this would almost be the definition. If the group is not adjoint, then you also see some other local systems with finite order monodromy. OK, so now when the genus is at least 2, this Bun_N^Ω mod t, well, it's contained inside of Bun_B with some sort of fixed degree. I guess the degree is what? ρ∨ times 2G minus 2, which is contained inside of Bun_G. And this turns out to be actually a locally closed embedding. So it's a harder-to-understand strata. No, when, okay, so this is kind of closed.
+
+对，我的意思是，这差不多就是定义。我是说，这几乎可以是定义。如果群不是伴随的，那你还会看到一些别的、具有有限阶单值性的局部系统。好，那么现在当亏格至少为 2 时，这个 Bun_N^Ω mod T，嗯，它包含在某个固定次数的 Bun_B 里。我猜次数是多少？ρ∨ 乘以 2g 减 2，然后它又包含在 Bun_G 里。而结果这其实是一个局部闭嵌入。所以它是更难理解的 strata。不是，当……好，所以这差不多是闭的。
+
+**[01:54:03–01:55:15]** p16 · §5.1 · `def:whittaker0` · 注
+
+> So the way this is working is like this maps down to point mod t, which embeds into Bun_T, and this is closed, and there's a point here, and this Bun_N^Ω goes here. This is kind of why t acts in some senses because of this square. B is n, t is semi-direct product n. Yeah, so this part is just a closed embedding, and so When I need to compute the endomorphisms of this Poincaré sheaf, so that's going to imply that the endomorphisms of this Poincaré sheaf are just the endomorphisms kind of of the first step, the J1 lower star of the constant sheaf, which itself, that was an open embedding, so this is just endomorphisms of the constant sheaf on this Bun_N^Ω mod T. Oh, I think...
+
+这幅图就是这样运作的：它打到 pt/T，而 pt/T 嵌入 Bun_T，这是闭的；这里有一个点，而这个 Bun_N^Ω 打到这里。这差不多就是 T 在某种意义下起作用的原因，因为这幅方形：B 是 N 与 T 的半直积。对，所以这一部分只是一个闭嵌入。于是，当我需要计算这个 Poincaré 层的自同态时，那将蕴含这个 Poincaré 层的自同态就只是第一步的自同态，也就是常层的 j_1 下星号；而它本身——那是一个开嵌入——所以这就只是这个 Bun_N^Ω mod T 上常层的自同态。哦，我想……
+
+**[01:55:15–01:56:46]** p16 · §5.1 · `def:whittaker0` · 构造
+
+> closed, but of course it's locally closed. No. Sorry, that step is closed. That's locally closed. Phew. OK, so now let's unwind what this is. So I guess let me do an example for a second. So suppose that my group is PGL2. So then this bun and omega I explained was kind of R-gamma of x with coefficients in omega with a shift by 1. And so this is some A1. So that's sort of my H1 omega times some unipotent gerb, so some copy of BGA. And then inside of here, I have my product of BGAs.
+
+闭的，但当然它是局部闭的。不是。抱歉，那一步是闭的。那个是局部闭的。呼。好，那么现在让我们展开这是什么。我想先做一会儿例子。假设我的群是 PGL_2。那么这个 Bun_N^Ω，我解释过，大致是 X 上系数在 Ω 里的 RΓ，再作一个平移 1。所以这是某个 A1。也就是我的 H^1(Ω) 乘上某个单幂 gerbe，也就是某个 BGA 的拷贝。然后在这里面，我有我的 BGA 的乘积。
+
+**[01:56:50–01:58:00]** p16 · §5.1 · `def:whittaker0` · 例
+
+> Inside of here, so that's coming from the H0 of the curve, but it doesn't affect the endomorphisms of sheaves in any way. It doesn't affect the sort of topology. So this Bun_N^Ω with the circle, so I'll just kind of contract that gerb and just imagine I was working with this space instead. Now this Bun_N^Ω circ, this corresponds exactly to A1 minus 0, and my torus X, so this is just a copy of GM, in this case, and this acts simply transitively. In general, up to BGAs, the way this bun-n omega is going to look is that it's just a product of copies of H1 of the curve, product of copies of
+
+在这里面，那来自曲线的 H^0，但它以任何方式都不影响层的自同态。它不影响拓扑之类的东西。所以这个头顶带圈的 Bun_N^Ω，我就把这个 gerbe 缩掉，就想象我改在这个空间上工作。现在这个 Bun_N^{Ω,∘} 恰好对应 A1 减去 0，而我的环面 T——所以在这个情形里它就是一个 G_m 的拷贝——它单可迁地作用。一般地，在差一个 BGA 的意义下，这个 Bun_N^Ω 的样子就是：它只是曲线 H^1 的一些拷贝的乘积、是一些拷贝的乘积……
+
+**[01:58:02–01:59:25]** p16 · §5.1 · `def:whittaker0` · 例
+
+> product of copies of A1 up to BGAs. Oops, that's what I wrote. So this is just product over the nodes of the Dynkin diagram. Oh, god, I made a mistake here. Did I? Sorry. Sorry, I should have said, this is actually the locus where each of the psi i's are non-zero. And so now this Bun_N^Ω, it corresponds just to the product of copies of A1 minus 0, and again, it's exactly the same picture. There's this torus which acts simply transitively here.
+
+……A1 的一些拷贝的乘积，在差一个 BGA 的意义下。哎，那就是我写下的。所以这只是对 Dynkin 图的节点取乘积。哦天，我这里犯了个错误。我犯了吗？抱歉。抱歉，我本该说，这其实是每个 psi_i 都非零的那个轨迹。于是现在这个 Bun_N^Ω 就对应 A1 减去 0 的一些拷贝的乘积，再一次，是完全同一幅图景。有这个环面在这里单可迁地作用。
+
+**[01:59:28–01:59:55]** p16 · §5.1 · `def:whittaker0` · 构造
+
+> And so what I see is that when I compute the endomorphisms of this Poincaré sheaf, I just actually get scalars. That was it. It was like the cohomology of a point is all that entered in. And so you can just do this calculation. Of course, you can see I'm using many special features. I'm using that the group is adjoint, which is not a serious point here. I'm using that the genus is at least two, which is, I would say, a serious point here.
+
+于是我看到的景象是：当我计算这个 Poincaré 层的自同态时，我其实只得到标量。就是这样。进到里面的差不多只是一个点的上同调。所以你就能做这个计算。当然，你能看出我用到了许多特殊性质。我用到了群是伴随的，这一点在这里并不严重。我用到了亏格至少为二，这一点我应该说相当严重。
+
+**[01:59:55–02:01:07]** p16 · §5.1 · `def:whittaker0` · 注
+
+> For example, it's not true in low genus. And, um, uh, but you know, it's like, okay, that's exactly the point I want to make. I didn't use that I was in the de Rham setting, but this calculation is irrelevant in the Betti setting, because what you needed to compute was actually, like, really this AG is going to be this Poincaré sheaf_Nilp. And so that object, what I would expect, so, um, uh, so like, at least, um, a posteriori, After geometric Langlands, this corresponds to saying that, you know, like, well, it's again R-gamma of LocSys G∨, so this is some simply connected group, and the genus is still at least two, coefficients in O is just scalars. I'm saying that there are no non-constant functions on the moduli space of de Rham local systems.
+
+比如，在低亏格时这不成立。而且，嗯，呃，但你知道，就是，好吧，那正是我想说明的点。我并没有用到我在 de Rham 情形，但这个计算在 Betti 情形里无关紧要，因为你真正需要算的其实是——这个 AG 将会是某个 Poincaré sheaf_Nilp。而那个对象，我预期，嗯，呃，至少，嗯，事后看，在几何 Langlands 之后，这对应说的是：你知道，它又是 LocSys_{G∨} 的 RΓ，这里群是某个单连通群，亏格仍然至少为二，系数在 O 里就只是标量。我是在说，de Rham 局部系统的模空间上没有非常值函数。
+
+
+## §5.2 范畴化的几何 Langlands 等价
+
+**[02:01:07–02:01:33]** p18 · §5.2 · `rem:proof` · 注
+
+> And that's very, very special to the de Rham setting, because normally you just take a loop, take an element of the fundamental group, and you take traces and some representations, you get many, many functions. So the Betti moduli space is sort of, it's almost affine, it's affine moda reductive group. And so it has many, many, many functions. Well, I just told you a bunch of them.
+
+而这非常非常特别地属于 de Rham 情形，因为通常你只要取一个环、取基本群里的一个元素，再取一些表示的迹，你就得到很多很多函数。所以 Betti 模空间大致是……它几乎是仿射的，它是仿射的再模掉一个约化群。于是它有很多很多很多函数。嗯，我刚才就告诉了你一堆。
+
+**[02:01:33–02:02:47]** p18 · §5.2 · `rem:proof` · 注
+
+> And so the simplicity of this calculation, it's sort of, it's really, really a genuine feature of the de Rham setting. And so for me, this is one of the places where the de Rham setting is really essential. It's kind of, it's like, in my mind, it's kind of like, trying to do Fourier inversion or something. So you kind of want to say that when you integrate all the characters, you get the Dirac delta at one. And this is like some very baby version of that kind of assertion. This is the baby version? Okay, in this setting, you need more complicated assertions, but yeah. Well, it's some... See, this AG, it's something like...
+
+所以这个计算的简单性，它真的真的是 de Rham 情形的一个固有特征。对我来说，这是 de Rham 情形真正不可或缺的地方之一。它差不多——在我心里——差不多像在做 Fourier 反演之类的事。你大致想说，当你把所有特征积分起来，你会在一处得到 Dirac delta。而这差不多是那类断言的一个非常婴儿的版本。这是婴儿版本？好，在这个情形里，你需要更复杂的断言，不过，对。嗯，它是某种……你看，这个 AG，它有点像……
+
+**[02:02:51–02:03:11]** p18 · §5.2 · `thm:LG` · 注
+
+> It's some sheaf over this modulized space of local systems, and you're trying to probe its size, right? And so at every local system, it has some fiber, and that fiber is very hard to control. That fiber is sort of like the algebra that controls the Hecke-Eigen sheaves for the given local system. And so, like, what are you going to do with that?
+
+它是局部系统的这个模空间上的某个层，而你在试图探测它的大小，对吧？于是在每个局部系统处，它有一个纤维，而这个纤维非常难以控制。那个纤维大致就是控制给定局部系统的 Hecke 特征层的那个代数。那么，你拿它怎么办呢？
+
+**[02:03:11–02:04:35]** p18 · §5.2 · `thm:LG` · 题外
+
+> There's nothing you can say about it, but I'm saying that there is something you can say, which is that if you sort of integrate over all of those fibers, then you just get a one-dimensional vector space. And so that's useful. It's so small, but yeah. And so it lets you kind of probe these multiplicity problems. Ultimately, this is responsible for the fact that the fiber at every point is non-zero, and also that the fiber at every point is one-dimensional, which is the thing you're trying to show. Well, one-dimensional implies non-zero, but that's for your question. It's kind of, yeah. So, we'll talk more about it next time. Oh, I went over. Sorry about that, but yeah, thank you. How to understand this tempered description, local description, why it doesn't depend on the point? Why doesn't it depend on the point?
+
+对它你什么也说不了，但我说的是，有一件事你可以说：如果你对所有那些纤维做某种积分，你就得到一个一维向量空间。这很有用。它这么小，不过，对。于是它让你能够探测这些重数问题。最终，这要负责解释：每个点处的纤维非零，而且每个点处的纤维是一维的——而那正是你想证明的事情。嗯，一维蕴含非零，不过那是回答你的问题。差不多，对。所以我们下次再更多地谈它。哦，我超时了。抱歉，不过，对，谢谢。怎么理解这个缓增描述、这个局部描述，为什么它不依赖于点？为什么它不依赖于点？
+
+**[02:04:36–02:05:17]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+> Okay, so you can... I mean, here for me is like the most intuitive explanation. So there's some Hecke functor you can define at the point that checks are you tempered at the point or not. So it's some Hecke functor, but it's in the derived... So the local condition is something like the action of derived Hecke category factors will quasi... Yes.
+
+好，那么你可以……我是说，对我来说这里有一个最直观的解释。你可以在点处定义某个 Hecke 函子，它检查你在该点处是否缓增。所以它是某个 Hecke 函子，但它在导出……所以这个局部条件大致是说，导出 Hecke 范畴的作用分解过拟凝聚的……对。
+
+**[02:05:17–02:06:11]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+> take the unit object project it down to quasi-co and then project it back or embed it back into IndCoh That'll map to the unit object, and then you take the kernel of that map, something like that. And so if that kernel acts by zero, then the other map was an isomorphism, and that's the same as the condition you said. So in other words, there's some stupid object you can write down in the derived Hecke category. I think it's... Okay, let's... Yeah. But it's something. It has some description. It doesn't matter what it is. It's some Hecke operator, some object of the derived Hecke category.
+
+取单位对象，把它投影到拟凝聚里，再把它投影回来，或者嵌回到 IndCoh 里，那会打到单位对象；然后你取那个映射的核，大致就是这样。所以如果那个核作用为零，那么另一个映射就是同构，而这和你说的条件一样。换句话说，在导出 Hecke 范畴里有一个你写得下来的蠢对象。我觉得它是……好，我们……对。但它是某个东西。它有一些描述。它是什么无所谓。它是某个 Hecke 算子，导出 Hecke 范畴的某个对象。
+
+**[02:06:11–02:06:42]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+> that determines whether or not you are, like, it's vanishing on your object is the same as temperedness of the object. And moreover, this description of this object is sort of manifestly independent of the point. Yeah, it sort of fits into some family of Hecke operators over X, which is locally constant in X, locally constant in the point. And then you, for example, on the Schief-Nilp category, it's going to map you into Schief-Nilp tensor, this lease on X thing.
+
+它决定你是否……它在你对象上消失，等价于该对象是缓增的。而且，这个对象的这个描述明显不依赖于点。对，它大致落在 X 上的某个 Hecke 算子族里，这个族在 X 上局部常值、在点上局部常值。然后你，比如在 Shv_Nilp 范畴上，它会把你打到 Shv_Nilp 张上 X 上 lisse 的那些东西里。
+
+**[02:06:43–02:06:53]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+> But therefore, if it vanished at one point, it vanished everywhere. So, that's basically the argument. And then you can reduce to the Shv_Nilp setting.
+
+但因此，如果它在一个点处消失，它在所有点处都消失。所以，这基本上就是论证。然后你可以归约到 Shv_Nilp 的情形。

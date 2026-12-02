@@ -26,7 +26,7 @@
 | --- | ---: | --- | --- | --- |
 | 1/6 | 02:01:41 | 36633380661 | **完成**（B 级，115 块） | `source/p1/` |
 | 2/6 | 01:47:46 | 36656514640 | **完成**（B 级，100 块） | `source/p2/` |
-| 3/6 | 02:06:59 | 36678993563 | **进行中**（第一段 0–01:30:24，91 块；余 01:30:24–02:06:59 次日续） | `source/p3/` |
+| 3/6 | 02:06:59 | 36678993563 | **完成**（B 级，124 块，跨两日） | `source/p3/` |
 | 4/6 | 02:00:33 | 36751150012 | 排队 | — |
 | 5/6 | 02:14:04 | 36776249857 | 排队 | — |
 | 6/6 | 02:11:41 | 36844864971 | 排队 | — |
@@ -84,30 +84,30 @@
 5. 翻译子代理对 `spun-in omega`、`GM`、`LG_coarse`、`Xi-fun-loxis` 等按上下文归一（`Bun_N^Ω`、`G_m`、`LG_coarse`、`X^I`/`LocSys`），未逐字保留 ASR 原样；ASR 把人名念错处（`Kesselman-Schlake`/`Kesselman-Schleicher`）按上下文还原为 Casselman–Shalika 并加一次 `〔?〕`。
 
 
-## p3 规模与质量（2026-12-01，第一段 0–01:30:24）
+## p3 规模与质量（2026-12-01 起，全讲跨两日）
 
 | 指标 | 值 |
 | --- | --- |
-| 时长 / 覆盖 | 02:06:59；第一段 0.0–5424.2 s（90.2 分钟，91 块），余 5424–7619 s 次日 |
+| 时长 / 覆盖 | 02:06:59（0.0–7612.9 s，126.7 分钟成块）；12-01 做 0–5424.2 s 的 91 块，12-02 续 5424.2–7612.9 s 的 33 块，共 124 块 |
 | ASR | 207 段（原始，未清洗） |
 | 纠错表 | 159 条规则，命中 76 条、210 处替换 |
-| 块 | 全讲 124 块；第一段 91 块，均 60 s |
-| 英文 / 中文 | 8826 词 / 16876 字 |
-| 锚点 | 9 个（100% 可在讲义 tex 里 grep 到），84 块锚住，7 块 `aside` |
-| 置信度 | high 29 / medium 62 / low 0 |
-| 页码分布 | p7: 45 · p18: 44 · p16: 2 |
-| 小节分布 | §2.1: 45 · §5.2: 44 · §5.1: 2（§1、§3、§4 本讲未讲） |
+| 块 | 124 块，均 60 s |
+| 英文 / 中文 | 12586 词 / 21900 字 |
+| 锚点 | 10 个（100% 可在讲义 tex 里 grep 到），116 块锚住，8 块 `aside` |
+| 置信度 | high 37 / medium 86 / low 1 |
+| 页码分布 | p18: 67 · p7: 45 · p16: 12 |
+| 小节分布 | §5.2: 67 · §2.1: 45 · §5.1: 12（§1、§3、§4 本讲未讲） |
 | 资料卡 | 4 张（`categorical-geometric-langlands`、`coefficient-functor`、`whittaker-coefficient`、`cuspidal-sheaf`） |
-| 听不清 | 20 处 `〔?〕` |
-| 自检 | `tools/check_all.py --partial` 6/6 |
+| 听不清 | 23 处 `〔?〕` |
+| 自检 | `tools/check_all.py` 6/6（全量） |
 
 **p3 已知问题**：
 
-1. 全讲 02:06:59 超过 90 分钟切分线：12-01 做 0–5400 s（末块跨到 5424.2 s），余 5424–7619 s 次日续；两段合起来才是完整一讲。
-2. 本讲不按讲义顺序：前半是 Eisenstein 级数（常数项函子的左伴随）＋ Drinfeld–Gaitsgory 第二伴随的证明 outline，中段是 Zastava/除子/紧化 Eisenstein，后段是 Raskin–Joachim 紧生成、AG 代数与 tempered 子范畴。讲义 §2.1 只有常数项/尖点，§5.2 没有 tempered/AG 的条目，故锚点只钉到最近的定理（`thm:second-adjoint` 35 块、`thm:action-factors` 18 块、`rem:proof` 12 块、`thm:categorical-ultimate` 9 块），新内容一律 `confidence=medium`，不改写讲义。
+1. 全讲 02:06:59 超过 100 分钟单元上限，也超过 90 分钟切分线：12-01 做 0–5400 s（末块跨到 5424.2 s，91 块），12-02 续 5424.2–7612.9 s（33 块）；两段合起来才是完整一讲。
+2. 本讲不按讲义顺序：前半是 Eisenstein 级数（常数项函子的左伴随）＋ Drinfeld–Gaitsgory 第二伴随的证明 outline，中段是 Zastava/除子/紧化 Eisenstein，后段是 Raskin–Joachim 紧生成、AG 代数与 tempered 子范畴；12-02 的尾段又接上 Casselman–Shalika 公式、Karoubi 生成、Beraldo 的 tempered 等价与「AG 整体截面只是标量」的示范计算。讲义 §2.1 只有常数项/尖点，§5.2 没有 tempered/AG 的条目，故锚点只钉到最近的定理（`thm:second-adjoint` 35 块、`thm:action-factors` 19 块、`thm:categorical-ultimate` 18 块、`rem:proof` 17 块、`def:whittaker0` 11 块、`thm:LG` 7 块），新内容一律 `confidence=medium`，不改写讲义。
 3. ASR 把 "P lower shriek and Q upper star" 听反成 "P upper shriek and Q lower star"（块 2），已加纠错规则第 159 条；`Betty`、`Etal-Shieves`、`sheath` 4 处残留未强改（不损语义，英文列可见）。
 4. §5.1 的 2 块只是讲者顺带提 Whittaker 系数（GL_n 特征周期、Taylor 的改进），不是 §5.1 正文；`notes_map` 按最近条目挂 `def:whittaker0`。
-5. 翻译子代理对 `spun-in omega`、`LG_coarse`、`O-loxus B∨` 一类按上下文归一（`Bun_N^Ω`、`LG_coarse`、`O_{LocSys_{B∨}}`），ASR 残缺处保留 `〔?〕`。
+5. 翻译子代理对 `spun-in omega`、`LG_coarse`、`O-loxus B∨` 一类按上下文归一（`Bun_N^Ω`、`LG_coarse`、`O_{LocSys_{B∨}}`），ASR 残缺处保留 `〔?〕`；ASR 把人名念错处按上下文还原为 Beraldo、Vilonen、Arinkin、Gaitsgory，`bar back`/`Barbeck` 两处即 Beraldo。
 
 ## 目录
 
@@ -155,4 +155,10 @@ BLK_PART=p3 python tools/collect_zh.py && BLK_PART=p3 python tools/build_deliver
 BLK_PART=p3 python tools/gen_notes_map.py && BLK_PART=p3 python tools/check_all.py --partial
 ```
 
-次日续做：去掉 `--until` 与 `--partial`，`align.py` 按 id 保留已译 `zh`。
+次日续做：去掉 `--until` 与 `--partial`，`align.py` 按 id 保留已译 `zh`。p3 已于 12-02 按此续完（`spec_p3.py` 尾部补了 seg 149–206 的 32 条范围，块 91–123），全量 124 块 6/6：
+
+```bash
+BLK_PART=p3 python tools/align.py --spec tools/spec_p3.py
+BLK_PART=p3 python tools/collect_zh.py && BLK_PART=p3 python tools/build_deliverables.py
+BLK_PART=p3 python tools/gen_notes_map.py && BLK_PART=p3 python tools/check_all.py
+```

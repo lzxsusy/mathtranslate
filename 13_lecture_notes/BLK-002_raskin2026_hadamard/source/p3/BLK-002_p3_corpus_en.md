@@ -1,6 +1,6 @@
 # Sam Raskin，Hadamard 讲座 2026（2026-03），几何 Langlands 的若干方面 · 第 3 讲（3/6）— 英文转写
 
-全讲时长 02:06:59（7619 s）；本文件覆盖 00:00:11–01:30:24（第一段，90 分钟处切分；余下 01:30:24–02:06:59 次日续做）。
+全讲时长 02:06:59（7619 s）；本文件覆盖 00:00:11–02:06:53。
 英文为 faster-whisper large-v3 转写 + `BLK-002_p3_fixes.tsv` 纠错后的结果，
 口语未做书面化改写；黑板上写出的公式在文中按纯文本记号出现（`Bun_G`、`coeff_D`、`Rep(G∨)_Ran`…）。
 逐块元数据（页码、节、锚点、资料卡）见 `alignment.jsonl`。
@@ -404,3 +404,147 @@ It's supposed to be LG, not coarse, it's supposed to be the structure sheaf, rig
 **[01:29:33–01:30:24]** p18 · §5.2 · `thm:LG` · 定理
 
 but yeah so you're saying always it's a really important algebra object yeah it's funny not to say this this is the main work you have to do let's compute this and i'm trying to say like what like what kinds of things are you um uh trying to do when like what data is is here in this ag, if you want to unwind it, yeah? Like, so, just to give a sense for it, trying to say, like, what is this object concretely? It's sort of something that, like, okay, I should think about by this duality game, where I tensor by sheaves, and then...
+
+
+## §5.1 Whittaker 系数
+
+**[01:30:26–01:30:57]** p16 · §5.1 · `thm:casselman-shalika` · 注
+
+and then take global sections. That's what determines a sheaf on quasi-coloxis and I'm saying what that really does is compute Whittaker coefficients of Hecke operators applied to the Poincaré sheaf. Some people know there's this Casselman–Shalika formula that tells you pretty explicitly what this object is. It's some other kind of Poincaré sheaf but actually what you see on the spectral side is a little inexplicit here and what you see on the geometric side is also pretty inexplicit.
+
+
+## §5.2 范畴化的几何 Langlands 等价
+
+**[01:30:57–01:33:06]** p18 · §5.2 · `rem:proof` · 注
+
+And so it's not a priori super easy to compare the two things. Yeah, and so I want to indicate the following claim. So suppose you know that eta is an isomorphism. So then the geometric Langlands conjecture follows. Okay, so this uses some ingredients we didn't give yet, but maybe I'll still just try to indicate. So let's take this category of d-modules on Bun_G, and then I'm going to write temp here, and this is going to be the category of d-modules on Bun_G, modulo
+
+**[01:33:06–01:34:35]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+the kernel of LG course. And the sort of more refined version of our theorem says that this category has a local description in terms of the sort of Hecke action on a dimaran Bun_G. or this is now the derived Hecke category and this is for any choice of point so you just so a priori this is some huge very subtle business about like global Whittaker coefficients of some automorphic sheaves but I'm saying actually you can just choose a point consider the Hecke action based at that point do some homological algebra considerations and that's going to
+
+**[01:34:35–01:35:44]** p18 · §5.2 · `thm:categorical-ultimate` · 定理
+
+that's going to tell you exactly which sheaves were in the kernel of this functor and and moreover let me just say there's sort of a lot that's known about dealing with this spherical Hecke category and so this kind of makes checking properties about things in this It makes this kernel feel much more explicit. It gives you a number of tools for proving things about it. For example, that's where this theorem comes from. You check that this sort of local condition is incompatible with being cuspidal. Just one point. You choose any point at all. Yeah, it's a purely local property. Yes. Yep. Yeah, so again, maybe...
+
+**[01:35:45–01:37:19]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+not a priori obvious from the definition but it's a it's a quotient but the quotient has a left adjoint just fully faithful exactly yep yep and so then using this local description plus properties of what's called miraculous duality this is something which is due to to Drinfeld and Gaitsgory. You prove the following. With these D modules on Bun_G, and then I take the compact ones, and then I embed this into D modules on Bun_G, and then project onto this tempered category, prove that this is fully faithful. Yeah, maybe also for your question, it's worth saying that the...
+
+**[01:37:19–01:37:54]** p18 · §5.2 · `thm:action-factors` · 构造
+
+If I think of this as a subcategory, then the Poincaré sheaf is in there. The Poincaré sheaf is tempered. Just not a surprise. But again, it follows from this. Basically, I want to say this definition is like the worst possible definition for checking anything, and the explicit description is the good one, and what the theorem should really be thought of as saying is you define this locally, and then we say that it has this description, that it corresponds to this global Whittaker coefficients thing.
+
+**[01:37:56–01:39:35]** p18 · §5.2 · `thm:LG` · 注
+
+Yeah, but if you think of it as a subcategory, it's exactly the subcategory you get from these kinds of objects. So that's maybe the, again, another equivalent picture. Nope. Okay, so then you get the following picture. So there's this sort of category of sheaves on Van G that's tempered. This has some version of this LG sort of tempered, so this, like, This functor, well, is rigged. This goes to QCoh of locus G check. This is my coarse functor. So I have this functor from here to here. And what do I want to say? So this LG temp has left adjoint, which is sort of, again, acting on this
+
+**[01:39:40–01:40:44]** p18 · §5.2 · `thm:LG` · 构造
+
+acting on this Poincaré sheaf again, which, yeah, I should emphasise, is, like, the reason this works is because the Poincaré sheaf is tempered, if I think of this as a subcategory. And, and also this LGTemp is a conservative by the, so it sends, the only objects it sends to zero are zero. And so this is by FR result. And so the op shot is that this category of tempered D modules, the sort of job of this AG was that this is equivalent to these AG modules inside of QCoh of OXSG check. So this is what Barbeck gives you.
+
+**[01:40:44–01:42:17]** p18 · §5.2 · `thm:LG` · 注
+
+simplified version of bar back in the setting tells you this exact theorem and so that implies that if eta is an equivalence then that implies that LG temp is an equivalence and so then you get the following picture so you take this B modules on Bun_G which is compact this now embeds into this wait did I say this? yeah This embeds into this category of demodules on Bun_G, tempered. This is now equivalent to QCoh of LocSys G∨. And so we end up with an embedding here. And you can ask, what's the essential image? And the essential image, basically by design, is LG, well, take a little more space. So in fact, we already,
+
+**[01:42:17–01:43:33]** p18 · §5.2 · `thm:categorical-ultimate` · 定理
+
+kind of no, so it's, let me say, Karubi-generated, don't even really need to say Karubi here, it's fully faithful, or generated, so it's just basically Karubi-generated by the following objects, so there's this LG course of these objects, Poincaré sheaf, and so this is the same as this spectral localisation of V, tensor with O, because I'm assuming that AG is equal to O. Let me put it as AG, and then this is loke spec of V. So in other words, these are objects which are just sort of in perf of loke cis G check. It's exactly the class of objects I get in this way. And then I have these Eisenstein series.
+
+**[01:43:33–01:44:52]** p18 · §5.2 · `thm:categorical-ultimate` · 构造
+
+of compacts, and I apply this functor here, but I said that this is some kind of spectral Eisenstein series of compacts, well, LG for M, nah, LM, of these compacts, and so, well, this is just sort of I-spec of this Coh_Nilp of Luxus M∨. And so all of these together imply that the image is exactly this Coh_Nilp. And so kind of, so one way you can imagine this story is that I would say like, I think historically what happened is that Valenson and Drinfeld said that D modules on Bun_G should be pretty close to quasi-coherent sheaves on LocSys_{G∨}. They understood that it was true for a torus, and I think that they
+
+**[01:44:52–01:45:45]** p18 · §5.2 · `rem:cohnilp` · 注
+
+Understood at some point that if you try to start thinking about natural compatibilities of this diagram, it starts looking a little bit weird away from irreducible local systems. And then Arinkin and Gaitsgory explained that you can make this, you can replace this QCoh(LocSys) G∨ by this bigger category, IndCoh_Nilp. I guess I want to say that you could have also imagined an alternative history where instead they said that you should, well, they kind of did say this also, but that you could shrink the category on the left to these tempered objects and then say that that's equivalent on the nose to QCoh of locus Sg check. That's tempered geometric Langlands. And the tempered geometric Langlands, there's sort of, at least like in order to prove it, you don't need to say any words about Eisenstein series.
+
+**[01:45:45–01:47:08]** p18 · §5.2 · `rem:cohnilp` · 注
+
+But then the kind of first hour of the talk about Eisenstein series was explaining that you can reconstruct the thing we call the geometric Langlands conjecture from the tempered version plus compatibility with Eisenstein series. Okay, so I wanted to explain that stuff. Questions? Yeah. It's not visible in what I've told you today. I think if I had 20 minutes, I would be able to explain that, but maybe I'll put it off until Monday. I want to explain the miracles of the de Rham situation. But so far, this outline...
+
+**[01:47:08–01:48:15]** p18 · §5.2 · `rem:proof` · 注
+
+You can take it to the bank or whatever. Anytime you want to prove geometric Langlands, like, this is, in any given form, I kind of claim that this is more or less what the sort of problem is, is that the most important thing is to prove that this O is equal to this AG. That's the main content of the equivalence, and then, you know, there's compatibilities with various operations you might do which are sort of additional wrinkles you can put on it but you should think of that as like as the content and yeah I guess I want to okay maybe let me make one comment about that so I was saying like in order to probe this AG again the content is computing these sorts of endomorphisms right
+
+**[01:48:15–01:49:42]** p18 · §5.2 · `thm:LG` · 注
+
+Okay, I'll leverage that into a discussion which will be useful for later. Yeah, sorry, I'm just thinking what I want to say. So let me do a kind of sample calculation. So what I want to claim, and this is going to be really in the DRAM setting, and then we'll discuss that. is that the global sections of this AG are just scalars. So for me, global sections is always R-gamma. And let me say that this is if the genus of the curve is at least 2 and the group G is adjoint. It simplifies. You can do the calculation in the non-adjoint case also, but yeah.
+
+**[01:49:44–01:50:59]** p18 · §5.2 · `rem:proof` · 注
+
+And so this is saying something about like, yeah, probing this AG. So, OK, I guess I want to make a, yeah. So here's the, so here's basically what happens. So let me give the outline. So, OK, so this group T acts on this Bun_N^Ω. That was just built into the. The definition, so any twisted version of Bun_N carries an action of t. And this Poincaré sheaf actually has a description, which follows from some standard properties of exponential sheaves, related to a formula I wrote yesterday, this Kirillov model.
+
+
+## §5.1 Whittaker 系数
+
+**[01:50:59–01:51:52]** p16 · §5.1 · `def:whittaker0` · 构造
+
+So, let me say this, um, this Bun_N^Ω with the circle on top is the locus where the character is non-zero. So, remember, I have this character psi, which maps down to A1, and I just take the locus where it's non-zero. And then the statement is that this Poincaré sheaf is actually always equal to the following thing. So it's J1 lower shriek of the constant, chief, oops, J1 lower star of the constant chief, followed by J2 lower shriek. This is just a, so if you think what's happening, you should take
+
+**[01:51:53–01:52:24]** p16 · §5.1 · `def:whittaker0` · 构造
+
+The exponential sheaf here, and then you sort of first shriek push it forward down to this space, and then shriek push it forward down to this space, and I'm saying when you do that shriek push forward, you're averaging with respect to the torus here, but what you'll end up with is actually the star extension of the constant sheaf. Yep, yeah, and it's just as true in the Betti setting.
+
+**[01:52:30–01:54:03]** p16 · §5.1 · `def:whittaker0` · 构造
+
+Yeah, I mean, this is kind of the definition. I mean, this would almost be the definition. If the group is not adjoint, then you also see some other local systems with finite order monodromy. OK, so now when the genus is at least 2, this Bun_N^Ω mod t, well, it's contained inside of Bun_B with some sort of fixed degree. I guess the degree is what? ρ∨ times 2G minus 2, which is contained inside of Bun_G. And this turns out to be actually a locally closed embedding. So it's a harder-to-understand strata. No, when, okay, so this is kind of closed.
+
+**[01:54:03–01:55:15]** p16 · §5.1 · `def:whittaker0` · 注
+
+So the way this is working is like this maps down to point mod t, which embeds into Bun_T, and this is closed, and there's a point here, and this Bun_N^Ω goes here. This is kind of why t acts in some senses because of this square. B is n, t is semi-direct product n. Yeah, so this part is just a closed embedding, and so When I need to compute the endomorphisms of this Poincaré sheaf, so that's going to imply that the endomorphisms of this Poincaré sheaf are just the endomorphisms kind of of the first step, the J1 lower star of the constant sheaf, which itself, that was an open embedding, so this is just endomorphisms of the constant sheaf on this Bun_N^Ω mod T. Oh, I think...
+
+**[01:55:15–01:56:46]** p16 · §5.1 · `def:whittaker0` · 构造
+
+closed, but of course it's locally closed. No. Sorry, that step is closed. That's locally closed. Phew. OK, so now let's unwind what this is. So I guess let me do an example for a second. So suppose that my group is PGL2. So then this bun and omega I explained was kind of R-gamma of x with coefficients in omega with a shift by 1. And so this is some A1. So that's sort of my H1 omega times some unipotent gerb, so some copy of BGA. And then inside of here, I have my product of BGAs.
+
+**[01:56:50–01:58:00]** p16 · §5.1 · `def:whittaker0` · 例
+
+Inside of here, so that's coming from the H0 of the curve, but it doesn't affect the endomorphisms of sheaves in any way. It doesn't affect the sort of topology. So this Bun_N^Ω with the circle, so I'll just kind of contract that gerb and just imagine I was working with this space instead. Now this Bun_N^Ω circ, this corresponds exactly to A1 minus 0, and my torus X, so this is just a copy of GM, in this case, and this acts simply transitively. In general, up to BGAs, the way this bun-n omega is going to look is that it's just a product of copies of H1 of the curve, product of copies of
+
+**[01:58:02–01:59:25]** p16 · §5.1 · `def:whittaker0` · 例
+
+product of copies of A1 up to BGAs. Oops, that's what I wrote. So this is just product over the nodes of the Dynkin diagram. Oh, god, I made a mistake here. Did I? Sorry. Sorry, I should have said, this is actually the locus where each of the psi i's are non-zero. And so now this Bun_N^Ω, it corresponds just to the product of copies of A1 minus 0, and again, it's exactly the same picture. There's this torus which acts simply transitively here.
+
+**[01:59:28–01:59:55]** p16 · §5.1 · `def:whittaker0` · 构造
+
+And so what I see is that when I compute the endomorphisms of this Poincaré sheaf, I just actually get scalars. That was it. It was like the cohomology of a point is all that entered in. And so you can just do this calculation. Of course, you can see I'm using many special features. I'm using that the group is adjoint, which is not a serious point here. I'm using that the genus is at least two, which is, I would say, a serious point here.
+
+**[01:59:55–02:01:07]** p16 · §5.1 · `def:whittaker0` · 注
+
+For example, it's not true in low genus. And, um, uh, but you know, it's like, okay, that's exactly the point I want to make. I didn't use that I was in the de Rham setting, but this calculation is irrelevant in the Betti setting, because what you needed to compute was actually, like, really this AG is going to be this Poincaré sheaf_Nilp. And so that object, what I would expect, so, um, uh, so like, at least, um, a posteriori, After geometric Langlands, this corresponds to saying that, you know, like, well, it's again R-gamma of LocSys G∨, so this is some simply connected group, and the genus is still at least two, coefficients in O is just scalars. I'm saying that there are no non-constant functions on the moduli space of de Rham local systems.
+
+
+## §5.2 范畴化的几何 Langlands 等价
+
+**[02:01:07–02:01:33]** p18 · §5.2 · `rem:proof` · 注
+
+And that's very, very special to the de Rham setting, because normally you just take a loop, take an element of the fundamental group, and you take traces and some representations, you get many, many functions. So the Betti moduli space is sort of, it's almost affine, it's affine moda reductive group. And so it has many, many, many functions. Well, I just told you a bunch of them.
+
+**[02:01:33–02:02:47]** p18 · §5.2 · `rem:proof` · 注
+
+And so the simplicity of this calculation, it's sort of, it's really, really a genuine feature of the de Rham setting. And so for me, this is one of the places where the de Rham setting is really essential. It's kind of, it's like, in my mind, it's kind of like, trying to do Fourier inversion or something. So you kind of want to say that when you integrate all the characters, you get the Dirac delta at one. And this is like some very baby version of that kind of assertion. This is the baby version? Okay, in this setting, you need more complicated assertions, but yeah. Well, it's some... See, this AG, it's something like...
+
+**[02:02:51–02:03:11]** p18 · §5.2 · `thm:LG` · 注
+
+It's some sheaf over this modulized space of local systems, and you're trying to probe its size, right? And so at every local system, it has some fiber, and that fiber is very hard to control. That fiber is sort of like the algebra that controls the Hecke-Eigen sheaves for the given local system. And so, like, what are you going to do with that?
+
+**[02:03:11–02:04:35]** p18 · §5.2 · `thm:LG` · 题外
+
+There's nothing you can say about it, but I'm saying that there is something you can say, which is that if you sort of integrate over all of those fibers, then you just get a one-dimensional vector space. And so that's useful. It's so small, but yeah. And so it lets you kind of probe these multiplicity problems. Ultimately, this is responsible for the fact that the fiber at every point is non-zero, and also that the fiber at every point is one-dimensional, which is the thing you're trying to show. Well, one-dimensional implies non-zero, but that's for your question. It's kind of, yeah. So, we'll talk more about it next time. Oh, I went over. Sorry about that, but yeah, thank you. How to understand this tempered description, local description, why it doesn't depend on the point? Why doesn't it depend on the point?
+
+**[02:04:36–02:05:17]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+Okay, so you can... I mean, here for me is like the most intuitive explanation. So there's some Hecke functor you can define at the point that checks are you tempered at the point or not. So it's some Hecke functor, but it's in the derived... So the local condition is something like the action of derived Hecke category factors will quasi... Yes.
+
+**[02:05:17–02:06:11]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+take the unit object project it down to quasi-co and then project it back or embed it back into IndCoh That'll map to the unit object, and then you take the kernel of that map, something like that. And so if that kernel acts by zero, then the other map was an isomorphism, and that's the same as the condition you said. So in other words, there's some stupid object you can write down in the derived Hecke category. I think it's... Okay, let's... Yeah. But it's something. It has some description. It doesn't matter what it is. It's some Hecke operator, some object of the derived Hecke category.
+
+**[02:06:11–02:06:42]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+that determines whether or not you are, like, it's vanishing on your object is the same as temperedness of the object. And moreover, this description of this object is sort of manifestly independent of the point. Yeah, it sort of fits into some family of Hecke operators over X, which is locally constant in X, locally constant in the point. And then you, for example, on the Schief-Nilp category, it's going to map you into Schief-Nilp tensor, this lease on X thing.
+
+**[02:06:43–02:06:53]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+But therefore, if it vanished at one point, it vanished everywhere. So, that's basically the argument. And then you can reduce to the Shv_Nilp setting.
