@@ -25,6 +25,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import urllib.parse
 
 GH = "https://github.com/lzxsusy/mathtranslate"
@@ -34,7 +35,8 @@ VERSIONS_FILE = "VERSIONS.json"
 GL_SLUG = "geometric-langlands"
 # 站点上已有渲染页的百科 topic（新增 topic 页时同步这里，以便 md 互链改写）
 TOPIC_SLUGS = ("geometric-langlands", "kapustin-witten", "langlands-program")
-# 与几何 Langlands 直接相关、但不在 SY02 主线里的工程（物理侧、镜像对称、讲义）
+# 与几何 Langlands 直接相关、但不在 SY02 主线里的工程由 _meta/gl_taxonomy.json 决定，
+# 这里只保留历史默认值，供 taxonomy 缺失时兜底。
 GL_EXTRA = ("SY01-07", "SY05-25", "SY03-20", "SY99-02")
 # 资料卡集（用于专题页统计）
 GL_CARD_SETS = ("benzvi_glc", "glc", "glc1", "kw06", "raskin_glc", "sy0246", "frenkel09")
@@ -55,19 +57,19 @@ FIVE_PAPERS = [
      "Gaitsgory–Raskin", "2508.02237"),
 ]
 
-# 专题页里的分组（只列出存在的工程；其余 SY02 工程自动收进「其余」组）
-GL_GROUPS = [
-    ("证明与主源：综述 §2–§3 的直接底本",
-     ["SY02-45", "SY02-33", "SY02-46", "SY02-47", "SY02-10", "SY02-35", "SY02-34", "SY02-11"]),
-    ("导论、讲义与基础：先建立语言",
-     ["SY02-13", "SY02-16", "SY02-24", "SY02-31", "SY02-38", "SY02-41", "SY02-43", "SY02-48",
-      "SY02-49", "SY02-17", "SY02-50", "SY02-36", "SY02-40", "SY02-44", "SY02-22", "SY02-27",
-      "SY02-29", "SY02-39", "SY02-30", "SY02-18", "SY02-19", "SY02-20", "SY02-21", "SY02-26",
-      "SY02-28", "SY02-32"]),
-    ("物理侧：规范场论、S-对偶与镜像对称（综述 §4）",
-     ["SY02-37", "SY05-25", "SY02-06", "SY02-05", "SY02-23", "SY03-20", "SY01-07", "SY99-02",
-      "SY02-15", "SY02-07"]),
-]
+# 专题页的分类主数据（唯一事实源）。渲染时按 sides → groups → items 走；
+# 工程是否已经入 git 由 build_site.py 的 projs（git ls-files）决定，分类表本身
+# 也收尚未入库的工程，它们会渲染成「待入库」行。
+GL_TAXONOMY = os.path.join("_meta", "gl_taxonomy.json")
+
+
+def _load_taxonomy(root):
+    with io.open(os.path.join(root, GL_TAXONOMY), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _taxonomy_count(tax):
+    return sum(len(g["items"]) for s in tax["sides"] for g in s["groups"])
 
 DOC_STYLE = """<style>
 .doc{max-width:960px}
@@ -318,8 +320,12 @@ def _card_count(root):
     return total
 
 
-def _gl_projects(projs):
-    out = [p for p in projs if p["id"].startswith("SY02") or p["id"] in GL_EXTRA]
+def _gl_projects(projs, ids=None):
+    if ids is None:
+        keep = set(GL_EXTRA)
+        out = [p for p in projs if p["id"].startswith("SY02") or p["id"] in keep]
+    else:
+        out = [p for p in projs if p["id"] in ids]
     out.sort(key=lambda p: p["id"])
     return out
 
@@ -336,31 +342,46 @@ def _pill(text, level=None):
     return '<span class="pill b">%s</span>' % _esc(t)
 
 
-def _proj_row(p):
+def _proj_row(p, note=""):
     pid = p["id"]
     detail = "../p/%s.html" % pid
     cn = _esc(p["cn"])
     sub = " · ".join(x for x in (_strip_md(p["orig"]), _strip_md(p["author"])) if x)
+    if note:
+        sub = (sub + " · " if sub else "") + note
     src = _github_url("08_source_code/%s/" % p["dir"], "")
     src_txt = "tex×%d" % p["tex"] if p["tex"] else "无 tex"
     if p["files"]:
         src_txt += " · %d 文件" % p["files"]
     return (
-        '<tr><td><a href="%s">%s</a></td>'
+        '<tr><td style="white-space:nowrap"><a href="%s">%s</a></td>'
         '<td><b>%s</b><div class="meta" style="color:var(--txt3);font-size:12px">%s</div></td>'
         '<td>%s</td>'
         '<td><a href="%s" title="GitHub 源码目录">%s</a></td>'
         '<td>%s</td></tr>'
-        % (detail, _esc(pid), cn, _esc(sub[:180]),
+        % (detail, _esc(pid), cn, _esc(sub[:220]),
            _esc(p["kind"] or ""), src or detail, _esc(src_txt),
            _pill(p["release"]))
     )
 
 
-def _proj_table(projs):
-    head = ('<table><tr><th>编号</th><th>题名 / 底本</th><th>底本类型</th>'
+def _proj_row_pending(pid, title, note=""):
+    """尚未入库的工程：给编号与题名，不生成详情页/源码链接。"""
+    return (
+        '<tr><td style="white-space:nowrap"><span class="meta" style="color:var(--txt3)">%s</span></td>'
+        '<td><b>%s</b><div class="meta" style="color:var(--txt3);font-size:12px">%s</div></td>'
+        '<td>—</td><td>—</td><td><span class="pill b">待入库</span></td></tr>'
+        % (_esc(pid), _esc(title), _esc(note))
+    )
+
+
+def _proj_table_head():
+    return ('<table><tr><th>编号</th><th>题名 / 底本</th><th>底本类型</th>'
             '<th>源码（GitHub）</th><th>成品发布</th></tr>')
-    return head + "".join(_proj_row(p) for p in projs) + "</table>"
+
+
+def _proj_table(projs):
+    return _proj_table_head() + "".join(_proj_row(p) for p in projs) + "</table>"
 
 
 # ---------------------------------------------------------------- pages
@@ -379,7 +400,10 @@ def _render_topic(root, relpath, md2html, banner="", loc="gl"):
 
 def _hub_body(root, projs, versions_doc):
     current = ((versions_doc.get("versions") or [{}])[0])
-    gl = _gl_projects(projs)
+    tax = _load_taxonomy(root)
+    tax_ids = set(it["id"] for s in tax["sides"] for g in s["groups"] for it in g["items"])
+    gl = _gl_projects(projs, tax_ids)
+    n_total = _taxonomy_count(tax)
     n_cards = _card_count(root)
 
     # 阅读路线
@@ -420,19 +444,50 @@ def _hub_body(root, projs, versions_doc):
         % (_esc(tag), _esc(title), _esc(authors), ARXIV, aid, _esc(aid))
         for tag, title, authors, aid in FIVE_PAPERS)
 
-    # 工程分组
+    # 工程分组：分类来自 _meta/gl_taxonomy.json（数学侧 / 物理侧 / 跨侧）
+    by_id = {p["id"]: p for p in gl}
     covered = set()
-    group_blocks = []
-    for name, ids in GL_GROUPS:
-        rows = [p for p in gl if p["id"] in ids]
-        rows.sort(key=lambda p: ids.index(p["id"]))
-        covered.update(p["id"] for p in rows)
-        if rows:
-            group_blocks.append('<h3>%s</h3>%s' % (_esc(name), _proj_table(rows)))
+    side_blocks = []
+    for side in tax["sides"]:
+        blocks = []
+        n_items = 0
+        n_pending = 0
+        for g in side["groups"]:
+            rows = []
+            for it in g["items"]:
+                pid = it["id"]
+                covered.add(pid)
+                p = by_id.get(pid)
+                note = it.get("note", "")
+                if p is not None:
+                    rows.append(_proj_row(p, note))
+                else:
+                    n_pending += 1
+                    rows.append(_proj_row_pending(pid, it.get("title", pid), note))
+            n_items += len(rows)
+            blocks.append(
+                '<h4 style="font-size:15px;color:#dbe8ff;margin:24px 0 4px">%s · %s</h4>\n'
+                '<p class="meta" style="color:var(--txt3);font-size:12.5px;margin:4px 0 8px">%s</p>\n'
+                '%s%s</table>'
+                % (_esc(g["id"]), _esc(g["name"]), _esc(g.get("intro", "")),
+                   _proj_table_head(), "".join(rows)))
+        cnt = "%d 部" % n_items + ("（%d 部待入库）" % n_pending if n_pending else "")
+        side_blocks.append(
+            '<h3 style="margin-top:32px;color:#fff">%s <span class="meta" '
+            'style="color:var(--txt3);font-size:13px;font-weight:400">%s</span></h3>\n'
+            '<p class="meta" style="color:var(--txt3);font-size:12.5px">%s</p>\n%s'
+            % (_esc(side["name"]), cnt, _esc(side.get("intro", "")), "\n".join(blocks)))
     rest = [p for p in gl if p["id"] not in covered]
     if rest:
-        group_blocks.append('<h3>其余电磁对偶与 Langlands 相关工程</h3>%s' % _proj_table(rest))
-    groups_html = "\n".join(group_blocks)
+        sys.stderr.write("[gl] %d 个工程未归入 _meta/gl_taxonomy.json：%s\n"
+                         % (len(rest), ", ".join(p["id"] for p in rest)))
+        side_blocks.append(
+            '<h3 style="margin-top:32px;color:#fff">未归类 <span class="meta" '
+            'style="color:var(--txt3);font-size:13px;font-weight:400">%d 部</span></h3>\n'
+            '<p class="meta" style="color:var(--txt3);font-size:12.5px">'
+            '这些工程还没有在 <code>_meta/gl_taxonomy.json</code> 里分类。</p>\n%s'
+            % (len(rest), _proj_table(rest)))
+    groups_html = "\n".join(side_blocks)
 
     body = """
 <h1>几何 Langlands 纲领 · 专题导航</h1>
@@ -460,10 +515,11 @@ def _hub_body(root, projs, versions_doc):
 <a href="%s">datasets/encyclopedia/pages/versions/VERSIONS.md</a>；
 机器可读清单 <a href="%s">VERSIONS.json</a>。</p>
 
-<h2 class="sec">已译文献（带源码）</h2>
-<p>下表按综述的章节顺序分组。<b>源码</b>列直达 GitHub 上的 <code>08_source_code/&lt;目录&gt;/</code>；
-<b>成品发布</b>列说明该工程的中译成品是否随仓公开（不公开的仍保留底本、源码与资料卡）。
-点编号进入工程详情页，可看到底本、作者、页数、资料卡与语料入口。</p>
+<h2 class="sec">已译文献（按学科与主题分组）</h2>
+<p>先按<b>数学侧 / 物理侧 / 跨侧</b>分开，再按主题细分组；分类口径写在
+<code>_meta/gl_taxonomy.json</code>，逐条说明见 <code>04_playbook/34_几何Langlands资料分类_v1.md</code>。
+<b>源码</b>列直达 GitHub 上的 <code>08_source_code/&lt;目录&gt;/</code>；<b>成品发布</b>列说明中译成品是否随仓公开。
+标「待入库」的工程已经翻译、尚未提交进仓库，先列出来免得重复劳动；点编号进入工程详情页。</p>
 %s
 
 <h2 class="sec">证明的原始文献（arXiv，本站未翻译）</h2>
@@ -494,7 +550,7 @@ def _hub_body(root, projs, versions_doc):
 <div class="cnt">语料库规模与主线</div></a>
 </div>
 """ % (
-        len(versions_doc.get("versions") or []), len(gl), n_cards, len(FIVE_PAPERS),
+        len(versions_doc.get("versions") or []), n_total, n_cards, len(FIVE_PAPERS),
         route_rows,
         _esc(current.get("version")), _esc(current.get("date")), "".join(vrows),
         _gh("datasets/encyclopedia/pages/versions/VERSIONS.md"),
