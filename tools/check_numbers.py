@@ -209,7 +209,8 @@ def main():
                     if abs(v) < 100:
                         continue
                     num = fmt_num(v)
-                    pat = re.escape(num) + r"\s*" + unit_for(key)
+                    # 前置边界：避免「3,800 个」误命中历史值 800 个（3800 的尾数不是独立计数）
+                    pat = r"(?<![\d,，.])" + re.escape(num) + r"\s*" + unit_for(key)
                     for m in re.finditer(pat, ln):
                         hint = "现为 %s" % make_stats.fmt_value(cur[key], None) if key in cur else ""
                         hits.append((i, m.group(0), "历史值（%s）" % key, hint))
