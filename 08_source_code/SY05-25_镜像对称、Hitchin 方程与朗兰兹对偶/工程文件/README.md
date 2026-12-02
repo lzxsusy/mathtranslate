@@ -2,7 +2,7 @@
 
 本目录是《镜像对称、Hitchin 方程与朗兰兹对偶》（Edward Witten, *Mirror Symmetry, Hitchin's Equations, and Langlands Duality*, arXiv:0802.0999v1, 2008-02-07, 15 页）中文译注本的完整工程：底本、译文、46 条译注、译者后记、术语表、构建脚本与校核记录。
 
-- 成品：`源码/main.pdf`（41 页；前置 roman ii–iv，正文 arabic 1–37）
+- 成品：`成品/SY05-25_镜像对称、Hitchin 方程与朗兰兹对偶.pdf`（41 页；前置 roman ii–iv，正文 arabic 1–37）
 - 源码：`源码/main.tex`（主文件）、`源码/preamble.tex`（版式与宏）、`源码/front.tex`（封面、凡例、摘要）、`源码/sections/sec1–sec6.tex`、`refs.tex`、`afterword.tex`（译者后记）、`appendix_glossary.tex`、`appendix_notes.tex`
 - 生成物：`源码/gen/notes_macros.tex`、`源码/sections/appendix_glossary.tex`、`源码/sections/appendix_notes.tex`、`工程文件/译注清单.tsv` —— **均由脚本生成，勿手改**
 - 单一真源：`工程文件/tools/notes_data.py`（46 条译注的注文、来源、nLab 词条）
