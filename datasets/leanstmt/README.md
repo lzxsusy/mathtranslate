@@ -71,7 +71,13 @@ python tools/lint_cards.py cards --strict      # 字段/枚举/lean 名存在性
 python tools/build_index.py                     # 生成 index.jsonl
 python tools/render_md.py                       # 生成 md/
 python tools/check_lean.py --project <formal 工程路径> --run   # 真跑 Lean（需要 elan）
+python tools/check_lean.py --project lean --run --compare-verification
+                                                # CI 同款：真跑后与 verification.jsonl
+                                                # 比对（忽略 checked_at），不一致 exit 1
 ```
+
+CI：`.github/workflows/leanstmt.yml` 在 push 到 `main`/`master` 且改动 `datasets/leanstmt/`
+时跑 `lake build` + 上面最后一条命令；闸门红了就是「卡改了但 verification 没重算」。
 
 ## 版本
 

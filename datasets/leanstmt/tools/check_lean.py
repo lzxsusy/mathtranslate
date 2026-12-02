@@ -5,6 +5,10 @@
   python tools/check_lean.py                          # 静态检查（不需要 Lean）
   python tools/check_lean.py --project ..\\formal      # 真跑 lake env lean（需要 elan/lake）
   python tools/check_lean.py --project <路径> --run --write-verification
+  python tools/check_lean.py --project <路径> --run --compare-verification
+                                                      # CI 模式：实测行与仓内
+                                                      # verification.jsonl 比对，
+                                                      # 忽略 checked_at；不一致 exit 1
   python tools/check_lean.py --run --lean-path <olean 目录> [--lean-path ...]
                                                       # 绕过 lake，lean 直跑 + LEAN_PATH
                                                       # （依赖检出冲突的旧工程用这条）
@@ -124,7 +128,39 @@ def expand_lean_path(spec: list[str], project: str) -> list[str]:
     return [p for p in out if os.path.isdir(p)]
 
 
-def run_lean(project: str, write: bool, lean_path: list[str] | None = None) -> int:
+VERIFY_KEYS = ("lean", "file", "exit", "file_sorry", "card_status",
+               "lean_version", "mathlib_rev")
+
+
+def compare_verification(rows: list[dict]) -> int:
+    """实测行 vs 仓内 verification.jsonl；只比内容字段，checked_at 不算差异。"""
+    path = os.path.join(ROOT, "verification.jsonl")
+    if not os.path.isfile(path):
+        print("ERROR 比对：找不到 verification.jsonl")
+        return 1
+    old = {r["id"]: r for r in
+           (json.loads(l) for l in io.open(path, encoding="utf-8") if l.strip())}
+    new = {r["id"]: r for r in rows}
+    bad = 0
+    for cid in sorted(new):
+        if cid not in old:
+            print(f"ERROR 比对：verification.jsonl 缺 {cid} 这一行")
+            bad += 1
+            continue
+        for k in VERIFY_KEYS:
+            if new[cid].get(k) != old[cid].get(k):
+                print(f"ERROR 比对：{cid} 的 {k} 提交={old[cid].get(k)!r} "
+                      f"实测={new[cid].get(k)!r}")
+                bad += 1
+    for cid in sorted(set(old) - set(new)):
+        print(f"ERROR 比对：verification.jsonl 多出 {cid}（卡片里没有）")
+        bad += 1
+    print(f"compare: {len(new)} 行 / 差异 {bad} 处（忽略 checked_at）")
+    return bad
+
+
+def run_lean(project: str, write: bool, lean_path: list[str] | None = None,
+             compare: bool = False) -> int:
     # 两条路径：默认 lake env lean；给了 --lean-path 就 lean 直跑 + LEAN_PATH
     paths = expand_lean_path(lean_path, project) if lean_path else []
     if lean_path and not paths:
@@ -195,12 +231,17 @@ def run_lean(project: str, write: bool, lean_path: list[str] | None = None) -> i
                          lean_version=c["verification"]["lean_version"],
                          mathlib_rev=c["verification"]["mathlib_rev"],
                          checked_at=today))
+    cmp_bad = compare_verification(rows) if compare else 0
     if write:
-        out = os.path.join(ROOT, "verification.jsonl")
-        with io.open(out, "w", encoding="utf-8", newline="\n") as f:
-            for r in rows:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
-        print(f"wrote {out} rows={len(rows)}")
+        if bad:
+            print("ERROR 编译有错，不写 verification.jsonl")
+        else:
+            out = os.path.join(ROOT, "verification.jsonl")
+            with io.open(out, "w", encoding="utf-8", newline="\n") as f:
+                for r in rows:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            print(f"wrote {out} rows={len(rows)}")
+    bad += cmp_bad
     print("OK" if not bad else "FAIL")
     return bad
 
@@ -212,6 +253,8 @@ def main() -> int:
     ap.add_argument("--lean-path", action="append", default=None, metavar="DIR",
                     help="用 lean 直跑并把 DIR 收进 LEAN_PATH（可重复；auto = 工程自己的 .lake）")
     ap.add_argument("--write-verification", action="store_true")
+    ap.add_argument("--compare-verification", action="store_true",
+                    help="把本次实测与 verification.jsonl 比对（忽略 checked_at），不一致 exit 1")
     args = ap.parse_args()
     bad = static_check()
     if args.run:
@@ -220,7 +263,8 @@ def main() -> int:
             if not os.path.isdir(args.project):
                 print("ERROR --run 需要 --project（默认的 lean/ 不存在）")
                 return 1
-        bad += run_lean(args.project, args.write_verification, args.lean_path)
+        bad += run_lean(args.project, args.write_verification, args.lean_path,
+                        args.compare_verification)
     return 1 if bad else 0
 
 

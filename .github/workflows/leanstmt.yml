@@ -1,0 +1,49 @@
+# leanstmt 复现闸门：把 47 张卡的 Lean 侧在 CI 里真跑一遍，并与仓内
+# datasets/leanstmt/verification.jsonl 比对（忽略 checked_at）。
+#
+# 与 pages.yml 同一套触发习惯：推 main/master；只有 leanstmt 相关路径变了才跑。
+# 版本钉死：Lean 见 datasets/leanstmt/lean/lean-toolchain（v4.36.0），
+#           mathlib 见 lakefile.lean 与 lake-manifest.json（d33c49ca），不跟 master 漂。
+name: leanstmt
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "datasets/leanstmt/**"
+      - ".github/workflows/leanstmt.yml"
+  pull_request:
+    paths:
+      - "datasets/leanstmt/**"
+      - ".github/workflows/leanstmt.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: datasets/leanstmt
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 装 elan（Lean 版本由 lean-toolchain 钉死，这里不预设 toolchain）
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: 取 mathlib olean 缓存（不重新编译 mathlib 源码）
+        working-directory: datasets/leanstmt/lean
+        run: lake exe cache get
+
+      - name: lake build（定义层 + 全部陈述文件）
+        working-directory: datasets/leanstmt/lean
+        run: lake build
+
+      - name: 逐卡真跑并对 verification.jsonl 做比对
+        run: python3 tools/check_lean.py --project lean --run --compare-verification
