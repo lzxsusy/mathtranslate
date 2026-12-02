@@ -1,0 +1,159 @@
+% 表示的内窥分类 (中文翻译版) — ElegantBook 排版
+% 模板: ElegantBook (blue) + usesamecnt (theorem/lemma/proposition/corollary/conjecture 共享一个计数器)
+% 原书: James Arthur, The Endoscopic Classification of Representations: Orthogonal and Symplectic Groups,
+% AMS Colloquium Publications, Volume 61, 2013. 原书 PDF 610 页, md5 2a534c33dc2c176075e89343a45e1936.
+% 正文无图, 无边注.
+% 定理类环境按章.节.号编号 (如定理 1.5.1): thmcnt=section.
+% 公式按章.节.号编号 (如 (2.3.2)): \numberwithin{equation}{section}.
+% 引文为标签式 ([L2], [ABV]): 文献用 \bibitem[LABEL]{LABEL}; \cite 为经典单键版.
+\documentclass[lang=cn, color=blue, 11pt, a4paper, usesamecnt, thmcnt=section]{elegantbook}
+
+\usepackage{mathtools}
+\usepackage{tikz}
+\usepackage{float}
+\newcommand{\cndash}{\textnormal{--}}
+\usepackage{longtable}
+\graphicspath{{figs/}}
+
+% 标点方案（2026-11-28/29 定）：句号 。 留中文，其余常用中文标点编译时自动渲染为英文半角标点；源码照样写中文标点；书名号《》不换
+\usepackage{newunicodechar}
+\newunicodechar{，}{,}
+\newunicodechar{、}{,}
+\newunicodechar{；}{;}
+\newunicodechar{：}{:}
+\newunicodechar{？}{?}
+\newunicodechar{！}{!}
+\newunicodechar{（}{(}
+\newunicodechar{）}{)}
+\newunicodechar{“}{``}
+\newunicodechar{”}{''}
+\newunicodechar{‘}{`}
+\newunicodechar{’}{'}
+\newunicodechar{—}{---}
+\newunicodechar{…}{...}
+
+% CJK 字体: 与 Simmons 中文版一致 (Noto Serif + 楷体作斜体/楷体族)
+% 本机移植：Windows 只装了 Noto Serif SC / Noto Sans SC（无 “CJK” 字样），楷体用 KaiTi
+\setCJKmainfont{Noto Serif SC}[AutoFakeBold=2.5,ItalicFont={KaiTi}]
+\setCJKsansfont{Noto Sans SC}[AutoFakeBold=2.5]
+\setCJKfamilyfont{zhkai}{KaiTi}
+
+% ElegantBook 自带 theorem/definition/lemma/proposition/corollary;
+% 以下环境在原书中有编号引用, 补成同计数器的彩色定理框
+% (remark/example/exercise 需先取消模板自带的无编号版本)
+\let\remark\relax \let\endremark\relax
+\let\example\relax \let\endexample\relax
+\let\exercise\relax \let\endexercise\relax
+\elegantnewtheorem{remark}{注记}{thmstyle}{rem}
+\elegantnewtheorem{example}{例}{defstyle}{ex}
+\elegantnewtheorem{examples}{例子}{defstyle}{ex}
+\elegantnewtheorem{exercise}{习题}{defstyle}{exe}
+\elegantnewtheorem{conjecture}{猜想}{thmstyle}{con}
+\elegantnewtheorem{hypothesis}{假设}{thmstyle}{hyp}
+\elegantnewtheorem{notation}{记号}{defstyle}{not}
+\elegantnewtheorem{thmdef}{定理与定义}{thmstyle}{thd}
+
+% 公式按节编号 (2.3.2), 而非按章或全局
+\numberwithin{equation}{section}
+
+% 数学算子 (表示论 / 迹公式)
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\id}{id}
+
+% elegantbook 的 proof 环境没有 \qedhere (amsthm 才有); 正文在 align* 末尾用它
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qedhere}{\ifmmode\tag*{\qedsymbol}\else\hfill\qedsymbol\fi}
+
+% 模板强制加载 biblatex, 但本书沿用传统 thebibliography;
+% 把 \cite 恢复为经典行为: 读 .aux 里的 \bibcite 标签 + 可选页注
+% 注意: 自定义 \cite 只处理单键; 多键 \cite{A, B} 会静默印 "[?]",
+% 且 log 里不报未定义引用 —— 终版必须全文扫 "[?]" 且源码扫多键 \cite,
+% 多键一律拆成单键 \cite 并列 (2026-11-28 算术几何教训).
+% 用 \bibitem[LABEL]{LABEL} 时, \cite{LABEL} 印出加粗的 [LABEL].
+\makeatletter
+\DeclareRobustCommand{\cite}[2][]{%
+  \@ifundefined{b@#2}{[?]}{%
+    \ifx\relax#1\relax[\textbf{\csname b@#2\endcsname}]\else[\textbf{\csname b@#2\endcsname},\ #1]\fi}}
+\makeatother
+
+% 允许第三遍断行时多拉伸, 减少行内公式溢出到页边的 overfull
+\setlength{\emergencystretch}{3em}
+
+% elegantbook 的 proof 不带可选标题; 正文用 \begin{proof}[标题],
+% 恢复 amsthm 行为 (标题替代默认的“证明”二字)
+\let\proof\relax \let\endproof\relax
+\newenvironment{proof}[1][\proofname]{%
+  \par\noindent\textbf{\color{second}#1\;}\color{black!90}\cfs}{\par}
+
+% 参考文献标题 (原书印 "Bibliography")
+\AtBeginDocument{\renewcommand{\bibname}{参考文献}}
+
+% 封面信息
+\title{表示的内窥分类}
+\subtitle{正交群与辛群\\{\normalsize The Endoscopic Classification of Representations: Orthogonal and Symplectic Groups}}
+\author{James Arthur}
+\institute{American Mathematical Society \\ Colloquium Publications, Volume 61}
+\date{}
+\bioinfo{中文译本}{原书 © James Arthur. 中文译本仅供学习参考。}
+\cover{cover-zh.png}
+
+\begin{document}
+
+\maketitle
+
+% 前言: "A selective overview" 选读 + 目录
+\frontmatter
+\include{chapters/c00}
+\tableofcontents
+
+% 正文: 第 1–9 章 (每部分自带 \chapter 命令)
+\mainmatter
+\include{chapters/c01a}
+\include{chapters/c01b}
+\include{chapters/c02a}
+\include{chapters/c02b}
+\include{chapters/c02c}
+\include{chapters/c03a}
+\include{chapters/c03b}
+\include{chapters/c04a1}
+\include{chapters/c04a2}
+\include{chapters/c04b1}
+\include{chapters/c04b2}
+\include{chapters/c05a}
+\include{chapters/c05b}
+\include{chapters/c06a1}
+\include{chapters/c06a2}
+\include{chapters/c06b1}
+\include{chapters/c06b2}
+\include{chapters/c07a}
+\include{chapters/c07b}
+\include{chapters/c08a}
+\include{chapters/c08b}
+\include{chapters/c08c}
+\include{chapters/c09a}
+\include{chapters/c09b}
+\include{chapters/c09c}
+\include{chapters/c10}
+
+\end{document}
