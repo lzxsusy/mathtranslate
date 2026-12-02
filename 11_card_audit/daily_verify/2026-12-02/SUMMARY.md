@@ -28,7 +28,7 @@ issue 条目共 **17** 条（major 4、minor 13；按卡的最高 severity 计�
 
 - **ggl13**：库内 `pages` = 源 **PDF 页序**（`datasets/ggl13/SCHEMA.md`，`tools/verify_pages.py` 用 quote 回查），PDF = 印刷 + 1；卡 [12]/[13] 正确。
 - **geoq**：`%[原文 p.N]` 为印刷页；中译 PDF = 印刷 + 1（本轮未独立核 PDF，见 unverifiable）。
-- **seidel**：`\znote{N}` = 原书页，`\SourcePage{N}` = 中译页。
+- **seidel**：`\znote{N}` = 原书页，`\SourcePage{N}` = 中译页；英文原书 PDF 在本机，PDF = 印刷 + 8（PDF238 = 印刷 230）。
 - **ggl19**：印刷 = PDF − 1。
 - **sy02-29 / whittaker / lawrge24 / kshms / ggl24 / ggl18 / sy0238**：PDF = 印刷（逐页页脚核对）。
 - **gw06 / gw08**：PDF = 印刷 + 1。
@@ -63,7 +63,7 @@ issue 条目共 **17** 条（major 4、minor 13；按卡的最高 severity 计�
 
 - 没有整卡 `unverifiable`（20 张均找到可核的一手源）。
 - 局部不可核：`geoq/concept/bohr-sommerfeld` 的 `pdf_pages` 无底本 PDF 可对（仓内无 SY07-03 底本 PDF），只按「中译 PDF = 印刷 + 1」推定；该卡 confidence 记 **medium**，并在 `unverifiable_aspects` 注明。
-- `seidel/concept/brane-structure` 与 `seidel/concept/matching-cycle` 只核了仓内中译 tex（`\znote`/`\SourcePage` 与 defs.tex），仓内没有 Seidel 英文原书 PDF，未核英文原文；中译陈述与 `\znote` 页码一致，未发现矛盾，判 pass。
+- `seidel/concept/brane-structure` 与 `seidel/concept/matching-cycle` 已用**本机英文底本 PDF** 逐字核对（`D:/C-Offload/Users/admin/Desktop/平板导入_2026-11-05/11_Notein 笔记与分区/Seidel, Fukaya categories and Picard-Lefschetz theory.pdf`，PDF 页 = 印刷页 + 8）：§11h p.163（(α,w₂) 抽象版）、§11j p.170（(α\#,P\#) 几何版）、§16g p.230–231（matching path/cycle、Remark 16.11）均与卡一致，无不可核项。
 
 ## 本批可形式化提示
 
@@ -79,4 +79,5 @@ issue 条目共 **17** 条（major 4、minor 13；按卡的最高 severity 计�
 - `check_daily.py`：20 行 **0 error / 0 warning**；`--append-ledger` 追加 20 行，ledger 由 100 → 120 行。
 - `grassmann` 底本工程不在仓内：`08_source_code/GRASSMANN-精读_格拉斯曼模空间与向量丛精读/` 只有 BRIEF/README/STATUS/产出/版权，无 `source/`、无 PDF；底本与 PDF 在 `C:/Users/admin/Downloads/Grassmannians-精读/`。该卡 anchor 无法在干净 clone 中复核，建议把底本源纳入仓库或在 META 登记外部路径。
 - 分支：当前工作树在 `pilot/hms-cards`（有大量既存未提交改动），本轮 daily-verify 在 master 的独立 worktree 中提交，避免污染该分支。
+- 底本来源：`ggl13`/`ggl18`/`gw06`/`kshms` 用仓内 `datasets/_audit/third_party_2026-11-26/tmp/sources/` 的 PDF；`ggl19`/`whittaker`/`sy02-29` 用下载的 arXiv PDF；`seidel` 用本机 `D:/C-Offload/Users/admin/Desktop/平板导入_2026-11-05/11_Notein 笔记与分区/Seidel, Fukaya categories and Picard-Lefschetz theory.pdf`；`satake17` 用 `工程文件/work/原文/s06_p16-19.txt` 的按页抽取文本。
 - 仓库状态提醒：`datasets/whittaker`（161 个卡文件）、`datasets/pchar`、`datasets/ab_equiv` 在 git 中**未被跟踪**（`git ls-files` 为空）。本轮 n=6、n=16 两张卡来自 `datasets/whittaker`，因此在干净 clone 上复跑 `check_daily.py` 会对这两行报 `card not found`——这是仓库状态问题，不是记录错误；在本机工作树上复跑为 0 error。建议后续把这三个 set 正式提交，或让抽样器跳过未跟踪集。
