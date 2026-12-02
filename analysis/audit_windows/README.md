@@ -76,3 +76,20 @@ hold / 原文笔误：
 ```
 
 协调者汇总后统一改 `.tex`、跑编译、更新 `_meta/译文审校台账.tsv`，再提交。窗口不要自己 commit。
+
+## 8. 五个窗口的启动话术（直接复制）
+
+**W1**
+> 先读 `analysis/audit_windows/README.md` 和 `analysis/audit_windows/SY02-76.md`，按里面范围审 SY02-76 的 ch05–ch10；只写 `SY02-76_W1.tsv` 和 `SY02-76_W1_report.md`，不改 `.tex`。
+
+**W2**
+> 先读 `analysis/audit_windows/README.md` 和 `analysis/audit_windows/SY02-77.md`，按里面范围审 SY02-77 的 ch01–ch06；只写 `SY02-77_W2.tsv` 和 `SY02-77_W2_report.md`，不改 `.tex`。
+
+**W3**
+> 先读 `analysis/audit_windows/README.md` 和 `analysis/audit_windows/SY02-78.md`，审 SY02-78 全部 9 节；只写 `SY02-78_W3.tsv` 和 `SY02-78_W3_report.md`，不改 `.tex`。
+
+**W4**
+> 先读 `analysis/audit_windows/README.md` 和 `analysis/audit_windows/SY02-79.md`，审 SY02-79 全部 10 节；只写 `SY02-79_W4.tsv` 和 `SY02-79_W4_report.md`，不改 `.tex`。
+
+**W5**
+> 先读 `analysis/audit_windows/README.md` 和 `analysis/audit_windows/SY02-80.md`，审 SY02-80 全部 12 节；只写 `SY02-80_W5.tsv` 和 `SY02-80_W5_report.md`，不改 `.tex`。
