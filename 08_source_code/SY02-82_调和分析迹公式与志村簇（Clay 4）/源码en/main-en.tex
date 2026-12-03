@@ -1,0 +1,162 @@
+% Harmonic Analysis, the Trace Formula, and Shimura Varieties (English re-typeset edition) — ElegantBook
+% Template: ElegantBook (blue) + usesamecnt (theorem/lemma/proposition/corollary/conjecture share one counter)
+% Original: James Arthur, David Ellwood, Robert Kottwitz (eds.), Harmonic Analysis, the Trace Formula,
+% and Shimura Varieties, Clay Mathematics Proceedings, Volume 4, AMS/Clay, 2005.
+% Original PDF 706 pp, md5 86304c870bfd1b88f1a32531931c70f4.
+% PDF page = book page + 13. Single column, no margin notes, no double-box (ElegantBook, not tufte).
+% 44 figures, all symbol-labelled, cropped at 300 dpi from the original.
+% Theorem-like environments are numbered section.number (e.g. Theorem 17.5): thmcnt=section.
+% Equations are numbered section.number (e.g. (17.8)): \numberwithin{equation}{section}.
+% Citations are label-style ([ABV], [A1]): bibliography uses \bibitem[LABEL]{LABEL}; \cite is classic single-key.
+% Each article's \bibitem keys carry a per-article prefix (a:, mi:, mu:, ko:, de:, go:, ha:, hl:, sa:).
+\documentclass[lang=en, color=blue, 11pt, a4paper, usesamecnt, thmcnt=section]{elegantbook}
+
+\usepackage{mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows} % 'left hook' arrow tips used in Milne diagrams (p02a)
+\usepackage{float}
+\usepackage{longtable}
+\graphicspath{{figs/}}
+
+% ElegantBook ships theorem/definition/lemma/proposition/corollary;
+% the following environments are added on the same counter
+% (remark/example/exercise need the template's unnumbered versions undefined first)
+\let\remark\relax \let\endremark\relax
+\let\example\relax \let\endexample\relax
+\let\exercise\relax \let\endexercise\relax
+\elegantnewtheorem{remark}{Remark}{thmstyle}{rem}
+\elegantnewtheorem{aside}{Aside}{thmstyle}{asi}
+\elegantnewtheorem{example}{Example}{defstyle}{ex}
+\elegantnewtheorem{examples}{Examples}{defstyle}{ex}
+\elegantnewtheorem{exercise}{Exercise}{defstyle}{exe}
+\elegantnewtheorem{conjecture}{Conjecture}{thmstyle}{con}
+\elegantnewtheorem{hypothesis}{Hypothesis}{thmstyle}{hyp}
+\elegantnewtheorem{notation}{Notation}{defstyle}{not}
+\elegantnewtheorem{thmdef}{Theorem and Definition}{thmstyle}{thd}
+\elegantnewtheorem{assumption}{Assumption}{thmstyle}{asm}
+
+% Equation numbers are per-section (17.8), not per-chapter or global
+\numberwithin{equation}{section}
+
+% Articles are standalone in the original: sections, theorems and equations are
+% numbered by section only (e.g. Section 17, Lemma 17.5, (17.8)), with NO chapter
+% prefix. ElegantBook's \thesection is chapter.section, so drop the chapter part;
+% the shared theorem counter and the equation counter both print via \thesection,
+% so this one redefinition fixes section titles, theorem numbers and equation
+% numbers together. Chapter titles keep their house numbers (Chapter 1..9).
+\renewcommand{\thesection}{\arabic{section}}
+
+% Math operators (added as workers report need; keep alphabetical)
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Adm}{Adm}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\Conv}{Conv}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Perm}{Perm}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+% Non-operator shorthands used across articles (centralised from p07a's local defs)
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Mloc}{\mathbf{M}^{\mathrm{loc}}}
+
+% elegantbook's proof environment has no \qedhere (amsthm only); the text uses it at the end of align*
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qedhere}{\ifmmode\tag*{\qedsymbol}\else\hfill\qedsymbol\fi}
+
+% The template loads biblatex, but this book uses a traditional thebibliography;
+% restore \cite to its classic behaviour: read the label \bibcite from .aux + optional page note
+% NOTE: this \cite handles a single key only; a multi-key \cite{A, B} silently prints "[?]"
+% with no log warning, so the text must use single-key \cite side by side, and the final
+% version must be scanned for "[?]" in the PDF text and for multi-key \cite in the source.
+% With \bibitem[LABEL]{LABEL}, \cite{LABEL} prints [LABEL].
+\makeatletter
+\DeclareRobustCommand{\cite}[2][]{%
+  \@ifundefined{b@#2}{[?]}{%
+    \ifx\relax#1\relax[\textbf{\csname b@#2\endcsname}]\else[\textbf{\csname b@#2\endcsname},\ #1]\fi}}
+\makeatother
+
+% Allow more stretch on the third pass, reducing overfull lines from inline formulas
+\setlength{\emergencystretch}{3em}
+
+% elegantbook's proof takes no optional title; the text uses \begin{proof}[Title],
+% restore the amsthm behaviour (the title replaces the default "Proof")
+\let\proof\relax \let\endproof\relax
+\newenvironment{proof}[1][\proofname]{%
+  \par\noindent\textbf{\color{second}#1\;}\color{black!90}\cfs}{\par}
+
+% Bibliography heading (the original prints "References")
+\AtBeginDocument{\renewcommand{\bibname}{References}}
+
+% Cover information
+\title{Harmonic Analysis, the Trace Formula, and Shimura Varieties}
+\subtitle{Proceedings of the Clay Mathematics Institute 2003 Summer School}
+\author{James Arthur, David Ellwood, Robert Kottwitz (Editors)}
+\institute{Clay Mathematics Proceedings, Volume 4}
+\date{}
+\bioinfo{Note}{English Re-typeset Edition}
+\cover{cover-en.png}
+
+\begin{document}
+
+\maketitle
+
+% Front matter: imprint + original Contents + Preface
+\frontmatter
+\include{en-tex/p00}
+\tableofcontents
+
+% Main text: nine articles, each a \chapter (each unit file carries its own \chapter/\section)
+\mainmatter
+\include{en-tex/p01a}
+\include{en-tex/p01b}
+\include{en-tex/p01c}
+\include{en-tex/p01d}
+\include{en-tex/p01e}
+\include{en-tex/p01f}
+\include{en-tex/p02a}
+\include{en-tex/p02b}
+\include{en-tex/p03}
+\include{en-tex/p04a}
+\include{en-tex/p04a-tail}
+\include{en-tex/p04b}
+\include{en-tex/p04c}
+\include{en-tex/p05}
+\include{en-tex/p06}
+\include{en-tex/p07a}
+\include{en-tex/p07b}
+\include{en-tex/p08}
+\include{en-tex/p09}
+
+% Back matter: List of Participants
+\include{en-tex/p10}
+
+\end{document}

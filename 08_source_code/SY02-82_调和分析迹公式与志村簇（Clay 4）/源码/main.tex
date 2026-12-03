@@ -1,0 +1,186 @@
+% Harmonic Analysis, the Trace Formula, and Shimura Varieties (Chinese translation) — ElegantBook
+% 中文译本：以冻结英文重排版 main-en.tex 为骨架，换入 21 份中文译稿；英文 tex 绝不动。
+% Template: ElegantBook (blue) + usesamecnt (theorem/lemma/proposition/corollary/conjecture share one counter)
+% Original: James Arthur, David Ellwood, Robert Kottwitz (eds.), Harmonic Analysis, the Trace Formula,
+% and Shimura Varieties, Clay Mathematics Proceedings, Volume 4, AMS/Clay, 2005.
+% Original PDF 706 pp, md5 86304c870bfd1b88f1a32531931c70f4.
+% PDF page = book page + 13. Single column, no margin notes, no double-box (ElegantBook, not tufte).
+% 44 figures, all symbol-labelled, cropped at 300 dpi from the original.
+% Theorem-like environments are numbered section.number (e.g. Theorem 17.5): thmcnt=section.
+% Equations are numbered section.number (e.g. (17.8)): \numberwithin{equation}{section}.
+% Citations are label-style ([ABV], [A1]): bibliography uses \bibitem[LABEL]{LABEL}; \cite is classic single-key.
+% Each article's \bibitem keys carry a per-article prefix (a:, mi:, mu:, ko:, de:, go:, ha:, hl:, sa:).
+\documentclass[lang=cn, color=blue, 11pt, a4paper, usesamecnt, thmcnt=section]{elegantbook}
+
+\usepackage{mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows} % 'left hook' arrow tips used in Milne diagrams (p02a)
+\usepackage{float}
+\usepackage{longtable}
+\graphicspath{{figs/}}
+% CJK 字体 (与 Hatcher 中文版一致)
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={AR PL KaitiM GB}]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKfamilyfont{zhkai}{AR PL KaitiM GB}
+
+% 标点方案 (2026-11-29 定)：句号 。 留中文，其余常用中文标点编译时转为英文半角；书名号《》不换。源码照样写中文标点。
+\usepackage{newunicodechar}
+\newunicodechar{，}{,}
+\newunicodechar{、}{,}
+\newunicodechar{；}{;}
+\newunicodechar{：}{:}
+\newunicodechar{？}{?}
+\newunicodechar{！}{!}
+\newunicodechar{（}{(}
+\newunicodechar{）}{)}
+\newunicodechar{“}{``}
+\newunicodechar{”}{''}
+\newunicodechar{‘}{`}
+\newunicodechar{’}{'}
+\newunicodechar{—}{---}
+\newunicodechar{…}{...}
+\newunicodechar{–}{\textnormal{--}}
+
+
+% ElegantBook ships theorem/definition/lemma/proposition/corollary;
+% the following environments are added on the same counter
+% (remark/example/exercise need the template's unnumbered versions undefined first)
+\let\remark\relax \let\endremark\relax
+\let\example\relax \let\endexample\relax
+\let\exercise\relax \let\endexercise\relax
+\elegantnewtheorem{remark}{注}{thmstyle}{rem}
+\elegantnewtheorem{aside}{旁注}{thmstyle}{asi}
+\elegantnewtheorem{example}{例}{defstyle}{ex}
+\elegantnewtheorem{examples}{例}{defstyle}{ex}
+\elegantnewtheorem{exercise}{习题}{defstyle}{exe}
+\elegantnewtheorem{conjecture}{猜想}{thmstyle}{con}
+\elegantnewtheorem{hypothesis}{假设}{thmstyle}{hyp}
+\elegantnewtheorem{notation}{记号}{defstyle}{not}
+\elegantnewtheorem{thmdef}{定理与定义}{thmstyle}{thd}
+\elegantnewtheorem{assumption}{假设}{thmstyle}{asm}
+
+% Equation numbers are per-section (17.8), not per-chapter or global
+\numberwithin{equation}{section}
+
+% Articles are standalone in the original: sections, theorems and equations are
+% numbered by section only (e.g. Section 17, Lemma 17.5, (17.8)), with NO chapter
+% prefix. ElegantBook's \thesection is chapter.section, so drop the chapter part;
+% the shared theorem counter and the equation counter both print via \thesection,
+% so this one redefinition fixes section titles, theorem numbers and equation
+% numbers together. Chapter titles keep their house numbers (Chapter 1..9).
+\renewcommand{\thesection}{\arabic{section}}
+
+% Math operators (added as workers report need; keep alphabetical)
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Adm}{Adm}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\Conv}{Conv}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Perm}{Perm}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+% Non-operator shorthands used across articles (centralised from p07a's local defs)
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Mloc}{\mathbf{M}^{\mathrm{loc}}}
+
+% elegantbook's proof environment has no \qedhere (amsthm only); the text uses it at the end of align*
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qedhere}{\ifmmode\tag*{\qedsymbol}\else\hfill\qedsymbol\fi}
+
+% The template loads biblatex, but this book uses a traditional thebibliography;
+% restore \cite to its classic behaviour: read the label \bibcite from .aux + optional page note
+% NOTE: this \cite handles a single key only; a multi-key \cite{A, B} silently prints "[?]"
+% with no log warning, so the text must use single-key \cite side by side, and the final
+% version must be scanned for "[?]" in the PDF text and for multi-key \cite in the source.
+% With \bibitem[LABEL]{LABEL}, \cite{LABEL} prints [LABEL].
+\makeatletter
+\DeclareRobustCommand{\cite}[2][]{%
+  \@ifundefined{b@#2}{[?]}{%
+    \ifx\relax#1\relax[\textbf{\csname b@#2\endcsname}]\else[\textbf{\csname b@#2\endcsname},\ #1]\fi}}
+\makeatother
+
+% Allow more stretch on the third pass, reducing overfull lines from inline formulas
+\setlength{\emergencystretch}{3em}
+
+% elegantbook's proof takes no optional title; the text uses \begin{proof}[Title],
+% restore the amsthm behaviour (the title replaces the default "Proof")
+\let\proof\relax \let\endproof\relax
+\newenvironment{proof}[1][\proofname]{%
+  \par\noindent\textbf{\color{second}#1\;}\color{black!90}\cfs}{\par}
+
+% Bibliography heading (the original prints "References")
+\AtBeginDocument{\renewcommand{\bibname}{参考文献}}
+
+% Cover information
+\title{调和分析，迹公式与志村簇}
+\subtitle{克莱数学研究所 2003 年暑期学校讲义}
+\author{James Arthur, David Ellwood, Robert Kottwitz（编）}
+\institute{克莱数学文集第 4 卷}
+\date{}
+\bioinfo{附注}{中文译本}
+\cover{cover-zh.png}
+
+\begin{document}
+
+\maketitle
+
+% Front matter: imprint + original Contents + Preface
+\frontmatter
+\include{chapters/p00}
+\tableofcontents
+
+% Main text: nine articles, each a \chapter (each unit file carries its own \chapter/\section)
+\mainmatter
+\include{chapters/p01a}
+\include{chapters/p01b}
+\include{chapters/p01c}
+\include{chapters/p01d}
+\include{chapters/p01e}
+\include{chapters/p01f}
+\include{chapters/p02a}
+\include{chapters/p02b}
+\include{chapters/p03}
+\include{chapters/p04a}
+\include{chapters/p04a-tail}
+\include{chapters/p04b}
+\include{chapters/p04c}
+\include{chapters/p05}
+\include{chapters/p06}
+\include{chapters/p07a}
+\include{chapters/p07b}
+\include{chapters/p08}
+\include{chapters/p09}
+
+% Back matter: List of Participants
+\include{chapters/p10}
+
+\end{document}
