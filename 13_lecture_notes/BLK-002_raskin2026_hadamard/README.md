@@ -27,7 +27,7 @@
 | 1/6 | 02:01:41 | 36633380661 | **完成**（B 级，115 块） | `source/p1/` |
 | 2/6 | 01:47:46 | 36656514640 | **完成**（B 级，100 块） | `source/p2/` |
 | 3/6 | 02:06:59 | 36678993563 | **完成**（B 级，124 块，跨两日） | `source/p3/` |
-| 4/6 | 02:00:33 | 36751150012 | 排队 | — |
+| 4/6 | 02:00:33 | 36751150012 | **进行中**（B 级，第一段 88 块，跨两日） | `source/p4/` |
 | 5/6 | 02:14:04 | 36776249857 | 排队 | — |
 | 6/6 | 02:11:41 | 36844864971 | 排队 | — |
 
@@ -108,6 +108,31 @@
 3. ASR 把 "P lower shriek and Q upper star" 听反成 "P upper shriek and Q lower star"（块 2），已加纠错规则第 159 条；`Betty`、`Etal-Shieves`、`sheath` 4 处残留未强改（不损语义，英文列可见）。
 4. §5.1 的 2 块只是讲者顺带提 Whittaker 系数（GL_n 特征周期、Taylor 的改进），不是 §5.1 正文；`notes_map` 按最近条目挂 `def:whittaker0`。
 5. 翻译子代理对 `spun-in omega`、`LG_coarse`、`O-loxus B∨` 一类按上下文归一（`Bun_N^Ω`、`LG_coarse`、`O_{LocSys_{B∨}}`），ASR 残缺处保留 `〔?〕`；ASR 把人名念错处按上下文还原为 Beraldo、Vilonen、Arinkin、Gaitsgory，`bar back`/`Barbeck` 两处即 Beraldo。
+
+## p4 规模与质量（2026-12-03 起，全讲跨两日）
+
+| 指标 | 值 |
+| --- | --- |
+| 时长 / 覆盖 | 02:00:33（第一段 0–5400 s，块 0–87 覆盖 0.0–5375.2 s，89.6 分钟；第二段 5400–7233 s 共 30 块留次日） |
+| ASR | 193 段 / 8698 词（原始，未清洗；分 4 个 1800 s chunk 跑完，chunk 内 wall 201/199/156/175/2 s） |
+| 纠错表 | 205 条规则，命中 59 条、173 处替换 |
+| 块 | 第一段 88 块，均 61 s |
+| 英文 / 中文 | 8698 词 / 16763 字 |
+| 锚点 | 7 个（100% 可在讲义 tex 里 grep 到），66 块锚住，22 块 `aside` |
+| 置信度 | high 44 / medium 44 / low 0 |
+| 页码分布 | p18: 80 · p16: 8 |
+| 小节分布 | §5.2: 80 · §5.1: 8 |
+| 资料卡 | 4 张（`categorical-geometric-langlands`、`whittaker-coefficient`、`coefficient-functor`、`cuspidal-sheaf`） |
+| 听不清 | 5 处 `〔?〕` |
+| 自检 | `tools/check_all.py --partial` 6/6（全量待第二段） |
+
+**p4 已知问题**：
+
+1. 全讲 02:00:33 超过 100 分钟单元上限：12-03 做 0–5400 s（块 0–87，末块止于 5375.2 s），12-04 续 5400–7233 s（块 88–117，seg 144–192）；两段合起来才是完整一讲。
+2. 开场板书即写明 "Goal: outline the proof of dR GLC, uses some input from the theory of KM localization"，整场是 §5.2 `rem:proof` 的证明 outline，不是 §2.2/§3.1 系数函子正文；8 块 Whittaker 系数（`thm:coeff-ff`、`def:whittaker0`）钉在 §5.1。
+3. 末 20 分钟转一般 derived 代数几何（quasi-smooth、Lefschetz 数、Krull 维与 virtual dimension），讲义无对应条目，锚点挂 `rem:concrete`、`confidence=medium`，为第二段估计可约局部系统余维做铺垫。
+4. ASR 错在 `G∨`、`LocSys`、`Bun_G`、Whittaker 语汇与人名；205 条规则压到可用。讲者口语用 `locus` 指 `LocSys`，只在 `locus G-check` 一类固定搭配上归一，不全局替换（英文列保留原话）。
+5. 翻译子代理把 ASR 崩坏处按上下文归一（`QCoh(LocSys)`、`de Rham`、`Bun_N^Ω`、`Frenkel–Gaitsgory–Vilonen`），不确定处 5 处保留 `〔?〕`；`IndCoh nilp`、`locus irreducible` 一类记号照原文保留。
 
 ## 目录
 
