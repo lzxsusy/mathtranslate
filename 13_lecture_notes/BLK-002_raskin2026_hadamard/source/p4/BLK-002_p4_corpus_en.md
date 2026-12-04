@@ -1,6 +1,6 @@
 # Sam Raskin，Hadamard 讲座 2026（2026-03），几何 Langlands 的若干方面 · 第 4 讲（4/6）— 英文转写
 
-全讲时长 02:00:33（7233 s）；本文件覆盖 00:00:00–01:29:35（第一段，90 分钟处切分；余下 01:29:35–02:00:33 次日续做）。
+全讲时长 02:00:33（7233 s）；本文件覆盖 00:00:00–02:00:23。
 英文为 faster-whisper large-v3 转写 + `BLK-002_p4_fixes.tsv` 纠错后的结果，
 口语未做书面化改写；黑板上写出的公式在文中按纯文本记号出现（`Bun_G`、`coeff_D`、`Rep(G∨)_Ran`…）。
 逐块元数据（页码、节、锚点、资料卡）见 `alignment.jsonl`。
@@ -371,3 +371,123 @@ So you can think of the virtual dimension as the expected dimension. In general,
 **[01:29:23–01:29:35]** p18 · §5.2 · `rem:concrete` · 注
 
 the tangent of, well, say the tangent complex to S at zero is going to equal K to the n, but living purely in cohomological degree one.
+
+**[01:30:00–01:31:08]** p18 · §5.2 · `rem:concrete` · 注
+
+OK, so now let's go back to our problem. So what we're doing is we're taking, well, let me switch from G to G check. G check to G, just for simplicity. And so now I'm taking all parabolics inside of G other than G itself. And what I want to show is that the The, let's say, Krull dimension of this locus P is less than or equal to the Krull dimension of this locus G minus 2, where let me comment that this equals the virtual dimension by this Balanson-Drinfeld result. So again, I have this running assumption that the group is adjoint, well, that part doesn't matter here, and that it should be semi-simple though.
+
+**[01:31:08–01:31:33]** p18 · §5.2 · `rem:proof` · proof
+
+and that the genus is at least two and eventually we'll run into that one funny exception. But is it, so in the Bales and Drinfeld result, the H, sorry, the H1 there, is it zero or not? No, no, it's not, yeah. Okay, so that's why it's very subtle. That's why it's subtle, yeah. So, I mean, for example, you can run this for the dual numbers. The dual numbers are not.
+
+**[01:31:33–01:32:35]** p18 · §5.2 · `rem:proof` · proof
+
+derived, they're classical algebraic variety but you I mean you do have this non-trivial error term and so yeah so it's kind of like I guess what I'm saying is like if you're but if you punctured your surface just once then you would get for kind of so to speak trivial reasons then it's true for trivial reasons exactly so it's kind of yeah you can think of You can think of, I think, that's exactly what Nitu was saying, was that you can think of like LocSys Betti as kind of G to the 2G, well, the group to the 2G many copies, but then with this single relation imposed, and so it's about the flatness of that morphism, at least in year one, but I think it must be flat in general. But again, flatness is kind of subtle. Yeah, so what this is saying is like, being classical is about
+
+**[01:32:35–01:33:02]** p18 · §5.2 · `rem:proof` · proof
+
+This sort of equality, but in general, there's, like, you can say how badly can this fail for a general quasi-smooth thing, and I'm saying there's an inequality in one direction, a priori, and there's, there's kind of, it can't, like, the gap between these two things can't be too, too large. Like, in principle, this is something very computable, and so...
+
+**[01:33:02–01:33:48]** p18 · §5.2 · `rem:proof` · proof
+
+This tells you something about how badly it can fail for a given quasi-smooth variety. Let me just give a piece of notation, which is convenient for me. So I'm going to just write absolute value of H to mean the dimension of H for a group H. And why do I only write this for groups? There's no reason. It's just I think that probably Beilinson and Drinfeld did that in their book at some point, and I just...
+
+**[01:33:48–01:34:59]** p18 · §5.2 · `rem:proof` · proof
+
+stored in my brain as convenient notation. So, okay, so in that case, what the virtual dimension is, is, let me just emphasize, it's 2G minus 2 times the dimension of the group. That's what the deformation theory tells you. Okay, so my job is kind of to estimate this Krull dimension of locus P and make sure it's not too big. So, so first, if H is reductive, then that implies, Well, I guess let me give some examples. So if H is semi-simple, then let me just emphasize again, Beilinson and Drinfeld say that the dimension of this noxus H in either sense is equal to the order of H, so to speak, the dimension of H times 2G minus 2. If H is equal to G_m,
+
+**[01:35:00–01:35:31]** p18 · §5.2 · `rem:proof` · proof
+
+Then you can see the following. So this LocSys_{G_m} is going to map down to the moduli space of line bundles, which is smooth. It's essentially the Jacobian. Yeah, maybe I should have emphasised that being smooth is about the vanishing of this space. So in particular, this is telling you that if you're smooth, then your virtual dimension equals your full dimension, which of course is very standard.
+
+**[01:35:31–01:36:38]** p18 · §5.2 · `rem:proof` · proof
+
+So this is smooth, so easy to estimate. And then the fiber over the trivial bundle is, so to say, the derived scheme R-gamma of omega-1. And so this is something which is isomorphic to H0 of omega-1 times the derived scheme, which is 0 times 0 over H1 of omega-1. and this is a copy of, let me just say, 0 times 0 over A1 and so this is telling me that LocSys^{dR}, it's essentially classical up to this one factor that it has, this 0 times 0 over A1 and so what's happening in this case is that I get that the virtual dimension is equal to the Krull dimension exactly minus 1 and if you combine these two
+
+**[01:36:41–01:38:37]** p18 · §5.2 · `rem:proof` · proof
+
+Then I get that for H reductive, which I swear will be important, the virtual dimension is equal to the Krull dimension plus the dimension of the centre of H. And this virtual dimension is the thing which is always 2G minus 2 times H. Minus, you're saying. Yeah, so this... So let me just emphasize again that this is really a non-classical stack, but it's kind of only, it looks like a classical stack times this 0 times 0 over omega 1, which means its virtual dimension is too small, exactly. OK, so now what I'm going to do is take this locus P and map it down to locus M, where M is equal to P mod
+
+**[01:38:37–01:40:05]** p18 · §5.2 · `rem:proof` · proof
+
+NP, so NP is equal to the unipotent radical of P. And so, and this M is the Levi quotient, so that's why I was saying all this stuff about general reductive groups, is that this is some reductive group. Let me just think for one second what I want to say. Yeah. Okay, so now... I'll make a couple claims about this situation. So the first claim is that for every sigma in this locus M, the Krull dimension of the fibre at sigma is less than or equal to 2G minus 1, I think, times the dimension of this NP. Yeah.
+
+**[01:40:06–01:41:29]** p18 · §5.2 · `rem:proof` · proof
+
+and so the reason for this is that this locus this fiber is equal to a twisted version of locus NP itself and then you if you look at the tangent so this Krull dimension of locus NP or its sigma twisted version is going to be less than or equal to the virtual dimension plus this dimension of H1 of the tangent complex and this is equal to the order of this group times 2G minus 2 plus some H2 de Rham, well the dimension of some H2 de Rham of a local system of rank equal to the dimension
+
+**[01:41:29–01:42:03]** p18 · §5.2 · `rem:proof` · proof
+
+of NP. So in other words, I just have some honest local system, vector bundle with connection, of this rank, and I'm just computing its top cohomology on the curve. That's Poincare dual to the zeroth cohomology, and the dimension of zeroth cohomology is bounded by the rank of the local system. And so that's less than or equal to this, plus this.
+
+**[01:42:03–01:43:47]** p18 · §5.2 · `rem:proof` · proof
+
+and so that gives the argument that gives this term and so now the next thing is that the so that was claim one claim two is that this locus P mapping down to locus M is actually generically smooth and here the proof is the following so So for sigma in this locus M, the obstruction to smoothness of the map at this point is again some H2-Durham, I mean by duality essentially H0-Durham, of the Lie algebra, this NP, twisted by sigma.
+
+**[01:43:47–01:44:52]** p18 · §5.2 · `rem:proof` · proof
+
+A cocharacter, 2ρ∨ of G minus 2ρ∨ of M. So 2ρ∨ is the sum of the positive coroots for G. So taking all the coroots for G and then subtracting the ones that come from M. This is a map from G_m into the torus, but actually it factors through the connected component of the centre for M. and so this gives rise to an action of LocSys G_m which is connected on LocSys M and it's easy to see that you can modify sigma by some rank 1 local system in this precise sense of using this character to make the H2 vanish so what I'm saying is if you think about this in the case of
+
+**[01:44:52–01:45:41]** p18 · §5.2 · `rem:proof` · proof
+
+So what I need to ensure is that this local system has no subquotients that are trivial local systems. And this sort of tensoring by some character is going to change all of the, it acts sort of non-trivially on all of the possible subquotients. So it always, there's a filtration on this N sub P. So that on each of the subquotients, this looks like just tensoring by the given local system raised to some positive power. That's the important thing. So you can always force any of the local systems that came up here to be non-trivial after this flowing.
+
+**[01:45:41–01:46:59]** p18 · §5.2 · `rem:proof` · proof
+
+like let me say this more simply in the case of what's happening in the case of the Borel so this has some filtration on it indexed by the positive roots and what I want to say is that you can just you can you can modify this in a way that the alpha root space changes by tensoring by this local system raised to the height of alpha and of course you can force any given subquotients to become non-trivial by doing that operation okay so now What does this give us? So this gives us that the... Let's put these two things together. So what I claim is that this tells us that the virtual dimension of this locus P is going to be... Sorry, the Krull dimension of this locus P is going to be less than or equal to the Krull dimension of this...
+
+**[01:46:59–01:47:45]** p18 · §5.2 · `rem:proof` · proof
+
+locus M, plus, okay, plus what? The contribution coming from these fibres, but actually I only have to worry about these fibres at the points where this map was not smooth. Plus the Krull dimension of these fibres minus one. And so now,
+
+**[01:48:04–01:49:10]** p18 · §5.2 · `rem:proof` · proof
+
+Okay, let me, I'm slightly, I'm saying it a little bit, okay, let me, okay, I'm going to keep it here, but the inequality is coming from the following place, which, like, exactly, I should organize my way of saying this a little bit better. okay so it's coming from the following place of course the Krull dimension of this locus P is less than or equal to the Krull dimension of locus M plus the dimension of the fibers everywhere yeah that's that's what yeah that's what dimension theory and algebraic geometry gives you okay so now what are these what are the dimensions of the fibers possibly look like so okay there's this like locus where the morphism is smooth
+
+**[01:49:10–01:50:31]** p18 · §5.2 · `rem:proof` · proof
+
+And in this case, I know what the dimension of the fibers is. The dimension of the fibers is at most 2G minus 2 times the order of this NP. Sorry, I said 2G minus 2 out loud, and I pointed to 2G minus 1. It's better. Over this open, where it's smooth, Krull dimension of the fibers is less than or equal to 2G minus 2. times the order of this NP, which is less than or equal to 2G minus 1 NP minus 1. And then I have this maybe codimension 1 bad locus. And here I use the estimate 2G minus 1 times the order of this group. But because I'm over a codimension 1 locus, that's telling me that
+
+**[01:50:31–01:51:02]** p18 · §5.2 · `rem:proof` · proof
+
+The dimension here is less than or equal to the estimate I set here. By the way, this LSM has potentially several components? Yeah. But when I was doing this, it does have potentially several components, but when I... It works in every component. It works because, yeah, what I was saying is, so this space is connected. I think I said that out loud. So it really does keep me within a given component when I do this construction.
+
+**[01:51:17–01:52:26]** p18 · §5.2 · `rem:proof` · proof
+
+Sorry, you're claiming rather the equality with the cool dimension of fibers replaced by 2G minus one times? Okay, so yeah, so let me just turn this into like algebra for a second. And then say, yeah, so this is my claim. And the point is sort of like what, well, it's almost, I would say, into algebra. The point is that what claim 1 alone gives you is an estimate without this minus 1, but this claim 2 got me down to minus 1. Because of the co-dimension? Yeah, I mean, because the map's generically smooth, so I can do an estimate away from co-dimension 1 that's a little bit better, and then I only really need to apply that claim 1 in its coarsest form over that co-dimension 1 locus. Okay, so now this is...
+
+**[01:52:26–01:54:05]** p18 · §5.2 · `rem:proof` · proof
+
+We said 2G minus 2 times the dimension of this group M plus the term, which is the dimension of the centre of M plus this term. And let's simplify it, well, better. Without loss of generality, P is a maximal parabolic, which implies that the dimension of the center of M is equal to 1. Well, it's equivalent. It's over here. OK, so now what I want to show is that this expression over here is less than or equal to the dimension of locus G minus 2, which is 2G minus 2 times the order of the group G, or dimension of the group G, which is
+
+**[01:54:05–01:55:34]** p18 · §5.2 · `rem:proof` · proof
+
+2g-2 times the dimension of m, plus 2g-2 times two copies of the dimension of this np, what, minus 2. Okay, so the inequality we want, what was that? Okay, great. So now it's algebra, which, god, it's so much, harder to do at the board than in real life give me one second um when i move the terms around so what i'm looking for is um it's both like harder to do and yeah i'm i want this to be less than or equal to wait i'm off by sorry this was um 2g minus one okay so this was a one this is a minus one so these two terms cancel
+
+**[01:55:34–01:56:33]** p18 · §5.2 · `rem:proof` · proof
+
+Now I'm going to cancel this term from the corresponding term over here, and then I have, so I'm going to take this 2 from over here on the right-hand side, and this is going to be less than or equal to, there's a 4G minus 4 coming from this term, minus 2G minus 1 times the dimension of this NP, and so this is 2G minus 3. times the order of this group Np. And so this group is always, as I mentioned, greater than or equal to 1. And 2g minus 3 is greater than or equal to 2, well, if and only if the genus is not 2. Well, for genus greater than or equal to 2. But if the order of this Np is equal to 1,
+
+**[01:56:33–01:57:06]** p18 · §5.2 · `rem:proof` · proof
+
+that can only happen if she has an SL2 vector. Yeah, basically, this is a maximal parabolic. It corresponds to some node in the Dynkin diagram. So that gives you sort of one vector inside of this NP. But if you take any neighbouring vector inside of the Dynkin diagram, then the sum will give you another vector inside of this NP, which is distinct. So as soon as you have a neighbouring vector in the Dynkin diagram, then you see that this has to be at least two. OK, so that gave the estimate on the dimension.
+
+**[01:57:06–01:58:09]** p18 · §5.2 · `rem:proof` · proof
+
+And let me just make a remark about C from before, the simply connectedness. So there the input is the following. So there's this notion of stable bundles inside of Bun_G. And this has codimension 2 outside the case of interest, outside the SL2 genus equals 2 case. and you prove that estimate using exactly the same sorts of arguments that I said before so you just kind of you think what a stable bundle is it's like you don't admit reductions to parabolics of a certain type you just compute the dimensions of all those moduli spaces do a pretty similar so it's a much simpler manipulation because you don't have to worry about this derived algebraic geometry stuff you can just compute the dimensions of the moduli space and directly and
+
+**[01:58:09–01:59:07]** p18 · §5.2 · `rem:proof` · proof
+
+and you get you get this you get a similar manipulation that tells you that this has co-dimension at least two outside of that one case and then the point is that locus G times so if you take all the G bundles all the G local systems whose underlying bundle is stable first of all this is contained inside of locus irreducible it's going to map down to Bun_G stable and this is a vibration with ANs as fibers. So the point is any stable bundle really does admit a connection. So locus mapping to Bun_G, the fibers are affine spaces, but they're potentially a little bit, they might be empty. So they're always sort of torsers for one forms, but they're like pseudo torsers. They might be empty sets. So this map,
+
+**[01:59:07–01:59:35]** p18 · §5.2 · `rem:proof` · proof
+
+gives an isomorphism on the fundamental groups. The embedding of Bun_G stable into Bun_G gives an isomorphism on fundamental groups because of this co-dimension 2 thing, and it's known that Bun_G is simply connected for G simply connected. And so that tells you that LocSys irreducible is now some smooth Dillon-Mumford stack. It has this open, which is dense and simply connected, and therefore it is itself simply connected. It is some standard.
+
+**[01:59:35–02:00:00]** p18 · §5.2 · `rem:proof` · proof
+
+algebraic geometry. The fundamental group of a dense open for a smooth variety, a normal variety, it always surjects onto the fundamental group of the variety itself. So that's sufficient for C. So again, it's just to say it's a similar sort of manipulation. So anyway, that's the argument. So yeah, thanks for... It's still in Mumford, so it's like... The irreducible local systems and the...
+
+**[02:00:00–02:00:23]** p18 · §5.2 · 题外
+
+yeah in this case there's finite automorphism groups yeah so yeah um yeah nothing to to worry about there um okay yeah thanks for indulging me in the in that so yeah okay see you guys next time we'll start talking about uh arithmetic the arithmetic story um and applications to automorphic functions next time so all right thanks

@@ -545,3 +545,183 @@ S 的 Krull 维数，这个就是，它就像你们所知道的那种 Krull 维�
 > the tangent of, well, say the tangent complex to S at zero is going to equal K to the n, but living purely in cohomological degree one.
 
 在零点的切，呃，就说 S 在零点的切复形吧，会等于 $k^n$，但它只活在上同调次数 1 这一档里。
+
+**[01:30:00–01:31:08]** p18 · §5.2 · `rem:concrete` · 注
+
+> OK, so now let's go back to our problem. So what we're doing is we're taking, well, let me switch from G to G check. G check to G, just for simplicity. And so now I'm taking all parabolics inside of G other than G itself. And what I want to show is that the The, let's say, Krull dimension of this locus P is less than or equal to the Krull dimension of this locus G minus 2, where let me comment that this equals the virtual dimension by this Balanson-Drinfeld result. So again, I have this running assumption that the group is adjoint, well, that part doesn't matter here, and that it should be semi-simple though.
+
+好，那么现在我们回到我们的问题。我们在做的是，我们取，嗯，让我把 G 换成 G check。为了简单起见，从 G check 换到 G。那么现在我取 G 里面除 G 本身之外的所有抛物子群。我想说明的是，这个，这个，这么说吧，这个轨迹 P 的 Krull 维数小于或等于这个轨迹 G 的 Krull 维数减 2，这里我要说明一下，由 Balanson–Drinfeld 的这个结果，它等于虚拟维数。那么再说一次，我一直带着这个运行中的假设：群是伴随群，嗯，这一部分在这里不重要，不过它应当是半单的。
+
+**[01:31:08–01:31:33]** p18 · §5.2 · `rem:proof` · proof
+
+> and that the genus is at least two and eventually we'll run into that one funny exception. But is it, so in the Bales and Drinfeld result, the H, sorry, the H1 there, is it zero or not? No, no, it's not, yeah. Okay, so that's why it's very subtle. That's why it's subtle, yeah. So, I mean, for example, you can run this for the dual numbers. The dual numbers are not.
+
+并且亏格至少是 2，最终我们会撞上那个有趣的例外。但它是，那么在 Bales 和 Drinfeld 的结果里，那个 H，抱歉，那里的 H^1，它是不是零？不，不，它不是，对。好，所以这就是为什么它非常微妙。这就是为什么它微妙，对。所以，我是说，比方说，你可以对偶数跑这个。对偶数不是……
+
+**[01:31:33–01:32:35]** p18 · §5.2 · `rem:proof` · proof
+
+> derived, they're classical algebraic variety but you I mean you do have this non-trivial error term and so yeah so it's kind of like I guess what I'm saying is like if you're but if you punctured your surface just once then you would get for kind of so to speak trivial reasons then it's true for trivial reasons exactly so it's kind of yeah you can think of You can think of, I think, that's exactly what Nitu was saying, was that you can think of like LocSys Betti as kind of G to the 2G, well, the group to the 2G many copies, but then with this single relation imposed, and so it's about the flatness of that morphism, at least in year one, but I think it must be flat in general. But again, flatness is kind of subtle. Yeah, so what this is saying is like, being classical is about
+
+导出的，它们是经典代数簇，但你，我是说，你确实有这个非平凡的误差项，所以，对，所以这有点像，我猜我想说的是，如果你，但如果你把曲面只挖掉一个点，那么你就会因为，可以说是平凡的理由，那么它因为平凡的理由成立，完全正确，所以这有点像，对，你可以把它想成，你可以把它想成，我觉得，这正是 Nitu 在说的，就是你可以把 LocSys Betti 想成差不多是 G 的 2g 次方，嗯，就是这个群取 2g 那么多个副本，但然后加上了这单个关系，所以问题在于那个态射的平坦性，至少在亏格为 1 时是这样，但我觉得一般情形下它必须是平坦的。不过再说一次，平坦性有点微妙。对，所以这里说的是，成为经典的这件事关乎
+
+**[01:32:35–01:33:02]** p18 · §5.2 · `rem:proof` · proof
+
+> This sort of equality, but in general, there's, like, you can say how badly can this fail for a general quasi-smooth thing, and I'm saying there's an inequality in one direction, a priori, and there's, there's kind of, it can't, like, the gap between these two things can't be too, too large. Like, in principle, this is something very computable, and so...
+
+这种等式，但一般地，有，就比如，你可以说对于一个一般的拟光滑的东西，这能坏到什么程度，而我说的是，先验地有一个方向的不等式，而且，而且有点像，它不可能，就这两者之间的差距不可能太、太大。就原则上，这是非常可计算的东西，所以……
+
+**[01:33:02–01:33:48]** p18 · §5.2 · `rem:proof` · proof
+
+> This tells you something about how badly it can fail for a given quasi-smooth variety. Let me just give a piece of notation, which is convenient for me. So I'm going to just write absolute value of H to mean the dimension of H for a group H. And why do I only write this for groups? There's no reason. It's just I think that probably Beilinson and Drinfeld did that in their book at some point, and I just...
+
+这告诉了你，对于一个给定的拟光滑簇，它能坏到什么程度。我给出一个记号，这对我很方便。我就写 |H| 来表示群 H 的维数。为什么我只对群这么写？没有理由。只是我觉得 Beilinson 和 Drinfeld 大概在他们的书里某处就是这么做的，而我只是……
+
+**[01:33:48–01:34:59]** p18 · §5.2 · `rem:proof` · proof
+
+> stored in my brain as convenient notation. So, okay, so in that case, what the virtual dimension is, is, let me just emphasize, it's 2G minus 2 times the dimension of the group. That's what the deformation theory tells you. Okay, so my job is kind of to estimate this Krull dimension of locus P and make sure it's not too big. So, so first, if H is reductive, then that implies, Well, I guess let me give some examples. So if H is semi-simple, then let me just emphasize again, Beilinson and Drinfeld say that the dimension of this noxus H in either sense is equal to the order of H, so to speak, the dimension of H times 2G minus 2. If H is equal to G_m,
+
+把它作为方便的记号存在我脑子里。所以，好，那么在那种情况下，虚拟维数是，我强调一下，是 2g−2 乘以群的维数。这是形变理论告诉你的。好，那么我的工作有点像去估计这个轨迹 P 的 Krull 维数，并确保它不太大。所以，所以首先，如果 H 是约化群，那么这意味着，嗯，我猜我举些例子吧。那么如果 H 是半单的，那么我再强调一次，Beilinson 和 Drinfeld 说这个 LocSys_H 的维数，在两种意义下都等于 H 的阶，这么说吧，就是 H 的维数乘以 2g−2。如果 H 等于 G_m，
+
+**[01:35:00–01:35:31]** p18 · §5.2 · `rem:proof` · proof
+
+> Then you can see the following. So this LocSys_{G_m} is going to map down to the moduli space of line bundles, which is smooth. It's essentially the Jacobian. Yeah, maybe I should have emphasised that being smooth is about the vanishing of this space. So in particular, this is telling you that if you're smooth, then your virtual dimension equals your full dimension, which of course is very standard.
+
+那么你可以看到下面这些。这个 LocSys_{G_m} 会映下来到线丛的模空间，那是光滑的。它本质上就是雅可比簇。对，也许我本该强调，光滑性是关于这个空间的消没。所以特别地，这告诉你，如果你是光滑的，那么你的虚拟维数等于你的完整维数，这当然非常标准。
+
+**[01:35:31–01:36:38]** p18 · §5.2 · `rem:proof` · proof
+
+> So this is smooth, so easy to estimate. And then the fiber over the trivial bundle is, so to say, the derived scheme R-gamma of omega-1. And so this is something which is isomorphic to H0 of omega-1 times the derived scheme, which is 0 times 0 over H1 of omega-1. and this is a copy of, let me just say, 0 times 0 over A1 and so this is telling me that LocSys^{dR}, it's essentially classical up to this one factor that it has, this 0 times 0 over A1 and so what's happening in this case is that I get that the virtual dimension is equal to the Krull dimension exactly minus 1 and if you combine these two
+
+所以这是光滑的，因此容易估计。然后平凡丛上的纤维，可以说是导出概形 RΓ(Ω^1)。所以这个东西同构于 H^0(Ω^1) 乘以那个导出概形，也就是 0 ×_{H^1(Ω^1)} 0。而这是一份，我就这么说吧，0 ×_{A^1} 0，所以这告诉我 LocSys^{dR} 本质上是经典的，只差它有的这一个因子，这个 0 ×_{A^1} 0，所以在这个情形里发生的是，我得到虚拟维数等于 Krull 维数正好减 1，而如果你把这两个结合起来
+
+**[01:36:41–01:38:37]** p18 · §5.2 · `rem:proof` · proof
+
+> Then I get that for H reductive, which I swear will be important, the virtual dimension is equal to the Krull dimension plus the dimension of the centre of H. And this virtual dimension is the thing which is always 2G minus 2 times H. Minus, you're saying. Yeah, so this... So let me just emphasize again that this is really a non-classical stack, but it's kind of only, it looks like a classical stack times this 0 times 0 over omega 1, which means its virtual dimension is too small, exactly. OK, so now what I'm going to do is take this locus P and map it down to locus M, where M is equal to P mod
+
+那么我得到，对于约化群 H——我发誓这会很重要——虚拟维数等于 Krull 维数加上 H 的中心维数。而这个虚拟维数永远是 2g−2 乘以 dim H。『减』，你是说。对，所以这个……所以我再强调一次，这真的是一个非经典的叠，但它有点只是，它看起来像一个经典叠乘以这个 Ω^1 上的 0 × 0，也就是说它的虚拟维数太小了，完全正确。好，那么现在我要做的是，把这个轨迹 P 映下来到轨迹 M，其中 M 等于 P 模
+
+**[01:38:37–01:40:05]** p18 · §5.2 · `rem:proof` · proof
+
+> NP, so NP is equal to the unipotent radical of P. And so, and this M is the Levi quotient, so that's why I was saying all this stuff about general reductive groups, is that this is some reductive group. Let me just think for one second what I want to say. Yeah. Okay, so now... I'll make a couple claims about this situation. So the first claim is that for every sigma in this locus M, the Krull dimension of the fibre at sigma is less than or equal to 2G minus 1, I think, times the dimension of this NP. Yeah.
+
+NP，那么 NP 等于 P 的幂幺根。所以，而这个 M 是 Levi 商，所以这就是为什么我之前说了那么多关于一般约化群的东西，因为这是一个约化群。让我想一秒钟我要说什么。对。好，那么现在……我会就这个情形作几条断言。那么第一条断言是，对这个轨迹 M 里的每个 σ，σ 处纤维的 Krull 维数小于或等于 2g−1，我觉得，乘以这个 NP 的维数。对。
+
+**[01:40:06–01:41:29]** p18 · §5.2 · `rem:proof` · proof
+
+> and so the reason for this is that this locus this fiber is equal to a twisted version of locus NP itself and then you if you look at the tangent so this Krull dimension of locus NP or its sigma twisted version is going to be less than or equal to the virtual dimension plus this dimension of H1 of the tangent complex and this is equal to the order of this group times 2G minus 2 plus some H2 de Rham, well the dimension of some H2 de Rham of a local system of rank equal to the dimension
+
+所以这样做的理由是，这个 locus、这条纤维等于 locus NP 本身的一个扭曲版本；然后你，如果你看切空间，那么这个 locus NP，或者说它的 sigma 扭曲版本的 Krull 维数，会小于等于虚拟维数加上切复形的 $H^1$ 的这个维数，而这等于这个群的阶乘以 $2g-2$，再加上某个 H2 de Rham，嗯，某个 H2 de Rham 的维数，那是一个秩等于这个维数的
+
+**[01:41:29–01:42:03]** p18 · §5.2 · `rem:proof` · proof
+
+> of NP. So in other words, I just have some honest local system, vector bundle with connection, of this rank, and I'm just computing its top cohomology on the curve. That's Poincare dual to the zeroth cohomology, and the dimension of zeroth cohomology is bounded by the rank of the local system. And so that's less than or equal to this, plus this.
+
+NP 的。换句话说，我不过就是有一个老老实实的局部系统，一个带联络的向量丛，秩就是这个秩，而我只是在算它在曲线上的最高次上同调。它 Poincaré 对偶于零次上同调，而零次上同调的维数被局部系统的秩界住。所以这就小于等于这个，加上这个。
+
+**[01:42:03–01:43:47]** p18 · §5.2 · `rem:proof` · proof
+
+> and so that gives the argument that gives this term and so now the next thing is that the so that was claim one claim two is that this locus P mapping down to locus M is actually generically smooth and here the proof is the following so So for sigma in this locus M, the obstruction to smoothness of the map at this point is again some H2-Durham, I mean by duality essentially H0-Durham, of the Lie algebra, this NP, twisted by sigma.
+
+于是这就给出了得到这一项的那个论证，那么现在下一件事是，那个……那是第一个断言。第二个断言是：这个 locus P 向下映到 locus M，实际上是通用光滑的，而这里的证明是这样的。那么，对于这个 locus M 里的 sigma，映射在这一点处光滑性的障碍，又是一些 H2 de Rham，我是说，本质上由对偶，是 H0 de Rham，是这个 Lie 代数的，是这个 NP 的，被 sigma 扭曲。
+
+**[01:43:47–01:44:52]** p18 · §5.2 · `rem:proof` · proof
+
+> A cocharacter, 2ρ∨ of G minus 2ρ∨ of M. So 2ρ∨ is the sum of the positive coroots for G. So taking all the coroots for G and then subtracting the ones that come from M. This is a map from G_m into the torus, but actually it factors through the connected component of the centre for M. and so this gives rise to an action of LocSys G_m which is connected on LocSys M and it's easy to see that you can modify sigma by some rank 1 local system in this precise sense of using this character to make the H2 vanish so what I'm saying is if you think about this in the case of
+
+一个余特征标，G 的 $2ρ∨$ 减去 M 的 $2ρ∨$。所以 $2ρ∨$ 是 G 的正余根之和。也就是取 G 的所有余根，然后再减去那些来自 M 的。这是从 $G_m$ 到环面的一个映射，但实际上它穿过 M 的中心的连通分支。于是这就给出了 LocSys G_m 在 LocSys M 上的一个作用，而 LocSys G_m 是连通的；而且很容易看出，你可以用某个秩 1 的局部系统去修改 sigma，就在用这个特征标来让 H2 消失的这个确切意义上。所以我说的是，如果你把这件事放在……的情形里想
+
+**[01:44:52–01:45:41]** p18 · §5.2 · `rem:proof` · proof
+
+> So what I need to ensure is that this local system has no subquotients that are trivial local systems. And this sort of tensoring by some character is going to change all of the, it acts sort of non-trivially on all of the possible subquotients. So it always, there's a filtration on this N sub P. So that on each of the subquotients, this looks like just tensoring by the given local system raised to some positive power. That's the important thing. So you can always force any of the local systems that came up here to be non-trivial after this flowing.
+
+所以我需要保证的是，这个局部系统没有任何子商是平凡局部系统。而这种用某个特征标做张量积的做法，会把所有的……它差不多是非平凡地作用在所有可能的子商上。所以它总是，这个 N 下标 P 上有一个滤过。于是在每个子商上，这看起来就只是用给定的局部系统取某个正幂来做张量积。这一点很重要。所以在这一〔?〕之后，你总能让这里出现的任何一个局部系统变成非平凡的。
+
+**[01:45:41–01:46:59]** p18 · §5.2 · `rem:proof` · proof
+
+> like let me say this more simply in the case of what's happening in the case of the Borel so this has some filtration on it indexed by the positive roots and what I want to say is that you can just you can you can modify this in a way that the alpha root space changes by tensoring by this local system raised to the height of alpha and of course you can force any given subquotients to become non-trivial by doing that operation okay so now What does this give us? So this gives us that the... Let's put these two things together. So what I claim is that this tells us that the virtual dimension of this locus P is going to be... Sorry, the Krull dimension of this locus P is going to be less than or equal to the Krull dimension of this...
+
+比如说，让我把这件事说得更简单一点，就 Borel 的情形、就看实际发生的情形来说，这个东西上面带着一个由正根标号的滤过，而我想说的是，你可以就，你可以，你可以用一种方式来修改它，使得 α 根空间变成用这个局部系统取 α 的高度次幂来做张量，当然，用那个操作你就能迫使任意给定的子商变成非平凡的。好，那么现在这给了我们什么？所以这给了我们……把这两件事放在一起。我断言的是，这告诉我们这个 locus P 的虚拟维数是……抱歉，是这个 locus P 的 Krull 维数，会小于等于这个……的 Krull 维数
+
+**[01:46:59–01:47:45]** p18 · §5.2 · `rem:proof` · proof
+
+> locus M, plus, okay, plus what? The contribution coming from these fibres, but actually I only have to worry about these fibres at the points where this map was not smooth. Plus the Krull dimension of these fibres minus one. And so now,
+
+locus M，加上，好，加上什么？来自这些纤维的贡献，但实际上我只用担心那些映射不光滑的点处的这些纤维。加上这些纤维的 Krull 维数减一。那么现在，
+
+**[01:48:04–01:49:10]** p18 · §5.2 · `rem:proof` · proof
+
+> Okay, let me, I'm slightly, I'm saying it a little bit, okay, let me, okay, I'm going to keep it here, but the inequality is coming from the following place, which, like, exactly, I should organize my way of saying this a little bit better. okay so it's coming from the following place of course the Krull dimension of this locus P is less than or equal to the Krull dimension of locus M plus the dimension of the fibers everywhere yeah that's that's what yeah that's what dimension theory and algebraic geometry gives you okay so now what are these what are the dimensions of the fibers possibly look like so okay there's this like locus where the morphism is smooth
+
+好，让我，我有点，我说得有点，好，让我，好，我就把它留在这儿，但这个不等式是从下面这个地方来的，这个，就，确切地说，我该把我说这件事的方式稍微理一理。好，所以它是从下面这个地方来的：当然，这个 locus P 的 Krull 维数小于等于 locus M 的 Krull 维数加上各处的纤维的维数，对，这就是，对，这就是维数理论和代数几何给你的东西。好，那么现在这些，这些纤维的维数可能长什么样？那么，好，有这么个 locus，映射在上面是光滑的
+
+**[01:49:10–01:50:31]** p18 · §5.2 · `rem:proof` · proof
+
+> And in this case, I know what the dimension of the fibers is. The dimension of the fibers is at most 2G minus 2 times the order of this NP. Sorry, I said 2G minus 2 out loud, and I pointed to 2G minus 1. It's better. Over this open, where it's smooth, Krull dimension of the fibers is less than or equal to 2G minus 2. times the order of this NP, which is less than or equal to 2G minus 1 NP minus 1. And then I have this maybe codimension 1 bad locus. And here I use the estimate 2G minus 1 times the order of this group. But because I'm over a codimension 1 locus, that's telling me that
+
+而在这种情况下，我知道纤维的维数是什么。纤维的维数至多是 $2g-2$ 乘以这个 NP 的阶。抱歉，我嘴上说的是 $2g-2$，手指的却是 $2g-1$。这个更好。在这个开集上、在它光滑的地方，纤维的 Krull 维数小于等于 $2g-2$ 乘以这个 NP 的阶，而这小于等于 $2g-1$ 乘 NP 再减 1。然后我还有这个也许是余维 1 的坏 locus。而这里我用估计 $2g-1$ 乘以这个群的阶。但因为我是在一个余维 1 的 locus 上，这就告诉我
+
+**[01:50:31–01:51:02]** p18 · §5.2 · `rem:proof` · proof
+
+> The dimension here is less than or equal to the estimate I set here. By the way, this LSM has potentially several components? Yeah. But when I was doing this, it does have potentially several components, but when I... It works in every component. It works because, yeah, what I was saying is, so this space is connected. I think I said that out loud. So it really does keep me within a given component when I do this construction.
+
+这里的维数小于等于我在这里给出的估计。顺便问一下，这个 LSM 可能有几个连通分支？对。但我在做这件事的时候，它确实可能有几个分支，但当我……它在每个分支里都成立。它成立是因为，对，我说的是，这个空间是连通的。我想我把这句话说出口了。所以在我做这个构造的时候，它确实把我留在给定的一个分支里。
+
+**[01:51:17–01:52:26]** p18 · §5.2 · `rem:proof` · proof
+
+> Sorry, you're claiming rather the equality with the cool dimension of fibers replaced by 2G minus one times? Okay, so yeah, so let me just turn this into like algebra for a second. And then say, yeah, so this is my claim. And the point is sort of like what, well, it's almost, I would say, into algebra. The point is that what claim 1 alone gives you is an estimate without this minus 1, but this claim 2 got me down to minus 1. Because of the co-dimension? Yeah, I mean, because the map's generically smooth, so I can do an estimate away from co-dimension 1 that's a little bit better, and then I only really need to apply that claim 1 in its coarsest form over that co-dimension 1 locus. Okay, so now this is...
+
+抱歉，你是说，这个等式里纤维的余维数被换成了 2G 减 1 倍？好，那么，对，让我先把这个变成代数一点。然后说，对，这就是我的断言。关键在于，怎么说呢，它几乎——我会说——就是变成代数。关键在于，单是断言 1 给你的，是一个没有这个减 1 的估计，但断言 2 让我降到了减 1。因为余维数？对，我是说，因为这个映射是一般光滑的，所以我可以在离开余维 1 的地方做一个稍微好一点的估计，然后我其实只需要在那个余维 1 的轨迹上，以它最粗的形式应用断言 1。好，那么现在这是……
+
+**[01:52:26–01:54:05]** p18 · §5.2 · `rem:proof` · proof
+
+> We said 2G minus 2 times the dimension of this group M plus the term, which is the dimension of the centre of M plus this term. And let's simplify it, well, better. Without loss of generality, P is a maximal parabolic, which implies that the dimension of the center of M is equal to 1. Well, it's equivalent. It's over here. OK, so now what I want to show is that this expression over here is less than or equal to the dimension of locus G minus 2, which is 2G minus 2 times the order of the group G, or dimension of the group G, which is
+
+我们说过 2G 减 2 乘以这个群 $M$ 的维数，再加上那一项，也就是 $M$ 的中心的维数，再加上这一项。让我们把它化简，嗯，更好一点。不失一般性，$P$ 是极大抛物子群，这就蕴含 $M$ 的中心的维数等于 1。嗯，这是等价的。它在这边。好，那么现在我想说明的是，这边这个表达式小于或等于 locus $G$ 的维数减 2，也就是 2G 减 2 乘以群 $G$ 的阶——或者说群 $G$ 的维数，也就是
+
+**[01:54:05–01:55:34]** p18 · §5.2 · `rem:proof` · proof
+
+> 2g-2 times the dimension of m, plus 2g-2 times two copies of the dimension of this np, what, minus 2. Okay, so the inequality we want, what was that? Okay, great. So now it's algebra, which, god, it's so much, harder to do at the board than in real life give me one second um when i move the terms around so what i'm looking for is um it's both like harder to do and yeah i'm i want this to be less than or equal to wait i'm off by sorry this was um 2g minus one okay so this was a one this is a minus one so these two terms cancel
+
+2g-2 乘以 $m$ 的维数，加上 2g-2 乘以这个 np 维数的两份，什么，减 2。好，那么我们想要的那个不等式，那是什么来着？好，很好。那么现在这就是代数了，天哪，在黑板上做比在现实里难太多了，给我一秒钟，嗯，当我把这些项移来移去的时候，所以我要找的是，嗯，它既像是更难做，而且，对，我，我想让这个小于或等于，等等，我差了一点，抱歉，这是，嗯，2g 减 1，好，所以这是一个 1，这是一个减 1，所以这两项就抵消了
+
+**[01:55:34–01:56:33]** p18 · §5.2 · `rem:proof` · proof
+
+> Now I'm going to cancel this term from the corresponding term over here, and then I have, so I'm going to take this 2 from over here on the right-hand side, and this is going to be less than or equal to, there's a 4G minus 4 coming from this term, minus 2G minus 1 times the dimension of this NP, and so this is 2G minus 3. times the order of this group Np. And so this group is always, as I mentioned, greater than or equal to 1. And 2g minus 3 is greater than or equal to 2, well, if and only if the genus is not 2. Well, for genus greater than or equal to 2. But if the order of this Np is equal to 1,
+
+现在我要把这一项从这边对应的项里消掉，然后我就得到，所以我要把这个 2 从右边这里拿过来，然后这个会小于或等于，从这一项来一个 4G 减 4，减去 2G 减 1 乘以这个 NP 的维数，所以这就是 2G 减 3，乘以这个群 Np 的阶。而这个群总是，就像我提到的，大于或等于 1。而 2g 减 3 大于或等于 2，嗯，当且仅当亏格不是 2。嗯，对于亏格大于或等于 2。但如果这个 Np 的阶等于 1，
+
+**[01:56:33–01:57:06]** p18 · §5.2 · `rem:proof` · proof
+
+> that can only happen if she has an SL2 vector. Yeah, basically, this is a maximal parabolic. It corresponds to some node in the Dynkin diagram. So that gives you sort of one vector inside of this NP. But if you take any neighbouring vector inside of the Dynkin diagram, then the sum will give you another vector inside of this NP, which is distinct. So as soon as you have a neighbouring vector in the Dynkin diagram, then you see that this has to be at least two. OK, so that gave the estimate on the dimension.
+
+那只可能发生在它有一个 SL2 向量的情形。对，基本上，这是一个极大抛物子群。它对应 Dynkin 图里的某个节点。这样你就得到了这个 NP 里面的一个向量。但如果你在 Dynkin 图里取任何相邻的向量，那么相加就会给你这个 NP 里的另一个向量，而且是不一样的。所以一旦你在 Dynkin 图里有一个相邻的向量，你就会看出这个至少得是 2。好，那就给出了关于维数的估计。
+
+**[01:57:06–01:58:09]** p18 · §5.2 · `rem:proof` · proof
+
+> And let me just make a remark about C from before, the simply connectedness. So there the input is the following. So there's this notion of stable bundles inside of Bun_G. And this has codimension 2 outside the case of interest, outside the SL2 genus equals 2 case. and you prove that estimate using exactly the same sorts of arguments that I said before so you just kind of you think what a stable bundle is it's like you don't admit reductions to parabolics of a certain type you just compute the dimensions of all those moduli spaces do a pretty similar so it's a much simpler manipulation because you don't have to worry about this derived algebraic geometry stuff you can just compute the dimensions of the moduli space and directly and
+
+让我就之前说的 C，也就是单连通性，作个评论。那里的输入是这样的。在 Bun_G 里面有稳定丛这个概念。而它在我们关心的情形之外，也就是 SL2、亏格等于 2 的情形之外，余维数是 2。而你证明那个估计用的正是我之前说的那类论证，所以你就想，稳定丛是什么，就是你不允许约化到某类抛物子群，你只需计算所有这些模空间的维数，做一个很类似的……所以这是简单得多的操作，因为你不用担心这些导出代数几何的东西，你可以直接计算模空间的维数，直接地，然后
+
+**[01:58:09–01:59:07]** p18 · §5.2 · `rem:proof` · proof
+
+> and you get you get this you get a similar manipulation that tells you that this has co-dimension at least two outside of that one case and then the point is that locus G times so if you take all the G bundles all the G local systems whose underlying bundle is stable first of all this is contained inside of locus irreducible it's going to map down to Bun_G stable and this is a vibration with ANs as fibers. So the point is any stable bundle really does admit a connection. So locus mapping to Bun_G, the fibers are affine spaces, but they're potentially a little bit, they might be empty. So they're always sort of torsers for one forms, but they're like pseudo torsers. They might be empty sets. So this map,
+
+然后你得到，你得到这个，你得到一个类似的运算，它告诉你这个在那一个情形之外余维至少是 2，然后关键在于 locus $G$ 乘上——所以如果你取所有 $G$-丛，所有底丛稳定的 $G$-局部系统，首先，这个包含在不可约轨迹里面，它会往下映到 Bun_G 的稳定部分，而这是一个以 $A^n$ 为纤维的纤维化。所以关键在于，任何稳定丛确实都容许一个联络。所以映到 Bun_G 的 locus，纤维是仿射空间，但它们可能有点……它们可能是空的。所以它们总是某种 1-形式的 torsor，但像是伪 torsor。它们可能是空集。所以这个映射，
+
+**[01:59:07–01:59:35]** p18 · §5.2 · `rem:proof` · proof
+
+> gives an isomorphism on the fundamental groups. The embedding of Bun_G stable into Bun_G gives an isomorphism on fundamental groups because of this co-dimension 2 thing, and it's known that Bun_G is simply connected for G simply connected. And so that tells you that LocSys irreducible is now some smooth Dillon-Mumford stack. It has this open, which is dense and simply connected, and therefore it is itself simply connected. It is some standard.
+
+在基本群上给出同构。Bun_G 的稳定部分嵌入 Bun_G 在基本群上给出同构，因为余维 2 这件事，而且已知当 $G$ 单连通时 Bun_G 是单连通的。所以就告诉你 LocSys 的不可约部分现在是一个光滑的 Deligne–Mumford 叠。它有这个开集，是稠密的并且单连通，因此它本身也是单连通的。这是某种标准的
+
+**[01:59:35–02:00:00]** p18 · §5.2 · `rem:proof` · proof
+
+> algebraic geometry. The fundamental group of a dense open for a smooth variety, a normal variety, it always surjects onto the fundamental group of the variety itself. So that's sufficient for C. So again, it's just to say it's a similar sort of manipulation. So anyway, that's the argument. So yeah, thanks for... It's still in Mumford, so it's like... The irreducible local systems and the...
+
+代数几何。对于光滑簇——正规簇——的稠密开集，它的基本群总是满射到簇本身的基本群上。所以这对 C 就足够了。所以再说一次，这只是说它是类似的一类运算。所以总之，这就是论证。那么，对，谢谢……它还在 Mumford 里，所以就像……不可约局部系统以及……
+
+**[02:00:00–02:00:23]** p18 · §5.2 · 题外
+
+> yeah in this case there's finite automorphism groups yeah so yeah um yeah nothing to to worry about there um okay yeah thanks for indulging me in the in that so yeah okay see you guys next time we'll start talking about uh arithmetic the arithmetic story um and applications to automorphic functions next time so all right thanks
+
+对，在这个情形下自同构群是有限的，对，所以，对，嗯，对，那里没什么可担心的，嗯，好，对，谢谢你们容忍我讲那个，所以，对，好，下次见，我们下次开始讲，呃，算术，算术那部分，嗯，以及下次讲对自守函数的应用。好，谢谢。
