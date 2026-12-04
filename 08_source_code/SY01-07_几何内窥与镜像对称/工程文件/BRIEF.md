@@ -13,7 +13,9 @@
 | 编译 | `xelatex main.tex` 连续两遍（ctex + fontset=windows；2026-12-03 修字体） |
 
 > 2026-12-03：原 `fontset=fandol` 未嵌入 CJK，PDF 中文全空白；已改 `fontset=windows`，重编译 97 页，0 error，SimSun/SimHei/FangSong 已嵌入。
-| 成品 | `工程文件/deliverable/Frenkel-Witten_几何内窥与镜像对称_中文译注本.pdf` |
+>
+> 2026-12-05：加入 7 条可见「译者补注」，重编译 **99 页**；0 error / 0 Missing character / 0 Overfull。
+| 成品 | `工程文件/deliverable/Frenkel-Witten_几何内窥与镜像对称_0710.5939_审校版.pdf` |
 | 工程编号 | SY01-07（镜像对称组） |
 
 ## 2. 结构与页码（PDF 页，据原书目录与页锚点实测）
@@ -58,8 +60,9 @@
 ## 5. 工程状态
 
 - [x] 立项、取底本、确认 130 页与页锚点
-- [x] 译本初稿与成品 PDF（97 页，225 个编号公式）
+- [x] 译本初稿与成品 PDF（99 页，225 个编号公式）
 - [x] 四类批注 182 条（Tutor Note 135、原文疑误 29、存疑 12、背景补充 6）
+- [x] 可见「译者补注」7 条（`源码/sections/translator-notes.tex`，2026-12-05）
 - [x] 2026-11-23 建立页对齐审校底稿（`work/audit/`，13 块）
 - [x] BRIEF / STYLE_GUIDE / glossary.tsv
 - [x] 整书对照审校（13 块全覆盖）与修订落地（18 处：P1 9、P2 9）
