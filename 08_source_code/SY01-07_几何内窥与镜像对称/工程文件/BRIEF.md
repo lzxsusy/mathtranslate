@@ -10,7 +10,9 @@
 | 底本 | 原书 PDF，130 页；正文 p.3–127，参考文献 p.127–130；PDF 页 = 印刷页 |
 | 语言 | 英 → 中（简体） |
 | 体例 | 中文译注本：逐句对译 + 公式逐式核对 + 源码内四类批注（Tutor Note / 原文疑误 / 存疑 / 背景补充） |
-| 编译 | `xelatex main.tex` 连续两遍（ctex + fandol） |
+| 编译 | `xelatex main.tex` 连续两遍（ctex + fontset=windows；2026-12-03 修字体） |
+
+> 2026-12-03：原 `fontset=fandol` 未嵌入 CJK，PDF 中文全空白；已改 `fontset=windows`，重编译 97 页，0 error，SimSun/SimHei/FangSong 已嵌入。
 | 成品 | `工程文件/deliverable/Frenkel-Witten_几何内窥与镜像对称_中文译注本.pdf` |
 | 工程编号 | SY01-07（镜像对称组） |
 
