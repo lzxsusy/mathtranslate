@@ -23,7 +23,7 @@
 三个平台的 Description 统一写：
 
 ```
-数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->191<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->2,556<!--/stats--> 资料卡 / Lean 4 对齐
+数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->208<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->2,756<!--/stats--> 资料卡 / Lean 4 对齐
 ```
 
 GitHub Topics 粘贴（逗号分隔，最多 20 个）：

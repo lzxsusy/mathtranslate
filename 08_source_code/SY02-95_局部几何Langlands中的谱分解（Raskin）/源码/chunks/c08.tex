@@ -1,0 +1,687 @@
+\section{无穷小分析：经幂零性的张量积计算}\label{s:z-tens}
+
+%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%
+
+\subsection{}
+
+本节继续 §\ref{s:z-red} 开始的工作，并沿用 \emph{loc. cit} 的记号。
+
+这样，我们已把定理 \ref{t:mod-g(o)-hat} 与 \ref{t:z} 归约为某些 DG 范畴的张量积的计算，即归约为命题 \ref{p:zr-main}。本节的目标就是证明这个命题。
+
+\subsection{方法概述}
+
+回忆命题 \ref{p:zr-main} 的陈述：对 $\mathsf{C} \in \ShvCat_{/\sZ_r/\widehat{G(O)}}$，我们要证明水平箭头：
+
+\[
+\xymatrix@C-8pt@R-4pt{
+\Gamma(\sZ_r/\widehat{G(O)},\mathsf{C}) 
+\underset{\QCoh(\sZ_r/\widehat{G(O)})}{\otimes}
+\QCoh(\sY_r/G(O)) \ar[rr] \ar@<-.4ex>[dr]_(.65){\pi_{\mathsf{C},?}} & &
+\Gamma(\sY_r/G(O),\pi^{*,\ShvCat}(\mathsf{C})) \ar@<-.4ex>[dl]_{\pi_{\mathsf{C},?}} \\
+& \Gamma(\sZ_r/G(O),\mathsf{C}) 
+\ar@<-.4ex>[ul]_(.35){\pi_{\mathsf{C}}^*} \ar@<-.4ex>[ur]_{\pi_{\mathsf{C}}^*}
+}
+\]
+
+\noindent 是等价。
+
+关于图中的箭头，需要作几点说明。左边标为 $\pi_{\mathsf{C}}^*$ 的函子由拟凝聚层的通常拉回诱导，而右边同样标记的函子是范畴层的截面拉回。标为 $\pi_{\mathsf{C},?}$ 的函子是左伴随，其存在理由与 §\ref{ss:?-pushforward} 相同，即 $\pi$ 是 ind-（固有且最终余连通的）。最后，容易看出水平箭头与两对函子中的任一对相容，并且诱导出的余单子态射——两者都被滥用记号地写作 $\pi_{\mathsf{C},?}\pi_{\mathsf{C}}^*$——是等价（这多少为这种滥用提供了理由）。
+
+于是我们的目标将是证明每个标为 $\pi_{\mathsf{C},?}$ 的函子都是余单子的，这便会给出命题 \ref{p:zr-main} 的断言。
+
+\begin{rem}
+
+读者应当牢记，这个结果不可能是例如由定理 \ref{t:tame} 通过形式手段推出的东西。例如，我们必须在 $\sZ_r/G(O)$（相应的断言对它不成立）与 $\sZ_r/\widehat{G(O)}$ 之间以某种方式作出区分；而两者之间任何有意义的几何区分都不可避免地要用到 §\ref{s:locsys} 的全部结果。
+
+\end{rem}
+
+\subsection{方法是什么，困难何在？}
+
+我们应当尝试模仿 §\ref{s:tame} 的技巧。于是我们把同余子群缩小到 $\cK_{r+s}$，在适当的首项空间上逐纤维地工作\footnote{确切地说，我们实际上需要在 $(t^{-r}\fg[[t]]dt/t^s\fg[[t]]dt)_{dR}$ 上取纤维：只有首项空间的 de Rham 版本才接收来自 $\sZ_r/\widehat{\cK}_{r+s}$ 的映射。}，然后利用 Cousin 滤过从纤维过渡到纤维化的全空间。
+
+前两步没有问题。缩小同余子群不成问题（见下文命题 \ref{p:zr-main} 的证明）。我们将在 §\ref{s:z-geom} 中分析逐纤维的几何，但其要旨是：逐纤维地看，一切都与 $\bG_m$ 情形下的几何一样好（所以一切都是有限型的，等等），因而可以用标准方法处理。特别地，我们可以看出余单子性断言有逐纤维的版本。
+
+困难出现在最后一步。我们希望利用 Cousin 消解，从逐纤维的余单子性推出余单子性。按 Barr–Beck，余单子性关乎与某些全化的交换，而 Cousin 消解涉及沿纤维的无限直和。问题在于，事先并不清楚这里如何交换相关的极限与余极限。
+
+\subsection{本节的结构}
+
+因此，本节的主要目标是为相关全化与直和的交换提供依据。如果没有超出朴素 Barr–Beck 形式化的新想法，这个问题完全无从下手；幸运的是，这样的想法已在 \cite{akhil-thesis} 中给出。
+
+具体地说，在 §\ref{ss:nilpcomonads-start}–\ref{ss:nilp-comonad-finish} 中，我们将仿照 \emph{loc. cit}. 发展一套\emph{有效单子}的形式化\zhnote{[译者按：「有效单子」（effective monad）是 Akhil Mathew 在其本科毕业论文中引入的概念，指全化塔的余核以可定量控制的速率幂零，从而给出比 Barr–Beck 条件更强的余单子性判据。]}，它给出（余单子的）Barr–Beck 条件的一个强版本，并且具有定量性质。在本节余下的部分，我们将说明如何把这些想法应用于命题 \ref{p:zr-main}。
+
+我们如此安排本节的结构：把所有几何上的逐纤维分析都推迟到 §\ref{s:z-geom}，以凸显有效性的作用。因此，我们陈述两个结果（其证明推迟），并由它们推出命题 \ref{p:zr-main}。
+
+这两个陈述中第一个、也是更有趣的一个是命题 \ref{p:ourmonad-eff}，它说某些单子是有效的。在本节末尾的 §\ref{ss:ourmonad-redn} 中，我们将说明如何把这个命题归约到引理 \ref{l:pi-n-bdded}，后者说这些单子上同调有界。后一结果与命题 \ref{p:tame-amplitude} 高度相似；事实上，在 §\ref{s:z-geom} 中我们将看到，它可以经受类似的逐纤维分析。
+
+第二个陈述命题 \ref{p:zr-eta-1aff} 则较为温和：它断言 $\sZ_r/\widehat{\cK}_{r+s}$ 在首项空间上的几何纤维是 1-仿射的。
+
+在 §\ref{ss:eff-application} 中，我们将证明这两个命题蕴涵命题 \ref{p:zr-main}。
+
+\subsection{幂零性与（余）单子}\label{ss:nilpcomonads-start}
+
+如上所述，我们现在将给出伴随的一些条件，它们强于余单子的 Barr–Beck 条件：其想法是定量地仔细分析全化塔（作为 pro-对象\zhnote{[译者按：本文保留前缀 ``pro-'' 不译；$\Pro(\sC)$ 是 $\sC$ 的 pro-范畴，其对象可看作 $\sC$ 中逆向系统的形式极限。]}）的衰减。
+
+这些材料深受 Akhil Mathew 的本科毕业论文 \cite{akhil-thesis} 以及 \cite{akhil-equivariantdescent} 的影响，不过这些想法至少可以追溯到 Bousfield \cite{bousfield}。
+
+\begin{rem}
+
+我们建议读者以某种非线性的方式接近接下来的材料。
+
+掌握下文的基本定义与推论，对阅读本节其余部分是必不可少的：这正是我们以它开篇的原因。\footnote{幸运的是，\cite{akhil-thesis} 中的想法相当自然，希望这不会太难。}不过，我们建议跳过任何显得技术性或无趣的论证，日后再回过头来看（我们已尽量指出这些地方可能在哪里）。
+
+注意，引理 \ref{l:effmonad-tstr} 起关键作用（它是我们例子的来源），但有些抽象（而且大概颇为晦涩）。初读时对这件事有一种较为随意的感觉是合适的（参看注 \ref{r:effmonad-heur}），例如，到读者不会对我们在下文研究 $t$-结构感到惊讶的程度即可。
+
+更精细的要点，读者可以在漫步于本节余下部分时按自己的喜好补上。
+
+\end{rem}
+
+\subsection{}
+
+在可预见的未来（即直到 §\ref{ss:nilp-comonad-finish}），固定一个余完备的\footnote{这一点在下文中基本无关紧要，但一次记录下来很方便，这样我们就不必一直留意它。} DG 范畴 $\sC$。
+
+设 $\ldots \to \sF^2 \to \sF^1 \to \sF^0$ 是 $\sC$ 中以 $\bZ^{\geq 0}$ 为指标集的逆向系统。
+
+\begin{defin}
+
+若对某个 $n \in \bZ^{\geq 0}$，对每个 $i$，态射 $\sF^{i+n} \to \sF^i$ 都是零伦的，则称系统 $(\sF^i)_{i \geq 0}$ 是\emph{$n$-幂零的}。\footnote{零伦同伦\emph{不是}数据的一部分；也就是说，$n$-幂零性是一种性质，而非一种结构。}若它对某个 $n$ 是 $n$-幂零的，则称它是\emph{幂零的}。
+
+\end{defin}
+
+\begin{lem}
+
+若 $(\sF^i)$ 幂零，则它在 $\Pro(\sC)$ 中对应的对象为零。
+
+\end{lem}
+
+\begin{proof}
+
+设 $(\sF^i)$ 是 $n$-幂零的。$\Pro(\sC)$ 中的对象为零，当且仅当到任一对象 $\sG \in \sC \subset \Pro(\sC)$ 的每个映射都零伦。从我们图在 $\Pro(\sC)$ 中的极限到 $\sG$ 的映射经过某个 $\sF^i$ 分解，但这样一来，从该极限出发的映射零伦，因为它经过 $\sF^{i+n}$ 分解。
+
+\end{proof}
+
+\begin{cor}
+
+对任意 DG 函子 $F:\sC \to \sD$，有 $\lim_{i \geq 0} F(\sF^i) = 0$。
+
+\end{cor}
+
+\subsection{}
+
+我们还要记下幂零性的下述基本稳定性，参看 \cite{akhil-thicksubcats} 命题 3.5。
+
+\begin{lem}\label{l:nilp-cones}
+
+如上所述的幂零图在有限余极限下封闭。也就是说，若 $i \mapsto \sF^i$ 与 $i \mapsto \sG^i$ 是以 $\bZ^{\geq 0}$ 为指标的幂零图，并带有相容的映射 $\sF^i\to \sG^i$，则图 $i \mapsto \Coker(\sF^i \to \sG^i)$ 也幂零。
+
+\end{lem}
+
+然而要注意，$n$-幂零对象（$n$ 固定时）\emph{不}对锥封闭。
+
+\subsection{}
+
+下述引理在下文中将起关键作用，这也是我们在上面追踪幂零速率的原因。不过，读者现在完全可以跳过它，稍后再回来看。
+
+\begin{lem}\label{l:nilp-sums}
+
+设给定以某个集合 $J$ 中的 $j$ 为指标的 $\bZ^{\geq 0}$-逆向系统 $\sF_j^i$，并设其中每个系统都是 $n$-幂零的。则 $(\oplus_j \sF_j^i)$ 也是 $n$-幂零的。
+
+\end{lem}
+
+\begin{proof}
+
+固定 $i$。为每个映射 $\sF_j^{i+n} \to \sF_j$ 选取零伦同伦。这也诱导出所得映射 $\oplus_j \sF_j^{i+n} \to \oplus_j \sF_j^i$ 的零伦同伦，从而给出断言。
+
+\end{proof}
+
+\begin{rem}
+
+本引理对单纯的幂零性不成立（即，如果我们不关于 $j$ 一致地选取幂零次数）。
+
+\end{rem}
+
+\subsection{}
+
+设 $T:\sC \to \sC$ 是一个单子。回忆一下，对每个 $\sF \in \sC$，bar 构造给出一个增广余单纯对象：
+
+\[
+\sF \to T(\sF) \rightrightarrows T^2(\sF) \ldots
+\]
+
+在方便时，我们将这个余单纯对象记为 $T^{\dot+1}(\sF)$。对每个整数 $i \geq 0$，令 $\Tot^i T^{\dot+1}(\sF)$ 表示该图在 $\bDelta_{\leq i} \subset \bDelta$ 上的极限（即由大小 $\leq i$ 的单形构成的子范畴）。
+
+\begin{defin}
+
+若对每个 $\sF \in \sC$，pro-系统：
+
+\[
+i \mapsto \Coker(\sF \to \Tot^i T^{\dot +1}(\sF))
+\] 
+
+\noindent 关于 $\sF$ 函子性地为 $n$-幂零，则称 $T$ 是\emph{$n$-有效的}。
+
+更确切地说，若系统：
+
+\[
+i\mapsto \id_{\sC} \to \Coker(\id_{\sC} \to \Tot^i T^{\dot+1}(-)) \in \End(\sC)
+\]
+
+\noindent 是 $n$-幂零的，则 $T$ 是 $n$-有效的。
+
+若 $T$ 对某个 $n$ 是 $n$-有效的，则称它是\emph{有效的}。
+
+\end{defin}
+
+\begin{rem}
+
+若 $T$ 由伴随 $F:\sC \rightleftarrows \sD : G$ 定义（故 $T = GF$）且有效，则函子 $F$ 是余单子的。事实上，对任意 $\sF \in \sC$，映射：
+
+\[
+\sF \to \Tot (GF)^{\dot+1}(\sF) = \underset{i}{\lim} \Tot^i (GF)^{\dot +1}(\sF)
+\]
+
+\noindent 此时是同构，而该极限的构造被任意 DG 函子保持（因为每个 $\Tot^i$ 都是有限极限，进而 $\Pro(\sC)$ 中的同构蕴涵对 $i$ 的极限的保持），特别地被 $F$ 保持。
+
+\end{rem}
+
+\begin{example}
+
+\cite{akhil-thesis} 提供了许多 $n$-有效单子的例子，并且成效显著。我们将在下文中再给出一些例子。
+
+\end{example}
+
+\subsection{}
+
+单子的有效性对计算张量积有如下良好推论。
+
+设 $\sA \in \Alg(\DGCat_{cont})$ 作用在 $\sC$ 上。设 $\sM \in \DGCat_{cont}$ 是 $\sA$ 的右模范畴。设给定 $\sA$-线性连续函子 $F:\sC \rightleftarrows \sD : G$。
+
+\begin{prop}\label{p:tens-eff}
+
+若 $T \coloneqq GF$ 有效，则 $\sC \otimes_{\sA} \sM \to \sD \otimes_{\sA} \sM$ 是余单子的。更确切地说，若 $T$ 是 $n$-有效的，则张量积上诱导的单子也是 $n$-有效的。
+
+\end{prop}
+
+\begin{proof}
+
+设 $T^{\prime}$ 是 $\sC \otimes_{\sA} \sM$ 上诱导的单子，对应于伴随 $(F\otimes_{\sA} \id_{\sM}, G\otimes_{\sA} \id_{\sM})$。
+
+我们有分解：
+
+\[
+\sC \times \sM \rar{T\times \id_{\sM}} \sC \times \sM \to \sC \otimes_{\sA} \sM
+\]
+
+\noindent 复合上带有显然的 $\sA$-双线性结构，诱导出函子 $T^{\prime}: \sC \otimes_{\sA} \sM  \to \sC \otimes_{\sA} \sM$。此外，对 $\Coker(\id_{\sC} \to T^i)\times \id_{\sM}$ 与 $\Coker(\id_{\sC \otimes_{\sA} \sM} \to (T^{\prime})^i)$ 也有同样结论。过渡到部分全化并利用 $T$ 上的 $n$-有效结构（即选取相关的零伦同伦），便诱导出 $T^{\prime}$ 上所需的 $n$-有效结构。
+
+\end{proof}
+
+\subsection{余单子性的逐点判据}\label{ss:nilp-comonad-finish}
+
+设 $S$ 是给定的有限型 $k$-概形，并回忆 $D(S) \coloneqq \QCoh(S_{dR}) \in \DGCat_{cont}$ 表示其 $D$-模范畴。\footnote{下一个结果也有拟凝聚的变体，但我们将以当前形式应用它。}
+
+我们记下引理 \ref{l:nilp-sums} 的下述推论；读者现在完全可以跳过它，等下文用到时再回来看。
+
+\begin{prop}\label{p:ptwise-eff/equiv}
+
+设给定图：
+
+\[
+\xymatrix{
+\sC_1 \ar[rr]^{\Psi} \ar[dr]^{F_1} && \sC_2 \ar[dl]_{F_2} \\
+& \sD
+}
+\]
+
+\noindent 其中图在 $D(S)\mod \coloneqq D(S)\mod(\DGCat_{cont})$ 中，使得：
+
+\begin{itemize}
+
+\item 对每个几何点 $\eta \in S_{dR}$，纤维上诱导的函子：
+
+\[
+\Psi_{\eta}: \sC_{1,\eta} \to \sC_{2,\eta}
+\]
+
+\noindent 是等价。
+
+\item  $F_1$ 与 $F_2$ 有 $D(S)$-线性（连续）的右伴随 $G_1$ 与 $G_2$。
+
+\item $\Psi$ 诱导出
+
+\[
+F_1 G_1 \to F_2 G_2
+\]
+
+\noindent 的等价，这是 $\sD$ 上 $D(S)$-线性余单子之间的等价。
+
+\item 单子 $G_1F_1$ 是有效的。
+
+\end{itemize}
+
+则 $\Psi$ 是等价。
+
+\end{prop} 
+
+我们将用到下述引理。
+
+\begin{lem}\label{l:ptwise-eff}
+
+设 $T:\sC \to \sC$ 是 $D(S)$-线性单子。
+
+设对每个几何点 $\eta \in S_{dR}$，单子 $T_{\eta}: \sC_{\eta} \to \sC_{\eta}$ 是 $n$-有效单子，其中 $n$ 可取得与 $\eta$ 无关。
+
+则 $T$ 有效。
+
+\end{lem}
+
+注意，引理 \ref{l:ptwise-eff} 的逆由命题 \ref{p:tens-eff} 成立。
+
+\begin{proof}[引理 \ref{l:ptwise-eff} 的证明]
+
+我们将利用 Cousin 消解，从引理 \ref{l:nilp-sums} 推出这一点。
+
+回忆一下，对任意 $\sF \in \sC$，Cousin 消解给出 $\sF$ 的一个函子性有限滤过，其子商形如：
+
+\[
+\underset{\dim(\ol{\eta}) = \ell} {\oplus} \, i_{\eta,*,dR} i_{\eta}^!(\sF)
+\]
+
+\noindent 其中 $\eta \in S$ 是概形点，$i_{\eta}$ 表示该点的嵌入。
+
+由于该 Cousin 消解的构造与 $D(S)$-线性函子交换，它在 $\sF$ 的 $\Tot$ 塔（与单子 $T$ 相伴）上诱导出类似的滤过：这一次子商是：
+
+\[
+\underset{\dim(\ol{\eta}) = \ell}{\oplus} \, i_{\eta,*,dR} 
+\Tot^i (T_{\eta})^{\dot + 1}(i_{\eta}^!\sF)
+\]
+
+\noindent 因为这些部分全化是有限极限，所以与视野中的一切交换。
+
+应用关于 $T$ 的逐纤维假设与引理 \ref{l:nilp-sums}，我们看到塔：
+
+\[
+\begin{gathered}
+i\mapsto \Coker\Big(
+\underset{\dim(\ol{\eta}) = \ell}{\oplus} \, i_{\eta,*,dR} i_{\eta}^!(\sF)
+\to
+\underset{\dim(\ol{\eta}) = \ell}{\oplus} \, i_{\eta,*,dR} 
+\Tot^i T_{\eta}^{\dot + 1}(i_{\eta}^!\sF)
+\Big) = \\
+\underset{\dim(\ol{\eta}) = \ell}{\oplus} \, i_{\eta,*,dR}
+\Coker\big(
+i_{\eta}^!(\sF)
+\to
+\Tot^i T_{\eta}^{\dot + 1}(i_{\eta}^!\sF)
+\big)
+\end{gathered}
+\]
+
+\noindent 是 $n$-幂零的（关于 $\sF$ 函子性地）。但由于 Cousin 滤过是有限的，引理 \ref{l:nilp-cones} 便给出所需结论。
+
+\end{proof}
+
+\begin{proof}[命题 \ref{p:ptwise-eff/equiv} 的证明]
+
+我们断言单子 $G_2F_2$ 也是有效的。
+
+事实上，由于 $G_1F_1$ 有效，由命题 \ref{p:tens-eff}，所得的逐纤维函子对某个 $n$ 一致地（关于 $\eta$）$n$-有效。由于 $\Psi$ 把两种逐点情形等同起来，我们看到 $G_2F_2$ 也一致地逐点 $n$-有效。于是由引理 \ref{l:ptwise-eff}，我们推出 $G_2F_2$ 有效。
+
+因此，函子 $F_2$ 是余单子的。由于 $F_1$ 也是余单子的（同样由有效性），并且 $\sD$ 上的两个余单子被等同起来，我们便得到结果。
+
+\end{proof}
+
+\subsection{回到局部系统}\label{ss:backtolocsys}
+
+现在我们回到命题 \ref{p:zr-main} 的证明。
+
+在继续之前，我们需要引入一些记号，它们与我们缩小同余子群 $G(O)$ 的需要有关。
+
+令 $\widetilde{\sY}_r$ 表示：
+
+\[
+\widehat{G(O)} \overset{G(O)}{\times} \sY_r
+\] 
+
+\noindent 这里该记号表示我们按 $G(O)$ 的对角作用取商，其中 $G(O)$ 通过它在 $\sY_r$ 上的规范作用以及在 $\widehat{G(O)}$ 上的右作用而作用。
+
+我们有标准的 $\widehat{G(O)}$-等变映射 $\widetilde{\sY}_r \to \sZ_r$，满足：
+
+\[
+\widetilde{\sY}_r/\widehat{G(O)} =
+\sY_r/G(O) \rar{\pi} \sZ_r/\widehat{G(O)}.
+\]
+
+对 $N \geq 0$，令 $\widehat{\cK}_N$ 表示同余子群 $\cK_N$ 在 $G(K)$ 内部的形式完备化。
+
+最后，令 $\pi_N$（相应地 $\widetilde{\pi}_N$）表示诱导的映射：
+
+\[
+\begin{gathered} 
+\pi_N:\sY_r/\cK_N \to
+\sZ_r/\widehat{\cK}_N 
+\\
+\widetilde{\pi}_N:\widetilde{\sY}_r/\widehat{\cK}_N \to
+\sZ_r/\widehat{\cK}_N 
+\end{gathered}
+\]
+
+\noindent 注意，该态射对 $(G(O)/K_N)_{dR}$ 的显然作用是等变的，并且模去这个群预栈便还原出态射 $\pi$。
+
+\subsection{$\sZ_r$ 的有效性}
+
+我们推迟下述结果的证明。如前所述，我们将在本节末尾朝它的证明取得一些进展，但完整的证明需要 §\ref{s:z-geom} 的结果。
+
+\begin{prop}\label{p:ourmonad-eff}
+
+对每个\footnote{实际上，我们使用的方法很容易推广，以对所有的 $N \geq 0$ 证明此结果。但加上这个假设会让论述少一些笨重。} $N \geq r+s$，$\QCoh(\sY_r/ \cK_N)$ 上的单子 $\pi_N^*\pi_{N,?}$ 与 $\QCoh(\widetilde{\sY}_r/\widehat{\cK}_N)$ 上的单子 $\widetilde{\pi}_N^*\widetilde{\pi}_{N,?}$ 都是有效的。
+
+\end{prop}
+
+\subsection{}
+
+观察 $\sZ_r$ 有标准映射：
+
+\[
+\sZ_r \to (t^{-r}\fg[[t]]dt/t^s\fg[[t]]dt)_{dR}
+\]
+
+\noindent 它对 $\widehat{\cK}_{r+s}$ 的作用等变（其中目标带有平凡作用）。
+
+对取值于域的点 $\eta \in (t^{-r}\fg[[t]]dt/t^s\fg[[t]]dt)_{dR}$，我们令 $\sZ_{r,\eta}$ 表示 $\sZ_r$ 在 $\eta$ 处的纤维，它带有诱导的 $\widehat{\cK}_{r+s}$ 作用。
+
+下一个结果将在 §\ref{s:z-geom} 中证明。
+
+\begin{prop}\label{p:zr-eta-1aff}
+
+$\sZ_{r,\eta}/\widehat{\cK}_{r+s}$ 是 1-仿射的。
+
+\end{prop}
+
+\subsection{}\label{ss:eff-application}
+
+现在我们证明上述结果蕴涵命题 \ref{p:zr-main}。
+
+\begin{proof}[命题 \ref{p:ourmonad-eff} 与 \ref{p:zr-eta-1aff} 蕴涵命题 \ref{p:zr-main} 的证明]
+
+\step 
+
+首先作一个归约：我们断言，只需证明对某个 $N$ 以及对 $\sZ_r/\widehat{\cK}_N$ 上的每个范畴层 $\widetilde{\mathsf{C}}$，函子：
+
+\begin{equation}\label{eq:zr-main-redn}
+\Gamma(\sZ_r/\widehat{\cK}_N,\widetilde{\mathsf{C}}) 
+\underset{\QCoh(\sZ_r/\widehat{\cK}_N)} {\otimes}
+\QCoh(\widetilde{\sY}_r/\widehat{\cK}_N) \to
+\Gamma(\widetilde{\sY}_r/\widehat{\cK}_N,
+\widetilde{\pi}_N^{*,\ShvCat}(\widetilde{\mathsf{C}})) 
+\end{equation}
+
+\noindent 是等价。
+
+事实上，设我们知道此结果对某个 $N$ 成立。给定 $\mathsf{C} \in \ShvCat_{/\sZ_r/\widehat{G(O)}}$，并令 $\widetilde{\mathsf{C}} \in \ShvCat_{/\sZ_r/\widehat{\cK}_N}$ 为其拉回。则 \eqref{eq:zr-main-redn} 的两边都被 $D(G(O)/\cK_N) = \QCoh(\widehat{G(O)}/\widehat{\cK}_N)$ 作用，过渡到不变量 = 余不变量（参看 \cite{dario-*/!}），便得到 $N = 0$ 的结果。
+
+\step
+
+因此我们需要对 $N = r+s$ 验证 \eqref{eq:zr-main-redn}，其中 $s$ 如定理 \ref{t:jumps} 中那样取。我们考虑 de Rham 首项空间 $(t^{-r}\fg[[t]]dt/t^s\fg[[t]]dt)_{dR}$ 上的几何，并将应用命题 \ref{p:ptwise-eff/equiv}。
+
+回忆我们有图：
+
+\begin{equation}\label{eq:zr-main-comonads}
+\vcenter{
+\xymatrix{
+\Gamma(\sZ_r/\widehat{\cK}_N,\widetilde{\mathsf{C}}) 
+\underset{\QCoh(\sZ_r/\widehat{\cK}_N)} {\otimes}
+\QCoh(\widetilde{\sY}_r/\widehat{\cK}_N) \ar[rr] \ar@<-.4ex>[dr] & & 
+\Gamma(\widetilde{\sY}_r/\widehat{\cK}_N,
+\widetilde{\pi}_N^{*,\ShvCat}(\widetilde{\mathsf{C}}))  \ar@<-.4ex>[dl] \\
+& 
+\Gamma(\sZ_r/\widehat{\cK}_N,\widetilde{\mathsf{C}}) 
+\ar@<-.4ex>[ul] \ar@<-.4ex>[ur]
+}
+}
+\end{equation}
+
+\noindent 其中每个三角形都交换，并且在底部项上诱导出相同的余单子。
+
+首先注意，\eqref{eq:zr-main-comonads} 左上角的单子是有效的。事实上，由命题 \ref{p:tens-eff}，只需对 $\QCoh(\widetilde{\sY}_r/\widehat{\cK}_N)$ 上的单子 $\widetilde{\pi}_N^*\widetilde{\pi}_{N,?}$ 验证这一点，而该单子的有效性由命题 \ref{p:ourmonad-eff} 给出。
+
+其次注意，在 $(t^{-r}\fg[[t]]dt/t^s\fg[[t]]dt)_{dR}$ 的几何点 $\eta$ 上，\eqref{eq:zr-main-comonads} 的水平比较函子是等价。事实上，这由命题 \ref{p:zr-eta-1aff} 推出，即由 $\sZ_{r,\eta}/\widehat{\cK}_N$ 的 1-仿射性推出（以及 $\widetilde{\sY}_{r,\eta}/\widehat{\cK}_N$ 的 1-仿射性，尽管我们甚至由定理 \ref{t:tame} 加上 $(G(O)/\cK_N)_{dR}$ 的 1-仿射性知道 $\widetilde{\sY}_r/\widehat{\cK}_N$ 是 1-仿射的）。
+
+因此，命题 \ref{p:ptwise-eff/equiv} 适用，我们得到所需结果。
+
+\end{proof}
+
+\subsection{$t$-结构}\label{ss:ourmonad-redn}
+
+接下来，我们将说明如何把命题 \ref{p:ourmonad-eff} 归约到下述更可信的引理。
+
+设 $N \geq 0$ 为整数。回忆 §\ref{s:tame} 中 $\QCoh(\sY_r/\cK_N)$ 带有标准的 $t$-结构，其特征是拉回到 $\QCoh(\sY_r)$ 是 $t$-正合的。
+
+\begin{lem}\label{l:pi-n-bdded}
+
+对所有 $N \geq r+s$，单子 $\pi_N^*\pi_{N,?}: \QCoh(\sY_r/\cK_N) \to \QCoh(\sY_r/\cK_N)$ 是左 $t$-正合的、保守的，且具有有界的上同调幅度。
+
+\end{lem}
+
+我们把此结果的证明推迟到 §\ref{s:z-geom}。在本节余下的部分，我们将说明如何由它推出命题 \ref{p:ourmonad-eff}。
+
+\subsection{幂零性与 $t$-结构}\label{ss:nilp-tstr}
+
+我们从下述一般结果开始，它把 $t$-结构与有效性联系起来。
+
+\begin{lem}\label{l:effmonad-tstr}
+
+设 $(\sA,\ast)$ 是幺半 DG 范畴\footnote{读者应当想到光滑 Artin 栈 $\sY$ 的卷积范畴 $\QCoh(\sY \times \sY)$。}，带有有限同调维数的 $t$-结构。
+
+设 $A \in \sA$ 是结合代数。设 $A$ 位于上同调次数 $\geq 0$，并且是\emph{（右）平坦的}，即 $A \ast -: \sA \to \sA$ 左 $t$-正合。
+
+还设\footnote{让我们更显式地说明这个条件。由于 $A$ 位于次数 $\geq 0$，单位映射的锥位于次数 $\geq 0$ 这一事实意味着 $\e_{\sA}$ 位于上同调次数 $\geq 0$，且 $H^0(\e_{\sA}) \to H^0(A) \in \sA^{\heart}$ 是单态射。类似地，要求这个锥平坦（在 $A$ 已经平坦的情况下），等价于要求对每个 $\sF \in \sA^{\geq 0}$，$H^0(\sF) \to H^0(A \ast \sF) \in \sA^{\heart}$ 是单态射。} $\Coker(\e_{\sA} \to A) \in \sA^{\geq 0}$ 且也（在上述意义下）是（右）平坦的。最后，设 $\Coker(\e_{\sA} \to A)$ 上同调上有界。\footnote{在应用中，$\e_{\sA}$ 与 $A$ 各自上有界。}
+
+则 $A$ 在 $\sA$ 上定义的单子是有效的。更一般地，对任意 $\sA$-模范畴 $\sC$，由 $A$ 在 $\sC$ 上定义的单子也是有效的。
+
+\end{lem}
+
+\begin{rem}\label{r:effmonad-heur}
+
+启发式地说，其想法是 $\e_{\sA}$ 与 $\Tot^i A^{\dot+1}$ 之间的差异在上同调上趋于无穷（向右），所以这个单子「当然」是有效的。
+
+\end{rem}
+
+\begin{example}
+
+本引理给出了一个基于 $t$-结构的论证，说明 $\Rep(G) \to \Vect$ 是余单子的，并且在用 $\DGCat_{cont}$ 的对象作张量积之后仍如此。回忆标准证明使用 Beck–Chevalley 方法，性质上有实质不同。
+
+例如，下面是 $t$-结构方法的一个优点，它与我们的应用相关。看出 $?$-前推函子 $\QCoh((\bA^1)_0^{\wedge})\to \Vect$ 是余单子的最容易的方法，是用 Cartier 对偶把这个函子等同于遗忘函子 $\Rep(\bG_a) \to \Vect$，然后使用 Beck–Chevalley 方法。把 Beck–Chevalley 方法直接翻译到这里有点不自然：它要求我们使用 $(\bA^1)_0^{\wedge}$ 上的（形式）群结构，因而不能适应处理不具群结构的形式完备化所涉及的问题。但当然，这个 $t$-结构论证\emph{确实}很容易适应。\footnote{但我们也看到了 $t$-结构方法的缺点：它不够丰富，看不出 $\Oblv:\QCoh(\bB G(O)) \to \Vect$ 是余单子的，而 Beck–Chevalley 方法可以做到。}
+
+\end{example}
+
+\begin{proof}[引理 \ref{l:effmonad-tstr} 的证明]
+
+设 $\sA$ 的上同调维数为 $\delta_1$，且 $\Coker(\e_{\sA} \to A)$ 位于上同调次数 $\leq \delta_2$。我们将证明以 $\bZ^{\geq 0}$ 为指标的 pro-系统：
+
+\[
+i \mapsto \Coker (\e_{\sA} \to \Tot^i A^{\ast \dot + 1}) 
+\]
+
+\noindent 是 $(\delta_1+\delta_2+1)$-幂零的（这显然蕴涵引理的结论）。
+
+定义 $J \coloneqq \Ker(\e_{\sA} \to A) = \Coker(\e_{\sA} \to A)[-1]$。回忆（例如见 \cite{akhil-equivariantdescent} 命题 2.8），$\Tot^i A^{\ast \dot + 1}$ 标准地同构于 $\Coker(J^{\ast i+1} \to \e_{\sA})$，且该同构与 $i$ 的变化相容。
+
+因此，$\Coker (\e_{\sA} \to \Tot^i A^{\ast \dot + 1}) \simeq 
+J^{\ast i+1}[1]$，于是我们需要证明对每个 $i$，标准态射：
+
+\[
+J^{\ast i+ \delta_1+\delta_2+2} \to J^{\ast i+1}
+\]
+
+\noindent 是零伦的。
+
+我们断言，对每个 $i$，$J^{\ast i}$ 位于上同调次数 $\geq i$。事实上，这由恒等式 $J = \Coker(\e_{\sA} \to A)[-1]$ 以及关于后者的假设立即看出。
+
+现在回忆，按假设 $J$ 位于上同调次数 $[1,\delta_2+1]$。由于 $J^{\ast \delta_1+\delta_2+2}$ 位于次数 $\geq \delta_1+\delta_2+2$，而 $J$ 位于次数 $\leq \delta_2+1$，又因 $\sA$ 的上同调维数为 $\delta_1$，标准态射 $J^{\ast \delta_1+\delta_2+2} \to J$ 必定零伦。与 $J^{\ast i}$ 作张量积，便得到一般情形下的断言。
+
+\end{proof}
+
+\subsection{引理 \ref{l:pi-n-bdded} 蕴涵命题 \ref{p:ourmonad-eff} 的证明}\label{ss:effmonad-start}
+
+我们将在本节余下的部分证明这个蕴涵。
+
+这里是论证的梗概。对 $\pi_{N,?}\pi_N^*$，我们将看到结果本质上由引理 \ref{l:pi-n-bdded} 与 \ref{l:effmonad-tstr} 形式地得出：唯一缺少的成分是核与函子之间的翻译。证明将占据 §\ref{ss:ourmonad-tstr-start}–\ref{ss:ourmonad-tstr-finish}。
+
+然后在 §\ref{ss:effmonad-finish} 中，我们将由一个简单的形式论证推出 $\widetilde{\pi}_{N,?}\widetilde{\pi}_N^*$ 的有效性。
+
+\subsection{}\label{ss:ourmonad-tstr-start}
+
+令：
+
+\[
+\sA = \sA_N \coloneqq \QCoh(\sY_r/\cK_N \times \sY_r/\cK_N) = 
+\TwoHom_{\DGCat_{cont}}\big(\QCoh(\sY_r/\cK_N),\QCoh(\sY_r/\cK_N)\big)
+\]
+
+\noindent（后一个等同由命题 \ref{p:tame-cpt-gen} 给出依据）。
+
+观察 $\sA$ 带有标准的 $t$-结构，如 §\ref{s:tame} 中那样。此外，这个 $t$-结构的同调维数有界：这由命题 \ref{p:tame-amplitude}（对群 $G \times G$）以及我们的紧生成元作为从 $\bB \cK_N$ 拉回的有界有限维表示复形的显式描述立即得出（同时注意这些紧对象显然对截断封闭）。
+
+注意（幺半积的）单位对象包含在 $t$-结构的心中：它是 $\Delta_*(\sO_{\sY_r/\cK_N})$，所以该断言由 $\sY_r/\cK_N$ 的对角线的仿射性推出。
+
+\subsection{}
+
+设 $A = A_N \in \QCoh(\sY_r/\cK_N \times \sY_r/\cK_N)$ 对应于单子 $\pi_N^*\pi_{N,?}$。于是我们有等同：
+
+\[
+\pi_N^*\pi_{N,?}(\sF) = 
+p_{2,*}(p_1^*(\sF) \underset{\sO_{\sY_r/\cK_N \times \sY_r/\cK_N}}{\otimes} A)
+\]
+
+\noindent 其中 $p_i$ 是投影。（我们回忆，由我们对商 $\sY_r/\cK_N$ 的 $\QCoh$ 的分析，$p_{2,*}$ 是连续的。）
+
+还需验证 $A$ 位于次数 $\geq 0$、上有界，\footnote{由于我们幺半范畴的单位对象位于 $t$-结构的心中，这等价于引理 \ref{l:effmonad-tstr} 陈述中 $\Coker(\e_{\sA} \to A)$ 上同调上有界的条件。}然后对 $\Coker(\Delta_*(\sO_{\sY_r/\cK_N}) \to A)$ 验证同样的性质。
+
+\subsection{}\label{ss:ourmonad-tstr-finish}
+
+我们将用引理 \ref{l:pi-n-bdded} 分析 $A$。下述结果提供了核与函子之间必要的过渡。
+
+\begin{prop}\label{p:kernel-pshfwd}
+
+\begin{enumerate}
+
+\item
+
+前推 $p_{2,*}: \QCoh(\sY_r/\cK_N \times \sY_r/\cK_N) \to 
+\QCoh(\sY_r/\cK_N)$ 是左 $t$-正合的、保守的，且上同调有界的。
+
+\item 
+
+对象 $\sF \in \QCoh(\sY_r/\cK_N \times \sY_r/\cK_N)$ 位于次数 $\geq 0$，当且仅当 $p_{2,*}(\sF) \in \QCoh(\sY_r/\cK_N)^{\geq 0}$。
+
+\end{enumerate}
+
+\end{prop}
+
+\begin{proof}
+
+左 $t$-正合性是直接的；上同调有界则由命题 \ref{p:tame-amplitude} 推出。由于 $N \geq r+s > 0$，$\cK_N$ 是 pro-幂幺的，这给出保守性。
+
+对第二部分，设 $\sF \in \QCoh(\sY_r/\cK_N \times \sY_r/\cK_N)$ 满足 $p_{2,*}(\sF) \in \QCoh(\sY/\cK_N)^{\geq 0}$。则 $\Gamma(\sF)$ 位于次数 $\geq 0$，意思是：
+
+\[
+\{0\} = \Hom(\sO_{\sY_r/\cK_N \times \sY_r/\cK_N}[1],\sF) = 
+\Omega^{\infty}(\Gamma(\sF)[-1]) \in \Gpd.
+\]
+
+\noindent 由于 $\sO_{\sY_r/\cK_N \times \sY_r/\cK_N}[1]$（在余极限下）生成次数 $<0$ 的对象构成的子范畴，这便给出断言。
+
+\end{proof}
+
+现在观察到，我们同义反复地有 $p_{2,*}(A) = \pi_N^* \pi_{N,?}(\sO_{\sY_r/\cK_N}) 
+\in \QCoh(\sY_r/\cK_N)$。由引理 \ref{l:pi-n-bdded}，这个复形位于次数 $\geq 0$，故 $A$ 也如此。
+
+此外，我们断言 $A$ 是（右）平坦的。回忆这意味着对每个 $\sK \in \QCoh(\sY_r/\cK_N \times \sY_r/\cK_N)^{\geq 0}$，卷积 $A \ast \sK$ 也位于次数 $\geq 0$。我们使用与上面相同的方法：
+
+\[
+p_{2,*}(A \ast \sK) =  \pi_N^* \pi_{N,?} p_{2,*}(\sK)
+\]
+
+\noindent 而按假设 $p_{2,*}(\sK)$ 位于次数 $\geq 0$，所以引理 \ref{l:pi-n-bdded} 给出断言。
+
+其次，我们断言 $A$ 上同调上有界。我们应当验证：若把 $A$ 拉回到 $\sY_r \times \sY_r$ 并取整体截面，所得的向量空间复形上有界。由核的通常函子性，我们看到这个复形计算的是：
+
+\[
+\Gamma(\sY_r,\alpha^*\pi_{N,?}\pi_N^*\alpha_*(\sO_{\sY_r})) 
+\]
+
+\noindent 其中 $\alpha$ 表示结构映射 $\sY_r \to \sY_r/\cK_N$；该复形上有界，因为 $\alpha$ 平坦且仿射，并且由引理 \ref{l:pi-n-bdded}，$\pi_{N,?}\pi_N^*$ 具有有界幅度。
+
+现在我们需要看到，上述结论对
+
+\[
+\Coker(\Delta_*(\sO_{\sY_r/\cK_N}) \to A)
+\]
+
+\noindent 也成立。上同调上有界由 $A$ 的情形立即看出，因此还需证明它以 $0$ 为下界且（右）平坦。
+
+与 $A$ 的情形一样，只需证明由该核定义的自函子是左 $t$-正合的。注意这个自函子是：
+
+\[
+\Coker(\id \to \pi_N^*\pi_{N,?}).
+\]
+
+\noindent 因此，只需看到对每个 $\sF \in \QCoh(\sY_r/\cK_N)^{\geq 0}$：
+
+\[
+\Coker(\sF \to \pi_N^*\pi_{N,?}(\sF)) \in \QCoh(\sY_r/\cK_N)^{\geq 0}.
+\]
+
+这是标准的，因为 $\pi_{N,?}$ 是 $t$-正合且保守的。事实上，于是只需看到该锥在施加 $\pi_{N,?}$ 之后位于次数 $\geq 0$。映射：
+
+\[
+\pi_{N,?}(\sF) \to \pi_{N,?}\pi_N^*\pi_{N,?}(\sF)
+\]
+
+\noindent 有显然的分裂（来自伴随的余单位），所以它的锥是 $\pi_{N,?}\pi_N^*\pi_{N,?}(\sF)$ 的直和项，而后一复形由引理 \ref{l:pi-n-bdded} 位于次数 $\geq 0$。
+
+这就完成了对单子 $\pi_N^*\pi_{N,?}$ 的命题 \ref{p:ourmonad-eff} 的证明。
+
+\subsection{}\label{ss:effmonad-finish}
+
+现在我们将由 $\pi_N^*\pi_{N,?}$ 的有效性形式地推出 $\widetilde{\pi}_N^* \widetilde{\pi}_{N,?}$ 的有效性。我们将用命题 \ref{p:tens-eff} 来做这件事。
+
+注意，当我们用 $G(O)/\cK_N$ 的形式群 $(G(O)/\cK_N)_e^{\wedge}$ 去除 $\sY_r/\cK_N$ 时，同义反复地得到 $\widetilde{\sY}_r/\widehat{\cK}_N$。此外，映射 $\pi_N$ 对下述（平凡）作用等变：
+
+\[
+(G(O)/\cK_N)_e^{\wedge} = 
+\Ker(G(O)/\cK_N \to
+\widehat{G(O)}/\widehat{\cK}_N)
+\]
+
+\noindent 它作用在 $\sZ_r/\widehat{\cK}_N$ 上。
+
+因此，如果我们从伴随：
+
+\[
+\pi_{N,?}: \QCoh(\sY_r/\cK_N) \rightleftarrows 
+\QCoh(\sZ_r/\widehat{\cK}_N): \pi_N^*
+\]
+
+\noindent 出发，并对这个形式群过渡到不变量（= 余不变量），便得到由伴随：
+
+\[
+\xymatrix{
+\QCoh(\widetilde{\sY}_r/\widehat{\cK}_N) 
+\ar@<.4ex>[rr]^(.35){\widetilde{\pi}_{N,?} \otimes \ind} & & 
+\QCoh(\sZ_r/\widehat{\cK}_N) \otimes \Rep\big(\Lie(G(O)/\cK_N)\big)
+\ar@<.4ex>[ll]^(.65){\widetilde{\pi}_N^* \otimes \Oblv}
+} 
+\]
+
+\noindent（其中 $\ind$ 是把向量空间与该 Lie 代数的包络代数作张量积的函子）给出的单子的有效性。但要注意，我们所关心的单子 $\widetilde{\pi}_N^*\widetilde{\pi}_{N,?}$ 是上述单子的直和项。事实上，包络代数的增广给出所需的构造。
+
+这就完成了「引理 \ref{l:pi-n-bdded} 蕴涵命题 \ref{p:ourmonad-eff}」的证明。
+
+
+
+%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%

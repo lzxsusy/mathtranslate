@@ -1,0 +1,283 @@
+% 内窥之后：迹公式、Beyond Endoscopy 与 Braverman–Kazhdan 提案
+% 底本: On the Langlands Program: Endoscopy and Beyond
+%       (eds. Wee Teck Gan, Dihua Jiang, Lei Zhang, Chen-Bo Zhu)
+%       World Scientific, IMS Lecture Notes Series, 2024.
+% 选译: 第 5 讲 (Julia Gordon), 第 6 讲 (S. Ali Altug), 第 7 讲 (Zhiluo Luo)
+% 排版: ElegantBook (blue); 定理/公式编号一律照录原书, 手工编号, 不用自动计数器.
+\documentclass[lang=cn, color=blue, 11pt, a4paper]{elegantbook}
+
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows,calc,positioning,decorations.pathmorphing}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{caption}
+\captionsetup{font=small}
+
+% 标点方案: 句号 。 保留; 其余中文标点编译为英文半角 (与 SY08-06 一致)
+\usepackage{newunicodechar}
+\newunicodechar{，}{,}
+\newunicodechar{、}{,}
+\newunicodechar{；}{;}
+\newunicodechar{：}{:}
+\newunicodechar{？}{?}
+\newunicodechar{！}{!}
+\newunicodechar{（}{(}
+\newunicodechar{）}{)}
+\newunicodechar{“}{``}
+\newunicodechar{”}{''}
+\newunicodechar{‘}{`}
+\newunicodechar{’}{'}
+\newunicodechar{—}{---}
+\newunicodechar{…}{...}
+
+% CJK 字体
+\setCJKmainfont{Noto Serif SC}[AutoFakeBold=2.5,ItalicFont={KaiTi}]
+\setCJKsansfont{Noto Sans SC}[AutoFakeBold=2.5]
+\setCJKfamilyfont{zhkai}{KaiTi}
+
+% 节号照原书: 1, 2, 3 ... (章号由 \chapter 管理)
+\renewcommand{\thesection}{\arabic{section}}
+
+% 手工编号定理环境: 第一个必选参数即原书编号, 可选参数为题名
+% \begin{thm}{2.6}[Plancherel] ... \end{thm}
+\NewDocumentEnvironment{thm}{m o}
+  {\begin{tcolorbox}[common,thmstyle,title={定理~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{thm*}{o}
+  {\begin{tcolorbox}[common,thmstyle,title={定理\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{prop}{m o}
+  {\begin{tcolorbox}[common,prostyle,title={命题~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{prop*}{o}
+  {\begin{tcolorbox}[common,prostyle,title={命题\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{lem}{m o}
+  {\begin{tcolorbox}[common,thmstyle,title={引理~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{lem*}{o}
+  {\begin{tcolorbox}[common,thmstyle,title={引理\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{cor}{m o}
+  {\begin{tcolorbox}[common,thmstyle,title={推论~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{cor*}{o}
+  {\begin{tcolorbox}[common,thmstyle,title={推论\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{defn}{m o}
+  {\begin{tcolorbox}[common,defstyle,title={定义~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{defn*}{o}
+  {\begin{tcolorbox}[common,defstyle,title={定义\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{exmp}{m o}
+  {\begin{tcolorbox}[common,defstyle,title={例~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{exmp*}{o}
+  {\begin{tcolorbox}[common,defstyle,title={例\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{remk}{m o}
+  {\begin{tcolorbox}[common,defstyle,title={注~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{remk*}{o}
+  {\begin{tcolorbox}[common,defstyle,title={注\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{conj}{m o}
+  {\begin{tcolorbox}[common,thmstyle,title={猜想~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{conj*}{o}
+  {\begin{tcolorbox}[common,thmstyle,title={猜想\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{hypo}{m o}
+  {\begin{tcolorbox}[common,thmstyle,title={假设~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{nota}{o}
+  {\begin{tcolorbox}[common,defstyle,title={记号\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{ques}{m o}
+  {\begin{tcolorbox}[common,prostyle,title={问题~#1\IfValueT{#2}{（#2）}}]}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{claim}{o}
+  {\begin{tcolorbox}[common,thmstyle,title={断言\IfValueT{#1}{（#1）}}]}
+  {\end{tcolorbox}}
+
+% elegantbook 的 proof 没有可选标题; 恢复 amsthm 行为
+\let\proof\relax \let\endproof\relax
+\newenvironment{proof}[1][\proofname]{%
+  \par\noindent\textbf{\color{second}#1\;}\color{black!90}\cfs}{\par}
+
+% qedhere (amsthm 才有)
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qedhere}{\ifmmode\tag*{\qedsymbol}\else\hfill\qedsymbol\fi}
+
+% 文献: 传统 thebibliography, \bibitem[原书标签]{键}
+\makeatletter
+\DeclareRobustCommand{\cite}[2][]{%
+  \@ifundefined{b@#2}{[?]}{%
+    \ifx\relax#1\relax[\textbf{\csname b@#2\endcsname}]\else[\textbf{\csname b@#2\endcsname},\ #1]\fi}}
+\makeatother
+
+% 数学算子
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\U}{U}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Cent}{Cent}
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Spm}{Spm}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\tr}{tr}
+
+% 常用记号 (只列安全、无冲突者; 正文也可用 \operatorname)
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\GLn}{\GL_n}
+\newcommand{\GLtwo}{\GL_2}
+\newcommand{\SLtwo}{\SL_2}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\ft}{\mathfrak{t}}
+\newcommand{\fn}{\mathfrak{n}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\fso}{\mathfrak{so}}
+\newcommand{\fgl}{\mathfrak{gl}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\mm}{\mathfrak{m}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\Adm}{\mathrm{Adm}}
+\newcommand{\Irr}{\mathrm{Irr}}
+\newcommand{\Temp}{\mathrm{Temp}}
+\newcommand{\Wa}{W_F}
+\newcommand{\WQ}{W_{\Q}}
+\newcommand{\Lg}{{}^{L}G}
+\newcommand{\LH}{{}^{L}H}
+\newcommand{\LG}{{}^{L}G}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\vp}{\varpi}
+
+% 允许页内公式跨页断行
+\allowdisplaybreaks[4]
+\setlength{\emergencystretch}{3em}
+
+% 封面
+\title{内窥之后}
+\subtitle{中文选译本}
+\author{}
+\date{2026 年 12 月}
+\cover{cover-zh.png}
+
+\begin{document}
+
+% 参考文献标题汉化 + 文献标签只保留一层方括号（\bibitem[{[1]}] 渲染为 [1] 而非 [[1]]）
+\AtBeginDocument{\renewcommand{\bibname}{参考文献}}
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1}
+\makeatother
+
+\hypersetup{pageanchor=false,
+  pdftitle={内窥之后：迹公式、Beyond Endoscopy 与 Braverman--Kazhdan 提案},
+  pdfauthor={Julia Gordon, S. Ali Altug, Zhilin Luo},
+  pdfsubject={选译自 On the Langlands Program: Endoscopy and Beyond（第 5--7 讲）}}
+\pagenumbering{Alph}
+\begin{titlepage}
+  \newgeometry{margin=0in}
+  \noindent\includegraphics[width=\paperwidth]{cover-zh.png}
+\end{titlepage}
+\restoregeometry
+
+\frontmatter
+\input{chapters/00_preface}
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\mainmatter
+
+\input{chapters/ch05_head}
+\input{chapters/ch05_01}
+\input{chapters/ch05_02}
+\input{chapters/ch05_03}
+\input{chapters/ch05_04}
+\input{chapters/ch05_05}
+\input{chapters/ch05_06}
+
+\input{chapters/ch06_head}
+\input{chapters/ch06_01}
+\input{chapters/ch06_02}
+\input{chapters/ch06_03}
+\input{chapters/ch06_04}
+\input{chapters/ch06_05}
+\input{chapters/ch06_06}
+
+\input{chapters/ch07_head}
+\input{chapters/ch07_01}
+\input{chapters/ch07_02}
+\input{chapters/ch07_03}
+\input{chapters/ch07_04}
+\input{chapters/ch07_05}
+
+\end{document}

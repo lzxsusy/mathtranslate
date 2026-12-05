@@ -1,0 +1,456 @@
+%%%%%%%%%%%% FONTS %%%%%%%%%%%%%
+\usepackage{mathrsfs}
+\usepackage[mathcal]{eucal}
+\usepackage{microtype}
+
+%%%%%%%%%%% Other PACKAGES %%%%%%%%%%%
+\usepackage{fullpage}
+
+\usepackage{textcmds}  % amsrefs needs this, but it has to be loaded early to avoid re-defs.
+\usepackage{amsfonts, amssymb, amsmath, amsthm, amsopn, bm, latexsym, bbm}
+\usepackage[dvipsnames,usenames]{color}
+\usepackage{graphicx, fancyhdr, fancybox, ifthen, enumitem}
+\usepackage[ps,matrix,curve,frame,arrow,rotate,line]{xy}
+
+\usepackage{xr-hyper}
+
+\usepackage{aliascnt} %To make autoref work as expected
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,citebordercolor={0 0 1},urlbordercolor={0 0 1},linkbordercolor={0 0 1}]{hyperref} %needs to be loaded after most things
+\usepackage[alphabetic]{amsrefs} %needs to be loaded after hyperref
+
+%%%%%%%%%%%% TWEAKS %%%%%%%%%%%%%
+\renewcommand{\eprint}[1]{\href{http://arxiv.org/abs/#1}{arxiv:#1}} %for arxiv bib-items
+
+%%These are for backrefs for footnotes.  They make me nervous as written.
+\let\oldfootnotemark\footnotemark
+\let\oldfootnotetext\footnotetext
+\let\oldfootnote\footnote
+\renewcommand\footnote[1]{\addtocounter{footnote}{1}\hypertarget{fnbackref.\arabic{footnote}}{}\addtocounter{footnote}{-1}\oldfootnote{#1\fnbackref}}
+\renewcommand\footnotemark{\addtocounter{footnote}{1}\hypertarget{fnbackref.\arabic{footnote}}{}\addtocounter{footnote}{-1}\oldfootnotemark}
+\renewcommand\footnotetext[1]{\oldfootnotetext{#1\fnbackref}}
+\newcommand{\fnbackref}{\hyperlink{fnbackref.\arabic{footnote}}{\footnotesize$\uparrow$}}
+
+
+%Boxed toly-rmk with marginpar
+\newcommand{\namedremark}[2]{\vspace{5 mm}\par \noindent
+\marginpar{\textcolor{red}{\texttt{#1}}}
+\framebox{\begin{minipage}[c]{0.95 \textwidth}
+{\texttt{TODO:}} #2 \end{minipage}}\vspace{5 mm}\par}
+
+
+
+%Marginpar todo
+\newcommand{\mTODO}[1]{\marginpar{{\small \texttt{TODO:}}\\{\tiny #1}}}
+
+%Boxed todo with marginpar
+\newcommand{\TODO}[1]{\vspace{5 mm}\par \noindent
+\marginpar{\texttt{TODO}}
+\framebox{\begin{minipage}[c]{0.95 \textwidth}
+{\texttt{TODO:}} #1 \end{minipage}}\vspace{5 mm}\par}
+
+\definecolor{mydefnblue}{rgb}{.2,.2,.7}
+\newcommand{\demph}[1]{\textcolor{mydefnblue}{\it #1}}
+
+%%%%%%%%%%%%%%%%%%%%% Sections/Theorems/etc.%%%%%%%%%%%
+%%Bolded, slightly respaced, subsubsections
+\makeatletter
+\newcommand{\sss}{\@startsection{subsubsection}{2}{0pt}{-3ex
+plus -1ex minus -0.2ex}{-2mm plus -0pt minus
+-2pt}{\normalfont\bfseries}} 
+\makeatother
+
+%%Attempt at making marginpars work the way I want for comments.
+\definecolor{mynotecol}{rgb}{.4,.1,.1}
+\setlength{\marginparwidth}{1.2in}
+\let\oldmarginpar\marginpar
+\renewcommand\marginpar[1]{\mbox{}\oldmarginpar[\raggedleft\hspace{0pt}\textcolor{mynotecol}{\small #1}]%
+{\raggedright\hspace{0pt}\textcolor{mynotecol}{\small #1}}}
+
+%%Autorefs for sections
+\def\sectionautorefname{节}
+\def\subsectionautorefname{小节}
+
+%%
+%Hack of \newtheorem that makes hyperref's \autoref work as expected.
+%Warning: It has different syntax, taking what should be the 2nd arg
+%to newtheorem in braces, not brackets.
+\newcommand{\refnewtheoremn}[4]{%
+\newaliascnt{#1}{#2}
+\newtheorem{#1}[#1]{#3}
+\aliascntresetthe{#1}
+\expandafter\providecommand\csname #1autorefname\endcsname{#4}}
+
+\newcommand{\refnewtheorem}[3]{\refnewtheoremn{#1}{#2}{#3}{#3}}
+%%
+
+
+%Styles + Theorem types (all numbered together, and under subsection).
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[subsection]
+
+\refnewtheorem{conjecture}{theorem}{猜想}
+\refnewtheoremn{prop}{theorem}{命题}{命题}
+\refnewtheorem{lemma}{theorem}{引理}
+\refnewtheoremn{corollary}{theorem}{推论}{推论}
+\refnewtheorem{claim}{theorem}{断言}
+
+\theoremstyle{definition}
+\refnewtheoremn{defn}{theorem}{定义}{定义}
+\refnewtheorem{constr}{theorem}{构造}
+\refnewtheorem{example}{theorem}{例}
+\refnewtheorem{computation}{theorem}{计算}
+\refnewtheorem{notation}{theorem}{记号}
+
+%I think I prefer the bolded look.
+%\theoremstyle{remark}
+\refnewtheorem{remark}{theorem}{注记}
+\refnewtheorem{spec}{theorem}{猜测}
+\newtheorem{refs}{参考文献}
+
+%Unlabelled element - hack to get \autoref spacing right (if I accidently use autoref)
+\refnewtheoremn{na}{theorem}{}{\!\!}
+
+\newenvironment{boxconj}%         %%The boxed conjecture environment
+	{\begin{Sbox}\begin{minipage}{\linewidth}\begin{conjecture}}%
+	{\end{conjecture}\end{minipage}\end{Sbox}\par\vspace{2pt}\noindent\fbox{\vbox{\vspace{.25pt}\TheSbox\vspace{.25pt}}}}
+
+\newenvironment{boxthm}%         %%The boxed thm environment
+	{\begin{Sbox}\begin{minipage}{\linewidth}\begin{theorem}}%
+	{\end{theorem}\end{minipage}\end{Sbox}\par\vspace{2pt}\noindent\fbox{\vbox{\vspace{.25pt}\TheSbox\vspace{.25pt}}}}
+
+\newenvironment{boxdefn}%         %%The boxed definition environment
+	{\begin{Sbox}\begin{minipage}{\linewidth}\begin{defn}}%
+	{\end{defn}\end{minipage}\end{Sbox}\par\vspace{2pt}\noindent\fbox{\vbox{\vspace{.25pt}\TheSbox\vspace{.25pt}}}}
+
+%%%%% No longer used used:
+%\newtheorem{rprob}{Problem}
+%\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
+%\newenvironment{prob}%         %%A boxed prob environment
+%	{\begin{Sbox}\begin{minipage}{\linewidth}\begin{rprob}}%
+%	{\end{rprob}\end{minipage}\end{Sbox}\par\vspace{2pt}\noindent\fbox{\vbox{\vspace{.25pt}\TheSbox\vspace{.25pt}}}}
+
+
+%%%%%%%%%%%%%% Numbering %%%%%%%%%%%%%% 
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+
+\renewcommand{\theenumii}{\alph{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+
+%%%%%%%%%%%%%%% Symbols + Shortcuts %%%%%%%%%%%%%% 
+%General
+\newcommand{\divides}{\mid}
+\newcommand{\ndivides}{\nmid}
+\newcommand{\exdivides}{\parallel}
+\newcommand{\nexdivides}{\nparallel}
+\newcommand{\lm}{\backslash}
+\newcommand{\under}{\backslash}
+
+\newcommand{\smashp}{\wedge} %I shouldn't override \smash!
+\newcommand{\cross}{\times}
+\newcommand{\heart}{\heartsuit}
+\newcommand{\bbid}{\mathbbm{1}}
+
+\newcommand{\eqdef}{\overset{\text{\tiny def}}{=}}
+\newcommand{\ilim}{\mathop{\varprojlim}\limits}
+\newcommand{\dlim}{\mathop{\varinjlim}\limits}
+
+%Equivalences
+\newcommand{\isom}{\simeq}           %Not sure if I like the current distinctions
+\newcommand{\hot}{\approx}
+\newcommand{\ncisom}{\approx}
+
+%Kerned symbols
+%\newcommand{\upin}{\ensuremath{\cup\mkern-8.5mu\shortmid}}
+\newcommand{\quot}{/\mkern-6.5mu/}
+\newcommand{\ps}[1]{[\![#1]\!]}
+\newcommand{\pl}[1]{(\!(#1)\!)}
+\newcommand{\sh}[1]{#1^{!}}
+\newcommand{\dual}{{\mkern-1.5mu{}^{\vee}}}
+
+%Decorated tensors
+\newcommand{\Lotimes}{\stackrel{_L}{\otimes}}
+\newcommand{\shotimes}{\overset{!}{\otimes}}
+\newcommand{\ohotimes}{\oh{\otimes}}
+
+%Completion
+\newcommand{\XZ}{\oh{X_{\mkern-2muZ}}}
+
+%%%%%%%%%%%%%%% Decorations %%%%%%%%%%%%%% 
+\newcommand{\Card}[1]{\##1}
+
+\newcommand{\ptcat}[1]{\overset{#1}{_\ast}}
+
+\newcommand{\oc}[1]{\mathring{#1}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\oh}[1]{\widehat{#1}}
+\newcommand{\sq}[1]{\widetilde{#1}}
+
+\newcommand{\artin}[2]{\left( \frac{#1}{#2} \right)}
+\newcommand{\frob}[2]{\left[ \frac{#1}{#2} \right]}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\res}[2]{\left. #1 \right|_{#2}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+
+
+%%%%%%%%%%%%%%% Letters %%%%%%%%%%%%%% 
+%Currently have a fairly random naming scheme.  Shold probably fix that.
+\renewcommand{\AA}{\mathbb{A}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\renewcommand{\aa}{\mathfrak{a}}
+\newcommand{\bb}{\mathfrak{P}} %What was I thinking?
+\newcommand{\cc}{\mathfrak{c}}
+\newcommand{\ff}{\mathfrak{f}}
+\let\vinograd\gg % Save it!
+\renewcommand{\gg}{\mathfrak{g}}
+\newcommand{\mm}{\mathfrak{m}}
+\newcommand{\nn}{\mathfrak{n}}
+\newcommand{\pp}{\mathfrak{p}}
+
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+
+\newcommand{\E}{\mathscr{E}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\F}{\mathscr{F}}
+\newcommand{\G}{\mathscr{G}}
+\newcommand{\J}{\mathscr{J}}
+\newcommand{\K}{\mathscr{K}}
+\renewcommand{\L}{\mathscr{L}}
+\newcommand{\N}{\mathscr{N}}
+\renewcommand{\P}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\V}{\mathscr{V}}
+\newcommand{\W}{\mathscr{W}}
+\newcommand{\X}{\mathscr{X}}
+\newcommand{\Y}{\mathscr{Y}}
+\newcommand{\Z}{\mathscr{Z}}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\D}{\mathcal{D}}
+\renewcommand{\H}{\mathcal{H}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Mbar}{\ol{\mathcal{M}}}
+\renewcommand{\O}{\mathcal{O}}
+\newcommand{\tL}{\mathcal{L}}
+\newcommand{\tQ}{\mathcal{Q}}
+
+\newcommand{\U}{\mathfrak{U}}
+
+\renewcommand{\i}{i}
+
+%Hochschild
+\newcommand{\bHH}{\mathbf{HH}}
+\newcommand{\bHP}{\mathbf{HP}}
+\newcommand{\bHC}{\mathbf{HC}}
+
+%%%%%%%%%%%% Short random text things %%%%%%%%%%%%
+%Not sure if this is the best way to type-set these!
+\newcommand{\const}{\ensuremath{\text{const}}}
+\newcommand{\pt}{\ensuremath{\text{pt}}}
+\newcommand{\last}{\ensuremath{\text{last}}}
+\newcommand{\level}{\ensuremath{\text{level}}}
+\newcommand{\orb}{\ensuremath{\text{orb}}}
+
+%Kerned for super/subscript use
+\newcommand{\new}{{\mkern-1mu\scriptstyle{\mathrm{new}}}}
+\newcommand{\op}{{\mkern-1mu\scriptstyle{\mathrm{op}}}}
+\newcommand{\Tate}{{\mkern-2.5mu\scriptstyle{\mathrm{Tate}}}}
+\newcommand{\tot}{{\mkern-1.5mu\scriptstyle{\mathrm{tot}}}}
+\newcommand{\red}{{\mkern-1.5mu\scriptstyle{\mathrm{red}}}}
+\newcommand{\aff}{{\mkern-1.5mu\scriptstyle{\mathrm{aff}}}}
+\newcommand{\ev}{{\mkern-1.5mu\scriptstyle{\mathrm{ev}}}}
+\newcommand{\per}{{\mkern-1.5mu\scriptstyle{\mathrm{per}}}}
+\newcommand{\dR}{{\mkern-1.5mu\scriptstyle{\mathrm{dR}}}}
+\newcommand{\gr}{{\mkern-1.25mu\scriptstyle{\mathrm{gr}}}}
+\newcommand{\kinfty}{{\mkern-1mu\scriptstyle{\infty}}}
+
+%%%%%%%%%%%%%% Operators/etc. %%%%%%%%%%%%%
+\let\modnum\mod % Save it!
+\renewcommand{\mod}{\text{\rm{-mod}}}  %This obviously conflicts with a certain other notation
+\newcommand{\comod}{\text{\rm{-comod}}}
+\newcommand{\alg}{\text{\rm{-alg}}}
+
+\newcommand{\Aff}{\mathrm{Aff}}
+
+%Some standard alg groups
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SP}{\operatorname{SP}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+
+%Types of sheaves + similar
+\DeclareMathOperator{\MF}{MF}
+\DeclareMathOperator{\PreMF}{PreMF}
+\DeclareMathOperator{\CircMF}{CircMF}
+\DeclareMathOperator{\Cpx}{Cpx}
+\DeclareMathOperator{\DBr}{DBr}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\DCoh}{DCoh}
+\DeclareMathOperator{\PsCoh}{PsCoh}
+\DeclareMathOperator{\DSing}{DSing}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\QC}{QC}
+\newcommand{\QCsh}{\sh{\QC}}
+\DeclareMathOperator{\Shv}{Shv}
+\DeclareMathOperator{\Loc}{Loc}
+\DeclareMathOperator{\Fuk}{Fuk}
+\DeclareMathOperator{\QCCat}{QCCat}
+
+\DeclareMathOperator{\Cliff}{Cliff}
+\DeclareMathOperator{\PreCliff}{PreCliff}
+
+\newcommand{\Phish}{\sh{\Phi}}
+\newcommand{\Psish}{\sh{\Psi}}
+
+%Linear algebra / algebra / related.
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\vecspan}{span}
+\DeclareMathOperator{\rank}{rank}
+
+\DeclareMathOperator{\Ber}{Ber}
+
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\supp}{supp}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\RGamma}{R\Gamma}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\RHom}{RHom}
+\newcommand{\HHom}{\mathcal{RH}om} %Is this a good idea?
+\DeclareMathOperator{\Kos}{Kos}
+
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+%Alg. geom & related.
+\renewcommand{\div}{\operatorname{div}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Bl}{Bl}
+\DeclareMathOperator{\GW}{GW}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spf}{Spf}
+\DeclareMathOperator{\mSpec}{mSpec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\PProj}{\mathbf{Proj}}
+
+\DeclareMathOperator{\cval}{cval}
+\DeclareMathOperator{\crit}{crit}
+
+\DeclareMathOperator{\age}{age}
+\DeclareMathOperator{\wt}{wt}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Conf}{Conf}
+
+%Homotopy / simplicial / categorical
+\DeclareMathOperator{\RLP}{RLP}
+\DeclareMathOperator{\LLP}{LLP}
+\DeclareMathOperator{\sk}{sk}
+\DeclareMathOperator{\cosk}{cosk}
+
+\DeclareMathOperator{\Fun}{Fun}
+\newcommand{\FunL}{\Fun^{\text{\rm L}}}
+\newcommand{\FunR}{\Fun^{\text{\rm R}}}
+\DeclareMathOperator{\Ho}{Ho}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\mor}{mor}
+\DeclareMathOperator{\ob}{ob}
+\DeclareMathOperator{\Pro}{Pro}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Path}{Path}
+\DeclareMathOperator{\Sing}{Sing}
+
+\DeclareMathOperator{\cofib}{cofib}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\hofib}{hofib}
+\DeclareMathOperator{\Tot}{Tot}
+\newcommand{\colim}{\operatorname{colim}\limits}
+\newcommand{\hocolim}{\operatorname{hocolim}\limits}
+\newcommand{\holim}{\operatorname{holim}\limits}
+
+\newcommand{\dgcatidm}{\dgcat^{\mkern-2mu\scriptstyle{\mathrm{idm}}}}
+\newcommand{\dgcatbig}{\dgcat^{\mkern-2mu\scriptstyle{\infty}}}
+\newcommand{\dgcat}{\mathbf{dgcat}}
+\newcommand{\Cpt}{\mathbf{Cpt}}
+\newcommand{\Cat}{\mathbf{Cat}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\sTop}{\mathbf{sTop}}
+\newcommand{\sAb}{\mathbf{sAb}}
+\newcommand{\Mon}{\mathbf{Mon}}
+\newcommand{\CMon}{\mathbf{CMon}}
+\newcommand{\sGp}{\mathbf{sGp}}
+\newcommand{\Sp}{\mathbf{Sp}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kan}{\mathbf{Kan}}
+\newcommand{\Spaces}{\mathbf{Spaces}}
+\newcommand{\Spectra}{\mathbf{Spectra}}
+\newcommand{\SCR}{\mathbf{SCR}}
+\newcommand{\CAlg}{\mathbf{CAlg}}
+\newcommand{\Mod}{\mathbf{Mod}}
+\newcommand{\Alg}{\mathbf{Alg}}
+\DeclareMathOperator{\conn}{conn}
+\newcommand{\Einfty}{{\mathfrak{E}_\infty}}
+
+%%%%%%%%%%%%%%%% Diagrams %%%%%%%%%%%%%% 
+%Adjunction
+\newcommand{\adjunct}[2]{\xymatrix@1{ #1 \ar@<.7ex>[r] & \ar@<.7ex>[l] #2 }}
+
+%Simplicial set, 'going right' w/2 terms
+\newcommand{\ssetr}[2]{\xymatrix@1{ #1 \ar[r] & \ar@<.7ex>[l] #2 \ar@<-.7ex>[l] \ar@<.7ex>[r] \ar@<-.7ex>[r] & \cdots \ar@<1.4ex>[l] \ar@<-1.4ex>[l] \ar[l] }}
+
+
+%Simplicial set, 'going left' w/2 terms and minimal (labelled) arrows
+\newcommand{\ssetlar}[4]{\xymatrix@1{  #1 \ar@<.7ex>[r]^-{#2} \ar@<-.7ex>[r]_-{#3} & #4}}
+
+
+%Simplicial set, 'going left' w/2 terms
+\newcommand{\ssetl}[2]{\xymatrix@1{ \cdots \ar@<1.4ex>[r] \ar@<-1.4ex>[r] \ar[r] & #2 \ar@<.7ex>[r] \ar@<-.7ex>[r] \ar@<.7ex>[l] \ar@<-.7ex>[l] & #1 \ar[l]}}
+
+%Simplicial set, 'going right' w/3 terms
+\newcommand{\ssetrr}[3]{\xymatrix@1{ #1 \ar[r] & #2 \ar@<.7ex>[l] \ar@<-.7ex>[l] \ar@<.7ex>[r] \ar@<-.7ex>[r] & #3 \ar@<1.4ex>[l] \ar@<-1.4ex>[l] \ar[l]  \ar@<1.4ex>[r] \ar@<-1.4ex>[r] \ar[r] & \cdots\ar@<.7ex>[l] \ar@<-.7ex>[l] \ar@<2.1ex>[l] \ar@<-2.1ex>[l]}}
+
+%Simplicial set, 'going left' w/3 terms
+\newcommand{\ssetll}[3]{\xymatrix@1{ \cdots\ar@<.7ex>[r] \ar@<-.7ex>[r] \ar@<2.1ex>[r] \ar@<-2.1ex>[r] & #3 \ar@<1.4ex>[r] \ar@<-1.4ex>[r] \ar[r]  \ar@<1.4ex>[l] \ar@<-1.4ex>[l] \ar[l] & #2 \ar@<.7ex>[r] \ar@<-.7ex>[r] \ar@<.7ex>[l] \ar@<-.7ex>[l] & #1 \ar[l]}}

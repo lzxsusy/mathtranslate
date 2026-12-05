@@ -1,0 +1,3061 @@
+\documentclass[10pt,notitlepage]{amsart}
+\input{macros}
+\usepackage{xparse}
+%\usepackage{tikz}
+%\usetikzlibrary{shapes,snakes}
+
+\newcommand{\domi}[1]{\text{$\mathrm{mod}^{#1}$-}}
+\newcommand{\dom}{\text{\rm{mod-}}}
+\newcommand{\rmod}{\dom}
+
+\renewcommand{\mod}{\text{\rm{-mod}}}
+\newcommand{\modi}[1]{\text{$-\mathrm{mod}^{#1}$}}
+
+%%  Header things (if I want them) %%
+\pagestyle{fancy}
+\lhead{\textcolor{red}{}} 
+\chead{A spectral incarnation of  affine character sheaves} 
+\rhead{}
+\lfoot{} \cfoot{\thepage} \rfoot{}
+\headsep .05in
+\renewcommand{\headheight}{30pt}
+
+\newcommand{\SuppSp}{T^{*-1}}
+\DeclareMathOperator{\Sh}{Sh}
+\DeclareMathOperator{\DRng}{DRng}
+\DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\ad}{ad}
+
+\newcommand{\R}{\mathscr{R}}
+\newcommand{\inftyCat}{\Cat_{\mkern-1.5mu\infty}}
+\DeclareMathOperator{\Idm}{Idm}
+\DeclareMathOperator{\APerf}{APerf}
+\DeclareMathOperator{\Dualiz}{Dualiz}
+\DeclareMathOperator{\Forget}{Forget}
+
+\newcommand{\DDAPerf}{\DD\APerf}
+
+\newcommand{\proper}{\mathit{prop}}
+\newcommand{\hyphenproper}{\mathit{-prop}}
+
+\newcommand{\sing}{\mathit{sing}}
+\newcommand{\oo}{\infty}
+\newcommand{\Center}{\mathit{Z}}
+\newcommand{\Trace}{\mathit{Tr}}
+
+
+\newcommand{\St}{\mathit{St}}
+\newcommand{\Gv}{{G^\vee}}
+\newcommand{\hh}{\mathfrak{h}}
+\renewcommand{\qq}{\mathfrak{q}}
+\newcommand{\affine}{\mathit{aff}}
+\newcommand{\bt}{\beta}
+
+\makeatletter
+\newcommand{\Free@withargs}[1]{\mathrm{Free}^{{\mkern-2.5mu\scriptstyle{\mathrm{#1}}}}}
+\newcommand{\Free@noargs}{\mathrm{Free}}
+\DeclareDocumentCommand\Free { g }{%
+    \IfNoValueT{#1}{\Free@noargs{}}%
+    \IfNoValueF{#1}{\Free@withargs{#1}}%
+}
+\newcommand{\coFree@withargs}[1]{\mathrm{coFree}^{{\mkern-2.5mu\scriptstyle{\mathrm{#1}}}}}
+\newcommand{\coFree@noargs}{\mathrm{coFree}}
+\DeclareDocumentCommand\coFree { g }{%
+    \IfNoValueT{#1}{\coFree@noargs{}}%
+    \IfNoValueF{#1}{\coFree@withargs{#1}}%
+}
+
+
+\begin{document}
+
+\makeatother
+
+
+
+\title{A spectral incarnation of  affine character sheaves}
+
+\author{David Ben-Zvi} \address{Department of Mathematics\\University
+  of Texas\\Austin, TX 78712-0257} \email{benzvi@math.utexas.edu}
+\author{David Nadler} \address{Department of Mathematics\\University
+  of California\\Berkeley, CA 94720-3840}
+\email{nadler@math.berkeley.edu}
+\author{Anatoly Preygel} \address{Department of Mathematics\\University
+  of California\\Berkeley, CA 94720-3840}
+\email{preygel@math.berkeley.edu}
+
+\begin{abstract}
+
+%Starting with the realization  $\H_G^\affine$ 
+%as equivariant coherent sheaves on the Steinberg variety,
+%%=\widetilde G/G \times_{G/G} \widetilde G/G$, 
+We present  a Langlands dual realization of the putative category of affine character sheaves.
+Namely, we calculate the categorical center and trace (also known as the Drinfeld center and trace, or categorical Hochschild
+cohomology and homology)
+of the affine Hecke category starting from its spectral presentation.
+The resulting categories comprise  coherent sheaves on 
+the  commuting stack
+%$\Loc_G(T^2)$ 
+of local systems on the two-torus
+satisfying prescribed support conditions,
+ in particular  singular support conditions as appear in recent  advances in  the Geometric Langlands program.
+The key technical tools in our arguments are: a new %base change identity and 
+descent theory for coherent sheaves or $\D$-modules with prescribed singular support;
+and the theory of integral transforms for coherent sheaves developed in the companion paper~\cite{BNP1}.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Introduction}
+
+Let $G$ be a complex reductive group with Langlands dual $G^\vee$. Thanks to Kazhdan-Lusztig~\cite{KL}, the affine Hecke algebra of $G^\vee$ 
+admits a spectral description in terms of the $K$-group of equivariant coherent sheaves on the Steinberg variety of $G$, 
+which results in a classification
+of irreducible representations (the Deligne-Langlands conjecture). 
+Thanks to Bezrukavnikov~\cite{roma}, the affine Hecke category similarly admits a spectral description in terms of the category of equivariant coherent sheaves on the Steinberg variety, which one might hope to apply to describe the representation theory of the affine Hecke category. 
+The main results of this paper are the calculation of the categorical center and trace of the affine Hecke category starting from this spectral presentation. The resulting categories comprise coherent sheaves on 
+the  commuting stack, 
+%$\Loc_G(T^2)$ 
+the derived stack of $G$-local systems on the two-torus,
+satisfying prescribed support conditions,
+ in particular singular support conditions as appear in recent advances in the Geometric Langlands program~\cite{ag}. 
+  
+ It is known that the categorical center~\cite{BFO,character} and trace~\cite{character}
+ of the finite Hecke category are equivalent to Lusztig's character sheaves.
+Thus one can view the results of this paper as giving a spectral construction of the putative category of affine character sheaves as the 
+geometric Langlands category in genus one.
+The automorphic geometry of affine character sheaves  continues to be the subject of much ongoing work motivated by 
+representation theory of groups over local fields, 
+with recent notable advances by Lusztig \cite{lusztig1,lusztig2} and Bezrukavnikov, Kazhdan and Varshavsky \cite{bkv} (the latter 
+use the center of the affine Hecke category as a model for affine character sheaves). 
+It is the natural home to a huge wealth of enumerative questions in representation theory and gauge theory (see for example \cite{SV11,SV12,ell}).
+
+Independently of specific applications, our proofs develop new descent techniques of broad applicability to coherent sheaves in derived algebraic geometry and $\D$-modules in microlocal geometry.
+%building on the results of the companion paper~\cite{}. 
+In this introduction, we first explain the general techniques and then their specific
+application to the affine Hecke category. We conclude with a brief further discussion of the place of this work within geometric representation theory. 
+
+We will work throughout over an algebraically closed field $k$ of characteristic zero.
+All constructions and terminology will refer to natural derived enhancements.
+%  as for example formalized by $k$-linear dg or stable $\oo$-categories.
+For example,
+ we will use the term 
+% coherent sheaf to stand for a quasicoherent complex with bounded coherent cohomology, and
+ category to stand for pre-triangulated $k$-linear
+ dg category or stable $k$-linear $\infty$-category.
+
+%
+%
+%The introduction is organized as follows. We first recall the notion of singular support of coherent sheaves, emphasizing 
+%the analogy with the singular support of $\D$-modules. Next we state general theorems about the categorical center and trace
+%of convolution categories of coherent sheaves. Next we state a new microlocal descent theory for coherent sheaves and $\D$-modules that plays a central role in our proofs. Finally we conclude with applications to the affine Hecke category.
+%
+%
+%
+%\begin{remark} Henceforth category will stand for pre-triangulated $k$-linear
+% dg category or stable $k$-linear $\infty$-category, where $k$ is a field of characteristic zero. 
+% We will work with perfect stacks~\cite{BFN},
+% a  broad class of derived stacks with affine diagonal characterized by the tight relation between their ``large" (presentable, in particular cocomplete) 
+% categories of quasicoherent sheaves $\QC(X)$
+% and ``small" (small, idempotent-complete) categories of perfect complexes $\Perf(X)$. Namely, we require that one can recover $\QC(X)$ and $\Perf(X)$ from each other   by
+% restricting to compact objects and cocompleting (passing to ind-categories) respectively.
+%All quasi-compact and separated schemes and most commonly occuring stacks in characteristic zero give examples of perfect stacks.
+%\end{remark}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Singular support}
+To any coherent $\D$-module $\M$ on a smooth scheme $Z$, one can associate a closed conic coisotropic subvariety  $\mu(\M) \subset T^*Z$ called the singular support of $\M$. The intersection of the singular support with the zero-section is the traditional support of $\M$,
+and $\M$ is a vector bundle with flat connection if and only if the singular support lies in the zero-section.
+In general, the singular support  records those codirections in which the propagation of sections of $\M$ are obstructed.
+In more traditional language, if one thinks of $\M$ as a generalized system of linear PDE, then the singular support comprises the wavefronts of distributional solutions.
+
+Important categories of $\D$-modules are cut out by singular support conditions: holonomic $\D$-modules are those whose singular support is of minimal dimension and hence Lagrangian; Lusztig's character sheaves are adjoint-equivariant $\D$-modules
+on a reductive group with nilpotent singular support. As is familiar with linear PDE, many aspects of $\D$-modules, such as their classifications and functoriality, are best understood by viewing them  microlocally via singular support. 
+
+Recent advances in the Geometric Langlands program~\cite{ag}, building upon the study of categorical support in \cite{BIK}, have brought sharpened attention to and deepened  understanding of a parallel theory of  singular support for coherent sheaves. 
+We will continue by briefly highlighting some of the key ideas in this story with a further discussion to be found  in \autoref{sect: supp}.
+
+The natural working context is now not a smooth scheme but 
+ a quasi-smooth derived scheme. Recall that a derived scheme $Z$ is quasi-smooth if and only if it is a derived local complete intersection  in the sense
+that it is Zariski-locally the derived zero-locus of a finite collection of polynomials.
+Equivalently, a derived scheme $Z$ is quasi-smooth if and only if its cotangent complex $\LL_Z$  is perfect of tor-amplitude $[-1,0]$.
+More generally,  it is possible to expand the working context to include derived stacks that are quasi-smooth in the sense that they admit a smooth atlas of quasi-smooth derived schemes.
+
+
+
+To any quasi-smooth derived stack $Z$, with underlying classical stack $Z^{cl}$, one can attach its shifted cotangent bundle 
+$$
+\SuppSp_Z = \Spec_{Z^{cl}} \Sym((\LL^{-1}_Z[-1])^\vee)
+$$  
+  The shifted cotangent bundle $\SuppSp_Z$  is a classical stack with a natural map  $\SuppSp_Z\to Z^{cl}$ with fibers the shift into degree $0$ of the degree $-1$ cohomology of $\LL_Z$. 
+ There is a  natural closed embedding $Z^{cl} \subset \SuppSp_Z$ of the zero-section which is an isomorphism over the smooth locus of $Z$.
+
+Let $\DCoh(Z)$ denote the derived category of coherent complexes on $Z$,
+and $\Perf (Z)$ the derived category of perfect complexes.
+Functions on the shifted cotangent bundle $\SuppSp_Z$ naturally map to the graded center of the  homotopy category of $\DCoh(Z)$. In this way, any coherent complex $\M\in\DCoh (Z)$ has a natural singular support $\mu(\M) \subset \SuppSp_Z$ which is a closed conic subset. 
+The singular support $\mu(M)$ records the failure of $\M$ to be a perfect complex:
+$\mu(\M)\cap Z^{cl}$ is the traditional support of $\M$, and $\M\in \Perf (Z)$ if and only if $\mu(\M) \subset Z^{cl}$. 
+ More precisely, the singular support $\mu(\M)$ measures codirections of smoothings of $Z$
+ in  which $\M$ is obstructed from extending as a coherent complex (see
+\autoref{lci remark}).
+To any conic Zariski-closed  subset $\Lambda\subset \SuppSp_Z$, there is an intermediate small category $$\DCoh(Z)\supset \DCoh_\Lambda(Z)\supset \Perf(Z)$$ consisting of coherent
+sheaves $\M$  with singular support $\mu(\M)\in \Lambda$.
+
+Coherent complexes with interesting singular support arise from pushforward along proper but not smooth maps. 
+A map of quasi-smooth stacks $f:W\to Z$ induces a correspondence
+$$
+\xymatrix{
+\SuppSp_W & \ar[l]_-{f^*} \SuppSp_Z \times_Z W \ar[r]^-{\tilde f} & \SuppSp_Z
+}$$ 
+In analogy with traditional microlocal subsets, one can pushforward and pullback support conditions by taking them across the correspondence. In particular, one can measure the singularities of the map via its characteristic locus, 
+ the closed conic subset 
+of covectors that pull back to the zero-section
+$$
+\Lambda_{f} = \tilde f(W \times_{\SuppSp_{W}}  (\SuppSp_{Z} \times_{Z} W))\subset \SuppSp_Z
+$$
+Assuming $f$ is proper, pushing forward perfect complexes along $f$ produces coherent complexes with singularities in $\Lambda_f \subset \SuppSp_Z$.
+
+The appearance of singular support in this paper will result from studying descent along proper but not smooth maps.
+A main technical tool will be a new descent theory for coherent complexes with prescribed singular support.
+The arguments apply equally well in the more familiar setting of $\D$-modules and provide a new microlocal descent theory there
+as well.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{Convolution categories}
+Next we  introduce the general formalism of convolution categories of coherent complexes. We then state our main results about the calculations of their monoidal centers and traces.
+
+Let $p:X\to Y$ be a proper map of derived stacks. We will ultimately apply this to simple concrete examples, but in general 
+assume that $X, Y$ are reasonable 
+(derived Artin stacks over $k$ of finite-presentation, geometric, and perfect in the sense of \cite{BFN})
+and that $X$ is smooth.
+
+In \cite{BNP1}, we prove general representability results for functors between
+categories of coherent sheaves as integral transforms with coherent kernels.
+In our present setting, we find that the integral transform construction provides a canonical equivalence
+  $$
+  \xymatrix{
+\Phi:  \DCoh(X \times_Y X) \ar[r]^-\sim &   \Fun^{ex}_{\Perf (Y)}(\DCoh X  , \DCoh X)
+&
+\Phi_\K( \F ) = p_{Y*}(p_X^*(\F) \otimes \K)
+}  $$
+Here the functor category consists of exact $\Perf (Y)$-linear functors where $\Perf(Y)$ is monoidal and $\DCoh(X)$ is a module with respect to tensor product.
+Note that the functor category is naturally  monoidal with respect to composition of functors and has a natural module $\DCoh (X)$.
+
+Since $X$ is smooth, the diagonal $\Delta:X\to X\times X$ has finite tor-dimension, so that 
+convolution  equips the category of integral kernels $  \DCoh(X \times_Y X)$
+with a natural monoidal structure
+$$
+\xymatrix{
+(X\times_Y X) \times (X \times_Y X) & \ar[l]_-{\delta_{23}} X\times_Y X \times_Y X \ar[r]^-{\pi_{13}} & X\times_Y X&
+\F_1 * \F_2 = \pi_{13*}\delta_{23}^*(\F_1 \boxtimes \F_2)
+}
+$$
+Moreover, convolution also  makes $\DCoh( X)$ into a natural $\DCoh(X \times_Y X)$-module 
+$$
+\xymatrix{
+X\times (X\times_Y X)  & \ar[l]_-{\delta_{12}} X\times_Y X  \ar[r]^-{\pi_{3}} & X&
+\M * \F = \pi_{3*}\delta_{12}^*(\M \boxtimes \F)
+}
+$$
+
+We have the following basic compatibility.
+
+\begin{prop} \label{intro prop monoid}
+
+The integral transform construction
+is naturally a monoidal equivalence
+  $$
+  \xymatrix{
+  \Phi : \DCoh(X \times_Y X) \ar[r]^-\sim &   \Fun^{ex}_{\Perf (Y)}(\DCoh( X) , \DCoh(X))
+}  $$
+compatible with actions on the module $\DCoh( X)$.
+\end{prop}
+
+
+
+\begin{remark}
+One can also equip   $\DCoh(X_1 \times_Y X_2)$ with the alternative $!$-convolution structure
+$\F_1 *^! \F_2 = \pi_{13*}\delta_{23}^!(\F_1 \boxtimes \F_2)$. But tensoring with the pullback $p_2^*\omega_X$ of the dualizing complex intertwines the two monoidal structures.
+%$$
+%\xymatrix{
+%p_2^*\omega_X\otimes (-):\DCoh(X \times_Y X)_*\ar[r]^-\sim & \DCoh(X \times_Y X)_!
+%}
+%$$ 
+Likewise, tensoring with $\omega_X$ intertwines the two module structures on $\DCoh( X)$.
+In particular, if $X$ is Calabi-Yau, the two monoidal structures coincide.
+\end{remark}
+
+
+A natural challenge in geometric representation theory is to understand the module theory of the convolution category $\DCoh(X \times_Y X)$. It provides a highly structured version of the module theory of the affine Hecke algebra.
+In this paper, we will take the initial fundamental step and calculate its monoidal center and trace.
+
+
+\begin{defn}
+Let $\A$ be an algebra object in a symmetric monoidal $\oo$-category $\C$.
+
+(1)  The center (or Hochschild cohomology) is the morphism of bimodules object
+$$
+\Center(\A) = \Hom_{\A^{op} \otimes \A}(\A, \A)\in \C
+$$
+It comes with a natural $E_2$-monoidal structure and universal central map $\Center(\A) \to \A$.
+
+(2) The trace (or Hochschild homology) is the tensor of bimodules object
+$$
+\Trace(\A) = \A \otimes_{\A^{op} \otimes \A}\A \in \C
+$$
+It comes with a natural $S^1$-action and universal trace map $\A\to \Trace(\A)$.
+
+\end{defn}
+
+\begin{remark}
+We refer the reader to \cite{LurieHA}*{6.1,5.3} for the $E_2$-structure on the center (Deligne conjecture) and $S^1$-action on the trace
+(cyclic structure).
+\end{remark}
+
+\begin{remark}
+We will apply the above definitions to $\DCoh(X \times_Y X)$ considered as an algebra object in small stable categories.
+One could also pass to large categories and consider the cocompletion of ind-coherent sheaves $\QC^!(X\times_Y X) = \Ind \DCoh(X\times_Y X)$. 
+The center is sensitive to the difference in context, while the trace is not: the trace of the cocompletion is canonically equivalent to the cocompletion of the trace.
+\end{remark}
+
+The geometric avatar (or roughly speaking, $E_\oo$-version) of the above definitions is the loop space.
+
+\begin{defn}
+The loop space of a derived stack $Y$ is the derived mapping stack
+$$
+LY = \Map(S^1, Y) \simeq Y \times_{Y \times Y} Y
+$$
+\end{defn}
+
+\begin{example}
+For $G$ a group and $Y=BG$ the classifying stack, we have $LY\simeq G/G$ the adjoint quotient.
+\end{example}
+
+The geometric avatar of the universal central map and trace map is the correspondence
+$$
+\xymatrix{
+X\times_Y X & \ar[l]_-{\delta} (X\times_Y X) \times_{X\times X} X \simeq X \times_{Y\times X} X  \ar[r]^-{\pi} & Y \times_{Y \times Y} Y \simeq LY
+}
+$$ 
+It corresponds to the cobordism with corners (the ``whistle diagram" in topological field theory) between an interval with marked boundary 
+and the circle. 
+
+\begin{example}
+For $H\subset G$ a subgroup, and the natural map $X=BH \to Y=BG$,  the correspondence becomes
+$$
+\xymatrix{
+H\backslash G/ H & \ar[l] G/H  \ar[r] & G/G
+}
+$$ 
+where the latter two terms are adjoint quotients.
+ \end{example}
+ 
+ 
+It is shown in \cite{BFN} that the resulting transforms $\pi_* \delta^*$ and $\delta_*\pi^*$  on quasicoherent sheaves induce respective equivalences
+$$
+\xymatrix{
+ \Trace(\QC(X \times_Y X)) \ar[r]^-\sim &  \QC(LY) \ar[r]^-\sim & \Center(\QC(X \times_Y X))
+}
+$$
+One can view our main results as a  refinement for coherent sheaves in the presence of singularities. Let us first discuss the center where we need only impose traditional support conditions. 
+
+\begin{defn}
+Let $\DCoh_{\proper/Y}(LY) \subset \DCoh(LY)$ denote the full subcategory of coherent sheaves that are proper over $Y$ in the sense that their pushforward to $Y$ is coherent.
+\end{defn}
+
+An initial justification for the above definition is the fact that
+the functor 
+ $\delta_*\pi^*:\QC(LY) \to \QC(X \times_Y X)$
+naturally restricts to a functor $\delta_*\pi^*:\DCoh_{\proper/Y}(LY) \to \DCoh(X \times_Y X)$.
+
+The following theorem is our first main result. Its proof appeals to a substantial part of the theory of integral transforms for coherent sheaves developed
+in the companion paper~\cite{BNP1}.
+
+\begin{theorem}\label{intro thm center}
+Suppose $p:X\to Y$ is a proper, surjective map  of  derived stacks with $X, Y$ smooth. 
+
+%Suppose in addition that $p_*\O_X \simeq \O_Y$.
+
+Then the functor $\delta_*\pi^*:\DCoh_{\proper/Y}(Y)\to \DCoh(X \times_Y X)$ is the universal central map underlying  a canonical equivalence of $E_2$-monoidal categories
+$$
+\xymatrix{
+\DCoh_{\proper/Y}(LY) \ar[r]^-\sim &  \Center(\DCoh(X \times_Y X)) 
+}
+$$
+\end{theorem}
+
+Now let us turn to the trace where we will need to consider singular support conditions.
+ Define the support condition $\Lambda_{X/Y}\subset \SuppSp_{LY}$ 
+ (see \autoref{sect: supp} for a precise discussion.)
+to be the the pull-push of support conditions
+ $$
+ \Lambda_{X/Y} = p_* \delta^!\SuppSp_{X\times_Y X}
+ $$
+
+%
+%Recall the characteristic locus $\Lambda_W\subset \SuppSp_Z$ assigned above to a map $f:W\to Z$. We will
+%apply this with $W= LX$, $Z= LY$, and  the natural map $f=Lp:LX\to LY$.
+%
+
+\begin{defn}
+Let $\DCoh_{ \Lambda_{X/Y}}(LY) \subset \DCoh(LY)$ denote the full subcategory of coherent complexes whose microlocal 
+support lies in $ \Lambda_{X/Y}\subset  \SuppSp_{LY}$.
+\end{defn}
+
+An initial justification for the above definition is the fact that
+the functor 
+ $\pi_*\delta^*: \QC(X \times_Y X)\to \QC(LY)$
+naturally restricts to a functor $\pi_*\delta^*: \DCoh(X \times_Y X)\to \DCoh_{ \Lambda_{X/Y}}(LY) $.
+
+The following theorem is our second main result. Its proof appeals to the microlocal descent theory developed in this paper and outlined below in the next section of the introduction.
+
+
+
+\begin{theorem}\label{intro thm trace}
+Suppose $p:X\to Y$ is a proper, surjective and quasi-smooth map of derived stacks with $X, Y$ smooth.
+
+Then the functor $\pi_*\delta^*: \DCoh(X\times_Y X)\to \DCoh_{ \Lambda_{X/Y}}(LY)$ is the universal trace map underlying a canonical equivalence of $S^1$-categories
+$$
+\xymatrix{
+ \Trace(\DCoh(X \times_Y X))   \ar[r]^-\sim & \DCoh_{ \Lambda_{X/Y}}(LY)
+}
+$$
+\end{theorem}
+
+\begin{remark}
+As mentioned earlier,
+the trace is not sensitive to whether we pass to cocomplete categories: the trace of the cocompletion is canonically  equivalent to the cocompletion of the trace. Thus the above theorem also implies the equivalence for ind-coherent sheaves
+$$
+\xymatrix{
+ \Trace(\QC^!(X \times_Y X))   \ar[r]^-\sim & \QC^!_{ \Lambda_{X/Y}}(LY) = \Ind \DCoh_{ \Lambda_{X/Y}}(LY)
+}
+$$
+\end{remark}
+
+%%%
+
+
+\subsection{Base-change and descent with support}
+Before continuing to applications, let us highlight the microlocal descent theory developed in \autoref{sect: supp} that contributes to 
+the proof of \autoref{intro thm trace}.
+It is of independent interest and has broader applicability to $\D$-modules as well as coherent sheaves.
+
+When working with fixed support conditions, natural functors on coherent sheaves need not respect the prescribed support conditions. For example, recall that perfect complexes are precisely coherent complexes with singular support in the zero-section. In general, pushforward of perfect complexes  along a proper map takes perfect complexes to coherent complexes that are not perfect. If we insist on working
+with perfect complexes, then we must ``correct"  pushforwards so their singular support lies in the zero-section. One fallout is that standard identities such as base-change need not hold for such modified functors.
+
+
+
+In \autoref{sect: supp}, we introduce general geometric situations where base-change holds for functors with prescribed support conditions.  This is a key step in  establishing a general descent pattern (with respect to both pullback and pushforward) for coherent sheaves with prescribed support.
+A natural framework for such results is the geometry of pairs $(X, \Lambda)$ of a quasi-smooth derived stack $X$ and a conic Zariski-closed subset $\Lambda\subset \SuppSp_X$.
+ Morphisms are given by  maps whose induced microlocal  correspondences take the support condition of the domain to that of the target. To understand descent, we first derived a general form of base-change with prescribed support.
+ 
+ 
+ 
+\begin{defn} A {\em strict Cartesian diagram of pairs} is a Cartesian diagram of quasi-smooth derived stacks which is also a commutative diagram of maps of pairs
+\[ \xymatrix{
+  (Z , \Lambda_Z) \ar[r]^-{p_2} \ar[d]_{p_1} &  (X', \Lambda_{X'}) \ar[d]^{q} \\
+  (X, \Lambda_X) \ar[r]_{p} & (Y, \Lambda_Y) } \]
+Furthermore, the pullbacks of support conditions should satisfy the strictness condition
+$$\Lambda_Z \supset p_1^! \Lambda_X \cap p_2^! \Lambda_{X'}$$
+\end{defn}
+
+
+\begin{remark}
+Let us mention in a simple traditional setting the meaning of a map of pairs and what kind of notion strictness is. Take $f:X\to Y$ a smooth map of smooth manifolds,  and consider the associated Lagrangian correspondence
+$$
+\xymatrix{
+T^*X & \ar[l]_-{f^*} T^*_Y \times_Y X \ar[r]^-{\tilde f} & T^*Y
+}$$ 
+Fix support conditions $\Lambda_X \subset T^*X, \Lambda_Y \subset T^*Y$. Then  $f$ is a map of traditional pairs if 
+the correspondence takes the support condition of the domain to that of the target:
+$f_*(\Lambda_X)  = \tilde f((f^*)^{-1}(\Lambda_X)) \subset \Lambda_Y$. If $f$ is a fibration, then  $f$ is  a strict map of traditional pairs if 
+the same additionally holds in the opposite direction:
+$f^!(\Lambda_Y) = f^*(\tilde f^{-1}(\Lambda_Y)) \subset \Lambda_X$.
+\end{remark}
+
+In \autoref{prop:adjt-supt-R} and \autoref{prop:adjt-supt-L}, we prove that for strict Cartesian diagrams
+of pairs with suitable properness and quasi-smoothness assumptions, both dual forms of base-change identities hold.
+These base-change identities allow us to prove descent theorems for both pullbacks and pushforwards by applying the Beck-Chevalley 
+Condition~\cite{LurieHA}*{Corollary~6.2.4.3}.
+Given an augmented simplicial diagram $f \colon (X_\bullet, \Lambda_\bullet) \to (X_{-1}, \Lambda_{-1})$ of maps of pairs,
+we refer to the induced diagrams
+ \[
+\xymatrix{
+(X_{n+1},\Lambda_{n+1}) \ar[d]_-{\tilde g} \ar[r]^-{d_0}& (X_{n},\Lambda_{n}) \ar[d]^-{g}  \\
+(X_{m+1}, \Lambda_{m+1})   \ar[r]^-{d_0}& (X_{m},\Lambda_{m}) } \]
+as the Beck-Chevalley squares. We then prove the following in \autoref{prop:descent-generic}.
+
+
+
+\begin{theorem} Suppose $f \colon (X_\bullet, \Lambda_\bullet) \to (X_{-1}, \Lambda_{-1})$ is an augmented simplicial diagram of maps of  pairs  with all stacks quasi-smooth and maps proper.  Suppose further that:
+  \begin{enumerate}
+      \item The face maps are quasi-smooth.
+       \item All Beck-Chevalley squares are strict Cartesian diagrams of pairs.      
+      \item $f_* \Lambda_{0} = \Lambda_{-1}.$ %\footnote{double check this is indeed the condition we need for conservatism}
+   %   Pullback along the augmentation
+   % $$
+   %  \xymatrix{
+    %  \ff^! \colon \QCsh_{\Lambda_{-1}}(X_{-1}) \ar[r] & \QCsh_{\Lambda_0}(X_0)
+     % }
+     % $$  is conservative. % (i.e., );
+  \end{enumerate}
+ 
+  Then the augmentation  provides an equivalence with the totalization of the cosimplicial category furnished by pullbacks
+   with support conditions:
+  \[ 
+  \xymatrix{
+  \QCsh_{\Lambda_{-1}}(X_{-1}) \ar[r]^-{\sim} &  \Tot\{ \QCsh_{\Lambda_\bullet}(X_\bullet), \ff_\bullet^! \} 
+    }\]
+  
+  If in addition each of the $\QCsh_{\Lambda_k}(X_k)$ is compactly-generated for $k \geq 0$, then the same is true for $k = -1$, and 
+  the augmentation provides an equivalence with the geometric realization of the simplicial  category furnished by pushforwards:
+  \[ \xymatrix{ \DCoh_{\Lambda_{-1}}(X_{-1}) & \ar[l]_-{\sim}   \left| \DCoh_{\Lambda_\bullet}(X_\bullet), \ff_{\bullet*} \right| } \]
+\end{theorem}
+
+
+The arguments in the proof of the above theorem may be equally well implemented in  the
+alternative setting of $\D$-modules. Namely, with analogous geometric hypotheses, the proof holds with $\D$-modules
+with prescribed singular support
+substituted for coherent sheaves with prescribed singular support. As far as we know, this is a new result going beyond the descent patterns appearing in~\cite{BD} and should have broad utility.
+For example, closely tied to the applications of this paper, 
+it can be used to provide an alternative proof of one of the the main results of \cite{character} identifying the categorical trace
+of the finite Hecke category with character sheaves. 
+
+To state the version of the preceding theorem for $\D$-modules, we only need to change our microlocal setting back to the usual cotangent bundle.
+The natural framework is now the geometry of traditional pairs $(X, \Lambda)$ of a smooth derived stack $X$ and a conic Zariski-closed subset $\Lambda\subset T^*X$.  
+
+Let $\D_\Lambda(X)$ denote the full subcategory of the ind-completion of coherent $\D$-modules comprising objects with singular support lying in $\Lambda \subset T^*X$.
+
+\begin{theorem} 
+Suppose $f \colon (X_\bullet, \Lambda_\bullet) \to (X_{-1}, \Lambda_{-1})$ is an augmented simplicial diagram of maps of  traditional pairs with all stacks smooth and maps proper. 
+Suppose further that:
+  \begin{enumerate}
+      \item The face maps are smooth.
+       \item All Beck-Chevalley squares are strict Cartesian diagrams of pairs.
+       \item $\mathfrak{f}^! \colon \D_{\Lambda_{-1}}(X_{-1}) \to \D_{\Lambda_0}(X_0)$ is conservative.      
+      
+ %     Pullback along the augmentation
+  %    $$
+  %    \xymatrix{
+   %   \ff^! \colon \D_{\Lambda_{-1}}(X_{-1}) \ar[r] & \D_{\Lambda_0}(X_0)
+    %  }
+     % $$  is conservative. % (i.e., $(\pi_{-1})_* \Lambda_{-1} = \Lambda_0$);
+  \end{enumerate}
+ 
+  Then the augmentation provides an equivalence with the totalization of the  cosimplicial category 
+  furnished by pullbacks 
+   with support conditions:
+  \[ 
+  \xymatrix{
+  \D_{\Lambda_{-1}}(X_{-1}) \ar[r]^-{\sim} &  \Tot\{ \D_{\Lambda_\bullet}(X_\bullet), \ff_\bullet^! \} 
+    }\]
+\end{theorem}
+
+\begin{remark}
+In the  descent theorem for coherent sheaves, we were able to give a  criterion on support  for the conservativity of pullback along the augmentation.  We also 
+were able to identify compact objects and give a pushforward formulation of descent on small categories.
+We are unsure if the analogous results hold for $\D$-modules in complete generality, though there are broad situations where they do.
+\end{remark}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{Application to affine Hecke categories}
+
+Let us now turn to the motivating application for the development of the preceding theory.
+
+Let $G$ be a complex reductive group
+and $B\subset G$  a Borel subgroup. Let $q:BB\to BG$ denote the natural induction map of classifying stacks.
+Passing to loop spaces, we obtain
+the Grothendieck-Springer map of adjoint quotients
+$$
+\xymatrix{
+ Lq:B/B \simeq \widetilde G/G \ar[r] &  G/G
+}$$
+where $\widetilde G$ classifies pairs of a Borel subgroup $B'\subset G$ and a group element $g\in B'$,
+and $Lq$ projects to the group element and forgets the Borel subgroup.
+
+Now we will apply the preceding theory with $X= B/B$, $Y = G/G$, and $p = Lq$. Note that $B/B$ and $G/G$ are smooth, and $p:B/B\to G/G$ is projective. 
+Note as well that our starting point already involves loop spaces, though that structure plays no role with respect to our general results.
+
+\begin{defn}
+(1) 
+The %(unipotent) Steinberg stack and 
+global Steinberg stack is the fiber product
+$$
+\xymatrix{
+%\St_G^u=N/B\times_{G/G} N/B &&
+\St_G = B/B \times_{G/G} B/B
+}
+$$
+
+(2) The 
+%(unipotent) affine Hecke category and 
+global affine Hecke category is the small stable monoidal category
+$$
+\xymatrix{
+%\H^{\affine,u}_G=\DCoh(\St_G^u)&&
+\H^\affine_G = \DCoh(\St_G)
+}
+$$
+\end{defn}
+
+\begin{remark}
+One can interpret the loop space $L(BG) \simeq G/G$ as the moduli stack of $G$-local systems on the circle $S^1$. Similarly, one can interpret the global Steinberg stack $\St_G\simeq L(B\backslash G/B)$ as the moduli of $G$-local systems on the cylinder $S^1 \times I$ with $B$-reductions at the boundary circles $S^1 \times \partial I$.
+\end{remark}
+
+ We will state the form our general results take when applied to the affine Hecke category.
+
+\begin{defn}
+The commuting stack is the moduli of local systems on the two-torus $T = S^1 \times S^1$, or equivalently, the twice-iterated loop space
+$$
+\Loc_G(T) \simeq L(L (BG)) \simeq \{ (g_1, g_2) \in G\times G \, |\, g_1 g_2 g_1^{-1} g_2^{-1} = 1\}/G
+$$
+\end{defn}
+
+\begin{remark} Unlike the Steinberg stack itself, the commuting stack has a nontrivial derived structure and must be treated as a derived stack. 
+\end{remark}
+
+
+Let $\gg$ denote the Lie algebra of $G$. The fiber of the cotangent complex of $\Loc_G(T)$ at a local system $\P$ 
+can be calculated by the de Rham cochains $C^*(T, \gg^*_\P)[1]$, where $\gg^*_\P$ denotes the coadjoint 
+bundle of $\P$. Focusing on the degree $-1$ term coming from the commutator equation, we see that there is a natural map 
+$$
+\xymatrix{
+\mu:\SuppSp_{\Loc_G(T)}  \simeq C^0(T, \gg^*_\P) \ar[r] & \gg^*/G
+}$$
+
+Let   $\hh$ denote the Lie algebra of the universal Cartan of $G$, and $W$ the Weyl group. Recall the dual characteristic polynomial
+map, or equivalently, the projection to the coadjoint quotient
+$$
+\xymatrix{
+\chi:\gg^*/G\ar[r] &  \gg^*/\hspace{-0.25em}/G \simeq \hh^*/W
+}
+$$
+
+Define the global nilpotent cone $\N \subset  \SuppSp_{\Loc_G(T)}$ to be the closed conic subset given by the inverse-image of zero under the composition
+$$
+\xymatrix{
+\SuppSp_{\Loc_G(T)} \ar[r]^-\mu & \gg^*/G \ar[r]^-\chi & \hh^*/W
+}$$
+
+
+\begin{defn}
+(1)
+Let $ \DCoh_{\P}(\Loc_G(T)) \subset \DCoh(\Loc_G(T))$ denote the full subcategory of coherent sheaves whose pushforward
+along the restriction map $\Loc_G(T) \to \Loc_G(S^1)$ along the first loop $S^1 \to T$ is coherent.
+
+
+(2) 
+ Let $\DCoh_\N(\Loc_G(T))\subset \DCoh(\Loc_G(T))$ denote the full subcategory of coherent complexes whose singular support lies in the global nilpotent cone $\N \subset  \SuppSp_{\Loc_G(T)}$.
+
+
+\end{defn}
+
+\begin{theorem}\label{intro Hecke thm}
+(1)
+There is a canonical monoidal equivalence
+$$
+\xymatrix{
+\H^\affine_G = \DCoh(\St_G) \ar[r]^-\sim & \Fun^{ex}_{\Perf(G/G)}(\Perf(B/B), \Perf(B/B))
+}
+$$
+
+(2) There is a canonical $E_2$-monoidal identification of the center
+$$
+\xymatrix{
+\DCoh_{\P}(\Loc_G(T))\ar[r]^-\sim &  \Center(\H^\affine_G) 
+}
+$$
+
+
+(3) There is a canonical $S^1$-equivariant identification of the trace
+$$
+\xymatrix{
+\Trace(\H^\affine_G) \ar[r]^-\sim & \DCoh_\N(\Loc_G(T))
+}
+$$
+
+\end{theorem}
+
+\begin{remark}
+Let us point out a particularly curious aspect of the theorem.
+
+On the one hand, the description of the center is strongly asymmetric between the two loops of $T$. This is not surprising considering the two loops play different roles: the first is implicit in the adjoint quotients $L(BG) \simeq G/G, L(BB) \simeq B/B$ and hence in the global Steinberg stack as well $\St_G = L(B\backslash G/B)$; the second arises in the geometric identification of the center.
+
+On the other hand, the description of the trace is symmetric in the two loops.
+\end{remark}
+
+
+Finally, our arguments also apply to more traditional versions of the affine Hecke category where we linearize and constrain our focus to nilpotent elements. Fix the isomorphism $\gg^*\simeq \gg$ of an invariant inner product.
+Let $\B=G/B$ denote the flag variety and $T^*\B \to \gg^* \simeq \gg$ the Springer/moment map.
+
+%Let $N\subset B$ be the maximal unipotent subgroup. % with Lie algebra $\nn$. 
+%Given the isomorphism $\gg^*\simeq \gg$ of an invariant inner product, and the exponential map for nilpotent elements,  
+%we have an identification
+%$
+%N/B \simeq  T^*\B/G
+%$
+%where $\B=G/B$ denotes the flag variety.
+
+Let us introduce the unipotent Steinberg stack
+$$
+\xymatrix{
+\St_G^u=T^*\B/G \times_{\gg/G}T^*\B/G 
+\simeq (T^*\B/G \times_{\gg}T^*\B/G)/G 
+}
+$$
+Note that $\St_G^u$ has a nontrivial derived structure since we work over $\gg$ rather than the nilpotent cone.
+Note as well that we could equivalently work over the formal completion of $\gg$ along the nilpotent cone.
+ Introduce the  unipotent affine Hecke category
+ $$
+ \xymatrix{
+ \H^{\affine,u}_G=\DCoh(\St_G^u)
+}$$
+and the unipotent commuting stack 
+$$
+\xymatrix{
+\Loc_G(T)^u = \{ (g_1, g_2) \in \hat G_u \times G \, |\, g_1 g_2 g_1^{-1} g_2^{-1} = 1\}/G 
+}
+$$ 
+of local systems where the first monodromy  $g_1 \in \hat G_u$ is in the formal neighborhood of the unipotent elements
+$ G_u\subset G$.
+Now compatibly with \autoref{intro Hecke thm}, our methods provide the following. 
+
+ 
+ 
+\begin{theorem} There are canonical identifications
+$$ \xymatrix{
+ \DCoh_{\P}(\Loc_G(T)^u)\ar[r]^-\sim &  \Center(\H^{\affine, u}_G) 
+&
+\Trace(\H^{\affine, u}_G) \ar[r]^-\sim & \DCoh_\N(\Loc_G(T)^u)
+} $$
+which are  $E_2$-monoidal and $S^1$-equivariant  respectively.
+\end{theorem}
+
+Furthermore, one can introduce the natural $\GG_m$-dilation action on $\gg$ and the induced action on $\St_G^u$. 
+Introduce the $\GG_m$-equivariant unipotent affine Hecke category
+ $$
+ \xymatrix{
+ \H^{\affine,u}_{G\times \GG_m}=\DCoh(\St_G^u/\GG_m)
+}$$
+and the twisted unipotent commuting stack 
+$$
+\xymatrix{
+\Loc_G(T)^u_{\GG_m} = \{ (g_1, g_2, z) \in \hat G_u\times G \times \GG_m \, |\, g_1 g_2  (g_1^{-1})^z g_2^{-1} = 1\}/(G\times \GG_m)
+}
+$$ 
+where the first monodromy $g_1 \in \hat G_u$ is in the formal neighborhood  of the unipotent elements $ G_u\subset G$,
+and $(g_1^{-1})^z \in \hat G_u$ denotes the  dilation of its inverse by the scalar $z\in \GG_m$.
+Now our methods provide the following.
+
+
+ 
+\begin{theorem} There are canonical identifications
+$$
+\xymatrix{
+ \DCoh_{\P}(\Loc_G(T)^u_{\GG_m})\ar[r]^-\sim &  \Center(\H^{\affine, u}_{G\times \GG_m}) 
+&
+\Trace(\H^{\affine, u}_{G\times \GG_m}) \ar[r]^-\sim & \DCoh_\N(\Loc_G(T)^u_{\GG_m})
+}
+$$
+which are  $E_2$-monoidal and $S^1$-equivariant  respectively.
+\end{theorem}
+
+
+%%%
+
+
+\subsubsection{Hecke categories, character sheaves and geometric Langlands}
+We conclude this section with a brief, informal discussion of the place of \autoref{intro Hecke thm}, and its variants, within geometric representation theory.
+To match with the conventions of the subject, and for the purposes of this section only, 
+the reductive group denoted above by $G$ will be denoted $\Gv$ since it will arise naturally as a Langlands dual group.
+
+
+The unipotent Steinberg stack $\St^u_{\Gv}$
+% $$\St_{\Gv}=(T^*{\mathcal B}^\vee \times_{\gg^*} T^*{\mathcal B}^\vee)/G^\vee$$ 
+plays the central role 
+in Kazhdan-Lusztig's solution  \cite{KL}  of the Deligne-Langlands
+conjecture on representations of affine Hecke algebras (see also \cite{CG}):
+the Grothendieck group of $\GG_m$-equivariant coherent sheaves on $\St^u_{\Gv}$ is isomorphic to the affine Hecke algebra of $G$. 
+This  enables one to classify irreducible representations of the affine Hecke algebra
+%(with equivariant parameter $q\in {\mathbb C}^\times$) 
+in terms of $q$-commuting pairs.
+%$$ \{ (g_1,g_2) \in G\times G \, |\, g_1g_2 g_1^{-1}g_2^{-q}= 1\}/G.$$
+
+Bezrukavnikov~\cite{roma} has categorified the Kazhdan-Lusztig realization of the affine Hecke algebra: the standard categorification   in terms of mixed sheaves
+on the affine flag variety of $G$ is equivalent to the categorification by
+$\GG_m$-equivariant coherent sheaves on $\St^u_{\Gv}$.
+The affine Hecke category appears naturally in the geometric Langlands program as  the modifications acting on sheaves on moduli stacks of $G$-bundles with
+parabolic structure.  Bezrukavnikov's theorem realizes the geometric Langlands duality for these modifications, or in other words the tamely ramified generalization of the geometric Satake theorem. It is the centerpiece in the geometric approach to a wide variety of problems in representation theory \cite{romaICM}.
+
+With Geometric Langlands and other natural problems in mind, it is meaningful to study the representation theory of the affine Hecke category itself.
+By abstract nonsense, any dualizable module of a monoidal category has a character, which is an object in the trace category.
+Thus by \autoref{intro Hecke thm} and its variants,  characters of dualizable modules of the affine Hecke category give coherent sheaves with nilpotent singular support on the commuting
+stack $\Loc_{G^\vee}(T)$ and its unipotent and twisted variants. Note that this is consonant with the Deligne-Langlands classification of representations of the affine Hecke algebra
+ in terms of $q$-commuting pairs.
+%(here $q=1$ since we have ignored the action of ${\mathbb C}^\times$). 
+(This relation between the categorified and classical will be pursued in \cite{helm}.)
+
+It is also natural to relate \autoref{intro Hecke thm} to the character theory of the finite Hecke category of
+Borel-biequivariant $\D$-modules on $\Gv$. The main result of \cite{character} identifies the monoidal center and trace 
+of the finite Hecke category with 
+the category of unipotent character sheaves on $\Gv$, that is, adjoint-equivariant $\D$-modules on $\Gv$ with nilpotent singular support and  trivial generalized central character.
+%
+%Let $\H_{G^\vee}=\D(B^\vee\backslash G^\vee/B^\vee)$ denote the finite Hecke category of Borel-biequivariant $\D$-modules on $\Gv$. 
+%Let $\D_{\N}(\Gv/\Gv)$ denote the category of Lusztig {\em character sheaves}, i.e., adjoint-equivariant $\D$-modules with nilpotent singular support
+%on the group. We denote by $\D_{\N}(\Gv/\Gv)^u$ the full subcategory of unipotent character sheaves, i.e., character sheaves
+%with trivial central character (or those which arise via the horocycle correspondence from $\D(B^\vee\backslash \Gv/B^\vee)$).
+%
+%\begin{theorem}[\cite{character}] 
+%There are canonical identifications of the center and trace
+%$$
+%\xymatrix{
+%\Trace(\H_\Gv) \ar[r]^-\sim& \D_{\N}(\Gv/\Gv)^{u}  \ar[r]^-\sim &  \Center(\H^\affine_\Gv) 
+%}
+%$$
+%\end{theorem}
+The relation between this  and   \autoref{intro Hecke thm} is given by the results of \cite{conns, reps}. Namely, 
+coherent sheaves on a loop stack, such as the Steinberg stack $\St_{G^\vee} = L(B^\vee\backslash G^\vee/ B^\vee)$ or commuting stack $\Loc_{\Gv}(T^2) = L(G^\vee/G^\vee)$, recover $\D$-modules on the stack via the process of $S^1$-localization and restriction to small loops. 
+%Moreover, the Steinberg stack $$\St_\Gv=B^\vee/B^\vee \times_{G^\vee/G^\vee} 
+%B^\vee/B^\vee$$ is the loop space of the flag stack $$BB^\vee \times_{B\Gv} BB^\vee= B^\vee\backslash \Gv/B^\vee,$$
+%and the commuting stack bears the same relation to the adjoint quotient: $$\Loc_{\Gv}(T)=L(G^\vee/G^\vee).$$
+%(Note that the appearance of the unipotency restriction on character sheaves shows that $S^1$ localization and 
+%passing to traces do not commute on the nose.)
+This supports the perspective that $\DCoh_\N(\Loc_G(T))$ is the spectral realization of 
+the putative category of ``affine character sheaves" for the $p$-adic group associated to $G$. 
+
+
+Finally, the trace category $\DCoh_\N(\Loc_{G^\vee}(T))$ 
+is also closely related to the genus one case of the geometric Langlands conjecture. As formulated in \cite{ag},
+ the spectral side of the geometric Langlands conjecture on a smooth projective curve $C$ is the category
+$\DCoh_\N({ \rm Conn}_{G^\vee}(C))$ of coherent sheaves with nilpotent singular support on the derived stack of flat $G^\vee$-connections on $C$.
+Note that the de Rham space ${ \rm Conn}_{G^\vee}(C)$ can be identified analytically, though not algebraically, with the Betti space $\Loc_{G^\vee}(C)$.
+But unlike the de Rham space, the Betti space and hence the category $\DCoh_\N(\Loc_{\Gv}(C))$ is  a topological invariant
+of $C$. Thus the category $\DCoh_\N(\Loc_{G^\vee}(T))$ 
+ provides a topological version of the genus one geometric
+Langlands spectral category, and
+\autoref{intro Hecke thm} ties it to the 
+representation theory of the affine Hecke category. 
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsection{Standing assumptions}
+Unless otherwise noted, our standing assumptions are as follows:
+
+We work over a characteristic zero base field $k$.  
+
+By a \demph{category} we will mean a $k$-linear stable dg-category or $k$-linear stable $\oo$-category.
+
+By a \demph{stack} $\X$, we will mean a derived Artin stack over $k$ which is quasi-compact, almost of finite-presentation, and geometric.  This implies that $\QCsh(\X) \simeq \Ind \DCoh(\X)$ by \cite{DrinfeldGaitsgory}.  % We will often assume that our stack is perfect in the sense of \cite{BFN}, so that $\QC(\X) \simeq \Ind \Perf(\X)$.  When dealing with quasi-smooth stacks, we will sometimes find it convenient to further assume that it is a global complete intersection stack in the sense of \cites{ag}*{Section~8}, so that $\QCsh_\Lambda(\X) \simeq \Ind \DCoh_\Lambda(\X)$.
+
+%Note that this class includes all global quotient stacks in characteristic zero.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Acknowledgements}
+We gratefully acknowledge the support of NSF grants DMS-1103525 (DBZ), DMS-1319287 (DN),
+and an NSF Postdoctoral Fellowship (AP).
+
+%\end{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Base-change and descent with support}\label{sect: supp}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{Preliminaries}
+
+We begin by collecting some  basic notions about the singular support of coherent complexes (see~\cite{ag}
+for a comprehensive account).
+\label{na:supt} 
+
+
+
+\subsubsection{Odd cotangent bundle}
+Let $X$ be a quasi-smooth derived stack and $\LL_X$  its cotangent complex. 
+
+
+Let $X_{cl}$ denote the underlying  classical stack of $X$. Introduce the shifted cotangent complex
+$$
+\xymatrix{
+\SuppSp_X = \Spec_{X_{cl}} \Sym_{X_{cl}} H^1( \LL_X^\vee)
+\simeq (\Spec_{X} \Sym_{X}  \LL_X^\vee[1])_{cl}
+}$$
+There is a natural affine projection $\SuppSp_X \to X_{cl}$ with fiberwise $\GG_m$-action and the fiber $\SuppSp_X|_x$ at a point $x\in X_{cl}$ is the degree $-1$ cohomology of $\LL_Z|_x$. Informally, one can think of $\SuppSp_X \to X_{cl}$ as a bundle of vector spaces of varying dimensions. We denote by $\{0\}_X\subset \SuppSp_X$ the zero-section.
+
+\begin{example}
+If $Z$ is a smooth scheme, and $X = LZ = \Map(S^1, Z)$ is its loop space, then $\SuppSp_X \to X_{cl}$ is the usual cotangent bundle $T^*_Z \to Z$.
+\end{example}
+
+
+\begin{example}
+If $X = BG$ is a classifying stack, then $\SuppSp_X \simeq \gg^*/G \to BG $ is the coadjoint quotient.
+\end{example}
+
+
+\subsubsection{Microlocalization}
+
+Let $X$ be a quasi-smooth derived stack. Let $\Con X $ denote the set of arbitrary unions of closed conic subsets of $\SuppSp_X$. 
+An important invariant of any $\F\in\QC^!(X)$ is its singular support 
+$$
+    \supp \F \subset \SuppSp_X
+    $$
+It is a conic Zariski-closed subset when $\F\in \DCoh(X)$ and in general 
+a union of conic Zariski-closed subsets.  
+
+Singular support is a smooth-local notion and given by the  following construction for $X$ affine (see also the description of \autoref{lci remark}). 
+There is a natural map of graded commutative $\O(X)$-algebras
+    $$
+\xymatrix{
+\O({\SuppSp_X}) \ar[r] & \mathit{HH}^{ev}(X)
+}    
+$$
+to the even Hochschild cohomology 
+restricting to maps 
+$$
+\xymatrix{
+\O(X_{cl})\ar[r] &  \mathit{HH}^0(X) & H^{1}(\LL_X^\vee)\ar[r] & \mathit{HH}^2(X)
+}
+$$ 
+In turn, there is natural map from $\mathit{HH}^{ev}(X)$
+ to the graded center of the homotopy category of $\QC^!(X)$.
+%By definition, 
+The singular support $ \supp \F \subset \SuppSp_X$ of an object $\F\in \QC^!(X)$ is  its traditional support under the induced central action of $\O({\SuppSp_X})$.
+
+   
+   Let $\Con X$ denote the set of conic Zariski-closed subsets of $\SuppSp_X$.
+    For any $\Lambda \in \Con X$, one defines the full subcategory
+        $$ 
+        \xymatrix{
+        i_{\Lambda} \colon \QCsh_{\Lambda}(X) \ar@{^(->}[r] &  \QC^!(X) 
+        }
+        $$
+         of ind-coherent complexes supported along $\Lambda$. 
+    The inclusion $i_{\Lambda}$ admits a right adjoint 
+    $$
+    \xymatrix{
+    \RGamma_{\Lambda}: \QC^!(X) \ar[r] &  \QC_\Lambda^!(X) 
+    }
+    $$
+     We will often regard $\QCsh_{\Lambda}(X)$ as a subcategory of $\QCsh(X)$ via the embedding $i_{\Lambda}$, and 
+     also regard $\RGamma_\Lambda$ as an endofunctor of  $\QCsh(X)$.
+     
+
+    
+    We set $\DCoh_\Lambda(X) = \DCoh(X) \cap \QC^!_\Lambda(X)$. By \cite[Cor. 8.2.8]{ag}, for  global complete intersection stacks (in the sense of \cite[Sect. 8.2]{ag}), we have $\QC^!_\Lambda(X) = \Ind \DCoh_\Lambda(X)$. 
+  
+\begin{remark}\label{lci remark} For $\F \in \DCoh X$, one has $\supp \F \subset \{0\}_X$ if and only if $\F \in \Perf X$.  This observation can be upgraded to a geometric description of $\supp \F$ as follows.
+
+  Suppose that $\eta \colon \Spec k \to X$ is a geometric point, and that in a neighborhood of $\eta$, one has a presentation of $X$ as an iterated fiber 
+\[ \xymatrix{
+X \ar@{^(->}[r]\ar[d] & X' \ar@{^(->}[r]\ar[d] & M \ar[d]^{f_1,\ldots,f_n} \\
+\{0 \in \AA^n\} \ar@{^(->}[r] & \AA^1 \times \{0\in \AA^{n-1}\} \ar@{^(->}[r] & \AA^n } 
+\]
+where $M$ is affine and smooth.
+Then one can interpret $df_1$ as a section of $\SuppSp X$ and 
+one has
+\[ \res{df_1}{\eta} \not \in \res{\supp \F}{\eta}  \subset \res{\SuppSp X}{\eta} \]
+if and only if $\F$ is contained in the smallest thick subcategory of $\DCoh X$ generated by pullbacks from $\DCoh X'$.
+Informally speaking,  this is the  case when  ``$\F$ extends in the $f_1$ direction near $\eta$''.
+\end{remark}
+
+
+\begin{lemma}\label{lem:multi-local}
+     For $\Lambda, \Lambda' \in \Con X$, there is a natural equivalence $\RGamma_{\Lambda} \circ \RGamma_{\Lambda'} \simeq\RGamma_{\Lambda \cap \Lambda'}$.
+
+   
+\end{lemma}
+
+\begin{proof} See~\cite[Prop. 2.2.6]{ag}.
+\end{proof}
+
+%%%
+
+\subsubsection{Functoriality}
+
+
+        Associated to a map $f \colon X \to Y$ is a correspondence
+        \begin{equation}\label{eq basic corr}
+\xymatrix{
+\SuppSp_{X} & \ar[l]_-{df^*} \SuppSp_Y \times_Y X \ar[r]^-{\tilde f} & \SuppSp_Y
+}
+\end{equation}
+
+      \begin{defn} Let $f:X\to Y$ be a map of quasi-smooth stacks.
+    \begin{enumerate}
+      \item Given a subset $U \subset \SuppSp_X$, we may form the subset
+      $$
+       f_* U = \tilde f ((df^*)^{-1}(U)) \subset \SuppSp_Y
+      $$
+      If $f:X\to Y$ is proper, then $\tilde f$ is proper, and this defines a map
+        $$
+        \xymatrix{
+         f_* : \Con X \ar[r] &  \Con Y %  &  f_* \Lambda_X = \tilde f ((df^*)^{-1}(\Lambda_X)). 
+         }
+         $$
+   
+      \item Given a subset $V \subset \SuppSp_Y$, we may form the subset
+      $$
+       f^! V =  df^*(X \times_Y V) \subset \SuppSp_X
+      $$
+      If $f:X\to Y$ is quasi-smooth, then $df^*$ is a  closed immersion, and this defines a map
+                            $$
+            \xymatrix{
+             f^! : \Con Y \ar[r] & \Con X % &   f^! \Lambda_Y = df^*(X \times_Y \Lambda_Y)
+             }
+             $$  
+                             \end{enumerate}
+
+
+\end{defn}
+
+\begin{lemma}\label{lem:supt-funct}  Let $f:X\to Y$ be a map of quasi-smooth stacks.
+    \begin{enumerate}
+      \item Suppose that $\F\in \QC^!(X)$ and that $f$ is schematic and quasi-compact.  Then, we have 
+      $$\supp f_*\F \subset f_*\supp \F
+      $$
+      Thus if % for $\Lambda_X \in \Con X$,  $\Lambda_Y \in \Con Y$ with 
+      $ 
+      \tilde f_*\Lambda_X \subset \Lambda_Y,
+      $ then
+      $$
+      f_*(\QC^!_{\Lambda_X}(X)) \subset \QC^!_{\Lambda_Y}(Y)
+      $$
+      
+              \item Suppose that $\F\in \QC^!(Y)$.  Then, we have 
+      $$\supp f^!\F \subset f^! \supp \F
+      $$
+        Thus if % for $\Lambda_X \in \Con X$,  $\Lambda_Y \in \Con Y$ with 
+      $ 
+     f^!\Lambda_Y \subset \Lambda_X,
+      $ then
+      $$
+      f^!(\QC^!_{\Lambda_Y}(Y)) \subset \QC^!_{\Lambda_X}(X)
+      $$
+   
+                  \end{enumerate}
+
+  \end{lemma}
+
+\begin{proof} See \cite[Lemma 7.4.5]{ag} for pushforwards and \cite[Lemma 7.4.2]{ag} for pullbacks.
+\end{proof}
+
+
+We have the following partial converse to \autoref{lem:supt-funct}.
+\begin{prop}\label{prop: functorial support} Let $f \colon X\to Y$ be a map of quasi-smooth stacks.
+
+\begin{enumerate}
+\item Suppose that $f$ is schematic and proper.  Then  $\QCsh_{f_* \Lambda_X}(X)$ is the smallest full subcategory of $\QCsh(Y)$ containing the essential image $f_*(\QCsh_{\Lambda_X}(X))$ and closed under colimits.
+\item Suppose that $f$ is quasi-smooth.  Then  $\QCsh_{f^! \Lambda_Y}(X)$ is the smallest full subcategory of $\QCsh(X)$ containing the essential image $f^!(\QCsh_{\Lambda_Y}(Y))$ and closed under colimits and tensoring by objects of $\QC(X)$.
+\end{enumerate}
+%We could write this schematically as
+%$$
+%\xymatrix{
+%\langle f_*(\QC^!_{\Lambda_X}(X)) \rangle = \QC^!_{f_*\Lambda_X}(Y)
+%&
+%\langle f^!(\QC^!_{\Lambda_Y}(Y)) \rangle_{\QC(Y)} \simeq \QC^!_{f^!\Lambda_Y}(X)
+%}
+%$$
+\end{prop}
+
+
+\begin{proof} See  \cite[Prop. 7.4.19]{ag} for assertion (i) and  \cite[Prop. 7.4.14]{ag} for asserion (ii).
+\end{proof}
+
+
+\begin{remark}
+The proposition implies that for $\F' \in \DCoh(X')$ (resp., $\F \in \DCoh(X)$) the singular support $\supp f_* \F \in \Con X$ (resp., $\supp f^! \F' = \supp f^* \F' \in \Con X'$) depends only on $\supp \F' \in \Con X'$ (resp., $\supp \F \in \Con X$).
+
+\end{remark}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Relative tensor products}
+
+\begin{prop}\label{prop: tensor product} Let $X_1,X_2$ be quasi-smooth stacks over a smooth separated base $Y$. Then the functor
+of exterior product over $Y$ induces an equivalence
+$$\xymatrix{\DCoh(X_1) \otimes_{\Perf(Y)} \DCoh(X_2) \ar[dr]^-{\sim} \ar[rr]^-{\boxtimes_Y}&& \DCoh(X_1 \times_Y X_2)\\
+ &    \DCoh_{\Lambda}(X_1 \times_Y X_2)\ar@{^(->}[ur]& }$$
+where $\Lambda = i^!(\SuppSp_{X_1\times X_2})$ for 
+$i: X_1 \times_Y X_2 \to X_1 \times X_2$.
+\end{prop}
+
+\begin{proof} Recall by \cite{toly}*{Proposition B.1.1} that $\boxtimes_Y$ is fully faithful.  By \cite{toly}*{Theorem~B.2.4} exterior products over $k$ generate $\DCoh(X_1 \times X_2)$.   Observe that $i$ is an affine quasi-smooth morphism between quasi-smooth stacks, since it is a base-change of the diagonal of $Y$.  Thus the proof of \cite{ag}*{Prop.~7.4.12} implies that the essential image of $i^*$ generates $\DCoh_Y(X_1 \times_Y X_2)$.\end{proof}
+
+%%%%
+
+\subsection{Maps of pairs}
+
+
+
+\begin{defn} Let $X, Y$ be quasi-smooth stacks, and $\Lambda_X\in \Con X, \Lambda_Y\in \Con Y$. 
+
+
+Define a \demph{map of pairs  $f\colon (X,\Lambda_X)\to (Y,\Lambda_Y)$} to be a map 
+$
+f\colon X \to  Y 
+$ such that 
+$
+f_*\Lambda_X \subset \Lambda_Y.
+$
+
+In this case, we say ``$f$ takes $\Lambda_X$ to $\Lambda_Y$".
+\end{defn}
+
+\begin{remark}
+Returning to the correspondence~(\autoref{eq basic corr}), let us spell out the above definition. 
+
+For a map of pairs $f\colon (X,\Lambda_X)\to (Y,\Lambda_Y)$, we require
+%$$
+%\xymatrix{
+%\tilde f( (df^*)^{-1}( \Lambda_X)) \subset \Lambda_Y 
+%}
+%$$
+%or equivalently
+$$
+\xymatrix{ 
+(df^*)^{-1}( \Lambda_X) \subset X \times_Y \Lambda_Y
+}$$
+If $f\colon X\to Y$ is quasi-smooth,  so that $df^*$ is a closed immersion, then we can equivalently require
+ $$df^*(X \times_Y \SuppSp_Y) \cap \Lambda_X \subset df^* (X \times_Y \Lambda_Y)
+ $$
+With our previous notation, this  can be rephrased in the form
+ $$f^!\SuppSp_Y \cap \Lambda_X \subset f^!\Lambda_Y
+ $$
+\end{remark}
+
+\begin{lemma}
+If $f\colon(X,\Lambda_X)\to (Y,\Lambda_Y)$ is a map of pairs,  then $f_*$ takes $\RGamma_{\Lambda_X}$-local objects to $\RGamma_{\Lambda_Y}$-local objects.  
+If $f$ is proper and quasi-smooth, then $f$ provides a map of pairs $f\colon(X,\Lambda_X)\to (Y,\Lambda_Y)$ if and only if $f_* \DCoh_{\Lambda_X}(X) \subset \DCoh_{\Lambda_Y}(Y)$.
+\end{lemma}
+
+\begin{proof}
+Both assertions are immediate from \autoref{lem:supt-funct}.
+\end{proof}
+
+\begin{defn} Let $X, Y$ be quasi-smooth stacks, and $\Lambda_X\in \Con X, \Lambda_Y\in \Con Y$. 
+
+
+
+Define a \demph{strict map of pairs  $f\colon(X,\Lambda_X)\to (Y,\Lambda_Y)$} to be a map 
+$
+f\colon X \to  Y 
+$ such that 
+$$
+\xymatrix{ 
+(df^*)^{-1}( \Lambda_X) = X \times_Y \Lambda_Y
+}$$
+
+In this case, we say ``the $f$-preimage of  $\Lambda_Y$ is precisely  $\Lambda_X$".
+
+\end{defn}
+
+\begin{remark}
+If $f \colon X\to Y$ is quasi-smooth,  so that $df^*$ is a closed immersion, then 
+$f \colon (X,\Lambda_X)\to (Y,\Lambda_Y)$ is a strict map of pairs if and only if
+ $$df^*(X \times_Y \SuppSp_Y) \cap \Lambda_X = df^* (X \times_Y \Lambda_Y)
+ $$
+With our previous notation, this  can be rephrased in the form
+ $$f^!\SuppSp_Y \cap \Lambda_X = f^!\Lambda_Y
+ $$
+\end{remark}
+
+
+
+In practice, the above definition is too restrictive.
+
+\begin{defn} Let $X, Y$ be quasi-smooth stacks, and $\Lambda_X, \Lambda'_X \in \Con X, \Lambda_Y\in \Con Y$. 
+
+A map $f \colon X\to Y$ is said to be a \demph{strict map of pairs  $f \colon (X,\Lambda_X)\to (Y,\Lambda_Y)$ along $\Lambda'_X $}
+if we have 
+$$
+\xymatrix{
+ (df^*)^{-1}( \Lambda_X\cap \Lambda'_X) =  (df^*)^{-1}(  \Lambda'_X)\cap( X \times_Y \Lambda_Y)
+}$$
+
+In this case, we say ``along $\Lambda'_X$, the $f$-preimage of  $\Lambda_Y$ is precisely  $\Lambda_X$".
+
+
+
+\end{defn}
+
+  \begin{remark}\label{rem:strictness}
+If $f \colon X\to Y$ is quasi-smooth, so that $df^*$ is a closed immersion, then  $f \colon (X,\Lambda_X)\to (Y,\Lambda_Y)$ 
+is a strict map of pairs  along $\Lambda'_X$ if and only if
+$$
+df^*(X \times_Y \SuppSp_Y) \cap \Lambda_X\cap \Lambda'_X  = df^*(X \times_Y \Lambda_Y) \cap \Lambda'_X 
+$$
+With our previous notation, this  can be rephrased in the form
+ $$f^!\SuppSp_Y \cap \Lambda_X \cap \Lambda'_X= f^!\Lambda_Y\cap\Lambda_X'
+ $$
+If in addition $f \colon X\to Y$ is already known to be a map of pairs  $f \colon (X,\Lambda_X)\to (Y,\Lambda_Y)$,
+so that
+ $$
+ f^!\SuppSp_Y \cap \Lambda_X = df^*(X \times_Y \SuppSp_Y) \cap \Lambda_X \subset df^* (X \times_Y \Lambda_Y) = f^!\Lambda_Y
+ $$
+   then it is strict along $\Lambda_X'$ if and only if 
+$$
+   %\pi^{-1} \Lambda_S \cap \Lambda'_X = 
+  \Lambda_X\supset  df^*(X \times_Y \Lambda_Y) \cap \Lambda'_X =   f^!\Lambda_Y \cap \Lambda'_X 
+ $$
+
+\end{remark}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Base-change with support}
+
+\begin{lemma}\label{lem:push-supt} 
+Let $X, Y$ be quasi-smooth stacks, and $\Lambda_X, \Lambda'_X \in \Con X, \Lambda_Y\in \Con Y$. 
+
+
+Suppose that $f: (X,\Lambda_X) \to (Y,\Lambda_Y)$ is a quasi-smooth map of pairs.
+
+Then there is a natural morphism 
+  $$
+  \xymatrix{
+  f_* \circ R\Gamma_{\Lambda_X} \ar[r] & R\Gamma_{\Lambda_Y} \circ f_* %
+  }
+  $$
+  of functors  $\QC^!(X)\to \QC^!_{\Lambda_Y}(Y)$.
+  
+  Furthermore, if $f: (X,\Lambda_X) \to (Y,\Lambda_Y)$ is strict  along $\Lambda'_X$, then the  above morphism is
+  an equivalence when restricted to the full subcategory 
+  $$\QCsh_{\Lambda'_X}(X) \subset \QCsh(X)$$
+  
+
+\end{lemma}
+\begin{proof} First, from the counit $i_{\Lambda_X} \circ R\Gamma_{\Lambda_X}\to 1$, we obtain a map  $f_* \circ R\Gamma_{\Lambda_X} \to f_*$.  Since $f$ is a map of pairs,  $f_* \circ R\Gamma_{\Lambda_X}$ lands in the $R\Gamma_{\Lambda_Y}$-local objects.
+Thus  $f_* \circ R\Gamma_{\Lambda_X} \to f_*$ factors through $R\Gamma_{\Lambda_Y} \circ f_*$.
+
+Now assume  $f$ is strict along $\Lambda'_X$.
+  We must show that the map  
+  $$
+    \xymatrix{
+    f_* \circ \RGamma_{\Lambda_X} \ar[r] & \RGamma_{\Lambda_Y} \circ f_* 
+    }$$
+    is an equivalence on $\QCsh_{\Lambda'_X}(X)$.  
+    
+   % The claim is local on $S$ and on $X$, so we may assume both are affine.  
+    
+    Suppose $\F \in \QCsh_{\Lambda'_X}(X)$.  We must show that the natural map
+     $$
+    \xymatrix{
+    f_* \circ \RGamma_{\Lambda_X} \F \ar[r] &   f_* \F
+    }$$
+    is an $R\Gamma_{\Lambda_Y}$-equivalence.
+%\[ \pi_* \RGamma_{\Lambda_X} \F \longrightarrow \pi_* \F \] is an $\RGamma_{\Lambda_S}$-equivalence.  
+  Equivalently, we must show that the induced map 
+  $$
+  \xymatrix{
+  \RHom_{\QCsh(Y)}(\K, f_* \RGamma_{\Lambda_X} \F) \ar[r] &  \RHom_{\QCsh(Y)}(\K, f_* \F) 
+}  $$
+  is an equivalence for all $\K \in \DCoh_{\Lambda_Y}(Y)$.  
+  
+  Since $f$ is quasi-smooth, $f^*$ exists and is left adjoint to $f_*$, so the above is equivalent to showing that
+  $$
+  \xymatrix{
+   \RHom_{\QCsh(Y)}(f^* \K, R\Gamma_{\Lambda_X} \F) \ar[r] & \RHom_{\QCsh(Y)}(f^* \K, \F) 
+  }$$
+  is an equivalence.  
+  
+  By \autoref{lem:supt-funct} and the comparison between $f^*$ and $f^!$ for quasi-smooth maps (thanks to the fact that $f$ is quasi-smooth hence Gorenstein), 
+  we have $f^* \K \in \QCsh_{f^!\Lambda_Y}(X)$, and thus the above map is equivalent to a map
+  $$ 
+\xymatrix{
+  \RHom_{\QCsh(Y)}(f^* \K, R\Gamma_{f^!\Lambda_Y} R\Gamma_{\Lambda_X} \F) \ar[r] & \RHom_{\QCsh(Y)}(f^* \K, R\Gamma_{f^!\Lambda_Y} \F) 
+}  $$
+
+  Finally, since $\F$ is already $R\Gamma_{\Lambda'_X}$-local, by \autoref{lem:multi-local}, we have that
+  $$
+  \xymatrix{
+   R\Gamma_{f^!\Lambda_Y} R\Gamma_{\Lambda_X} \F \simeq
+    R\Gamma_{f^!\Lambda_Y} R\Gamma_{\Lambda_X} R\Gamma_{\Lambda_X'}  \F \simeq
+     R\Gamma_{f^!\Lambda_Y \cap \Lambda_X \cap \Lambda'_X} \F 
+  }
+  $$
+  The strictness of $f$ along $\Lambda'_X$ precisely guarantees that 
+  \[
+f^!\Lambda_Y \cap \Lambda_X \cap \Lambda'_X   =   f^!\Lambda_Y \cap \Lambda'_X 
+  \qedhere
+  \]
+\end{proof}
+
+%%%
+
+
+
+
+
+\begin{defn}
+Suppose $f\colon X\to Y$ is a map  of quasi-smooth stacks.  
+
+Fix $\Lambda_X\in \Con X$, $\Lambda_Y\in \Con Y$, and define \demph{functors with support conditions}
+$$
+  \xymatrix{
+  \ff_* \colon \QCsh_{\Lambda_X}(X) \ar[r] &  \QCsh_{\Lambda_Y}(Y) & \ff^! \colon \QCsh_{\Lambda_Y}(Y) \ar[r] &  \QCsh_{\Lambda_X}(X) 
+  }
+  $$
+  $$ 
+\xymatrix{
+\ff_* = R\Gamma_{\Lambda_Y} \circ f_* \circ i_{\Lambda_X}  & \ff^! = R\Gamma_{\Lambda_X} \circ f^! \circ i_{\Lambda_Y}
+  }
+  $$
+\end{defn}
+
+\begin{remark}\label{rem:prop-pairs}
+
+
+
+If $f:(X, \Lambda_X) \to (Y,  \Lambda_Y)$ is a map of pairs, then $f_* \QCsh_{\Lambda_X}(X) \subset  \QCsh_{\Lambda_Y}(Y)$, so we need not apply $\RGamma_{\Lambda_Y}$ in the definition of $\ff_*$, or in other words $\ff_*\simeq f_*\circ i_{\Lambda_X}$, and hence $\ff_*$ preserves compact objects.  
+%Let $R_\Lambda$ denote the right adjoint  to $R\Gamma_{\Lambda_Y}$. 
+Thus if in addition $f$ is  proper,  the right adjoint to $\ff_*\simeq f_*\circ i_{\Lambda_X}$ coincides with $\ff^!$.
+  (Note that we still must apply $\RGamma_{\Lambda}$ in the definition of $\ff^!$ in general:  if $f$ is proper but a support condition is not satisfied, then $f^!$ need not be right adjoint to $\ff_*$.\footnote{Example: Let $f:X = Spec k \to Y = \Omega_0 \AA^1=\Spec k[B]$, with $|B|=1$. Set $\Lambda_Y = \{0\}_Y$.  Then $f_* \colon k\mod \to k[B]\mod$ is the usual pushforward with  right adjoint $f^! = \RHom_{k[B]}(k, -)$. However  $\ff^!$  is the colimit-preserving functor $\RHom_{k[B]}(k, k[B]) \otimes_{k[B]} -$.})
+
+Similarly, suppose $f \colon (X,\Lambda_X) \to (Y,\Lambda_Y)$ and $g \colon (Y,\Lambda_Y) \to (Z,\Lambda_Z)$ are proper maps of pairs.  Then $h = g \circ f$ is also a proper map of pairs, and there is a natural equivalence $\hh_* \simeq \gg_* \circ \ff_*$. By the above discussion, this follows from functoriality of the usual pushforwards. Moreover, taking right adjoints, we obtain a natural equivalence $\hh^! \isom \ff^! \circ \gg^!$.
+\end{remark}
+
+
+%%%
+
+It will be crucial for us to study ``base-change'' for these functors with support conditions.  First, we recall the following general context for discussing base change equivalences from \cite{LurieHA}*{6.2.3.13}.
+
+\begin{defn}  Suppose given a diagram of $\infty$-categories
+  \[ \xymatrix{
+  \C \ar[d]_G \ar[r]^U & \D \ar[d]^{G'} \\ 
+  \C'  \ar[r]_V & \D' } \]
+  which commutes up to a specified equivalence 
+  $$
+  \xymatrix{
+  \alpha \colon V \circ G \ar[r]^-\sim & G' \circ U 
+  }
+  $$
+  
+  (1) We say that the square is \demph{left adjointable} if the functors $G$ and $G'$  admit left adjoints $F$ and $F'$, and base-change holds:  the composite transformation
+  \[ 
+  \xymatrix{
+  F' \circ V \ar[r]^-{\eta} &  F' \circ V \circ G \circ F \ar[r]^-{\alpha} &  F' \circ G' \circ U \circ F \ar[r]^-{\epsilon} & U \circ F 
+  }\]
+  is an equivalence, where $\eta$ and $\epsilon$ are the respective unit and counit of adjunctions.
+  
+  (2) Dually, the square is \demph{right adjointable} if the functors $G$ and $G'$ admit right adjoints $H$ and $H'$, and the composite transformation
+  \[   \xymatrix{
+U \circ H  \ar[r]^-\eta &  H' \circ G' \circ U \circ H \ar[r]^-{\alpha^{-1}} &  H' \circ V \circ G \circ H \ar[r]^-{\epsilon} &  H' \circ V 
+}
+\] 
+  is an equivalence, where $\eta$ and $\epsilon$ are the respective unit and counit of adjunctions.
+\end{defn}
+
+\begin{defn} A {\em strict Cartesian diagram of pairs} is a Cartesian diagram of quasi-smooth stacks which is also a commutative diagram of maps of pairs
+\[ \xymatrix{
+  (Z = X \times_S X', \Lambda_Z) \ar[r]^-{p_2} \ar[d]_{p_1} &  (X', \Lambda_{X'}) \ar[d]^{q} \\
+  (X, \Lambda_X) \ar[r]_{p} & (Y, \Lambda_Y) } \]
+satisfying the strictness condition
+$$\Lambda_Z \supset p_1^! \Lambda_X \cap p_2^! \Lambda_{X'}$$
+\end{defn}
+
+\begin{remark} If $p_1$ and $p_2$ are in addition assumed quasi-smooth, then by \autoref{rem:strictness} the strictness condition
+$\Lambda_Z \supset p_1^! \Lambda_X \cap p_2^! \Lambda_{X'}$ above is equivalent to any of the following:
+
+\begin{itemize}
+\item $p_1$ is strict along $p_2^!\Lambda_{X'}$;
+\item $p_2$ is strict along $p_1^! \Lambda_{X}$.
+\end{itemize}
+
+\end{remark}
+
+
+
+
+
+Proper base-change can be worded as a right adjointability condition.
+
+\begin{prop}\label{prop:adjt-supt-R}  Consider a strict Cartesian diagram of pairs
+\[ \xymatrix{
+  (Z = X \times_S X', \Lambda_Z) \ar[r]^-{p_2} \ar[d]_{p_1} &  (X', \Lambda_{X'}) \ar[d]^{q} \\
+  (X, \Lambda_X) \ar[r]_{p} & (Y, \Lambda_Y) } \]
+
+Assume:
+\begin{itemize} 
+\item
+  $p$ is proper (and consequently so is $p_2$).
+%\item $p$, $q$, $p_1$, and $p_2$ are all maps of pairs;
+\item $p_1$ is quasi-smooth.
+%\item Strictness: $p_1$ is strict along 
+%any $\Lambda'_Z\in \Con Z$ contained in  
+%$p_2^! \Lambda_{X'}$.
+%(and hence along their union).
+\end{itemize}
+
+Then:
+\begin{enumerate}
+    \item  We have adjunctions
+    $$
+    \xymatrix{
+    (\pp_* =R\Gamma_{\Lambda_Y}\circ p_*, \pp^! = \RGamma_{\Lambda_X} \circ p^!) &
+    (\pp_{2*} =R\Gamma_{\Lambda_{X'}}\circ p_{2*}, \pp_2^! = \RGamma_{\Lambda_Z} \circ p_2^!)
+    }$$
+   
+      \item The diagram of pushforwards
+\[  
+      \xymatrix{
+      \ar[r]^{\pp_{2*}} \ar[d]_{\pp_{1*}} \QCsh_{\Lambda_Z}(Z) & \QCsh_{\Lambda_{X'}}(X') \ar[d]^{\qq_*}  \\
+       \ar[r]_{\pp_*} \QCsh_{\Lambda_X}(X) &  \QCsh_{\Lambda_Y}(Y)  } \]
+      admits a natural equivalence  
+      $$
+      \xymatrix{
+      \pp_* \circ \pp_{1*} \simeq   \pp_{2*} \circ \qq_*
+      }
+      $$
+ and     is right adjointable: the resulting  base-change 
+      morphism
+      \[ 
+      \xymatrix{
+      \pp_{1*} \pp_2^! \ar[r] &  \pp^! \circ \qq_* 
+      }
+      \]
+      is an equivalence.
+    \end{enumerate}
+  \end{prop}
+  
+  \begin{proof}
+         Point (i) and the functoriality equivalence of point (ii) are immediate from  \autoref{rem:prop-pairs}.         The adjointability morphism of point (ii) is the composite
+       \[ 
+       \xymatrix{
+       \pp_{1*} \circ \pp_2^! \simeq p_{1*} \circ \RGamma_{\Lambda_Z} \circ p_2^! \ar[r] &  \RGamma_{\Lambda_X} \circ p_{1*} \circ p_2^! \ar[r] & \RGamma_{\Lambda_X} \circ p^! \circ q_* \simeq  \pp^! \circ \qq_*
+       } 
+       \]
+       Note that the second arrow is an equivalence by the usual base-change theorem for $\QCsh$.  To see that the first arrow is an equivalence we apply \autoref{lem:push-supt} as follows:
+
+       Note that the essential image of $p_2^!$ on $\QCsh_{\Lambda_{X'}}(X')$ lies in $\QCsh_{p_2^! \Lambda_{X'}}(Z)$ by \autoref{lem:supt-funct}.  Since $p_2$ is not assumed quasi-smooth, $p_2^! \Lambda_{X'}$ need not be closed and by $\QCsh_{p_2^! \Lambda_{X'}}(Z)$ we mean the subcategory of $\QCsh(Z)$ generated under colimits by all coherent complexes on $Z$ whose microsupport is contained is a conical closed subset contained in $p_2^! \Lambda_{X'}$.   Thus it is enough to show that the natural morphism
+       \[ p_{1*} \circ \RGamma_{\Lambda Z} \longrightarrow \RGamma_{\Lambda_X} \circ p_{1*} \]
+       is an equivalence on $\QCsh_{\Lambda'_Z}(Z)$ for each $\Lambda'_Z \in \Con Z$ contained in $p_2^! \Lambda_{X'}$.
+
+       Since the diagam is a strict Cartesian diagram of pairs and $p_1$ is quasi-smooth, \autoref{rem:strictness} implies that $p_1$ is strict along $p_2^! \Lambda_{X'}$ and thus along each such $\Lambda'_Z$.  \autoref{lem:push-supt} now completes the proof.\footnote{The reader can note that we needed slightly less than a strict Cartesian diagram.  The strictness is equivalent to $p_1$ being strict along $p_2^! \Lambda_{X'}$, while we needed it only along the union of all conical closed subsets of $p_2^! \Lambda_{X'}$.  If, as in our examples, $p_2$ is also quasi-smooth then this distinction disappears.}
+  \end{proof}
+
+
+With slightly more stringent conditions, we can interpret the (dual) base-change equivalence as an adjointability statement for the diagram of $!$-pullbacks (instead of pushfowards).
+
+\begin{prop}\label{prop:adjt-supt-L}  Consider a strict Cartesian diagram of pairs
+  \[ \xymatrix{
+  (Z = X \times_S X', \Lambda_Z) \ar[r]^-{p_2} \ar[d]_{p_1} &  (X', \Lambda_{X'}) \ar[d]^{q} \\
+  (X, \Lambda_X) \ar[r]_{p} & (Y, \Lambda_Y) } \]
+
+Assume:
+\begin{itemize} 
+\item
+$p$ and $q$ are proper (and consequently so are $p_1$ and $p_2$).
+%\item
+%  $p$, $q$, $p_1$, and $p_2$ are all maps of pairs
+\item
+  $p_2$ is quasi-smooth.
+
+\end{itemize}
+
+  Then:
+  \begin{enumerate}
+    \item   
+    We have adjunctions
+    $$
+    \xymatrix{
+    (\pp_* =R\Gamma_{\Lambda_Y}\circ p_*, \pp^! = \RGamma_X \circ p^!) &
+    (\qq_{*} =R\Gamma_{\Lambda_{Y}}\circ q_{*}, \qq^! = \RGamma_{\Lambda'_X} \circ q^!)
+    }$$
+    $$
+    \xymatrix{
+    (\pp_{1*} =R\Gamma_{\Lambda_X}\circ p_{1*}, \pp_1^! = \RGamma_{\Lambda_Z} \circ p_1^!) &
+    (\pp_{2*} =R\Gamma_{\Lambda_{X'}}\circ p_{2*}, \pp_2^! = \RGamma_{\Lambda_Z} \circ p_2^!)
+    }$$   
+    
+     \item The diagram of pushforwards
+\[  
+      \xymatrix{
+      \ar[r]^{\pp_{2*}} \ar[d]_{\pp_{1*}} \QCsh_{\Lambda_Z}(Z) & \QCsh_{\Lambda_{X'}}(X') \ar[d]^{\qq_*}  \\
+       \ar[r]_{\pp_*} \QCsh_{\Lambda_X}(X) &  \QCsh_{\Lambda_Y}(Y)  } \]
+      admits a natural equivalence  
+      $$
+      \xymatrix{
+      \pp_* \circ \pp_{1*} \simeq   \pp_{2*} \circ \qq_*
+      }
+      $$
+    \item The diagram of pullbacks
+      \[  
+      \xymatrix{
+      \QCsh_{\Lambda_Y}(Y) \ar[d]_{\qq^!} \ar[r]^{\pp^!} & \QCsh_{\Lambda_X}(X) \ar[d]^{\pp_1^!} \\
+      \QCsh_{\Lambda_{X'}}(X') \ar[r]_{\pp_2^!} & \QCsh_{\Lambda_Z}(Z) } \]
+       admits  a natural equivalence 
+       $$
+       \pp_1^! \circ \pp^! \isom \qq^! \circ \pp_2^!
+       $$
+and is left adjointable: the resulting base-change 
+      morphism
+      \[ \xymatrix{
+      \pp_{2*} \circ \pp_1^! \ar[r]^-\sim & \qq^! \circ \pp_* 
+      }\]
+      is an equivalence.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof} Points (i) and (ii) are immediate from \autoref{rem:prop-pairs}.
+The functoriality equivalence of point (iii) then results from taking right adjoints.
+
+The adjointability equivalence of point (iii) is  the composite
+  \[ 
+  \xymatrix{
+   \pp_{2*} \circ \pp_1^!  \simeq p_{2*} \circ \RGamma_{\Lambda_Z} \circ p_1^! \ar[r]^-{\sim} & \RGamma_{\Lambda_{X'}} \circ p_{2*} \circ p_1^! \ar[r]^-\sim & \RGamma_{\Lambda_{X'}} \circ q^! \circ p_*  \simeq \qq^! \circ \pp_* 
+  %p_{1*} \circ \RGamma_Z \circ p_2^! \ar[r]^-\sim & \RGamma_X \circ p_{1*} \circ p_2^! \ar[r]^-\sim &  \RGamma_X \circ p^! \circ q_* 
+  }
+  \]
+  The second arrow is an equivalence by base-change for $\QCsh$; the first arrow is an equivalence by applying \autoref{lem:push-supt} to $p_2$, which is quasi-smooth and strict along each conical closed subset contained in $p_1^! \Lambda_{X}$, analogous to the argument in \autoref{prop:adjt-supt-R}.
+\end{proof}
+
+%Suppose given a diagram
+%  \[ \xymatrix{
+%  (Z = X \times_S X', \Lambda_Z) \ar[r]^-{p_2} \ar[d]_{p_1} &  (X',\Lambda_{X'}) \ar[d]^{q} \\
+%  (X, \Lambda_X) \ar[r]_{\pi} & (S, \Lambda_S) } \]
+%  such that:
+%  \begin{itemize}
+%      \item $\pi$ is a proper map of pairs (i.e., it is proper and $(\pi_* \Lambda_X \subset \Lambda_S$, that is $(d\pi)^{-1} \Lambda_X \subset X \times_S \Lambda_S$);
+%      \item $p_1$ and $p_2$ are quasi-smooth;
+%      \item $p_1$ and $p_2$ are proper map of pairs;
+%      \item (Strictness) $p_1$ is strict along the closed set $(p_2)^! \Lambda_{X'} = (dp_2)(Z \times_{X'} \Lambda_{X'})$.   \end{itemize}
+%  Then:
+%  \begin{enumerate}
+%    \item $\pi_*$ admits a right adjoint $\RGamma_X \circ \pi^!$, and $(p_2)_*$ admits a right adjoint $\RGamma_Z \circ (p_2)^!$.
+%    \item There is a natural equivalence
+%      \[  (p_1)_* \circ (\RGamma_Z \circ (p_2)^!)  \longrightarrow (\RGamma_X \circ \pi^!) \circ q_*  \]
+%      \item The diagram of pushforwards is right adjointable.
+%  \end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Descent with support}
+
+Let $\Delta$ denote the  simplex category of non-empty totally ordered finite sets $[n] =\{0\to 1\to \cdots\to n\}$, and  $\Delta_+$  the augmented simplex category of (possibly empty) totally ordered finite sets, so in other words $\Delta$ adjoined the initial object given by the empty set $[-1]=\emptyset$. 
+
+Recall that a  simplicial object or diagram of a category $\C$ is a functor $\Delta^{op}\to \C$, traditionally denoted by $X_\bullet$, where we understand $X_n \in \C$ to be the value of the functor on $[n]$.  An augmented simplicial object  is a functor $\Delta^{op}_+\to \C$, traditionally denoted by $X_\bullet \to X_{-1}$, where we understand $X_{-1} \in \C$ to be the value of the functor on  $[-1] $.
+
+Recall that  in $\Delta_+$ the injections $[n]\to [n+1]$ (resp. surjections $[n+1]\to [n]$), and the induced maps $X_{n+1}\to X_{n}$
+(resp. $X_{n}\to X_{n+1}$) of an augmented simplicial object, are called the face (resp. degeneracy) maps. In particular, we have the distinguished face map $d_0:X_{n+1}\to X_n$ induced by the  injection $[n]\to [n+1]$ whose image does not contain $0\in [n+1]$.
+
+\begin{theorem}\label{prop:descent-generic} Suppose $f \colon (X_\bullet, \Lambda_\bullet) \to (X_{-1}, \Lambda_{-1})$ is an augmented simplicial diagram of maps of  pairs with all stacks quasi-smooth and maps proper.  Suppose further that:
+  \begin{enumerate}
+      \item The face maps are quasi-smooth.
+       \item For any map $g:[m] \to [n]$ in $\Delta_+$, the induced commutative square
+ \[
+\xymatrix{
+(X_{n+1},\Lambda_{n+1}) \ar[d]_-{\tilde g} \ar[r]^-{d_0}& (X_{n},\Lambda_{n}) \ar[d]^-{g}  \\
+(X_{m+1}, \Lambda_{m+1})   \ar[r]^-{d_0}& (X_{m},\Lambda_{m}) } \]
+is a strict Cartesian diagram of pairs.
+
+      
+      \item
+      Pullback along the augmentation
+      $$
+      \xymatrix{
+      \ff^! \colon \QCsh_{\Lambda_{-1}}(X_{-1}) \ar[r] & \QCsh_{\Lambda_0}(X_0)
+      }
+      $$  is conservative. % (i.e., $(\pi_{-1})_* \Lambda_{-1} = \Lambda_0$);
+  \end{enumerate}
+  
+  Then the augmentation provides an equivalence with the totalization of the cosimplicial category furnished by $!$-pullbacks with support conditions
+  \[  \xymatrix{
+  \QCsh_{\Lambda_{-1}}(X_{-1}) \ar[r]^-{\sim} &  \Tot\{ \QCsh_{\Lambda_\bullet}(X_\bullet), \ff_\bullet^! \} } \]
+\end{theorem}
+
+\begin{proof} The first equivalence for the totalization is an application of the Beck-Chevalley Condition~\cite{LurieHA}*{Corollary~6.2.4.3} 
+  applied to the augmented cosimplicial category 
+  \[ \left\{ \QCsh_{\Lambda_\bullet}(X_\bullet), \ff_\bullet^! \right\} \]
+
+  The left adjointability required therein is precisely obtained by applying \autoref{prop:adjt-supt-L} to the diagram appearing in condition (ii) of the theorem. By hypothesis,
+  the maps of the diagram are all proper maps of pairs, $d_0$ is quasi-smooth since it is a face map, and the required strictness condition holds.
+Thus by  \autoref{prop:adjt-supt-L},   we have the left adjointability of the diagram
+  \[ 
+  \xymatrix{ \QCsh_{\Lambda_m}(X_m)  \ar[d]_{\gg^!} \ar[r]^-{\mathfrak{d}_0^!} & \QCsh_{\Lambda_{m+1}}(X_{m+1}) \ar[d]^{\tilde \gg^!} \\
+  \QCsh_{\Lambda_n}(X_n) \ar[r]_-{\mathfrak{d}_0^!} & \QCsh_{\Lambda_{n+1}}(X_{n+1}) 
+  } \]
+  
+%  Finally, the dual equivalence for the geometric realization is immediate by passing to left adjoints. The further restriction to small categories of compact objects is justified as the relevant functors all preserve compact objects (pushforward for proper morphisms preserves $\DCoh$).
+\end{proof}
+
+\begin{corollary}\label{cor:descent-cpt-gen} With the assumptions of \autoref{prop:descent-generic}, suppose furthermore that each $\QCsh_{\Lambda_k}(X_k)$ is compactly generated for each $k \geq 0$.  (This holds, for instance, if each $X_k$ is a global complete intersection in the sense of \cite{ag}*{Section~8.2}.)  Then, the same holds for $k = -1$ and 
+pushforward along the augmentation provides an equivalence 
+\[ \xymatrix{
+   \DCoh_{\Lambda_{-1}}(X_{-1}) & \ar[l]_-{\sim}   \left| \DCoh_{\Lambda_\bullet}(X_\bullet), \ff_{\bullet*} \right| 
+    }\]
+  \end{corollary}
+  \begin{proof} By the previous theorem and the anti-equivalence of $\Pr^L$ and $\Pr^R$,  the augmented simplicial diagram
+  \[  \xymatrix{
+    \QCsh_{\Lambda_{-1}}(X_{-1}) & \ar[l]   \left\{ \QCsh_{\Lambda_\bullet}(X_\bullet), \ff_{\bullet*}  \right\}
+    }\]
+    is a geometric realization diagram in $\Pr^L$.  The argument of \cite{ag}*{Corr.~8.2.8.} identifies $\DCoh_{\Lambda_k}(X_k)$ with the compact objects  of $\QCsh_{\Lambda_k}(X_k)$.
+    Hence, since the structure maps are proper and maps of pairs, the corresponding pushforwards preserve compact objects.  The result now follows from the fact the colimit of small categories exists, and the formation of $\Ind$ preserves colimits and is conservative.
+  \end{proof}
+
+
+In our further developments and applications in subsequent sections, we will appeal  to  \autoref{prop:descent-generic} and verify its hypotheses directly. Before continuing on, let us record the following simple consequence.
+
+\begin{corollary}\label{cor:qc-qs-descent} Suppose $S$ is quasi-smooth, and $\pi \colon X \to S$ is proper and quasi-smooth.  Then there is a natural equivalence
+  \[ \QC(S) \isom \Tot\left\{ \QC(X^{\times_S \bullet+1}), f_\bullet^*\right\} \]
+\end{corollary}
+
+\begin{proof} %Recall that $\{0\}_X \subset \SuppSp_X$ denotes the zero-section.
+For each $\bullet \geq -1$, we have the identification
+  \[
+  \xymatrix{
+i_{\{0\}_{X^{\times_S \bullet+1}}}:   \QC(X^{\times_S \bullet+1}) \ar[r]^-\sim &  \QCsh_{\{0\}_{X^{\times_S \bullet+1}}}(X^{\times_S \bullet+1}) 
+   }
+   \]
+
+   The left hand side furnishes the terms of a natural cosimplicial diagram with functors $f^*_\bullet $;
+   the right hand side furnishes the terms of a natural cosimplicial diagram with functors $\mathfrak{f}^!_\bullet$.
+   One readily checks that the latter satisfies the requirements of the preceding theorem.  Thus  it only  remains to note that the two diagrams are intertwined by the alternative equivalences
+  \[ 
+  \xymatrix{
+  \omega_{X^{\times_S \bullet+1}} \otimes - \colon  \QC(X^{\times_S \bullet+1}) \ar[r]^-\sim & \QCsh_{\{0\}_{X^{\times_S \bullet+1}}}(X^{\times_S \bullet+1}) 
+  } \qedhere
+  \]
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Centers and traces of convolution categories}\label{sect: conv}
+
+We will calculate the center and trace categories of  functor categories with the composition monoidal tructure or equivalently integral kernel categories with the convolution monoidal structure.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Preliminaries}
+
+
+\begin{defn}
+Let $\A$ be an algebra object in a symmetric monoidal $\oo$-category $\C$.
+
+(1) The center (or Hochschild cohomology) is the morphism of bimodules object
+$$
+\Center(\A) = \Hom_{\A^{op} \otimes \A}(\A, \A)\in \C
+$$
+It comes with a natural $E_2$-monoidal structure and universal central map $\Center(\A) \to \A$.
+
+(2) The trace (or Hochschild homology) is the tensor of bimodules object
+$$
+\Trace(\A) = \A \otimes_{\A^{op} \otimes \A}\A \in \C
+$$
+It comes with a natural $S^1$-action and universal trace map $\A\to \Trace(\A)$.
+
+\end{defn}
+
+
+\begin{remark}
+We refer the reader to \cite{LurieHA}*{6.1, 5.3} for the $E_2$-structure on the center (Deligne conjecture) and $S^1$-action on the trace
+(cyclic structure).
+\end{remark}
+
+%
+%\begin{remark}
+%Suppose $k$ is an $E_\oo$-algebra object in the symmetric monoidal $\oo$-category $\C$. Then given a $k$-algebra object $\A$, we can forget its $k$-linear structure, and consider its ``absolute" center $\Center(\A)$ and trace $\Trace(\A)$ as in the definition.  Alternatively, we can consider its $k$-linear ``relative" center $\Center_k(\A)$ and trace $\Trace_k(\A)$ by applying the definition to $\A$ regarded as an algebra object in $\Mod_k(\C)$.
+%\end{remark}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Convolution categories}
+%Let us return to the setting of \autoref{sect: functs}. 
+
+
+
+Let $p:X\to Y$ be a map of derived stacks, with $Y$ perfect and $p$ a relative quasi-compact separated algebraic space, so that \cite[Theorem 3.0.4]{BNP1} provides an equivalence
+  $$
+  \xymatrix{
+\Phi:  \DCoh_{p_2-\proper}(X \times_Y X) \ar[r]^-\sim &   \Fun^{ex}_{\Perf Y}(\Perf X , \DCoh X)
+}  $$
+Here we write $p_2-\proper$ instead of  $\proper/X$ to distinguish the second factor so there is no ambiguity.
+
+Assume in addition $X$ is smooth. 
+Then on the one hand, $\DCoh X \simeq \Perf X$, so that the functor category of the right hand side
+$$
+\Fun^{ex}_{\Perf Y}(\Perf X , \DCoh X)
+\simeq \Fun^{ex}_{\Perf Y}(\Perf X , \Perf X)
+$$ has a natural monoidal structure given by composition of linear functors, along with a natural module $\Perf X$.
+On the other hand, the diagonal $\Delta:X\to X\times X$ has finite tor-dimension, so that convolution equips the left hand side 
+$  \DCoh_{p_2-\proper}(X \times_Y X)$
+with a natural monoidal structure
+$$
+\xymatrix{
+(X\times_Y X) \times (X \times_Y X) & \ar[l]_-{\delta_{23}} X\times_Y X \times_Y X \ar[r]^-{\pi_{13}} & X\times_Y X&
+\F_1 * \F_2 = \pi_{13*}\delta_{23}^*(\F_1 \boxtimes \F_2)
+}
+$$
+Moreover, convolution equips $\Perf X$ with a natural $\DCoh_{p_2-\proper}(X \times_Y X)$-module structure
+$$
+\xymatrix{
+X\times (X\times_Y X)  & \ar[l]_-{\delta_{12}} X\times_Y X  \ar[r]^-{\pi_{3}} & X&
+ \M * \F = \pi_{3*}\delta_{12}^*(\M \boxtimes \F)
+}
+$$
+(Note that $p_2$-properness  ensures the convolution of  coherent complexes and action on  coherent complexes is well-defined.)
+
+
+
+\begin{prop} \label{prop:matrix}
+
+Assume $X$ is smooth.
+
+Then the above equivalence
+is naturally a monoidal equivalence
+  $$
+  \xymatrix{
+  \Phi : \DCoh_{p_2-\proper}(X \times_Y X) \ar[r]^-\sim &   \Fun^{ex}_{\Perf Y}(\Perf X , \Perf X)
+}  $$
+compatibly with actions on the module $\Perf X$.
+\end{prop}
+
+\begin{proof}
+Standard  base-change identities enhance the equivalence
+$$
+\xymatrix{
+\Phi:\QC(X \times_Y X) \ar[r]^-\sim & \Fun^L_{\QC(Y)}(\QC(X), \QC(X)) }
+$$
+to a monoidal equivalence compatible  with the actions on the module $\QC(X)$. 
+The asserted monoidal equivalence is simply the restriction to full subcategories.
+\end{proof}
+
+
+
+
+
+\begin{corollary} \label{cor: matrix} Assume $p:X\to Y$ is proper and $X$ is smooth.
+
+
+Then the above equivalence 
+is naturally a monoidal equivalence
+  $$
+  \xymatrix{
+  \Phi : \DCoh(X \times_Y X) \ar[r]^-\sim &   \Fun^{ex}_{\Perf Y}(\Perf X , \Perf X)
+}  $$
+compatibly with actions on the module $\Perf X$.
+\end{corollary}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsection{Traces of convolution categories} 
+Let us return to the setting of \autoref{sect: supp}. 
+
+Assume now that $X, Y$ are smooth and $p\colon X\to Y$ is proper (and automatically quasi-smooth).
+
+Let $LY = \Map({S^1}, Y)$ denote the loop space of $Y$.
+Recall the fundamental correspondence
+ $$
+ \xymatrix{
+X \times_Y X & \ar[l]_-\delta (X\times_Y X) \times_{X\times X} X \simeq LY\times_Y X \ar[r]^-p &     LY  
+ }
+ $$   
+ 
+ Define the support condition $\Lambda_{X/Y}\in \Con LY$ to be the the pull-push of support conditions
+ $$
+ \Lambda_{X/Y} = p_* \delta^!\SuppSp_{X\times_Y X}
+ $$
+
+  
+\begin{theorem}\label{thm:trace-matrix} 
+Let $X, Y$ be smooth and $p\colon X\to Y$ proper,  quasi-smooth, and surjective.
+%Suppose  that $p$ is surjective on geometric points.  
+
+%Within the symmetric monoidal $\oo$-category of small stable $\oo$-categories,  
+There is a natural cyclic identification of the trace
+  \[ 
+  \xymatrix{
+  \Trace(\DCoh(X \times_Y X)) \ar[r]^-\sim &   \DCoh_{\Lambda_{X/Y}} (LY) 
+  }\]
+\end{theorem}
+
+
+\begin{proof} For notational convenience, set $\A = \DCoh(X \times_Y X)$ and $\B = \Perf X$.  Observe that pushforward along the relative diagonal $\Delta_* \colon \B \to \A$ is monoidal, and thus we may regard $\A$ as an algebra in $\B$-bimodules. 
+
+Given an algebra $\A$ in $\B$-bimodules, we have its relative bar resolution
+  \[ 
+  \xymatrix{
+  \A \isom %\A \otimes_\A \A \isom 
+  \left| \A^{\otimes_\B (\bullet+2)} \right| 
+  }\]
+   which can be used to calculate its trace
+  \[   \xymatrix{
+  \A \otimes_{\A \otimes \A} \A = \left| \A^{\otimes_\B (\bullet+2)} \right| \otimes_{\A \otimes \A} \A = \left| \A^{\otimes_\B (\bullet+1)} \otimes_{\B \otimes \B} \B \right| 
+}  \]
+We will access the trace as the geometric realization of the simplicial object 
+$$
+\C_\bullet =  \A^{\otimes_\B (\bullet+1)} \otimes_{\B \otimes \B} \B
+$$
+
+Unwinding the notation and using the canonical identity $\Perf (X)^{\otimes k} \simeq \Perf(X^k)$,  we find the simplicial category
+\begin{equation} \label{eqn:C_bullet-tensor}.
+\xymatrix{
+\C_\bullet = \DCoh(X\times_Y X)^{\otimes_{\Perf (X)}(\bullet +1)} \otimes_{\Perf (X^2)} \Perf X
+}\end{equation}
+
+Next we introduce the augmented simplicial diagram of derived stacks 
+$$
+\xymatrix{
+Z_\bullet = X^{\times_Y \bullet +2} \times_{X^2} X \simeq X^{\times_Y \bullet+1} \times_Y LY \ar[r] & LY
+}
+$$
+To spell this out,  identifying $[n] = \{0, \ldots, n\}$ with the $(n+1)$st roots of unity in $S^1$, we take the relative mapping space
+\[ 
+Z_n = \Map\left([n] \hookrightarrow  S^1, X \to Y\right)  = \Map([n], X) \times_{\Map([n], Y)} \Map(S^1, Y)
+\]
+The simplicial structure maps come from the cosimplicial structure of the sources $[n] \hookrightarrow S^1$.  
+Colloquially speaking, a point of $Z_n$ is a necklace of $n+1$ points of $X$ whose images in $Y$ are connected 
+by a cycle of paths; the simplicial structure maps come from forgetting or repeating points. 
+
+\begin{figure}\label{fig:xs}
+\includegraphics[height=8pc]{FigXS-necklace.pdf}
+\includegraphics[height=8pc]{FigXS-broken.pdf}
+\caption{Schematic illustration of $Z_n$ and $W_n$.}
+\end{figure}
+
+
+There is an evident fully faithful map of simplicial diagrams
+$$
+\xymatrix{
+\C_\bullet \ar[r] &  \DCoh(Z_\bullet)
+}$$
+where the simplicial structure maps of the latter are pushforwards.
+To identify the essential image, 
+%we introduce the intermediate simplicial diagram of derived stacks
+%$$
+%W_\bullet = (X\times_Y X)^{\times \bullet +1}
+%$$
+introduce the  natural level-wise maps 
+$$
+\xymatrix{
+q_n:Z_n = X^{\times_Y (n +2)} \times_{X^2} X \simeq (X \times_Y X)^{\times_X (n +1)} \times_{X^2} X \ar[r] & W_n = (X\times_Y X)^{\times (n +1)}
+}
+$$
+obtained by taking relative diagonals, or colloquially speaking, breaking apart necklaces.
+Then by repeated application of \autoref{prop: tensor product}, we have an identification of the essential image
+$$
+\xymatrix{
+\C_n \simeq \DCoh_{\Lambda_n}(Z_n) & \Lambda_n = q_n^! (\SuppSp W_n)
+}$$
+Thus we obtain an identification of simplicial diagrams
+$$
+\xymatrix{
+\C_\bullet \ar[r]^-\sim &  \DCoh_{\Lambda_\bullet}(Z_\bullet)
+}$$
+
+Now it remains to verify the hypotheses of \autoref{prop:descent-generic} and \autoref{cor:descent-cpt-gen} are satisfied for the augmented simplicial diagram 
+\[ 
+  \xymatrix{
+(Z_\bullet, \Lambda_\bullet) \ar[r] &    (LY, \Lambda_{X/Y}) 
+  }\]
+
+
+
+{\em (1) Proper simplicial maps, quasi-smooth face maps, and requisite Cartesian squares.}
+Leaving aside  support conditions for the moment, the augmented simplicial diagram $Z_\bullet \to LY$ is nothing more than 
+the Cech nerve of the map $Z_0 = X \times_Y LY \to LY$, which in turn is a base change of the 
+map $p \colon X \to Y$.
+Thus the face maps are proper and quasi-smooth (since $p$ is proper and quasi-smooth), the degeneracy maps are also proper (since $p$ is representable and separated), and the 
+ requisite squares are Cartesian (since $Z_\bullet \to LY $ is a Cech nerve).
+ 
+\medskip
+
+ {\em (2) Strictness condition.} \autoref{prop:strict-check} below verifies that the strictness condition is satisfied.
+
+\medskip  
+
+{\em (3) Conservativity.}  Let $p \colon Z_0 = X \times_Y LY \to LY$ be the augmentation. Note that $p$ is a representable proper map, so that applying \cite{ag}*{Prop.~7.4.19}, we are reduced to verifying that
+\[ \Lambda_{X/Y} = p_* \Lambda_0 = p_* (q_0)^!\SuppSp W_0 \] But this is precisely the definition of  $\Lambda_{X/Y}$.
+
+\medskip
+
+{\em (4) Compact-generation.} We must also verify that $\QCsh_{\Lambda_n}(Z_n)$ is compactly-generated for each $n \geq 0$.  Imitating the above argument, we see that the essential image of 
+\[ \QCsh(X \times_Y X)^{\otimes_{\QC X}(n+1)} \otimes_{\QC(X)^{\otimes 2}} \QC X  \longrightarrow \QCsh(Z_n) \]
+is  precisely $\QCsh_{\Lambda_n}(Z_n)$.  Thus it is enough to observe that each of $\QC(X) \isom \QCsh(X)$ and $\QCsh(X \times_Y X)$ are compactly-generated (recall our standing assumptions), and that all the monoidal/module structure maps preserve compact objects so that the various tensor products are also compactly-generated.  This latter assertion follows from the smoothness and properness assumptions that we have, as was already implicit in the formula \autoref{eqn:C_bullet-tensor}.
+
+
+\medskip
+This concludes the proof of \autoref{thm:trace-matrix} with the proof of \autoref{prop:strict-check} to appear below.
+\end{proof}
+
+\subsubsection{Analysis of support conditions}
+The goal of this and the next subsection is to establish \autoref{prop:strict-check}.
+We continue with the notation introduced in the proof of  \autoref{thm:trace-matrix}.
+In this subsection, we record 
+useful identifications of the support conditions $\Lambda_n \subset \SuppSp Z_n$, in particular, their geometric fibers over $Z_n$.
+
+\medskip
+
+First, we record the following evident descriptions of the geometric points of $Z_n$ and $W_n$.
+Note that while $Y(k)$ is a space,  the fiber product $(X \times_Y y)(k)$, for $y\in Y(k)$, is in fact a set.
+
+      \begin{lemma}\label{lem: Z}  Each geometric point $\eta \colon \Spec k \to Z_n$ may be represented (not necessarily uniquely) as a tuple $(y; x_0, \ldots, x_{n}; \ell)$ where
+$$      \xymatrix{
+             y \in Y(k) & 
+             x_0, \ldots, x_{n} \in (X \times_Y \{y\})(k) & 
+             \ell \in \Aut_{Y(k)}(y) 
+            }
+     $$
+      \end{lemma}
+
+
+
+    \begin{lemma} Each geometric point $\eta:\Spec k \to W_n$ may be represented 
+    (not necessarily uniquely)
+    as a tuple $(y_0, \ldots, y_n; x_0, x'_0; \ldots; x_n, x'_n)$ where 
+    $$
+    \xymatrix{
+    y_i \in Y(k) &  x_i, x'_i \in (X \times_Y \{y_i\})(k)
+    }
+    $$ 
+    In terms of such representatives, the map $q_n:Z_n \to W_n$ is given by
+      \[ 
+      \xymatrix{
+      q_n(y; x_0, \ldots, x_n; \ell) = (y,\ldots,y; x_0, x_1; x_1, x_2; \ldots; x_n, \ell \circ x_0) 
+      }\] 
+      where $\ell \circ x_0\in (X \times_Y \{y\})(k)$ denotes the pair $(x_0, y) \in (X \times \{y\})(k)$ but where the given identification $p( x_0) \sim y \in Y(k)$ is twisted by the automorphism $\ell \in \Aut_{Y(k)(y)}$.
+    \end{lemma}
+    
+Next, we have the following  description  of  the  geometric fibers of $\SuppSp Z_n \to Z_n$.
+
+\begin{lemma}\label{lem: singZ} Fix a geometric point $\eta \colon \Spec k \to Z_n$ and a representative $(y; x_0, \ldots, x_n; \ell)$ of it.  Then
+we have an identification of the fiber   
+$$
+   \res{(\SuppSp Z_n)}{\eta} = \left\{ (v_0, \ldots, v_n) \in (\res{\Omega_Y}{y})^{\oplus (n+1)}
+   : 
+   \begin{gathered} 
+    (dp^*)_{x_0}(d\ell^*(v_n)) =  (dp^*)_{x_0}(v_0) 
+     \\ 
+   (dp^*)_{x_1}(v_0)  =  (dp^*)_{x_1}(v_1)  
+   \\
+   \cdots 
+   \\ 
+   (dp^*)_{x_n}(v_{n-1})  =  (dp^*)_{x_n}(v_n)
+\end{gathered} 
+\right\}
+$$
+       \end{lemma}
+    \begin{proof}
+      Let us return to the necklace description of $Z_n$ where we place $X$ at each vertex and $Y$ along each edge so that $Z_n$ is the limit of the resulting finite diagram.  Formation of cotangent complexes takes finite limits to finite colimits. Thus the fiber  $\LL_{Z_n}$ at a point is the colimit of the  diagram where we place the appropriate fiber of $\LL_X$ at each vertex and that of $\LL_Y$ along each edge.  Since $X$ and $Y$ are assumed to be smooth, we find that the fiber is the colimit of the diagram
+    %Let us describe the fiber of $T^*[-1] Z_n$ at $\eta$, that is $H_1(\eta^* \LL_{Z_n})$.  Note that for a geometric point $\eta \colon \Spec k \to Z_n = \Map([n] \to S^1, X \to S)$, there is a constructible cosheaf $\LL_{\eta}$ on $S^1$ such that $\RGamma(\LL_{\eta}) = \eta^* \LL_{Z_n}$ is its global cosections.  Its fibers over a point are (fibers of) $\LL_X$ (at $[n] \subset S^1$) or $\LL_S$ (elsewhere), with specialization mps induced by $d\pi$.  Since $X$ and $S$ are smooth, one can also form $\tau_{\geq 0} \LL_\eta = \Omega^1_{\eta}$ -- a constructible co-sheaf whose fibers are $\Omega_X$ and $\Omega_S$, etc.  We are interested in $H_1(\LL_\eta) = H_1(\Omega_\eta)$.  Note that 
+    \[ \xymatrix{
+    & 
+    \res{\Omega_{Y}}{y} \ar[dl]|{-dp^*} \ar[dr]|{dp^*}  
+    & 
+    &  
+    \res{\Omega_{Y}}{y} \ar[dl]|{-dp^*} \ar[dr]|{dp^*}  
+    &  
+    &  
+    \cdots \ar[dr]|{dp^*} \ar[dl]|{-dp^*}               
+    &  
+       \\ 
+    \res{\Omega_X}{x_0}     
+    &  
+    &  
+    \res{\Omega_X}{x_1}     
+    &  
+    &  
+    \res{\Omega_X}{x_1}
+    & 
+       & 
+    \res{\Omega_X}{x_n}  
+    \\ 
+    & & & \ar[ulll]|{dp^* \circ d\ell^*}   \res{\Omega_{Y}}{y}  \ar[urrr]|{-dp^*} &&& 
+    }\]
+    Taking homology gives the asserted description.
+  \end{proof}
+
+Next, we record a  similar though elementary description  for    the  geometric fibers of $ \SuppSp W_n\to W_n$.
+
+
+    \begin{lemma} 
+     Fix a geometric point $\eta \colon \Spec k \to W_n$ and a representative
+    $(y_0, \ldots, y_n; x_0, x'_0; \ldots; x_n, x'_n)$ of it.  Then we have an identification of the fiber 
+    $$
+   \res{(\SuppSp W_n)}{\eta} = \left\{  (v_0, \ldots, v_n) \in (\res{\Omega_Y}{y})^{\oplus (n+1)}
+   : 
+   \begin{gathered} 
+  (dp^*)_{x_0}(v_0)= (dp^*)_{x'_0}(v_0)  = 0    
+  \\ 
+    \cdots 
+   \\ 
+ (dp^*)_{x_n}(v_{n}) = (dp^*)_{x'_n}(v_n) = 0
+ \end{gathered} 
+\right\}
+$$
+    \end{lemma}
+    
+    Finally, we arrive at  the following  description  of  the  geometric fibers of $\Lambda_n \to Z_n$.
+
+
+    \begin{lemma}    
+  Fix a geometric point $\eta \colon \Spec k \to Z_n$ and a representative $(y; x_0, \ldots, x_n; \ell)$ of it.
+  
+  In terms of our previous identification of $(\SuppSp Z_n)_{\eta}$, we have an identification of the fiber
+    \[ \res{(\Lambda_n)}{\eta} = \left\{  (v_0, \ldots, v_n) \in \res{\Omega_Y}{y}^{\oplus (n+1)} : 
+    \begin{gathered}   (dp^*)_{x_0}(d\ell^*(v_n)) = (dp^*)_{x_0}(v_0) = 0  \\  (dp^*)_{x_1}(v_0) = (dp^*)_{x_1}(v_1) = 0 \\ \cdots \\  (dp^*)_{x_n}(v_{n-1}) = (dp^*)_{x_n}(v_n) = 0\end{gathered} \right\} \subset \res{(\SuppSp Z_n)}{\eta} \]
+    \end{lemma}
+    \begin{proof}
+      Let $\eta' = q_n(\eta)$. Under our previous identifications, the pullback map
+      \[ 
+      \xymatrix{
+      dq_n^* \colon Z_n \times_{W_n} \times \SuppSp W_n \ar[r] & \SuppSp Z_n 
+      }\]
+restricted to the fibers
+$$
+\xymatrix{
+  dq_n^* \colon\res{(\SuppSp W_n)}{\eta'}   \ar[r] & \res{(\SuppSp Z_n)}{\eta} 
+}$$ 
+  is given by the identity
+      \[ 
+       dq_n^*(v_0, \ldots, v_n) = (v_0, \ldots, v_n) 
+       \]
+      Thus the assertion follows from our previous identifications.
+    \end{proof}
+
+    \begin{remark} The previous lemmas state that 
+    $$
+    \res{(\Lambda_n)}{\eta} \subset \res{(\SuppSp Z_n)}{\eta}
+    $$ is cut out by the additional equations
+    $$
+\xymatrix{
+    (dp^*)_{x_i}(v_i) = 0, & \text{ for all } i =0, \ldots, n.
+}    $$ 
+    \end{remark}
+
+\subsubsection{Verification of strictness condition}
+We continue with the notation introduced in the proof of  \autoref{thm:trace-matrix}.
+Our goal is to complete the proof of the theorem by  establishing the following.
+
+\begin{prop}\label{prop:strict-check} 
+    %Suppose that $\phi \colon [m] \to [n] \in \Delta$ is an order-preserving inclusion (i.e., the case of face maps). 
+    The diagram
+    \[ \xymatrix{
+    (Z_{n+1},\Lambda_{n+1}) \ar[d]^{\tilde g} \ar[r]^-{d_0}& (Z_n,\Lambda_{n}) \ar[d]^g  \\
+    (Z_{m+1}, \Lambda_{m+1})   \ar[r]^-{d_0}& (Z_m,\Lambda_m) } \]
+    is a {\em strict} Cartesian diagram of pairs. 
+  \end{prop}
+
+ 
+We will prove the proposition  in two steps: first for face maps in \autoref{lem:strict-check-face} and then in general.
+
+  \begin{lemma}\label{lem:strict-check-face}  \autoref{prop:strict-check} holds when $g$ corresponds to a face map (order-preserving inclusion).
+  \end{lemma}
+  
+  \begin{proof}
+    We will prove that the inclusion holds over each geometric point $\eta\in   Z_{n+1}(k)$ via explicit formulas for the relevant subspaces of $\res{(\SuppSp Z_{n+1})}{\eta}$.  
+    To do this, given  any injection $\psi \colon [m] \to [n]$, we will give a fiberwise description of the induced map
+    $$
+    \xymatrix{
+     Z_{n} \times_{Z_{m}} \SuppSp Z_{m} \ar[r] & \SuppSp Z_{n} 
+     }
+     $$ 
+    We will provide explicit formulas below, but first let us give a more informal description.
+   
+   \medskip
+    
+    {\em Informal description:} 
+    Suppose $\eta \in Z_{n}(k)$ is represented by a tuple $(s; x_0, \ldots, x_{n}; \ell)$ as in \autoref{lem: Z}.  Then its image $\bar \eta \in Z_{m}(k)$ is given by forgetting some $x_i$ as prescribed by $\psi$.   The  map of fibers 
+    $$
+    \xymatrix{
+     \res{(\SuppSp Z_{m})}{\bar \eta} \ar[r] & \res{(\SuppSp Z_{n})}{\eta} 
+     }
+     $$
+    is given 
+    in terms of a tuple $(v_0, \ldots, v_m)$ as in  \autoref{lem: singZ}
+    by repeating entries (as in the formula  for $(\tilde g)!$ below) with $d\ell^*$ inserted when looping around (as in the formula for  $(d_0)^!$ below).  
+    The resulting  element may be depicted graphically  as follows: 
+    %\[
+%\xymatrix@C=0.1pc@R=.25pc{
+%& \ar[dl]\ar[d] d\ell^*(v_{m'}) &=  \cdots & =\ar[dl]\ar[dr] d\ell^*(v_{m'}) \} & & \{ \ar[dl]\ar[d] \fbox{$v_0$}  &= \cdots & =  \ar[dl]\ar[dr]v_0\} & & \{ \ar[dl]\ar[d]\fbox{$v_1$} \cdots \} & & & \{\ar[dl]\ar[d] \fbox{$v_{m'}$}  &=\cdots&= \ar[dl]v_{m'}\ar[dr]\\
+%x_0  &   \cdots &  x_{\psi(0)-1} & & \fbox{$x_{\psi(0)}$} & \cdots & x_{\psi(1)-1} &  & x_{\psi(1)} & \cdots & \fbox{$x_{\psi(k)}$} &  & \cdots & x_{n'} & & x_0
+%    }
+%    \] 
+    \[ \xymatrix@C=1.7pc{
+    & x_0             \ar@{<->}@/^20px/[r]|{d\ell^*(v_{m})}="dvml"  
+    %& x_1             \ar@{<->}@/^20px/[r]|{d\ell^*(v_{m'})}="dvmr" 
+    & \cdots         % \ar@{}|{=}"dvml";"dvmr" 
+    & x_{\psi(0)-1}   \ar@{<->}@/^20px/[r]|{d\ell^*(v_{m}) \big\}}="dvmrr"          \ar@{}|{=\cdots=}"dvml";"dvmrr"  %\ar@{}|{=\cdots=}"dvmr";"dvmrr" 
+    & x_{\psi(0)}     \ar@{<->}@/^20px/[r]|{\big\{ \fbox{$\scriptstyle{v_0}$}}="v0l" 
+    & \cdots          \ar@{<->}@/^20px/[r]|{v_0 }="v0r"                      \ar@{}|{=\cdots=}"v0l";"v0r"
+    & x_{\psi(1)-1}   \ar@{<->}@/^20px/[r]|{v_0 \big\}}="v0rr"               \ar@{}|{=}"v0r";"v0rr"
+    & x_{\psi(1)}     \ar@{<->}@/^20px/[r]|{\big\{ \fbox{$\scriptstyle{v_1}$} \cdots \big\}}="v1l"
+    & \cdots 
+    & x_{\psi(k)}     \ar@{<->}@/^20px/[r]|{\big\{ \fbox{$\scriptstyle{v_{m}}$}}="vml"
+    & \cdots          \ar@{<->}@/^20px/[r]|{v_{m}}="vmr" 
+    & x_{m}          \ar@{}|{=\cdots=}"vml";"vmr"
+    } \]
+    Here the arrows represent summands of the linear condition cutting out $\res{(\SuppSp Z_m)}{\eta}$.
+
+\medskip
+
+    {\em Formulas:}
+    Using the above description, at a geometric point $\eta\in Z_{n+1}(k)$, we find that 
+    \[ 
+    \res{((d_0)^! \Lambda_n)}{\eta} = \left\{ (v_0, \cdots, v_{n+1})  \in (\res{\Omega_Y}{y})^{\oplus (n+1)}
+    : \begin{gathered}  v_0 = d\ell^*(v_{n+1}) \\  (d\pi^*)_{x_i}(v_{i-1}) = (dp^*)_{x_i}(v_i) = 0, \text{ for $1 \leq i \leq n+1$} \end{gathered} \right\}
+    %\subset (\SuppSp Z)_{\eta}
+     \]
+     
+      For $\psi \colon [m] \to [n]$ the face map  inducing $g$,   the simplicial map $\tilde \psi \colon [m+1] \to [n+1]$ inducing $\tilde g$ is  given  by $\tilde \psi(0)=0$ and $\tilde \psi(i)=1+\phi(i-1)$, for $i \geq 1$. Let $\im\tilde \psi \subset [n+1]$ denote the image of $\tilde \psi$, and define $a\colon [n+1] \to \im \tilde \psi$ by setting $a(i) = \sup\{ \tilde \psi(j) : \tilde \psi(j) \leq i\}$.  Then we find that
+      \[ \res{((\tilde g)^! \Lambda_{m+1})}{\eta} = \left\{ (v_0, \cdots, v_{n+1}) \in (\res{\Omega_Y}{y})^{\oplus (n+1)}
+      : \begin{gathered} v_i = v_{a(i)}, \text{ for $i \in [n+1] \setminus \im \tilde \psi$}\\  (dp^*)_{x_i}(v_{i-1}) = (d\pi^*)_{x_i}(v_i) =0, \text{ for $i \in \im \tilde \psi$}  \end{gathered}\right\} 
+      %\subset (\SuppSp Z)_{\eta} 
+      \]
+
+    Since $0\in \im \tilde \psi$, we conclude that
+    % on the intersection all the conditions $(d\pi^*)_{x_i}(v_i) = 0$ are satisfied:
+    \[ 
+    ((d_0)^! \Lambda_n)_{\eta} \cap ((p')^! \Lambda_{m+1})_{\eta} \subset \left\{ (v_0, \ldots, v_{n+1}) \in \res{(\SuppSp Z_{n+1})}{\eta}   :  (dp^*)_{x_i}(v_i) =0, \text{ for $0\leq i \leq n+1$}\right\} = \res{(\Lambda_{n+1})}{\eta}\qedhere \qedhere\]
+    \end{proof}
+
+
+    We are now ready to complete the proof of \autoref{prop:strict-check} for an arbitrary simplicial structure map.
+    
+\begin{proof}[Proof of \autoref{prop:strict-check}]
+Let $\psi:[m]\to [n]$ be the simplicial map inducing $g$. It uniquely 
+          factors 
+    \[ 
+    \xymatrix{
+    \psi \colon [m] \ar@{->>}[r]^{\pi} &  [k]\isom \im\psi \ar@{^(->}[r]^-{\iota} &  [n] 
+    }
+    \]   
+    as a 
+    surjection followed by an injection
+    This gives rise to an extended diagram
+    \[ \xymatrix{
+    (Z_{n+1},\Lambda_{n+1}) \ar[d]^{\tilde p} \ar[r]^-{d_0}& (Z_n,\Lambda_{n}) \ar[d]^p  \\
+    (Z_{k+1},\Lambda_{k+1}) \ar[d]^{\tilde q} \ar[r]^-{d_0}& (Z_k,\Lambda_{k}) \ar[d]^q  \\
+    (Z_{m+1}, \Lambda_{m+1})   \ar[r]^-{d_0}& (Z_m,\Lambda_m) } \]
+    where $p$ correspond to the injection $\iota$, and $q$ corresponds to the surjection $\pi$.  
+    
+   We need to show that the large square satisfies the required strictness.  
+    By the previous lemma, we know that the top square satisfies the required strictness.  
+    Thus it suffices to show that $(\tilde q)^! \Lambda_{m+1} = \Lambda_{k+1}$ since then 
+    \[
+     (\tilde q \circ \tilde p)^! \Lambda_{m+1} = (\tilde p)^! (\tilde q)^! \Lambda_{m+1} = (\tilde p)^! \Lambda_{k+1} 
+    \] and we are reduced to applying the previous lemma to the top  square.
+
+    To do this, as in the proof of the previous lemma,  over each geometric point $\eta\in   Z_{k+1}(k)$, 
+    we will give a  description of the induced map of fibers
+    \[ 
+    \xymatrix{
+ \res{ \left( \SuppSp Z_{m+1}\right)}{\eta} \ar[r] &  \res{(\SuppSp Z_{k+1})}{\eta }
+    }\]   
+    
+
+%   
+%  As in the previous lemms, we give both a schematic description and a description in formulas:
+%    
+  %  \smallskip
+
+ % {\noindent}{\bf Formulas:}
+      Define $\pi'\colon [k] \to [m]$ to be the section of $\pi$ given by its break points
+    \[ \pi'(i) = \sup \pi^{-1}(i)  \]  
+      Then in terms of the identifications of \autoref{lem: singZ},   the pullback map admits the description
+    \[ \xymatrix{
+  (v_0, \ldots, v_{m+1}) \ar@{|->}[r] &  (v_0, v_{1+\pi'(0)}, \ldots, v_{1+\pi'(k)})
+  } \]
+Note that this is no longer a closed immersion, and instead admits a section by repeating terms. 
+    
+    
+%    \smallskip
+%
+%    {\noindent}{\bf Schematic description:}
+%    Schematically -- the arrows represent a summand in a condition cutting out $\SuppSp Z_{m+1}$ -- we can describe it as:
+%  \[ \xymatrix@C=0.7pc{
+%  x_0                                   \ar@{<->}@/^20px/[rr]|{\fbox{$\scriptstyle{v_0}$}} 
+%  & 
+%  & \left\{ x_1 \right.                 \ar@{<->}@/^20px/[rr]|{v_1}
+%  & = 
+%  & x_2                                 \ar@{<->}@/^20px/[rr]|{v_2} 
+%  & = 
+%  & \ldots 
+%  & = \left. x_{1+\pi'(0)} \right\}     \ar@{<->}@/^20px/[rr]|{\fbox{$\scriptstyle{v_{1+\pi'(0)}}$}}
+%  & 
+%  & \left\{x_{2+\pi'(0)} \right.        \ar@{<->}@/^20px/[rr]|{v_{2+\pi'(0)}}  
+%  & = 
+%  & \ldots 
+%  & =\left. x_{1+\pi'(1)} \right\}      \ar@{<->}@/^20px/[rr]|{\fbox{$\scriptstyle{v_{1+\pi'(1)}}$}}
+%  & 
+%  & \cdots 
+%  } \]
+%
+%    \smallskip
+%   
+    
+     It is now elementary to see that $(\tilde q)^! \Lambda_{m+1} = \Lambda_{k+1}$. On the one hand, the inclusion 
+     $(\tilde q)^! \Lambda_{m+1} \subset \Lambda_{k+1}$
+     is evident. On the other hand, the inclusion $(\tilde q)^! \Lambda_{m+1} \supset \Lambda_{k+1}$ follows from the fact  that the noted section takes $\Lambda_{k+1}$ into $\Lambda_{m+1}$.
+     
+     This completes the proof of \autoref{prop:strict-check} and in turn that of \autoref{thm:trace-matrix}.
+    \end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsection{Centers of convolution categories} 
+
+The above states that $\DCoh(X \times_Y X)$ is like a ``matrix'' or endormophism algebra for $\Perf(X)$ over $\Perf(Y)$.  In linear algebra, it is not hard to show that the center / Hochschild cohomology of $\End_R(M)$ will be the same as that of $R$ so long as $M$ ``sees'' all of $R$ (e.g., if $R$ is a retract of $M$).  The main result of this section will be a categorified version of this in the special case of convolution categories.  The proof will not be rather so abstract, but rather a will use the ``functional analysis'' for categories like $\DCoh$ developed in \cite{BNP1}.
+
+To explain the situation, let us start with 
+ $p:X\to Y$ a  surjective map of perfect stacks.
+ 
+%Assume in addition that $p$ has rational singularities in the sense that the pullback of  functions is an equivalence
+%$$
+%\xymatrix{
+%\O_Y \ar[r]^-\sim & p_* \O_X 
+%}
+%$$
+Observe that the loop space $LY=\Map(S^1, Y)$ comes equipped with a natural basepoint map $e:LY\to Y$ as well as rotational $S^1$-action. We fix once and for all the identification
+$$
+LY \simeq Y\times_{Y \times Y} Y
+$$
+so that $e$ corresponds to the first projection (which is equivalent to the second projection, though in two different ways).
+
+The category $\QC(LY)$ has a natural $E_2$-monoidal structure and the pushforward functor
+$$
+\xymatrix{
+e_*\colon\QC(LY) \ar[r] &  \QC(Y)
+}
+$$ realizes 
+$\QC(LY)$ as the center of $\QC(Y)$.
+More generally,  
+recall the fundamental correspondence
+ $$
+ \xymatrix{
+LY  & \ar[l]_-p LY\times_Y X \ar[r]^-\delta \simeq  (X\times_Y X) \times_{X\times X} X &    X \times_Y X 
+ }
+ $$   
+ The pullback-pushforward functor
+$$
+\xymatrix{
+\delta_*p^* \colon \QC(LY) \ar[r] &  \QC(X\times_Y X)
+}
+$$ also realizes $\QC(LY)$  as the center of $\QC(X \times_Y X)$.
+
+For the above assertions, see~\cite{BFN}; here is an outline of a proof.
+
+Let us recall some generalities seen in the proof of \autoref{thm:trace-matrix}. For notational convenience, set $\A = \QC(X \times_Y X)$ and $\B = \QC (X)$.  Observe that pushforward along the relative diagonal $\Delta_* \colon \B \to \A$ is monoidal, and thus we may regard $\A$ as an algebra in $\B$-bimodules. 
+
+Given an algebra $\A$ in $\B$-bimodules, we have its relative bar resolution
+  \[ 
+  \xymatrix{
+  \A \isom %\A \otimes_\A \A \isom 
+  \left| \A^{\otimes_\B (\bullet+2)} \right| 
+  }\]
+   which can be used to calculate its center
+  \[   \xymatrix{
+\Center(\A) =  \Hom_{\A \otimes \A^{op}}(\A, \A) = \Hom_{\A \otimes \A^{op}}(\left| \A^{\otimes_\B (\bullet+2)} \right|,  \A) = 
+  \Tot\left\{\Hom_{\B \otimes \B^{op}} (\A^{\otimes_\B \bullet},  \A) \right\}
+}  \]
+We will access the center as the totalization of the cosimplicial object 
+$$
+\C^\bullet =  \Hom_{\B \otimes \B^{op}} (\A^{\otimes_\B \bullet},  \A)
+$$
+
+Unwinding the notation and using the canonical identity $\QC (X)^{\otimes k} \simeq \QC(X^k)$,  we find the cosimplicial category
+\[ 
+\xymatrix{
+\C^\bullet \simeq 
+\Fun_{\QC(X^2)}^L(\QC(X \times_Y X)^{\otimes_{\QC(X)} \bullet}, \QC(X \times_Y X))
+}
+\]
+ Using the canonical identity of functors with integral transforms, we find further
+ \[ 
+\xymatrix{
+\C^\bullet \simeq 
+ \QC(X^{\times_Y (\bullet+1)} \times_Y LY)
+ }
+\]
+where  the cosimplicial  structure maps are given by $*$-pullback functors.
+Thus with any assumptions for which descent holds (see for example
+\autoref{cor:qc-qs-descent}),  one has the identification
+$$
+\Center(\A) = \Tot\C^\bullet \simeq \QC(LY)
+$$
+
+
+
+
+
+Now let us return to small categories of coherent sheaves. Suppose now that $X$ and $Y$ are smooth and $p:X\to Y$ is proper and surjective. Observe that the $E_2$-monoidal structure on $\QC(LY)$ preserves the full subcategory
+$$
+\DCoh_{\proper/Y}(LY) \subset \QC(LY)
+$$
+of coherent complexes with  support proper over $Y$ (or equivalently, proper over $Y$ with respect to the second projection). It consists precisely of those complexes taken via $e_*$ to the full subcategory
+$\Perf Y\subset \QC(Y)$.
+
+
+\begin{theorem}\label{thm:center-matrix} Let $X, Y$ be smooth and $p: X \to Y$ be  proper and surjective.
+
+%Within the symmetric monoidal $\oo$-category of small stable $\oo$-categories,  
+There is a natural $E_2$-identification
+\[
+\xymatrix{
+ \DCoh_{\proper/Y} (LY) %\ar[r]^-\sim & \Center(\Perf Y) 
+  \ar[r]^-\sim &  \Center(\DCoh(X \times_Y X))
+ }
+ \]
+\end{theorem}
+
+
+\begin{proof}
+As explained above,
+via the relative bar resolution for the monoidal map $\Delta_*:\QC(X)\to \QC(X \times_Y X)$, we may calculate $\Center(\QC(X \times_Y X))$ as the totalization of
+the cosimplicial diagram
+\[ 
+\xymatrix{
+\C^\bullet \simeq 
+\Fun_{\QC(X^2)}^L(\QC(X \times_Y X)^{\otimes_{\QC(X)} \bullet}, \QC(X \times_Y X))
+\simeq
+ \QC(X^{\times_Y (\bullet+1)} \times_Y LY)
+}
+\]
+
+
+Likewise, via the relative bar resolution for the monoidal map $\Delta_*:\Perf X\to \DCoh(X \times_Y X)$,  we may calculate 
+$\Center(\DCoh(X \times_Y X))$ as  the totalization of the cosimplicial diagram
+\[ 
+\xymatrix{
+c^\bullet \simeq 
+\Fun_{\Perf(X^2)}^{ex}(\DCoh(X \times_Y X)^{\otimes_{\Perf(X)} \bullet}, \DCoh(X \times_Y X))
+}
+\]
+
+By \cite[Section 5.3]{BNP1}, the natural map of cosimplicial diagrams
+$$
+\xymatrix{
+c^\bullet \ar[r] & \C^\bullet
+}
+$$ 
+is  fully faithful at each term 
+thus we have a fully faithful inclusion
+$$
+\xymatrix{
+\Tot c^\bullet \ar@{^(->}[r] & \Tot \C^\bullet \simeq \QC(LY)
+}
+$$
+ 
+ The essential image  consists of objects  that land in $c^0\subset \C^0$ under the coaugmentation map $\Tot \C^\bullet\to \C^0$.
+ In other words, it  consists of
+  $\F\in \QC(LY)$ such that $\delta_*p^*\F\in \QC(X\times_Y X)$ in fact lies in $\DCoh(X\times_Y X)$.
+  We must check that this is equivalent to $\F\in \DCoh_{\proper/Y} (LY)$.
+
+First, note that $\F\in \DCoh(LY)$ if and only if $p^*\F\in \DCoh(X\times_Y LY)$. 
+
+Let us write $W\subset LY$ for the support of $\F$ so that $p^{-1}W=X\times_Y W\subset X\times_Y LY$ is the support of   $p^*\F$.
+Note that $W\to Y$ is proper if and only if $p^{-1}W \to Y$ is proper since $X\to Y$ is proper.
+
+Since $\delta$ is affine, we have that $\delta_*p^*\F\in \DCoh(X\times_Y X)$ if and only if $p^*\F\in \DCoh(X\times_Y LY)$ and 
+$p^{-1}W \to X\times_Y X$ is proper. 
+
+Finally,
+consider the diagram 
+  $$
+  \xymatrix{
+  p^{-1}W \ar[r] & X\times_Y X \ar[r] & Y
+  }
+  $$
+  where the second map is proper since $X\to Y$ is proper.
+Thus  $p^{-1}W \to X\times_Y X$ is proper if and only if  $p^{-1}W\to Y$ and hence $W\to Y$  is proper.
+
+We conclude that $\delta_*p^*\F\in \DCoh(X\times_Y X)$ if and only if $\F\in \DCoh(LY)$ with  proper support over $Y$.
+\end{proof}
+
+\begin{remark}
+Since the theorem is  the restriction of the parallel result for quasicoherent sheaves, the central functor
+ \[
+\xymatrix{
+\DCoh_{\proper/Y} (LY) \ar[r]^-\sim &  \DCoh(X \times_Y X)
+ }
+ \]
+ is given by the pullback-pushforward functor $p_*\delta^*$ along the fundamental correspondence
+ $$
+ \xymatrix{
+LY  & \ar[l]_-p LY\times_Y X \ar[r]^-\delta \simeq  (X\times_Y X) \times_{X\times X} X &    X \times_Y X 
+ }
+ $$   
+\end{remark}
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+\section{Application: affine Hecke category}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+We   turn now to our motivating application for the development of the preceding theory.
+
+
+
+\subsection{Global affine Hecke category}
+
+
+Let $G$ be a complex reductive group
+and $B\subset G$  a Borel subgroup. Let $q:BB\to BG$ denote the natural induction map  of classifying stacks.
+Passing to loop spaces, we obtain
+the Grothendieck-Springer map of adjoint quotients
+$$
+\xymatrix{
+ Lq:L(BB) \simeq B/B \simeq \widetilde G/G \ar[r] &  G/G \simeq L(BG)
+}$$
+where $\widetilde G$ classifies pairs of a Borel subgroup $B'\subset G$ and a group element $g\in B'$,
+and $Lq$ projects to the group element and forgets the Borel subgroup.
+
+Now we will apply the preceding theory with $X= B/B$, $Y = G/G$, and $p = Lq$. Note that $X=B/B$ and $Y=G/G$ are smooth, and $p:B/B\to G/G$ is proper. Note as well that our starting point already involves loop spaces, though that structure plays no role with respect to our general results.
+
+\begin{defn}
+Let $G$ be a complex reductive group
+and $B\subset G$  a Borel subgroup. 
+
+\begin{enumerate}
+\item
+ The \demph{global Steinberg stack} is the fiber product 
+$$
+\St_G = B/B \times_{G/G} B/B
+$$
+
+\item The \demph{global affine Hecke category} is the small stable monoidal category
+$$
+\H^\affine_G = \DCoh(St_G)
+$$
+\end{enumerate}
+\end{defn}
+
+Applying \autoref{cor: matrix}, we immediately obtain the following.
+
+\begin{theorem}
+There 
+is a natural monoidal equivalence
+  $$
+  \xymatrix{
+  \Phi : \H^\affine_G= \DCoh(B/B \times_{G/G} B/B) \ar[r]^-\sim &   \Fun^{ex}_{\Perf (G/G)}(\Perf (B/B) , \Perf (B/B) )
+}  $$
+compatible with actions on the module $\Perf (B/B)$.
+
+\end{theorem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{Local systems}
+
+
+One can interpret the loop space $L(BG) \simeq G/G$ as the moduli stack of $G$-local systems on the circle $S^1$. Similarly, one can interpret the global Steinberg stack $\St_G$ as the moduli of $G$-local systems on the cylinder $S^1 \times I$ with $B$-reductions at the boundary circles $S^1 \times \partial I$.
+
+
+\begin{defn}
+The \demph{commuting stack} $\Loc_G(T)$  is the moduli of $G$-local systems on the two-torus $T= S^1 \times S^1$, or equivalently the twice-iterated loop space
+$$
+\Loc_G(T) \simeq L(L (BG))
+$$
+\end{defn}
+
+\begin{remark}
+The name commuting stack comes from the presentation
+$$
+\Loc_G(T)  \simeq \left\{ (g_1, g_2) \in G\times G \, |\, g_1 g_2 g_1^{-1} g_2^{-1} = 1\right \}/G
+$$
+One should be careful to understand that the commutator equation needs to be imposed in a derived sense.
+
+\end{remark}
+
+
+
+Let $\gg$ denote the Lie algebra of $G$. The fiber of the cotangent complex of $\Loc_G(T)$ at a local system $\P$ can be calculated by the  de Rham cochains $C^*(T, \gg^*_\P)[1]$, where $\gg^*_\P$ denotes the coadjoint bundle of $\P$. Focusing on the degree $-1$ term coming from the commutator equation, we see that there is a natural map 
+$$
+\xymatrix{
+\res{\mu}{\P}:\res{\SuppSp_{\Loc_G(T)}}{\P}  \simeq H^0(T, \gg^*_\P) \ar[r] & \gg^*/G
+}$$
+
+Let   $\hh$ denote the Lie algebra of the universal Cartan of $G$, and $W$ the Weyl group. Recall the dual  characteristic polynomial
+map, or equivalently, the projection to the coadjoint quotient
+$$
+\xymatrix{
+\chi:\gg^*/G\ar[r] &  \gg^*/\hspace{-0.25em}/G \simeq \hh^*/W
+}
+$$
+
+
+
+\begin{defn}
+The \demph{global nilpotent cone} $\N \subset  \SuppSp_{\Loc_G(T)}$ is 
+  the  conic closed subset  given by the inverse-image of zero under the composition
+$$
+\xymatrix{
+\SuppSp_{\Loc_G(T)} \ar[r]^-\mu & \gg^*/G \ar[r]^-\chi & \hh^*/W
+}$$
+
+\end{defn}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Center of affine Hecke category}
+
+Starting from the loop space $\Loc_G(S^1) \simeq  L(BG)\simeq G/G$,  we have arrived at the commuting stack $\Loc_G(T)\simeq L(L(BG))$ by taking loops again. Thus there is a natural asymmetry to the construction: we will distinguish the projection to the first loop, or in other words, the basepoint of the second loop
+$$
+\xymatrix{
+\Loc_G(T) \ar[r] & \Loc_G(S^1)
+}
+$$
+Following our general results, we introduce the full subcategory
+$$
+\DCoh_{\proper/\Loc_G(S^1)}(\Loc_G(T))  \subset \DCoh(\Loc_G(T)) 
+$$
+of coherent complexes with proper support along the projection to the first loop.
+
+ Applying \autoref{thm:center-matrix}, we immediately obtain the following.
+
+
+
+\begin{theorem} 
+ There is a natural $E_2$-monoidal identification of the center
+  \[ 
+\xymatrix{
+  \Center(\DCoh(B/B \times_{G/G} B/B)) \simeq  \DCoh_{\proper/\Loc_G(S^1)}(\Loc_G(T)) 
+}  \]
+\end{theorem}
+
+
+
+\begin{remark}
+The description of the center is manifestly not $\SL_2(\ZZ)$-equivariant in contrast to that of the trace calculated below.
+\end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Trace of affine Hecke category}
+
+Recall that we have introduced 
+the global nilpotent cone $\N \subset  \SuppSp_{\Loc_G(T)}$, and can consider the corresponding full subcategory 
+$$
+\DCoh_{\N}(\Loc_G(T))  \subset \DCoh(\Loc_G(T)) 
+$$
+of coherent complexes supported along it.
+All of these constructions are manifestly 
+$\SL_2(\ZZ)$-equivariant.
+
+
+\begin{theorem}  There is a canonical $S^1$-equivariant identification of the trace
+  \[ 
+\xymatrix{
+  \Trace(\DCoh(B/B \times_{G/G} B/B)) \simeq \DCoh_{\N}(\Loc_G(T)) 
+  }
+  \]
+\end{theorem}
+
+\begin{proof}
+Set $X= L(BB) \simeq B/B$, $Y=L(BG) \simeq G/G$, and $p= Lq$ for $q:BB\to BG$.
+
+Applying \autoref{thm:trace-matrix},  it remains to identify the support condition $\Lambda_{X/Y} \subset \SuppSp_{LY}$ as described therein with the global nilpotent locus $\N \subset  \SuppSp_{\Loc_G(T)}$.
+
+Recall $\mathfrak{g}$ denotes the Lie algebra of $G$. Let $\mathfrak{b}$ denote the Lie algebra of $B$. Let $N\subset B$ denote the maximal unipotent subgroup, and $\mathfrak{n}$ its Lie algebra. Fix an invariant inner product on $\mathfrak{g}$, so that we have an identification $\mathfrak g\simeq \mathfrak g^*$, and in particular an identification
+$\mathfrak{n}= \ker(\mathfrak{g}^* \to \mathfrak{b}^*)$
+
+Fix a geometric point $\eta:\Spec k\to \Loc_G(T) \simeq L(L(BG))$ given by a pair of commuting elements $(\alpha, \beta) \in G\times G$. 
+Note that the intermediate stack $LY\times_Y X$ is the moduli of $G$-bundles on $S^1 \times S^1$ with a $B$-reduction along the first loop. 
+Thus we have the identifications:
+  \[ 
+  \res{\SuppSp_{\Loc_G(T)}}{\eta} = \left\{ v \in \mathfrak{g}^* \simeq \mathfrak g \colon 
+ \ad_\alpha v=\ad_\beta v=v 
+  \right\} \]
+  \[ 
+  \res{\Lambda_{X/Y}}{\eta} = \left\{ v \in    \res{\SuppSp_{\Loc_G(T)}}{\eta}  \colon 
+   \exists g \in G \text{ such that }   
+\ad_g \alpha  \in B,  
+  \ad_g v \in \mathfrak{n}) 
+  \right\} \]
+
+  
+    Recall that $v \in \mathfrak{g}^*\simeq \mathfrak{g}$ is nilpotent if and only if there exists $g \in G$ such that 
+    $\ad_g v \in \mathfrak{n}$.  Thus we clearly have the containment:
+    $$
+\res{\Lambda_{X/Y}}{\eta}  \subset      \res{\N}{\eta} = 
+\left\{ v \in    \res{\SuppSp_{\Loc_G(T)}}{\eta}  \colon 
+   \exists g \in G \text{ such that }   
+  \ad_g v \in \mathfrak{n}) \right\}
+    $$
+     
+   Thus  it suffices to show that two commuting elements $v\in \mathfrak g$, $\alpha\in G$ with $v$ nilpotent are contained in a Borel subgroup $B\subset G$. Equivalently, it suffices to show two  such elements simultaneously fix a point of the flag variety $G/B$.
+   Note that a nilpotent element $v\in \gg$ generates an $\AA^1$-action on $G/B$, and the action preserves the fixed points of the element $\alpha\in G$. Since the fixed points of $\alpha$ are a nonempty projective variety, the $\AA^1$-action must have a fixed point. This concludes the proof.
+   \end{proof}
+
+\begin{remark}\label{rem:surj-example}
+  Note that the map $\Loc_B(T)   \to \Loc_G(T)$  is not necessarily surjective, even though $B/B  \to G/G$ always is.
+ For example, consider $G=\PGL_2$ and two commuting elements $\alpha, \beta \in \PGL_2$ that are not contained in any Borel subgroup $B\subset G$. However, if the derived group of $G$ is simply-connected, then the map is in fact surjective.  
+ In this case, one can derive the global nilpotent cone $\N \subset  \SuppSp_{\Loc_G(T)}$ directly from the map 
+ $\Loc_B(T)   \to   \Loc_G(T)$.
+\end{remark}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%
+
+%% Okay, I no longer think this section makes sense.
+%%
+%% 1. The desired application of L^2 BB -> L^2 BG (or LX->LY more generally) is not quasi-smooth, so we can't use the machinery..
+%% 2. Even if the map is quasi-smooth.. the right answer being vertical connections isn't -- I think -- a general phenomenon:
+%%      X \times_S X -> X
+%%           |          |
+%%           v          v
+%%           X  ----->  S
+%%     Then, if QC^!_{pi_* {0}_X}(S) is monadic over QC(X), the monad would be:    
+%%          RGamma_{0_X} \circ \pi^! \pi_* = RGamma_{0_X} \circ (p_2)_* (p_1)^!.  No good!
+%%
+%% -Toly
+
+%\subsection{Borel structures and vertical connections}
+%\begin{lemma} Suppose that $\pi \colon X \to S$ is a proper, surjective, quasi-smooth, representable map of quasi-smooth stacks.  Set $\Lambda = \pi_* \{0\}_X$.  Then,
+%  \[ \QCsh_{\Lambda} S \isom \QC_{vert} X \]
+%where $\QC_{vert}$ denotes the dg-category of quasi-coherent complexes equipped with a \emph{vertical connection} along $\pi$.
+%\end{lemma}
+%\begin{proof} 
+% Let $Z_n = X^{\times_S (n+1)}$ denote the Cech nerve of $\pi\colon X \to S$.  Since $\pi$ is proper and quasi-smooth, all the face maps are proper and quasi-smooth as well.  Since $\pi$ is separated and representable, all the degeneracy maps -- and so all the maps in the simplicial diagram -- are proper.  We put a family of support conditions on the Cech nerve as follows:
+% \[ \Lambda_{-1} = \Lambda = \pi_* \{0\}_X  \in \Con Z_{-1} \]
+%and
+%\[ \Lambda_n = (\Delta_n)_* \{0\}_X \in \Con Z_n \]
+%where $\Delta_n\colon X \to Z_n$ is the diagonal.  Since $[0]$ is initial in the simplex category, functoriality guarantees that all face and degeneracy maps are maps of pairs.
+%
+%Note that:
+%\begin{itemize}
+%  \item This family of support conditions satisfies the hypotheses of \autoref{prop:descent-generic}.  We have checked everything but strictness above, and for strictness consider the usual diagram
+%\[ \xymatrix{
+%    (Z_{n+1},\Lambda_{n+1}) \ar[d]^{p'} \ar[r]^-{d_0}& (Z_n,\Lambda_{n}) \ar[d]^p  \\
+%    (Z_{m+1}, \Lambda_{m+1})   \ar[r]^-{d_0}& (Z_m,\Lambda_m) } \]
+%associated to a map $\phi \colon [m] \to [n]$ in the simplex category.
+%<<TaODO -- This doesn't seem to work. Consider \[ \xymatrix{ X^2 \ar[d] \ar[r] &X\ar[d] \\ X \ar[r] & S } \] and let's ask if base-change will hold.  Well, it won't\ldots.  Need to figure out how to make this work.>>
+%
+%
+%  \item We have that $\QCsh_{\Lambda_\bullet}(Z_\bullet)$ identifies with $\QC_X(X^{\times_S (\bullet+1)})$ -- the subcategory of quasi-coherent complexes supported on the diagonal. <<TaODO--c.f. to other?>>
+%\end{itemize}
+%
+%
+%  
+%  Consequently, by \autoref{prop:descent-generic}, we have \[ \QCsh_{\Lambda}(S) = \Tot\left\{\QCsh_{\Lambda_\bullet}(X_\bullet) \right\} = \Tot\left\{ \QC\left( X^{\times_S \bullet+1}\oh{\phantom{ }_X} \right) \right\} = \QC_{vert}(X) \qedhere \]
+%\end{proof}
+%
+%\begin{corollary} Suppose that $G$ has simply-connected derived group.  Then,
+%  \[ \QCsh_{\N}(\Loc_G(S^1 \times S^1)) \isom \QC_{vert}(\Loc_B(S^1 \times S^1)) \]
+%\end{corollary}
+%\begin{proof} Let $\pi \colon X = \Loc_B(S^1 \times S^1) \to S = \Loc_G(S^1 \times S^1)$, and apply the previous Lemma.
+%\end{proof}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\section{Double centralizers}
+%%The main result of this section is:
+%%
+%%\begin{theorem}\label{thm:centr-main} Suppose that
+%%  \begin{itemize}
+%%    \item $\D^{\otimes}$ is a presentable symmetric-monoidal category (in particular, tensor commutes with colimits in each variable), which is generated by dualizable objects. %%and where the tensor unit is \emph{strongly} compact: $\Map(\bbid_{\D}, -)$ preserves all colimits;
+%%      \item $A \in \Alg(\D)$ is an algebra, and $x \in A\mod(\D)$ is an $A$-module; 
+%%      \item $A$ is a retract of $x$ in $A\mod(\D)$.
+%%    \end{itemize}
+%%    Let $\RHom^{\otimes_\D}_{\A\mod(\D)}(-,-)$ denote the $\D$-enriched mapping object in $A\mod(\D)$.  Then, one has an identification of $\D$-linear centers
+%%    \[ \Z_{\D}\left(\RHom_{A\mod(\D)}^{\otimes_D}(x,x)\right) \isom \Z_{\D}(A). \]
+%%\end{theorem}
+%%\begin{proof}
+%%  We first introduce some auxillary categories and functors:
+%%  \begin{itemize}
+%%    \item Consider the inclusion of $\D^{dualiz}$-module categories
+%%  \[ \C_0 = (A \otimes \D^{dualiz})^{\pi} \stackrel{i}\hookrightarrow \C'_0 = (x \otimes \D^{dualiz})^{\pi} \stackrel{j}\hookrightarrow \C = A\mod(\D) \]
+%%  where a super-script $\pi$ denotes taking idempotent closure.
+%%  \item
+%%  Let $E = \RHom^{\otimes_{\D}}_{\A\mod(\D)}(x,x)$.  Then, one can check that 
+%%  \[ \RHom^{\otimes_{\D}}_{\A\mod(\D)}(x, -) \colon \C'_0 \stackrel{\sim}\longrightarrow (E \otimes D^{dualiz})^{\pi} \stackrel{j'}\hookrightarrow \C'=E\mod(\D) \]
+%%\item
+%%  Further set $x^* = \RHom_{A\mod}(x, A) \in E\mod$ and note that $\RHom_{E\mod}(x^*, x^*) = A$ so that it is a bimodule.  Furthermore, $x^*$ is a retract of $E$ (as $A$ was of $x$).  Consequently, $L = - \otimes_A x^*$ and $M = \RHom_E(x^*, -) = \RHom_E(x^*, E) \otimes_E - = x \otimes_E -$ are an adjoint pair of colimit-preserving $\D$-linear functors between $A\mod$ and $E\mod$.  The unit $\id \to ML = \RHom_E(x^*, - \otimes_A x^*)$ is an equivalence on the generating objects $\C_0$, and so on all of $A\mod$.  Finally, set $R = \RHom_A(x, -)$ so that $(M, R)$ are again an adjoint pair it follows that the counit $x \otimes_E \RHom_A(x,-) = MR \to \id$ is an equivalence.  Consequently, $R \colon \C = A\mod \to \C'=E\mod$ is fully-faithful. 
+%%\end{itemize}
+%%
+%%  We will sketch the rest of the proof contingent on some ideas (and definitions, results, etc.) from the theory of enriched $\infty$-categories.  In particular, we will need to consider the theory of $\D$-enriched $(\infty,1)$-categories.  We consider $\C_0, \C'_0, \C, \C'$ as $\D$-enriched $(\infty,1)$-categories (i.e., via $\RHom^{\otimes_{\D}}$ in each).  Then, we can form their $\D$-linear functor categories, ask for $\D$-linear restriction and Kan extension functors, etc.  In this context, we wish to prove:
+%%  \begin{enumerate}
+%%    \item The $\D$-linear left Kan extension of $i' \in \Fun_{\D}(\C'_0, \C')$ along $i'$ is $\id_{\C'} \in \Fun_{\D}(\C', \C')$.  This implies that:
+%%      \[ \bHH^{\bullet}_{\D}(E) = \End_{\Fun_{\D}(\C',C')}(\id_{\C'}) = \Hom_{\Fun_{\D}(\C', \C')}((i')_! i', \id_{\C'}) = \End_{\Fun_{\D}(\C'_0, \C')}(i') \] %= \End_{\Fun_{\D}(\C'_0, \C'_0) }(\id_{\C'_0}) \]
+%%      Note that the RHS is (almost) just End of $E$ as $E-E$-bimodule.
+%%    \item The $\D$-linear left Kan extension of $k = j \circ i \in \Fun_{\D}(\C_0, \C)$ along $k$ is $\id_{\C} \in \Fun_{\D}(\C,\C)$.  As above, this implies that:
+%%      \[ \bHH^{\bullet}_{\D}(A) = \End_{\Fun_{\D}(\C,\C)}(\id_{\C}) = \End_{\Fun_{\D}(\C_0, \C)}(k) \] %= \End_{\Fun_{\D}(\C_0, \C_0)}(\id_{\C_0}). \] 
+%%      Note that the RHS is (almost) just End of $A$ as $A-A$-bimodule.
+%%    \item The unit $\id \to j^! j_! \colon \Fun_{\D}(\C'_0, \C)$ of left Kan extension and restriction along $j$ is an equivalence.  Combining with the previous point, which said that $j_! i_!(k) = \id_{\C}$, we see that $i_!(k) = j$.  As above, this implies that:
+%%      \[ \Hom_{\Fun_{\D}(\C'_0, \C)}(i_!(k), j) = \End_{\Fun_{\D}(\C_0, \C)}(k) \] %= \End_{\Fun_{\D}(\C_0,\C_0)}(\id_{\C_0}). \]
+%%      Note that the RHS is (almost) just End of $A$ as $A-A$-bimodule, and the LHS is End of $x$ as $A$-$E^{op}$-bimodule.
+%%    \item   Composition with the fully-faithful functor $R\colon \C \to \C'$ determines a functor
+%%      \[ R \circ \colon \Fun_{\D}(\C'_0, \C) \to \Fun_{\D}(\C'_0, \C') \]
+%%      which is fully-faithful.\footnote{Toly: An earlier version of this proof seemed too easy, because I'd assumed this was true for all fully-faithful functors -- not just adjoint pairs.  But this is quite false!}
+%%      This would imply that
+%%      \[ \End_{\Fun_{\D}(\C_0, \C)}(k) = \End_{\Fun_{\D}(\C_0, \C')}(R \circ k) = \End_{\Fun_{\D}(\C_0, \C')}(j) \]
+%%  The LHS is (almost) just End of $x$ as $A$-$E^{op}$-bimodule, and the RHS is (almost) just End of $E$ as $E$-$E$-bimodule.
+%%          \end{enumerate}
+%%
+%%          Item (iii) follows from a reasonable assumption on how left Kan extensions are computed via $\D$-colimits.   Meanwhile, items (i) and (ii) would follow from the following -- \emph{possibly} true -- Lemma.  Let us explain the invocation of the lemma involved in (ii) (the case in (i) being analogous): The dualizable objects are strongly $\D$-compact, so the same is true for the free $\A$-modules on them -- which is precisely $\C_0$.  Furthermore, since they generate $\D$ under colimits, it follows that the the free $\A$-modules on them generate $\A\mod$ under colimits.   Finally, (iv) would follow from the formation of $\Fun_{\D}(\C'_0, -)$ being functorial for functors and natural transformations, and from maps (resp., equivalences) between functors being able to be computed (resp., checked) pointwise -- indeed, then $M \circ -$ would be left-adjoint to $R \circ -$, with the co-unit $MR \to \id$ an equivalence.
+%%\end{proof}
+%%
+%%\begin{lemma} Suppose $\D$ is a presentable symmetric-monoidal category, which is generated by dualizable objects.  Suppose that $\C$ is a presentable $\D$-enriched $\infty$-category, and that $\C_0 \subset \C$ is a full $\D$-enriched subcategory such that:
+%%  \begin{itemize}
+%%    \item The objects of $\C_0$ are strongly $\D$-compact in $\C$: i.e., the $\D$-enriched mapping object $\Hom^{\D}_{\C}(c, -)$ preserves all colimits.
+%%    \item The objects of $\C_0$ generate $\D$ under arbitrary (not just filterd) $\D$-enriched colimits.
+%%  \end{itemize}
+%%  Let $i \colon \C_0 \hookrightarrow \C$ be the inclusion, as object of $\Fun_{\D}(\C_0, \C)$.  Then, the natural map from the left Kan extension of $i$ along $i$ to the identity functor of $\C$ -- that is $L = i_!(i) \to \id_{\C}$ -- is an equivalence.
+%%\end{lemma}
+%%\begin{proof}[Sketch] Let $\C' \subset \C$ denote the full subategory spanned by all objects $c \in \C$ on which the counit map $L(c) \to c$ is an equivalence.  We assume that the ``usual formula'' for the Kan extension as a weighted colimit holds, and use this to note that:
+%%  \begin{itemize}
+%%      \item $\C_0 \subset \C'$: This is the ``similarly reasonable'' assumption for (iii) above.  Indeed, in this case the indexing diagram for the left Kan extension has a terminal object.
+%%      \item $\C'$ is closed under colimits: This follows from the $\C_0$ being strongly $\D$-compact, as then maps from objects of $\C_0$ into a colimit are given by colimits of maps.  Switching the order of the colimits, we see that any $\D$-Kan extension from strongly $\D$-compact objects must preserve all colimits.
+%%  \end{itemize}
+%%\end{proof}
+%%
+%%\namedremark{Toly}{The above argument ``should'' be correct, but relies on mathematics which is not written down (so that it is not clear e.g., what being generated by dualizables has to do with anything).   It might be possible, with substantive additional work, to re-write in terms of existing mathematics via $\D^{dualiz}$-module categories?}
+%%  
+%%%\begin{theorem}\label{thm:centr-main} Suppose that
+%%%  \begin{itemize}
+%%%      \item $\C^{\otimes}$ is a presentable symmetric-monoidal category, which is compactly-generated by dualizable objects.  
+%%%        \item $x \in \C$ is such that $\bbid_{\C}$ is a retract of $x \otimes_{\C} V$ for some $V \in \C^{dualiz}$.  
+%%%        \item $\D^{\otimes} \to \C^{\otimes}$ is a map of presentable symmetric-monoidal categories.
+%%%   \end{itemize}
+%%%        Let $\RHom_{\C}^{\otimes_{\D}}$ denote the $\D$-enriched maps in $\C$, so that $\RHom_{\C}^{\otimes_{\D}}(x,x) \in \Alg(\D)$.  Then, one has an identification of $\D$-linear centers
+%%%        \[ \Z_{\D}\left(\RHom_{\C}^{\otimes_{\D}}(x,x)\right) \isom \Z_{\D}\left(\RHom_{\C}^{\otimes_{\D}}(\bbid_{\C})\right) \]
+%%%
+%%%        I particular, taking $\C = \D$ we obtain $\Z_{\C}\left(\RHom_{\C}^{\otimes_{\C}}(x,x)\right) \isom \bbid_{\C}$.
+%%%\end{theorem}
+%%%\begin{proof} Consider the inclusions 
+%%%  \[ \C^{dualiz} \stackrel{i}\hookrightarrow \left(x \otimes \C^{dualiz} \right)^{\pi} \stackrel{j}\hookrightarrow \C \] and set $k = j \circ i$.  View these as functors of $\D$-enriched categories.
+%%%\end{proof}
+%%
+%%
+%%\subsection{Stable case}
+%%In the stable context, strongly compact coincides with compact.  There is thus the following variant:
+%%\begin{theorem}\label{thm:centr-stab} Suppose $\C^c$ is a small, stable, rigid symmetric monoidal $\infty$-category, and set $\C = \Ind \C$.  Suppose $A \in \Alg(\C)$ and $x \in A\mod(\C)$ is an object satisfying the following generationg condition:
+%%  \begin{itemize}
+%%      \item Let $\langle x \rangle \subset A\mod(\C)$ denote the smallest subcategory closed under finite limits and colimits, retracts, and tensoring by objects of $\C^c$.  Then, we require that $A \subset \langle x \rangle$.
+%%  \end{itemize}
+%%  Set $E = \RHom^{\otimes \C}_A(x,x) \in \Alg(\C)$.  Then, there is a natural equivalence \[\bHH^{\bullet}_\C(E) \isom \bHH^\bullet_{\C}(A) \]
+%%\end{theorem}
+%%\begin{proof} This is an (easier) variation of the argument above.
+%%\end{proof}
+%%
+%%\begin{example} The motivating example for this Theorem is the following:
+%%  \begin{itemize}
+%%      \item Take $\C^c = \Perf R$, and $\C = R\mod$ and (say) $A = R$.
+%%      \item Let $x \in R\mod$ be such that the smallest $R$-linear stable, idempotent-complete, category containing $x$ contains $R$.
+%%      \item Then, $\langle x \rangle \isom \Perf \End_R(x)$, etc.
+%%    \end{itemize}
+%%\end{example}
+%%
+%%\subsection{Details on a familiar case}
+%%\begin{corollary} Suppose $V \in \Cpx_k$ is a (not necessarily finite-dimensional) complex that is not quasi-isomorphic to zero.  Then, 
+%%  \[ \bHH_k^\bullet(\End(V)) \isom k. \]
+%%\end{corollary}
+%%
+%%\begin{remark} 
+%%  Note that if $V$ is not perfect, this equivalence does not come from an equivalence $\End(V)^\op\mod \isom k\mod$: The natural functors send the compact object $\End(V) \in \End(V)^\op\mod$ to $V \in k\mod$, which is not compact.  
+%%  
+%%Indeed, the two categories are \emph{not} generally equivalent: We sketch below an example where they have different Hochchild homology.
+%%\end{remark}
+%%
+%%\begin{prop} Suppose $V = k[\partial] \cdot \delta_0$ viewed as a countable-dimensional $k$-vector space (of algebraic distributions on the formal disk).  Then, the action by differential operators determines an equivalence
+%%  \[\oh{W}_1 = k\ps{x}\langle\partial\rangle/[\partial, x]=1 \stackrel{\sim}\longrightarrow \End_k(V) \] between the partially completed Weyl algebra and endomorphisms of $V$.  Furthermore, there exist equivalences of complexes
+%%  \begin{itemize}
+%%    \item $\bHH^\bullet(\oh{W}_1) \isom k$
+%%    \item $\bHH_\bullet(\oh{W}_1) \isom k[+2]$.
+%%  \end{itemize}
+%%\end{prop}
+%%\begin{proof} The second one is more interesting: We identify it with the Borel-Moore homology of the formal disk.  
+%%  (This involves fiddling with completions, which one still needs to do.) \marginpar{Toly: Check completions..}
+%%\end{proof}
+%%
+%%\subsection{Categorical Theorem}
+%%\begin{theorem}\label{thm:centr} Suppose that $\A^{\otimes} \in \CAlg(\dgcatidm)$ is a \emph{rigid}, symmetric monoidal dg-category. (Recall, this means that all objects of $\A$ are dualizable.)  Then, $\D^\otimes = \A\mod(\dgcatidm)$ satisfies the hypotheses of \autoref{thm:centr-main}: That is, it is presentable symmetric-monoidal, and compactly-generated by dualizable objects.
+%%\end{theorem}
+%%\begin{proof} In case $\A = \Perf R$, there are actually references:
+%%  \begin{itemize}
+%%  \item To\"en-Vaquie Corollary~2.13 and Prop.~2.14, 
+%%  \item Tabuada ``Une structure de cat´egorie de mod`eles de Quillen sur la cat´egorie des dgcat´egories''
+%%\end{itemize}
+%%
+%%We claim that $\A\mod(\dgcatidm)$ is compactly-generated by dualizable objects, with the following explicit generators: one takes the unit object, together with the collection of all $\oh{\alpha_M} = \Fun_{\A}(\alpha_M^{op}, \A\mod)$ where $\alpha_M$  for $M \in \A$  denotes the $\A$-enriched categories consisting of two objects and an $M$-worth of morphism between them (in one direction):
+%%\[ \alpha_M = \left[ \xymatrix@1{ x \ar[r]^M & y } \right] \]
+%%
+%%Let us first show that these objects are dualizable: They are clearly proper, since $M \in \A \subset \Ind \A$.  To see that they are smooth, recall that since $\A$ is rigid we have an identification $\Fun^L_{\A}(\Ind \oh{\alpha_M}, \Ind \oh{\alpha_M}) = \Ind \oh{\alpha_M^{op} \otimes_{\A} \alpha_M}$
+%%\[ \alpha_M^{op} \otimes_{\A} \alpha_M = \left[\vcenter{ \xymatrix@1{
+%%& y \otimes x \ar[dl]_{\id \otimes M} \ar[dr]^{M \otimes \id} \ar[dd]^{M \otimes M} \\
+%%y \otimes y \ar[dr]_{M \otimes id} & & x \otimes x \ar[dl]^{\id \otimes M} \\
+%%& x \otimes y }}\right]\]
+%%Under this identification, the identity is described as an $\A$-weighted colimit of representables over the $\A$-enriched category of arrows in $\alpha_M$:
+%%\[ \id \isom \colim_{a \to b \in \alpha_M} a \otimes b = \colim \left\{  x\otimes x  \longrightarrow M \otimes  (x \otimes y)  \longleftarrow y \otimes y \right\}  \]  This last description makes it evident that it is compact.
+%%
+%%Now, to show that these objects are compact it suffices to show that the unit object is so.  That is, we must show that the formation of the maximal sub-$\infty$-groupoid of objects in an $\A$-linear dg-category preserves filtered colimits; since the forgetful functor preserves filtered colimits, is enough to check this for $\dgcatidm$ itself, where it follows from To\"en-Vaquie.
+%%
+%%Finally, we must show that these objects generate.  In case $\A = \Perf R$, this follows from the model structure in [Tabuada].  In the general case, we must add this to our debt of inuitive-sounding statements for enriched categories\ldots<<TaODO>>
+%%\end{proof}
+%%
+%%\begin{corollary}
+%%  Let $\C = \Perf X\mod(\dgcatidm)$, and suppose that $x \in \C$ contains $\Perf X$ as a retract.  Set $\E = \Fun_{\Perf(X)}(x,x)$.  Then,
+%% \[ \Z_{\C}\left(\E\right) = \Perf X \]
+%% \[ \Z_k\left(\E\right) = \Z_k(\Perf X) \]
+%%\end{corollary}
+%%\begin{proof} These are applications of \autoref{thm:centr-main} in the cases:
+%%  \begin{itemize}
+%%       \item $\D = \Perf X\mod(\dgcatidm)$, $A = \Perf X$, and $x$ as above;
+%%      \item $\D = \dgcatidm_k$, $A = \Perf X$, and $x$ as above. \qedhere
+%%  \end{itemize}
+%%\end{proof}
+%%
+%%
+
+
+
+
+
+
+
+
+%\nocite{*}
+\bibliography{coh-steinberg-bib}
+
+
+\end{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+
+\section{Table of Results}
+Here is a reader's guide to results, with an eye towards the case of Steinberg (though some results are more general).  The setup: 
+\begin{itemize}
+    \item $X$, $S$ are (formally) smooth (formal) stacks; in fact, they are quotients of formal completions of smooth quasi-projective schemes by linear group actions;
+    \item $\pi\colon X \to S$ is a proper (in fact, projective) map;
+    \item $\pi$ is not smooth, but has rational singularities in the sense that $\pi_* \O_X = \O_S$.
+\end{itemize}
+<<TODO -- Table goes heres>>
+
+\section{General results -- relative}
+\subsection{The relative trace}
+The relative trace doesn't seem to have a clean description.  It will follow from the following section that 
+\begin{prop} Let $\pi\colon X \to S$ be a projective map of smooth stacks, and suppose furthermore that $\pi_* \O_X = \O_S$.  Then, there is an equivalence
+  \[ \DCoh_Z(LS) \otimes_{\Perf LS} \Perf S \stackrel{\sim}\longrightarrow \tr_{\Perf S}\left[\DCoh(X \times_S X)\right]. \]
+\end{prop}
+\begin{proof} 
+  <<TODO>>
+\end{proof}
+
+\section{General results -- absolute}
+The previous section was focused on the \emph{relative} center and trace of small convolution categories.  On their own, these encode somewhat less information than the absolute versions: e.g., $\tr_R(\C) \isom \tr_k(\C) \otimes_{\tr_k(R)} R$ while to go the other way requires extra information.  Similarly, starting with the $E_2$-map $\Perf R \to \Z(\C)$ one can recover $\Z_R(\C)$ as a centralizer. %That is, one can roughly think of $\tr_k(\C)$ as an interesting deformation of $\tr_R(\C) \otimes \tr_k(R)$.  (If $\C = \Perf A$ then one can make sense of this in terms of the following explicit simplicial model: <<TODO--Relative resolution for $A$ over $R$, cf cyclic bar tensored.)
+
+ \subsection{The absolute trace}
+\begin{lemma} For quasi-smooth $X$, we can define $T^*[-1] X  = \Spec_X \Sym_{\O_X} H^1(T_X)$.  Then,
+  \[ T^*[-1](LS) = \Omega^1_S \]
+  \[ T^*[-1](X \times_S LS) = \left\{ (x,v) \in X \times_S \Omega^1_S  \right\} \]
+  \[ T^*[-1](X^{\times_S (\bullet+1)} \times_S LS) = \left\{ (x,v,w_1,\ldots,w_\bullet) \in X \times_S \Omega^1_S \times_S (\Omega^1_S)^\bullet : (\pi)^* w_1 = \cdots = (\pi)^* w_\bullet = 0  \right\} \]
+\end{lemma}
+
+
+\begin{prop} There is an equivalence 
+  \[ \tr\left(\DCoh(X \times_S X)\right) \isom \DCoh_Z(LS) \] 
+  where $Z \subset \Omega^1_S$ is the image under the natural projection of $\ker \pi^* \colon X \times_S \Omega^1_S \to \Omega^1_X$.
+\end{prop}
+\begin{proof} <<TODO TODO -- This really needs to be re-written.>>
+One has the simplicial model
+\[ \tr\left(\DCoh(X \times_S X)\right) = \left\{  \Perf X \otimes_{\Perf X^2} \DCoh(X \times_S X)^{\otimes_{\Perf S}(\bullet+1)} \right\} \]
+this simplicial diagram identifies with a subdiagram (according to ``microlocal'' support conditions) of $\DCoh$ applied to the Cech nerve for $X \times_S LS \to LS$.
+\end{proof}
+
+ \begin{proof} Recall that we may compute the trace using the cyclic bar construction:
+  \[ \ssetl{\DCoh(X \times_S X)}{\DCoh(X \times_S X) \otimes_{k} \DCoh(X \times_S X)} \]
+  By exterior product over $k$, this identifies with its geometric counterpart
+  \[ \ssetl{\DCoh(X^2 \times_{S^2} S)}{\DCoh(X^4 \times_{S^4} S^2)} \isom \Fun^{ex}_{\Perf S^{2(\bullet+1)}}(\Perf X^{2(\bullet+1)}, \Perf S^{\bullet+1}) \]
+ <<TODO>>
+\end{proof}
+
+
+\section{Introduction}
+\subsection{Categories big and small}
+\subsection{Steinberg}
+
+
+
+
+
+\end{document}
+
+
+\section{Notation}
+\begin{itemize}
+  \item Fix a ground field $k$ of characteristic zero.  All derived schemes/stacks/etc. are assumed \demph{almost of finite presentation} over $k$ and \demph{separated}.  The derived stacks are assumed to satisfy some additional conditions which will be pinned down later.
+    \item $\dgcatidm_k$ denotes the presentable symmetric monoidal $\infty$-category of small, stable, \emph{idempotent complete} $k$-linear dg-categories (and exact, $k$-linear functors).\footnote{Alternatively, this identifies with $(\Perf k, \otimes)$-module categories in small, stable, idempotent complete $\infty$-categories.}  We write $\otimes_k$ for its symmetric monoidal structure.  It is Cartesian closed, and we write $\Fun^{ex}_k(-,-)$ for the inner-Hom.
+    \item Suppose $\C \in \Alg(\dgcatidm)$ is a stable, idempotent complete, $k$-linear, monoidal  dg-category.  Then, $\C\mod(\dgcatidm)$ -- or just $\C\mod$ for short -- is a presentable $\infty$-category (``$\C$-linear dg-categories'').
+  \end{itemize}
+
+  We remind the reader that this -- the ``small category'' story -- behaves slightly differently from the ``big category'' (i.e., presentable category) version.  Notably, all objects of $\dgcatidm_k$ give rise to dualizable objects of $\dgcatbig_k$ -- but only the ``smooth and proper ones'' are already dualizable.  This will be important in what follows.
+ % \begin{itemize}
+ %   \item Let $\dgcatbig = (k\mod)\mod(\Pr^L)$ be the (too big to be presentable) $\infty$-category of presentable $k$-linear dg-categories (and colimit preserving, $k$-linear functors).  If $\C \in \Alg(\dgcatidm)$, then $\Ind(\C) \in \Alg(\dgcatbig)$ and we can consider $\Ind(\C)\mod(\dgcatbig)$.  The $\Ind$ construction gives rise to a functor
+ %     \[ \Ind \colon \C\mod(\dgcatidm) \longrightarrow \Ind(\C)\mod(\dgcatbig) \]
+ %     which is neither full nor faithful.  (Functors between the small categories correspond to colimit \emph{and compact object} preserving functors on the large categories.)
+ %     \item For $\C \in 
+ %\end{itemize}
+
+\section{Tensor and Hom}
+\subsection{Reminder and tensor product (``$*$-pullback'') and $\Perf$}
+\begin{na} Given a Cartesian diagram
+  \[ \xymatrix{ X \ar[d]_{p} & \ar[l]_{q_X} X \times_S Y \ar[d]^{p_Y} \\ 
+  S &\ar[l]^{q} Y} \]
+of (derived) schemes, it is well-known that the small categories $\Perf$ behave well under tensor product
+\begin{prop}\label{prop:star-perf} Given a Cartesian diagram of (derived) schemes as above, there is a natural equivalence
+  \[ \xymatrix@C=6pc{\otimes_S \colon \Perf X \otimes_{\Perf S} \Perf Y \ar[r]^-{\sim} & \Perf(X \times_S Y) } \]
+\end{prop}
+\end{na}
+
+\begin{na} In the large category case (i.e., $\QC(X)$ instead of $\Perf X$, etc.) all categories involved are dualizable, so that this also gives a description for mapping objects:
+    \[ \Phi_{(-)}\colon \QC(X \times_S Y) \stackrel{\sim}\longrightarrow \Fun^L_{\QC(S)}(\QC(X), \QC(Y)) \quad \text{where} \quad \Phi_{\K}(-)=(p_Y)_*\left((q_X)^*(-) \otimes \K\right) \]  With small categories, this is not generally so.   It is, however, true under the following stringent hypotheses:
+    \begin{prop}\label{prop:dualizable} Suppose that $p\colon X\to S$ is smooth and proper.  Then, 
+  \begin{itemize}
+      \item $\Perf X$ is a dualizable object of the symmetric-monoidal $\infty$-category $\Perf S\mod$, and is \emph{self-dual} via the $\O_S$-enriched $\RHom$-pairing:
+        \[ \RHom_X^{\otimes_S}(-,-) = \pi_*( (-)^{\dual} \otimes_X (-)) \colon \Perf X^{\op} \otimes \Perf X \longrightarrow \Perf S \] and the diagonal
+        \[ (\Delta_{X/S})_*\colon \Perf S \longrightarrow \Perf(X^2) \isom \Perf X \otimes \Perf X \]
+        \item There is an equivalence
+          \[ \RHom_{\Perf S}(\Perf X, \Perf Y) \stackrel{\sim}\longrightarrow \Perf(X \times_S Y) \]
+         characterized by $\Y_{\F} \otimes \G \mapsto \F \boxtimes \G$ where $\Y_{\F} = RHom_X^{\otimes S}(\F, -)$ denotes the Yoneda embedding.  Its inverse admits a simpler description in terms of integral transforms
+         \[ \Perf(X \times_S Y) \ni \K \longmapsto \Phi_\K(-) = (p_Y)_*\left( (q_X)^* (-) \otimes \K\right) \]
+    \end{itemize}
+\end{prop}
+\end{na}
+
+\subsection{Proper, not necessarily smooth}
+\begin{prop}\label{prop:shriek-dcoh} Suppose that $p \colon X \to S$ is proper.  Then, integral transforms provide a natural equivalence
+  \[ \Phi_{(-)}\colon \DCoh(X \times_S Y) \stackrel{\sim}\longrightarrow  \Fun^{ex}_{\Perf S}(\Perf X , \DCoh Y )\] 
+\end{prop}
+\begin{proof}  We begin with the usual equivalence
+  \[ \Phi \colon \QC(X \times_S Y) \stackrel{\sim}\longrightarrow \Fun^L_{\QC S}(\QC X, \QC Y) = \Fun^{ex}_{\Perf S}(\Perf X, \QC Y) \]
+  Setting
+  \[ \C =\left\{ \F \in \QC(X \times_S Y) : (p_Y)_*\left((q_X)^* \P' \otimes \F\right) \in \DCoh(Y) \text{ for all $\P' \in \Perf X$}\right\} \subset \QC(X \times_S Y) \] it suffices to identify $\C = \DCoh(X \times_S Y)$ as subcategories of $\QC(X \times_S Y)$.
+  The inclusion $\DCoh(X \times_S Y) \subset \C$ is clear, since $p_Y$ is proper.  For the converse, fix $\F \in \C$: we must show that $\F \in \DCoh(X)$.  
+  
+  Let $\D \subset \Perf(X \times_S Y)$ be the subcategory of those $\P \in \Perf(X \times_S Y)$ such that $(p_Y)_*(\P \otimes \F)$ is coherent.  In light of the following Lemma, we wish to show that $\D = \Perf(X \times_S Y)$.  Note that $\D$ is a thick subcategory -- that is, it is closed under cones shisft and retracts.  Thus, it suffices to show that $\D$ contains a generating set of objects: $(q_X)^* \P' \otimes (p_Y)^* \P''$ for $\P' \in \Perf X$ and $\P'' \in \Perf Y$.  But, by the projection formula
+  \[ (p_Y)_*\left[ (q_X)^* \P' \otimes (p_Y)^* \P'' \otimes \F \right] = \P'' \otimes (p_Y)_*\left[ (q_X)^* \P' \otimes \F\right] \]
+with the first term perfect and the second term coherent by assumption.  This completes the proof.
+\end{proof}
+
+\begin{lemma} Suppose $f\colon X' \to X$ is proper.  Then, the following properties of $\F \in \QC(X')$ are equivalent:
+  \begin{itemize}
+      \item $\F$ is coherent; and,
+    \item $f_*(\P \otimes \F)$ is coherent for all $\P \in \Perf(X')$.
+  \end{itemize}
+\end{lemma}
+\begin{proof} The claim is local on $X$, so we may suppose that $X = \Spec R$ is affine.  One inclusion is clear by results about proper pushforwards.   We will prove the other inclusion through series of reduction:
+
+  {\noindent}{\bf Step 1: Case of $f \colon X' \to X$ \emph{smooth} and proper.}\\
+  In this case, $\Delta_* \O_{X'} \in \QC(X' \times_X X')$ is perfect, and so it may be built in finitely many cones, shifts, and retracts from objects of the form $\P_i \boxtimes \P'_i$ with $\P_i, \P'_i \in \Perf(X)$.  Suppose $ \F \in \QC(X')$ satisfies the conditions of the Lemma.   Using the finitary construction of $\Delta_* \O_{X'}$  above and writing $\F = \Phi_{\Delta_* \O_{X'}} \F$ we see that $\F$ may be built in finitely many cones, shifts, and retracts from objects of the form \[ \P'_i \otimes f^* f_* (\P_i \otimes \F) \in \DCoh(X'). \]   Thus $\F \in \DCoh(X')$, as desired.
+
+  {\noindent}{\bf Step 2: Case of $f \colon X' \to X$ admitting a factorization as $X' \stackrel{i}\to X'' \stackrel{p}\to X$ with $i$ finite and $p$ smooth and proper.}\\
+  Suppose $\F \in \QC(X')$ satisfies the conditions of the Lemma.  Then, $i_* \F \in \QC(X'')$ evidently satisfies the condition of the Lemma.  Applying Step 1, we see that $i_* \F$ is coherent.  But since $i$ is finite, one has $\F$ coherent if and only if $i_* \F$ coherent.
+
+  {\noindent}{\bf Step 3: General case.}
+  <<TODO -- Unless I'm missing something, this is going to be fairly involved.>>
+\end{proof}
+
+\begin{remark} There is the following mnemonic for the previous Proposition.  By analogy with ordinary commutative rings, when $p$ is proper we could write $p^! = \Fun^{ex}_{\Perf S}(\Perf X, -)$ and try to think of it as a shriek pullback (in constrast to the star pullback $p^* = \Perf X \otimes_{\Perf S} -$).  Then, \autoref{prop:star-perf} says that $\Perf$ forms a presheaf under $p^*$, while \autoref{prop:shriek-dcoh} says that $\DCoh$ forms a presheaf under $p^!$.
+\end{remark}
+
+\begin{corollary} Suppose that $X$ is smooth and that the map $\pi\colon X \to S$ is proper.  (No smoothness is assumed of $S$ or of the map.)  Then,
+  \[ \DCoh(X \times_S Y) \stackrel{\sim}\longrightarrow \RHom_{\Perf S}(\Perf X, \Perf Y) \]
+\end{corollary}
+
+\subsection{Convolution categories}
+\begin{na} We restrict now to the case of $X=Y$.  In this case, recall that $\QC(X \times_S X)$ is a monoidal dg-category via the ($*$)-convolution product and acts on $\QC(X)$ via the ($*$)-integral transforms $\Phi_{(-)}$.  This determines an equivalence $\QC(X\times_S X) \isom \Fun_{\QC(S)}^L(\QC(X), \QC(X))$.  Similarly, $\QCsh(X \times_S X$) carries a ($!$)-convolution product and acts on $\QCsh(X)$ via ($!$)-integral transforms.  
+  
+  However, an endomorphism description cannot hold in general for $\QCsh$: Simply consider the case where $X,S$ are both smooth, but the map (and thus $X \times_S X$) is not.  We will see that the situation is better for $\DCoh$.
+\end{na}
+
+\begin{remark} We remind the reader of the defining correspondences for the convolution product and action, and some of their properties:
+  \[ \mathrm{Convolution}_{X/S} = \left[\vcenter{\xymatrix@R=2pc{ & X \times_S X \times_S X \ar[dl]|-{s_1 = \id_X \times \Delta_{X/S} \times \id_X} \ar[dr]|-{\pi_{13}} \\ (X \times_S X) \times_S (X \times_S X) & & X \times_S X }}\right] \]
+  \[ \mathrm{Action}_{X/S} = \left[\vcenter{\xymatrix@R=2pc{ & X \times_S X \ar[dl]|-{s'_1 = \id_X \times \Delta_{X/S}} \ar[dr]|-{\pi_{1}} \\ (X \times_S X) \times_S X & & X }}\right] \qquad \begin{gathered} \F \stackrel{?}\circ \F' \eqdef (\pi_{13})_* (s_1)^?(\F \boxtimes_S \F')\\ \F \stackrel{?}{\bullet} \G \eqdef (\pi_1)_* (s'_1)^?(\F \boxtimes_S \G)\end{gathered} \]
+<<TODO -- Compatibility of $*$-convolution under forgetful maps on the base $S$: $f_*(\F \circ_S \F') = f_* \F \circ f_* \F'$.>>
+\end{remark}
+
+    \begin{lemma} Suppose that $\pi\colon X \to S$ is proper and of finite Tor-dimension.  Then:
+  \begin{itemize} 
+    \item The $*$-convolution product on $\QC(X \times_S X)$ restricts to one on each of $\Perf(X \times_S X)$ and $\DCoh(X \times_S X)$.  We will denote these as $\Perf(X \times_S X)_*$ and $\DCoh(X \times_S X)_*$.
+      \item The $!$-convolution product on $\QCsh(X \times_S X)$ restricts to one on each of $\Perf(X \times_S X)$ and $\DCoh(X \times_S X)$.  We will denote these as $\Perf(X \times_S X)_!$ and $\DCoh(X \times_S X)_!$. 
+      \item The actions of $*$-integral transforms restrict to make $\Perf(X)_*$ a module over $\Perf(X \times_S X)_*$ and $\DCoh(X)_*$ a module over $\DCoh(X \times_S X)_*$.
+      \item The actions of $!$-integral transforms restrict to make $\Perf(X)_!$ a module over $\Perf(X \times_S X)_!$ and $\DCoh(X)_!$ a module over $\DCoh(X \times_S X)_!$.
+        \item There are monoidal functors $(p_2)^* \omega_X \otimes - \colon \DCoh(X \times_S X)_* \to \DCoh(X \times_S X)_!$ and functors of module categories lying over them $\omega_X \otimes -\colon \DCoh(X)_* \to \DCoh(X)_!$.  (These also restrict to $\Perf$.)   If $\omega_\pi$ is invertible, these are equivalences.
+  \end{itemize}
+\end{lemma}
+\begin{proof} All but the last claim follow from the following facts essentially in commutative algebra:
+  \begin{enumerate}
+      \item Arbitrary pullback and proper pushforward both preserve pseudo-coherence (=bounded below, with coherent homotopy sheaves). 
+      \item Pseudo-coherent and finite Tor dimension = perfect, while pseudo-coherent and bounded = coherent.
+      \item If $f$ has finite Tor dimension, then $f^*$ preserves $\DCoh \subset \QC$: This follows from (i) + (ii) above.
+      \item If $f$ is proper and of finite Tor dimension, then $f_*$ preserves $\Perf \subset \QCsh$. 
+      \item If $f$ has finite Tor dimension, then $f^!$ preserves $\Perf \subset \QCsh$ and $\DCoh \subset \QCsh$: In this case $f^! = \omega_f \otimes f^*$ with $\omega_f$ perfect.
+    \end{enumerate}
+    The last claim is a diagram chase with the projection formula.
+\end{proof}
+
+\begin{corollary}\label{cor:matrix} Suppose that $\pi \colon X \to S$ is a proper map of smooth varieties (though $\pi$ need not be smooth).  Then, the equivalence of \autoref{prop:shriek-dcoh} lifts to monoidal equivalences
+  \[ \Phi\colon \DCoh(X \times_S X)_* \stackrel{\sim}\longrightarrow \Fun^{ex}_{\Perf S}(\DCoh(X)_*, \DCoh(X)_*) \]
+  \[ \Phish\colon \DCoh(X \times_S X)_! \stackrel{\sim}\longrightarrow \Fun^{ex}_{\Perf S}(\DCoh(X)_!, \DCoh(X)_!) \]
+\end{corollary}
+\begin{proof} Note that $\pi$ is quasi-smooth, so that it is automatically of finite Tor-dimension with invertible $\omega_\pi$.
+\end{proof}
+
+\subsection{Smooth, not necessarily proper}
+<<TODO--Think about this.>>
+\begin{prop} Suppose that $\pi \colon X \to S$ is smooth.  Then, there is an equivalence <<TODO--Think about this!>>
+  \[ \Fun^{ex}_{\Perf S}(\Perf X, \Perf Y) = \Fun^{ex}_{\Perf S}(\Perf X, \DCoh Y) = \{ \F \in \QC(X \times_S Y) : \text{$\F$ is TODO with support proper over $Y$}\} \]
+\end{prop}
+
+
+
