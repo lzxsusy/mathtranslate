@@ -5,10 +5,13 @@ Nucl. Phys. B125 (1977) 1–28）陈述层转写：可落在 mathlib 上的离�
 对应语料卡：datasets/leanstmt/cards/statements/gno1977-s01 .. s06。
 
 注意：本文件只做"陈述层"（L1），不含证明工作量的创造性内容；
-结构性缺口见 Gaps.lean。
+结构性缺口见 Gaps.lean。2026-12-05 起末尾多了一条**未建卡**的补充引理
+（`weight_sum_condition`，见文件末尾 S07 的说明）。
 -/
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.RingTheory.RootsOfUnity.Complex
 
 set_option maxHeartbeats 800000
 
@@ -105,5 +108,42 @@ theorem magnetic_weight_neg (z : ℂ) :
   have hneg : 4 * (Real.pi : ℂ) * Complex.I * (-z) = -(4 * (Real.pi : ℂ) * Complex.I * z) := by
     ring
   rw [hneg, Complex.exp_neg, inv_eq_one]
+
+/-!
+### S07（补充引理，未建卡）SU(N) 权格条件：对角矩阵行列式为 1，当且仅当 $\sum p_i \equiv 0 \pmod N$
+
+`s03` 卡的原文陈述里记了矩阵层面的半句：「SU(N) 的权格中
+$\sum p_i \equiv 0 \pmod N$，等价于 $\mathrm{diag}(\zeta^{p_1},\dots,\zeta^{p_N})$ 落在 SU(N) 里」，
+该卡备注也指出「矩阵层面『落在 SU(N) 里』需行列式为 1」。这里补上它的 Lean 证明。
+
+注意：GNO 1977 的 CERN 影印件不在本机，原文页未能复核，故**暂不建卡**
+（建卡要求 `natural_language.en` 能在原文核到）；本引理只作证明层补充。
+-/
+
+/-- 整数指数的乘法—加法桥：$\prod_i a^{f_i} = a^{\sum_i f_i}$（$a \neq 0$）。 -/
+lemma prod_zpow_eq_sum {ι : Type*} [DecidableEq ι] (a : ℂ) (ha : a ≠ 0)
+    (s : Finset ι) (f : ι → ℤ) :
+    s.prod (fun i => a ^ f i) = a ^ s.sum f := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert x s hx ih =>
+      rw [Finset.prod_insert hx, Finset.sum_insert hx, ih, zpow_add₀ ha]
+
+/-- 对角矩阵 $\mathrm{diag}(\zeta^{p_1},\dots,\zeta^{p_N})$（$\zeta$ 为本原 $N$ 次单位根）
+的行列式为 1，当且仅当 $\sum p_i$ 被 $N$ 整除。 -/
+theorem weight_sum_condition (N : ℕ) [NeZero N] (ζ : ℂ) (hζ : IsPrimitiveRoot ζ N)
+    (p : Fin N → ℤ) :
+    Matrix.det (Matrix.diagonal (fun i => ζ ^ p i)) = 1 ↔ (N : ℤ) ∣ ∑ i, p i := by
+  rw [Matrix.det_diagonal, prod_zpow_eq_sum ζ (hζ.ne_zero (NeZero.ne N)),
+    hζ.zpow_eq_one_iff_dvd]
+
+/-- 具体实例：$\zeta = \exp(2\pi i k/N)$，$k$ 与 $N$ 互素（本原性由 mathlib 给出）。 -/
+theorem weight_sum_condition_exp (N : ℕ) [NeZero N] (k : ℤ) (hk : IsCoprime k N)
+    (p : Fin N → ℤ) :
+    Matrix.det (Matrix.diagonal (fun i =>
+        Complex.exp (2 * Real.pi * Complex.I * (k / N)) ^ p i)) = 1 ↔
+      (N : ℤ) ∣ ∑ i, p i :=
+  weight_sum_condition N _ (Complex.isPrimitiveRoot_exp_of_isCoprime k N (NeZero.ne N) hk) p
 
 end GNO1977
