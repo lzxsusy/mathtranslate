@@ -390,7 +390,7 @@ def build():
         items = by_theme[key]
         theme_cards.append(
             '<a class="tcard" href="p/index.html#SY%s"><h3>%s</h3><div class="en">%s</div>'
-            '<div class="cnt">%d 部 · %d 部带源码</div></a>'
+            '<div class="cnt">本专题 %d 个工程 · %d 个带源码</div></a>'
             % (key, esc(name), esc(en), len(items), sum(1 for x in items if x["tex"])))
 
     sample_cards = [c for c in cards if c.get("type") == "concept" and c.get("status") in ("published", "reviewed")][:2]

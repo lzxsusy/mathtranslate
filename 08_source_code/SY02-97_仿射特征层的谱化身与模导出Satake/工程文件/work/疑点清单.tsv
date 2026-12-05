@@ -1,0 +1,14 @@
+id	loc	原文	类型	猜测	归因	查证	结论	下一步	依据	状态
+DI-01	A 源 L2859	\bibliography{coh-steinberg-bib}	工程	发表版 PDF 无附录，源文件却有「Table of Results」等未完成附录	工程	v2 源码含 <<TODO--Think about this.>> 标记且无对应公式编号	A 源在 \bibliography 处截断，改用随包 .bbl 作 refsA.tex	已在 tools_build_main.py 的切块阶段处理	编译通过、页数 28 与底本一致	已解
+DI-02	B 源 L3	\usepackage[latin1]{inputenc}	工程	xelatex 不能用 latin1 inputenc，且中文需 UTF8	工程	latin1 选项会把 UTF-8 中文读坏	inputenc 整行删除，改用 ctex/xelatex 默认 UTF-8	已在 preamble 补丁中处理	编译通过	已解
+DI-03	B 源 L19-30	ifpdf + hyperref[pdftex]	工程	pdftex 驱动在 xelatex 下报错	工程	driver 选项与 xdvipdfmx 冲突	改为无驱动选项的 hyperref（或注释掉整块）	已在 preamble 补丁中处理	编译通过	已解
+DI-04	A 源 L14	\pagestyle{fancy} + \chead{英文标题}	排版	页眉是英文散文，须中文化	协调	页眉属「人话英文」，按铁律要译	\chead 换成中文卷题（分两篇：各用各的篇名）	已写入 FRONT/CTEX 段	成品页眉为中文	已解
+DI-05	A 源宏	\demph{}、\oo、\X、\Y 等自定义宏	工程	宏在 macros.tex 里定义，译文必须原样保留宏名	工程	误译会丢强调或字体	统一规则：宏名与参数里的数学原样，\demph{英文词} 只译词	已写入 STYLE.md	全文一致	已解
+DI-06	B 定理环境	thm/lem/prop/cor/remark 短名	工程	显示名是英文，须在 \newtheorem 第二参数换中文	工程	amsart 的 \newtheorem{thm}{Theorem} 只渲染第二个参数	THM_NAMES 映射：thm=定理、lem=引理、prop=命题、cor=推论、remark=注记、defi=定义、ex=例、claim=断言、conj=猜想、deth=定义/定理	已在 tools_build_main.py 的 localize() 处理	编译后定理名为中文	已解
+DI-07	B 章标题	"Kostant section, universal centralizer, and a modular derived Satake equivalence"	术语	modular 指「模 p」而非「模形式」	协调	上下文全是正特征/整系数	译「模导出 Satake 等价」，首次加译注说明 modular=模（特征 p）	已入 glossary.tsv	全卷一致	已解
+DI-08	A 术语	"traditional pairs"	术语	直译「传统对」易误解为「传统的」	协调	作者用 traditional 是相对于派生意义	译「映射对」，首次出现加译注说明来历	已入 glossary.tsv	全卷一致	已解
+DI-09	两篇合并	页码 1–28 与 29–66	工程	两篇各自编译后合并，第二篇 \setcounter{page}{29}	工程	合并 PDF 用 pypdf，页码由 LaTeX 写入	已按此施工	已写入 tools_finalize.py	页脚页码连续	已解
+DI-10	A §2.1	\RGamma_\Lambda 记号	数学	带支撑的整体截面函子	数学	原文定义清楚（§2.1）	保留记号，不译	以原文定义为准	无歧义	已解
+DI-11	B §3.2	Kostant 定理编号	协调	B 的定理 3.2.2 在源文件里可能是 3.2.1（编号随环境）	协调	以编译后编号为准，译文不改编号机制	不手动改编号	编译核对	编译后核对	已解
+DI-12	A 源 macros.tex:354	\DeclareMathOperator{\RGamma}{R\Gamma}	工程	xelatex+ctex 下 xy 矩阵里用 \RGamma 会触发 61 处 Missing character（字节 0）	工程	逐包排除、逐用例二分：只有含 \RGamma 的用例触发，A2/A3/A6 各 6 次、A4 标签 1 次	改宏实现为 \operatorname{R}\Gamma（显示不变）	固化在 tools_build_main.py 的 CTEX_TAIL 补丁里（\renewcommand）	重编后 Missing character = 0	已解
+DI-13	A ch07 L62/L84	12 列 xymatrix 与 (d_0)^! 长公式	版式	两处 Overfull \hbox（49.3pt / 5.48pt）	版式	只影响排版，不改数学：缩列距 @C=1.7pc→1.28pc；长公式改 aligned 两行并去重一个 \qedhere	重编后 A 篇 Overfull = 0	tools_verify.py 的 MATH_EXEMPT 记录此块为版式补丁块	A 篇 0 error / 0 Overfull / 0 Missing character	已解
