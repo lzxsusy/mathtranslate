@@ -42,7 +42,7 @@
 | `06_sessions_raw/` 的 4 个 `.zst` 分片 | <!--stats:session_bytes|mb-->144.6 MB<!--/stats--> | 拼接与校验见 `06_sessions_raw/_分片说明.md` |
 | `03_translations_meta/<编号>/成品/` 的 41 部预印本成品 PDF | <!--stats:pdf.bytes|mb-->50.8 MB<!--/stats--> | 仅限 arXiv / 开放许可底本；逐部直链见 `03_translations_meta/_PDF清单.tsv` |
 
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->22,579<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->668.4 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->22,584<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->669.8 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 
 ## 合规
 

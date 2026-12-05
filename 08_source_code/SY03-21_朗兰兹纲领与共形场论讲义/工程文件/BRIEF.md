@@ -26,7 +26,6 @@
 
 ```
 08_source_code/SY03-21_朗兰兹纲领与共形场论讲义/
-├─ source/frenkel.tex            底本（只读，勿改）
 ├─ 源码/
 │   ├─ main.tex                  主文件：书名页/译本说明/目录/三部分十节/参考文献/索引/术语表
 │   ├─ preamble.tex              导言区：中文排版、定理名中文化、译注环境 zhunote、索引
@@ -34,7 +33,7 @@
 │   ├─ refs.tex                  参考文献（约 120 条，英文保留）
 │   ├─ front/matter.tex          译本说明 + 阅读指南
 │   ├─ front/terms.tex           术语表（97 条）
-│   ├─ 源文/frenkel.tex          底本副本（与 source/ 字节一致）
+│   ├─ 源文/frenkel.tex          底本（只读；sha256 08b1a0dc924a67ca…，与交付底本字节一致；同目录另有旧副本 houches.tex）
 │   └─ mainzh.pdf                编译产物（成品来源）
 ├─ 成品/
 │   ├─ SY03-21_朗兰兹纲领与共形场论讲义.pdf        124 页，交付成品
@@ -53,7 +52,7 @@
 
 ## 四、施工（七步，按序完成）
 
-1. **底本**：`source/frenkel.tex` → `源码/源文/frenkel.tex`，字节与 sha256 一致（`08b1a0dc924a67ca…`）。
+1. **底本**：`源码/源文/frenkel.tex`（9,222 行、467,679 B、sha256 `08b1a0dc924a67ca…`）。工程早期置于根 `source/`，现已并入 `源码/源文/`；`source/` 目录不再存在。
 2. **通读**：读全文（引言、三部分、九个节），写 `工程文件/work/通读笔记.md`（主旨/论证/体裁/阅读顺序/施工判断共五节，约 2.5K 字）与 `疑点清单.tsv`（18 条 Q01–Q18，**未解 0**）。关键裁决：Part 标题用 ctex `\chinese` 重定义、书末英文索引不收、`\index{}` 英文键不动、`\text{}` 内英文必须译、文献条目不译、节号沿用原文。
 3. **术语**：`glossary.tsv`（表头 `en zh basis note`，96 条）、`definitions.tsv`（表头 `术语 English 定义 来源 首次出现`，13 条）。
 4. **分块**：按节切 17 块（引言独立一块，长节拆两半或四段），`源码/chunks/c01–c17.tex`；`chunks.json` + `contracts/c01–c17.md` 全部 `已审` 并带审阅签字；通读笔记 mtime 早于任何 chunk（gate 强制）。
