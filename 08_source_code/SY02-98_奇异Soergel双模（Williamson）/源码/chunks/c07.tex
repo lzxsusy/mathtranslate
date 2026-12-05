@@ -1,0 +1,260 @@
+\section{旗、特征标与平移} \label{sec:flags}
+
+本节中我们定义并研究带 nabla 旗与 delta 旗的对象范畴。这些范畴是 Schur 代数胚范畴化的第一步。
+
+回忆引言中的内容：对任意 $M \in \bMod{R^I}{R^J}$ 都可以联系两个滤过；若这两个滤过穷竭，且第一（相应地，第二）个滤过的逐次商同构于标准模的有限直和的分次平移，则称 $M$ 具有 nabla（相应地，delta）旗。给定带 nabla 或 delta 旗的对象，自然考虑它在 $\He{I}{J}$ 中的「特征标」，它计算这些子商中标准模的分次重数。\zhnote{[来源：原文 §6.1 p36] 这里的「特征标」取值于 Hecke 代数，记录标准模在子商中出现的分次重数，而非通常 Grothendieck 群中的类。}
+
+本节的主要结果是定理 \ref{thm:translation} 与定理 \ref{thm:translation2}：它们告诉我们，若 $J \subset K$，则 $\bMod{R^I}{R^J}$ 与 $\bMod{R^I}{R^K}$ 之间的限制函子与标量扩张函子限制为相应带 nabla 或 delta 旗对象范畴之间的函子。此外，经过正规化，可以用 Hecke 范畴中的乘法描述这些函子对特征标的作用。
+
+本节结构如下。在 §\ref{subsec:nabla} 中，我们定义带 nabla 旗的模子范畴与 nabla 特征标，并开始定理 \ref{thm:translation} 的证明。证明涉及若干技术性的分裂与消没陈述，我们推迟到 §\ref{subsec:vansplit}。在 §\ref{subsec:delta} 中，我们定义带 delta 旗的模子范畴与 delta 特征标，以及一个对偶；该对偶用于联系带 delta 旗与 nabla 旗的对象范畴，并证明定理 \ref{thm:translation2}。
+
+\subsection{带 nabla 旗的对象与平移} \label{subsec:nabla}
+
+本节余下部分固定有限型子集 $I, J \subset S$。记 $\RR{I}{J}$ 为满足以下条件的模 $M \in \bMod{R^I}{R^J}$ 构成的全子范畴：
+\begin{enumerate}
+\item $M$ 作为左 $R^I$-模与右 $R^J$-模均有限生成；
+\item 存在有限子集 $C \subset \W{I}{J}$，使得 $\supp M \subset \Gr{I}{C}{J}$。
+\end{enumerate}
+回忆：若 $C \subset \W{I}{J}$ 向下封闭，是指
+\begin{equation*}
+  C = \{ p \in \W{I}{J} \; | \; p \le q \text{ 对某个 } q \in C\}.
+\end{equation*}
+现在给出带 nabla 旗对象的定义。
+
+\begin{definition}
+带 nabla 旗的对象范畴，记作 $\nabflag{I}{J}$，是满足以下条件的模 $M \in \RR{I}{J}$ 构成的全子范畴：对所有向下封闭子集 $C \subset \W{I}{J}$ 与极大元 $p \in C$，子商
+  \begin{displaymath}
+    \Gamma_{C}M / \Gamma_{C \setminus \{ p \} }M
+  \end{displaymath}
+同构于若干形如 $\RS{I}{p}{J}$ 的模的平移的直和（由于 $M \in \RR{I}{J}$，这必为有限直和）。
+\end{definition}
+
+我们先给出一个引理，它简化了检验模 $M \in \RR{I}{J}$ 是否属于 $\nabflag{I}{J}$ 的工作。设 $p_1, p_2, \dots$ 是 $\W{I}{J}$ 的元素的一个枚举；若 $p_i \le p_j$ 蕴含 $i \le j$，则称它为 \emph{Bruhat 序的加细}。令 $C(m) = \{ p_1, p_2, \dots, p_m \}$，则所有集合 $C(m)$ 都向下封闭，且 $p_m \in C(m)$ 为极大元。因此，若 $M \in \nabflag{I}{J}$，则 $\Gamma_{C(m)} M / \Gamma_{C(m-1)} M$ 同构于 $\RS{I}{p_m}{J}$ 的平移的直和。事实上逆命题也成立：
+
+\begin{lemma}[Soergel 的「hin-und-her」引理] \label{lem:hinundher}
+  设 $p_1, p_2, \dots$ 与 $C(m)$ 如上。若 $M \in \RR{I}{J}$ 使得对所有 $m$，子商
+  \begin{equation*}
+    \Gamma_{C(m)} M /\Gamma_{C(m-1)} M
+  \end{equation*}
+同构于 $\RS{I}{p_m}{J}$ 的平移的直和，则 $M  \in \nabflag{I}{J}$。
+
+此外，若 $p = p_m$，则自然映射
+  \begin{displaymath}
+    \Gamma_{\le p} M / \Gamma_{< p} M \to \Gamma_{C(m)} M / \Gamma_{C(m-1)}M
+  \end{displaymath}
+是同构。
+\end{lemma}
+\zhnote{[译者按：「hin-und-her」是德语「来回」之意；引理的论证在 Bruhat 序的相邻层之间来回搬运同构，从而把逐层枚举的信息拼成对任意向下封闭子集的陈述。]}
+
+\begin{proof} 设 $C \subset \W{I}{J}$ 为向下封闭子集，$p \in C$ 为极大元。我们需要证明
+  \begin{displaymath}
+    \Gamma_{C}M / \Gamma_{C \setminus \{ p \} }M
+  \end{displaymath}
+同构于形如 $\RS{I}{p}{J}$ 的模的平移的直和。
+
+设 $p, p^{\prime} \in \W{I}{J}$ 在 Bruhat 序中不可比较。我们将在下一节（引理 \ref{lem:vanish}）看到 $\Ext_{R^I\otimes R^J}^1(\RS{I}{p}{J}, \RS{I}{p^{\prime}}{J}) = 0$。特别地，若 $p_i$ 与 $p_{i+1}$ 在 Bruhat 序中不可比较，则 $\Gamma_{C(i+1)} M / \Gamma_{C(i-1)} M$ 同构于模 $\RS{I}{p_i}{J}$ 与 $\RS{I}{p_{i+1}}{J}$ 的平移的直和。因此，若令 $C^{\prime}$ 对应于交换两个元素 $q_{i}$ 与 $q_{i+1}$ 后得到的序列，则自然映射
+  \begin{eqnarray*}
+    \Gamma_{C(i)}M / \Gamma_{C(i-1)}M & \to& \Gamma_{C^{\prime}(i+1)}M / \Gamma_{C^{\prime}(i)}M \\
+\Gamma_{C^{\prime}(i)}M / \Gamma_{C^{\prime}(i-1)}M & \to & \Gamma_{C(i+1)}M / \Gamma_{C(i)}M   \end{eqnarray*}
+都是同构。
+ 
+现在设 $C \subset \W{I}{J}$ 向下封闭，$p \in C$ 为极大元。交换序列中有限多个元素后，可假设 $C(m) = C$ 且 $p_m = p$，第一个断言随之成立。取 $C = \{ \le p \}$ 即得第二个断言。\end{proof}
+
+我们现在想定义对象 $M \in \nabflag{I}{J}$ 的「特征标」。自然地对 $\RS{I}{p}{J}$ 作正规化，并定义 \label{lab:nab}
+\begin{displaymath}
+  \nab{I}{p}{J} = \RS{I}{p}{J}[\ell(p_+)].
+\end{displaymath}
+若 $p$ 包含单位元，我们有时省略 $p$，写作 $\nab{I}{}{J}$。
+
+由假设，若 $M \in \nabflag{I}{J}$，可找到多项式 $g_{p}(M) \in \N[v,v^{-1}]$，使得对所有 $p \in \W{I}{J}$ 有
+\begin{displaymath}
+  \Gamma_{\le p}M / \Gamma_{< p}M \cong g_{p}(M) \cdot \nab{I}{p}{J}.
+\end{displaymath}
+
+现在通过下式定义 \emph{nabla 特征标}：
+\begin{eqnarray*}
+\nabchar : \nabflag{I}{J} &\to& \He{I}{J} \\
+M & \mapsto & \sum_{p \in \W{I}{J}}  \overline{g_{p}(M)} \mst{I}{p}{J}.
+\end{eqnarray*}
+
+现在给出平移函子的定义；它们（在相差一个平移的意义下）就是标量扩张与限制函子。
+
+\begin{definition} 设 $K  \subset S$ 为有限型。
+\begin{enumerate}
+\item 若 $J \subset K$，则「平移至墙上」函子为：
+  \begin{eqnarray*}
+    - \cdot \on{J}{K} : \bMod{R^I}{R^J} &\to& \bMod{R^I}{R^K} \\
+M &\mapsto & M_{R^K}[\ell(\wo{K}) - \ell(\wo{J})].
+  \end{eqnarray*}
+\item 若 $J \supset K$，则「平移出墙」函子为：
+  \begin{eqnarray*}
+    - \cdot \out{J}{K} : \bMod{R^I}{R^J} &\to& \bMod{R^I}{R^K} \\
+M &\mapsto & M\otimes_{R^J}R^K.
+  \end{eqnarray*}
+\end{enumerate}
+\end{definition}
+\zhnote{[来源：原文 §6.1 p38] 「墙」指抛物子群对应的固定点集；指标集扩大时，对象被推到墙上（标量限制），指标集缩小时则平移出墙（标量扩张）。}
+
+\begin{remark} 当然也可以定义「左」平移函子。我们选择只定义并使用作用于一端的平移函子，因为这会大大简化叙述。\end{remark}
+
+下述定理是后续一切的基础。它表明平移函子保持带 nabla 旗的对象范畴，并且我们可以描述平移函子对特征标的作用。
+
+\begin{theorem} \label{thm:translation} 设 $K \subset S$ 为有限型，且 $J \subset K$ 或 $K \subset J$。
+\begin{enumerate}
+\item 若 $M \in \nabflag{I}{J}$，则 $M \cdot \on{J}{K} \in \nabflag{I}{K}$。
+\item 下列图表交换：
+\begin{displaymath}
+\xymatrix@C=1.5cm{
+\nabflag{I}{J} \ar[d]^{\ch_{\nabla}} \ar[r]^{ - \cdot \on{J}{K}}& \nabflag{I}{K} \ar[d]^{\ch_{\nabla}} &
+\nabflag{I}{J} \ar[d]^{\ch_{\nabla}} \ar[r]^{[1]}& \nabflag{I}{J} \ar[d]^{\ch_{\nabla}} \\
+\He{I}{J} \ar[r]^{- *_J \mst{J}{}{K} } & \He{I}{K} &
+\He{I}{J} \ar[r]^{\cdot v^{-1}} & \He{I}{J}
+}
+\end{displaymath}
+\end{enumerate}
+\end{theorem}
+
+在证明之前，我们需要一个预备结果。
+
+\begin{proposition} \label{prop:transsupp}
+设 $J \subset K$ 为有限型，并设
+  \begin{equation*}
+    \quo : \W{I}{J} \to \W{I}{K}
+  \end{equation*}
+为商映射。设 $C \subset \W{I}{K}$ 向下封闭。
+  \begin{enumerate}
+  \item 若 $M \in \nabflag{I}{J}$，则
+    \begin{equation*}
+      (\Gamma_{\quo^{-1}(C)} M ) _{R^{K}} =  \Gamma_C( M_{R^K} ).
+      \end{equation*}
+\item 若 $M \in \nabflag{I}{K}$，则
+  \begin{equation*}
+    ( \Gamma_C M) \otimes_{R^K} R^J  = \Gamma_{\quo^{-1}(C)} (M \otimes_{R^K} R^J).
+  \end{equation*}
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof} (1) 是 (\ref{eq:supp3}) 的直接推论。对 (2)，考虑正合列
+\begin{equation*}
+\Gamma_C M \hookrightarrow M \sur M / \Gamma_C M.
+\end{equation*}
+由于 $M \in \nabflag{I}{J}$，左（相应地，右）模具有一个滤过，其子商同构于 $\RS{I}{p}{J}$（$p \in C$，相应地 $p \notin C$）的平移的直和。应用正合函子 $- \otimes_{R^K} R^J$，得到正合列
+\begin{equation*}
+\Gamma_C M\otimes_{R^K} R^J \hookrightarrow M\otimes_{R^K} R^J\sur M / \Gamma_C M\otimes_{R^K} R^J.
+\end{equation*}
+由正合性，左（相应地，右）模具有一个滤过，其子商是 $\RS{I}{p}{J} \otimes_{R^K} R^J $（$p \in C$，相应地 $p \notin C$）的平移的直和。由推论 \ref{cor:indfilt2}，$\RS{I}{p}{J} \otimes_{R^K} R^J $ 具有一个滤过，其子商同构于 $\RS{I}{q}{J}$ 的平移，其中 $q \in \quo^{-1}(p)$。此外，$\RS{I}{q}{J}$ 中任意非零元素的支撑恰为 $\Gr{I}{q}{J}$（引理 \ref{lem:standsupp}）。于是上述正合列等于
+\begin{equation*}
+\Gamma_{\quo^{-1}(C)} (M\otimes_{R^K} R^J) \hookrightarrow M\otimes_{R^K} R^J\sur M / \Gamma_{\quo^{-1}(C)} (M\otimes_{R^K} R^J)
+\end{equation*} 
+这蕴含命题。
+\end{proof}
+
+现在可以证明定理 \ref{thm:translation}。
+
+\begin{proof}[定理 \ref{thm:translation} 的证明]
+容易看出 $M \cdot \out{J}{K} \in \RR{I}{K}$，这里用到引理 \ref{lem:support}，以及 $R^J$ 在 $R^K$ 上有限（当 $J \supset K$ 时）这一事实。我们把证明分成两种情形。
+
+\emph{情形 1：平移出墙（$J \supset K$）：} 首先证明定理的 (1)。设
+\begin{equation*}
+\quo : \W{I}{K} \to \W{I}{J}
+\end{equation*}
+为商映射。因为 $\quo$ 是偏序集的满态射，我们可以选取一个枚举 $p_1, p_2, \dots$（$\W{I}{K}$ 的元素），它加细 Bruhat 序，并且删去重复后，$\quo(p_1)$、$\quo(p_2)$、$\dots$ 是 $\W{I}{J}$ 的元素的一个加细 Bruhat 序的列举。固定 $q \in \W{I}{J}$ 与 $p = p_m \in \quo^{-1}(q)$，并定义
+\begin{equation*}
+C(n) = \{ p_1, p_2, \dots, p_n \}.
+\end{equation*}
+由 hin-und-her 引理（\ref{lem:hinundher}），只需证明
+\begin{equation*}
+\Gamma_{C(m)} (M \otimes_{R^J} R^K) / \Gamma_{C(m-1)} (M \otimes_{R^J} R^K) 
+\end{equation*}
+同构于 $\RS{I}{p}{K}$ 的平移的直和。
+
+集合 $F = \quo(C(m))$ 向下封闭，且以 $q$ 为极大元。由于 $M \in \nabflag{I}{J}$，存在正合列
+\begin{equation*}
+\Gamma_{F \setminus \{ q \} } M \hookrightarrow \Gamma_F M \sur P \cdot \RS{I}{q}{J}
+\end{equation*}
+其中 $P \in \N[v,v^{-1}]$。应用 $- \otimes_{R^J} R^K$ 并利用命题 \ref{prop:transsupp}，得到正合列
+\begin{equation*}
+\Gamma_{\quo^{-1}(F \setminus \{ q \}) } (M \otimes_{R^J} R^K) \hookrightarrow \Gamma_{\quo^{-1} (F)} (M \otimes_{R^J} R^K) \sur P \cdot \RS{I}{q}{J}\otimes_{R^J} R^K
+\end{equation*}
+由第三同构定理，$\Gamma_{\quo^{-1}(F \setminus \{ q \}) } (M \otimes_{R^J} R^K) $ 同时包含于 $\Gamma_{C(m)} (M \otimes_{R^J} R^K)$ 与 $\Gamma_{C(m-1)} (M \otimes_{R^J} R^K)$，因此只需证明
+\begin{equation*}
+\Gamma_{C(m)} (\RS{I}{q}{J} \otimes_{R^J} R^K) / 
+\Gamma_{C(m-1)} (\RS{I}{q}{J} \otimes_{R^J} R^K) 
+\end{equation*}
+同构于 $\RS{I}{p}{J}$ 的平移的直和。但这正是推论 \ref{cor:indfilt2} 的陈述。故 $M \cdot \out{J}{K} \in \nabflag{I}{K}$。
+
+现在证明 (2)。右图交换性是显然的。由于 $- \cdot \out{J}{K}$ 正合，且 $\nabflag{I}{J}$ 中每个元素都是 nabla 模的扩张，只需对 nabla 模验证左图的交换性。也就是说，需要验证
+\begin{equation*}
+  \ch_{\nabla}(\nab{I}{q}{J}) *_J \mst{J}{}{K} = \ch_{\nabla}( \nab{I}{q}{J} \cdot \out{J}{K}).
+\end{equation*}
+由命题 \ref{prop:multform}，左端等于
+\begin{equation*}
+  \mst{I}{q}{J} *_J \mst{J}{}{K} =  \sum_{p \in W_I \! \setminus q /W_J} v^{\ell(q_+) - \ell(p_+)}\mst{I}{p}{K}.
+\end{equation*}
+对右端，注意：
+\begin{align*}
+\Gamma_{\le p} (\nab{I}{q}{J} & \otimes_{R^J} R^K) / \Gamma_{< p} (\nab{I}{q}{J} \otimes_{R^J} R^K) \cong \\
+& \cong \Gamma_{\le p} (\RS{I}{q}{J} \otimes_{R^J} R^K) / \Gamma_{< p} (\RS{I}{q}{J} \otimes_{R^J} R^K)[\ell(q_+)] \\
+& \cong \RS{I}{p}{K}[2\ell(p_+) - \ell(q_+)] & \text{（推论 \ref{cor:indfilt2}）}\\
+& \cong v^{\ell(p_+) - \ell(q_+)}  \cdot \nab{I}{p}{K} \end{align*}
+因此由 $\ch_{\nabla}$ 的定义，
+\begin{equation*}
+  \ch_{\nabla}( \nab{I}{q}{J} \cdot \out{J}{K}) = \sum_{p \in W_I \! \setminus q /W_J} v^{\ell(q_+) - \ell(p_+)}\mst{I}{p}{K}.
+\end{equation*}
+这完成了 $J \supset K$ 情形的证明。
+
+\emph{情形 2：平移至墙上（$J \subset K$）：}
+仍用 $\quo$ 记商映射
+\begin{equation*}
+\quo : \W{I}{J} \to \W{I}{K}.
+\end{equation*}
+设 $C \subset \W{I}{K}$ 向下封闭，并选取极大元 $q \in C$。考虑正合列
+\begin{equation*}
+\Gamma_{\quo^{-1}(C\setminus \{ q \} )} M \hookrightarrow
+\Gamma_{\quo^{-1}(C)} M \sur
+\Gamma_{\quo^{-1}(C)} M /
+\Gamma_{\quo^{-1}(C\setminus \{ q \} )} M.
+\end{equation*}
+由于 $M \in \nabflag{I}{J}$，右端模具有一个滤过，其子商同构于 $\RS{I}{p}{J}$（$p \in \quo^{-1}(q)$）的平移的直和。在下一小节的命题 \ref{prop:split} 中我们将看到，任何这样的模都分裂为 $\RS{I}{q}{K}$ 的平移的直和（限制到 $R^K$ 时）。这意味着 $M_{R^K} \in \nabflag{I}{K}$，因为由命题 \ref{prop:transsupp}，上述正合列限制到 $\bMod{R^I}{R^K}$ 后与下式相同
+\begin{equation*}
+\Gamma_{C\setminus \{ q \}} (M_{R^K}) \hookrightarrow 
+\Gamma_{C} (M_{R^K}) \sur 
+\Gamma_{C} (M_{R^K}) /  
+\Gamma_{C\setminus \{ q \}} (M_{R^K}).
+\end{equation*}
+
+现在转向 (2)。如上，只需对 nabla 模验证左图的交换性。设 $p \in \W{I}{J}$ 与 $q = \quo(p)$。需要验证
+\begin{equation*}
+\ch_{\nabla}(\nab{I}{p}{J}) *_J \mst{J}{}{K} = v^{\ell(q_-) - \ell(p_-)}
+\frac{\pi(I,q,K)}{\pi(I,p,J)} \mst{I}{q}{K} = \ch_{\nabla} (\nab{I}{p}{J} \cdot \on{J}{K})
+\end{equation*}
+其中第一个等号由命题 \ref{prop:multform} 得到。由 $\ch_{\nabla}$ 的定义，这归结为同构
+\begin{equation*}
+\nab{I}{p}{J}\cdot \on{J}{K} \cong v^{\ell(p_-) - \ell(q_-)}
+\frac{\pi(I,q,K)}{\pi(I,p,J)} \cdot \nab{I}{q}{J}
+\end{equation*}
+我们在下文引理 \ref{lem:nablarestrict} 中证明它。\end{proof}
+
+
+\begin{lemma}\label{lem:nablarestrict}
+设 $J \subset K$，$p \in \W{I}{J}$，$q = W_IpW_K$。有同构
+  \begin{displaymath} 
+    \nab{I}{p}{J} \cdot \on{J}{K} \cong v^{\ell(p_-) - \ell(q_-)}\frac{\Poinc(I,q,K)}{\Poinc(I,p,J)} \cdot \nab{I}{q}{K}.
+  \end{displaymath}
+\end{lemma}
+
+\begin{proof} 由引理 \ref{cor:res} 有
+\begin{align*}
+(\nab{I}{p}{J}) \cdot \out{J}{K} &
+\cong (\RS{I}{p}{J})_{R^K} [\ell(p_+) + \ell(\wo{K}) - \ell(\wo{J})] \\
+& \cong \frac{\tPoinc(I,q,K)}{\tPoinc(I,p,J)} \cdot \RS{I}{q}{J}[\ell(p_+) + \ell(\wo{K}) - \ell(\wo{J})] \\
+& \cong v^a \frac{\Poinc(I,q,K)}{\Poinc(I,p,J)} \cdot \nab{I}{q}{J}
+\end{align*}
+其中
+\begin{align*}
+a & = \ell(\wo{I,p,J}) - \ell(\wo{I,q,K}) + \ell(p_+) - \ell(q_+) + \ell(\wo{K}) - \ell(\wo{J}) \\
+& = (\ell(p_+) - \ell(\wo{I}) - \ell(\wo{J}) + \ell(\wo{I,p,J}) ) - \\
+& \qquad (\ell(q_+) - \ell(\wo{I}) - \ell(\wo{K}) + \ell(\wo{I,q,K}) ) \\
+& = \ell(p_-) - \ell(q_-)
+\end{align*}
+由 \eqref{eq:poinc1} 得到。\end{proof}

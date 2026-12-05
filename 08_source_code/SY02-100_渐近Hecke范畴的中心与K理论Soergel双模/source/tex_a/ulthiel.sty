@@ -1,0 +1,323 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ulthiel}[2023/04/07 Base package by Ulrich Thiel]
+
+%===============================================================================
+% Package options
+%===============================================================================
+% bibtex
+\newif\if@bibtex\@bibtexfalse
+\DeclareOption{bibtex}{
+  \@bibtextrue
+}
+
+% apa
+\newif\if@apa\@apafalse
+\DeclareOption{apa}{
+  \@apatrue
+}
+
+% ger
+\newif\if@german\@germanfalse
+\DeclareOption{german}{
+  \@germantrue
+}
+
+% sansserif
+\newif\if@sansserif\@sansseriffalse
+\DeclareOption{sansserif}{
+  \@sansseriftrue
+}
+
+% Process all options
+\ProcessOptions
+
+%===============================================================================
+% Basic packages (do not change order!)
+%===============================================================================
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[noTeX]{mmap}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[ngerman, american]{babel}
+\RequirePackage{amssymb}
+\RequirePackage{mathtools}
+\RequirePackage[hyphens]{url}
+\urlstyle{same}
+\RequirePackage{tikz-cd}
+\usetikzlibrary{babel}
+%Changed expansion to false at home because of compile errors
+\RequirePackage[protrusion=true,expansion=false,babel=true,final]{microtype}
+\RequirePackage[textsize=footnotesize]{todonotes}
+\RequirePackage{amsthm}
+\PassOptionsToPackage{pdftex,unicode,pdfusetitle}{hyperref}
+\@ifpackageloaded{hyperref}{}{\RequirePackage{hyperref}}
+\RequirePackage{aliascnt}
+\RequirePackage{csquotes}
+\RequirePackage{mathabx} %For bigboxtimes
+
+%===============================================================================
+% Basic document settings
+%===============================================================================
+\frenchspacing
+\setlength{\belowcaptionskip}{0pt}
+
+%===============================================================================
+% Handling for different document classes
+%===============================================================================
+\@ifclassloaded{article}
+{
+    \RequirePackage{authblk}
+    \RequirePackage[a4paper, margin=3cm,]{geometry}
+}{}
+
+\@ifclassloaded{amsart}
+{
+    \RequirePackage[foot]{amsaddr}
+}{}
+
+%===============================================================================
+% German
+%===============================================================================
+\if@german
+	\AtBeginDocument{%
+		\selectlanguage{ngerman}
+	}
+\fi
+
+%===============================================================================
+% Theorem environments
+%===============================================================================
+\numberwithin{equation}{section}
+
+% Theorem style
+\newtheorem{theorem}{Theorem}[section]
+
+\providecommand*{\thmautorefname}{Theorem}
+
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\providecommand*{\propositionautorefname}{Proposition}
+
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\providecommand*{\lemmaautorefname}{Lemma}
+
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\providecommand*{\corollaryautorefname}{Corollary}
+
+% Definition style
+\theoremstyle{definition}
+
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\providecommand*{\definitionautorefname}{Definition}
+
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Example}
+\aliascntresetthe{example}
+\providecommand*{\exampleautorefname}{Example}
+
+\newaliascnt{exercise}{theorem}
+\newtheorem{exercise}[exercise]{Exercise}
+\aliascntresetthe{exercise}
+\providecommand*{\exerciseautorefname}{Exercise}
+
+% Remark style
+\theoremstyle{remark}
+
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\providecommand*{\remarkautorefname}{Remark}
+
+\newaliascnt{caution}{theorem}
+\newtheorem{caution}[caution]{Caution}
+\aliascntresetthe{caution}
+\providecommand*{\cautionautorefname}{Caution}
+
+\newaliascnt{conjecture}{theorem}
+\newtheorem{conjecture}[conjecture]{Conjecture}
+\aliascntresetthe{conjecture}
+\providecommand*{\conjectureautorefname}{Conjecture}
+
+% Autoref for sections
+\AtBeginDocument{%
+\renewcommand{\chapterautorefname}{Chapter}
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+}
+
+%===============================================================================
+% autoref modification adding plurals and avoiding colored environment name.
+% Modified from https://tex.stackexchange.com/questions/15728/multiple-references-with-autoref
+%===============================================================================
+
+% define a macro \Autoref to allow multiple references to be passed to \autoref
+\newcommand\Autoref[1]{\@first@ref#1,@}
+\def\@throw@dot#1.#2@{#1}% discard everything after the dot
+\def\@set@refname#1{%    % set \@refname to autoefname+s using \getrefbykeydefault
+    \edef\@tmp{\getrefbykeydefault{#1}{anchor}{}}%
+    \xdef\@tmp{\expandafter\@throw@dot\@tmp.@}%
+    \ltx@IfUndefined{\@tmp autorefnameplural}%
+         {\def\@refname{\@nameuse{\@tmp autorefname}s}}%
+         {\def\@refname{\@nameuse{\@tmp autorefnameplural}}}%
+}
+\def\@first@ref#1,#2{%
+  \ifx#2@%
+		\edef\@tmp{\getrefbykeydefault{#1}{anchor}{}}%
+		\xdef\@tmp{\expandafter\@throw@dot\@tmp.@}%
+		\def\@refname{\@nameuse{\@tmp autorefname}}%
+		\@refname~\ref{#1}%
+		\let\@nextref\@gobble% only one ref, revert to normal \autoref
+  \else%
+		\edef\@tmp{\getrefbykeydefault{#1}{anchor}{}}%
+		\xdef\@tmp{\expandafter\@throw@dot\@tmp.@}%
+		\ltx@IfUndefined{\@tmp autorefnameplural}%
+				 {\def\@refname{\@nameuse{\@tmp autorefname}s}}%
+				 {\def\@refname{\@nameuse{\@tmp autorefnameplural}}}%
+    \@refname~\ref{#1}% add autorefname and first reference
+    \let\@nextref\@next@ref% push processing to \@next@ref
+  \fi%
+  \@nextref#2%
+}
+\def\@next@ref#1,#2{%
+   \ifx#2@ and~\ref{#1}\let\@nextref\@gobble% at end: print and+\ref and stop
+   \else, \ref{#1}% print  ,+\ref and continue
+   \fi%
+   \@nextref#2%
+}
+
+%===============================================================================
+% Bibtex
+% Note: the biblatex-apa style needs a recent TeXLive (2023).
+%===============================================================================
+\if@bibtex
+
+  \if@apa
+    \RequirePackage[backend=biber,style=apa,sorting=nyt, autocite=inline,maxbibnames=99, maxnames=99, maxcitenames=99]{biblatex}
+  \else
+    \RequirePackage[backend=biber,style=numeric,sorting=nyt,autocite=inline,isbn=false,maxbibnames=99, maxnames=99, maxcitenames=99]{biblatex}
+  \fi
+
+  \addbibresource{references.bib}
+
+  \renewcommand*{\bibfont}{\footnotesize}
+
+  \AtEndDocument{
+    %\printbibliography[heading=bibintoc]
+    \printbibliography
+  }
+
+\fi
+
+%===============================================================================
+% Sans serif font
+%===============================================================================
+\if@sansserif
+  \RequirePackage{paratype}
+  \renewcommand*\familydefault{\sfdefault}
+  \setlength{\parindent}{0pt}
+\fi
+
+%==============================================================================
+% Category command:
+% \cat{Mod}{A}{B} is A-Mod-B
+% \cat{Mod}{A}{} is A-Mod
+% \cat{Mod}{}{B} is Mod-B
+%==============================================================================
+\RequirePackage{xparse}
+\ExplSyntaxOn
+\DeclareExpandableDocumentCommand{\IfNoValueOrEmptyTF}{mmm}
+ {
+  \IfNoValueTF{#1}{#2}
+   {
+    \tl_if_empty:nTF {#1} {#2} {#3}
+   }
+ }
+\ExplSyntaxOff
+\DeclareDocumentCommand{\cat}{m g g}
+{
+    \IfNoValueOrEmptyTF{#2}
+    {
+        \IfNoValueOrEmptyTF{#3}
+        {
+            \mathsf{#1}
+        }
+        {
+            \ensuremath{\mathsf{#1}\text{-}{#3}}
+        }
+    }
+    {
+        \IfNoValueOrEmptyTF{#3}
+        {
+            \ensuremath{{#2}\text{-}\mathsf{#1}}
+        }
+        {
+            \ensuremath{{#2}\text{-}\mathsf{#1}\text{-}{#3}}
+        }
+    }
+}
+
+%======================================================================
+% Blind footnotes (without number)
+% From https://tex.stackexchange.com/questions/326531/footnotes-fix-code
+%======================================================================
+\newcommand{\blfootnote}[1]{
+  {\renewcommand{\thefootnote}{\roman{footnote}}\footnotetext[0]{#1}}
+}
+
+%======================================================================
+% Fixed column width tables
+%======================================================================
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+
+%==============================================================================
+% Math operators
+%==============================================================================
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\Image}{Im}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Max}{Max}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Rad}{Rad}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\Hd}{Hd}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+%==============================================================================
+% Blackboard symbols
+%==============================================================================
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\kk}{\Bbbk}
