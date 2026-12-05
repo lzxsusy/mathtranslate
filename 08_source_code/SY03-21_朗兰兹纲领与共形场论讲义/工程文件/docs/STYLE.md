@@ -7,10 +7,10 @@
 
 ## 0. 你要做什么
 
-- 输入：`<本地路径><id>.tex`（英文原文块，已按节切好）
-- 参考：`<本地路径><id>.txt`（旧中译对应段落，仅供措辞参考，数学不可信）
-- 术语：`<本地路径>`（262 条，必须遵守）
-- 输出：`<本地路径><id>.tex`（UTF-8，只含本块正文）
+- 输入：`C:\Users\admin\Desktop\Frenkel_朗兰兹纲领与共形场论_译注\latex\en\<id>.tex`（英文原文块，已按节切好）
+- 参考：`C:\Users\admin\Desktop\Frenkel_朗兰兹纲领与共形场论_译注\latex\ref\<id>.txt`（旧中译对应段落，仅供措辞参考，数学不可信）
+- 术语：`C:\Users\admin\Desktop\Frenkel_朗兰兹纲领与共形场论_译注\docs\TERMS.md`（262 条，必须遵守）
+- 输出：`C:\Users\admin\Desktop\Frenkel_朗兰兹纲领与共形场论_译注\latex\tex\<id>.tex`（UTF-8，只含本块正文）
 
 译文块**不要**写 `\documentclass`、`\begin{document}`、`\input`、`\section`。原块以 `\subsection{...}` 开头就照样以 `\subsection{...}` 开头。
 

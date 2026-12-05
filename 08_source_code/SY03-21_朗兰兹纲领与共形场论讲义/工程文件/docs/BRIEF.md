@@ -11,7 +11,7 @@ Edward Frenkel 2005 年讲义 *Lectures on the Langlands Program and Conformal F
 ## 二、目录结构
 
 ```
-<本地路径>
+C:\Users\admin\Desktop\Frenkel_朗兰兹纲领与共形场论_译注\
 ├─ docs\
 │   ├─ BRIEF.md        本文件
 │   ├─ STYLE.md        翻译体例（译者必读，逐条执行）
@@ -63,9 +63,9 @@ Edward Frenkel 2005 年讲义 *Lectures on the Langlands Program and Conformal F
 ## 四、编译
 
 ```powershell
-$tex="<本地路径>"
+$tex="C:\Users\admin\AppData\Local\Programs\MiKTeX\miktex\bin\x64"
 $env:PATH="$tex;$env:PATH"
-Set-Location "<本地路径>"
+Set-Location "C:\Users\admin\Desktop\Frenkel_朗兰兹纲领与共形场论_译注\latex"
 & latexmk -xelatex -interaction=nonstopmode main.tex
 ```
 
