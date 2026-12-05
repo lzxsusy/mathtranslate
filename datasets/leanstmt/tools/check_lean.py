@@ -12,6 +12,10 @@
   python tools/check_lean.py --run --lean-path <olean 目录> [--lean-path ...]
                                                       # 绕过 lake，lean 直跑 + LEAN_PATH
                                                       # （依赖检出冲突的旧工程用这条）
+  python tools/check_lean.py --run --lean-path ... --require-pinned-mathlib
+                                                      # 额外要求 LEAN_PATH 里的 mathlib
+                                                      # rev 等于 lake-manifest 钉死值；
+                                                      # 不等就 exit 1（版本漂移闸门）
 
 产物：verification.jsonl（一行一卡：id / file / exit / sorry_count / status / checked_at）。
 """
@@ -159,8 +163,46 @@ def compare_verification(rows: list[dict]) -> int:
     return bad
 
 
+MATHLIB_LEAN_SUFFIX = ["mathlib", ".lake", "build", "lib", "lean"]
+
+
+def detect_mathlib_rev(paths: list[str]) -> tuple[str | None, str | None]:
+    """从 --lean-path 目录里认出 mathlib 包根，读它检出点的 git rev。
+
+    只认 `<mathlib>/.lake/build/lib/lean` 这一种形状；认不出返回 (None, None)。
+    这样版本漂移会打印出来，而不是被 `verification.jsonl` 里卡片自报的 rev 掩盖。
+    """
+    for p in paths:
+        parts = os.path.normpath(p).replace("\\", "/").split("/")
+        if parts[-5:] == MATHLIB_LEAN_SUFFIX:
+            root = "/".join(parts[:-4])
+            try:
+                r = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"],
+                                   capture_output=True, text=True, timeout=20)
+            except (OSError, subprocess.SubprocessError):
+                continue
+            if r.returncode == 0 and r.stdout.strip():
+                return r.stdout.strip(), root
+    return None, None
+
+
+def pinned_mathlib_rev(project: str) -> str | None:
+    """读工程 lake-manifest.json 里 mathlib 的钉死 rev。"""
+    p = os.path.join(project, "lake-manifest.json")
+    if not os.path.isfile(p):
+        return None
+    try:
+        man = json.load(io.open(p, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    for pkg in man.get("packages", []):
+        if pkg.get("name") == "mathlib":
+            return pkg.get("rev")
+    return None
+
+
 def run_lean(project: str, write: bool, lean_path: list[str] | None = None,
-             compare: bool = False) -> int:
+             compare: bool = False, require_pinned: bool = False) -> int:
     # 两条路径：默认 lake env lean；给了 --lean-path 就 lean 直跑 + LEAN_PATH
     paths = expand_lean_path(lean_path, project) if lean_path else []
     if lean_path and not paths:
@@ -177,6 +219,28 @@ def run_lean(project: str, write: bool, lean_path: list[str] | None = None,
         old = env.get("LEAN_PATH", "")
         env["LEAN_PATH"] = os.pathsep.join(paths + ([old] if old else []))
         print(f"lean={lean}  LEAN_PATH={len(paths)} dirs（分隔符 {os.pathsep!r}）")
+        detected, mroot = detect_mathlib_rev(paths)
+        pinned = pinned_mathlib_rev(project)
+        if detected:
+            print(f"mathlib（实测）= {detected}（{mroot}）")
+        else:
+            print("mathlib（实测）= 未识别（LEAN_PATH 里没有 mathlib 包根）")
+        if pinned:
+            print(f"mathlib（钉死）= {pinned}")
+        if require_pinned:
+            if not detected:
+                print("ERROR --require-pinned-mathlib：认不出 LEAN_PATH 里的 mathlib 包根，无法核对版本")
+                return 1
+            if not pinned:
+                print("ERROR --require-pinned-mathlib：lake-manifest.json 里没有 mathlib rev")
+                return 1
+            if detected != pinned:
+                print(f"ERROR mathlib 版本不一致：实测 {detected} ≠ 钉死 {pinned}"
+                      "（--require-pinned-mathlib）")
+                return 1
+        elif detected and pinned and detected != pinned:
+            print(f"WARN mathlib 版本不一致：实测 {detected} ≠ 钉死 {pinned}；"
+                  "本机 LEAN_PATH 路线不能替代钉死 rev 的验证（CI 走 lake 才用钉死 rev）")
     else:
         # 找 lake：优先 elan 的 shim
         lake = find_exe("lake.exe", "lake")
@@ -255,6 +319,8 @@ def main() -> int:
     ap.add_argument("--write-verification", action="store_true")
     ap.add_argument("--compare-verification", action="store_true",
                     help="把本次实测与 verification.jsonl 比对（忽略 checked_at），不一致 exit 1")
+    ap.add_argument("--require-pinned-mathlib", action="store_true",
+                    help="LEAN_PATH 里的 mathlib rev 必须等于 lake-manifest 钉死值，否则 exit 1")
     args = ap.parse_args()
     bad = static_check()
     if args.run:
@@ -264,7 +330,7 @@ def main() -> int:
                 print("ERROR --run 需要 --project（默认的 lean/ 不存在）")
                 return 1
         bad += run_lean(args.project, args.write_verification, args.lean_path,
-                        args.compare_verification)
+                        args.compare_verification, args.require_pinned_mathlib)
     return 1 if bad else 0
 
 

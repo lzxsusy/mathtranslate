@@ -79,6 +79,11 @@ python tools/check_lean.py --project lean --run --compare-verification
 CI：`.github/workflows/leanstmt.yml` 在 push 到 `main`/`master` 且改动 `datasets/leanstmt/`
 时跑 `lake build` + 上面最后一条命令；闸门红了就是「卡改了但 verification 没重算」。
 
+复现步骤与常见错误见 [`12_sandbox/docs/复现指南.md`](../../12_sandbox/docs/复现指南.md)
+（2026-12-05；含 Windows `LEAN_PATH` 路线、`--require-pinned-mathlib` 版本漂移闸门）。
+本机 `LEAN_PATH` 路线的 mathlib 检出若与钉死 rev 不同，`--compare-verification` 只报 `WARN`；
+要断言「在钉死 rev 上验证」须加 `--require-pinned-mathlib`（不等 exit 1），或走 CI 的 `lake build`。
+
 ## 版本
 
 - v0.1（2026-11-19）：试点 12 卡（10 certified + 2 gap）、Lean 快照入库、工具与规范落地。
