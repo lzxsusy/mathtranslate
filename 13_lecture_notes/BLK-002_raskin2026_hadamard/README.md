@@ -28,7 +28,7 @@
 | 2/6 | 01:47:46 | 36656514640 | **完成**（B 级，100 块） | `source/p2/` |
 | 3/6 | 02:06:59 | 36678993563 | **完成**（B 级，124 块，跨两日） | `source/p3/` |
 | 4/6 | 02:00:33 | 36751150012 | **完成**（B 级，118 块，跨两日） | `source/p4/` |
-| 5/6 | 02:14:04 | 36776249857 | 排队 | — |
+| 5/6 | 02:14:04 | 36776249857 | **进行中**（B 级，85 块，第一段 0–5444.2 s） | `source/p5/` |
 | 6/6 | 02:11:41 | 36844864971 | 排队 | — |
 
 ## p1 规模与质量（2026-11-29）
@@ -134,6 +134,31 @@
 4. ASR 错在 `G∨`、`LocSys`、`Bun_G`、Whittaker 语汇与人名；205 条规则压到可用。讲者口语用 `locus` 指 `LocSys`，只在 `locus G-check` 一类固定搭配上归一，不全局替换（英文列保留原话）。第二段人名崩得更散：`Balanson-Drinfeld`/`Bales and Drinfeld` 即 Beilinson–Drinfeld，`Dillon-Mumford` 即 Deligne–Mumford，`Nitu`/`Nieto` 照音保留。
 5. 翻译子代理把 ASR 崩坏处按上下文归一（`QCoh(LocSys)`、`de Rham`、`Bun_N^Ω`、`Frenkel–Gaitsgory–Vilonen`），不确定处 6 处保留 `〔?〕`（第二段新增 id 102 `after this flowing`）；`IndCoh nilp`、`locus irreducible` 一类记号照原文保留。
 
+## p5 规模与质量（2026-12-05，只做第一段）
+
+| 指标 | 值 |
+| --- | --- |
+| 时长 / 覆盖 | 全讲 02:14:04；本段 0.0–5444.2 s（90.7 分钟），85 块（id 0–84，seg 0–144），余 01:30:44–02:14:04 次日续做 |
+| ASR | 214 段 / 12259 词（原始，未清洗；分 5 个 1800 s chunk 跑完，chunk 内 wall 176/136/126/122/76 s） |
+| 纠错表 | 143 条规则，命中 112 条、266 处替换 |
+| 块 | 85 块，均 64 s |
+| 英文 / 中文 | 8297 词 / 16407 字符（其中汉字 11354 字） |
+| 锚点 | 5 个（100% 可在讲义 tex 里 grep 到），71 块锚住，14 块 `aside` |
+| 置信度 | high 45 / medium 40 / low 0 |
+| 页码分布 | p18: 85 |
+| 小节分布 | §5.2: 85（§1.1–§5.1 本段未讲） |
+| 资料卡 | 3 张（`categorical-geometric-langlands`、`hecke-eigensheaf`、`geometric-satake`），22 块挂卡 |
+| 听不清 | 11 处 `〔?〕` |
+| 自检 | `tools/check_all.py --partial` 6/6 |
+
+**p5 已知问题**：
+
+1. 全讲 02:14:04 超过 100 分钟单元上限：按 90 分钟切两段，本次做 0–5444.2 s（块 0–84）；次日续 5444.2–8038.2 s。两段合起来才是完整一讲，`status` 记 `进行中`。
+2. 本讲**不在讲义正文的几何 GLC 谱系里**：整场是正特征 p 与算术一侧（Q̄ℓ 层的 DG 大类与对偶性 / trace、AGK–RRV 的 self-duality、Frobenius trace ≅ G(F_q) 上紧支撑函数、`LocSys_arith` 与 Beraldo–Lin–Reeves、与 Gaitsgory 合作的正特征 GLC、ULA 与 Zastava 空间）。讲义无对应条目，锚点只能挂 §5.2 的 `rem:proof`、`rem:concrete`、`thm:categorical-ultimate`、`thm:LG`、`thm:action-factors`（5 个），新内容 `confidence` 多为 medium；不改写讲义。
+3. 开场 0–90 s 是观众问 derived Satake 的 Q&A（`aside`），讲者第 1 分钟才正式开讲；本讲 Q&A 极密（14 块 `aside`，约 1/6 篇幅），问答部分按 `aside` 登记、不挂锚点。
+4. ASR 错在 `Bun_G`、`LocSys`、`G∨`、`Q̄ℓ`、`ℓ-adic`、`Shtuka`、`Witt` 与人名：讲者念的 "Kang–Zhui"、"Simon Sheeter"、"von Söldner-Forg"/"Vinson" 照音保留或按上下文归一为 V. Lafforgue 一系；143 条规则压到可用，`Etal`、`locus`、`least sheaves` 一类只在固定搭配上归一。
+5. 本段在 01:30:44 处截断，讲者的总结与致谢（seg 212 起）不在本段，`check_all --partial` 跳过了「结尾 3 分钟有 aside」一条；次日续完再跑全量 6/6。
+
 ## 目录
 
 | 路径 | 内容 |
@@ -187,3 +212,14 @@ BLK_PART=p3 python tools/align.py --spec tools/spec_p3.py
 BLK_PART=p3 python tools/collect_zh.py && BLK_PART=p3 python tools/build_deliverables.py
 BLK_PART=p3 python tools/gen_notes_map.py && BLK_PART=p3 python tools/check_all.py
 ```
+
+p5 的锚点表在 `tools/spec_p5.py`（全讲 128 块，覆盖到 seg 213）；全讲 02:14:04，第一段加 `--until 5400`（块 0–84）；本讲 Q&A 多，`translate_batches.py --per 15` 正好 6 批：
+
+```bash
+BLK_PART=p5 python tools/align.py --spec tools/spec_p5.py --until 5400
+BLK_PART=p5 python tools/translate_batches.py --per 15 --until 5400
+BLK_PART=p5 python tools/collect_zh.py && BLK_PART=p5 python tools/build_deliverables.py
+BLK_PART=p5 python tools/gen_notes_map.py && BLK_PART=p5 python tools/check_all.py --partial
+```
+
+次日续做 p5（5444.2–8038.2 s）：去掉 `--until` 与 `--partial`，先补 seg 145–213 的翻译批次，再全量重跑；`align.py` 按 id 保留已译 `zh`。
