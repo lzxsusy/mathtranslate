@@ -7,7 +7,7 @@
 
 | # | 闸门 | 命令（仓库根执行） | 结果 | 退出码 |
 |---|---|---|---|---|
-| 1 | 编译 | `python 08_source_code/SY02-124_…/工程文件/tools/build_book.py --passes 3 --out …/deliverable/SY02-124_…_v1.0.pdf` | **18 页 / 309,101 B / 0 error / 0 Overfull / 0 Underfull / 0 缺字** | 0 |
+| 1 | 编译 | `python 08_source_code/SY02-124_…/工程文件/tools/build_book.py --passes 3 --out …/deliverable/SY02-124_…_v1.0.pdf` | **18 页 / 309,102 B / 0 error / 0 Overfull / 0 Underfull / 0 缺字** | 0 |
 | 2 | 结构 | `python 08_source_code/SY02-124_…/工程文件/tools/check_sections.py` | 6 节 + refs 全部 `[OK]`，**共 0 个问题** | 0 |
 | 3 | 术语 | `python 08_source_code/SY02-124_…/工程文件/tools/check_terms.py` | **术语问题 0 个**（103 条术语，禁用译法 0 命中） | 0 |
 | 4 | 术语对齐 | `python 01_corpus_zh/数语规范/tools/term_align.py "08_source_code/SY02-124_…" --out …/reports/term_alignment.tsv` | 检查 103 条，**v2 冲突 0 条** | 0 |
@@ -29,9 +29,9 @@
 第 1 遍：rc=0
 第 2 遍：rc=0
 第 3 遍：rc=0
-页数 18，大小 309101 字节
+页数 18，大小 309102 字节
 错误 0 个（! 行 0），Overfull 0，Underfull 0，缺字 0
-sha256 b96ae8f4e220e93e2652ac0b7f77082a7431e5c9a8e6dff1c0e5fc41b08cd62b
+sha256 1b38e576e3392e0a067c651ab69f502ede3ec90bf70dd8d55dc26bf7fb842f4f
 ```
 
 产物结构：扉页（题名/作者/底本说明/译注约定）+ 目录 28 条 + 6 节正文 + 参考文献，共 18 页；页锚 `\srcpage{1}`–`{17}` 覆盖底本全 17 页；含编号条目 52 条、行间公式 109 处、tikz-cd 交换图 3 幅。逐页观感核验（p1/p2/p12/p16/p18）见 `reports/build.md`。

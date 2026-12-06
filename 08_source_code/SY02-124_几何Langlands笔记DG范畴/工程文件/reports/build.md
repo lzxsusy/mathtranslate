@@ -4,7 +4,7 @@
 - 底本：Dennis Gaitsgory, *Generalities on DG Categories*（Notes on Geometric Langlands，末署 2012-12-30），17 页
 - 引擎：XeLaTeX（MiKTeX 24.x，`C:\Users\admin\AppData\Local\Programs\MiKTeX\miktex\bin\x64\xelatex.exe`），ctex `fontset=windows`
 - 命令：`python 工程文件/tools/build_book.py --passes 3 --out "工程文件/deliverable/SY02-124_几何Langlands笔记DG范畴_中译注本_v1.0.pdf"`
-- 结果：**18 页**，309,101 字节，sha256 `b96ae8f4e220e93e2652ac0b7f77082a7431e5c9a8e6dff1c0e5fc41b08cd62b`
+- 结果：**18 页**，309,102 字节，sha256 `1b38e576e3392e0a067c651ab69f502ede3ec90bf70dd8d55dc26bf7fb842f4f`
 
 ## 编译统计
 
