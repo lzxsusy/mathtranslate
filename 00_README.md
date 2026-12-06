@@ -15,7 +15,7 @@
 
 | 目录 | 内容 | 说明 |
 |---|---|---|
-| `01_corpus_zh/` | 中文段落语料 `zh_paragraphs.jsonl`（**<!--stats:corpus.paragraphs-->51,496<!--/stats--> 段**，唯一 <!--stats:corpus.unique-->49,930<!--/stats-->；**<!--stats:corpus.packages-->85<!--/stats--> 个工程**有正文）、术语表 `termbase.jsonl`（**<!--stats:termbase.total-->2,400<!--/stats--> 条**）、**`数语规范/`**（术语 <!--stats:norm.terms-->2,776<!--/stats--> 条 / 记号 76 条 / 冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组 / 宏 <!--stats:norm.macros-->1,203<!--/stats--> 个，含三份规范：术语与记号、中文语体、对齐卡） | 从有正文的工程所对应的 LaTeX 源码中抽出正文段落（已去 LaTeX 命令、保留公式）与人工冻结术语；数语规范由 `tools/build_norm.py` 从 termbase 与两张冻结表合并生成，`--check` 作提交闸门 |
+| `01_corpus_zh/` | 中文段落语料 `zh_paragraphs.jsonl`（**<!--stats:corpus.paragraphs-->51,496<!--/stats--> 段**，唯一 <!--stats:corpus.unique-->49,930<!--/stats-->；**<!--stats:corpus.packages-->85<!--/stats--> 个工程**有正文）、术语表 `termbase.jsonl`（**<!--stats:termbase.total-->2,400<!--/stats--> 条**）、**`数语规范/`**（术语 <!--stats:norm.terms-->2,776<!--/stats--> 条 / 记号 76 条 / 冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组 / 宏 <!--stats:norm.macros-->1,236<!--/stats--> 个，含三份规范：术语与记号、中文语体、对齐卡） | 从有正文的工程所对应的 LaTeX 源码中抽出正文段落（已去 LaTeX 命令、保留公式）与人工冻结术语；数语规范由 `tools/build_norm.py` 从 termbase 与两张冻结表合并生成，`--check` 作提交闸门 |
 | `02_trajectories/` | 精选 agent 任务轨迹 **<!--stats:trajectories-->402<!--/stats--> 条** | 任务意图 → 关键动作（工具调用序列）→ 验证证据 → 结论，四段式 |
 | `03_translations_meta/` | **<!--stats:translation_meta.projects-->207<!--/stats--> 部**译本的元数据、投稿信息与术语索引；预印本类成品 PDF 清单见 `_PDF清单.tsv` | 源码与工程文档统一放在 `08_source_code/`，本目录不重复保存；**本目录不保存任何成品 PDF**：预印本类走 Release 外链，图书类按 `COMPLIANCE.md` §4 申请，公开讲义类按 R3 随仓公开（成品放在 `08_source_code/<编号>/成品/`，如 SY01-24、SY07-09） |
 | `04_playbook/` | 翻译总纲、施工纪律（v2.1）、文献引进标准、待完成清单、环境改造、**形式化对齐路线** | 这套工程「怎么干」的规范 |
@@ -42,7 +42,7 @@
 | `06_sessions_raw/` 的 4 个 `.zst` 分片 | <!--stats:session_bytes|mb-->144.6 MB<!--/stats--> | 拼接与校验见 `06_sessions_raw/_分片说明.md` |
 | `03_translations_meta/<编号>/成品/` 的 41 部预印本成品 PDF | <!--stats:pdf.bytes|mb-->50.8 MB<!--/stats--> | 仅限 arXiv / 开放许可底本；逐部直链见 `03_translations_meta/_PDF清单.tsv` |
 
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->24,306<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->706.8 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->24,309<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->706.9 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 
 ## 合规
 

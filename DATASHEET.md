@@ -15,7 +15,7 @@
 |---|---|---|
 | 权威层 | `08_source_code/` | **<!--stats:projects.total-->225<!--/stats--> 部工程**的 LaTeX 源码 + 工程文档（其中 **<!--stats:projects.with_tex-->213<!--/stats--> 部带 LaTeX 源码**；13 部无源码，只有成品 PDF 或译本正文） |
 | 衍生层 | `01_corpus_zh/`、`02_trajectories/`、`06_sessions_raw/`（分片在 Release 附件）、`03_translations_meta/` | 语料、轨迹、会话、元数据与术语 |
-| 规范层 | `01_corpus_zh/数语规范/` | **术语 <!--stats:norm.terms-->2,776<!--/stats--> 条 / 记号 76 条 / 冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组 / 宏 <!--stats:norm.macros-->1,203<!--/stats--> 个**；三份规范（术语+记号、中文语体、对齐卡） |
+| 规范层 | `01_corpus_zh/数语规范/` | **术语 <!--stats:norm.terms-->2,776<!--/stats--> 条 / 记号 76 条 / 冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组 / 宏 <!--stats:norm.macros-->1,236<!--/stats--> 个**；三份规范（术语+记号、中文语体、对齐卡） |
 | 卡片层 | `datasets/` | **<!--stats:datasets.sets-->84<!--/stats--> 个集 / <!--stats:datasets.cards_total-->2,848<!--/stats--> 张资料卡**；其中 `leanstmt/` 是 **47 条自然语言↔Lean 4 对齐卡**（21 certified + 26 gap） |
 | 过程层 | `04_playbook/`、`05_seminar_witten/`、`10_gmn_series/` | 翻译纪律、审校报告、研讨班与 GMN 系列的研究笔记 |
 | 参考层 | `07_refs_nlab/` | nLab 条目摘要 120 条 + 替代来源卡 37 份 + 110 条来源真实性抽查；几何 Langlands 线的术语与引文底账 |
@@ -93,7 +93,7 @@ schema 已统一（`_normalize_schema.py`）：`flags` 恒为数组（可为空�
 | 术语 <!--stats:norm.terms-->2,776<!--/stats--> 条中 **D 级（未标级）1,753 条** | 多为抓取时自动抽出的候选，未逐条查证 | D 级不得进对齐卡；需分批提级或删除 |
 | 术语冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组未裁定 | 一外多中 17、一中多外 40、等级不一致 69、空格/连字符 12、命名不合规 2 | 跨工程合稿时仍需人工二选一 |
 | 记号表只覆盖 1 部工程 | `symbols_frozen_FUNCTORIALITY.tsv` 76 条 | 其余 <!--stats:projects.total-->225<!--/stats--> 部的记号无登记，对齐卡只能依赖 `preamble.tex` |
-| 宏跨工程同名不同义 <!--stats:norm.macros-->1,203<!--/stats--> 个 | `\R` 一个名字 6 种定义，`\C` 4 种 | 跨工程搬运陈述前必须按目标导言区重映射 |
+| 宏跨工程同名不同义 <!--stats:norm.macros-->1,236<!--/stats--> 个 | `\R` 一个名字 6 种定义，`\C` 4 种 | 跨工程搬运陈述前必须按目标导言区重映射 |
 | 原文对齐（EN↔ZH）尚未发布 | 需原文与分页 OCR 文本，本次未做 | 尚无 `align.jsonl` |
 | 对齐卡 47 条中 26 条是 gap | 陈述已写出，依赖或证明未完成；34 处 `sorry`（26 条声明）已记账 | 不能当「已验证定理」使用 |
 | 会话包未做第三方审计 | 只有自述数字与脱敏脚本 | 建议使用者自行抽样审计 |
