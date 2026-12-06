@@ -55,6 +55,21 @@ def srcpage_windows(path: Path):
     return out
 
 
+def carried_page(path: Path):
+    """链式译文分块：本块内若无页锚，沿用前一块最后一个页锚（main.tex 顺序）。"""
+    ch = path.parent
+    order = sorted(ch.glob("s*.tex"))
+    if (ch / "refs.tex").exists():
+        order.append(ch / "refs.tex")
+    if path not in order:
+        return None
+    for prev in reversed(order[:order.index(path)]):
+        pages = [pg for _, pg in srcpage_windows(prev) if pg]
+        if pages:
+            return max(pages)
+    return None
+
+
 def main():
     write = "--write" in sys.argv
     cache = pages_cache()
@@ -90,8 +105,12 @@ def main():
                 else:
                     ps = [win[l - 1][1] for l in range(l1, l2 + 1) if win[l - 1][1]]
                     if not ps:
-                        a_ok, note = False, "anchor_no_srcpage"
-                    elif not (set(ps) & want) and not (set(ps) & set(range(min(want) - 1, max(want) + 2))):
+                        car = carried_page(path)
+                        if car:
+                            ps = [car]
+                        else:
+                            a_ok, note = False, "anchor_no_srcpage"
+                    if a_ok and not (set(ps) & want) and not (set(ps) & set(range(min(want) - 1, max(want) + 2))):
                         a_ok, note = False, "anchor_page_mismatch(%s)" % sorted(set(ps))
         if a_ok:
             ok_src += 1
