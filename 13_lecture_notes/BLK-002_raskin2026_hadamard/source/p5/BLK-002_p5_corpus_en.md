@@ -1,6 +1,6 @@
 # Sam Raskin，Hadamard 讲座 2026（2026-03），几何 Langlands 的若干方面 · 第 5 讲（5/6）— 英文转写
 
-全讲时长 02:14:04（8044 s）；本文件覆盖 00:00:00–01:30:44（第一段，90 分钟处切分；余下 01:30:44–02:14:04 次日续做）。
+全讲时长 02:14:04（8044 s）；本文件覆盖 00:00:00–02:13:58。
 英文为 faster-whisper large-v3 转写 + `BLK-002_p5_fixes.tsv` 纠错后的结果，
 口语未做书面化改写；黑板上写出的公式在文中按纯文本记号出现（`Bun_G`、`coeff_D`、`Rep(G∨)_Ran`…）。
 逐块元数据（页码、节、锚点、资料卡）见 `alignment.jsonl`。
@@ -347,3 +347,175 @@ So, but in general, like, there are more of these sheaves over K than small k. Y
 **[01:29:13–01:30:44]** p18 · §5.2 · `thm:categorical-ultimate` · 注
 
 So let me, yeah, let me, I was about to say this, so let me address this for a second. So let me put an additional little variable here. But then I'm going to restrict it from locus in characteristic 0 to locus in characteristic p. So yeah. So let's... Let's say I just only want to work with the category of sheaves whose Satake eigenvalues come from characteristic p. That's the only thing that's relevant. And so now what the theorem says is a few things. So the first is that this specialisation functor that I wrote there maps as a quotient into the
+
+**[01:30:44–01:32:26]** p18 · §5.2 · `thm:categorical-ultimate` · 定理
+
+version and characteristic p. So this, let me just remark that this should be an equivalence. The next thing is that this category of sheaves with nilpotent singular support on this guy. Spectrocyte, it's like that? So like IndCoh tensor, quasi-coherent, quasi-coherent, that thing is just IndCoh with that special fiber thing? Yeah, exactly. Yeah, I guess I'm like the, I think it's exactly the same, right? Let me draw one more diagram and then we'll see if you agree. So here there's a specialisation to go to Shv_Nilp on Bun_G with little k coefficients. Here there's this Langlands functor, this IndCoh, Nilp,
+
+**[01:32:26–01:33:25]** p18 · §5.2 · `thm:categorical-ultimate` · 构造
+
+of locus, G∨, xk. On the other hand, basically I have, let me put a little k here, from geometric Langlands and characteristic zero, I do have an equivalence between these two categories, and the statement is that this diagram commutes, or this is the specialisation functor. Wait, sorry, sorry, sorry, I'm probably saying this wrong. Sorry, this is the other diagram.
+
+**[01:33:46–01:36:33]** p18 · §5.2 · `thm:categorical-ultimate` · 定理
+
+so this is the left adjoint and then the third assertion is that the specialisation intertwines Eisenstein functors like this so the corollary is that so I guess there's a few corollaries here so in characteristic 0 you get that this left adjoint which you have to argue that it exists but or you can pass to the dual functor but this left adjoint is a quotient functor or what's the same is that the original functor is fully faithful and slightly more refined analysis not very serious given what I was just saying is that the essential image
+
+**[01:36:36–01:38:16]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+of this LG restricted and characteristic p is IndCoh-Nilp on this LocSys_{G∨,restricted} with a prime, where LocSys_{G∨,restricted}' is some union of components. For example, if you restrict to irreducible local systems, then these are the local systems where a Hecke eigensheaf exists. That's what this is telling you. Okay, I want to explain a little bit the mathematical content of these assertions and just give a feeling for them. But, any questions at the moment? So, what this philosophy says to do, just as a comment, I feel like people are catching up. What this philosophy says to do is that if you want to try to consider one of the many ways you could try to construct a Hecke eigensheaf here is you can take the Hecke eigensheaf and characteristic zero and apply nearby cycles to it.
+
+**[01:38:16–01:38:45]** p18 · §5.2 · 题外
+
+And the hard part is to show that that's non-zero. And that for me is the place where there's some serious wild ramification that enters in. In a dream world, maybe where we had complete control over singular support and mixed characteristic, you might imagine being able to show that directly.
+
+**[01:38:49–01:39:42]** p18 · §5.2 · 题外
+
+When you say the theory of singular support and mixed characteristics, you don't have to care about ramification along the special fiber pattern. That's primarily for the ramification along the special fiber. That's right. However... I haven't ever written any formulas on the board that involve singular support and mixed characteristic. There's very few R's and R-naughts in my formula. They're just the specialisation. So what I was saying is that you might use that theory about ramification specifically along p = 0 to try to imagine proving that if you have a Hecke eigensheaf here, then it's...
+
+**[01:39:42–01:40:46]** p18 · §5.2 · 题外
+
+Then in specialisation, you could try to show that it was non-zero, and a very dreamy, extremely powerful theory of mixed characteristic singular support may be able to show that eventually. And you think we need to care about this ramification alone, p = 0? Yeah, yeah, you do. So, like, so, like, Yeah, okay, what you have to do is, for a given irreducible local system, you have to be able to construct some kind of Hecke eigensheaf. So what you're, I guess, so what I would say is like, if you have this local system, it's just kind of a little comment, but if you have this local system in in characteristic p, God, can I draw a picture of this? Maybe, so here's
+
+**[01:40:46–01:41:41]** p18 · §5.2 · 题外
+
+like Z_p, so this is p = 0, here's like p ≠ 0, and maybe here is kind of Bun_G and over K, and here's Bun_G over K, and so you can form some kind of F sigma that lives over this ring R or R naught, which is ULA over R naught, so in some sense it's like locally constant, It's fiber in characteristic zero is like the Hecke eigensheaf, as you know and love it. And then your worry is that it's, so to say, cleanly extended from characteristic p, so that it's fiber over zero in the star-strict sense is both zero. And that's something which can't really happen in just like topology. So if you're...
+
+**[01:41:41–01:42:11]** p18 · §5.2 · 题外
+
+In an unramified situation, if you have a sheaf which is ULA over some kind of DVR, then it can't be cleanly extended along zero. It can't be cleanly extended along the special point, like, away from the special point. And so your enemy is some kind of wild ramification. Like, again, just imagine, you can restrict to some locus where this is like a local system, and you sort of...
+
+**[01:42:11–01:42:42]** p18 · §5.2 · 题外
+
+So you've got essentially a local system which is cleanly extended along special fiber at zero. The only way that can really happen is if the fundamental group's changing in some radical way, and it's exactly the phenomenon of wild ramification, dropping the amount of p-torsion or something like that. But this p-1 changing is not about wild ramification, right? It's about some core.
+
+**[01:42:43–01:43:27]** p18 · §5.2 · 题外
+
+but that's not you're not dealing with a proper smooth curve anymore you're dealing with some sort of wild open inside of Bun_G so it's as bad as as anything yeah so so maybe one like in my heart what should be happening is that what you want to say is take this object of like that lives in mixed characteristic and this is definitely it satisfies this Hecke eigensheaf property it's a Hecke eigensheaf in the strong sense and all these things and you want to show the fact that
+
+**[01:43:27–01:43:53]** p18 · §5.2 · 题外
+
+It then has nilpotent singular support in some kind of relative sense. And what that would imply is that its restriction to the locus of very stable bundles is a local system. And in particular, its restriction to characteristic p is non-zero. If you find some big open inside of here where it's a local system, then of course its restriction is non-zero. And unfortunately...
+
+**[01:43:53–01:44:22]** p18 · §5.2 · 题外
+
+The proof that this Hecke eigensheaf property implies the nilpotence of singular support uses a lot, a lot, a lot of stuff that, a lot of theory of singular support due to Saito in, well, in building on valence in characteristic p, and also it uses like nearby and vanishing cycles in a way that it's hard to, hard for me to make sense of in mixed characteristic. So it's a...
+
+**[01:44:23–01:45:42]** p18 · §5.2 · `rem:proof` · 构造
+
+I guess it's a little hard for me to even axiomatize what I would like out of the mixed characteristic theory. Okay, so that's the setup. So here's the overall idea of the proof. So let me first make a comment about two, because maybe it's the simplest one where these ideas play out. So you kind of essentially, the main content is that this specialisation sends the Poincare sheaf in characteristic zero to the Poincare sheaf in characteristic p. And yeah, because if you sort of imagine just by kind of using the Hecke linearity,
+
+**[01:45:42–01:46:58]** p18 · §5.2 · `rem:proof` · 构造
+
+all of this is very linear you replace this with quasi-co and then this is along this map it sends it to the Poincare sheaf and along this map up above it also sends it to the Poincare sheaf and so the commutativity of the diagram is exactly that the Poincare sheaf goes to the Poincare sheaf and what you really show is that if you deal with this Poincare sheaf over R0 that this is ULA over string, R0. So ULA is some kind of, I've mentioned it a few times in this talk, it's one of the big themes, it's sort of expressing the idea that it's locally constant in some form, and this is not such a far-fetched assertion. 3 similarly reduces to a ULA assertion, so this time what you do is you take J from
+
+**[01:46:58–01:48:06]** p18 · §5.2 · `rem:proof` · 构造
+
+bun B into its compactification, and the content is that if you take this J-lower shriek of the constant sheaf on bun B, working over this R_0, that this is ULA over R_0, not just B, but P, and then you're supposed to write a tilde here instead of B. The kind of rough idea is this is a highly studied object, and the main point of that theory is that the geometry of the space, it looks global in terms of the curve, but there are actually local expressions on the curve that describe it all. This is part of that theory of Zastava spaces that I mentioned a couple of days ago.
+
+**[01:48:06–01:49:11]** p18 · §5.2 · `rem:proof` · 定理
+
+and so it turns out that there are sort of these purely local models on the curve that describe this geometry and in some sense by staring at those models you can sort of deduce this theorem and then let me make one comment about one which is for me the most interesting of these assertions so what we show is that if you take the constant sheaf on bun G over this ring R0, we show that this is ULA over R0. So that's the geometric input. And so this is using Zastava spaces.
+
+**[01:49:11–01:51:01]** p18 · §5.2 · `rem:proof` · 构造
+
+uses Simon Sheeter's sort of variant of, well, maybe I should just call them local models. So it's a, for Bun_G, so there's a, turns out there's essentially a, I mean, mild lies, there's a compactification of the diagonal map. This is delta bar, this is some j. There's a compactification of the diagonal map, and the geometry of this pair can be studied using local models, and you can use that to run an argument formally similar to this one in order to get the Euler-Nus property. Oh, I'm not supposed to erase that, am I? So let me sort of say why does this work. So it's related to the discussion from the beginning of the lecture.
+
+**[01:51:01–01:52:45]** p18 · §5.2 · `rem:proof` · 构造
+
+so basically suppose you have adjoint functors like this and you're trying to show that G is fully faithful which is the same as showing that F is a quotient so the standard category theory tells you that G is fully faithful if and only if The map from the co-unit map through the identity of C is an isomorphism. Yeah, do I have it wrong? I thought I had it wrong. Yep, identity for D. Thank you. Phew. And so there's a way to kind of just repeat this all in terms of these funny categorical dualities.
+
+**[01:52:45–01:54:41]** p18 · §5.2 · `rem:proof` · 构造
+
+so I can take the dual functor to G and it turns out that that has a no, no, sorry I just take the dual functor to G yeah and I take the identity for C here and then I can form this F tensor G dual of the identity for C this is some object inside of here and this corresponds, if you think at all reasonably, to the endofunctor FG and in particular there's a canonical map from here to here and we want to show that this is an isomorphism. So in our setup, so I have this category, she's nilp on Bun_G KK and then I'm tensoring it and then I'm trying to map this down to here.
+
+**[01:55:00–01:56:13]** p18 · §5.2 · `rem:proof` · 构造
+
+and here I have a certain object let me just call it coevaluation for now and I'm asking if it maps to the coevaluation down here so right because I'm I have a functor over there so I guess this is specialization tensor the right adjoint to specialization dual and let's say I have to do more than just showing this I have to make sure a certain canonical map is a nice morphism and that's an extra level of precision that I'm not going to do at the board but I'll try to explain how to get this sort of statement just at the level of like I'm not paying attention to the structure morphism from what I explained so far so so the idea is the following so this specialization
+
+**[01:56:13–01:57:34]** p18 · §5.2 · `rem:proof` · 构造
+
+commutes with a Verdier duality and that implies that it also commutes with what's called this miraculous duality and then and that's going to imply that this weird and explicit functor I wrote above is just specialisation and then Gabber's Künneth formula for nearby cycles tells you that the tensor product of two specialization functors, which is what's appearing up above, is the specialization functor for the product. And then the, okay, so now I have to remember that this coevaluation was equal to some Hecke functor, this Beilinson projector, applied to this delta lower shriek of the constant sheaf for Bun_G.
+
+**[01:57:34–01:59:11]** p18 · §5.2 · `rem:proof` · 构造
+
+with the, well, for K or, big K or little K, and now the ULA-ness implies that the specialisation of this delta shriek of E on G in characteristic zero is the same as this delta shriek of E on G in characteristic p. Yeah, so. That's the outline of the argument. Any questions? Okay, miraculous duality is the self-duality I wrote down before. I just kind of... In fact, I mean... That wasn't Verdier duality on Shv_Nilp. I never said it was. I said a different pairing. I think it was different. It looks a lot like Verdier duality to me. It looks a lot like Verdier duality... Okay, but Verdier duality on Bun_G doesn't work because of the non-quasi-compactness.
+
+**[01:59:11–02:00:00]** p18 · §5.2 · 题外
+
+as a duality of categories. Because the compact objects are shriek extensions from quasi-compact opens. Under Verdier duality, those go to star extensions. And so it's just not a... You'll see this like sheaves on Bun_G co coming up a lot in this category. And that's the thing which is sort of tautologically Verdier dual to sheaves on Bun_G. All right. If there are no...
+
+**[02:00:00–02:01:30]** p18 · §5.2 · 题外
+
+other questions. And I think we can call it a day. global sections of the omega in the global systems. So how does this map from O to omega looks in practice? Okay, so this... So how should I think of this? So, okay, this stack of arithmetic local systems... Yeah, I mean, it's a bunch of basically formal affine schemes, right? No, that's restricted. So this kind of structure... Yeah, what happens to this? I think if you take, like, I mean, maybe there is some direct structure also, but doesn't it still have similar structure when you take Frobenius fixed points? No, because if you take BG and you take the fixed points under Frobenius, you get G mod G, adjoint, quotient. And so this thing actually turns out to be a quasi-compact algebraic stack. It takes serious input from the theory of weights in order to prove this fact.
+
+**[02:01:30–02:02:00]** p18 · §5.2 · 题外
+
+So it has finitely many connected components, and each connected component is not formal. So in some sense, this Frobenius is kind of contracting along the formal directions, and they disappear at the arithmetic level. And so that's the first thing. And then... So it actually looks like this joint union of usual kind of Artin stack. I would even just say it's a usual Artin stack. Full stop.
+
+**[02:02:00–02:02:41]** p18 · §5.2 · 题外
+
+It's just a completely... It's not an infinite disjoint union. It's a... No, it is quasi-compact. There are finitely many connected components. Yep, yep. So somehow the representations of the Weil group are hugely different from the representations of just the Galois group of the geometric fundamental group. Is it the determinant of the cotangent complex as expected? No. So that would be trivial, right? Okay, so it would be trivial, yep, absolutely. So what you should...
+
+**[02:02:42–02:03:05]** p18 · §5.2 · 题外
+
+Okay, what you should picture is the following. So this local systems in the restricted setting or in characteristic zero and whatever setting, it's quasi-smooth, yeah? So you have this cohomological amplitude of like two on the curve, and so tangent complexes in degrees minus one, zero, one. So this looks as arithmetic, it's somehow more like a three manifold, so it's minus one, zero, one, and two.
+
+**[02:03:05–02:03:34]** p18 · §5.2 · 题外
+
+And so there are certain points where you pick up extra singularities from the tangent complex in degree 2, so to say from H3 of the third Galois cohomology of the Weil group with coefficients in the adjoint representation. So those are what you should think of as the absolute worst points of this geometry. That map from O to omega is an isomorphism away from that locus.
+
+**[02:03:34–02:04:47]** p18 · §5.2 · 题外
+
+complex, which looks like... infinite Jordan block goes up in the positive direction so it's not a line bundle at all it's very non-Gorenstein and so that's that's kind of you should think of it sort of roughly the same same here so there's kind of some so but again if you were to puncture just once Then it would actually be LCI. It would be LCI, but you should... But then the omega wouldn't be the quite right thing to do. You'd have to do a relative dualising complex relative to the local picture. Exactly. Yeah. Okay. Everything's relative to the base, and then it's relative to the local picture. Right. Okay. So then it would look the same. Relative to the base? What is the base? The base is local systems on the punctured curve. On the punctured disk. Arithmetic local systems on the punctured disk. Oh.
+
+**[02:04:47–02:05:14]** p18 · §5.2 · 题外
+
+Yeah. Sorry, like disk meaning formal? Yeah, formal punctured disk. So if you wanted to do the punctured curve, you should sort of imagine that situation as relative to the punctured disk. Ah, okay, okay, sorry, you wanted, okay. Sorry, so the answer was if I have this all looking to omega, so the difference is actually, at this point, the difference is very huge. It's like some complex switches.
+
+**[02:05:14–02:05:40]** p18 · §5.2 · 题外
+
+to the left. Yeah, the cone is going to be kind of unbounded in both directions, I guess, at this point. Ah, because you can, okay, you would need also to take some sort of determinants. Well, at this point, I would say like O is kind of going off to the left infinitely far, but is unbounded from, but is bounded from above, and omega is going to be in some sense bounded from...
+
+**[02:05:40–02:06:59]** p18 · §5.2 · 题外
+
+from below, but unbounded to the right. So the cone is some kind of... And how to think about this kind of thing reflecting on the level of functions? I don't know. Let's agree. We'll leave that into tomorrow's talk. Yep. One. Yeah. Yeah. Yeah. Yeah. Yeah. Yes. So what we proved, again for p, mild restrictions on p, what we get as a formal consequence of this is a weak version of that statement. So in this LocSys_arith, you have to restrict to those components, which geometrically lie here.
+
+**[02:06:59–02:07:27]** p18 · §5.2 · `thm:LG` · 注
+
+compactly supported functions, and global sections of the eigensheaf. That's correct. So what we have is sort of, it's an injection. It's a direct sum and under the action of the Hecke algebra. In fact, the image you can characterise in various ways, like the image only depends on what's happening at the level of the geometric fundamental group, for example. Yeah, maybe I should have emphasised this all harder.
+
+**[02:07:27–02:07:56]** p18 · §5.2 · 题外
+
+In my talk, but yeah, so in some sense it gives a complete automorphic to Galois direction, but not Galois to automorphic. If you hand me a representation of the Weil group valued in like G∨ of Q̄ℓ, number one, I'm like already pretty impressed, but also, yeah, I don't, let's say it's an irreducible representation, geometrically irreducible representation, then I don't know that there's a corresponding automorphic function.
+
+**[02:07:56–02:09:09]** p18 · §5.2 · 题外
+
+Yeah, so... For GL_N it's okay, yeah, for GL_N... There's lots of ways to say it, so you can say it by Lafforgue, you can say by Frenkel–Gaitsgory–Vilonen... because they tell you my enemy is that I don't know that eigensheaves exist in characteristic p and they're known to exist in characteristic p by Frenkel–Gaitsgory–Vilonen so that gives you the full restricted geometric Langlands in characteristic p not just the reflection at the level of functions Do you need that statement for your group or do you need it for your group plus all the Levi factors? Yeah, plus all the Levis. That's fine, I know for GL_M it's not much different. Yeah, yeah, yeah. The Levis are always somehow much simpler. I don't know. You need it for the group plus the Levis, sure. What was I going to say?
+
+**[02:09:09–02:10:04]** p18 · §5.2 · `thm:LG` · 注
+
+Yeah, but we get, I guess I sort of want to highlight that there's already nice consequences of this. Like, if you have an unramified cusp form, for example, then it's determined up to scalars by the corresponding eigenvalues for the excursion algebra, which is the kind of thing that was only ever known for GL_N. And the difference between the excursion algebra and the Hecke algebra is important for that statement outside GL_M? Yes. It's important for that statement, but in some regime it's not important for that statement, and it's still extremely inaccessible for general reductive groups.
+
+**[02:10:05–02:10:43]** p18 · §5.2 · 题外
+
+It's sort of bounding. So we bound, you could say we bound the multiplicities of automorphic forms from above and not from below. Yeah. Returning to this question about this is the omega versus the O. So if I put O on the right-hand side, there is something I can do on one G, which would match it? Yes. Okay. And you're going to say what tomorrow? I guess I'll say tomorrow. Okay.
+
+**[02:10:43–02:11:23]** p18 · §5.2 · 题外
+
+But, I mean, the answer is you could trace some category of tempered. You do know the answer from that. So you can't say some functions, like, I don't know, maybe some more complicated, some completion of this? I don't know. It's not a completion. Ah, too bad. But can you say in classical automorphic terms? Yes, this would be the subject of the discussion tomorrow. Other questions?
+
+**[02:11:24–02:12:04]** p18 · §5.2 · 题外
+
+Compatibility for Kac-Moody localizations? Do we have compatibility? No, because we don't know what opers are in the étale world. They don't make sense. No, because these are étale sheaves. So you can't really... Like when you localize the vacuum representation, you get the sheaf of differential operators in the world of D-modules. So this Kac-Moody story has absolutely no analogues in classical automorphic forms, is that right? That's right.
+
+**[02:12:07–02:12:56]** p18 · §5.2 · 题外
+
+And it's not supposed to. But, you know, the story I'm telling is that, you know, you can do your crazy stuff for D-modules and then you can apply a bunch of comparison theorems and then get consequences for classical automorphic forms, which is just, you know, mayhem. Will I talk more about it? No, I mean, this is pretty much everything I know. Yeah. Tomorrow you're going to talk more about it, right?
+
+**[02:12:56–02:13:25]** p18 · §5.2 · 题外
+
+Tomorrow night, maybe I'll talk more about it. Yeah, I don't know. Mostly about the local systems, I guess. Oh, I see. We'll see. We'll find out what the problem is tomorrow. I'm as eager to know as you are. I said, what should we do if you take the curve over F_p and sheets with F_p positions? Like a tab, sheets with one Bun_G. Is it understandable? It's probably...
+
+**[02:13:25–02:13:58]** p18 · §5.2 · 题外
+
+All right, let's let everyone go. It's been a 15-minute question session. All right, thanks. product.
