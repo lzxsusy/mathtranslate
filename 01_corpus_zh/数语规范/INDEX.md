@@ -10,7 +10,7 @@
 | 术语（TERMS.tsv） | 2776 | 13 个工程；去重键＝外文＋语种＋译名＋工程 |
 | 记号（SYMBOLS.tsv） | 76 | 1 个工程（仅 FUNCTORIALITY 有冻结记号表） |
 | 冲突（CONFLICTS.tsv） | 159 | 高 8 / 中 39 / 低 112 |
-| 宏（MACROS.tsv） | 962 | 跨工程同名不同含义；其中出现在 ≥5 个工程的 528 个 |
+| 宏（MACROS.tsv） | 1186 | 跨工程同名不同含义；其中出现在 ≥5 个工程的 639 个 |
 
 ## 二、术语分级
 
@@ -51,14 +51,14 @@
 
 | 宏 | 出现工程数 | 不同含义数 | 含义变体 |
 |---|---|---|---|
-| `\Hom` | 119 | 5 | Hom ｜ \mathop{\mathrm{Hom}} ｜ \operatorname{Hom} |
-| `\R` | 110 | 7 | \ensuremath{\mathbb{R}} ｜ \mathbb{R} ｜ \mathbf R |
-| `\Z` | 109 | 6 | \ensuremath{\mathbb{Z}} ｜ \mathbb{Z} ｜ \mathbf Z |
-| `\C` | 106 | 5 | \ensuremath{\mathbb{C}} ｜ \mathbb{C} ｜ \mathbf C |
-| `\Tr` | 102 | 9 | Tr ｜ \mathop{\mathrm{Tr}} ｜ \mathop{\mathrm{Tr}}\nolimits |
-| `\End` | 102 | 6 | End ｜ \operatorname{End} ｜ \operatorname{\text{End}} |
-| `\Aut` | 101 | 5 | Aut ｜ \operatorname{Aut} ｜ \operatorname{\text{Aut}} |
-| `\id` | 95 | 7 | \mathbf{1} ｜ \mathrm{id} ｜ \mathsf{Id} |
+| `\Hom` | 140 | 6 | Hom ｜ \mathop{\mathrm{Hom}} ｜ \operatorname{Hom} |
+| `\R` | 131 | 9 | \ensuremath{\mathbb{R}} ｜ \mathbb{R} ｜ \mathbf R |
+| `\Z` | 130 | 9 | \ensuremath{\mathbb{Z}} ｜ \mathbb{Z} ｜ \mathbf Z |
+| `\C` | 127 | 9 | \ensuremath{\mathbb{C}} ｜ \mathbb{C} ｜ \mathbf C |
+| `\Tr` | 121 | 9 | Tr ｜ \mathop{\mathrm{Tr}} ｜ \mathop{\mathrm{Tr}}\nolimits |
+| `\End` | 121 | 6 | End ｜ \on{{End}} ｜ \operatorname{End} |
+| `\Aut` | 117 | 5 | Aut ｜ \operatorname{Aut} ｜ \operatorname{\text{Aut}} |
+| `\Spec` | 109 | 7 | Spec ｜ \mathop{\mathrm{Spec}} ｜ \operatorname{Spec\,} |
 
 完整清单见 `MACROS.tsv`。注意：`\R` 这类「同一含义的多种写法」已在判定时折算（`\Bbb`→`\mathbb`、`\operatorname{}`/`\text{}`/`{\rm }`→`\mathrm{}`），
 剩下的 `真冲突` 才是语义不同。
@@ -70,4 +70,4 @@
 3. `CONFLICTS.tsv` 的「建议」列是机械推断，**裁定权在仓主**；裁定后改源表，不要改生成物。
 4. 改完跑 `python tools/build_norm.py --check`；表与源数据不一致会让闸门失败，确认无误再重建。
 
-本表由 `tools/build_norm.py` 生成于 2026-11-21（术语 2776 / 记号 76 / 冲突 159 / 宏 962）。
+本表由 `tools/build_norm.py` 生成于 2026-11-21（术语 2776 / 记号 76 / 冲突 159 / 宏 1186）。
