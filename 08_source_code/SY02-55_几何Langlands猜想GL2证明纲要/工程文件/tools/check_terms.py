@@ -63,6 +63,8 @@ def main():
     src_text = read_texts(SRC)
     all_zh = "\n".join(zh_text.values())
     all_src = "\n".join(src_text.values())
+    # 底本为在版期刊：英文原文切片只留本机，仓库检出物里没有，此时跳过「原文缺失」一项
+    HAVE_SRC = bool(src_text)
 
     bad = 0
     lines = ["# 术语使用统计（%s）" % "check_terms.py", "",
@@ -75,7 +77,7 @@ def main():
             if in_zh:
                 verdict = "ok"
             else:
-                verdict = "缺失"
+                verdict = "缺失" if HAVE_SRC else "原文未入库"
                 bad += 1
         lines.append("| %s | %s | %d | %d | %s |" % (g["en"], g["zh"], in_src, in_zh, verdict))
         if args.verbose:
@@ -106,6 +108,8 @@ def main():
 
     io.open(STAT, "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
 
+    if not HAVE_SRC:
+        print("[注] 本机无英文原文切片（底本为在版期刊，原文不入库），「原文缺失」一项按 0 计；异译黑名单仍照查。")
     print("术语 %d 条；缺失 %d 条；异译命中 %d 处" % (len(gloss), bad - sum(h[2] for h in bl_hits), sum(h[2] for h in bl_hits)))
     for en, wrong, n, note in bl_hits:
         print("  [异译] %s → %s 出现 %d 次（%s）" % (en, wrong, n, note))
