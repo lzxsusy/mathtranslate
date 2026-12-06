@@ -19,8 +19,10 @@
 * 证明思路：Poincare 层 specialization、ULA、Zastava spaces / local models、
   对偶函子与 Kunneth、Beilinson projector、miraculous 与 Verdier 对偶之别。
 
-第一段只做 0--5400 s（块 0--84, seg 0--144）。表覆盖全讲 128 块，第二段（块
-85--127, seg 145--213）在 --until 5400 时被跳过。
+全讲 128 块（seg 0--213）。2026-12-05 只做 0--5444.2 s（块 0--84, seg 0--144），
+2026-12-06 续做 85--127：1--88 块是主定理与证明纲要（thm:categorical-ultimate /
+rem:proof），89--97 与 108--127 是混合特征讨论与收尾问答（aside），118--121 的
+形式推论挂 thm:LG。
 
 page 口径: tex 的 \\srcpage +1，全讲都挂在 §5.2 = p18（Q&A 与正特征新内容按同一
 节登记，锚点取最近的相关 entry；讲义本身没有的正特征定理 confidence 记 medium
@@ -118,47 +120,59 @@ SPEC_RANGES = [
     (139, 140, '5.2', 'rem:concrete', 'remark', 18, [], 'medium'),
     (141, 142, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
     (143, 144, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (145, 146, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (147, 147, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (148, 149, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (150, 151, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (152, 152, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (153, 154, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (155, 156, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (157, 158, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (159, 159, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (160, 160, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (161, 161, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (162, 162, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (163, 163, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (164, 165, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (166, 167, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (168, 169, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (170, 171, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (172, 173, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (174, 175, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (176, 177, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (178, 179, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (180, 181, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (182, 183, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (184, 184, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (185, 187, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (188, 188, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (189, 190, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (191, 191, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (192, 192, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (193, 195, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (196, 196, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (197, 197, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (198, 199, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (200, 200, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (201, 201, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (202, 204, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (205, 206, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (207, 207, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (208, 208, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (209, 209, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (210, 210, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (211, 211, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
-    (212, 213, '5.2', 'thm:categorical-ultimate', 'remark', 18, [], 'medium'),
+    # ---- 第二段（2026-12-06 续做）：seg 145--213 / 块 85--127 ----
+    # 正特征 GLC 主定理的陈述（85--88）：specialisation 函子、交换图、
+    # essential image = IndCoh_Nilp(LocSys'_{G∨,restricted})、全忠实。
+    (145, 146, '5.2', 'thm:categorical-ultimate', 'theorem', 18, [CAT], 'high'),
+    (147, 147, '5.2', 'thm:categorical-ultimate', 'construction', 18, [CAT], 'high'),
+    (148, 149, '5.2', 'thm:categorical-ultimate', 'theorem', 18, [CAT], 'high'),
+    (150, 151, '5.2', 'thm:categorical-ultimate', 'remark', 18, [CAT], 'high'),
+    # 89--97：观众与讲者讨论 nearby cycles / 混合特征奇异支撑 / 野分歧，
+    # 讲义里没有对应陈述，按 aside 记（内容仍是讲者的判断，译文保留）。
+    (152, 152, '5.2', None, 'aside', 18, [], 'medium'),
+    (153, 154, '5.2', None, 'aside', 18, [], 'medium'),
+    (155, 156, '5.2', None, 'aside', 18, [], 'medium'),
+    (157, 158, '5.2', None, 'aside', 18, [], 'medium'),
+    (159, 159, '5.2', None, 'aside', 18, [], 'medium'),
+    (160, 160, '5.2', None, 'aside', 18, [], 'medium'),
+    (161, 161, '5.2', None, 'aside', 18, [], 'medium'),
+    (162, 162, '5.2', None, 'aside', 18, [], 'medium'),
+    (163, 163, '5.2', None, 'aside', 18, [], 'medium'),
+    # 98--107：证明纲要（Poincare 层的 specialisation、ULA、Zastava/local models、
+    # 对偶函子与 Kunneth、Beilinson projector、miraculous duality）→ rem:proof。
+    (164, 165, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    (166, 167, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    (168, 169, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    (170, 171, '5.2', 'rem:proof', 'theorem', 18, [], 'high'),
+    (172, 173, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    (174, 175, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    (176, 177, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    (178, 179, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    (180, 181, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    (182, 183, '5.2', 'rem:proof', 'construction', 18, [], 'high'),
+    # 108 及 109--117：Verdier / miraculous 之别、LocSys_arith 的几何（ω 与 O、
+    # 余切复形、准光滑），全是提问与即席解释，记为 aside。
+    (184, 184, '5.2', None, 'aside', 18, [], 'medium'),
+    (185, 187, '5.2', None, 'aside', 18, [], 'medium'),
+    (188, 188, '5.2', None, 'aside', 18, [], 'medium'),
+    (189, 190, '5.2', None, 'aside', 18, [], 'medium'),
+    (191, 191, '5.2', None, 'aside', 18, [], 'medium'),
+    (192, 192, '5.2', None, 'aside', 18, [], 'medium'),
+    (193, 195, '5.2', None, 'aside', 18, [], 'medium'),
+    (196, 196, '5.2', None, 'aside', 18, [], 'medium'),
+    (197, 197, '5.2', None, 'aside', 18, [], 'medium'),
+    (198, 199, '5.2', None, 'aside', 18, [], 'medium'),
+    # 118--121：形式推论——自守到 Galois 方向的弱版本、迹公式/函数层、
+    # excursion 代数决定尖形式，挂在 thm:LG 上；夹在中间的问答记 aside。
+    (200, 200, '5.2', 'thm:LG', 'remark', 18, [], 'medium'),
+    (201, 201, '5.2', None, 'aside', 18, [], 'medium'),
+    (202, 204, '5.2', None, 'aside', 18, [], 'medium'),
+    (205, 206, '5.2', 'thm:LG', 'remark', 18, [], 'medium'),
+    # 122--127：收尾问答与致谢（含与 ψ 的对照、Kac--Moody 局部化），全 aside。
+    (207, 207, '5.2', None, 'aside', 18, [], 'medium'),
+    (208, 208, '5.2', None, 'aside', 18, [], 'medium'),
+    (209, 209, '5.2', None, 'aside', 18, [], 'medium'),
+    (210, 210, '5.2', None, 'aside', 18, [], 'medium'),
+    (211, 211, '5.2', None, 'aside', 18, [], 'medium'),
+    (212, 213, '5.2', None, 'aside', 18, [], 'medium'),
 ]

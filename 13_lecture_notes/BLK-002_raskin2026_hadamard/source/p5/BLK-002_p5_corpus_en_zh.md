@@ -515,3 +515,261 @@ Shv_Nilp、特征 p。然后，让我也许做一个，就，对，那么，为�
 > So let me, yeah, let me, I was about to say this, so let me address this for a second. So let me put an additional little variable here. But then I'm going to restrict it from locus in characteristic 0 to locus in characteristic p. So yeah. So let's... Let's say I just only want to work with the category of sheaves whose Satake eigenvalues come from characteristic p. That's the only thing that's relevant. And so now what the theorem says is a few things. So the first is that this specialisation functor that I wrote there maps as a quotient into the
 
 那么让我，对，让我，我正要讲这个，那么让我先把这一点处理一下。那么让我在这里加一个额外的小变量。但之后我要把它从特征 0 的 locus 限制到特征 p 的 locus。对。那么让我们……就说我只想跟这样的层范畴打交道：它们的 Satake 特征值来自特征 p。只有这件事是相关的。于是现在定理所说的有几件事。第一件是，我在那里写的这个 specialization 函子，作为一个商映到
+
+**[01:30:44–01:32:26]** p18 · §5.2 · `thm:categorical-ultimate` · 定理
+
+> version and characteristic p. So this, let me just remark that this should be an equivalence. The next thing is that this category of sheaves with nilpotent singular support on this guy. Spectrocyte, it's like that? So like IndCoh tensor, quasi-coherent, quasi-coherent, that thing is just IndCoh with that special fiber thing? Yeah, exactly. Yeah, I guess I'm like the, I think it's exactly the same, right? Let me draw one more diagram and then we'll see if you agree. So here there's a specialisation to go to Shv_Nilp on Bun_G with little k coefficients. Here there's this Langlands functor, this IndCoh, Nilp,
+
+版本，以及特征 p。那么，这个，我只需说明一下，这应该是一个等价。接下来是，这个带幂零奇异支撑的层范畴，在这个东西上。〔?〕，是这样吗？所以就像 IndCoh 张量、拟凝聚、拟凝聚，那个东西就是带那个特殊纤维的 IndCoh？对，正是。对，我想我就是那个——我觉得这完全一样，对吧？让我再画一个图，然后我们看看你同不同意。那么这里有一个特殊化，到 Bun_G 上的 Shv_Nilp，带小 k 的系数。这里有一个 Langlands 函子，这个 IndCoh, Nilp，
+
+**[01:32:26–01:33:25]** p18 · §5.2 · `thm:categorical-ultimate` · 构造
+
+> of locus, G∨, xk. On the other hand, basically I have, let me put a little k here, from geometric Langlands and characteristic zero, I do have an equivalence between these two categories, and the statement is that this diagram commutes, or this is the specialisation functor. Wait, sorry, sorry, sorry, I'm probably saying this wrong. Sorry, this is the other diagram.
+
+轨迹的，G∨，xk。另一方面，基本上我有——让我在这里放一个小 k——从几何 Langlands 和特征零出发，我确实有这两个范畴之间的一个等价，而断言是这个图交换，或者说这就是那个特殊化函子。等等，抱歉，抱歉，抱歉，我大概说错了。抱歉，这是另一个图。
+
+**[01:33:46–01:36:33]** p18 · §5.2 · `thm:categorical-ultimate` · 定理
+
+> so this is the left adjoint and then the third assertion is that the specialisation intertwines Eisenstein functors like this so the corollary is that so I guess there's a few corollaries here so in characteristic 0 you get that this left adjoint which you have to argue that it exists but or you can pass to the dual functor but this left adjoint is a quotient functor or what's the same is that the original functor is fully faithful and slightly more refined analysis not very serious given what I was just saying is that the essential image
+
+所以这是左伴随，然后第三个断言是，特殊化像这样与 Eisenstein 函子相容，所以推论是——我想这里有几个推论——所以在特征 0 里你得到这个左伴随，你得论证它存在，或者你可以转到对偶函子，但这个左伴随是一个商函子，或者等价地说，原来的函子是完全忠实的，而稍微更精细的分析——鉴于我刚才说的，并不很严肃——是说本质像
+
+**[01:36:36–01:38:16]** p18 · §5.2 · `thm:categorical-ultimate` · 注
+
+> of this LG restricted and characteristic p is IndCoh-Nilp on this LocSys_{G∨,restricted} with a prime, where LocSys_{G∨,restricted}' is some union of components. For example, if you restrict to irreducible local systems, then these are the local systems where a Hecke eigensheaf exists. That's what this is telling you. Okay, I want to explain a little bit the mathematical content of these assertions and just give a feeling for them. But, any questions at the moment? So, what this philosophy says to do, just as a comment, I feel like people are catching up. What this philosophy says to do is that if you want to try to consider one of the many ways you could try to construct a Hecke eigensheaf here is you can take the Hecke eigensheaf and characteristic zero and apply nearby cycles to it.
+
+这个 LG restricted 的，以及特征 p，是 IndCoh-Nilp，在这个 LocSys_{G∨,restricted} 上，带一撇，其中 LocSys_{G∨,restricted}' 是若干分支的并。例如，如果你限制到不可约局部系统，那么这些就是存在 Hecke 特征层的那些局部系统。这就是它告诉你的。好，我想稍微解释一下这些断言的数学内容，并给大家一点感觉。不过，眼下有什么问题吗？那么，这套哲学说要做的——作为一句评论，我感觉大家正在跟上。这套哲学说要做的就是：如果你想尝试考虑在这里构造 Hecke 特征层的众多方式之一，你可以取特征 0 里的 Hecke 特征层，然后对它应用邻近循环。
+
+**[01:38:16–01:38:45]** p18 · §5.2 · 题外
+
+> And the hard part is to show that that's non-zero. And that for me is the place where there's some serious wild ramification that enters in. In a dream world, maybe where we had complete control over singular support and mixed characteristic, you might imagine being able to show that directly.
+
+而困难的部分是证明它非零。而对我来说，这正是某种严重的野分歧进入的地方。在一个理想世界里，也许是我们完全掌控了奇异支撑与混合特征的时候，你也许能想象直接证明这一点。
+
+**[01:38:49–01:39:42]** p18 · §5.2 · 题外
+
+> When you say the theory of singular support and mixed characteristics, you don't have to care about ramification along the special fiber pattern. That's primarily for the ramification along the special fiber. That's right. However... I haven't ever written any formulas on the board that involve singular support and mixed characteristic. There's very few R's and R-naughts in my formula. They're just the specialisation. So what I was saying is that you might use that theory about ramification specifically along p = 0 to try to imagine proving that if you have a Hecke eigensheaf here, then it's...
+
+当你说奇异支撑和混合特征的理论时，你不需要关心沿特殊纤维的那种模式的分歧。那主要是针对沿特殊纤维的分歧而言的。对。不过……我在黑板上还从没写过任何涉及奇异支撑与混合特征的公式。我的公式里几乎没有 R 和 R₀。它们只是特殊化。所以我想说的是，你也许可以利用那套专门关于沿 p = 0 的分歧的理论，来试着设想证明：如果你在这里有一个 Hecke 特征层，那么它是……
+
+**[01:39:42–01:40:46]** p18 · §5.2 · 题外
+
+> Then in specialisation, you could try to show that it was non-zero, and a very dreamy, extremely powerful theory of mixed characteristic singular support may be able to show that eventually. And you think we need to care about this ramification alone, p = 0? Yeah, yeah, you do. So, like, so, like, Yeah, okay, what you have to do is, for a given irreducible local system, you have to be able to construct some kind of Hecke eigensheaf. So what you're, I guess, so what I would say is like, if you have this local system, it's just kind of a little comment, but if you have this local system in in characteristic p, God, can I draw a picture of this? Maybe, so here's
+
+那么在特殊化中，你可以试着证明它是非零的，而一套非常理想化、极其强大的混合特征奇异支撑理论，或许最终能证明这一点。而你觉得我们需要关心的只有这个分歧，p = 0？对，对，你确实需要。那么，就像，那么，就像，对，好，你要做的是，对于一个给定的不可约局部系统，你必须能够构造某种 Hecke 特征层。所以你，我想，所以我会说的是，如果你有这个局部系统——这只是一句小小的评论——但如果你在特征 p 里有这个局部系统，天啊，我能画个图吗？也许，那么这里是
+
+**[01:40:46–01:41:41]** p18 · §5.2 · 题外
+
+> like Z_p, so this is p = 0, here's like p ≠ 0, and maybe here is kind of Bun_G and over K, and here's Bun_G over K, and so you can form some kind of F sigma that lives over this ring R or R naught, which is ULA over R naught, so in some sense it's like locally constant, It's fiber in characteristic zero is like the Hecke eigensheaf, as you know and love it. And then your worry is that it's, so to say, cleanly extended from characteristic p, so that it's fiber over zero in the star-strict sense is both zero. And that's something which can't really happen in just like topology. So if you're...
+
+像 Z_p，那么这是 p = 0，这里是 p ≠ 0，也许这里是某种 Bun_G，K 上的，而这里是 K 上的 Bun_G，于是你可以构造某种 F sigma，它生活在这个环 R 或 R₀ 上，关于 R₀ 是 ULA，所以某种意义上它像是局部常值的，它在特征零里的纤维就是你熟悉并喜爱的那个 Hecke 特征层。然后你的担心是，可以说，它是从特征 p 干净地延拓出来的，使得它在〔?〕意义下零处的纤维也是零。而这种事在拓扑里是不会真正发生的。所以如果你是……
+
+**[01:41:41–01:42:11]** p18 · §5.2 · 题外
+
+> In an unramified situation, if you have a sheaf which is ULA over some kind of DVR, then it can't be cleanly extended along zero. It can't be cleanly extended along the special point, like, away from the special point. And so your enemy is some kind of wild ramification. Like, again, just imagine, you can restrict to some locus where this is like a local system, and you sort of...
+
+在非分歧的情形下，如果你有一个关于某个 DVR 是 ULA 的层，那么它不可能沿零干净地延拓。它不可能沿特殊点干净地延拓，就像，离开特殊点。所以你的敌人是某种野分歧。又比如，就想象一下，你可以限制到某个轨迹上，在那里这像是一个局部系统，而你有点……
+
+**[01:42:11–01:42:42]** p18 · §5.2 · 题外
+
+> So you've got essentially a local system which is cleanly extended along special fiber at zero. The only way that can really happen is if the fundamental group's changing in some radical way, and it's exactly the phenomenon of wild ramification, dropping the amount of p-torsion or something like that. But this p-1 changing is not about wild ramification, right? It's about some core.
+
+所以你本质上得到了一个局部系统，它沿零处的特殊纤维干净地延拓。这能真正发生的唯一方式，是基本群以某种剧烈的方式改变，而那正是野分歧的现象——p-挠的量下降之类的事情。但这个 p-1 的改变不是关于野分歧的，对吧？它是关于某个核心的。
+
+**[01:42:43–01:43:27]** p18 · §5.2 · 题外
+
+> but that's not you're not dealing with a proper smooth curve anymore you're dealing with some sort of wild open inside of Bun_G so it's as bad as as anything yeah so so maybe one like in my heart what should be happening is that what you want to say is take this object of like that lives in mixed characteristic and this is definitely it satisfies this Hecke eigensheaf property it's a Hecke eigensheaf in the strong sense and all these things and you want to show the fact that
+
+但那不是——你不再是在处理一条紧合光滑曲线了，你是在处理 Bun_G 里面某种野的开集，所以它和任何东西一样糟。对，所以，也许，有一件事，在我心里，应该发生的是：你想说的是，取这个生活在混合特征里的对象，而这肯定——它满足这个 Hecke 特征层性质，它在强的意义下是一个 Hecke 特征层，诸如此类，而你想证明的事实是
+
+**[01:43:27–01:43:53]** p18 · §5.2 · 题外
+
+> It then has nilpotent singular support in some kind of relative sense. And what that would imply is that its restriction to the locus of very stable bundles is a local system. And in particular, its restriction to characteristic p is non-zero. If you find some big open inside of here where it's a local system, then of course its restriction is non-zero. And unfortunately...
+
+那么它在某种相对的意义下具有幂零奇异支撑。而这将蕴含：它到非常稳定丛的轨迹上的限制是一个局部系统。特别地，它在特征 p 上的限制非零。如果你在这里面找到某个大的开集，在那里它是局部系统，那么当然它的限制非零。而遗憾的是……
+
+**[01:43:53–01:44:22]** p18 · §5.2 · 题外
+
+> The proof that this Hecke eigensheaf property implies the nilpotence of singular support uses a lot, a lot, a lot of stuff that, a lot of theory of singular support due to Saito in, well, in building on valence in characteristic p, and also it uses like nearby and vanishing cycles in a way that it's hard to, hard for me to make sense of in mixed characteristic. So it's a...
+
+这个 Hecke 特征层性质蕴含奇异支撑幂零性的证明，用了很多很多很多东西——很多由 Saito 建立的奇异支撑理论，嗯，在特征 p 中建立在〔?〕之上的——而且它使用邻近循环和消失循环的方式，让我很难在混合特征中说得通。所以这是一个……
+
+**[01:44:23–01:45:42]** p18 · §5.2 · `rem:proof` · 构造
+
+> I guess it's a little hard for me to even axiomatize what I would like out of the mixed characteristic theory. Okay, so that's the setup. So here's the overall idea of the proof. So let me first make a comment about two, because maybe it's the simplest one where these ideas play out. So you kind of essentially, the main content is that this specialisation sends the Poincare sheaf in characteristic zero to the Poincare sheaf in characteristic p. And yeah, because if you sort of imagine just by kind of using the Hecke linearity,
+
+我想，我甚至有点难以把我在混合特征理论中想要的东西公理化。好，那么这就是设定。下面是证明的整体想法。那么让我先就第 2 点做个评论，因为也许它是这些想法展开起来最简单的一个。所以你本质上，主要内容是：这个特殊化把特征零中的 Poincaré 层送到特征 p 中的 Poincaré 层。对，因为如果你有点想象一下，通过使用 Hecke 线性性，
+
+**[01:45:42–01:46:58]** p18 · §5.2 · `rem:proof` · 构造
+
+> all of this is very linear you replace this with quasi-co and then this is along this map it sends it to the Poincare sheaf and along this map up above it also sends it to the Poincare sheaf and so the commutativity of the diagram is exactly that the Poincare sheaf goes to the Poincare sheaf and what you really show is that if you deal with this Poincare sheaf over R0 that this is ULA over string, R0. So ULA is some kind of, I've mentioned it a few times in this talk, it's one of the big themes, it's sort of expressing the idea that it's locally constant in some form, and this is not such a far-fetched assertion. 3 similarly reduces to a ULA assertion, so this time what you do is you take J from
+
+这一切都非常线性，你把这个换成拟凝聚的，然后这是沿着这个映射，它把它送到 Poincaré 层，而沿着上面这个映射，它同样把它送到 Poincaré 层，于是图的交换性恰好就是 Poincaré 层送到 Poincaré 层，而你真正证明的是，如果你处理这个 R₀ 上的 Poincaré 层，那么它关于〔?〕R₀ 是 ULA。所以 ULA 是某种——我在这次演讲里已经提过几次了，它是大主题之一——它表达的想法是，它在某种形式下是局部常值的，而这并不是一个太牵强的断言。3 同样归约为一个 ULA 断言，所以这一次你要做的是，你取 J 从
+
+**[01:46:58–01:48:06]** p18 · §5.2 · `rem:proof` · 构造
+
+> bun B into its compactification, and the content is that if you take this J-lower shriek of the constant sheaf on bun B, working over this R_0, that this is ULA over R_0, not just B, but P, and then you're supposed to write a tilde here instead of B. The kind of rough idea is this is a highly studied object, and the main point of that theory is that the geometry of the space, it looks global in terms of the curve, but there are actually local expressions on the curve that describe it all. This is part of that theory of Zastava spaces that I mentioned a couple of days ago.
+
+bun B 到它的紧化里，而内容是：如果你取 bun B 上常值层的这个 J-lower shriek，在 R_0 上做，那么它在 R_0 上是 ULA 的——不只是 B，而是 P，然后这里你应该写一个波浪号而不是 B。大致的想法是：这是一个被研究得极多的对象，而那套理论的要点是，这个空间的几何从曲线上看是整体的，但曲线上其实有局部表达式能把它整个描述出来。这属于我前几天提到的 Zastava 空间那套理论的一部分。
+
+**[01:48:06–01:49:11]** p18 · §5.2 · `rem:proof` · 定理
+
+> and so it turns out that there are sort of these purely local models on the curve that describe this geometry and in some sense by staring at those models you can sort of deduce this theorem and then let me make one comment about one which is for me the most interesting of these assertions so what we show is that if you take the constant sheaf on bun G over this ring R0, we show that this is ULA over R0. So that's the geometric input. And so this is using Zastava spaces.
+
+于是结果是，曲线上有这类纯局部的模型来描述这个几何，某种意义上你盯着这些模型看，就能把这个定理推出来，然后让我就其中一条——对我来说这是这些断言里最有意思的一条——说一句。我们证明的是：如果你取 bun G 上的常值层，在这个环 R0 上，我们证明它在 R0 上是 ULA 的。所以这就是那个几何输入。而这是用 Zastava 空间做的。
+
+**[01:49:11–01:51:01]** p18 · §5.2 · `rem:proof` · 构造
+
+> uses Simon Sheeter's sort of variant of, well, maybe I should just call them local models. So it's a, for Bun_G, so there's a, turns out there's essentially a, I mean, mild lies, there's a compactification of the diagonal map. This is delta bar, this is some j. There's a compactification of the diagonal map, and the geometry of this pair can be studied using local models, and you can use that to run an argument formally similar to this one in order to get the Euler-Nus property. Oh, I'm not supposed to erase that, am I? So let me sort of say why does this work. So it's related to the discussion from the beginning of the lecture.
+
+用的是 Simon Sheeter 的那种变体，嗯，也许我就干脆叫它们局部模型吧。所以它是……对 Bun_G 来说，有一个……结果发现本质上有一个——我是说，稍微撒个谎——有一个对角映射的紧化。这是 delta bar，这是某个 j。有一个对角映射的紧化，而这个对的几何可以用局部模型来研究，你可以用那个去跑一个形式上跟这个类似的论证，从而得到 Euler-Nus 性质。哦，这块我不该擦掉，是吧？那么让我说一下这为什么行得通。这跟讲座开头那段讨论有关。
+
+**[01:51:01–01:52:45]** p18 · §5.2 · `rem:proof` · 构造
+
+> so basically suppose you have adjoint functors like this and you're trying to show that G is fully faithful which is the same as showing that F is a quotient so the standard category theory tells you that G is fully faithful if and only if The map from the co-unit map through the identity of C is an isomorphism. Yeah, do I have it wrong? I thought I had it wrong. Yep, identity for D. Thank you. Phew. And so there's a way to kind of just repeat this all in terms of these funny categorical dualities.
+
+所以基本上，假设你有这样一对伴随函子，你想证明 G 是全忠实的，这也等同于证明 F 是一个商。那么标准的范畴论告诉你，G 全忠实当且仅当从余单位出发、通过 C 的恒等所得到的那个映射是同构。对，我是不是弄错了？我本来就觉得我弄错了。对，D 的恒等。谢谢。呼。于是有一种办法，把这些统统用这些古怪的范畴对偶重说一遍。
+
+**[01:52:45–01:54:41]** p18 · §5.2 · `rem:proof` · 构造
+
+> so I can take the dual functor to G and it turns out that that has a no, no, sorry I just take the dual functor to G yeah and I take the identity for C here and then I can form this F tensor G dual of the identity for C this is some object inside of here and this corresponds, if you think at all reasonably, to the endofunctor FG and in particular there's a canonical map from here to here and we want to show that this is an isomorphism. So in our setup, so I have this category, she's nilp on Bun_G KK and then I'm tensoring it and then I'm trying to map this down to here.
+
+所以我可以取 G 的对偶函子，然后发现那有一个——不，不，抱歉，我就是取 G 的对偶函子，对，然后我在这里取 C 的恒等，然后我可以构造这个 F 张 G 的对偶作用在 C 的恒等上，这是这里面某个对象，而如果你还算合理地想，它对应自函子 FG，特别地，从这里到那里有一个典范映射，我们想证明它是同构。所以在我们的设定里，我有这个范畴，Bun_G KK 上的 Shv_Nilp，然后我把它张起来，然后我试图把这个往下映射到这里。
+
+**[01:55:00–01:56:13]** p18 · §5.2 · `rem:proof` · 构造
+
+> and here I have a certain object let me just call it coevaluation for now and I'm asking if it maps to the coevaluation down here so right because I'm I have a functor over there so I guess this is specialization tensor the right adjoint to specialization dual and let's say I have to do more than just showing this I have to make sure a certain canonical map is a nice morphism and that's an extra level of precision that I'm not going to do at the board but I'll try to explain how to get this sort of statement just at the level of like I'm not paying attention to the structure morphism from what I explained so far so so the idea is the following so this specialization
+
+而这里我有一个特定的对象，暂时就叫它 coevaluation 好了，我在问它是否映到下面这个 coevaluation，对吧，因为我那边有一个函子，所以我猜这是特殊化张上特殊化对偶的右伴随。而且我得说，我要做的比只证明这一点更多，我要确保某个典范映射是一个不错的态射，那是额外一层精度，我不打算在黑板上做，但我会试着解释怎么得到这类陈述——就停留在我不管结构态射的那个层面上。所以想法是这样的，那么这个特殊化……
+
+**[01:56:13–01:57:34]** p18 · §5.2 · `rem:proof` · 构造
+
+> commutes with a Verdier duality and that implies that it also commutes with what's called this miraculous duality and then and that's going to imply that this weird and explicit functor I wrote above is just specialisation and then Gabber's Künneth formula for nearby cycles tells you that the tensor product of two specialization functors, which is what's appearing up above, is the specialization functor for the product. And then the, okay, so now I have to remember that this coevaluation was equal to some Hecke functor, this Beilinson projector, applied to this delta lower shriek of the constant sheaf for Bun_G.
+
+与 Verdier 对偶交换，而这意味着它也跟所谓的这个 miraculous duality 交换，然后这又会推出我上面写的那个古怪而显式的函子其实就是特殊化，然后 Gabber 的 nearby cycles 的 Künneth 公式告诉你，两个特殊化函子的张量积——也就是上面出现的那个——是乘积的特殊化函子。然后，好，那么现在我得记住，这个 coevaluation 等于某个 Hecke 函子，这个 Beilinson projector，作用在 bun G 上常值层的这个 delta lower shriek 上。
+
+**[01:57:34–01:59:11]** p18 · §5.2 · `rem:proof` · 构造
+
+> with the, well, for K or, big K or little K, and now the ULA-ness implies that the specialisation of this delta shriek of E on G in characteristic zero is the same as this delta shriek of E on G in characteristic p. Yeah, so. That's the outline of the argument. Any questions? Okay, miraculous duality is the self-duality I wrote down before. I just kind of... In fact, I mean... That wasn't Verdier duality on Shv_Nilp. I never said it was. I said a different pairing. I think it was different. It looks a lot like Verdier duality to me. It looks a lot like Verdier duality... Okay, but Verdier duality on Bun_G doesn't work because of the non-quasi-compactness.
+
+……带，嗯，对 K 而言，大 K 还是小 K，而现在这个 ULA 性推出：特征零下 G 上 E 的这个 delta shriek 的特殊化，跟特征 p 下 G 上 E 的这个 delta shriek 是一样的。对，那么。这就是论证的轮廓。有问题吗？好，miraculous duality 就是我之前写下的那个自对偶。我只是……事实上，我是说……那不是 Shv_Nilp 上的 Verdier 对偶。我从没说过它是。我说的是另一个配对。我想它是不一样的。在我看来它非常像 Verdier 对偶。它看起来非常像 Verdier 对偶……好，但是 Bun_G 上的 Verdier 对偶行不通，因为非拟紧。
+
+**[01:59:11–02:00:00]** p18 · §5.2 · 题外
+
+> as a duality of categories. Because the compact objects are shriek extensions from quasi-compact opens. Under Verdier duality, those go to star extensions. And so it's just not a... You'll see this like sheaves on Bun_G co coming up a lot in this category. And that's the thing which is sort of tautologically Verdier dual to sheaves on Bun_G. All right. If there are no...
+
+作为范畴的对偶。因为紧对象是从拟紧开集出发的 shriek 扩张。在 Verdier 对偶下，那些变成 star 扩张。所以它就不是一个……你会看到，Bun_G co 上的层在这个范畴里经常冒出来。而那东西可以说是同义反复地 Verdier 对偶于 Bun_G 上的层。好。如果没有……
+
+**[02:00:00–02:01:30]** p18 · §5.2 · 题外
+
+> other questions. And I think we can call it a day. global sections of the omega in the global systems. So how does this map from O to omega looks in practice? Okay, so this... So how should I think of this? So, okay, this stack of arithmetic local systems... Yeah, I mean, it's a bunch of basically formal affine schemes, right? No, that's restricted. So this kind of structure... Yeah, what happens to this? I think if you take, like, I mean, maybe there is some direct structure also, but doesn't it still have similar structure when you take Frobenius fixed points? No, because if you take BG and you take the fixed points under Frobenius, you get G mod G, adjoint, quotient. And so this thing actually turns out to be a quasi-compact algebraic stack. It takes serious input from the theory of weights in order to prove this fact.
+
+……其他问题。我想今天可以到这儿了。……ω 在整体系统里的整体截面。那么这个从 O 到 ω 的映射实际中是什么样子？好，那么这……那我该怎么想这件事？那么，好，这个算术局部系统的叠……对，我是说，它就是一堆基本上形式的仿射概型，对吧？不，那是 restricted 的情形。所以这类结构……对，这个会怎么样？我想如果你取，比如，我是说，也许也存在某种直接的结构，但你取 Frobenius 不动点的时候，它不还是有类似的结构吗？不，因为如果你取 BG，然后取 Frobenius 下的不动点，你得到 G mod G，伴随的商。所以这个东西实际上结果是一个拟紧代数叠。证明这个事实需要来自权重理论的重要输入。
+
+**[02:01:30–02:02:00]** p18 · §5.2 · 题外
+
+> So it has finitely many connected components, and each connected component is not formal. So in some sense, this Frobenius is kind of contracting along the formal directions, and they disappear at the arithmetic level. And so that's the first thing. And then... So it actually looks like this joint union of usual kind of Artin stack. I would even just say it's a usual Artin stack. Full stop.
+
+所以它只有有限多个连通分支，而每个连通分支都不是形式的。所以某种意义上，这个 Frobenius 沿着形式方向在收缩，那些东西在算术层面就消失了。所以这是第一点。然后……所以它实际上看起来像通常那种 Artin 叠的不交并。我甚至就干脆说它是一个通常的 Artin 叠。句号。
+
+**[02:02:00–02:02:41]** p18 · §5.2 · 题外
+
+> It's just a completely... It's not an infinite disjoint union. It's a... No, it is quasi-compact. There are finitely many connected components. Yep, yep. So somehow the representations of the Weil group are hugely different from the representations of just the Galois group of the geometric fundamental group. Is it the determinant of the cotangent complex as expected? No. So that would be trivial, right? Okay, so it would be trivial, yep, absolutely. So what you should...
+
+它就是一个完全的……它不是无穷不交并。它是一个……不，它是拟紧的。只有有限多个连通分支。对，对。所以不知怎么的，Weil 群的表示跟几何基本群的 Galois 群的表示差别巨大。它是余切复形的行列式吗，像预期的那样？不。因为那会是平凡的，对吧？好，那会是平凡的，对，绝对。所以你应该……
+
+**[02:02:42–02:03:05]** p18 · §5.2 · 题外
+
+> Okay, what you should picture is the following. So this local systems in the restricted setting or in characteristic zero and whatever setting, it's quasi-smooth, yeah? So you have this cohomological amplitude of like two on the curve, and so tangent complexes in degrees minus one, zero, one. So this looks as arithmetic, it's somehow more like a three manifold, so it's minus one, zero, one, and two.
+
+好，你应该这样想象。这些局部系统，在 restricted 的设定里，或者特征零，或者随便什么设定里，它是拟光滑的，对吧？所以你在曲线上有这个大概是 2 的 cohomological amplitude，于是切复形处在次数 -1、0、1 上。而作为算术对象，它看起来更像一个三维流形，所以是 -1、0、1 还有 2。
+
+**[02:03:05–02:03:34]** p18 · §5.2 · 题外
+
+> And so there are certain points where you pick up extra singularities from the tangent complex in degree 2, so to say from H3 of the third Galois cohomology of the Weil group with coefficients in the adjoint representation. So those are what you should think of as the absolute worst points of this geometry. That map from O to omega is an isomorphism away from that locus.
+
+于是有些点，你会从次数 2 的切复形那儿得到额外的奇异性，可以说是从 Weil 群的第三个 Galois 上同调、系数在伴随表示里的 H3 得到的。那些就是你应该看成这个几何里最糟糕的点。从 O 到 ω 的那个映射，在这个轨迹之外是同构。
+
+**[02:03:34–02:04:47]** p18 · §5.2 · 题外
+
+> complex, which looks like... infinite Jordan block goes up in the positive direction so it's not a line bundle at all it's very non-Gorenstein and so that's that's kind of you should think of it sort of roughly the same same here so there's kind of some so but again if you were to puncture just once Then it would actually be LCI. It would be LCI, but you should... But then the omega wouldn't be the quite right thing to do. You'd have to do a relative dualising complex relative to the local picture. Exactly. Yeah. Okay. Everything's relative to the base, and then it's relative to the local picture. Right. Okay. So then it would look the same. Relative to the base? What is the base? The base is local systems on the punctured curve. On the punctured disk. Arithmetic local systems on the punctured disk. Oh.
+
+……复形，它看起来像……无穷的 Jordan 块朝正方向往上走，所以它根本不是线丛，它非常非 Gorenstein，所以那是……你应该大致上同样地看待它，这里也一样，所以有某种……但再说一遍，如果你只打一个洞，那么它实际上会是 LCI。它会是 LCI，但你应该……但那样 ω 就不是完全正确的做法了。你得做一个相对于局部图景的相对对偶复形。正是。对。好，一切都相对于底，然后它相对于局部图景。对。好。那么它看起来就一样了。相对于底？底是什么？底是去心曲线上的局部系统。在去心圆盘上。去心圆盘上的算术局部系统。哦。
+
+**[02:04:47–02:05:14]** p18 · §5.2 · 题外
+
+> Yeah. Sorry, like disk meaning formal? Yeah, formal punctured disk. So if you wanted to do the punctured curve, you should sort of imagine that situation as relative to the punctured disk. Ah, okay, okay, sorry, you wanted, okay. Sorry, so the answer was if I have this all looking to omega, so the difference is actually, at this point, the difference is very huge. It's like some complex switches.
+
+对。抱歉，disk 是指形式的意思吗？对，去心形式圆盘。所以如果你想做去心曲线，你大概应该把那种情形想象成相对于去心圆盘的情形。啊，好，好，抱歉，你想要，好。抱歉，所以答案本来是，如果我把这一切都看成朝向 ω，那么差别实际上，在这个阶段，差别非常巨大。它像是某种复形的切换。
+
+**[02:05:14–02:05:40]** p18 · §5.2 · 题外
+
+> to the left. Yeah, the cone is going to be kind of unbounded in both directions, I guess, at this point. Ah, because you can, okay, you would need also to take some sort of determinants. Well, at this point, I would say like O is kind of going off to the left infinitely far, but is unbounded from, but is bounded from above, and omega is going to be in some sense bounded from...
+
+往左。对，这个锥，我猜在这个阶段，它会往两个方向都无界。啊，因为你可以，好，你还得取某种行列式。嗯，在这个阶段，我会说 O 有点往左无限远地伸出去，但是从……无界，不过从上有界，而 ω 在某种意义上会从……
+
+**[02:05:40–02:06:59]** p18 · §5.2 · 题外
+
+> from below, but unbounded to the right. So the cone is some kind of... And how to think about this kind of thing reflecting on the level of functions? I don't know. Let's agree. We'll leave that into tomorrow's talk. Yep. One. Yeah. Yeah. Yeah. Yeah. Yeah. Yes. So what we proved, again for p, mild restrictions on p, what we get as a formal consequence of this is a weak version of that statement. So in this LocSys_arith, you have to restrict to those components, which geometrically lie here.
+
+从下有界，但往右无界。所以这个锥是某种……那么，这种东西在函数层面上的反映该怎么想呢？我不知道。我们就这么说定吧。这个留到明天的报告里。对。一。对。对。对。对。对。是。所以我们证明了的，还是对 p，对 p 有温和的限制，由这个作为形式推论我们得到的，是那个陈述的一个弱版本。于是在这个 LocSys_arith 里，你必须限制到那些分支上，它们在几何上位于这里。
+
+**[02:06:59–02:07:27]** p18 · §5.2 · `thm:LG` · 注
+
+> compactly supported functions, and global sections of the eigensheaf. That's correct. So what we have is sort of, it's an injection. It's a direct sum and under the action of the Hecke algebra. In fact, the image you can characterise in various ways, like the image only depends on what's happening at the level of the geometric fundamental group, for example. Yeah, maybe I should have emphasised this all harder.
+
+紧支撑函数，以及特征层的整体截面。对，没错。所以我们得到的东西算是，它是一个单射。它是直和，并且在 Hecke 代数的作用下。事实上，像可以用各种方式来刻画，比如像只依赖于几何基本群层面上发生的事情。对，也许我本该把这一切强调得更用力些。
+
+**[02:07:27–02:07:56]** p18 · §5.2 · 题外
+
+> In my talk, but yeah, so in some sense it gives a complete automorphic to Galois direction, but not Galois to automorphic. If you hand me a representation of the Weil group valued in like G∨ of Q̄ℓ, number one, I'm like already pretty impressed, but also, yeah, I don't, let's say it's an irreducible representation, geometrically irreducible representation, then I don't know that there's a corresponding automorphic function.
+
+在我的报告里，但，对，所以某种意义上它给出了完整的自守到 Galois 方向，但不是 Galois 到自守方向。如果你递给我一个 Weil 群的表示，取值在比如 Q̄ℓ 的 G∨ 里，第一，我已经相当佩服了，但另外，对，我不，比如说它是不可约表示，几何不可约表示，那么我不知道是否存在一个对应的自守函数。
+
+**[02:07:56–02:09:09]** p18 · §5.2 · 题外
+
+> Yeah, so... For GL_N it's okay, yeah, for GL_N... There's lots of ways to say it, so you can say it by Lafforgue, you can say by Frenkel–Gaitsgory–Vilonen... because they tell you my enemy is that I don't know that eigensheaves exist in characteristic p and they're known to exist in characteristic p by Frenkel–Gaitsgory–Vilonen so that gives you the full restricted geometric Langlands in characteristic p not just the reflection at the level of functions Do you need that statement for your group or do you need it for your group plus all the Levi factors? Yeah, plus all the Levis. That's fine, I know for GL_M it's not much different. Yeah, yeah, yeah. The Levis are always somehow much simpler. I don't know. You need it for the group plus the Levis, sure. What was I going to say?
+
+对，那么……对 GL_N 是可以的，对，对 GL_N……说法有很多，你可以用 Lafforgue 来说，也可以用 Frenkel–Gaitsgory–Vilonen 来说……因为他们在告诉你，我的死穴是我不知道特征 p 下特征层存在，而它们由 Frenkel–Gaitsgory–Vilonen 已知在特征 p 下存在，所以那给了你特征 p 下完整的限制几何 Langlands，而不只是函数层面上的反映。你需要那个陈述是对你的群，还是对你的群加上所有 Levi 因子？对，加上所有 Levi。那没问题，我知道对 GL_M 差别不大。对，对，对。Levi 总是以某种方式简单得多。我不知道。你需要它对群加上 Levi，当然。我刚才想说什么来着？
+
+**[02:09:09–02:10:04]** p18 · §5.2 · `thm:LG` · 注
+
+> Yeah, but we get, I guess I sort of want to highlight that there's already nice consequences of this. Like, if you have an unramified cusp form, for example, then it's determined up to scalars by the corresponding eigenvalues for the excursion algebra, which is the kind of thing that was only ever known for GL_N. And the difference between the excursion algebra and the Hecke algebra is important for that statement outside GL_M? Yes. It's important for that statement, but in some regime it's not important for that statement, and it's still extremely inaccessible for general reductive groups.
+
+对，但我们得到，我想我有点想强调，这已经有很好的推论了。比如，如果你有一个非分歧尖点形式，那么它由 excursion 代数的相应特征值决定到相差一个标量，而这种事以前只在 GL_N 情形被知道。那么 excursion 代数与 Hecke 代数之间的差别，对 GL_M 之外的那个陈述重要吗？重要。对那个陈述重要，但在某个范围内它对那个陈述并不重要，而且对一般的约化群它仍然极其难以触及。
+
+**[02:10:05–02:10:43]** p18 · §5.2 · 题外
+
+> It's sort of bounding. So we bound, you could say we bound the multiplicities of automorphic forms from above and not from below. Yeah. Returning to this question about this is the omega versus the O. So if I put O on the right-hand side, there is something I can do on one G, which would match it? Yes. Okay. And you're going to say what tomorrow? I guess I'll say tomorrow. Okay.
+
+这算是给出上界。所以我们可以说，我们从上方界定自守形式的重数，而不是从下方。对。回到这个问题，就是这个 ω 与 O 的问题。所以如果我把 O 放在右边，那么有没有什么我能在 G 上做的、可以与之匹配的东西？有。好。那你明天要讲的是什么呢？大概明天讲吧。好。
+
+**[02:10:43–02:11:23]** p18 · §5.2 · 题外
+
+> But, I mean, the answer is you could trace some category of tempered. You do know the answer from that. So you can't say some functions, like, I don't know, maybe some more complicated, some completion of this? I don't know. It's not a completion. Ah, too bad. But can you say in classical automorphic terms? Yes, this would be the subject of the discussion tomorrow. Other questions?
+
+但是，我是说，答案是你可以取某种缓增范畴的迹。你知道由此得到的答案。所以你不能说成就是某些函数，比如，我不知道，也许某种更复杂的，这个东西的某种完备化？我不知道。它不是完备化。啊，太可惜了。但你能用经典自守的说法讲出来吗？能，这会是我们明天讨论的主题。还有别的问题吗？
+
+**[02:11:24–02:12:04]** p18 · §5.2 · 题外
+
+> Compatibility for Kac-Moody localizations? Do we have compatibility? No, because we don't know what opers are in the étale world. They don't make sense. No, because these are étale sheaves. So you can't really... Like when you localize the vacuum representation, you get the sheaf of differential operators in the world of D-modules. So this Kac-Moody story has absolutely no analogues in classical automorphic forms, is that right? That's right.
+
+Kac–Moody 局部化有相容性吗？我们有相容性吗？没有，因为我们不知道 étale 世界里 oper 是什么。它们在那里没有意义。对，因为这些是 étale 层。所以你不能真的……比如当你局部化真空表示时，你在 D-模的世界里得到微分算子层。所以这个 Kac–Moody 的故事在经典自守形式里绝对没有类似物，是这样吗？是这样。
+
+**[02:12:07–02:12:56]** p18 · §5.2 · 题外
+
+> And it's not supposed to. But, you know, the story I'm telling is that, you know, you can do your crazy stuff for D-modules and then you can apply a bunch of comparison theorems and then get consequences for classical automorphic forms, which is just, you know, mayhem. Will I talk more about it? No, I mean, this is pretty much everything I know. Yeah. Tomorrow you're going to talk more about it, right?
+
+而且它本来也不该有。但是，你知道，我在讲的这个故事是，你知道，你可以在 D-模上搞你那些疯狂的东西，然后你可以用一堆比较定理，然后就得到对经典自守形式的推论，这简直就是，你知道，一片混乱。我会多讲一些吗？不，我是说，这基本就是我知道的全部了。对。明天你会多讲一些，对吧？
+
+**[02:12:56–02:13:25]** p18 · §5.2 · 题外
+
+> Tomorrow night, maybe I'll talk more about it. Yeah, I don't know. Mostly about the local systems, I guess. Oh, I see. We'll see. We'll find out what the problem is tomorrow. I'm as eager to know as you are. I said, what should we do if you take the curve over F_p and sheets with F_p positions? Like a tab, sheets with one Bun_G. Is it understandable? It's probably...
+
+明天晚上，也许我会多讲一些。对，我不知道。大概主要是关于局部系统的，我猜。哦，我明白了。看吧。明天我们就会发现问题是什么了。我跟你一样急于知道。我说的是，如果把曲线取在 F_p 上，再取带有 F_p 位置〔?〕的层，那该怎么办？像是〔?〕，在 Bun_G 上的层。这能理解吗？大概……
+
+**[02:13:25–02:13:58]** p18 · §5.2 · 题外
+
+> All right, let's let everyone go. It's been a 15-minute question session. All right, thanks. product.
+
+好了，我们放大家走吧。问题环节已经 15 分钟了。好，谢谢。product〔?〕
