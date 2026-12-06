@@ -15,17 +15,17 @@
 
 | 类别 | 路径 | 状态 |
 |---|---|---|
-| 翻译源码 | `源码/main.tex` + `源码/chunks/ch01–ch17.tex` + `preamble.tex` + `macros.tex` | 骨架完成；ch01 已译，ch02–ch17 待译 |
+| 翻译源码 | `源码/main.tex` + `源码/chunks/ch01–ch17.tex` + `preamble.tex` + `macros.tex` | 完成；ch01–ch17 全译 |
 | 图 | `源码/figures/*.pdf`（11 个） | 已就位 |
 | 风格指南 | `工程文件/STYLE_GUIDE.md` | 完成 |
 | 术语表 | `工程文件/work/glossary.tsv` | 完成 |
-| 通读笔记 | `工程文件/work/通读笔记.md` | 待写（本 BRIEF 附摘要） |
-| 疑点清单 | `工程文件/work/疑点清单.tsv` | 待写 |
-| 成品 PDF | `成品/SY02-23_…_arXiv-2107.01732_v1.0.pdf` | 待生成 |
-| 资料卡五件套 | `资料卡/00-速览.md` … `04-术语文献勘误.md` | 待写 |
-| 投稿信息 | `投稿信息.md` | 待写 |
-| 精选片段 | `精选片段.md` | 待写 |
-| 登记 | `RELEASE_REGISTER.csv` 一行 + `03_translations_meta/SY02-23/` | 待办 |
+| 通读笔记 | `工程文件/work/通读笔记.md` | 完成 |
+| 疑点清单 | `工程文件/work/疑点清单.tsv` | 完成 |
+| 成品 PDF | `成品/SY02-23_…_arXiv-2107.01732_v1.0.pdf` | 完成（96 页；0 error） |
+| 资料卡五件套 | `资料卡/00-速览.md` … `04-术语文献勘误.md`（另 05-猜测卡） | 完成 |
+| 投稿信息 | `投稿信息.md` | 完成 |
+| 精选片段 | `精选片段.md` | 完成 |
+| 登记 | `RELEASE_REGISTER.csv` 一行 + `03_translations_meta/SY02-23/` | 完成 |
 
 ## 2. 分块表
 
@@ -34,21 +34,21 @@
 | 块 | 原文行 | 内容 | 目标文件 | 状态 |
 |---|---|---|---|---|
 | ch01 | 212–290 | §1 引言 | `chunks/ch01.tex` | 已译，样板 |
-| ch02 | 291–559 | §2.1–2.2 基本设置、复流形量子化 | `chunks/ch02.tex` | 待译 |
-| ch03 | 560–732 | §2.3–2.4 希格斯丛模空间、Hitchin 哈密顿量 | `chunks/ch03.tex` | 待译 |
-| ch04 | 733–1033 | §2.5–2.8 对偶膜、局部约束、拓扑细节、oper 边界 | `chunks/ch04.tex` | 待译 |
-| ch05 | 1034–1151 | §3 Hitchin 哈密顿量的本征值 | `chunks/ch05.tex` | 待译 |
-| ch06 | 1152–1382 | §4.1–4.2 线算符、Wilson 算符 | `chunks/ch06.tex` | 待译 |
-| ch07 | 1383–1765 | §4.3 对偶 't Hooft 算符、Hecke 对应、仿射 Grassmann 流形 | `chunks/ch07.tex` | 待译 |
-| ch08 | 1766–1973 | §5 量子形变 WKB 条件 | `chunks/ch08.tex` | 待译 |
-| ch09 | 1974–2284 | §6 实丛 | `chunks/ch09.tex` | 待译 |
-| ch10 | 2285–2440 | §7.1–7.2 BAA 边界条件的四维化身、手征代数 | `chunks/ch10.tex` | 待译 |
-| ch11 | 2441–2842 | §7.3–7.7 从角到态、Dirichlet、Nahm 极点、增广 Neumann | `chunks/ch11.tex` | 待译 |
-| ch12 | 2843–3169 | §8 Hecke 算符与谱流模 | `chunks/ch12.tex` | 待译 |
-| ch13 | 3170–3425 | §9 辛玻色子给出的波函数＋致谢 | `chunks/ch13.tex` | 待译 |
-| ch14 | 3426–3539 | 附录 A 局部算子与 φF 量子修正 | `chunks/ch14.tex` | 待译 |
-| ch15 | 3540–3802 | 附录 B B-模型希尔伯特空间 | `chunks/ch15.tex` | 待译 |
-| ch16 | 3803–4099 | 附录 C 典范 oper 截面关系＋附录 D 本征函数奇异性局部模型 | `chunks/ch16.tex` | 待译 |
+| ch02 | 291–559 | §2.1–2.2 基本设置、复流形量子化 | `chunks/ch02.tex` | 已译 |
+| ch03 | 560–732 | §2.3–2.4 希格斯丛模空间、Hitchin 哈密顿量 | `chunks/ch03.tex` | 已译 |
+| ch04 | 733–1033 | §2.5–2.8 对偶膜、局部约束、拓扑细节、oper 边界 | `chunks/ch04.tex` | 已译 |
+| ch05 | 1034–1151 | §3 Hitchin 哈密顿量的本征值 | `chunks/ch05.tex` | 已译 |
+| ch06 | 1152–1382 | §4.1–4.2 线算符、Wilson 算符 | `chunks/ch06.tex` | 已译 |
+| ch07 | 1383–1765 | §4.3 对偶 't Hooft 算符、Hecke 对应、仿射 Grassmann 流形 | `chunks/ch07.tex` | 已译 |
+| ch08 | 1766–1973 | §5 量子形变 WKB 条件 | `chunks/ch08.tex` | 已译 |
+| ch09 | 1974–2284 | §6 实丛 | `chunks/ch09.tex` | 已译 |
+| ch10 | 2285–2440 | §7.1–7.2 BAA 边界条件的四维化身、手征代数 | `chunks/ch10.tex` | 已译 |
+| ch11 | 2441–2842 | §7.3–7.7 从角到态、Dirichlet、Nahm 极点、增广 Neumann | `chunks/ch11.tex` | 已译 |
+| ch12 | 2843–3169 | §8 Hecke 算符与谱流模 | `chunks/ch12.tex` | 已译 |
+| ch13 | 3170–3425 | §9 辛玻色子给出的波函数＋致谢 | `chunks/ch13.tex` | 已译 |
+| ch14 | 3426–3539 | 附录 A 局部算子与 φF 量子修正 | `chunks/ch14.tex` | 已译 |
+| ch15 | 3540–3802 | 附录 B B-模型希尔伯特空间 | `chunks/ch15.tex` | 已译 |
+| ch16 | 3803–4099 | 附录 C 典范 oper 截面关系＋附录 D 本征函数奇异性局部模型 | `chunks/ch16.tex` | 已译 |
 | ch17 | 4100–4488 | 参考文献（英文原样） | `chunks/ch17.tex` | 保持英文，仅校对 |
 
 注意：

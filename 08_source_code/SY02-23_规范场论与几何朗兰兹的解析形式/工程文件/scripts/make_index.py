@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import pathlib, re
 
-ROOT = pathlib.Path(r"C:\Users\admin\Desktop\数译发布\gitee_shuyi\08_source_code\SY02-23_规范场论与几何朗兰兹的解析形式")
+ROOT = pathlib.Path(__file__).resolve().parents[2]  # 仓内相对定位，不写本机路径
 AUX = ROOT / "源码" / "main.aux"
 CH = ROOT / "源码" / "chunks"
 OUT = ROOT / "资料卡" / "03-条款索引.md"

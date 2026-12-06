@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-SEC = r"C:\Users\admin\Downloads\FarguesScholze_局部朗兰兹几何化\源码\sections"
+SEC = "源码/sections"  # 在母本工作目录内运行；不写本机绝对路径
 ENVS = ("theorem", "proposition", "lemma", "corollary", "definition", "example",
         "construction", "question", "remark", "conjecture")
 pat = re.compile(r"\\begin\{(" + "|".join(ENVS) + r")\}\[([^\]]*)\]")

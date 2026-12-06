@@ -2,7 +2,7 @@
 
 > 底本：Laurent Fargues, Peter Scholze, *Geometrization of the local Langlands correspondence*,
 > arXiv:2102.13459v4（2024-11-27），**356 页**（PDF p.356 = 文献表末页）。
-> 工程根：`C:\Users\admin\Downloads\FarguesScholze_局部朗兰兹几何化`
+> 工程根：母本工作目录（仓外，不入库；仓内只保留成品、源码与资料卡）
 > 本手册是硬约束。与本手册冲突的临时指令，以用户当场指令为准，但必须记进 `reports/`。
 
 ---

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import pathlib, re
-root = pathlib.Path(r"C:\Users\admin\Desktop\数译发布\gitee_shuyi\08_source_code\SY02-23_规范场论与几何朗兰兹的解析形式\源码\chunks")
+root = pathlib.Path(__file__).resolve().parents[2] / "源码" / "chunks"  # 仓内相对定位，不写本机路径
 repls = [
     ("起来来", "起来"),
     ("表示表示", "表示"),

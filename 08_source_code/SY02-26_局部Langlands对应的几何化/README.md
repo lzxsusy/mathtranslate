@@ -2,7 +2,7 @@
 
 > 底本：Laurent Fargues, Peter Scholze, *Geometrization of the local Langlands correspondence*,
 > arXiv:2102.13459v4（2024-11-27），**356 页**。
-> 工程根：`C:\Users\admin\Downloads\FarguesScholze_局部朗兰兹几何化`
+> 工程根：母本工作目录（仓外，不入库；仓内只保留成品、源码与资料卡）
 > 发布编号：**SY02-26**（已核：`RELEASE_REGISTER.csv` 现有到 SY02-24，`08_source_code/` 里 SY02-25 已被「顶点代数与代数曲线（第二版）」占用）
 
 ## 这是什么

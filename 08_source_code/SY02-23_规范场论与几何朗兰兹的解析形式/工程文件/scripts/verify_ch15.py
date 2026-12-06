@@ -1,11 +1,12 @@
+import pathlib
 # -*- coding: utf-8 -*-
 """校验 ch15.tex 译文与原文 GLDraft_D.tex:3540-3802 的一致性（v2）"""
 import re, sys, collections, difflib
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\Users\admin\Desktop\数译发布\gitee_shuyi\08_source_code\SY02-23_规范场论与几何朗兰兹的解析形式"
-ORIG = ROOT + r"\工程文件\work\原文\GLDraft_D.tex"
-NEW  = ROOT + r"\源码\chunks\ch15.tex"
+ROOT = pathlib.Path(__file__).resolve().parents[2]  # 仓内相对定位，不写本机路径
+ORIG = ROOT / "工程文件" / "work" / "原文" / "GLDraft_D.tex"
+NEW  = ROOT / "源码" / "chunks" / "ch15.tex"
 
 def read(p): return open(p, encoding="utf-8").read()
 orig = "\n".join(read(ORIG).splitlines()[3539:3802])   # 3540..3802
