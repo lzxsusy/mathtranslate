@@ -92,7 +92,7 @@ CARD_DIRS = {
     "frenkel09": "SY02-51", "gaits04": "SY02-13", "qlc": "SY02-71",
     "hausel22": "SY05-29", "yao17": "SY02-43", "ags": "SY02-50",
     "cdm14": "SY02-12", "bdh": "SY02-14", "kshms": "SY01-25",
-    "lawrge24": "SY02-15", "pchar2": "SY02-53",
+    "lawrge24": "SY02-15", "pchar2": "SY02-53", "sy0258": "SY02-58",
 }
 
 TITLE_RULES = [

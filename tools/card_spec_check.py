@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATASETS = os.path.join(REPO, "datasets")
 
-TYPES = {"concept", "derivation", "correction", "example", "statement", "remark", "conjecture"}
+TYPES = {"concept", "derivation", "correction", "example", "statement", "remark", "conjecture", "theorem"}
 STATUS = {"draft", "dev", "reviewed", "published"}
 RIGHTS = {"rewritten", "self", "arxiv", "book"}
 PROOF = {"complete", "sketch", "cited", "none"}
@@ -146,6 +146,10 @@ def check_card(path, ids, strict=False):
 
     if t in ("concept", "conjecture"):
         need("summary", "question", "definition.text", "key_points", "related", "sources")
+        if isinstance(d.get("key_points"), list) and len(d["key_points"]) < 3:
+            hard("key_points_min", f"key_points 只有 {len(d['key_points'])} 条（需 ≥3）")
+    elif t == "theorem":
+        need("summary", "question", "key_points", "related", "sources", "theorems")
         if isinstance(d.get("key_points"), list) and len(d["key_points"]) < 3:
             hard("key_points_min", f"key_points 只有 {len(d['key_points'])} 条（需 ≥3）")
     elif t == "derivation":
