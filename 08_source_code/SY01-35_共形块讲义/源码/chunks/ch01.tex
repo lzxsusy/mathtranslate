@@ -1,0 +1,131 @@
+\section{绪论}
+
+\subsection{计划}
+
+本课程讨论的主题，起源于二维系统的物理（部分是弦论，但不只是弦论）。后来人们发现，它在许多不同领域都有大量应用。
+\fixme{...}
+
+
+\subsection{参考文献}
+
+正文中我列了几处参考文献，用于那些我认为需要比我能提供的更多解释的内容；我没有去为我们讨论的想法与构造给出正确的归属，主要是我没有这个能力。不过请允许我在这里补上几条历史性的参考文献。
+
+共形块的想法脱胎于二维共形场论的结构，我相信这一点最早在 \cite{BPZ1984} 中被清楚地阐明。顶点代数是这些理论中算子乘积结构的抽象，以这种形式最初定义于 \cite{Borcherds1986}。仿射顶点代数与 Virasoro 顶点代数是本套故事里基本而重要的例子，它们定义于 \cite{FrenkelKac1980,FrenkelZhu1992}。由共形场论产生的模张量范畴结构，最早（隐式地）描述于 \cite{MooreSeiberg1989ClassicalQuantum}，并在 \cite{Turaev1992ModularCategories} 中用范畴语言形式化。
+\fixme{...}
+
+\section{基本数据}
+
+\subsection{顶点代数与模}
+
+本课程的第一个基本数据是一个\ti{顶点代数} $\vertex$。标准参考文献是 \cite{kac1998vertex}；我们的思路在精神上接近 \cite{FrenkelBenZvi2004VertexAlgebrasCurves}。若想要一份简明的讲义，还可参见 \cite{Gui2022VOALectures}。
+
+回忆一下，代数是一个向量空间 $\cA$，带有某种附加结构：一个线性映射 $\cA \to \End \cA$，并满足一些条件。
+
+类似地，顶点代数是一个向量空间 $\vertex$，带有附加结构。我们把 $a \in \vertex$ 看作可以插入复平面上某一点的对象，插入后得到随 $z$ 解析变化的对象 $a(z)$。不仅如此，我们还能把多个对象插入平面的多个点。当我们插入 $a(z)$ 与 $b(0)$，并把 $z$ 移近 $0$ 时，我们把复合看成另一个 $\vertex$ 的元素（更确切地说，是 $\vertex$ 的某个完备化，对应 $0$ 附近的一个小圆盘）。
+
+于是对任意 $a \in \vertex$，$a(z)$ 应当给出一个自同态 $Y(a,z) \in \End \vertex$，解析依赖于 $z$。我们不指望 $Y(a,z)$ 在 $z = 0$ 处存在；我们的动机来自量子场论中的局部缺陷，而两个缺陷放在同一点时往往出现奇点。但我们仍应能在 $z = 0$ 附近作级数展开。因此，对 $b \in \vertex$ 会有展开
+\begin{equation} \label{eq:y-series}
+  Y(a,z) b = \sum_{n \in \bbZ} z^{-n-1} a_{(n)} b
+\end{equation}
+其中每个 $a_{(n)} \in \End \vertex$。我们要求这个展开是亚纯的，而不是本质奇点：即当 $n \gg 0$ 时 $a_{(n)} b = 0$。
+
+当有 $a, b, c \in \vertex$ 时，我们还可以考虑组合对象 $a(z) b(w) c(0)$。这个对象应当仍属于 $\vertex$，在避开 $z = 0$ 与 $w = 0$ 时解析依赖于 $z$ 与 $w$，只是它在 $z = w$ 处也可以有极点。这意味着它在 $z = w = 0$ 附近可能有两个不同的 Laurent 展开，取决于 $\abs{w} < \abs{z}$ 还是 $\abs{w} > \abs{z}$。\footnote{回忆例子
+\begin{equation}
+ f(z,w) = \frac{1}{z-w} = \begin{cases} z^{-1} \sum_{n \ge 0} (w/z)^n & \text{（当）} \abs{w} < \abs{z}, \\ -w^{-1} \sum_{n \ge 0} (z/w)^n & \text{（当）} \abs{w} > \abs{z}. \end{cases}
+\end{equation}
+这两个 Laurent 展开不同，但彼此相关。把它们乘以 $z-w$，两者都给出 $1$。因此它们的差，在 $\bbC[[z^{\pm 1}, w^{\pm 1}]]$ 中，被乘以 $z-w$ 所湮灭。这是``它们是同一个函数的 Laurent 展开''的代数版本。
+}
+我们把这两个展开分别解释为 $Y(a,z) Y(b,w) c$ 与 $Y(b,w) Y(a,z) c$。\footnote{想法是：离 $0$ 较近的算子先作用，然后离 $0$ 较远的算子作用于所得对象。我们现在不去精确形式化这个陈述；对物理学家而言，它是\ti{径向量子化}的一例；它可以用\ti{全纯分解代数}的语言形式化，参见例如 \cite{CostelloGwilliam2021FA2}。}
+
+现在可以下定义了：
+
+\begin{defn}[顶点代数] \label{def:vertex-algebra}
+
+一个\emph{顶点代数}是一个四元组 $(\vertex, \vac, T, Y)$，其中 $\vertex$ 是向量空间，$\vac \in \vertex$，$T \in \mathrm{End}(\vertex)$，而
+\begin{equation}
+Y(\,\cdot\,,z): \vertex \to \mathrm{End}(\vertex)[[z,z^{-1}]],\qquad
+Y(a,z) = \sum_{n\in \mathbb{Z}} a_{(n)} z^{-n-1},
+\end{equation}
+是线性映射，使得：
+
+\begin{enumerate}
+
+\item  
+$Y(\vac,z) = \bid_{\vertex}$ \, ,
+
+\item
+$Y(a,z) \vac \in \vertex[[z]]$ 且 $Y(a,0) \vac = a$（即当 $n \ge 0$ 时 $a_{(n)} \vac = 0$，且 $a_{(-1)} \vac = a$），
+
+\item
+$[T,\,Y(a,z)] = \partial_z\, Y(a,z)$ 且 $T \vac = 0$，
+
+\item 对所有的 $a,b,c \in \vertex$，存在 $F(z,w) \in \vertex[[z,w]][z^{-1},w^{-1},(z-w)^{-1}]$，使得 $Y(a,z) Y(b,w) c$ 与 $Y(b,w) Y(a,z) c$ 分别是 $F(z,w)$ 在区域 $\abs{w} < \abs{z}$ 与 $\abs{z} < \abs{w}$ 中的形式 Laurent 展开。或者等价地说：存在 $N$，使得 $(z-w)^N Y(a,z) Y(b,w) c = (z-w)^N Y(b,w) Y(a,z)  c$。
+\end{enumerate}
+
+此外还有分级 $\vertex = \bigoplus_{n \in \bbN} \vertex_n$，其中每个 $\vertex_n$ 有限维，$\vertex_0 = \bbC \vac$，$T$ 的次数为 $1$，$a_{(n)}$ 的次数为 $(\deg a)-n-1$。
+\end{defn}
+
+我们有时也使用记号 $a_h = a_{((\deg a)+h-1)}$；这时 $a_h$ 的次数为 $-h$。
+
+几点说明：
+\begin{itemize}
+\item 有些作者允许更一般的顶点代数概念，而把我们这种称为\ti{CFT 型}顶点代数；但这对我们的目的来说已经足够宽；我们的目标主要是探索最好的那些例子。
+
+\item 性质 (4) 有时称为``局部性''公理：它表达的想法是，$a(z) b(w)$ 中的奇点只出现在 $z=w$ 处，别处都没有。我们也说：$Y(a,z)$ 与 $Y(b,w)$ 彼此\ti{局部}。
+
+\item 注意，分级蕴涵：对每个 $a, b \in \vertex$，当 $n\gg 0$ 时 $a_{(n)}b=0$，即 $Y(a,z) b$ 是 $z$ 的 Laurent 级数。
+
+\item 你大概已经看出，顶点代数是个复杂的对象。手工构造它们会有点痛苦。下面我们会说明一个存在性定理，它足以应付我们的全部目的。
+\end{itemize}
+
+这里有两个关键事实。完整的证明可参见例如 \cite{FrenkelBenZvi2004VertexAlgebrasCurves} 第 3 章。
+
+\begin{thm}[顶点代数的结合律] \label{thm:vertex-algebra-associativity} 对任意 $a,b \in \vertex$，
+\begin{equation}
+Y(a,z) Y(b,w) = Y(Y(a,z-w)b,w) = \sum_{n \in \bbZ} (z-w)^{-n-1} Y(a_{(n)} b, w) \, \in \End \vertex[[z^{\pm 1},w^{\pm 1}]] ,  
+\end{equation}
+其中中间与右边的项都指在区域 $\abs{z} > \abs{w}$ 中的展开。
+\end{thm}
+
+\autoref{thm:vertex-algebra-associativity} 表达的想法是：``$a(z) b(w) c(0)$'' 应当代表某个定义良好的解析对象，我们可以在区域 $\abs{z} > \abs{w} > 0$ 中展开它，也可以在区域 $\abs{w} > \abs{z-w} > 0$ 中展开它。
+
+下面是证明梗概。先用 (1)-(3) 证明
+\begin{equation}
+  Y(a,z) Y(b,w) \vac = Y(Y(a,z-w) b, w) \vac \, .
+\end{equation}
+（用到 (3) 的积分形式，即 $\e^{z T} Y(a,w) \e^{-z T} = Y(a,z+w)$，再把它与 (2) 结合：$\e^{z T} b = Y(b,z) \vac$。）你想把 $\vac$ 换成任意别的向量得到同样的结论，也就是想在 $0$ 处插入第三个对象。于是在两边左乘 $Y(c, u)$：这相当于把那个第三个对象插在 $\abs{u}$ 很大的地方。得到
+\begin{equation}
+  Y(c,u) Y(a,z) Y(b,w) \vac = Y(c,u) Y(Y(a,z-w) b, w) \vac \, .
+\end{equation}
+然后你想把 $Y(c,u)$ 移到右边，再代入 $u=0$。你预期这应当行得通，因为解析延拓：这个恒等式在 $\abs{u}$ 很大时成立，而 $u$ 在走向 $u=0$ 的路上可以避开 $z$ 与 $w$，所以应当没有问题。用 \autoref{def:vertex-algebra} 落实这个想法的做法是：两边乘以一个大幂次 $(u-w)^N (u-z)^N$，于是借助公理 (4) 就允许交换，然后令 $u = 0$，再除掉无害的 $w^N z^N$。
+
+\begin{exercise}
+仔细把上面的证明梗概补全。
+\end{exercise}
+
+\begin{thm}[顶点代数的模式代数] \label{thm:vertex-algebra-modes} 所有 $a \in \vertex$ 的模式 $a_{(n)} \in \End \vertex$ 张成 $\End(\vertex)$ 的一个 Lie 子代数 $\Lie(\vertex)$，并满足
+\begin{equation} \label{eq:mode-algebra}
+[a_{(m)},\,b_{(n)}]
+= \sum_{j\ge 0} \binom{m}{j}\,\bigl(a_{(j)}b\bigr)_{(m+n-j)} \, .
+\end{equation}
+（这里我们按通常公式定义二项式系数，即使 $m < 0$ 也如此。）
+\end{thm}
+
+\autoref{thm:vertex-algebra-modes} 给出一种有用的方式，具体地思考顶点代数，尤其是它们的``局部''行为：它由相应的模式 Lie 代数决定。
+
+理解 \autoref{thm:vertex-algebra-modes} 的一种方式如下。设想我们不与形式级数打交道，而是在复平面上与真正的解析对象打交道。那么可以写\footnote{我们约定 $\oint$ 总含一个因子 $\frac{1}{2 \pi \I}$。}
+\begin{align}
+a_{(m)} b_{(n)} c - b_{(n)} a_{(m)} c &= \left[  \oint_{\abs{z}=1} \oint_{\abs{w} = 1-\eps} - \oint_{\abs{z}=1} \oint_{\abs{w} = 1+\eps} \right]z^m w^n \, F(z,w) \, \de z \de w \\
+&=  \oint_{\abs{z}=1} \oint_{\abs{w-z} = \eps} z^m w^n \, F(z,w) \, \de z \de w \\
+&=  \oint_{\abs{z}=1} z^m \de z  \left[\oint_{\abs{w-z} = \eps} w^n \, F(z,w) \, \de w \right] 
+\end{align}
+现在，$F(z,w)$ 在 $z=w$ 处的极部由 \autoref{thm:vertex-algebra-associativity} 决定：它给出 $F(z,w) = \sum_{j \in \bbZ} (z-w)^{-j-1} Y(a_{(j)}b,w) c$。利用这一点，有
+\begin{align}
+  \oint_{\abs{w-z} = \eps} w^n \, F(z,w) \, \de w &= \sum_{j \ge 0} \oint_{\abs{w-z} = \eps} w^n (z-w)^{-j-1} Y(a_{(j)}b,w) c \\
+  &= \sum_{j \ge 0} \oint_{\abs{w-z} = \eps} w^n (z-w)^{-j-1} \sum_{\ell \in \bbZ} w^{-\ell-1} (a_{(j)}b)_{(\ell)} c \\
+  &= \sum_{j \ge 0}  \sum_{\ell \in \bbZ} \oint_{\abs{w-z} = \eps} w^{n-\ell-1} (z-w)^{-j-1} (a_{(j)}b)_{(\ell)} c \\
+  &= \sum_{j \ge 0}  \sum_{\ell \in \bbZ} \oint_{\abs{t} = \eps} (z-t)^{n-\ell-1} t^{-j-1} (a_{(j)}b)_{(\ell)} c \\
+  &= \sum_{j \ge 0}  \sum_{\ell \in \bbZ} \sum_{i \ge 0} \oint_{\abs{t} = \eps} (-1)^i \binom{n-\ell-1}{i} z^{n-\ell-1-i} t^{i-j-1} (a_{(j)}b)_{(\ell)} c
+\end{align}
+
+对 $t$ 的回路积分给出 $i=j$。把它代入上面的完整积分，外层对 $z$ 的积分给出 $\ell = m+n-j$。利用 $(-1)^j \binom{j-m-1}{j} = \binom{m}{j}$，就得到所要的公式 \eqref{eq:mode-algebra}。在幂级数世界里真正的证明——我不打算在这里给出——是这套论证的形式类比。
