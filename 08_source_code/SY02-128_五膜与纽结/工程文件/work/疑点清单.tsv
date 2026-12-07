@@ -1,0 +1,11 @@
+序号	疑点	页	状态	归因	下一步
+1	src.tar.gz 实为 gzip 单文件（非 tar），tar 解压报 Can't parse line 1122	—	已解决	勘察阶段 2026-12-07：改用 gzip 流式解压得到 src.tex	—
+2	src.tex 为 latin-1 编码，含 7 个 0xC2 残留字节	—	已解决	骨架阶段 2026-12-07：全文转 UTF-8，逐行核对残留处均为排版噪声	—
+3	按文本窗口匹配 page→tex 行 全部错位（一行约 70 字符，短路命中）	—	已解决	改用 synctex：编译 src.tex 得同构 150 页 PDF 与 synctex.gz，解析 tag=1 行号	—
+4	原文导言区 \def\S 与 amsmath 的 \S（§ 符号）冲突，复制即报错	—	已解决	已用脚本验证 65 个 \def 宏在首次定义前均无使用，全部提前到 main.tex 导言区（取每宏最后一次定义）	—
+5	原文 \def\bar 实现的是 \overline，与 LaTeX 内置 \bar 语义不同，直接复制导致公式错误	—	已解决	导言区显式 \def\bar{\overline}	—
+6	原文 \eurm/\eusm/\cmmib 依赖 eucal 字体、本仓库不可用	—	已解决	骨架阶段 2026-12-07：统一替换为 \mathcal/\mathbf，并核对字母含义不变	—
+7	\ysrc 页号用 PDF 页还是印刷页？两份模板（125/126）不一致	—	已解决	本工程统一用 PDF 页号（与 pages/pNNN.txt 一致），并在通读笔记中写明	—
+8	amsart + ctex 的 abstract 环境排版错乱（125 工程注释已指出）	—	已解决	按 125 做法：\maketitle 后手写「摘要」+ quote 环境	—
+9	ch16 含参考文献（p149–150），bibitem 保留英文是否违反「全篇中文」	—	已解决	按简报与 125 先例：文献条目保留原文，仅正文译注	—
+10	跨块 \ref 可能指向其他块尚未译出的 label	—	已解决	main.tex 导言区宏合并后 label 全局唯一；每个 subagent 交付后由 lead 跑一次全量编译与 check 复核	—
