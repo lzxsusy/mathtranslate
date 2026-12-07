@@ -1,0 +1,142 @@
+% ============================================================
+% 原文 qft-geometry.tex 行 2355–2576；原文 PDF 第 35–38 页（第 38 页仅前十余行）
+% 编号公式 20 条（18 个 equation 环境 + 1 个 align 环境占两号；另有 1 个
+% equation 环境在原文中被注释掉，未计入）；定理环境 4 个（命题 2、练习 2）；
+% 作者批注 0 条；插图 2 幅
+% ============================================================
+
+\section{一维量子场论}
+
+现在我们转向 $1$ 维量子场论。这需要选定一个黎曼 $1$ 维流形 $(X,\eta)$。我们取 $X$ 紧致：即
+\begin{equation}
+  X = [0,T] \quad \text{或} \quad X = S^1(T)
+\end{equation}
+（其中 $S^1(T)$ 表示周长为 $T$ 的圆周）。我们用 $t$ 参数化 $X$，有时也把 $t$ 想成「时间」。
+
+我们的位形空间 $\cC_X$（我们想要在它上面作积分）现在将是某种「$X$ 上的广义函数」的空间。
+
+
+\subsection{一维 sigma 模型}
+
+先固定数据：
+\begin{itemize}
+  \item 一个黎曼流形 $(Y,g)$；
+  \item 一个函数 $V: Y \to R$（「势」）。
+\end{itemize}
+我们将定义一个 $1$ 维量子场论，它等价于描述单个粒子在 $Y$ 上运动的通常非相对论「量子力学」。
+
+在这个量子场论中，当 $X = S^1$ 时，场空间是连续映射的空间
+\begin{equation}
+  \cC_{S^1} = \{ \phi: S^1 \to Y\}.
+\end{equation}
+当 $X$ 是区间时，我们要多带一点数据：用记号 $X = [0,T]_{y_0}^{y_1}$ 表示两端配以边界条件的区间，并定义
+\begin{equation}
+  \cC_{[0,T]_{y_0}^{y_1}} = \{\phi: [0,T] \to Y \, \vert \, \phi(0) = y_0, \phi(T) = y_1\}.
+\end{equation}
+
+对可微的 $\phi$，作用量为
+\begin{align} \label{eq:1d-sigma-model-action}
+  S(\phi) &= \int_X \dvol_X \left(\half g(\dot\phi,\dot\phi) + V(\phi) - \frac16 R(\phi) \right) \\
+  &= \int_X \de t \sqrt{\eta_{tt}} \left(\half g_{ij}(\phi) \dot\phi^i \dot\phi^j \eta^{tt} + V(\phi) - \frac16 R(\phi)\right)
+\end{align}
+其中 $R: Y \to \R$ 是数量曲率。
+
+若把 $X$ 上的参数 $t$ 取为弧长，则作用量化为
+\begin{equation} \label{eq:1d-sigma-model-action-arc-length}
+    S(\phi) = \int_X \de t \, \left( \half g_{ij}(\phi) \dot\phi^i \dot\phi^j + V(\phi) - \frac16 R(\phi) \right).
+\end{equation}
+我们可以把 $\cC_X$ 中各种不同的 $\phi$ 看作粒子在 $Y$ 上可能走的各种轨迹。
+
+「形式上」，我们想考虑 $X = S^1$ 上的配分函数，
+\begin{equation} \label{eq:1d-formal-ZS1}
+  Z_{S^1(T)} \, \text{''=''} \, \int_{\cC_{S^1(T)}} \de \phi \, \e^{-S}.
+\end{equation}
+或它在区间上的类似物，
+\begin{equation} \label{eq:1d-formal-Zinterval}
+  Z_{[0,T]_{y_0}^{y_1}} \, \text{''=''} \, \int_{\cC_{[0,T]_{y_0}^{y_1}}} \de \phi \, \e^{-S}
+\end{equation}
+于是 \eqref{eq:1d-formal-ZS1} 是对 $Y$ 中所有闭合轨迹的求和，而 \eqref{eq:1d-formal-Zinterval} 是对粒子从 $y_0$ 到 $y_1$ 可能走的所有路径的求和。
+\insfig{qft-geometry-16}{0.8}
+更一般地，给定任意泛函 $\cO: \cC_X \to \R$，我们可以考虑（未归一化的）期望值
+\begin{equation} \label{eq:1d-expectation-formal}
+  \IP{\cO} \, \text{''=''} \, \int_{\cC_{X}} \de \phi \, \cO(\phi) \, \e^{-S}.
+\end{equation}
+
+我们该如何理解 \eqref{eq:1d-expectation-formal}？就它现在的样子而言，它（至少）有两处困难。第一，无限维空间上并没有平移不变的 Lebesgue 测度这种合理概念，\footnote{根本问题在于：在无限维 Banach 空间中，半径为 $1$ 的球含有无穷多个互不相交的半径为 $\eps$ 的球。} 所以并不清楚 $\de \phi$ 能是什么意思。第二，作用量 $S$ 并非对任意连续路径有定义，只对可微路径有定义。对不可微的路径，看起来在某种意义上应当有 $S(\phi) = \infty$。正如我们稍后会讨论的，这两处困难在某种意义上其实互相「抵消」。
+
+% 原文此处有一段注释掉的文字：
+% it turns out that there \ti{is} a reasonable definition of a measure
+% $\de \phi \, \e^{-S}$, \ti{Wiener measure}.
+
+
+\subsection{离散化} \label{sec:discretization}
+
+我们从 $X = [0,T]_{y_0}^{y_1}$ 的情形开始。定义 \eqref{eq:1d-formal-Zinterval} 的一个自然途径是尝试「离散化」，即把 $X$ 换成由 $N+1$ 个点组成的格点，间距为 $\Delta t = \frac{T}{N}$。然后定义离散化的场空间
+\begin{equation}
+  \cC_{X;N},
+\end{equation}
+即「测地多边形」的空间：分段光滑的路径，每一段都是其两端点之间唯一的最短测地线。
+\insfig{qft-geometry-17}{0.8}
+$\cC_{X;N}$ 是 $Y^{N+1}$ 中的开稠子集\footnote{限制到开稠子集只是个技术性处理，起因是有些点对之间由不止一条长度极小的测地线相连。}。把 $S$ 限制到这些路径上，就得到 $S: \cC_{X;N} \to \R$。$\cC_{X;N}$ 上还有由 $Y$ 的体积测度诱导出的自然测度，只差一个棘手的常数：
+\begin{equation} \label{eq:discretized-1d-measures}
+ \de\mu_N = \frac{1}{(2 \pi \Delta t)^{\frac{\dim Y}{2} \times N}} \prod_{n=1}^{N-1} \dvol_Y(\phi(t_n)).
+\end{equation}
+于是可以定义离散化的配分函数
+\begin{equation}
+  Z_N = \int_{\cC_{X;N}} \de \mu_N \, \e^{-S}
+\end{equation}
+% 原文此处有一段注释掉的期望值公式（\IP{\cO}_{X;N} 的离散定义），未计入编号。
+然后设法理解 $N \to \infty$ 的「极限」。这个极限确实存在（在「良好」的情形，例如 $Y$ 紧致或 $Y = \R^n$）。我想，当 $Y = \R^n$ 时这一点早已为人所知，但对更一般的 $Y$ 显然是晚近得多的事，例如 $Y$ 紧致的情形可参看 \cite{MR1698956,Baer2007}。要说明这个极限是什么，我们需要岔开去讲讲热核。
+
+
+\subsection{热核}
+
+我们继续沿用黎曼流形 $Y$ 和一个函数 $V: Y \to \R$。于是有作用在 $C^\infty(Y)$ 上的算子
+\begin{equation}
+  H = - \half \Delta + V.
+\end{equation}
+由这些数据定义的「热方程」是关于二元函数 $f: \R \times Y \to \R$ 的方程。我们把这样的 $f$ 看作一族函数 $f_t: Y \to \R$；于是热方程为
+\begin{equation} \label{eq:heat-equation}
+  \partial_t f_t(x) + H f_t(x) = 0.
+\end{equation}
+
+\begin{prop}[热核] 设 $Y$ 紧致或 $Y = \R$。\footnote{我不知道热核的存在性已知适用于哪一类确切的流形。} 对任意 $t \in \R_+$，「热核」（经 $V$ 变形后）是 $Y \times Y$ 上的光滑函数 $k_t$，它在第一个变量上满足热方程，\footnote{我们的约定是 $\Delta$ 为通常的 Laplacian，即 $\R^n$ 上 $\Delta = \sum \partial_i^2$。这带来一个不方便的后果：$\Delta$ 在 $L^2(Y)$ 上是\tb{负}定的算子。因此我们常常会考虑 $- \Delta$。}
+\begin{equation}
+  \partial_t k_t(x,y) + H_x k_t(x,y) = 0
+\end{equation}
+并且使得当 $t \to 0^+$ 时，这个解在点 $y$ 处「集中」，
+\begin{equation}
+  \lim_{t \to 0^+} k_t(x,y) = \delta(x,y).
+\end{equation}
+这些性质刻画了 $k_t$。
+\end{prop}
+\begin{exercise}
+证明：在 $Y = \R^n$ 上，当 $V = 0$ 时，热核为\footnote{通常的热核公式与此相差一个替换 $t \to 2t$，因为它们在 $H$ 的定义里省掉了因子 $\half$。在把下文在黎曼流形上写出的公式与文献（例如 \cite{Roe1988a}）中的公式作比较时，也需要作同样的替换。}
+\begin{equation}\label{eq:heat-kernel}
+  k_t(x,y) = \left( \frac{1}{2 \pi t} \right)^{\frac{n}{2}} \exp \left( - \frac{1}{2t} \norm{x-y}^2 \right).
+\end{equation}
+\end{exercise}
+
+热核确实是一个核，意思如下。给定光滑函数 $f: Y \to \R$，通过解热方程 \eqref{eq:heat-equation}，可以把它延拓为一族光滑函数 $f_t: Y \to \R$（$t \in \R_{\ge 0}$）。特别地，这定义了一个映射 $U_t: C^\infty(Y) \to C^\infty(Y)$，$f \mapsto f_t$，我们不妨称之为「让热方程演化时间 $t$」。
+
+一个方便的记号是写
+\begin{equation}
+ U_t = \e^{-t H}.
+\end{equation}
+这个记号之所以合理，是因为 $U_t$ 满足微分方程
+\begin{equation} \label{eq:Ut-ode}
+  \frac{\de}{\de t} U_t = -H U_t
+\end{equation}
+它其实只是热方程 \eqref{eq:heat-equation} 的另一种说法，并且 $U_0 = 1$。
+
+\begin{exercise}
+证明 \eqref{eq:Ut-ode}。
+\end{exercise}
+
+\begin{prop} $k_t(x,y)$ 是 $U_t$ 的积分核，即
+\begin{equation}
+  (U_t f)(x) = \int_M \de \vol_y \, k_t(x,y) f(y).
+\end{equation}
+\end{prop}
+
+$U_t$ 是极好的算子，具有「磨光」性质：对任意 $t > 0$，它把分布映为 $C^\infty$ 函数。特别地，它给出 $L^2(Y)$ 上的线性算子。这\tb{不}是酉算子。\footnote{也可以转而考虑解析延拓 $t \to \I t$，那将是 Schr\"odinger 方程的时间演化；在那种情形下它确实是酉的。}

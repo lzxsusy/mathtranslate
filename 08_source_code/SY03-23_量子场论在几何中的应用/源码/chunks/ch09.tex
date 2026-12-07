@@ -1,0 +1,192 @@
+% ============================================================
+% 原文 qft-geometry.tex 行 2577–2876；原文 PDF 第 38–41 页
+% 编号公式 27 条（26 个 equation + 1 个 multline）；定理环境 9 个
+% （命题 5、练习 4）；作者批注 3 条；插图 2 幅
+% 说明：原文另有 3 个 equation（行 2703、2831、2835）与 1 个 prop
+% （行 2698）被注释掉，均未计入、未译入正文，仅在原位置留注释。
+% ============================================================
+
+\subsection{路径积分与热核}
+
+现在我们可以陈述关于 $1$ 维 sigma 模型的主要事实了：它的路径积分其实存在，而且结果正是热核！
+
+\begin{prop}[$1$ 维 sigma 模型的格点逼近收敛到热核] \label{prop:sigma-heat}
+设 $X = [0,T]_{y_0}^{y_1}$。则离散化的路径积分收敛，于是可以定义
+\begin{equation}
+Z_{[0,T]_{y_0}^{y_1}} = \lim_{N \to \infty} Z_N.
+\end{equation}
+并且
+\begin{equation}
+Z_{[0,T]_{y_0}^{y_1}} = k_T(y_0,y_1).
+\end{equation}
+\end{prop}
+
+在随机过程学界，这句话会被改述为：当 $V = 0$ 时，$\lim_{N \to \infty} \de \mu_N \e^{-S}$ 就是\tb{（条件）Wiener 测度}。事实上，Wiener 测度的刻画性质正是它与热核的关系。注意：虽然 $\de \mu_N \e^{-S}$ 有良好定义的极限，测度 $\de \mu_N$ 本身却没有。
+
+若取 $X = S^1(T)$，我们可以对路径积分作类似的离散化：唯一的区别是我们要求 $y_0$ 与 $y_N$ 相等，然后对它们的公共值积分。于是配分函数为
+\begin{equation}
+Z_{S^1(T)} = \int_Y \dvol_Y k_t(y,y).
+\end{equation}
+这个积分还有另一种解释：它是作用在 $L^2(Y)$ 上的积分算子 $U_T$ 的迹。正式地陈述如下：
+
+\begin{prop}[$S^1$ 上 $1$ 维 sigma 模型的格点逼近收敛到热流的迹]
+若 $X = S^1(T)$，则离散化的路径积分收敛，
+\begin{equation}
+  Z_{S^1(T)} = \lim_{N \to \infty} Z_N,
+\end{equation}
+并且
+\begin{equation}
+  Z_{S^1(T)} = \Tr_{L^2(Y)} \e^{-T H}.
+\end{equation}
+\end{prop}
+
+
+\subsection{一个离散化计算}
+
+下面这个粗略的计算为 \autoref{prop:sigma-heat} 提供一些动机。（沿着这条思路的真正证明可参看 \cite{Baer2007}。）我们考虑特殊情形 $V = 0$。首先，性质 $U_T = U_{\Delta t}^N$ 给出积分核之间的关系
+\begin{equation} \label{eq:kernel-chopup}
+  k_T(y_N, y_0) = \int_{Y^{N-1}} \prod_{n=1}^{N-1} \dvol_{y_n} \prod_{n=0}^{N-1} k_{\Delta t} (y_{n+1}, y_n).
+\end{equation}
+
+接下来，我们用到热核的短时渐近行为。当 $\Delta t \to 0$ 时，存在 \cite{Berline2004} 所描述的一类复杂展开。所幸我们只需要 $k_t(x,y)$ 在 $\Delta t \to 0$、$x \to y$ 时的领头行为，再加上 $\Delta t$ 的一阶修正，再加上 $d(x,y)$ 的一阶修正；所有更高阶的项在我们取大 $N$ 极限之后都不会对 \eqref{eq:kernel-chopup} 有贡献。
+
+$\Delta t \to 0$、$x \to y$ 时的领头行为不难猜测：它与 $\R^n$ 上的相同，即
+\begin{equation}
+  k_{\Delta t}(x,y) \sim \left( \frac{1}{2 \pi \Delta t} \right)^{\frac{\dim Y}{2}} \exp \left( - \frac{1}{2 \Delta t} d(x,y)^2 \right).
+\end{equation}
+$d(x,y)$ 的一阶修正可以从 \cite{Berline2004} 中提取：它具有如下形式
+{\small
+\begin{equation}
+  k_{\Delta t}(x,y) \sim \left( \frac{1}{2 \pi \Delta t} \right)^{\frac{\dim Y}{2}} \exp \left( - \frac{1}{2 \Delta t} d(x,y)^2 \right) \left( 1 + \frac{1}{12} \Ric_x(x-y,x-y) + \cdots \right).
+\end{equation}
+}
+要得到 $\Delta t$ 的一阶修正，我们可以限制到对角线，然后查 \cite{Roe1988a}，其中说当 $\Delta t \to 0$ 时有
+\begin{equation}
+  k_{\Delta t}(x,x) \sim \left( \frac{1}{2 \pi \Delta t} \right)^{\frac{\dim Y}{2}} \exp \left( - \frac{1}{2 \Delta t} d(x,x)^2 \right) \left( 1 + \frac{1}{12} R(x) \Delta t + \cdots \right)
+\end{equation}
+把它们代入 \eqref{eq:kernel-chopup} 得到
+\begin{multline}
+  k_T(y_N, y_0) \sim \int_{Y^{N-1}} \prod_{n=1}^{N-1} \dvol_{y_n} \prod_{n=0}^{N-1}\left( \frac{1}{2 \pi \Delta t} \right)^{\frac{\dim Y}{2}} \times \\
+  \exp \left( - \frac{1}{2 \Delta t} d(y_{n+1},y_n)^2 \right) \\
+  \qquad \left(1 + \frac{1}{12} R(y_n) \Delta t + \frac{1}{12} \Ric_{y_n}(y_{n+1}-y_n,y_{n+1}-y_n) + \cdots \right)
+\end{multline}
+最后一项处理起来有点棘手，但在积分号下它可以被替换为 $\frac{1}{12} R(y_n) \Delta t$。\fixme{解释如何做到}
+于是总共得到
+\begin{equation}
+ k_T(y_N, y_0)  \sim  \int_{Y^{N-1}} \de \mu_N \exp \left[ \sum_{n=0}^{N-1} \Delta t \left( - \half \left(\frac{d(y_{n+1},y_n)}{\Delta t}\right)^2 + \frac{1}{6} R(y_n) \right) + \cdots \right].
+\end{equation}
+最后，这个表达式与 $S$ 限制到折线路径上的结果一致，只差一些在 $\Delta t \to 0$ 极限下消失的项。这就完成了 $V = 0$ 时我们对 \autoref{prop:sigma-heat} 的形式「证明」。
+
+当 $V \neq 0$ 时，我们可以作类似的形式论证，为 \autoref{prop:sigma-heat} 提供动机。一个技术要点是：我们需要能把含 $\Delta$ 的部分与含 $V$ 的部分分开。这可以用下面这个结论做到，取 $A = -\half T \Delta$、$B = T V$：
+\begin{prop}[Trotter 乘积公式] \label{prop:trotter}
+对满足适当泛函分析假设的算子 $A$、$B$，有
+\begin{equation}
+  \e^{A+B} = \lim_{N \to \infty} \left(\e^{\frac{A}{N}} \e^{\frac{B}{N}}\right)^N.
+\end{equation}
+\end{prop}
+
+\begin{exercise} 利用 \autoref{prop:trotter}，把我们对 \autoref{prop:sigma-heat} 所作的形式论证推广到 $V \neq 0$ 的情形。
+\end{exercise}
+
+% 原文 2697–2706 行此处有一段被注释掉的命题（热核与哈密顿半群），未译入正文。
+
+
+\subsection{局部可观测量}
+
+对于插入了「局部可观测量」的路径积分，有类似的解释。所谓局部可观测量，指的是一个可观测量 $\cO: \cC_X \to \R$，它的值只依赖于 $\phi \in \cC_X$ 在某个固定 $t$ 处的某个有限阶 jet：「局部性」是沿着 $X$、在 $t$ 坐标中的局部性。最简单的例子是取某个函数 $F: Y \to \R$，然后定义
+\begin{equation}
+  \cO_F(t): \cC_X \to \R
+\end{equation}
+如下：
+\begin{equation}
+  (\cO_F(t)) (\phi) = F(\phi(t)).
+\end{equation}
+于是可以定义关联函数
+\begin{equation}
+  \IP{\cO_F(t)}_X \, \text{''=''} \, \int_{\cC_{X}} \de \phi \, F(\phi(t)) \, \e^{-S}
+\end{equation}
+其办法是用我们上面讨论过的同一种离散化（只不过应当取长度不规则的子区间，以便 $t$ 能落在其中两个子区间的交界处）。结果是 \fixme{出处？}
+\begin{prop} \label{prop:1d-discretization-with-insertion}
+  $\IP{\cO_F(t)}_{[0,T]^{y_1}_{y_0}}$ 是 $L^2(Y)$ 上算子
+  \begin{equation}
+    \e^{-H(T-t)} \hat F \e^{-Ht}
+  \end{equation}
+  的积分核，其中 $\hat F$ 表示乘以 $F$ 的算子。
+\end{prop}
+可以把它设想成一条操作指令：「先传播时间 $t$，再做 $F$，然后再传播时间 $T-t$。」
+\insfig{qft-geometry-18}{1.0}
+
+\begin{exercise} 仿照 \autoref{prop:1d-discretization-with-insertion}，导出 $\IP{\cO_{F_1}(t_1) \cO_{F_2}(t_2) \cdots \cO_{F_k}(t_k)}$ 的类似公式。
+\end{exercise}
+
+\begin{exercise}
+仿照我们上面为 \autoref{prop:sigma-heat} 所作的，给出 \autoref{prop:1d-discretization-with-insertion} 的启发式证明。
+\end{exercise}
+
+\autoref{prop:1d-discretization-with-insertion} 说的是：路径积分把与函数 $F: Y \to \R$ 相伴的可观测量 $\cO_F$ 变成 $L^2(Y)$ 上的一个算子 $\hat F$——尽管是个相当显然的算子。这个过程有时称为函数 $F$ 的\tb{路径积分量子化}。
+
+我们也可以考虑依赖于 $\phi$ 的 $1$-jet（而非 $0$-jet）的可观测量。这相当于考虑一个函数 $F: TY \to \R$，定义
+\begin{equation}
+  (\cO_F(t)) (\phi) = F(\phi'(t)),
+\end{equation}
+并再次用离散化来构造 $\IP{\cO_F(t)}$。这时，辨认出 $L^2(Y)$ 上相应的算子就成了一个有趣的问题。
+
+至少在 $Y = \R$ 时我们可以回答这个问题：\fixme{不过严格说来，$Y = \R$ 在我们先前的讨论中是不允许的}
+\begin{prop} \label{prop:quantization-p}
+当 $Y = \R$ 时，用标准度量把 $TY = T\R$ 与以 $(x,p)$ 为坐标的 $T^* Y = T^* \R$ 等同起来。则函数 $F = p$ 诱导出（在上述意义下）$L^2(\R)$ 上的算子
+\begin{equation}
+   \hat p = -\partial_x
+\end{equation}
+\end{prop}
+
+\begin{exercise} 给出 \autoref{prop:quantization-p} 的启发式证明。
+\end{exercise}
+
+
+\subsection{非对易性与离散化}
+
+于是，路径积分量子化把 $T^* \R$ 上的函数 $p$、$q$ 变成 $L^2(\R)$ 上的算子 $\hat{p}$、$\hat{q}$。当然，$\hat{p}$ 与 $\hat{q}$ 彼此不对易，这一点乍看可能令人困惑：非对易性究竟从何而来？考虑下面这些带标记的区间：
+\insfig{qft-geometry-19}{0.95}
+朴素地，我们会有（其中 $\leftrightarrow$ 表示「是……的热核」，且 $T = t_1 + t_2 + t_3$）
+\begin{equation}
+  \e^{-t_3 H} \hat{p} \e^{-t_2 H} \hat{x} \e^{-t_1 H} \leftrightarrow \int_{\cC_{[0,T]_{y_0}^{y_1}}} \de \phi \, \phi'(t_1 + t_2) \phi(t_1) \e^{-S(\phi)},
+\end{equation}
+\begin{equation}
+  \e^{-t_3 H} \hat{x} \e^{-t_2 H} \hat{p} \e^{-t_1 H} \leftrightarrow \int_{\cC_{[0,T]_{y_0}^{y_1}}} \de \phi \, \phi(t_1 + t_2) \phi'(t_1) \e^{-S(\phi)}.
+\end{equation}
+在 $t_2 \to 0$ 的极限下，这两个路径积分在形式上都趋于同一个对象，
+\begin{equation}
+\int_{\cC_{[0,T]_{y_0}^{y_1}}} \de \phi \, \phi(t_1) \phi'(t_1) \e^{-S(\phi)}
+\end{equation}
+但我们想要说：实际上这两个极限并不完全相同——一个是 $\e^{-t_3 H} \hat{p} \hat{x} \e^{-t_1 H}$，另一个是 $\e^{-t_3 H} \hat{x} \hat{p} \e^{-t_1 H}$。这怎么可能呢？
+
+要理解这个问题，让我们更仔细地想一想当初是如何用离散化来定义路径积分的。离散化区间 $[0,T]$ 时，我们会把其中一个离散点放在 $t_1$，以便对算子 $\phi(t_1)$ 有一个干净的定义。
+% 原文 2828–2841 行此处有一段被注释掉的讨论（$\dot\phi(t_1)$ 的两种可能离散化），未译入正文。
+但 $\phi'(t_1)$ 该怎么办？令
+\begin{equation}
+  y_1 = \phi(t_1 - \Delta t), \qquad y_2 = \phi(t_1), \qquad y_3 = \phi(t_1 + \Delta t).
+\end{equation}
+我们要考虑的两个极限会给出两种定义
+\begin{equation}
+  \phi'(t_1) = (x_2 - x_1) / \Delta t, \qquad \phi'(t_1) = (x_3 - x_2) / \Delta t.
+\end{equation}
+在这两个带有上述两种插入的离散化路径积分中，依赖于 $x_2$ 的部分分别是
+\begin{equation}
+  \frac{1}{\Delta t} \int \de x_2 \, (x_2 - x_1) x_2 \, \e^{-F(x)}, \qquad
+  \frac{1}{\Delta t} \int \de x_2 \, (x_3 - x_2) x_2 \, \e^{-F(x)}
+\end{equation}
+其中
+\begin{equation}
+  F(x) = [(x_1 - x_2)^2 + (x_3 - x_2)^2] / (2 \Delta t).
+\end{equation}
+这两个积分并不完全相同：事实上，由于 $\int \de x_2 \, \partial_{x_2} (x_2 \e^{-F(x)}) = 0$，我们得到它们之差为
+\begin{equation} \label{eq:commutator-residue}
+  \frac{1}{\Delta t} \int \de x_2 \, x_2 ((x_2 - x_1) - (x_3 - x_2))  \, \e^{-F(x)}
+=  -\int \de x_2 \, \e^{-F(x)}.
+\end{equation}
+注意，这个差在 $\Delta t \to 0$ 的极限下依然存在！
+现在，\eqref{eq:commutator-residue} 说明：差 $\hat x \hat p - \hat p \hat x$ 在路径积分中的行为与算子 $-1$ 相同。因此它就是我们从对易关系
+\begin{equation}
+  [\hat p, \hat x] = -1.
+\end{equation}
+所预期的结果。

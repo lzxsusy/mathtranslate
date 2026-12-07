@@ -1,0 +1,266 @@
+% ============================================================
+% 原文 qft-geometry.tex 行 1885–2354；原文 PDF 第 28–34 页
+% 编号公式 39 个式号（35 条 equation + 1 条 align 的 4 行；
+%   另有 4 条 equation 在源码注释块中，PDF 不出现，未收）
+% 定理环境 7 个（定理 3、命题 2、定义 1、例 1）、练习 10 个
+% 作者批注 5 条、插图 1 幅
+% ============================================================
+
+\subsection{定域化}
+
+我们继续讨论上一节那个 $0$ 维超对称理论。我们希望利用形变不变性来计算 $Z$。
+
+我们遵循的策略大致是作形变 $h(x) \to \lambda h(x)$，然后取 $\lambda \to \infty$。在这个极限下，作用量中的玻色项 $h(x)^2$ 在远离 $h(x)$ 零点的地方变得极大；于是可以预期，$Z$ 的贡献会集中到这些零点附近，并且可以在那里局部地算出。
+
+让我们回顾一下，一维纯玻色积分中类似的现象是如何展开的：考虑一族作用量 $S_\lambda(x) = \lambda S(x)$，其所有临界点都非退化。那么 $\lambda \to \infty$ 的渐近行为由「最速下降法」（method of steepest descent）支配。关于这一方法的非常清楚的讲解见 \cite{Bender1999}。
+
+\begin{prop}[一维最速下降] \label{prop:saddle-expansion-1d-bosonic}
+当 $\lambda \to \infty$ 时
+\begin{equation}
+  \int_{-\infty}^\infty \de x \, \e^{-\lambda S(x)} \sim \sum_{x_c: S'(x_c) = 0}
+  \sqrt\frac{2 \pi}{\lambda S''(x_c)} \e^{-\lambda S(x_c)}
+\end{equation}
+\end{prop}
+（当然，这个展开由使 $S(x_c)$ 取最小值的临界点支配：其余各项被指数地压低，可以丢掉。）证明的办法是把原来的积分换成
+\begin{equation}
+  \sum_{x_c: S'(x_c) = 0} \int_{-\infty}^\infty \de x \, \e^{-\lambda (S(x_c) + \half S''(x_c) (x-x_c)^2)},
+\end{equation}
+这一替换（也许出人意料地）只带来指数小的误差。
+
+在我们的超对称理论中作同类的替换，就得到
+\begin{equation}
+  Z(\lambda) \sim \sum_{x_c: h(x_c) = 0} \int \de x \de \vec\psi \, \e^{- \half \lambda h'(x_c)^2 (x-x_c)^2 - \lambda h'(x_c) \psi^1 \psi^2}
+\end{equation}
+现在对费米子与玻色子作高斯积分，给出
+\begin{equation}
+  Z(\lambda) \sim \sqrt{2 \pi} \sum_{x_c: h(x_c) = 0} \frac{h'(x_c)}{\abs{h'(x_c)}} = \sqrt{2 \pi} \sum_{x_c: h(x_c) = 0} \sgn(h'(x_c))
+\end{equation}
+注意费米子与玻色子之间的抵消：费米子的贡献在分子，玻色子的贡献在分母。既然我们已经知道 $Z(\lambda)$ 与 $\lambda$ 无关，这就证明了：
+\begin{prop} \label{prop:toy-localization}
+在作用量为 \eqref{eq:r21-susy-action} 的超对称理论中，配分函数可以精确地算出：
+\begin{equation}
+  \frac{Z(\lambda)}{\sqrt{2\pi}} = \sum_{x_c: h(x_c) = 0} \sgn(h'(x_c)) = \half (\eps_+ - \eps_-).
+\end{equation}
+\end{prop}
+\insfig{qft-geometry-15}{0.8}
+这只是一个玩具例子，我们本可以更直接地得到这个答案：
+\begin{exercise}
+先积掉费米子的方向，再作形式变量替换 $y = h(x)$，以此直接证明 \autoref{prop:toy-localization}。
+\end{exercise}
+
+\fixme{在微扰论中研究这种抵消？}
+
+相反，这个理论中像 $\IP{f(x)}$ 这样的期望值无法用定域化精确算出：原因是函数 $f(x)$ 并非 $Q$-不变。
+
+
+\subsection{零维 sigma 模型中的定域化} \label{sec:0d-sigma-model-localization}
+
+现在我们考虑一个不那么平凡、也更有几何意味的超对称定域化的例子。设 $(M, \omega)$ 是紧辛流形，$\dim M = 2n$，带有一个由哈密顿向量场
+\begin{equation}
+  Y = \omega^{-1}(\de H).
+\end{equation}
+生成的 $U(1)$ 作用。再设 $Y$ 的所有不动点都是孤立的。固定某个 $\alpha \in \R$。我们关心的是积分
+\begin{equation} \label{eq:dh-integral}
+  \int_M \frac{\omega^n}{n!} \e^{\I \alpha H}. 
+\end{equation}
+\begin{example}
+最基本的例子是 $M = S^2$ 的情形，$\omega$ 取标准体积形式 $\omega = \sin \theta \, \de \theta \wedge \de \varphi$，而 $U(1)$ 作用为旋转 $\varphi$。这个作用由函数
+\begin{equation}
+  H = z = \cos \theta
+\end{equation}
+生成，于是
+\begin{align}
+  \int_M \frac{\omega^n}{n!} \e^{\I \alpha H} &= 2 \pi \int_0^\pi \e^{\I \alpha \cos \theta} \sin \theta \, \de \theta \\
+  &= -2 \pi \int_{1}^{-1} \e^{\I \alpha z} \de z \\
+  &= \frac{2\pi}{\I \alpha} (\e^{\I \alpha} - \e^{-\I \alpha}) \\
+  &= 4 \pi \frac{\sin \alpha}{\alpha}.
+\end{align}
+\end{example}
+这个答案显示出另一种定域化现象：它是来自 $U(1)$ 作用的两个不动点 $x_c$ 的贡献之和，即
+\begin{equation} \label{eq:S2-critical-contrib}
+(\pm) \frac{2\pi}{\I \alpha} \e^{\I \alpha H(x_c)}
+\end{equation}
+
+我们希望把这种定域化解释为我们一直在讨论的超对称定域化的一个实例。为此，我们需要把迄今所做的工作作一推广：把场空间 $\cC$ 取成一个「超流形」
+\begin{equation}
+ \cC = \Pi T M 
+\end{equation}
+即 $M$ 的切丛的全空间，但纤维的奇偶性反转。我们为超向量空间所做的一切都有超流形版本，只需作适当拼接便可得到。对此我将含糊带过，仍请读者参阅 \cite{Deligne1999b,etingof,Witten2012,Zakharevich2017} 以获得更详细的处理。
+
+$\cC$ 有由 $M$ 上的坐标卡诱导出的局部坐标卡。在每一个这样的卡中，我们把 $\cC$ 与 $\R^{2n \vert 2n}$ 的一片等同起来，底坐标为 $x^i$（偶），纤维坐标为 $\psi^i$（奇）。后者生成一个外代数。把 $\psi^i$ 想成 $\de x^i$，这提示整体上应当有
+\begin{equation}
+  C^\infty(\cC) = \Omega^*(M)
+\end{equation}
+而事实确实如此。（更一般地，对任何 $\cC = \Pi E$，其中 $E \to M$ 是某个向量丛，我们会有 $C^\infty(\cC) = C^\infty(M, \wedge^* E^*)$。）
+
+现在我们取作用量为函数
+\begin{equation}
+  S = -\I \alpha (H + \omega) = -\I \alpha (H + \omega_{ij} \psi^i \psi^j).
+\end{equation}
+配分函数是
+\begin{equation}
+  Z = \int_\cC \de \vec{x} \de \vec{\psi} \, \e^{-S}.
+\end{equation}
+这里 $\de \vec{x} \de \vec{\psi}$ 表示 $\cC$ 上的典范测度；这个测度之所以存在，大致是因为 $\de x^i$ 与 $\de \psi^i$ 在坐标变换下以相反的方式变换；更精确地说，我们有正合列
+\begin{equation}
+  0 \to \Pi \pi^* TM \to T\cC \to TM \to 0
+\end{equation}
+由此可知 $\Ber T\cC = \Ber TM \otimes \Ber \Pi TM$，而它是典范平凡的。（这个测度的存在，是 $T^* M$ 具有典范体积形式这一事实的奇偶反转版本。）因此，只要 $M$ 本身可定向，我们就得到 $\cC$ 上的典范积分测度。
+
+由于我们的超流形 $\cC$ 是以奇向量丛的形式给出的，积分规则是我们此前所做工作的直接推广：即先逐纤维地对奇方向积分，从而归结为底流形上的积分，
+\begin{equation} \label{eq:dh-integrated-over-fibers}
+  Z = (\I \alpha)^n \int_M \frac{\omega^n}{n!} \e^{\I \alpha H}.
+\end{equation}
+
+\begin{exercise} 在局部坐标卡中计算，以验证 \eqref{eq:dh-integrated-over-fibers}。（最容易的办法也许是对 $\omega$ 使用局部 Darboux 坐标。）
+\end{exercise}
+
+现在我们要用定域化来计算 $Z$。首先注意到，作用量 $S$ 在奇向量场
+\begin{equation}
+  Q = \de + \iota_Y = \psi^i \partial_{x^i} + Y^j \partial_{\psi^j}
+\end{equation}
+之下不变，而后者满足（Cartan 公式）
+\begin{equation}
+  \half [Q,Q] = \cL_Y = \psi^i \partial_{x^i} Y^j \partial_{\psi^j} + Y^i \partial_{x^i}.
+\end{equation}
+和此前一样，我们希望通过扰动 $S \to S + Q \Psi$ 把理论定域化到 $\cC$ 的某个小子集上。为此，固定 $M$ 上一个 $\U(1)$-不变的度量 $g$，然后取奇函数
+\begin{equation}
+  \Psi = g(\psi, Y) = g_{ij} \psi^i Y^j = \psi^i Y_i
+\end{equation}
+其中在最后一步我们定义了 $Y_i = g_{ij} Y^j$。于是
+\begin{equation}
+  Q \Psi = g(Y,Y) + \de(gY) = Y^i Y_i - \psi^i \psi^k \partial_{x^k} Y_i
+\end{equation}
+并且
+\begin{equation} \label{eq:Qpsi-closed}
+  Q^2 \Psi = 0
+\end{equation}
+（这里用到了 $g$ 的 $\U(1)$-不变性）。
+\begin{exercise} 利用 $Q$ 与 $\Psi$ 的坐标表达式直接计算，验证 \eqref{eq:Qpsi-closed}。
+\end{exercise}
+
+现在我们作形变 $S \to S + \lambda Q \Psi$。由 \eqref{eq:Qpsi-closed}，对 $\lambda$ 的一切取值，形变后的作用量仍是 $Q$-不变的。于是由 \autoref{prop:Z-deformation-invariance}，$Z$ 与形变参数 $\lambda$ 无关。取 $\lambda$ 非常大，我们照例可以约化到 $g(Y,Y)$ 的零点集的邻域，即 $Y$ 的不动点集。于是最速下降法给出
+\begin{equation} \label{eq:dh-steepest-descent}
+  Z \sim \sum_{x_c \in M: Y(x_c) = 0} \e^{\I \alpha H(x_c)} \times (2\pi)^n \frac{(\de(gY)(x_c))^n/n!}{\sqrt{\det (g(Y,Y))''(x_c)}}
+\end{equation}
+这里分子 $(\de(gY)(x_c))^n/n!$ 与分母 $\sqrt{\det (g(Y,Y))''(x_c)}$ 都取值在 $\wedge^\rmtop T^*_{x_c} M$ 中。
+\fixme{若在此处仔细处理定向丛的扭曲会更漂亮；我们始终使用标准定向，以免为此费心}
+剩下的就是计算二者之比。
+
+一个方便的做法是考虑局部模型：$M = \R^2$，取标准度量与辛形式
+\begin{equation}
+g = \de r^2 + r^2 \de \theta^2, \quad \omega = r \, \de r \wedge \de \theta, 
+\end{equation}
+$U(1)$ 以电荷 $k$ 的表示作用，由
+\begin{equation}
+  Y = k \partial_\theta, \qquad H = \half k r^2.
+\end{equation}
+生成。于是我们算出
+\begin{equation}
+  \de (gY) = 2 k r \, \de r \wedge \de \theta, \quad \sqrt{\det g(Y,Y)''(0)} = 2 k^2 r \, \de r \wedge \de \theta
+\end{equation}
+从而二者之比为
+\begin{equation}
+  \frac{(\de(gY)(x_c))}{\sqrt{\det (g(Y,Y))''(x_c)}} = \frac{1}{k}.
+\end{equation}
+
+对一个孤立不动点，我们可以把 $T_{x_c} M$ 作为 $\U(1)$ 表示分解为 $n$ 个二维块的直和，$\U(1)$ 权为 $k_1, \dots, k_n$，并把每个块化成上面的标准形式。于是 \eqref{eq:dh-steepest-descent} 变为
+\begin{equation}
+  Z = (2\pi)^n  \sum_{x_c \in M: Y(x_c) = 0} \frac{\e^{\I \alpha H(x_c)}}{\prod_{i=1}^n k_i(x_c)}.
+\end{equation}
+
+把它与 \eqref{eq:dh-integrated-over-fibers} 比较，就证明了：
+
+\begin{thm}[Duistermaat-Heckman 定域化公式 \cite{MR674406}] \label{thm:duistermaat-heckman}
+\begin{equation} \label{eq:dh-formula}
+\int_M \frac{\omega^n}{n!} \e^{\I \alpha H} = \left( \frac{2\pi}{\I \alpha} \right)^{n} \sum_{x_c} \frac{\e^{\I \alpha H(x_c)}}{\prod_{i=1}^n k_i(x_c)}
+\end{equation}
+其中 $k_i(x_c) \in \Z$ 是 $U(1)$ 作用在 $x_c$ 处法丛上的权。
+\end{thm}
+
+在上面考虑过的 $S^2$ 情形，两个不动点处的权分别是 $k = +1$ 与 $k = -1$；符号取决于 $U(1)$ 作用诱导的局部定向与 $\omega$ 诱导的定向一致还是相反。
+
+对因子 $\prod_{i=1}^n k_i(x_c)$ 有一种更讲究的解释：
+\begin{exercise} 设 $V$ 是一个带 $\SO(2n)$-结构的向量空间。定义典范的 $1$ 维向量空间 $\Pf V$（「Pfaffian 线」），使之具有性质 $(\Pf V)^2 = \det V$。若 $\U(1)$ 在 $V$ 上的作用保持 $\SO(2n)$-结构，证明它在 $\Pf V$ 上诱导的作用是乘以 $\prod_{i=1}^n k_i$，其中 $k_i$ 是该 $\U(1)$ 作用的权。
+\end{exercise}
+
+\autoref{thm:duistermaat-heckman} 在 $M = S^2$ 之外的下一个最简单的例子是：
+
+\begin{exercise} \label{ex:dh-cp2} 对 $M = \C\PP^2$ 的情形写出 \autoref{thm:duistermaat-heckman} 的具体结论，其中 $\omega$ 是 Fubini-Study \kahler 形式，$U(1)$ 作用在齐次坐标下由 $(z_1, z_2, z_3) \to (\e^{\I b_1 \theta} z_1, \e^{\I b_2 \theta} z_2, \e^{\I b_3 \theta} z_3)$ 给出，$b_1, b_2, b_3 \in \Z$，且所有 $b_i$ 互不相同。
+\end{exercise}
+
+顺便说一句，对定域化公式 \autoref{thm:duistermaat-heckman} 还有一种理解方式。来自不动点的贡献，恰好等于把「原始」的被积函数 $\omega^n \e^{\I \alpha H}$ 在 $H$ 的临界点 $x_c$ 附近作二次近似所得到的东西。这种近似一般给出积分在 $\alpha \to \infty$ 时的首项渐近（这称为「稳相法」，与我们一直使用的最速下降法类似）。因此，\autoref{thm:duistermaat-heckman} 可以改述为：对这个特定的积分，「稳相近似是精确的」。
+
+由于这里有几处微妙之点，让我们稍微详细地说明稳相法中局部贡献是如何算出的。（另见非常好的参考 \cite{MR85e:58041}。）稳相法与最速下降展开的一个关键差别在于：稳相法的指数里带 $\I$，因而没有指数压低。处理办法是把对每个实变量的积分围道向复空间旋转一个角 $\pm \pi/4$，使被积函数重新获得指数压低。这会产生一个因子
+\begin{equation}
+  \e^{-\frac{\pi \I}{4} (n_+ - n_-)}
+\end{equation}
+其中 $(n_+,n_-)$ 是双线性形式 $H''(x_c)$ 的符号差。然后作二次近似并计算高斯积分，就得到局部贡献
+\begin{equation}
+  \e^{-\frac{\pi \I}{4} (n_+ - n_-)} \left( \frac{2 \pi}{\alpha} \right)^n
+  \frac{\omega^n/n!}{\sqrt{\abs{\det H''(x_c)}}} \e^{\I \alpha H(x_c)}.
+\end{equation}
+再看一眼局部模型便可看出，这等于
+\begin{equation}
+  \e^{-\frac{\pi \I}{4} (n_+ - n_-)} \left( \frac{2 \pi}{\alpha} \right)^n
+  \frac{\e^{\I \alpha H(x_c)}}{\prod_{i=1}^n \abs{k_i(x_c)}}.
+\end{equation}
+而由于 $\half n_-$ 正是取负值的 $k_i(x_c)$ 的个数，这与我们在 \autoref{thm:duistermaat-heckman} 中所得的贡献相符。
+
+对 $\int \omega^n \e^{\I \alpha H}$ 的稳相近似的精确性，我其实并不明白其意义何在。如上所见，尽管有明显相似之处，这与 \autoref{thm:duistermaat-heckman} 的超对称定域化证明中所用的方法\textbf{并不}相同。
+
+\subsection{若干推广}
+
+我们给出的 \autoref{thm:duistermaat-heckman} 的证明自然地可以推广：我们本可以把作用量 $S$ 换成任意 $Q$-不变的 $S \in C^\infty(\cC)$。在等同 $C^\infty(\cC) \simeq \Omega^*(M)$ 之下，这样的 $S$ 在 $M$ 的 $U(1)$-等变上同调的 Cartan 模型中称为「等变闭形式」，而 $Q$ 则成为「等变微分」$\de + \cL_Y$。于是 \autoref{thm:duistermaat-heckman} 推广为
+
+\begin{thm}[孤立不动点的 Atiyah-Bott-Berline-Vergne 定域化 \cite{MR85e:58041,MR705039}] \label{thm:abbv-isolated}
+设 $M$ 是带 $\U(1)$ 作用的紧流形，其不动点都是孤立的。再设 $\beta \in \Omega^*(M)$ 是等变闭形式。则
+\begin{equation}
+\int_M \e^{\beta} = \left( -2\pi \I \right)^{n} \sum_{x_c} \frac{\e^{\beta^\rmbot(x_c)}}{\prod_{i=1}^n k_i(x_c)}
+\end{equation}
+其中 $\beta^\rmbot$ 表示 $\beta$ 的底（$0$-形式）分量。
+\end{thm}
+
+\begin{exercise} 把 \autoref{thm:duistermaat-heckman} 的证明推广为 \autoref{thm:abbv-isolated} 的证明。
+\end{exercise}
+
+最后我们还可以考虑进一步的推广：设想在不动点不孤立的情形重复上述证明。这时，最速下降法给出的渐近展开的首项是 $F \subset M$ 上的积分。因此超对称定域化必须把 $\int_M \e^\beta$ 化成 $F$ 上的积分。如下所述，被积函数由 $F$ 附近的局部结构决定。
+
+$F$ 的余维总是偶数，记作 $2n$，因为 $F$ 上带有非平凡的 $\U(1)$ 作用。于是法丛 $NF$ 带有由 $M$ 上所选度量 $g$ 诱导的 $\SO(2n)$-结构与联络，以及由 $M$ 上的 $\U(1)$ 作用诱导的相容 $\U(1)$ 作用。\fixme{需要操心定向问题}
+
+\begin{defn}[等变欧拉形式] 设 $X$ 是流形，$E$ 是其上带 $\U(1)$-等变的 $\SO(2n)$-丛，并带有 $\U(1)$-等变联络。$E$ 的「等变欧拉形式」是 \fixme{核对符号}
+\begin{equation}
+  \Euler(E) = \Pf\left(\frac{1}{2\pi} \left(Y + F\right) \right) \in \Omega^*(X)
+\end{equation}
+其中 $Y \in \Omega^0(\fso(E))$ 是 $\U(1)$ 作用的生成元，$F \in \Omega^2(\fso(E))$ 是 $E$ 上等变联络的曲率。
+\end{defn}
+于是 $\Euler(E)$ 是集中在偶数次的形式。例如在 $n=1$ 的情形，利用 $\fso(2)$ 的标准平凡化，我们简单地有
+\begin{equation}
+  \Euler(E) = \frac{1}{2\pi} (\I k + F),
+\end{equation}
+即一个 $0$-形式与一个 $2$-形式之和。更一般地，$\Euler(E)$ 的底分量是 $\prod_{i=1}^n \frac{\I k_i}{2\pi}$，其中 $k_i$ 是 $\U(1)$ 作用的权。特别地，若不存在 $k_i = 0$，则 $\Euler(E)$ 的底分量处处不为零。这意味着 $\Euler(E)$ 在 $\Omega^*(X)$ 中可逆，即存在形式
+\begin{equation}
+  \frac{1}{\Euler(E)} \in \Omega^*(X).
+\end{equation}
+
+\begin{exercise}
+在 $n=1$ 的情形具体写出形式 $\frac{1}{\Euler(E)}$。
+\end{exercise}
+
+我们在下一个定理的陈述中用到这一点：
+
+\begin{thm}[一般的 Atiyah-Bott-Berline-Vergne 定域化 \cite{MR85e:58041,MR705039}] \label{thm:abbv}
+设 $M$ 是带 $\U(1)$ 作用的紧流形，不动点集为 $F$。再设 $\beta \in \Omega^*(M)$ 是等变闭形式。选取 $M$ 上 $\U(1)$-不变的度量 $g$。则
+\begin{equation}
+\int_M \e^{\beta} = \int_F \frac{\e^{\beta}}{\Euler(NF)}.
+\end{equation}
+\end{thm}
+
+\begin{exercise} 证明当 $\U(1)$ 作用的不动点孤立时，\autoref{thm:abbv} 化为 \autoref{thm:abbv-isolated}。
+\end{exercise}
+
+\begin{exercise} 用 \autoref{thm:abbv} 把 \autoref{ex:dh-cp2} 推广到 $b_i$ 不必互不相同的情形。
+\end{exercise}
+
+\begin{exercise} 把 \autoref{thm:abbv-isolated} 的证明推广为 \autoref{thm:abbv} 的证明。\fixme{难？至少在最速下降展开上需要更细致一些}
+\end{exercise}
