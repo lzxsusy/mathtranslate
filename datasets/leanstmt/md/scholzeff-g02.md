@@ -17,7 +17,7 @@ theorem lrs_bijection (E : Type u) (hE : localField E) (n : ℕ) :
     Nonempty (SupercuspidalRep E ≃ RepresentationCategory (WeilGroup E) (Fin n))
 ```
 
-文件 `lean/ShuyiFormal/ScholzeFF/Gaps.lean`，声明名 `ScholzeFF.Gaps.lrs_bijection`；imports：`Mathlib.AlgebraicGeometry.Scheme`、`Mathlib.CategoryTheory.Monoidal.Braided.Basic`、`Mathlib.RingTheory.PicardGroup`
+文件 `lean/ShuyiFormal/ScholzeFF/Gaps.lean`，声明名 `ScholzeFF.Gaps.lrs_bijection`；imports：`Mathlib.AlgebraicGeometry.Scheme`、`Mathlib.CategoryTheory.Monoidal.Braided.Basic`、`Mathlib.RingTheory.PicardGroup`、`Mathlib.NumberTheory.LocalField.Basic`
 
 ## 依赖
 
@@ -25,18 +25,18 @@ theorem lrs_bijection (E : Type u) (hE : localField E) (n : ℕ) :
 
 ## 假设
 
-- E 是非阿基米德局部域（占位谓词）
+- E 是非阿基米德局部域（mathlib 真谓词 `localField`：E 上存在域结构、赋值关系与拓扑，使 `IsNonarchimedeanLocalField` 成立）
 - n ≥ 1
 
 ## 盲验回译
 
-> 对任意类型 E 与自然数 n，在占位假设 localField E 下，存在一个等价 SupercuspidalRep E ≃ RepresentationCategory (WeilGroup E) (Fin n)；两侧都是占位类型，命题只断言二者等价。
+> 对任意类型 E 与自然数 n，在假设 `localField E` 下（即 E 上存在赋值域结构使其成为非阿基米德局部域），存在一个等价 `SupercuspidalRep E ≃ RepresentationCategory (WeilGroup E) (Fin n)`；两侧都是 opaque 缺口类型，命题只断言二者等价。
 
 方法：blind-backtranslation；验卡人：subagent r01（盲回译：只读 Lean 语句与占位定义，未读中文陈述与原文）。
 
 ## 备注与缺口
 
-缺口：超尖表示需要模空间/诱导理论；此卡只保留双射的形（两条消息都是占位类型）。原文印刷页 3。
+缺口：超尖表示需要模空间/诱导理论；此卡只保留双射的形（两侧均为 opaque 缺口类型）。原文印刷页 3。2026-12-07：`localField` 换真谓词、`WeilGroup`/`SupercuspidalRep`/`RepresentationCategory` 改 `opaque`（台账 scholzeff-g02），措辞同步，非重新盲回译。
 
 - 缺口：mathlib 没有 $p$ 进局部域上的超尖表示概念，也没有 Weil 群的表示范畴（只有一般群的表示与有限群的对偶理论）。（blocked_by: mathlib 缺局部域表示论基础设施）
 
