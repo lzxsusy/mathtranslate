@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "数译积木 v0",
+  "description": "证明沙盒里的一块积木：一条带三锚的受控陈述。母版取自 SY02-27《无穷范畴讲义》资料卡/02-命题.tsv 的 13 列。",
+  "type": "object",
+  "required": ["brick_id", "kind", "work", "loc", "statement_zh", "anchors", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "brick_id": {
+      "type": "string",
+      "description": "全局唯一。既有表沿用原 id（如 SY02-27.stmt.1.2.2）；新抽的用 <作品>:<类型><编号>（如 DAG01:thm2.5.4）。"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["definition", "theorem", "lemma", "proposition", "corollary", "construction", "example", "conjecture", "notation", "remark", "exercise", "slogan", "paragraph"],
+      "description": "中文类型映射：定义/定理/引理/命题/推论/构造/例/猜想/记号/按语/练习/口号；普通编号段落记 paragraph，不进盒。"
+    },
+    "work": {
+      "type": "object",
+      "required": ["pkg", "title"],
+      "properties": {
+        "pkg": {"type": "string", "description": "工程号，如 SY02-27 / DAG01 / SY02-33"},
+        "title": {"type": "string"},
+        "path": {"type": "string", "description": "工程目录（相对仓库根）"},
+        "edition": {"type": "string"}
+      }
+    },
+    "loc": {
+      "type": "object",
+      "description": "它在书里的位置。number 为原书编号（如 2.5.4），不是排序号。",
+      "properties": {
+        "block": {"type": "string", "description": "块/讲次，如 lec01 或 ch01"},
+        "number": {"type": "string"},
+        "label": {"type": "string", "description": "原 LaTeX label，如 L1-2.2"},
+        "tex_file": {"type": "string", "description": "译文源文件（DAG 抽取用）"},
+        "line": {"type": "integer"},
+        "source_page_range": {"type": "string", "description": "该文件对应的原书页范围，如 vol1 p.53-63"}
+      }
+    },
+    "statement_zh": {"type": "string", "description": "陈述正文（中文，TeX 原样）。定义记其定义内容，定理记结论。"},
+    "hypotheses_zh": {"type": "string", "description": "假设/前提；没有则空串。"},
+    "proof_skeleton_zh": {"type": "string", "description": "证明骨架；定义写「无证明（定义）」。"},
+    "role_zh": {"type": "string", "description": "在论证中的作用（来自命题表的同名列）。"},
+    "deps": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "依赖的 brick_id 或 concept id（如 SY02-27.concept.category）。"
+    },
+    "quote_original": {"type": "string", "description": "英文原文引文，供核对。"},
+    "anchors": {
+      "type": "object",
+      "description": "三锚：原书页 / 成品 PDF 页 / 译文锚点或块号。至少要有两个非空。",
+      "properties": {
+        "orig_page": {"type": "integer"},
+        "product_pdf_page": {"type": "integer"},
+        "translation_anchor": {"type": "string"}
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["raw", "draft", "reviewed", "published", "已核"],
+      "description": "raw=机抽未审；draft=有中文待校；reviewed=已审；published=已发布；已核=原表状态。"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "tool": {"type": "string"},
+        "date": {"type": "string"},
+        "source": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}
