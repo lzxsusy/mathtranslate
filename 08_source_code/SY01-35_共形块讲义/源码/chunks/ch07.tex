@@ -1,0 +1,122 @@
+\subsection{用 Virasoro 做坐标变换}
+
+现在我们换一个视角，重新看 $V^k(\fg)$ 上的 $\Autdisc$-作用。我们把情形稍稍特殊化一下：要求 $k \neq - h^\vee$。思路是：在 $\vertex$ 里找一份 $\Derdisc$ 的副本，然后利用``$\vertex$ 作用于自身''这一普遍事实。为此考虑 $\omega \in \vertex$，它定义为
+\begin{equation}
+  \omega = \frac{1}{2(k + h^\vee)} \sum_i J^{X^i}_{(-1)} J^{X_i}_{(-1)} \vac
+\end{equation}
+其中 $X^i$、$X_i$ 是 $\fg$ 关于 $\kappa$ 的对偶基，$h^\vee$ 是 $\fg$ 的对偶 Coxeter 数（见 \autoref{sec:lie-conventions}）。关于 $\omega$ 的关键事实是：
+\begin{prop}[菅原构造] $\omega$ 与自身、以及与 $J^X$ 的 $\lambda$-括号分别为
+\begin{equation} \label{eq:omega-lambda-bracket}
+\lb{\omega}{\lambda}{\omega} = \frac{c}{12} \lambda^3 \bid + (2 \lambda + \partial) \omega  , \qquad \lb{\omega}{\lambda}{J^X} = (\partial + \lambda) J^X \, .
+\end{equation}
+其中
+\begin{equation}
+  c = \frac{k \dim \fg}{k + h^\vee} \, .
+\end{equation}
+\end{prop}
+原则上可以直接硬算：小心摆弄 OPE 的奇异部分，弄清把 $\omega(z)$ 挪到 $\omega(w)$ 附近时得到什么奇点。但这样做有点扎手。更好的办法是引入``非交换 Wick 公式''\footnote{为这个公式找一个好出处颇费了我一番力气；\cite{kac1998vertex} 似乎给出了模式展开的版本；\cite{DeSoleKac2006FiniteVsAffineW} 给出的公式与我们这里写的一致。提醒：\cite{Arakawa2016IntroductionWAlgebras} 里的公式略有不同，但愿那里是笔误。}
+\begin{lem}[非交换 Wick 公式]
+\begin{equation} \label{eq:nc-wick}
+\lb{a}{\lambda}{\nop{bc}} = \nop{\lb{a}{\lambda}{b} c} + \nop{b \lb{a}{\lambda}{c}} + \int_0^\lambda \lb{\lb{a}{\lambda}{b}}{\mu}{c} \, \de \mu \, .
+\end{equation}
+\end{lem}
+这个引理能高效地记录复合对象凑到一起时出现的各种奇异项。要体会引理的证明，可以连续使用回路积分：$\nop{ab}$ 与 $\lb{a}{\lambda}{b}$ 这两个运算本来就都是用回路积分定义的。\eqref{eq:nc-wick} 的左边可以写成 \fixme{画一张标出回路的图}
+\begin{equation}
+  \oint_x \de z \, \e^{\lambda (z-x)} a(z) \left(  \oint_x \, \frac{\de w}{w-x} b(w) c(x) \right)
+\end{equation}
+把 $z$ 的回路变形，它就变成
+\begin{equation}
+  \oint_x \frac{\de w}{w-x} \left(  \oint_w \de z \, \e^{\lambda (z-x)} a(z) b(w) \right) c(x) + \oint_x \frac{\de w}{w-x} \left(  \oint_x \de z \, \e^{\lambda (z-x)} a(z) b(w) \right) c(x)  \, .
+\end{equation}
+第二项是 $\nop{b \lb{a}{\lambda}{c}}$；第一项与 $\nop{\lb{a}{\lambda}{b} c}$ 相差一个误差项
+\begin{equation} \label{eq:nc-wick-error-term}
+  \oint_x \frac{\de w}{w-x} \left(  \oint_w \de z \, [\e^{\lambda (z-x)}-\e^{\lambda (z-w)}] a(z) b(w) \right) c(x) \, .
+\end{equation}
+这里出现的函数可以重新展开为
+\begin{equation}
+\frac{\e^{\lambda(z-x)} - \e^{\lambda(z-w)}}{w-x} = \e^{\lambda(z-w)} \int_0^\lambda \de \mu \, \e^{\mu(w-x)}
+\end{equation}
+于是认出误差项 \eqref{eq:nc-wick-error-term} 就是
+\begin{equation}
+ \int_0^\lambda \de \mu \left[ \oint_x \de w \, \e^{\mu(w-x)} \left( \oint_w \de z \, \e^{\lambda(z-w)} a(z) b(w) \right) c(x) \right]
+\end{equation}
+也就是
+\begin{equation}
+  \int_0^\lambda \de \mu \, \lb{\lb{a}{\lambda}{b}}{\mu}{c}
+\end{equation}
+正是所要的。
+
+现在证明 \eqref{eq:omega-lambda-bracket}。取 $\fg$ 的一组 $\kappa$-正交规范基 $(X^i)$，把 $J^{X^i}$ 记作 $J^i$，并写 $[X^i,X^j] = f^{ijk} X^k$，约定重复指标一律求和。于是 \eqref{eq:nc-wick} 给出
+\begin{equation}
+  \lb{J^i}{\lambda}{\nop{J^j J^j}} = \nop{\lb{J^i}{\lambda}{J^j}J^j} + \nop{J^j\lb{J^i}{\lambda}{J^j}} + \int_0^\lambda \lb{\lb{J^i}{\lambda}{J^j}}{\mu}{J^j} \, \de \mu \, ,
+\end{equation}
+再用 $\lb{J^k}{\lambda}{J^\ell} = \lambda k \delta^{k \ell} \bid + f^{k\ell m} J^m$，上式就是
+\begin{equation}
+  = \nop{(\lambda k \delta^{ij} \bid + f^{ijm} J^m) J^j} + \nop{J^j(\lambda k \delta^{ij} \bid + f^{ijm} J^m)} + \int_0^\lambda \lb{(\lambda k \delta^{ij} \bid + f^{ijm} J^m)}{\mu}{J^j} \, \de \mu \, ,
+\end{equation}
+化简得
+\begin{equation}
+  = 2 \lambda k J^i + f^{ijm} (\nop{J^m J^j} + \nop{J^j J^m}) + \int_0^\lambda f^{ijm} f^{mj\ell} J^\ell \, \de \mu \, .
+\end{equation}
+再利用 $f^{ijm}$ 的反对称性与 $f^{ijm} f^{mj\ell} = 2 h^\vee \delta^i_\ell$（见 \autoref{eq:f-coxeter}），上式化简为
+\begin{equation}
+ \lb{J^i}{\lambda}{\nop{J^j J^j}} = 2 (k + h^\vee) \lambda J^i
+\end{equation}
+再用 $\lambda$-括号的斜对称性质，它又等于
+\begin{equation}
+  \lb{\nop{J^j J^j}}{\lambda}{J^i} = 2 (k + h^\vee) (\lambda+\partial) J^i \, .
+\end{equation}
+然后除掉因子 $2 (k + h^\vee)$，就得到 \eqref{eq:omega-lambda-bracket} 中的第二个等式。接下来要算 $\lb{\omega}{\lambda}{\omega}$；为此再用一次 \eqref{eq:nc-wick}，把 $\lb{\nop{J^i J^i}}{\lambda}{\nop{J^j J^j}}$ 化归为已经算过的东西。
+\begin{exercise}
+完成 \eqref{eq:omega-lambda-bracket} 的证明。
+\end{exercise}
+
+等式 \eqref{eq:omega-lambda-bracket} 极其重要。\eqref{eq:omega-lambda-bracket} 的第一个等式是 Virasoro 代数生成元的 $\lambda$-括号，它蕴涵存在顶点代数同态 $\Vir^c \to V^k(\fg)$。另外，若记
+\begin{equation}
+  Y(\omega,z) = \sum L_n z^{-n-2}
+\end{equation}
+（注意指标有平移：$L_n = \omega_{(n+1)}$），则有
+\begin{equation}
+  [L_m, L_n] = (m-n) L_{m+n} + \frac{c}{12}\,(m+1)(m)(m-1)\,\delta_{m+n,0} \bid \, ,
+\end{equation}
+这正是 Virasoro 李代数。\eqref{eq:omega-lambda-bracket} 还蕴涵
+\begin{equation} \label{eq:virasoro-affine-bracket}
+  [L_n, J^X_m] = -m J^X_{m+n} \, .
+\end{equation}
+
+\begin{example} 若 $\fg = \fsl_2$，则 $h^\vee = 2$，故 $c = \frac{3k}{k+2}$。
+\end{example}
+
+\begin{example} 若 $\fg = \fgl_1$，则 $h^\vee = 0$，故 $c = 1$，与 $k$ 无关。
+\end{example}
+
+现在如果只看 $n \ge 0$ 的模式 $L_n$，中心荷 $c$ 不出现，我们看到的只是 Witt 代数 \eqref{eq:witt-algebra}。于是这是让 Witt 代数作用在 $\vertex$ 上的第二种办法。好在这种办法其实与第一种重合：括号 \eqref{eq:virasoro-affine-bracket} 与 \eqref{eq:witt-action-on-affine} 一致。
+
+\subsection{Virasoro 的推论}
+
+此外，一旦通过元素 $\omega \in \vertex$ 把 Witt 代数的作用``内蕴地''实现出来，它就自动不仅作用在 $\vertex$ 上，而且作用在所有 $\vertex$-模 $\vrep$ 上。于是要问：它能否从 $\Derdisc$ 积分到坐标变换群 $\Autdisc$？答案取决于 $\vrep$。
+
+最好的情形是：$L_0$ 在 $\vrep$ 上可对角化，本征值全为整数且有下界。这时 $L_0$ 给出 $\vrep$ 的一个分级。此外 $\Derdisc_+$ 局部幂零地作用\footnote{``局部幂零''的意思是：对每个 $v \in \Derdisc_+$ 与 $\chi \in \vrep$，存在 $N$ 使得 $v^N \chi = 0$。}，$\Derdisc_0$ 对角地作用，并满足关系 $\exp(2 \pi \I L_0) = 1$。于是这两部分确实都积分成 $\rho: \Autdisc \to \End \vrep$。
+
+次好的情形是：$\vrep$ 仍由 $L_0$ 分级，但本征值不一定是整数。这时至少 $\Derdisc_+$ 积分成 $\rho: \Autdisc_+ \to \End \vrep$。
+
+Virasoro 场 $\omega = L_{-2} \vac$ 自身的变换性质值得一看。它有 $L_0 \omega = 2 \omega$，所以你可能以为它按二次微分变换；但当 $c \neq 0$ 时它不是初级场：事实上 $L_2 \omega = [L_2, L_{-2}] \vac = \frac{c}{2} \vac$。所以它的变换规律更有意思：在坐标变换 $g(z) = a_1 z + a_2 z^2 + \cdots$ 下，有
+\begin{align} \label{eq:stress-tensor-transformation}
+  \rho(g) \omega &=  a_1^2\,\omega + \frac{c}{2}\,\frac{a_1a_3-a_2^2}{a_1^2} \vac \\
+ &= \left( (\de g/\de z)^2 \omega + \frac{c}{12} \{g,z\} \vac \right) \vert_{z=0} \, .
+\end{align}
+其中 $\{\cdot,\cdot\}$ 表示 Schwarzian 导数：$\{g(z),z\} = \frac{g'''(z)}{g'(z)} - \frac32 \left( \frac{g''(z)}{g'(z)} \right)^2$。
+
+\begin{exercise}
+证明 \eqref{eq:stress-tensor-transformation}：把 Virasoro 代数（在适当的意义下）积分起来即可。
+\end{exercise}
+
+Schwarzian 导数对许多人来说有点陌生。但它既然在这里出现了，就不得不稍微对付一下。一个有用的事实是：$\{g(z), z\} = 0$ 当且仅当 $g$ 是 M\"obius 变换。还可以这样来看：作用在 $\bbC \bbP^1$ 上的 M\"obius 变换群 $\PSL(2,\bbC)$ 由 $\ell_{-1} = - \partial_z$、$\ell_0 = -z \partial_z$、$\ell_1 = -z^2 \partial_z$ 生成。（这三个向量场确实张成 $\bbC \bbP^1$ 上全纯向量场的空间。）因此，对 M\"obius 变换 $g(z)$，计算 $\rho(g) \omega$ 不可能牵涉中心荷 $c$ —— 只有用到 $\ell_2$ 时它才会出现。这与 M\"obius 变换满足 $\{g(z), z\} = 0$ 这一事实相符。
+
+Schwarzian 导数还有几条别的有用性质：
+\begin{prop} 我们有：
+\begin{enumerate}
+\item  若 $M$ 是 M\"obius 变换，则 $\{ M \circ f(z), z \} = \{ f(z), z \}$。
+\item  $\{ f \circ g, z \} = \{f \circ g, g \} (g'(z))^2 + \{ g, z \}$。
+\end{enumerate}
+\end{prop}
