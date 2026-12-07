@@ -1,0 +1,63 @@
+# notes_map：讲义《射影曲线上的几何 Langlands》与 Hadamard 2026 第 6 讲录像的对应
+
+录像（B 站 `BV1pKwNzrEKK` 分 P 6/6，02:11:41）对应这组讲义；本次覆盖 00:00:00–01:30:00，内容落在 §5.2。
+这是 90 分钟切分的第一段，余下 01:30:00–02:11:41 次日续做；本表与英中对照只统计本段。
+表中的「讲次」是讲义自身的讲次编号，不是 Hadamard 系列的第几讲；本讲是系列第 6/6 讲，按录像内容覆盖 §5.2。
+
+页码为讲义原文页码（tex 里 `\srcpage{N}` 的页码 +1，见 README「页码口径」）。
+
+## 逐节总表
+
+| 节 | 讲次 | 标题 | 录像情况 |
+| --- | --- | --- | --- |
+| §1.1 | 第一讲 | 层论 | 未讲 |
+| §1.2 | 第一讲 | 几何类域论，亦称「交换几何 Langlands」 | 未讲 |
+| §1.3 | 第一讲 | 非交换理论 | 未讲 |
+| §2.1 | 第二讲 | 尖点性 | 未讲 |
+| §2.2 | 第二讲 | 系数 | 未讲 |
+| §3.1 | 第三讲 | 系数（续） | 未讲 |
+| §3.2 | 第三讲 | Fourier 变换 | 未讲 |
+| §3.3 | 第三讲 | 几何 Langlands 对应 | 未讲 |
+| §4.1 | 第四讲 | Hecke 函子 | 未讲 |
+| §4.2 | 第四讲 | Hecke 性质 | 未讲 |
+| §4.3 | 第四讲 | 几何 Langlands 对应 | 未讲 |
+| §5.1 | 第五讲 | Whittaker 系数 | 未讲 |
+| §5.2 | 第五讲 | 范畴化的几何 Langlands 等价 | 本次录像 84 块 |
+
+## §5.2 逐条对应
+
+| 编号 | 锚点 | 类型 | 标题 | 块 | 时间 | 页 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5.2.9 | `thm:categorical-ultimate` | 定理 | 范畴化几何 Langlands，最终版 | 0–21 | 00:00:00–00:26:22 | 18 |
+| 5.2.11 | `rem:concrete` | 注 |  | 22–83 | 00:26:22–01:30:00 | 18 |
+| 5.2.8 | `thm:LG` | 定理 |  | 30–31 | 00:33:44–00:36:07 | 18 |
+| 5.2.10 | `rem:proof` | 注 |  | 51–54 | 00:57:11–01:01:22 | 18 |
+| 5.2.1 | `ex:ev-loc` | 练习 |  | — | — | 20 |
+| 5.2.2 | `thm:loc-adjoint` | 定理 | Lurie, Gaitsgory--Rozenblyum | — | — | 20 |
+| 5.2.3 | `thm:action-factors` | 定理 | Drinfeld--Gaitsgory | — | — | 20 |
+| 5.2.4 | `cor:coeff-factors` | 推论 |  | — | — | 20 |
+| 5.2.5 | `thm:categorical-1` | 定理 | 范畴化几何 Langlands，第一版 | — | — | 20 |
+| 5.2.6 | `cor:coeff-ff-cusp` | 推论 |  | — | — | 20 |
+| 5.2.7 | `rem:cohnilp` | 注 |  | — | — | 21 |
+
+## 钉不上讲义的段（`kind=aside`，共 15 块）
+
+这些段是听众提问、转场、临场发挥，讲义正文里没有对应条目，故 `anchor=null`：
+
+| 块 | 时间 | 时长 | 内容 |
+| --- | --- | --- | --- |
+| 4 | 00:05:50–00:06:52 | 63s | And it's not clear where these are on the righ… |
+| 9 | 00:12:22–00:13:37 | 75s | was called the excursion algebra. And so what … |
+| 12 | 00:16:13–00:16:48 | 36s | I only talk about, when I talk about IndCoh, I… |
+| 24 | 00:29:15–00:29:59 | 44s | arithmetic, mapping to LocSys_{G∨} arithmetic … |
+| 35 | 00:39:58–00:41:46 | 108s | A filtration indexed by a poset in like 1950, … |
+| 41 | 00:45:26–00:45:56 | 30s | Maybe we can discuss afterwards. So there's tw… |
+| 42 | 00:45:56–00:47:56 | 120s | That's the situation. And there are various tw… |
+| 43 | 00:47:56–00:49:06 | 70s | There exists an isomorphism as such a weak sta… |
+| 55 | 01:01:22–01:02:41 | 80s | take your function and take the span, this sho… |
+| 65 | 01:13:07–01:14:39 | 92s | This point, well, and how should I say, this i… |
+| 67 | 01:15:09–01:16:18 | 69s | find some Arthur parameter that enhances that.… |
+| 71 | 01:19:33–01:20:04 | 30s | And one of Arthur's ideas was that, first of a… |
+| 73 | 01:20:42–01:22:31 | 109s | but even for cusp forms for general reductive … |
+| 74 | 01:22:41–01:23:33 | 52s | And so this implies Arthur's form of the Raman… |
+| 77 | 01:24:42–01:25:47 | 65s | For example, being pure of weight zero essenti… |
