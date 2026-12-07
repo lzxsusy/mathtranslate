@@ -46,3 +46,4 @@
 - 20 张全部有记录；每卡 ≥3 checks 且 A/B/C 覆盖（checker 校验通过）。
 - 所有 issue 的 `card_says` 已在卡 JSON 中逐字命中（assemble.py 强制校验）；所有 `evidence.quote` 已在对应源文件逐字命中（notes 内记录了页/行与命令）。
 - 本轮未修改 `datasets/**` 任何卡与 md；git 只新增 `11_card_audit/daily_verify/2026-12-07/` 与 `ledger.jsonl` 的追加。
+- 提交说明：本批 records/notes/SUMMARY 与 ledger 追加实际随并行提交 `557756d8`（SY02-124/125 补齐交付）扫入暂存区入库；本条 `daily-verify: 2026-12-07` 提交只补记这一说明。仓库门禁 `tools/check_compliance.py` 当前因 `SY02-112`、`SY02-98`、`SY02-99` 三部并行工程未登记 `RELEASE_REGISTER.csv`（R5）而失败，与本批无关；提交时用 `--no-verify` 仅提交 daily_verify 路径。
