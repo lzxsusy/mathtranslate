@@ -1,0 +1,267 @@
+% ============================================================
+% 原文 qft-geometry.tex 行 821–1163；原文 PDF 第 9–16 页
+% 编号公式 30 条（28 个 equation + 2 个 align，共 32 个编号）、
+% 定理环境 14 个（命题 4、定义 1、练习 9）、作者批注 1 条、插图 9 幅
+% ============================================================
+
+\section{零维量子场论} \label{sec:0d-qft}
+
+\subsection{配分函数与期望值}
+
+如前面已经解释的，时空 $X$ 上的拉格朗日量子场论通常要在 $X$ 上（也许是广义的）函数所构成的某个空间 $\cC$ 上做积分。因此 $\cC$ 几乎总是无穷维的，但有一个关键的例外：$X$ 是 $0$ 维的情形。我们来考察这一情形。我们取 $X$ 就是一个点，而 $\cC$ 是一个点上的实值函数空间，即
+\begin{equation}
+  \cC = \R.
+\end{equation}
+然后，我们定义作用量
+\begin{equation}
+  S: \cC \to \R
+\end{equation}
+为
+\begin{equation} \label{eq:0d-action-quartic}
+  S(x) = \frac{m}{2} x^2 + \frac{\lambda}{4!} x^4, \qquad \lambda \ge 0, \ m > 0.
+\end{equation}
+现在我们可以定义「配分函数」，\footnote{顺便一提，在这个特定的理论里 $Z(m,\lambda)$ 其实是有名字的：例如 Mathematica 给出的结果是
+\begin{equation}
+  Z(m,\lambda) = \sqrt{\frac{3m}{\lambda}} \e^{3 m^2 / 4 \lambda} K_{\frac14} \left(\frac{3m^2}{\lambda}\right).
+\end{equation}
+这应当会让你更有信心：我们这里处理的确实是一个完全具体、定义良好的函数。}
+\begin{equation} \label{eq:0d-partition-fn}
+  Z = \int_{-\infty}^\infty \de x \, \e^{-S(x)}.
+\end{equation}
+更一般地，我们把「观测量」定义为任意多项式函数 $f: \cC \to \R$，然后定义它的「（未归一化的）期望值」
+\begin{equation} \label{eq:0d-expectation-values}
+  \IP{f} = \int_{-\infty}^\infty \de x \, f(x) \e^{-S(x)}.
+\end{equation}
+于是，我们有
+\begin{equation}
+  Z = \IP{1}.
+\end{equation}
+\eqref{eq:0d-partition-fn} 与 \eqref{eq:0d-expectation-values} 都是 $\lambda$ 与 $m$ 的函数。
+
+
+
+\subsection{微扰级数}
+
+那么，这些函数究竟该怎么「算」出来呢？先从由 \eqref{eq:0d-partition-fn} 给出的 $Z$ 开始。在 $\lambda = 0$ 时，积分 \eqref{eq:0d-partition-fn} 很容易做：
+\begin{equation} \label{eq:0d-Z0}
+  Z_0 = Z(m, \lambda = 0) = \sqrt\frac{2\pi}{m}.
+\end{equation}
+对其他 $\lambda$ 又该怎么办？对一般的 $\lambda$ 直接计算看来很难，但既然 $\lambda = 0$ 时很容易，我们不妨试着得到 $\lambda = 0$ 附近的展开。
+我们先展开积分号下的指数函数：
+\begin{equation}
+  Z(m, \lambda) = \int_{-\infty}^\infty \sum_{n=0}^\infty \left( \frac{-\lambda}{4!} \right)^n \frac{x^{4n}}{n!} \e^{-\frac{m}{2} x^2}
+\end{equation}
+接下来做一步可疑的操作：交换求和与积分的次序。
+\begin{equation} \label{eq:dubious-exchange}
+  Z(m, \lambda) \, \text{''=''} \, \sum_{n=0}^\infty \left( \frac{-\lambda}{4!} \right)^n \int_{-\infty}^\infty \frac{x^{4n}}{n!} \e^{-\frac{m}{2} x^2}
+\end{equation}
+再用一个基本的积分恒等式：
+\begin{equation} \label{eq:correlator-integral-0d}
+  \int_{-\infty}^\infty \de x\,x^{2k} \e^{-\frac{m}{2}x^2}  = \sqrt\frac{2\pi}{m} \frac{1}{m^k} \frac{(2k)!}{k!2^k}.
+\end{equation}
+\begin{exercise} 证明公式 \eqref{eq:correlator-integral-0d}。
+\end{exercise}
+利用 \eqref{eq:correlator-integral-0d}，\eqref{eq:dubious-exchange} 中的积分可以逐项算出，得到
+\begin{align} \label{eq:0d-perturbation-series}
+  Z(m, \lambda) \, &\text{''=''} \, \sqrt\frac{2\pi}{m} \sum_{n=0}^\infty \left( - \frac{1}{96} \right)^n \frac{(4n)!}{n!(2n)!} \, \tlambda^n, \qquad \tlambda = \frac{\lambda}{m^2}, \\
+  &\text{''=''} \, \sqrt\frac{2\pi}{m} \left(1 - \frac18 \tlambda + \frac{35}{384} \tlambda^2 + \cdots + (1390.1 \dots) \tlambda^{10} + \cdots \right).
+\end{align}
+
+
+
+\subsection{微扰级数的含义}
+
+看一眼这些系数就能立刻看出：\eqref{eq:0d-perturbation-series} 对一切 $\lambda \neq 0$ 都发散，尽管由积分 \eqref{eq:0d-partition-fn} 定义的函数 $Z(m,\lambda)$，只要 $\re(\lambda) \ge 0$ 就确实存在。
+特别地，由此可知，导出 \eqref{eq:dubious-exchange} 的那次求和与积分次序的交换并不成立（若想用通常的方法为它辩护，你会因为缺少一致收敛性而失败\fixme{我想是这样}）。
+
+尽管如此，级数 \eqref{eq:0d-perturbation-series} 仍然有用：
+\begin{defn}[渐近级数] 
+给定函数 $f: \R_+ \to \C$，若形式级数 $\sum_{n=0}^\infty c_n t^n$ 对一切 $N \ge 0$ 都满足
+\begin{equation}
+ \lim_{t \to 0^+} t^{-N} \left\lvert f(t) - \left( \sum_{n=0}^N c_n t^n \right) \right\rvert = 0. 
+\end{equation}
+则称它是 $f$ 当 $t \to 0^+$ 时的「渐近级数」。在这种情形下我们记 $f(t) \sim \sum_{n=0}^\infty c_n t^n$。
+\end{defn}
+也就是说
+\begin{align}
+\lim_{t \to 0^+} \abs{f(t) - c_0} &= 0, \\
+\lim_{t \to 0^+} t^{-1} \abs{f(t) - (c_0 + t c_1)} &= 0,
+\end{align}
+如此等等。
+\begin{prop}[微扰级数是渐近级数] \label{prop:pert-asymp} 固定 $m$ 时，级数 \eqref{eq:0d-perturbation-series} 是 $Z(m,\lambda)$ 当 $\lambda \to 0^+$ 时的渐近级数。
+\end{prop}
+
+\begin{exercise} 证明 \autoref{prop:pert-asymp}。（这相当于要证明：那步可疑的操作 \eqref{eq:dubious-exchange}，在收敛级数的层面上虽不成立，在渐近级数的层面上却成立。这是极其常见的情形。）
+\end{exercise}
+
+所以上面 \eqref{eq:dubious-exchange} 与 \eqref{eq:0d-perturbation-series} 中 $\text{''=''}$ 的确切含义其实是 $\sim$。
+
+要想生动地看清这个渐近级数展开的含义，有一个办法：做下面这个练习。
+
+\begin{exercise} 画出 $Z(m=1,\lambda)$ 以及它在 $\lambda \to 0^+$ 附近的渐近级数的前几个截断的图形。
+\end{exercise}
+
+也许有人会想：$Z(m,\lambda)$ 是否还可能有「别的」级数展开？但这是不可能的，下一个练习就说明了这一点。
+
+\begin{exercise} 完成下列各题：
+\begin{enumerate}
+\item 证明：若 $f$ 在 $t = 0$ 附近有收敛的 Taylor 级数展开，则该展开也是 $t \to 0^+$ 时的渐近展开。
+\item 证明：任何 $f$ 都至多只有一个渐近级数展开。
+\end{enumerate}
+\end{exercise}
+
+特别地，既然 $Z(m,\lambda)$ 有发散的渐近展开 \eqref{eq:0d-perturbation-series}，它就不可能再有收敛的展开。
+出于好玩，我们还可以把 $Z$ 的毛病诊断得更精确一些：它在 $\lambda = 0$ 处有本质奇点，其含义见下一个练习。
+\begin{exercise} 完成下列各题。
+\begin{enumerate}
+\item 证明：存在某个 $f$，使得 $Z(m,\lambda) = \frac{1}{\sqrt{m}} f(\tilde\lambda)$。
+\item 证明：$Z(m,\lambda)$ 满足微分方程 $(2\partial_m)^2 Z = -(4! \partial_\lambda) Z$。
+\item 证明：$f(\tilde\lambda)$ 满足一个关于 $\tilde\lambda$ 的常微分方程，且在 $\tilde\lambda = 0$ 处有非正则奇点。
+\item 证明：对固定的 $m$，$Z(m, \lambda)$ 可以解析延拓到 $\C \setminus \{ 0 \}$ 的某个分歧覆盖上，并且这个延拓在 $\lambda = 0$ 处有本质奇点。
+\item 由此（再次）断言：$Z(m, \lambda)$ 不可能在 $\lambda = 0$ 附近有收敛的 Taylor 展开。
+\end{enumerate}
+\end{exercise}
+
+我们在这里看到的是：即便在 $0$ 维量子场论中，微扰级数也「只不过」是渐近的。在更高维的理论中我们会遇到非常类似的级数，那里我们同样预期这些级数通常「只不过」是渐近的。
+
+\begin{exercise} 阅读 Freeman Dyson 那篇著名的论文 \cite{Dyson:1952tj}，其中他用启发性的物理论证说明：量子电动力学中的微扰级数只是渐近的。
+\end{exercise}
+
+
+
+\subsection{费曼图} \label{sec:feynman-diagrams-0d}
+
+现在我们回到 \eqref{eq:0d-perturbation-series}，把它再改写一次，写成
+\begin{equation} \label{eq:0d-series-rewritten}
+  Z(m, \lambda) \, \sim \, \sqrt\frac{2\pi}{m} \sum_{n=0}^\infty \frac{(4n)!}{(2n)! 2^{2n}} \, \frac{(-\tlambda)^n}{(4!)^n n!}, \qquad \tlambda = \frac{\lambda}{m^2}.
+\end{equation}
+用「费曼图」的语言，这个公式有一个漂亮的组合解释，如下。
+
+我们的基本对象是一个连着 $4$ 条半边的顶点。
+\insfig{qft-geometry-1}{0.8}
+要构造所有含 $n$ 个顶点的费曼图，我们先固定 $n$ 个顶点，然后考虑把这 $4n$ 条半边两两配对的所有方式。
+所有含一个顶点的费曼图，以及含两个顶点的部分费曼图，都画在下面。
+\insfig{qft-geometry-2}{0.9}
+令 $D_n$ 为所有含 $n$ 个顶点的图构成的集合。
+
+\begin{prop}[计数 $2k$ 个对象的配对方式] \label{prop:count-pairings} 把 $2k$ 个对象两两配对（即分成 $k$ 个二元子集）的方式数为 $\frac{(2k)!}{k! 2^k}$。
+\end{prop}
+
+\begin{exercise} 证明 \autoref{prop:count-pairings}。
+\end{exercise}
+
+于是我们有
+\begin{equation}
+  \abs{D_n} = \frac{(4n)!}{(2n)! 2^{2n}}.
+\end{equation}
+另一方面，$D_n$ 上自然地作用着有限群
+\begin{equation}
+  G_n = (S_4)^n \rtimes S_n
+\end{equation}
+（它既置换同一个顶点上连着的边，也置换顶点），这个群的阶为
+\begin{equation}
+ \abs{G_n} = (4!)^n n!. 
+\end{equation}
+于是 \eqref{eq:0d-series-rewritten} 可以改写为
+\begin{equation}
+  Z(m, \lambda) \sim \sqrt\frac{2\pi}{m} \sum_{n=0}^\infty (-\tlambda)^n \frac{\abs{D_n}}{\abs{G_n}}.
+\end{equation}
+由轨道–稳定化子定理，这变成
+\begin{equation}
+  Z(m, \lambda) \sim \sqrt\frac{2\pi}{m} \sum_{n=0}^\infty (-\tlambda)^n \sum_{[\Gamma] \in D_n / G_n} \frac{1}{\abs{\Aut \Gamma}}
+\end{equation}
+我们也可以把它改写成
+\begin{equation}
+  Z(m, \lambda) \sim \sqrt\frac{2\pi}{m} \sum_{[\Gamma] \in \sqcup_n D_n / G_n} \frac{(-\lambda)^{\abs{\vertices(\Gamma)}}}{m^{\abs{\edges(\Gamma)}}} \frac{1}{\abs{\Aut \Gamma}}.
+\end{equation}
+于是我们证明了一条图论规则：
+
+\begin{prop}[配分函数 \eqref{eq:0d-partition-fn} 的费曼图展开] \label{prop:0d-feynman} 要计算配分函数 \eqref{eq:0d-partition-fn} 的微扰展开，可以按如下算法进行。
+在每个等价类中画一个代表元 $\Gamma$。把权重 $w_\Gamma$ 定义为一组因子的乘积：
+每个顶点一个因子 $(-\lambda)$，
+每条边一个因子 $\frac{1}{m}$，
+\insfig{qft-geometry-4}{0.9}
+以及一个整体的「对称因子」$\frac{1}{\abs{\Aut \Gamma}}$。
+于是
+\begin{equation}
+  \frac{Z(m,\lambda)}{Z(m,0)} \sim \sum_\Gamma w_\Gamma.
+\end{equation}
+\end{prop}
+$Z(m,\lambda)$ 的图展开的前几阶为：
+\insfig{qft-geometry-3}{0.8}
+这正如所愿地重现了 \eqref{eq:0d-perturbation-series}。
+
+这一基本机制可以从许多方向推广：
+
+\begin{enumerate}
+\item 在 \autoref{prop:0d-feynman} 中，我们对连通与不连通的 $\Gamma$ 一起求和。
+但不连通图的贡献很容易确定：
+\begin{prop}[连通图的指数化] 连通图的和与所有图的和由下式相联系：
+\begin{equation}
+  \sum_{\Gamma} w_\Gamma = \exp \left( \sum_{\Gamma \text{ connected nonempty}} w_\Gamma \right).
+\end{equation}
+\end{prop}
+（例如，看看上面第一个不连通项，就能约略明白其中的缘由。）
+换种说法，
+\begin{equation}
+  \log \left( \frac{Z(m,\lambda)}{Z(m,0)} \right) \sim \sum_{\Gamma \text{ connected nonempty}} w_\Gamma.
+\end{equation}
+
+\item 假设我们要计算关联函数 $\IP{x^n}$，即 \eqref{eq:0d-expectation-values} 中定义的那个量（它推广了 $Z$，后者是 $n=0$ 的情形）。它由类似的费曼图求和给出，只不过现在要引入一种新的 $1$ 价顶点，并要求图中恰好含有 $n$ 个这种顶点。同时要求 $\Gamma$ 的自同构固定这些顶点。
+
+要计算「归一化的」期望值 $\IP{x^n} / Z$，我们做类似的求和，只是再加一条规则：每张图的每一个连通分支都必须含有至少一个 $1$ 价顶点。
+\insfig{qft-geometry-5}{0.8}
+
+\begin{exercise} 完成下列各题：
+\begin{itemize}
+
+\item 用费曼图把 $\IP{x^2} / Z$ 的微扰展开算到 $\lambda^3$ 阶。你应当得到 $\IP{x^2} / Z = \frac{1}{m} (1 - \frac{1}{2} \tilde\lambda + \frac{2}{3} \tilde\lambda^2 - \frac{11}{8} \tilde\lambda^3 + \cdots )$。（上面我画出了到 $\tilde\lambda^2$ 阶的图。）
+
+\item 用费曼图把 $\IP{x^4} / Z$ 的微扰展开算到 $\lambda^2$ 阶。你应当得到 $\IP{x^4} / Z = \frac{1}{m^2} (3 - 4 \tilde\lambda + \frac{33}{4} \tilde\lambda^2 + \cdots )$。
+\end{itemize}
+\end{exercise}
+
+
+\item 我们也可以不取作用量 \eqref{eq:0d-action-quartic}，而取更一般的
+\begin{equation}
+  S(x) = \frac{m}{2} x^2 + \sum_{k=3}^\infty \frac{\lambda_k}{k!} x^k.
+\end{equation}
+这时费曼图展开会涉及任意价数的顶点，每个 $k$ 价顶点贡献一个因子 $-\lambda_k$：
+\insfig{qft-geometry-6}{0.95}
+下面是 $Z / Z_0$ 的展开中的一些图：
+\insfig{qft-geometry-7}{0.8}
+
+\item 换一个方向推广：我们可以取 $\cC = \R^N$ 而不取 $\R$（「多个场」），坐标记为 $x^1, \dots, x^N$，并把作用量推广为\footnote{这里以及后面许多公式中我们都使用「爱因斯坦求和约定」：任何上下各出现一次的指标都要求和。所以 \eqref{eq:0d-action-multifield} 中的第一项应读作 $\half \sum_{i=1}^N \sum_{j=1}^N x^i M_{ij} x^j$，类似地第二项涉及四次求和。}
+\begin{equation} \label{eq:0d-action-multifield}
+  S = \half x^i M_{ij} x^j + \frac{1}{4!} C_{ijkl} x^i x^j x^k x^l,
+\end{equation}
+其中 $M$ 与 $C$ 对各自的指标都是全对称的。
+于是我们有
+\begin{equation} \label{eq:gaussian-det}
+  Z_0 = \int_{\cC} \de \vec{x} \, \e^{-\half x^i M_{ij} x^j} = \frac{(2\pi)^{N/2}}{\sqrt{\det M}}.
+\end{equation}
+图 $\Gamma$ 与之前完全一样，仍由边与四次顶点组成。不过，在费曼规则里我们在半边上附加额外的标号 $i \in \{1, \dots, N\}$：
+\insfig{qft-geometry-8}{1}
+要计算权重 $w_\Gamma$，我们对半边所有可能的标号求和（因此对一张有 $k$ 条边的图要求 $N^{2k}$ 项），再除以未标号的图 $\Gamma$ 惯用的对称因子 $\abs{\Aut \Gamma}$。
+（在更高维的量子场论中，这类标号会有类似「粒子的种类」的解释——不同的粒子种类可以沿着边传播。）
+
+这种情形的无基描述如下。
+设 $\cC$ 是有限维实向量空间 $V$，带有一个密度 $\de \mu$，以及两个元素
+\begin{equation}
+  M \in \Sym^2(V^*), \qquad C \in \Sym^4(V^*).
+\end{equation}
+然后考虑作用量
+\begin{equation} \label{eq:bosonic-quartic-action}
+  S(x) = \half M(x,x) + \frac{1}{4!} C(x,x,x,x).
+\end{equation}
+$M$ 在 $V$ 上决定一个密度 $\sqrt{\det M}$：
+\begin{exercise} 验证：正定双线性形式 $M \in \Sym^2(V^*)$ 在 $V$ 上决定一个密度，它配得上「$\sqrt{\det M}$」这个名字——意思是：给定 $V$ 的一组基 $\{e^1, \dots, e^n\}$，且 $M(e^i,e^j) = M^{ij}$，则 $\sqrt{\det M} = \sqrt{\det (M^{ij})} \abs{e^*_1 \cdots e^*_n}$。
+\end{exercise}
+当 $C = 0$ 时，配分函数为
+\begin{equation} \label{eq:partition-function-bosonic-gaussian}
+  Z_0 = \int_{V} \de \mu \, \e^{-\half M(x,x)} = (2\pi)^{\half \dim V} \frac{\de\mu}{\sqrt{\det M}}.
+\end{equation}
+费曼规则给每个顶点指定 $(V^*)^{\otimes 4}$ 中的一个向量，给每条边指定 $V^{\otimes 2}$ 中的一个向量，并按显然的方式缩并：
+\insfig{qft-geometry-14}{0.9}
+
+\end{enumerate}

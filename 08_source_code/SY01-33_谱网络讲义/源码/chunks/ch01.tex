@@ -1,0 +1,174 @@
+% ============================================================
+%  ch01 —— 对应原书 PDF 第 1–2 页
+%  §1 引言（路线图 + 三条橙色边注）
+%  §2 WKB 谱网络：2.1 数据、2.2 谱曲线（定义 2.1、(2.1)、定义 2.2、例 2.3）、2.3 叶状结构（定义 2.4）
+% ============================================================
+
+\section{引言}\label{sec:intro}
+
+% ---- 原书 p.1 路线图（TikZ 重画）----
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=blue!50!black, fill=blue!18, line width=0.7pt,
+              minimum height=0.68cm, minimum width=3.2cm, align=center,
+              inner sep=2pt, font=\small},
+  arr/.style={->, >=stealth, line width=0.6pt}
+]
+  \node[box] (n1) at (0,6.0) {WKB 谱网络};
+  \node[box] (n2) at (0,4.3) {路径提升};
+  \node[box] (b1) at (-5.1,2.4) {WKB 分析};
+  \node[box] (b2) at (-1.7,2.4) {DT 不变量};
+  \node[box] (b3) at ( 1.7,2.4) {簇};
+  \node[box] (b4) at ( 5.1,2.4) {量子拓扑};
+  \node[box] (n3) at (0,0.5) {超凯勒度量};
+
+  \draw[arr] (n1) -- (n2);
+  \draw[arr] (n2) -- (b1);
+  \draw[arr] (n2) -- (b2);
+  \draw[arr] (n2) -- (b3);
+  \draw[arr] (n2) -- (b4);
+  \draw[arr] (b1) -- (n3);
+  \draw[arr] (b2) -- (n3);
+  \draw[arr] (b3) -- (n3);
+\end{tikzpicture}
+\end{center}
+
+上图是粗略的规划。它未必是本学科的逻辑流程——其实所有的箭头都应当双向——但这正是我们将要走的路线。
+\authnote{其实不是我们真正走的路，似乎}
+
+我要讲的故事大致沿着与 Gaiotto--Moore、Hollands、Yan、Freed 合作的工作展开。相关的工作有 Fenyes。所有这些都与 Kontsevich--Soibelman、Fock--Goncharov、Hitchin、Simpson、Voros、Ecalle 以及许多其他人的想法密切相关。
+\authnote{感谢 A.\ Goncharov、B.\ Morrissey、T.\ Bridgeland 等建议在根覆盖上表述；感谢 Ian Le 纠正一处错误}
+\authnote{参考文献}
+
+\section{WKB 谱网络}\label{sec:wkb}
+
+\subsection{数据}
+
+我们所使用的数据是：
+\begin{itemize}[leftmargin=2em, topsep=2pt, itemsep=1pt, parsep=0pt]
+  \item 一个紧 Riemann 面 $C$。
+  \item 一个整数 $N\ge 1$。
+  \item 一个元组 $\vect=(\phi_1,\dots,\phi_N)$，其中 $\phi_i$ 是 $K_C^{\otimes i}$ 的一个亚纯截面。
+\end{itemize}
+
+我们将自始至终固定 $C$ 与 $N$，因而通常把它们从记号中略去；但有时允许 $\vect$ 变动会很重要。
+
+$\phi_1$ 起的作用不大，所以我们常假设 $\phi_1=0$ 以作简化。（应当认为 $N$ 其实代表着 $\gl(N)$，于是去掉 $\phi_1$ 就与只考虑无迹矩阵有关，即从 $\gl(N)$ 约化到 $\sll(N)$。）
+
+$N=1$ 的情形至少对今天而言或多或少是平凡的。$N=2$ 已经很有意思，而且比 $N\ge 3$ 简单得多。
+
+\subsection{谱曲线}
+
+\begin{definition}[谱曲线]
+我们定义谱曲线为
+\begin{equation}
+  \Sigg=\left\{\sum_{i=0}^{N}\phi_i\,y^{N-i}=0\right\}\subset T^*C,
+  \label{eq:spectral-curve}
+\end{equation}
+其中我们约定 $\phi_0=1$。
+\end{definition}
+
+当 $\Sigg$ 光滑既约时，投影 $\pi\colon\Sigg\to C$ 是一个 $N$ 重分歧覆盖。$N=3$ 的示意图如下：
+
+% ---- 原书 p.2 上方示意图（TikZ 重画）----
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.85,
+  sheet/.style={brown!75!black, line width=0.6pt},
+  ram/.style={orange!85!black, line width=1.5pt, line cap=round}
+]
+  % 三层叶片（两处简单分歧：先 (2,3) 互换，再 (1,3) 互换）
+  \draw[sheet] plot[smooth] coordinates {(0,3.10) (2.0,3.14) (3.6,3.06) (4.3,2.90) (4.6,2.70) (5.0,2.55) (6.0,2.50) (6.8,2.50)};
+  \draw[sheet] plot[smooth] coordinates {(0,2.50) (1.6,2.50) (2.3,2.35) (2.7,2.15) (3.1,1.98) (4.0,1.92) (6.8,1.91)};
+  \draw[sheet] plot[smooth] coordinates {(0,1.90) (1.6,1.90) (2.3,2.05) (2.7,2.25) (3.2,2.42) (4.0,2.55) (4.5,2.72) (5.0,2.95) (5.6,3.08) (6.8,3.10)};
+
+  % 分歧点向 C 的投影
+  \draw[orange!85!black, densely dotted, line width=0.6pt] (2.5,2.18) -- (2.5,0.47);
+  \draw[orange!85!black, densely dotted, line width=0.6pt] (4.6,2.72) -- (4.6,0.47);
+
+  % 底曲线 C
+  \draw[line width=0.9pt] (-0.1,0.45) -- (6.95,0.45);
+  \draw[ram] (2.42,0.37) -- (2.58,0.53);
+  \draw[ram] (2.42,0.53) -- (2.58,0.37);
+  \draw[ram] (4.52,0.37) -- (4.68,0.53);
+  \draw[ram] (4.52,0.53) -- (4.68,0.37);
+
+  \node[font=\large] at (7.35,2.60) {$\Sigma$};
+  \node[font=\large] at (7.35,0.42) {$C$};
+
+  % 分支轨迹 Δ_C
+  \node[orange!85!black] (dc) at (3.55,-0.55) {$\Delta_C$};
+  \draw[->, >=stealth, orange!85!black, line width=0.5pt]
+        (3.20,-0.28) to[bend left=18] (2.58,0.33);
+  \draw[->, >=stealth, orange!85!black, line width=0.5pt]
+        (3.90,-0.28) to[bend right=18] (4.52,0.33);
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}[简单数据]
+称 $\Sigg$ 是\emph{简单的}，如果它光滑既约，并且只有单分歧（即所有分歧点的指数都是 $1$），如上图所示。
+\end{definition}
+
+对于我们将要做的事情，$\Sigg$ 光滑既约这一限制是本质的，而 $\Sigg$ 简单这一限制只是为了方便。
+
+\begin{example}[$N=2$ 的谱曲线]
+若 $N=2$ 且 $\phi_1=0$，则 $\Sigg=\{y^2+\phi_2=0\}$。$\Sigg$ 光滑既约当且仅当 $\phi_2$ 的所有零点都是单零点；而 $\Sigg$ 简单当且仅当它光滑既约。
+\end{example}
+
+当 $\vect$ 固定时，我们有时把 $\Sigg$ 简写作 $\Sigma$。我们记 $\Delta_C\subset C$ 为 $\pi$ 的分支轨迹。
+
+为了得到具体的图像并进行计算，我们有时在某个单连通区域 $U\subset C\setminus\Delta_C$ 上选取 $\Sigma$ 的一个局部平凡化，即把 $\pi^{-1}(U)$ 的各个连通分支与 $\{1,\dots,N\}$ 等同起来。特别地，可以取 $U$ 为从 $\Delta_C$ 的各点出发的一组「分支割线」的补集。于是每条分支割线都由 $S_N$ 的一个元素标记。$\Sigma$ 上的路径用 $U$ 上的路径连同标出我们取的是该路径的哪个原像的一个数字来表示；当我们穿过一条割线时，这个数字必须按相应的置换变换。
+
+% ---- 原书 p.2 中部分支割线示意图（TikZ 重画）----
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.80,
+  ram/.style={orange!85!black, line width=2.2pt, line cap=round}
+]
+  % 底曲面（带三个分支点的团块：圆角三角形，底边较平）
+  \draw[line width=0.7pt]
+      (0.90,1.10)
+      .. controls (0.55,1.35) and (0.45,1.75) .. (0.85,2.10)
+      .. controls (1.30,2.60) and (2.05,3.16) .. (2.90,3.18)
+      .. controls (3.80,3.16) and (4.65,2.50) .. (5.05,1.95)
+      .. controls (5.35,1.55) and (5.05,1.10) .. (4.40,1.00)
+      .. controls (3.20,0.85) and (1.90,0.88) .. (0.90,1.10);
+
+  % 三条割线（向下延伸）
+  \draw[orange!85!black, densely dashed, line width=0.6pt] (1.55,1.62) -- (1.55,0.30);
+  \draw[orange!85!black, densely dashed, line width=0.6pt] (2.90,2.66) -- (2.90,0.30);
+  \draw[orange!85!black, densely dashed, line width=0.6pt] (4.20,1.62) -- (4.20,0.30);
+
+  % 三个分支点
+  \draw[ram] (1.47,1.72) -- (1.63,1.88);
+  \draw[ram] (1.47,1.88) -- (1.63,1.72);
+  \draw[ram] (2.82,2.76) -- (2.98,2.92);
+  \draw[ram] (2.82,2.92) -- (2.98,2.76);
+  \draw[ram] (4.12,1.72) -- (4.28,1.88);
+  \draw[ram] (4.12,1.88) -- (4.28,1.72);
+
+  % 各处所属的叶片编号
+  \node[font=\small] at (1.35,2.25) {$2$};
+  \node[font=\small] at (4.75,2.00) {$2$};
+  \node[font=\small] at (2.25,0.70) {$1$};
+  \node[font=\small] at (3.65,0.70) {$1$};
+
+  % 割线所标记的置换
+  \node[orange!85!black, font=\small] at (1.55,-0.12) {$(12)$};
+  \node[orange!85!black, font=\small] at (2.90,-0.12) {$(23)$};
+  \node[orange!85!black, font=\small] at (4.20,-0.12) {$(12)$};
+\end{tikzpicture}
+\end{center}
+
+当 $\Sigma$ 是简单的时候，这些元素全都是对换（于是我们不必指定割线的余定向）。
+
+\subsection{叶状结构}
+
+在带有二次微分 $\phi_2$ 的曲面上，有一个众所周知的叶状结构。我们将要构造它的一个推广。
+
+\begin{definition}[全纯 1-形式的定向叶状结构]
+对于配备了一个处处非零的全纯 1-形式 $\rho$ 的 Riemann 面 $S$，我们有分布 $\ker \mathrm{Im}\,\rho$，它积分给出 $S$ 的一个叶状结构 $\cF_\rho$。这个叶状结构由 $\mathrm{Re}\,\rho$ 定向。例如，若 $S=\C$ 且 $\rho=\de z$，则 $\cF_\rho$ 是由水平线构成、方向朝右的叶状结构。注意 $\cF_{-\rho}$ 是同一个叶状结构，但定向相反。
+\end{definition}
+
+若 $\rho$ 有孤立零点，我们仍作同样的定义，只是此时得到的是奇异叶状结构。下面画出（在共形变换的意义下）$\rho$ 的一个一般点、一个一阶零点或一个二阶零点邻域中的叶状结构。这一模式继续下去：
+% 原书此处换页，句子在下页（ch02）接续：“for an $n$-th order zero one gets $2(n+1)$ ...”
