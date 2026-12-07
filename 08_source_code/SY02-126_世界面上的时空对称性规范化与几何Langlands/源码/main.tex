@@ -1,0 +1,239 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[UTF8,fontset=fandol,scheme=chinese]{ctex}
+\usepackage[margin=2.6cm,marginparwidth=1.4cm,marginparsep=0.22cm]{geometry}
+
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{8em}
+\tolerance=5000
+\raggedbottom
+\renewcommand{\proofname}{证明}
+
+% amsart 的 9pt 字号在本机 ctex/fandol 组合下数学字体残缺（\textfont 6 undefined），
+% 统一把 \Small 提到 9.2pt；视觉上与 9pt 无差别。
+\renewcommand{\Small}{\fontsize{9.2}{11}\selectfont}
+\def\footnotesize{\Small}
+
+% ---- 中文页面要素 ----
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\uppercasenonmath}[1]{}%
+  \renewcommand{\contentsname}{目录}%
+  \renewcommand{\abstractname}{摘要}%
+  \renewcommand{\refname}{参考文献}%
+}
+\makeatother
+
+% ---- 译注与原文页码 ----
+\newcommand{\zhnote}[1]{\footnote{\textcolor{blue!45!black}{【译注】#1}}}
+\newcommand{\ysrc}[1]{\marginpar{\raggedright\tiny\color{gray}原文 p.~#1}}
+
+% ---- 节标题：加粗居中（中文不用小型大写） ----
+\makeatletter
+\def\section{\@startsection{section}{1}%
+  \z@{.7\linespacing\@plus\linespacing}{.5\linespacing}%
+  {\normalfont\bfseries\centering}}
+\makeatother
+
+% ---- 定理环境（原文以正文陈述为主，保留供引述） ----
+\theoremstyle{plain}
+\newtheorem{thm}{定理}[section]
+\newtheorem{prop}[thm]{命题}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{定义}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{注}
+
+% ================= 原文宏（照录，保持公式语义不变） =================
+\def\doubleset#1#2{\bgroup%
+\def\doit#1#2{%
+\setbox\dblsetbox=\hbox{$\cstyle #1$}%
+\raise#2\ht\dblsetbox\copy\dblsetbox%
+\hskip-\wd\dblsetbox%
+\raise-#2\ht\dblsetbox\box\dblsetbox}%
+\mathchoice%
+{\def\cstyle{\displaystyle}\doit#1#2}%
+{\def\cstyle{\textstyle}\doit#1#2}%
+{\def\cstyle{\scriptstyle}\doit#1#2}%
+{\def\cstyle{\scriptscriptstyle}\doit#1#2}\egroup}
+\def\underarrow#1{\vbox{\ialign{##\crcr$\hfil\displaystyle
+ {#1}\hfil$\crcr\noalign{\kern1pt\nointerlineskip}$\longrightarrow$\crcr}}}
+
+\newbox\dblsetbox
+
+\newcommand{\plpl}{\doubleset{+}{.185}}
+\newcommand{\mimi}{=}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\intd}[1]{\int\mspace{-6mu}\rd#1\,}
+\newcommand{\ints}[2]{\int_{#1}\mspace{-6mu}#2\,}
+\newcommand{\Nabla}{\widetilde{\nabla}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\du}[3]{#1_{#2}^{\phantom{#2}#3}}
+\newcommand{\ud}[3]{#1^{#2}_{\phantom{#2}#3}}
+\newcommand{\dud}[4]{#1_{#2\phantom{#3}#4}^{\phantom{#2}#3}}
+\newcommand{\LieG}{\mathfrak{g}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\Dirac}{\nabla\mspace{-13mu}/\mspace{4mu}}
+
+\setlength{\parskip}{0pt} \setlength{\parindent}{25pt}
+\newlength{\extraspace}
+\setlength{\extraspace}{.5mm}
+\newlength{\extraspaces}
+\setlength{\extraspaces}{2.5mm}
+\newcounter{dummy}
+\setlength{\arraycolsep}{2pt}
+
+\newcommand{\be}{\begin{equation}
+\addtolength{\abovedisplayskip}{\extraspaces}
+\addtolength{\belowdisplayskip}{\extraspaces}
+\addtolength{\abovedisplayshortskip}{\extraspace}
+\addtolength{\belowdisplayshortskip}{\extraspace}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\ba}{\begin{eqnarray}
+\addtolength{\abovedisplayskip}{\extraspaces}
+\addtolength{\belowdisplayskip}{\extraspaces}
+\addtolength{\abovedisplayshortskip}{\extraspace}
+\addtolength{\belowdisplayshortskip}{\extraspace}}
+\newcommand{\ea}{\end{eqnarray}}
+\newcommand{\bd}{\begin{displaymath}
+\addtolength{\abovedisplayskip}{\extraspaces}
+\addtolength{\belowdisplayskip}{\extraspaces}
+\addtolength{\abovedisplayshortskip}{\extraspace}
+\addtolength{\belowdisplayshortskip}{\extraspace}}
+\newcommand{\ed}{\end{displaymath}}
+
+\newcounter{saveeqn}
+\newcommand{\alpheqn}{\setcounter{saveeqn}{\value{equation}}%
+ \stepcounter{saveeqn}\setcounter{equation}{0}%
+ \renewcommand{\theequation}
+     {\mbox{\thesection.\arabic{saveeqn}\alph{equation}}}}
+\newcommand{\reseteqn}{\setcounter{equation}{\value{saveeqn}}%
+  \renewcommand{\theequation}{\thesection.\arabic{equation}}}
+
+% 常用简写（原译文工程惯例）
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakt}{\mathfrak{t}}
+\newcommand{\fraksl}{\mathfrak{sl}}
+\newcommand{\fraksu}{\mathfrak{su}}
+\newcommand{\frakso}{\mathfrak{so}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\ie}{\emph{i.e.}}
+\newcommand{\eg}{\emph{e.g.}}
+
+
+% ---- 通用定理环境别名（译文统一用 theorem/lemma/... 名字） ----
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{proposition}{命题}
+\newtheorem{corollary}{推论}
+\theoremstyle{definition}
+\newtheorem{definition}{定义}
+\newtheorem{example}{例}
+\theoremstyle{remark}
+\newtheorem{remark}{注}
+\begin{document}
+
+\frenchspacing
+
+\title{世界面上的时空对称性规范化\\与几何 Langlands 纲领}
+
+\author{Meng-Chwan Tan}
+\address{高等研究院自然科学学院，普林斯顿，新泽西 08540，美国}
+\email{tan@ias.edu}
+
+
+
+\maketitle
+
+\vspace{-2pt}
+\begin{center}\bfseries 摘要\end{center}
+\begin{quote}\small
+我们研究各种光滑复旗流形 $G/B$ 上的二维扭曲 $(0,2)$ sigma 模型，并探讨它与几何 Langlands 纲领的关联。我们发现：$G/B$ 上的玻色弦与它自身在 $G$ 上的 $B$-规范版本，在全纯手征代数层面等价；这一等价将给出经典 $\mathcal{W}$-代数的同构以及一个能级关系，而它们正构成 $G=SL(N,\mathbf{C})$ 的几何 Langlands 对应之基础。这为 $G=SL(N,\mathbf{C})$ 的几何 Langlands 对应提供了另一种物理解释，不同于 Kapustin 与 Witten 早先通过四维规范理论电磁对偶给出的解释。类似地，Hecke 算子与 Hecke 特征层也将获得另一种物理解释：它们对应一个\emph{无边界}的、\emph{拟拓扑} sigma 模型全纯手征代数中局部算符的关联函数。后续文章将在类似框架中研究 $G=SL(N,\mathbf{C})$ 的“量子”几何 Langlands 对应的解释，不过会开启 sigma 模型模空间上的通量，从而诱导相关经典代数的“量子”形变。
+\end{quote}
+
+\input{front/导读}
+
+\setcounter{tocdepth}{2}
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{chunks/ch01}
+\input{chunks/ch02}
+\input{chunks/ch03}
+\input{chunks/ch04}
+\input{chunks/ch05}
+\input{chunks/ch06}
+\input{chunks/ch07}
+\input{chunks/ch08}
+\input{chunks/ch09}
+
+\begingroup\raggedright\sloppy
+\input{refs}
+\par\endgroup
+
+\end{document}
