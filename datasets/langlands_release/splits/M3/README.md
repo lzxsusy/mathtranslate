@@ -3,7 +3,7 @@
 > 从 Satake 同构到 Hecke 特征层、Kloosterman 层与量子化。
 
 - 侧别：math
-- 作品 10 部；陈述 591；证明 333；中文语料 0 段；已抽单元 60；填空 33；资料卡 176。
+- 作品 10 部；陈述 591；证明 333；中文语料 0 段；已抽单元 0；填空 0；资料卡 176。
 
 ## 前置 / 后续 / 伴随
 
@@ -22,7 +22,7 @@
 | SY02-69 | 几何朗兰兹猜想（Frenkel-Gaitsgory-Vilonen） |  | 42 | 16 | 0 | 0 | 0 | 0 | translate |
 | SY02-36 | 约化群的Kloosterman层 | 61 | 34 | 26 | 0 | 0 | 0 | 0 | translate |
 | SY02-20 | 几何Satake范畴迹与志村簇算术 | 59 | 24 | 7 | 0 | 0 | 0 | 0 | extract |
-| SY02-45 | Scholze布尔巴基1252几何Langlands的证明 | 45 | 23 | 3 | 0 | 60 | 33 | 0 | extract |
+| SY02-45 | Scholze布尔巴基1252几何Langlands的证明 | 45 | 23 | 3 | 0 | 0 | 0 | 0 | extract |
 | SY02-40 | Arkhipov–Bezrukavnikov等价（Sandvik BunG讲义） | 21 | 17 | 5 | 0 | 0 | 0 | 0 | extract |
 | SY02-74 | 一个广义消失猜想（Gaitsgory） |  | 11 | 0 | 0 | 0 | 0 | 0 | extract |
 | SY02-44 | 扩展Whittaker范畴（Gaitsgory） | 24 | 0 | 3 | 0 | 0 | 0 | 0 | extract |
