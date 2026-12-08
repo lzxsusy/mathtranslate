@@ -1,0 +1,292 @@
+% KIT-003 · Frenkel 2008 · Introduction to the Langlands Program, III
+% 中文要点笔记（非逐字稿）。锚点约定：[p=N] = KITP 讲义 PDF 第 N 页；
+% [t=hh:mm:ss] = KITP 录像时间。讲义与录像版权归 UC Regents / 讲者，
+% 本文件只做中文重述与 LaTeX 重排，不翻印手写页面。
+\documentclass[11pt,UTF8]{ctexart}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+
+\newcommand{\KIT}{KIT-003}
+\newcommand{\srcpage}[1]{\mbox{\textcolor{gray}{\small[p=#1]}}}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\HH}{\mathbb{H}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \KIT{} · Edward Frenkel, \emph{Introduction to the Langlands Program, III}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 朗兰兹纲领导引（第三讲）\\[2pt]
+\large Edward Frenkel · KITP 2008-07-23 · 中文要点笔记}
+\author{数译 · 视频语料工程}
+\date{v1 · 2026-12-08}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者的原话、手写页与录像版权归 UC Regents 与讲者本人；本文件只把
+\textbf{板书的数学内容}用中文重述、用 \LaTeX{} 重排，并给出两个可回查的锚点：
+\texttt{[p=N]} 指 KITP 讲义 PDF 的第 $N$ 页，\texttt{[t=hh:mm:ss]} 指录像时间。
+凡是"讲者认为/讲者强调"这类判断，都标了时间戳；没有时间戳的是本文件的整理与衔接语。
+\end{tcolorbox}
+
+\section{三条轨道与物理终点}
+
+第三讲把"朗兰兹对应"的路线图画完整 \srcpage{1}\srctime{00:00:50}：
+\[
+\text{数域}\ \longrightarrow\ \text{曲线 }/{\F_q}\text{ 的函数域}
+\ \longrightarrow\ \text{复代数曲线（几何版本）}
+\ \longrightarrow\ \text{镜像对称}+S\text{-对偶}.
+\]
+前三步是数学的层层类比，最后一步是物理读法：几何 Langlands 的两种实现分别
+落在镜像对称的两侧——这一点在 2008 年研究会里被反复用到 \srcpage{1}。
+
+讲者顺手点了一句历史 \srcpage{1}：Taniyama--Shimura--Weil 猜想（Taniyama--Shimura--Weil）
+正是 $\GL_2$ 情形朗兰兹对应的特例，它也是费马大定理证明的关键一步。
+
+\section{从 $\Q$ 到 $\F_q(X)$：逐行替换}
+
+第二讲已经写过三栏表；这一讲把第一列换成第二列的具体做法写出来 \srcpage{1}：\srctime{00:05:42}
+\[
+\Q\ \leadsto\ F=\F_q(X),\qquad X \text{ 是 } \F_q \text{ 上的光滑射影曲线}.
+\]
+有限域的定义也重抄了一遍 \srcpage{1}：
+\[
+\F_q=\{0,1,\dots,p-1\},\qquad q=p^n,\ p \text{ 为素数},
+\]
+元素个数为 $q$（$q$ 是素数幂）。
+
+最直观的例子是射影直线 \srcpage{1}：
+\[
+X=\mathbb{P}^1,\qquad
+F=\F_q(\mathbb{P}^1)=\Big\{\tfrac{P(t)}{Q(t)}\ \Big|\ P,Q \text{ 为 } \F_q \text{ 上互素多项式}\Big\}.
+\]
+数论一侧的"在素数 $2,3,5,7,11,\dots,\infty$ 处看有理函数"，在这里变成
+"在曲线 $X$ 的点处看有理函数"——$\infty$ 也只是一个点 \srcpage{1}。
+
+\section{伽罗瓦群与它的表示}
+
+取 $F$ 的可分闭包 $\bar F$ \srcpage{1}：\srctime{00:10:01}
+\[
+\Gal(\bar F/F)=\Aut(\bar F\ \text{固定}\ F),
+\]
+要研究的对象是它的一族表示
+\[
+\{\,n\text{ 维不可约表示 of } \Gal(\bar F/F)\,\}.
+\]
+与数论一侧的区别在于：这里 $\Gal(\bar F/F)$ 同时也是曲线的\emph{几何}基本群，
+因此表示可以"几何地"构造——这一点是几何 Langlands 的起点 \srcpage{2}：
+\[
+\Gal(\bar F/F)\ \cong\ \varprojlim_{N}\ \pi_1^{\mathrm{ét}}\big(X\setminus\{x_1,\dots,x_N\}\big).
+\]
+于是"在有限个点 $x_1,\dots,x_N$ 处分歧的表示"，就是通过
+$\pi_1(X\setminus\{x_1,\dots,x_N\})$ 分解的表示 \srcpage{2}：
+\[
+\Gal(\bar F/F)\longrightarrow \GL_n(\Qbar_\ell),\qquad (\ell,p)=1,
+\]
+\[
+\sigma \text{ 通过 } \pi_1(X\setminus\{x_1,\dots,x_N\}) \text{ 分解}
+\iff \sigma \text{ 只在 } x_1,\dots,x_N \text{ 处分歧}.
+\]
+
+\section{对应本身与两个定理}
+
+第 2 页写出函数域版本的朗兰兹对应 \srcpage{2}：\srctime{00:17:59}
+\[
+\left\{
+\begin{array}{c}
+n\text{ 维不可约表示}\\
+\text{of } \Gal(\bar F/F)
+\end{array}
+\right\}
+\ \longleftrightarrow\
+\left\{
+\begin{array}{c}
+不可约尖点自守表示\\
+\text{of } \GL_n(\A_F)
+\end{array}
+\right\},
+\]
+两侧还可以各加一句：左边要求表示通过 ${}^LG$ 分解（$G$ 为约化群），
+右边是 $G(\A_F)$ 上的自守表示 \srcpage{2}。
+两个已证的定理 \srcpage{2}\srctime{00:21:08}：
+\[
+\text{Drinfeld：}n=2;\qquad \text{Lafforgue：}n\ge 2 .
+\]
+对应的"数值证据"仍是特征值：对几乎所有点 $x\in X$，
+\[
+\{\text{Frobenius 特征值 } \mathrm{Fr}_x\}
+\ \longleftrightarrow\
+\{\text{Hecke 特征值}\}.
+\]
+
+讲者用上一讲的椭圆曲线作对照\srctime{00:24:49}：$E/\Q$ 给出二维伽罗瓦表示 \srcpage{2}；
+在曲线一侧，类似物是"曲面 $S$ 纤维化在 $X$ 上" \srcpage{2}：
+\[
+S\ \longrightarrow\ X,\qquad x\mapsto S_x\ (\text{纤维是曲线}),
+\]
+\[
+H^i_{\mathrm{ét}}(S_x,\Q_\ell)\ \text{是 } \Gal(\bar F/F)\text{ 的表示}.
+\]
+这是把"数论里的上同调来源"换成"几何里的上同调来源"的标准做法。
+
+\section{阿代尔环：曲线上的版本}
+
+第 3 页定义函数域的阿代尔环 \srcpage{3}：\srctime{00:41:18}
+\[
+\A_F:={\prod_{x\in X}}'\, F_x ,
+\]
+其中 $F_x$ 是 $F$ 在点 $x$ 的完备化。与数论一侧对照 \srcpage{3}：
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+数域 $F=\Q$ & 函数域 $F=\F_q(t)$\\
+\midrule
+完备化 = 素数处 $+$ $\infty$ 处 & 完备化 = 曲线 $X$ 的点\\
+& $F\hookrightarrow \F_q((t_x))$，形式洛朗级数\\
+\bottomrule
+\end{tabular}
+\end{center}
+具体地，取 $X=\mathbb{P}^1$：点是 $\infty$ 与 $\mathbb{A}^1$ 上的点 \srcpage{3}，
+\[
+\mathbb{A}^1=\operatorname{Spec}\F_q[t],\qquad
+\text{点} \leftrightarrow \text{不可约多项式},
+\]
+\[
+\F_q[t]/I_x\cong \F_{q_x},\qquad q_x=q^{\deg(\text{定义 } I_x \text{ 的多项式})}.
+\]
+阿代尔环写成受限乘积 \srcpage{3}：
+\[
+\A_F={\prod_{x\in X}}' F_x
+=\Big\{(f_x)_{x\in X}\ \Big|\ f_x\in\OO_x\ \text{对几乎所有点}\Big\},
+\]
+\[
+F_x\supset \OO_x=\text{形式泰勒级数 } \F_{q_x}[[t_x]] .
+\]
+
+\section{自守表示与"非分歧"}
+
+第 4 页把自守表示定义成 $L^2$ 空间里的不可约成分 \srcpage{4}：\srctime{00:44:34}
+\[
+L^2\Big(\GL_n(F)\backslash \GL_n(\A_F)\Big),
+\]
+并强调"不可约 $\leftrightarrow$ 尖点"这一对 \srcpage{4}。
+
+不可约表示分解成局部分量 \srcpage{4}：
+\[
+\pi={\bigotimes_{x\in X}}' \pi_x,\qquad
+\GL_n(\A_F)={\prod_{x\in X}}' \GL_n(F_x)
+={\prod_{x\in X}}' \GL_n\big(\F_{q_x}((t_x))\big).
+\]
+对每个 $x$ 都存在紧开子群 $K_x\subset \GL_n(\OO_x)$，使
+\[
+\dim \pi_x^{K_x}=1
+\srcpage{4}.
+\]
+并且对几乎所有 $x\in X$（具体地，$x\notin\{x_1,\dots,x_N\}$）可以取
+$K_x=\GL_n(\OO_x)$；在分歧点 $x=x_i$ 上 $\pi_x^{\GL_n(\OO)}=0$，
+必须把 $K_x$ 取小 \srcpage{4}。
+
+讲者在这里给出"非分歧"的判据 \srcpage{4}：表示
+$\sigma:\Gal(\bar F/F)\to\GL_n$ 非分歧，当且仅当分歧点集为空，即
+\[
+\sigma \text{ 通过 } \pi_1(X) \text{ 分解},
+\]
+此时对应的 $\pi$ 在每个点都可以取 $K_x=\GL_n(\OO_x)$。
+分歧与非分歧的这一对应，是"从表示读出局部数据"的第一步。
+
+\section{非分歧情形：Weil 引理与向量丛}
+
+第 5 页聚焦非分歧情形 \srcpage{5}\srctime{00:50:55}：
+\[
+\dim \pi_x^{\GL_n(\OO_x)}=1,\qquad
+\GL_n(\OO_F)={\prod_{x\in X}}\GL_n(\OO_x),\qquad
+\dim \pi^{\GL_n(\OO)}=1 .
+\]
+于是 $\pi$ 对应
+\[
+\GL_n(F)\backslash \GL_n(\A_F)/\GL_n(\OO)
+\]
+上的一个函数。Weil 引理把它几何化 \srcpage{5}\srctime{01:01:00}：
+\[
+\GL_n(F)\backslash \GL_n(\A_F)/\GL_n(\OO)
+\ \cong\ \{\,X \text{ 上秩 } n \text{ 向量丛的同构类}\,\}.
+\]
+这就是"自守表示 $\leftrightarrow$ 向量丛"的桥梁：非分歧表示的数量信息，
+全部编码在曲线上的向量丛里。
+
+分歧情形要把 $\GL_n(\OO)$ 换小 \srcpage{5}：
+\[
+\GL_n(F)\backslash \GL_n(\A_F)\Big/
+\Big({\prod_{x\notin\{x_i\}}}\GL_n(\OO_x)\times\prod_{i=1}^{N}K_{x_i}\Big),
+\qquad
+K_{x_i}=\text{Iwahori 子群},
+\]
+这时对象升级为 $X$ 上的\textbf{主 $G$-丛}（principal $G$-bundles）。
+讲义在第 5 页末尾画了一个 Iwahori 子群的"房"（alcove）示意 \srcpage{5}——
+这已经是几何 Langlands 的语言：从表示论过渡到 $G$-丛的模空间。
+
+\section{术语对照}
+
+本讲首次出现的术语（完整表见 \texttt{source/terms.tsv}）：
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+中文 & 英文 / 记号 & 页\\
+\midrule
+函数域 & $F=\F_q(X)$ & 1\\
+射影直线 & $\mathbb{P}^1$ & 1\\
+可分闭包 & $\bar F$ & 1\\
+平展基本群 & $\pi_1^{\mathrm{ét}}(X\setminus\{x_i\})$ & 2\\
+Drinfeld / Lafforgue 定理 & $n=2$ / $n\ge2$ & 2\\
+局部域 & $F_x=\F_{q_x}((t_x))$ & 3\\
+整数环 & $\OO_x=\F_{q_x}[[t_x]]$ & 3\\
+非分歧表示 & unramified representation & 4\\
+Weil 引理 & $\GL_n(F)\backslash\GL_n(\A_F)/\GL_n(\OO)$ & 5\\
+Iwahori 子群 & $K_{x_i}=\mathrm{Iw}$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{讲义页与章节对照}
+\addcontentsline{toc}{section}{讲义页与章节对照}
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+讲义页 & 内容\\
+\midrule
+p.1 & 四条路线图；Taniyama--Shimura--Weil；$\Q\leadsto\F_q(X)$；$\F_q$；$\mathbb{P}^1$；$\bar F$ 与 $\Gal$\\
+p.2 & $\Gal(\bar F/F)=\varprojlim\pi_1^{\mathrm{ét}}$；对应与 Drinfeld/Lafforgue；曲面纤维化\\
+p.3 & $\A_F$；数域 vs 函数域的完备化；$\mathbb{P}^1$ 的点；$\OO_x$\\
+p.4 & 自守表示；$\pi=\bigotimes'\pi_x$；$K_x$；非分歧判据\\
+p.5 & $\dim\pi^{\GL_n(\OO)}=1$；Weil 引理；向量丛；Iwahori 与主 $G$-丛\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vfill
+\noindent\footnotesize
+来源：KITP miniprogram \emph{Gauge Theory and Langlands Duality}, talk \texttt{frenkel3},
+2008-07-23，讲义 5 页（纯扫描手写，无文字层）。
+本文件为等级 B 中文重述，不主张与讲者原意逐句一致；引用讲者观点请回看录像对应时间戳。
+
+\end{document}
