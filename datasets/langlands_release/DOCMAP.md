@@ -42,7 +42,7 @@ graph TD
 | M1 | 证明与主源 | math | 7 | 286 | 0 | 0 |
 | M2 | 导论、讲义与综述 | math | 18 | 1811 | 0 | 0 |
 | M3 | 几何 Satake、Hecke 与量子 Langlands | math | 10 | 591 | 0 | 0 |
-| M4 | shtuka、局部与函数域 | math | 13 | 378 | 0 | 0 |
+| M4 | shtuka、局部与函数域 | math | 14 | 516 | 0 | 0 |
 | M5 | Hitchin、Higgs 与谱簇 | math | 7 | 338 | 0 | 0 |
 | M6 | 范畴、叠与 D-模工具 | math | 14 | 2336 | 0 | 0 |
 | M7 | 顶点代数与手征代数 | math | 2 | 0 | 0 | 0 |
