@@ -11,8 +11,9 @@
 | 文件 | 条数 | 状态 | 来源 |
 | --- | --- | --- | --- |
 | `data/sy02-27.bricks.jsonl` | 286 | 已核 | 《无穷范畴讲义》`资料卡/02-命题.tsv`（13 列母版） |
-| `data/dag01.bricks.jsonl` | 1,790 | raw | 《导出代数几何 第一卷》LaTeX 源（`\pnum` + 定理环境） |
-| `data/dag02.bricks.jsonl` | 1,594 | raw | 《导出代数几何 第二卷》LaTeX 源 |
+| `data/dag01.bricks.jsonl` | 1,763 | raw | 《导出代数几何 第一卷》LaTeX 源（`\pnum` + 定理环境） |
+| `data/dag02.bricks.jsonl` | 1,560 | raw | 《导出代数几何 第二卷》LaTeX 源 |
+| `data/sy02-33.bricks.jsonl` | 54 | raw | 《几何 Langlands 理论导论（陈麟）》`chapters/*.tex` |
 
 字段（schema.json v0）：
 
@@ -50,6 +51,14 @@ PY="C:/Users/admin/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/pyt
   --path "08_source_code/DAG01_导出代数几何第一卷" --out data/dag01.raw.jsonl
 "$PY" tools/map_pages.py --pdf "08_source_code/DAG01_导出代数几何第一卷/成品/vol1.pdf" \
   --bricks data/dag01.raw.jsonl --out data/dag01.bricks.jsonl
+
+# 2b) 每章一个 .tex、环境带 {标题}{编号} 的书（陈麟）
+"$PY" tools/extract_tex.py --src "08_source_code/SY02-33_.../源码/chapters" \
+  --pkg SY02-33 --title "几何 Langlands 理论导论（陈麟）" --out data/sy02-33.bricks.jsonl
+
+# 2c) 连依赖边 + 去重
+"$PY" tools/link_deps.py --bricks data/dag01.bricks.jsonl data/dag02.bricks.jsonl
+"$PY" tools/dedupe.py --bricks data/dag01.bricks.jsonl data/dag02.bricks.jsonl
 
 # 3) 校验
 "$PY" tools/validate.py --raw data/dag01.bricks.jsonl data/dag02.bricks.jsonl

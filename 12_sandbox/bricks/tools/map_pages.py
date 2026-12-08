@@ -97,6 +97,24 @@ def main():
         if best:
             prev_by_ch[r["loc"]["block"]] = best
 
+    # 页偏移回填：成品页 = 原书页 + 中位偏移（命中样本足够一致时）
+    deltas = sorted(r["anchors"]["product_pdf_page"] - r["anchors"].get("orig_page", 0)
+                    for r in rows if r["anchors"]["product_pdf_page"]
+                    and (r["anchors"].get("orig_page") or 0) > 0)
+    if deltas:
+        med = deltas[len(deltas) // 2]
+        good = sum(1 for d in deltas if abs(d - med) <= 2)
+        if good >= 0.6 * len(deltas):
+            filled = 0
+            for r in rows:
+                o = r["anchors"].get("orig_page") or 0
+                if not r["anchors"]["product_pdf_page"] and o:
+                    pg = o + med
+                    if 1 <= pg <= len(pages):
+                        r["anchors"]["product_pdf_page"] = pg
+                        filled += 1
+            print(f"[info] 页偏移回填 {filled} 条（offset={med}, 一致率 {good/len(deltas):.0%}）")
+
     out = a.out or a.bricks
     with open(out, "w", encoding="utf-8") as f:
         for r in rows:

@@ -4,17 +4,24 @@
 > 设计依据：`../docs/00_顶层设计报告_v0.1.md`（编译器优先）、`../docs/02_路线图.md`（90 天只做复现性 + 公开 preview）、
 > `C:\Users\admin\Desktop\数译发布\证明沙盒\积木盘点_v0.1_2026-12-07.md`、`证明沙盒\计划书_v0.1_2026-12-07.md`。
 
-## 当前状态（2026-12-07 夜）
+## 当前状态
 
 | 层 | 数量 | 说明 |
 | --- | --- | --- |
-| 已人工审过的积木 | 286 | SY02-27《无穷范畴讲义》`资料卡/02-命题.tsv` 286 行，状态「已核」，13 列（含假设/结论/证明骨架/依赖/label/quote） |
-| 机器抽出的原始积木 | 3,384 | DAG 第一卷 1,790 + 第二卷 1,594，status=raw，schema 校验 0 error |
-| 合计 | 3,670 | |
+| 已人工审过的积木 | 286 | SY02-27《无穷范畴讲义》`资料卡/02-命题.tsv`，状态「已核」，13 列（含假设/结论/证明骨架/依赖/label/quote） |
+| 机器抽出的原始积木 | 3,377 | DAG01 1,763 + DAG02 1,560 + SY02-33 54，status=raw，schema 校验 0 error |
+| **合计** | **3,663** | |
 
-DAG 原始积木构成：paragraph 1,461 / definition 385 / proposition 319 / lemma 301 / remark 277 / corollary 277 /
-theorem 196 / construction 128 / notation 29 / conjecture 10 / example 1。
-其中「paragraph」是 `\pnum{}` 编号段落（含公式与叙述），「definition」等是按中文关键词猜的类型，**未经人审**。
+各文件构成（2026-12-08 夜）：
+
+| 文件 | 条数 | 类型分布 | 依赖边 | 成品页锚 |
+| --- | --- | --- | --- | --- |
+| `data/sy02-27.bricks.jsonl` | 286 | 定义 94 / 命题 80 / 定理 60 / 构造 15 / 例 12 / 推论 10 | 286（表内自带） | 286（100%） |
+| `data/dag01.bricks.jsonl` | 1,763 | 段落 829 / 定义 192 / 引理 159 / 命题 152 / 按语 143 / 推论 113 / 定理 88 / 构造 71 / 记号 16 | 331（18.8%） | 1,591（90.2%） |
+| `data/dag02.bricks.jsonl` | 1,560 | 段落 581 / 定义 186 / 命题 167 / 推论 162 / 引理 142 / 按语 134 / 定理 107 / 构造 57 / 记号 13 / 猜想 10 / 例 1 | 352（22.6%） | 1,354（86.8%） |
+| `data/sy02-33.bricks.jsonl` | 54 | 定理 21 / 引理 9 / 命题 7 / 定义 6 / 按语 6 / 猜想 4 / 推论 1 | 0 | 37（68.5%） |
+
+「段落」= `\pnum{}` 编号段落（含公式与叙述），「定义/引理/…」= 按中文关键词猜的类型，**均未经人审**。
 
 ## 目录
 
@@ -25,42 +32,57 @@ theorem 196 / construction 128 / notation 29 / conjecture 10 / example 1。
 ├── schema.json              # brick v0 结构（必填/枚举/锚点规则）
 ├── data/
 │   ├── sy02-27.bricks.jsonl # 286 条，status=已核
-│   ├── dag01.bricks.jsonl   # 1,790 条，status=raw，带 product_pdf_page
-│   └── dag02.bricks.jsonl   # 1,594 条，status=raw，带 product_pdf_page
+│   ├── dag01.bricks.jsonl   # 1,763 条，status=raw
+│   ├── dag02.bricks.jsonl   # 1,560 条，status=raw
+│   └── sy02-33.bricks.jsonl # 54 条，status=raw
 └── tools/
-    ├── import_props.py      # 02-命题.tsv → bricks
+    ├── import_props.py      # 02-命题.tsv → bricks（A 母版 13 列 / B 通用表）
     ├── extract_dag.py       # DAG 源码 → bricks（\pnum + 定理环境）
-    ├── map_pages.py         # 用成品 PDF 回填 product_pdf_page
+    ├── extract_tex.py       # 每章一个 .tex、环境带 {标题}{编号} 的书（陈麟）→ bricks
+    ├── map_pages.py         # 用成品 PDF 回填 product_pdf_page（章跨度 + 行首编号 + 偏移回填）
+    ├── link_deps.py         # 依赖边：\ref{label} 与中文「定理 X.Y.Z / 第 N 章定理 X.Y.Z」
+    ├── dedupe.py            # 按陈述文本去重，环境记录优先于 \pnum 段落
     └── validate.py          # schema 校验（--raw 模式只查通用字段）
 ```
 
-## 已完成
+## 2026-12-07（D0–D1）
 
-- D0（12-07 白天）：盘点仓库已有的「积木块」——3,249 张资料卡、1,023 行命题表、154 张 GLC 卡、
-  47 条 Lean 陈述（21 certified）、353 条 units_v0（deps 全空）；结论是「解释型资料卡多，陈述型积木少」。
-- D1（12-07 晚）：
-  1. 冻结 `schema.json` v0：`brick_id/kind/work/loc/statement_zh/anchors/status` 必填；三锚为
-     `orig_page/product_pdf_page/translation_anchor`。
-  2. `import_props.py` 跑通 A 母版 13 列表（SY02-27）与 B 通用表（02-命题.tsv 标准列）。
-  3. `extract_dag.py` 跑通两卷：跳过 preamble/main，按 `% source: vol1 p.N-M` 取原书页范围，
-     `\pnum{}` 段落与 `theorem/definition/lemma/proposition/corollary/conjecture/construction/example/remark`
-     环境双通道抽取；同类编号以「块」限定（各章编号从 1 重起，不加块前缀会撞 id）。
-  4. `map_pages.py` 用成品 PDF 的目录切章，按「编号在行首」优先回填 `product_pdf_page`；
-     DAG01 命中 1,618/1,790（90.4%），DAG02 命中 1,388/1,594（87.1%）。
-  5. `validate.py`：DAG 两卷 3,384 条 **0 error**；SY02-27 286 条 0 error。
+- D0：盘点已有「积木块」——3,249 张资料卡、1,023 行命题表、154 张 GLC 卡、47 条 Lean 陈述（21 certified）、
+  353 条 units_v0（deps 全空）；结论是「解释型资料卡多，陈述型积木少」。
+- D1：冻结 `schema.json` v0；`import_props.py` 导入 SY02-27 286 条（0 error）；
+  `extract_dag.py` 抽出 DAG01 1,790 / DAG02 1,594 条 raw（0 error）；
+  `map_pages.py` 首版页锚命中 90.4% / 87.1%。
+
+## 2026-12-08（D2，夜）
+
+新增与变化：
+
+1. **新增 SY02-33《几何 Langlands 理论导论（陈麟）》54 条**（`extract_tex.py`）：
+   定理 21、引理 9、命题 7、定义 6、按语 6、猜想 4、推论 1；原书页来自 `\srcpage{}`，
+   成品页锚自动回填 37/54（68.5%），其余 17 条留在 `product_pdf_page=0` 待人审。
+   **说明**：这本书环境齐全但编号陈述只有 54 条——12 个 `note` 里 6 个用 `\numberednote` 给号（已收），
+   另外 6 个无号；6 个 `example` 无号且无 `{编号}` 参数，未收。达不到计划里的 80–120 条。
+2. **DAG 两卷重跑 + 去重**：1790→**1,763**（删 27 条与定理环境重复的 `\pnum` 段落）、
+   1594→**1,560**（删 34 条），`dedupe.py` 按陈述 md5 去重、环境记录优先。
+3. **依赖边首次成网**（`link_deps.py`）：DAG01 331 条（18.8%）、DAG02 352 条（22.6%）；
+   同号多义时按成品页邻近消歧。SY02-33 为 0：该书定理环境里没有 `\label`，交叉引用都写在正文叙述里，
+   `\ref` 全指向章/节，暂不连。
+4. `map_pages.py` 加「页偏移回填」：命中样本的成品页−原书页偏移足够一致时，用中位偏移补 0 值。
 
 ## 已知问题（下一批修）
 
 1. **类型靠关键词猜**：`definition` 里混有「本章定义…」的叙述段落；人审时必须逐条改。
-2. **页锚有 8–13% 未命中**（纯公式段、跨页段），另有约 3% 回退（同章内页号倒退），
-   已标 `product_pdf_page=0` 或保留候选值，D3 人审时用 `translation_anchor` 校正。
-3. **依赖边全空**：`deps` 需要从 `\ref/\cite` 与原文「由定理 X 得」重建，这是 D2 的主要工作。
-4. **重号**：`\pnum` 段落与紧随其后的无编号环境可能描述同一件事（本批未合并），合并规则写在 D2。
+2. **页锚缺口**：DAG 约 10–13%、SY02-33 约 31% 未命中（纯公式段、跨章编号歧义、跨页段）。
+3. **依赖边偏少**：DAG 只有约两成陈述显式引用编号；其余依赖要从「由…得」「见 §」、证明骨架里补。
+4. **段落噪声**：`\pnum` 段落里有「以下是…：」「我们断言：」这类导语（DAG 共 99 条 <10 字），
+   人审时合并或丢弃。
+5. **SY02-33 类型单一**：只有 54 条，且 example 未收；若要用它当主矿脉之一，需从章节正文抽
+   「带编号的段落」或从 154 张概念卡抽定义。
 
 ## 下一步
 
-- D2：DAG 两卷去重 + 依赖边（`\ref{thm:...}` → brick_id）+ 页锚校正 + 类型复核（先 120 条 pilot）。
-- D3：人审 120 条（DAG01 40 + DAG02 40 + SY02-27 40），达到 `reviewed` 才进盒。
+- D3：人审 120 条（DAG01 40 + DAG02 40 + SY02-27 40），达到 `reviewed` 才进盒；同步补 `疑点.tsv`。
+- D2b：从 SY02-33 章节正文抽带编号段落（目标 30–50 条），补足陈麟这一路。
 - D4：按《计划书》§7 写第一份说明书（sl₂ FLE 陈述层 10 页）。
 - D5：`taskgen.py` 出 10 个任务包，跑 L0 校验。
 - 每晚 18:00 由定时任务继续（`schedule-81f1133e-02be-47b2-8204-db91f0e4f0a7`）。
