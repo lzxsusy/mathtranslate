@@ -1,6 +1,6 @@
 # 数译 · 中文数学译注本语料与轨迹数据集
 
-本目录是 `数译`（Shuyi / mathtranslations）工程的对外数据包：**<!--stats:projects.total-->243<!--/stats--> 部**数学文献的中文译注本、它们的 LaTeX 工程源码、
+本目录是 `数译`（Shuyi / mathtranslations）工程的对外数据包：**<!--stats:projects.total-->244<!--/stats--> 部**数学文献的中文译注本、它们的 LaTeX 工程源码、
 段落级中文语料、术语与记号规范、资料卡、自然语言↔Lean 4 对齐卡，以及 AI 辅助翻译的过程轨迹与会话原始流。
 所有数字取自 `_meta/stats.json`（由 `python make_stats.py --write` 生成），定义与退役口径见 `_meta/口径.md`。
 
@@ -17,16 +17,16 @@
 |---|---|---|
 | `01_corpus_zh/` | 中文段落语料 `zh_paragraphs.jsonl`（**<!--stats:corpus.paragraphs-->51,496<!--/stats--> 段**，唯一 <!--stats:corpus.unique-->49,930<!--/stats-->；**<!--stats:corpus.packages-->85<!--/stats--> 个工程**有正文）、术语表 `termbase.jsonl`（**<!--stats:termbase.total-->2,400<!--/stats--> 条**）、**`数语规范/`**（术语 <!--stats:norm.terms-->2,776<!--/stats--> 条 / 记号 76 条 / 冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组 / 宏 <!--stats:norm.macros-->1,236<!--/stats--> 个，含三份规范：术语与记号、中文语体、对齐卡） | 从有正文的工程所对应的 LaTeX 源码中抽出正文段落（已去 LaTeX 命令、保留公式）与人工冻结术语；数语规范由 `tools/build_norm.py` 从 termbase 与两张冻结表合并生成，`--check` 作提交闸门 |
 | `02_trajectories/` | 精选 agent 任务轨迹 **<!--stats:trajectories-->402<!--/stats--> 条** | 任务意图 → 关键动作（工具调用序列）→ 验证证据 → 结论，四段式 |
-| `03_translations_meta/` | **<!--stats:translation_meta.projects-->227<!--/stats--> 部**译本的元数据、投稿信息与术语索引；预印本类成品 PDF 清单见 `_PDF清单.tsv` | 源码与工程文档统一放在 `08_source_code/`，本目录不重复保存；**本目录不保存任何成品 PDF**：预印本类走 Release 外链，图书类按 `COMPLIANCE.md` §4 申请，公开讲义类按 R3 随仓公开（成品放在 `08_source_code/<编号>/成品/`，如 SY01-24、SY07-09） |
+| `03_translations_meta/` | **<!--stats:translation_meta.projects-->228<!--/stats--> 部**译本的元数据、投稿信息与术语索引；预印本类成品 PDF 清单见 `_PDF清单.tsv` | 源码与工程文档统一放在 `08_source_code/`，本目录不重复保存；**本目录不保存任何成品 PDF**：预印本类走 Release 外链，图书类按 `COMPLIANCE.md` §4 申请，公开讲义类按 R3 随仓公开（成品放在 `08_source_code/<编号>/成品/`，如 SY01-24、SY07-09） |
 | `04_playbook/` | 翻译总纲、施工纪律（v2.1）、文献引进标准、待完成清单、环境改造、**形式化对齐路线** | 这套工程「怎么干」的规范 |
 | `05_seminar_witten/` | 威腾（Witten）文章研讨班产出与文献索引 | 研讨班任务书、errata、notes、one-pager、253 篇索引 |
 | `06_sessions_raw/` | 全量会话语料（脱敏、zst 压缩） | **4 个分片 / <!--stats:session_bytes|mb-->144.6 MB<!--/stats-->**（Release 附件），仓库只留抽取脚本与分片说明；消息条数与字符数属当日快照，重构后不再在文档里手写 |
 | `07_originals/` | 原文获取指引与书目信息（**不含原文 PDF**） | 本库不发布、不托管、不给原文直链；arXiv 原文请到 arXiv 按编号获取，图书请走出版社/图书馆 |
 <<<<<<< HEAD
-| `08_source_code/` | **<!--stats:projects.total-->243<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->231<!--/stats--> 部带 `源码/*.tex`；12 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/05-19/05-20/05-21/05-22`） |
+| `08_source_code/` | **<!--stats:projects.total-->244<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->232<!--/stats--> 部带 `源码/*.tex`；12 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/05-19/05-20/05-21/05-22`） |
 | `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->93<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,081<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
 =======
-| `08_source_code/` | **<!--stats:projects.total-->243<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->231<!--/stats--> 部带 `源码/*.tex`；12 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/05-19/05-20/05-21/05-22`） |
+| `08_source_code/` | **<!--stats:projects.total-->244<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->232<!--/stats--> 部带 `源码/*.tex`；12 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/05-19/05-20/05-21/05-22`） |
 | `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->93<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,081<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
 >>>>>>> atomgit/main
 | `MEMORANDUM_01_论证精读与语料生产.md` | **强制前置读本**：精读与语料生产的科学规程（七条铁律、七级证据、三席三轮协议、unit 八字段、八道闸门、十条红线） | 任何人/智能体开工前必须通读；与任务书冲突时以它为准；网页版 `site/memo.html` |
@@ -48,14 +48,14 @@
 | `03_translations_meta/<编号>/成品/` 的 41 部预印本成品 PDF | <!--stats:pdf.bytes|mb-->50.8 MB<!--/stats--> | 仅限 arXiv / 开放许可底本；逐部直链见 `03_translations_meta/_PDF清单.tsv` |
 
 <<<<<<< HEAD
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->26,024<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->771.9 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->26,217<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->774.4 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 =======
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->26,024<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->771.9 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->26,217<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->774.4 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 >>>>>>> atomgit/main
 
 ## 合规
 
-四级发布模型与 9 条红线见 [`COMPLIANCE.md`](./COMPLIANCE.md)：L1 自产全公开、L2 译文公开受限、L3 成品仅外链、L4 原本/扫描件/影印件禁入。每部底本的权利状态、成品去向登记在 [`RELEASE_REGISTER.csv`](./RELEASE_REGISTER.csv)（<!--stats:sources.rows-->243<!--/stats--> 行，逐部有台账；其中 1 条为尚未入库的 `SY02-25`，见 `_meta/资产清点.md`）；提交前的自动检查由 `tools/check_compliance.py` 与 `tools/check_numbers.py` 完成。2026-11-16 的独立评估与整改记录见 [`ASSESSMENT_2026-11-16.md`](./ASSESSMENT_2026-11-16.md)（历史快照）。
+四级发布模型与 9 条红线见 [`COMPLIANCE.md`](./COMPLIANCE.md)：L1 自产全公开、L2 译文公开受限、L3 成品仅外链、L4 原本/扫描件/影印件禁入。每部底本的权利状态、成品去向登记在 [`RELEASE_REGISTER.csv`](./RELEASE_REGISTER.csv)（<!--stats:sources.rows-->244<!--/stats--> 行，逐部有台账；其中 1 条为尚未入库的 `SY02-25`，见 `_meta/资产清点.md`）；提交前的自动检查由 `tools/check_compliance.py` 与 `tools/check_numbers.py` 完成。2026-11-16 的独立评估与整改记录见 [`ASSESSMENT_2026-11-16.md`](./ASSESSMENT_2026-11-16.md)（历史快照）。
 
 ## 数据来源与生成方式
 
