@@ -1,0 +1,227 @@
+% KIT-001 · Frenkel 2008 · Introduction to the Langlands Program, I
+% 中文要点笔记（非逐字稿）。锚点约定：[p=N] = KITP 讲义 PDF 第 N 页；
+% [t=hh:mm:ss] = KITP 录像时间。讲义与录像版权归 UC Regents / 讲者，
+% 本文件只做中文重述与 LaTeX 重排，不翻印手写页面。
+\documentclass[11pt,UTF8]{ctexart}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+
+\newcommand{\KIT}{KIT-001}
+\newcommand{\srcpage}[1]{\textcolor{gray}{\small[p=#1]}}
+\newcommand{\srctime}[1]{\textcolor{gray}{\small[t=#1]}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Hyp}{\mathbb{H}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \KIT{} · Edward Frenkel, \emph{Introduction to the Langlands Program, I}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 朗兰兹纲领导引（第一讲）\\[2pt]
+\large Edward Frenkel · KITP 2008-07-21 · 中文要点笔记}
+\author{数译 · 视频语料工程}
+\date{v1 · 2026-12-08}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者的原话、手写页与录像版权归 UC Regents 与讲者本人；本文件只把
+\textbf{板书的数学内容}用中文重述、用 \LaTeX{} 重排，并给出两个可回查的锚点：
+\texttt{[p=N]} 指 KITP 讲义 PDF 的第 $N$ 页，\texttt{[t=hh:mm:ss]} 指录像时间。
+凡是"讲者认为/讲者强调"这类判断，都标了时间戳；没有时间戳的是本文件的整理与衔接语。
+\end{tcolorbox}
+
+\section{开场：一张三栏表}
+
+Frenkel 用一张三栏表开场，把三个看似无关的世界并排放：数论、$\F_q$ 上的代数曲线、
+黎曼面 \srcpage{1}\srctime{00:01:56}。整讲的结构就长在这张表上。
+
+\begin{center}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.30\textwidth}p{0.30\textwidth}@{}}
+\toprule
+\textbf{数论} & \textbf{$\F_q$ 上代数曲线} & \textbf{黎曼面 $\Sigma$}\\
+\midrule
+$\Q$，有理数域 & $F=\F_q(X)$，$X$ 为 $\F_q$ 上曲线 & $\Sigma$ 上的复几何、各种模空间\\
+$\Q$ 的有限扩张 & $F$ 的有限扩张 & $\Sigma$ 的覆盖\\
+$\Z$，整数环 & $\mathcal{O}_F=\F_q[t]$ & ——\\
+素理想 $p\Z$ & 素理想，如 $(t)$ & 点 $x\in\Sigma$\\
+$\Q/p\Z\cong\F_p$ & $\mathcal{O}_F/(t)\cong\F_q$ & 剩余域 $\mathbb{C}$\\
+特征 $0$ & 特征 $p$ & 特征 $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+几处细节，讲者都写在黑板上了 \srcpage{1}：
+
+\begin{itemize}[leftmargin=1.4em]
+  \item $\F_p=\{0,1,\dots,p-1\}$，加法与乘法取模 $p$；更一般地 $\F_q$，$q=p^n$，
+        是 $\F_p$ 的 $n$ 次扩张。
+  \item 曲线的函数域取 $X=\mathbb{P}^1$ 时最直观：
+        $F=\F_q(t)=\{\,P(t)/Q(t)\mid P,Q\in\F_q[t]\,\}$，整数环就是多项式环 $\F_q[t]$。
+        于是"分母的零点"扮演了数论里"素数"的角色 \srcpage{1}。
+  \item 反方向：$\Q$ 是在 $\Z$ 上把多项式方程的根都添进去得到的；每添一批根就得到
+        $\Q$ 的一个扩张 $F$ \srcpage{2}。最熟悉的例子是 $F=\Q(i)$，
+        $\Gal(F/\Q)=\{1,z\mapsto\bar z\}\cong\Z/2$ \srcpage{2}。
+\end{itemize}
+
+\section{局部化：素数、剩余域、两种特征}
+
+把三栏表往下压一层，就得到"局部"图像 \srcpage{2}：
+
+\[
+\Z\ \supset\ p\Z,\qquad \Q/p\Z\cong\F_p;
+\qquad
+\mathcal{O}_F=\F_q[t]\ \supset\ (t),\qquad \mathcal{O}_F/(t)\cong\F_q .
+\]
+
+讲者在这里特意停了一下：$\Q$ 的特征是 $0$，$\F_q$ 的特征是 $p$
+\srcpage{2}\srctime{00:15:14}。
+这一点决定了后面两条路线在技术上的分岔——数论一侧要处理特征 $0$ 的域，
+曲线一侧则整体活在特征 $p$ 里。
+
+黑板上还写了 Weil 的名字 \srcpage{2}：曲线一侧的 Langlands 纲领（后来叫
+\emph{几何 Langlands}）在形式上就是"把数论那套搬到 $\F_q$ 上曲线"，而它在物理里的
+来源是 $S$-对偶与镜像对称 \srcpage{2}。这句话是本讲后半段的伏笔。
+
+\section{伽罗瓦表示从哪里来}
+
+真正被 Langlands 纲领比较的对象是\textbf{表示}，不是域本身。取代数闭包
+$\Qbar$（把所有整系数多项式的根都添进去），得到绝对伽罗瓦群
+$\Gal(\Qbar/\Q)$ \srcpage{3}\srctime{00:21:06}。要看它的有限维表示，最自然的来源是代数簇的上同调。
+
+椭圆曲线是最小的例子 \srcpage{3}：
+\[
+E:\ y^2=x^3+ax+b,\qquad a,b\in\Q .
+\]
+取平展上同调 $H^m_{\mathrm{ét}}(Z\otimes\Qbar,\Q_\ell)$\srctime{00:31:08}，其中 $\Q_\ell$ 是
+$\ell$ 进数域，即 $\Q$ 的完备化：元素形如 $\sum_{n\ge -N}a_n\ell^n$，系数
+$a_n\in\{0,\dots,\ell-1\}$，加法与乘法带进位，特征 $0$ \srcpage{3}。
+
+关键事实 \srcpage{3}：
+\[
+\Gal(\Qbar/\Q)\ \curvearrowright\ H^1_{\mathrm{ét}}(E\otimes\Qbar,\Q_\ell)\cong\Q_\ell^{\oplus 2},
+\]
+于是每条椭圆曲线都给出 $\Gal(\Qbar/\Q)$ 的一个二维表示。这类来自代数簇上同调的表示，
+讲者称为 \emph{motivic}（动机的）\srcpage{3}\srctime{00:35:58}。
+
+\section{类比：伽罗瓦群与基本群}
+
+本讲最重要的一步类比写在第四页 \srcpage{4}\srctime{00:39:39}：
+\[
+\Gal(\Qbar/\Q)\quad\longleftrightarrow\quad \pi_1(\Sigma,\sigma),
+\]
+右边是黎曼面 $\Sigma$ 的基本群，$\sigma$ 是基点。类比的支点是"覆盖"：
+$\mathbb{C}(\widetilde{\Sigma})\supset\mathbb{C}(\Sigma)$ 是函数域的扩张，
+覆盖变换（deck transformation）就是 $\pi_1$ 的元素\srctime{00:40:54}；数论一侧对应的是
+$\Qbar\supset\Q$ 与它的自同构群 \srcpage{4}。
+
+讲者把类比再往细处推了一层 \srcpage{4}：$\Gal(\Qbar/\Q)$ 对应的是
+\emph{带 punctures 的} 曲线的基本群的逆向极限
+$\varprojlim \pi_1(\Sigma\setminus\{x_1,\dots,x_n\})$，而"非分歧"的部分对应
+$\varprojlim \pi_1(\Sigma_{\text{punctured}})$ 再往下的 $\pi_1(\Sigma)$。
+换句话说，分歧对应 punctures：每去掉一个点，就多一份惯性群
+\srctime{00:42:05}。
+
+黑板下方还有一行"$\Z$ 上的簇 $\leftrightarrow$ $X$ 上的簇"的对照 \srcpage{4}：
+$\Z$ 上的概形（$\operatorname{Spec}\Z$ 上的 scheme）对应 $X$ 上的概形，
+上同调一侧则是 $H^m(Z_p,\mathbb{Q})$ 与 $\pi_1(\Sigma_p)$ 的对应 \srcpage{4}。
+这里的字迹比较挤，具体表述以讲者原文为准。
+
+\section{朗兰兹对应：本讲的结论}
+
+最后一页给出对应本身 \srcpage{5}。讲者先解释为什么伽罗瓦表示"带着算术信息"：
+它有一族 \emph{Frobenius 特征值} $\mathrm{Fr}_p$，对几乎所有素数 $p$ 有定义
+\srcpage{5}\srctime{00:48:39}。
+以椭圆曲线 $E:y^2=x^3+ax+b$，$a,b\in\Z$ 为例，对每个素数 $p$ 数方程在 $\F_p$ 上的解，
+解的个数大约是 $p+1$ 加减一个误差项 \srcpage{5}——这个误差项正是 $\mathrm{Fr}_p$ 的迹
+\srctime{00:53:46}。
+
+于是对应写成 \srcpage{5}：
+\[
+\left\{
+\begin{array}{c}
+\text{不可约 } n \text{ 维}\\
+\text{motivic 伽罗瓦表示}\\
+\text{of } \Gal(\Qbar/\Q)
+\end{array}
+\right\}
+\ \longleftrightarrow\
+\left\{
+\begin{array}{c}
+\text{不可约尖点自守表示}\\
+\text{of } \GL_n(\mathbb{A}_\Q)\\
+\text{（外加若干条件）}
+\end{array}
+\right\}
+\]
+其中 $\mathbb{A}_\Q$ 是 $\Q$ 的阿代尔环。对应的"数值证据"是特征值的匹配 \srcpage{5}\srctime{00:55:37}：
+\[
+\{\mathrm{Fr}_p\ \text{的特征值}\}_{p\ \text{几乎全部}}
+\ \longleftrightarrow\
+\{\text{Hecke 特征值}\}_{p\ \text{几乎全部}} .
+\]
+
+讲者在最后把物理侧也摆了出来 \srcpage{5}\srctime{01:00:00}：一侧是 $B$-膜，另一侧是 $A$-膜
+（Fukaya 范畴那一侧），并写了 $q$-展开 $\sum a_n q^n$。这是"几何 Langlands
+$=$ 镜像对称的一个特例"这条线索的入口，也正是 2008 年这场研究会的主题。
+
+\section{术语对照}
+
+本讲首次出现的术语（完整表见 \texttt{source/terms.tsv}）：
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+中文 & 英文 / 记号 & 页\\
+\midrule
+函数域 & $F=\F_q(X)$ & 1\\
+整数环 & $\mathcal{O}_F=\F_q[t]$ & 1--2\\
+伽罗瓦群 & $\Gal(F/\Q)$ & 2\\
+平展上同调 & $H^m_{\mathrm{ét}}(Z\otimes\Qbar,\Q_\ell)$ & 3\\
+动机表示 & motivic representation & 3\\
+弗罗贝尼乌斯特征值 & Frobenius eigenvalues $\mathrm{Fr}_p$ & 5\\
+尖点自守表示 & cuspidal automorphic representation & 5\\
+赫克特征值 & Hecke eigenvalues & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{讲义页与章节对照}
+\addcontentsline{toc}{section}{讲义页与章节对照}
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+讲义页 & 内容\\
+\midrule
+p.1 & 三栏表；$\F_p$、$\F_q$；$F=\F_q(t)$、$\mathcal{O}_F=\F_q[t]$\\
+p.2 & $\Z\supset p\Z$ 与 $\mathcal{O}_F\supset(t)$；char $0$ vs char $p$；Weil；$\Q(i)$ 的例子\\
+p.3 & $\Qbar$、$\Gal(\Qbar/\Q)$；椭圆曲线与平展上同调；$\Q_\ell$；motivic 表示\\
+p.4 & 与 $\pi_1(\Sigma,\sigma)$ 的类比；punctures 与分歧；$\Z$ 上的概形 vs $X$ 上的概形\\
+p.5 & Frobenius 特征值；解的个数 $\approx p+1\pm$；朗兰兹对应；$B$-膜/$A$-膜\\
+p.6 & 空白页（仅少量铅笔痕迹）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vfill
+\noindent\footnotesize
+来源：KITP miniprogram \emph{Gauge Theory and Langlands Duality}, talk \texttt{frenkel1},
+2008-07-21，录像 61 分 30 秒，讲义 6 页（纯扫描手写，无文字层）。
+本文件为等级 B 中文重述，不主张与讲者原意逐句一致；引用讲者观点请回看录像对应时间戳。
+
+\end{document}
