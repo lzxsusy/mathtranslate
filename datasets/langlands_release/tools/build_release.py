@@ -68,7 +68,7 @@ PATCH = {
     "SY02-53": "M1", "SY02-35": "M1", "SY02-33": "M2", "SY02-09": "M2",
     "SY02-08": "M2", "SY02-15": "M4", "SY02-26": "M4", "SY02-28": "M4",
     "SY02-30": "M4", "SY02-32": "M4", "SY02-39": "M4", "SY02-72": "M4",
-    "SY02-18": "M4", "SY02-19": "M4",
+    "SY02-18": "M4", "SY02-19": "M4", "SY02-59": "M6",
 }
 GMN = {"SY01-27", "SY01-28", "SY01-29", "SY01-30", "SY05-11"}
 
@@ -92,7 +92,8 @@ CARD_DIRS = {
     "frenkel09": "SY02-51", "gaits04": "SY02-13", "qlc": "SY02-71",
     "hausel22": "SY05-29", "yao17": "SY02-43", "ags": "SY02-50",
     "cdm14": "SY02-12", "bdh": "SY02-14", "kshms": "SY01-25",
-    "lawrge24": "SY02-15", "pchar2": "SY02-53",
+    "lawrge24": "SY02-15", "pchar2": "SY02-53", "sy0258": "SY02-58",
+    "sy0259": "SY02-59",
 }
 
 TITLE_RULES = [
@@ -401,7 +402,7 @@ def write_root_readme(path, rel):
     for sid, s in rel["splits"].items():
         L.append(f"| {sid} | {s['name']} | {s['side']} | {s['works']} | {s['statements']} | "
                  f"{s['zh_paras']} | {s['units']} | {s['cloze']} | {s['cards']} |")
-    L += ["", f"合计：{rel['totals']['works']} 部 / 陈述 {rel['totals']['statements']} / "
+    L += ["", f"合计（本发布层）：{rel['totals']['works']} 个作品 / 陈述 {rel['totals']['statements']} / "
               f"证明 {rel['totals']['proofs']} / 中文段 {rel['totals']['zh_paras']} / "
               f"单元 {rel['totals']['units']} / 填空 {rel['totals']['cloze']}。", "",
           "## 文件", "",
