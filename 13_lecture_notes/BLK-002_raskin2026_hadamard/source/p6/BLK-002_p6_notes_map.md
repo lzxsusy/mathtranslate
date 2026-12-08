@@ -1,7 +1,6 @@
 # notes_map：讲义《射影曲线上的几何 Langlands》与 Hadamard 2026 第 6 讲录像的对应
 
-录像（B 站 `BV1pKwNzrEKK` 分 P 6/6，02:11:41）对应这组讲义；本次覆盖 00:00:00–01:30:00，内容落在 §5.2。
-这是 90 分钟切分的第一段，余下 01:30:00–02:11:41 次日续做；本表与英中对照只统计本段。
+录像（B 站 `BV1pKwNzrEKK` 分 P 6/6，02:11:41）对应这组讲义；本次覆盖 00:00:00–02:11:34，内容落在 §5.2。
 表中的「讲次」是讲义自身的讲次编号，不是 Hadamard 系列的第几讲；本讲是系列第 6/6 讲，按录像内容覆盖 §5.2。
 
 页码为讲义原文页码（tex 里 `\srcpage{N}` 的页码 +1，见 README「页码口径」）。
@@ -22,7 +21,7 @@
 | §4.2 | 第四讲 | Hecke 性质 | 未讲 |
 | §4.3 | 第四讲 | 几何 Langlands 对应 | 未讲 |
 | §5.1 | 第五讲 | Whittaker 系数 | 未讲 |
-| §5.2 | 第五讲 | 范畴化的几何 Langlands 等价 | 本次录像 84 块 |
+| §5.2 | 第五讲 | 范畴化的几何 Langlands 等价 | 本次录像 128 块 |
 
 ## §5.2 逐条对应
 
@@ -30,8 +29,8 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 5.2.9 | `thm:categorical-ultimate` | 定理 | 范畴化几何 Langlands，最终版 | 0–21 | 00:00:00–00:26:22 | 18 |
 | 5.2.11 | `rem:concrete` | 注 |  | 22–83 | 00:26:22–01:30:00 | 18 |
-| 5.2.8 | `thm:LG` | 定理 |  | 30–31 | 00:33:44–00:36:07 | 18 |
-| 5.2.10 | `rem:proof` | 注 |  | 51–54 | 00:57:11–01:01:22 | 18 |
+| 5.2.8 | `thm:LG` | 定理 |  | 30–90 | 00:33:44–01:37:11 | 18 |
+| 5.2.10 | `rem:proof` | 注 |  | 51–116 | 00:57:11–02:04:13 | 18 |
 | 5.2.1 | `ex:ev-loc` | 练习 |  | — | — | 20 |
 | 5.2.2 | `thm:loc-adjoint` | 定理 | Lurie, Gaitsgory--Rozenblyum | — | — | 20 |
 | 5.2.3 | `thm:action-factors` | 定理 | Drinfeld--Gaitsgory | — | — | 20 |
@@ -40,7 +39,7 @@
 | 5.2.6 | `cor:coeff-ff-cusp` | 推论 |  | — | — | 20 |
 | 5.2.7 | `rem:cohnilp` | 注 |  | — | — | 21 |
 
-## 钉不上讲义的段（`kind=aside`，共 15 块）
+## 钉不上讲义的段（`kind=aside`，共 35 块）
 
 这些段是听众提问、转场、临场发挥，讲义正文里没有对应条目，故 `anchor=null`：
 
@@ -61,3 +60,23 @@
 | 73 | 01:20:42–01:22:31 | 109s | but even for cusp forms for general reductive … |
 | 74 | 01:22:41–01:23:33 | 52s | And so this implies Arthur's form of the Raman… |
 | 77 | 01:24:42–01:25:47 | 65s | For example, being pure of weight zero essenti… |
+| 84 | 01:30:00–01:30:57 | 57s | whatever it is, and the other of which is just… |
+| 85 | 01:30:57–01:32:01 | 64s | because because um so to say like if you try t… |
+| 91 | 01:37:12–01:38:28 | 76s | Can you usually set inside of the tempered fun… |
+| 92 | 01:38:28–01:39:11 | 43s | global sections of LocSys^{arith}. Looks the w… |
+| 93 | 01:39:16–01:40:01 | 46s | funny construction. So what I'll do is... Sorr… |
+| 94 | 01:40:01–01:40:32 | 30s | I wrote just less than or equal to E, and then… |
+| 95 | 01:40:52–01:41:22 | 30s | Let me just make sure that... Like, if this we… |
+| 96 | 01:41:22–01:42:02 | 40s | It is absolutely the strongest thing possible,… |
+| 97 | 01:42:02–01:43:21 | 79s | The things that you're saying. Yeah, okay. So,… |
+| 117 | 02:04:13–02:05:00 | 47s | Is there some connection of this story we're h… |
+| 118 | 02:05:00–02:05:32 | 32s | and then the various properties maybe are, I d… |
+| 119 | 02:05:33–02:06:02 | 30s | So I believe there's a, in the geometric setti… |
+| 120 | 02:06:03–02:06:35 | 32s | I wouldn't, but I'm not saying that this is La… |
+| 121 | 02:06:35–02:07:24 | 49s | of that question we're asking now. Yeah, I don… |
+| 122 | 02:07:28–02:07:55 | 28s | Alright, which paper of Tony's is this? The bi… |
+| 123 | 02:08:01–02:09:00 | 59s | But, you know, it's a nice exercise to try to … |
+| 124 | 02:09:00–02:09:26 | 26s | So you can extract the filtration from staring… |
+| 125 | 02:09:26–02:10:11 | 45s | You might expect some order-reversing thing, b… |
+| 126 | 02:10:11–02:11:02 | 51s | That's known due to, I guess, my work with Joa… |
+| 127 | 02:11:02–02:11:34 | 32s | But that's the kind of thing that Sergei is su… |

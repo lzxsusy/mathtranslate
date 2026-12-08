@@ -509,3 +509,267 @@ restricted，也就是说几何的那一边，它映射到 IndCoh，这是一个
 > and there's a boring way which is that your ring can just be a product of these two factors and then you take this and that'll be a submodule and geometrically what that's corresponding to is saying like okay you can have some kind of like a little like here the geometric picture is like there's some little infinitesimal thing sticking up in this affine line but I'm saying that if you're actually reduced then your affine scheme will be a disjoint union of two pieces one of which is
 
 还有一种无聊的方式，就是你的环可以只是这两个因子的乘积，然后你取这个，那就会是一个子模，而几何上这对应的是说，好吧，你可以有某种像，这里几何图像就像是，在这条仿射直线里有某个小小的无穷小东西竖起来，但我是说，如果你实际上是约化的，那么你的仿射概形会是两片的无交并，其中一片是
+
+**[01:30:00–01:30:57]** p18 · §5.2 · 题外
+
+> whatever it is, and the other of which is just a point. So, yeah. And so just to complement, if at the very beginning O was omega on the stack of parameters, that would imply that it's only isolated points by exactly this. That is not correct. But you would have the same duality, I mean, no, it's not correct? well because you could argue in this I mean that any eigen I mean each time you have an eigen function it would arise as a sub I mean if O is omega yes and you can't argue as you just did in that case well but the point is that you can't just diagonalize the operators on compactly supported functions
+
+不管那是什么，而另一个只是一个点。对，就是这样。那么补充一句，如果一开始 O 就是参数叠上的 omega，那么正好由这一点就会推出它只有孤立点。这不对。但你会得到同样的对偶性，我是说，不，这不对吗？嗯，因为你可以在这上面论证，我是说，任何特征——我是说，每当你有一个特征函数，它都会作为一个子〔?〕出现，我是说，如果 O 是 omega，对——而在那种情况下你不能像刚才那样论证，嗯，但关键是，你不能只是在紧支函数上把这些算子对角化。
+
+**[01:30:57–01:32:01]** p18 · §5.2 · 题外
+
+> because because um so to say like if you try to diagonalize something that's like eisenstein then you've got an actual eisenstein series which isn't compactly supported yeah um yeah um yeah yeah and i guess um what i was explaining before is that you can check this is also sort of one of the known phenomenon in the business is that You're supposed to be able to ignore the SL_2 exactly in the case that you have a Whittaker model, and that follows from what I was explaining before, that this zeroth term in the filtration, the nilpotent being zero, is exactly the span of the Poincaré function. So, yeah, so what this is saying is like, if you, yeah. Could you explain what Eisenstein series would look like in this case of SL_2? Sense. In any sense you care to.
+
+因为，因为，嗯，这么说吧，如果你试图对角化某个像 Eisenstein 那样的东西，那你就得到了一个真正的 Eisenstein 级数，而它不是紧支的，对，嗯，对，嗯，对对。我猜，嗯，我之前解释过的是，你可以验证这一点，这也算是这一行里已知的现象之一，就是：在你拥有 Whittaker 模型的情形下，你应当能够正好忽略掉 SL_2，而这可以从我之前解释的东西推出，即滤过中的第零项、也就是幂零元取零的那一项，正好是 Poincaré 函数的张成。所以，对，那么这里说的是，如果你，对。你能不能解释一下在 SL_2 这种情形下 Eisenstein 级数会是什么样子？意义。在任何你愿意的意义上。
+
+**[01:32:01–01:33:18]** p18 · §5.2 · `thm:LG` · 定义
+
+> To take it. I feel like I'll just write down the definition of what X and Y series are. I'll try to find a better sense for my question. You can move on in the meantime if you like. Let me, let me, I'll just... Or how about this? Oh no, you're just going to... No. Yeah, I'll probably just say nothing, but it's quick enough. So what I call Eisenstein series here, sometimes maybe it's better to call pseudo-Eisenstein series. So there's this operator where you do sort of pullback and pushforward, so it means that you start with a function on this space of, well, maybe it's all of F_q. So if you start with a function on line bundles on your curve,
+
+接着来。我觉得我就直接把 X 和 Y 级数〔?〕是什么的定义写下来。我会试着为我的问题找到更好的感觉。你如果愿意，可以同时继续往下讲。让我、让我，我就……或者这样如何？哦不，你只是要……不。对，我大概就什么都不说，不过这够快的。那么我在这里所说的 Eisenstein 级数，有时也许叫伪 Eisenstein 级数更好。所以有这么一个算子，你做某种拉回和推前，也就是说，你从这么一个空间上的函数出发，嗯，也许它就是整个 F_q。所以如果你从曲线上线丛上的一个函数出发，
+
+**[01:33:18–01:34:06]** p18 · §5.2 · `thm:LG` · 定义
+
+> but a function with finite support so it lives only on finitely at zero away from finitely many degrees then you form a function here by saying for my given vector bundle E I look at all possible extensions like this and then I sum over the values of my initial function from there that's called pseudo-Eisenstein series that's always sort of a A very easy operation, so it's like a finite sum, because for a fixed degree, there's only finitely many such extensions. There's a more serious thing you can do. So what that forbids is taking an honest character of the G_m(F_q), because those don't have finite support. Characters don't take the value zero, famously.
+
+……但是是一个有限支撑的函数，也就是它只在有限多个次数上非零，然后你通过下面这样在这里构造一个函数：对我给定的向量丛 E，我考察所有像这样的扩张，然后我把初始函数在那些地方的值加起来，这就叫伪 Eisenstein 级数。这总是某种很容易的操作，所以它像个有限和，因为对固定的次数，这样的扩张只有有限多个。还有一件更严肃的事情可以做。那么它所禁止的，就是取 G_m(F_q) 的一个真正的特征，因为那些没有有限支撑。众所周知，特征不取零值。
+
+**[01:34:06–01:35:13]** p18 · §5.2 · `thm:LG` · 注
+
+> that's what the sort of like true theory of Eisenstein series is about is like if you start with something that doesn't have compact support then you're going to form an infinite sum when you do this and there are ways to manage that that were more or less invented by but let's on the dual side let's say you have a SL_2 parameter that's maybe semi-simple but not irreducible so It's kind of similar to this picture where there's going to be some kind of quotient of the space of compactly supported functions, which is like tensoring over the excursion algebra with your point. And that's... And then it's... It's sort of...
+
+所谓真正的 Eisenstein 级数理论讲的就是这个：如果你从某个没有紧支的东西出发，那么你做这一步时会得到一个无穷和，而有办法去处理它，这些办法或多或少是由〔?〕发明的。不过我们到对偶那一边，假设你有一个 SL_2 参数，它也许是半单的但不可约，那么它有点像这幅图景，会出现紧支函数空间的某种商，它就像是在 excursion algebra 上把你的点做张量积。而那是……然后它……它有点……
+
+**[01:35:14–01:35:55]** p18 · §5.2 · `thm:LG` · 注
+
+> I guess that projection onto that space is going to be given by something like a dot product with the honest Eisenstein series. So it's again sort of giving you a way to make sense of some... It's like there's some object that doesn't quite exist, but it exists in the quotient. I understand. Okay, so in particular you're seeing those Hecke eigen values.
+
+我猜投影到那个空间上会由类似与真正的 Eisenstein 级数做点积的东西给出。所以这又是给你某种方式，去理解某个……就像有某个对象并不完全存在，但它在商里存在。我明白了。好，那么特别地，你看到了那些 Hecke 特征值。
+
+**[01:35:56–01:37:11]** p18 · §5.2 · `thm:LG` · 注
+
+> in some quotient of your space of automorphic forms. Yeah, I mean, yep, yep. Because you see it, like, you know, when we talk about, like, we're talking about, like, some character from here to, see, it's a quotient, it's not a sub, you know, usually. Other questions? Maybe it's kind of similar to what you just said, but... but Eisenstein series themselves typically have trivial constant terms so they should be seen as something inside the function there was this frustration on compactly supported functions which were essentially given by the constant term but the constant term of Eisenstein series in those concatenals is trivial so shouldn't they sit inside the function of compact support even though they don't have compact support?
+
+……在自守形式空间的某个商里。对，我是说，对，对。因为你看到了它，就像，你知道，当我们谈论，就像，我们在谈论从这里到某处的某个特征，你看，它是商，不是子，你知道，通常如此。还有别的问题吗？也许这跟你刚说的有点像，但是……但是 Eisenstein 级数本身通常有平凡的常数项，所以它们应该被看成函数里的某种东西，这里有一个在紧支函数上的滤过〔?〕，它本质上是由常数项给出的，但在那些〔?〕里 Eisenstein 级数的常数项是平凡的，所以它们难道不应该落在紧支函数里面吗，尽管它们并没有紧支？
+
+**[01:37:12–01:38:28]** p18 · §5.2 · 题外
+
+> Can you usually set inside of the tempered functions, the 0-th term? Yes, they are tempered, but maybe what he said of the attacks is... Never mind, I'm good kids. Okay. I mean, like, you get the constant function as a residue of Eisenstein series, so Eisenstein series do produce non-tempered parts of the spectrum also. Yeah, okay, so... So I guess what I want to I probably have time to explain one thing and the two things I would ideally like to explain are kind of where these line bundles come from and the construction of the map between the associated graded and the sections of the line bundle but the other thing I could explain is why
+
+它们通常落在缓增函数里面吗，第 0 项？是的，它们是缓增的，但也许他说的那些攻击〔?〕是……算了，我没事，孩子们〔?〕。好。我是说，你会把常数函数作为 Eisenstein 级数的留数得到，所以 Eisenstein 级数也确实产生谱的非缓增部分。对，好，那么……所以我猜我想——我大概有时间解释一件事，而我理想上想解释的两件事，大致是这些线丛从哪来，以及从相伴分次到线丛截面的映射的构造，但我还能解释的另一件事是为什么
+
+**[01:38:28–01:39:11]** p18 · §5.2 · 题外
+
+> global sections of LocSys^{arith}. Looks the way I say it does. I think I'll do the first thing. There's no major... If anyone has a major objection, speak up. So, where LE comes from and the construction of an app from this Ger_E to sections of LE. And this is a slightly...
+
+LocSys^{arith} 的整体截面。看起来就跟我说的那样。我想我就做第一件事。没有大的……如果谁有重大异议，就说出来。那么，L_E 从哪来，以及从 Ger_E 到 L_E 的截面的一个映射的构造。而这有点……
+
+**[01:39:16–01:40:01]** p18 · §5.2 · 题外
+
+> funny construction. So what I'll do is... Sorry, Sam, can I just make sure I understand the definition of this Ger_E? So let's imagine, so E, we have our poset, we have E, we have the things that are less than it. Yeah. And we take the homotopy-colimit of all the things that are global. So when I say that it's... Okay, so what happened was...
+
+……古怪的构造。那么我要做的是……抱歉，Sam，我能不能先确认一下我对这个 Ger_E 的定义的理解？那么我们设想，E，我们有我们的偏序集，我们有 E，我们有小于它的那些东西。对。然后我们取所有整体的东西的同伦余极限。所以当我说它是……好，那么情况是这样……
+
+**[01:40:01–01:40:32]** p18 · §5.2 · 题外
+
+> I wrote just less than or equal to E, and then I also wrote less than E, but really, okay, it's for every downwardly closed thing. So the fact that this is a filtration is, I think, what you're... That doesn't just mean that the maps are injective. That means something more. It means something more. It means that when you collate all of the things that are less than E, that collation lives in degree zero and is a sub-object of the... Yeah, I would say just the fact that it was a filtration in the...
+
+我写的是小于等于 E，然后我又写了小于 E，但实际上，好，它是对每个下闭的东西。所以它是一个滤过这件事，我想就是你所……那不只是说这些映射是单射。那意味着更多的东西。它意味着更多的东西。它意味着，当你把所有小于 E 的东西归拢起来时，那个归拢落在零次，并且是……的子对象。对，我会说，仅仅它是滤过这件事，在……
+
+**[01:40:52–01:41:22]** p18 · §5.2 · 题外
+
+> Let me just make sure that... Like, if this were even, we just had two things less than it, then we'd be saying that the map from the direct sun into this is an injection, right? Correct. Yeah. Okay. And if it were three, like this and a diamond, then we'd be saying that the pushout sits inside. That's correct. Okay. And you're also saying that the homotopy pushout is the same as the pushout, or are you? I am. Okay, good. So, it's absolutely the strongest thing.
+
+让我先确认一下……就是说，如果这是偶数的情况，我们只有比它小的两样东西，那我们就是在说从直和到这个的映射是单射，对吧？对。是的。好。如果它是三个，比如说这个和一个方块，那我们就是在说推出落在里面。这是对的。好。而且你也是在说同伦推出跟推出是一回事，还是不是？我是在这么说。好，很好。所以，这绝对是最强的那种说法。
+
+**[01:41:22–01:42:02]** p18 · §5.2 · 题外
+
+> It is absolutely the strongest thing possible, yeah, that all is correct. And what I'm, what I'm, how should I say, fumbling at the moment is, is that, in fact, that's part of my definition of a filtration indexed by a poset, is like, for this, like if it were like a square, I'm saying the term for this downwardly closed set is the push out of.
+
+这绝对是最强的那种可能，对，这些全都对。而我此刻——我此刻，该怎么说呢——在磕磕巴巴想说的是，事实上，那是我对一个以偏序集为指标的滤过的定义的一部分，就是说，对这个来说，比如说如果它是一个方块，我是在说这个下闭集对应的那一项是……的推出。
+
+**[01:42:02–01:43:21]** p18 · §5.2 · 题外
+
+> The things that you're saying. Yeah, okay. So, other questions? Okay, so what we'll do is we'll construct the following data. So first, a gerbe on this LocSys HE restricted. So we're going to do everything kind of at the geometric level. So GE is a gerbe. In other words, it's the data of kind of a, well, it's a point to B²G_m, or if you like, it's a twisted version of quasi-coherent sheaves. And in fact, this GE is going to have the property that its square is trivial. So this is kind of categorification of this line bundle LE.
+
+你们说的那些。对，好。那么，还有别的问题吗？好，那我们要做的是，我们将构造下面这些数据。首先，是这个 LocSys_{H_E} 的限制上的一个 gerbe。所以我们基本上一切都在几何层面做。那么 G_E 是一个 gerbe。换句话说，它是这样一个数据，嗯，它是到 B²G_m 的一个点，或者如果你愿意，它是拟凝聚层的一个扭曲版本。而事实上，这个 G_E 会有这样的性质：它的平方是平凡的。所以这算是这个线丛 L_E 的一种范畴化。
+
+**[01:43:21–01:44:28]** p18 · §5.2 · `rem:proof` · 构造
+
+> And then I'll also have a functor from this IndCoh of LocSys_{G∨}. And the restricted doesn't matter anymore. What I'm saying now makes sense in any context. So let me just be a little bit ambivalent. I'm going to have a functor from here to the gerbe-twisted version of this IndCoh. And if I take this IndCoh, Nilp, less than or equal to E, then the map from here to here is going to factor through the category QCoh inside of here. And in fact, it's going to give rise to a functor from IndCoh, Nilp, less than or equal to E, mod,
+
+然后我还会有一个从这个 LocSys_{G∨} 的 IndCoh 出发的函子。加不加限制已经不重要了。我现在说的东西在任何语境下都说得通。所以我干脆说得含糊一点。我会有一个从这里到这个 IndCoh 的 gerbe 扭曲版本的函子。而如果我取这个 IndCoh, Nilp, 小于等于 E，那么从这里到这里的映射会穿过这里面的 QCoh 范畴。而事实上，它会产生一个从 IndCoh, Nilp, 小于等于 E, mod，
+
+**[01:44:29–01:45:17]** p18 · §5.2 · `rem:proof` · 构造
+
+> IndCoh_Nilp, less than E, into this quasi-coherent, twisted version of this LocSys_{H_E}, and then the last step of the program is you take the trace of Frobenius. Oh, and it'll give rise to a functor like this, and you'll prove that this preserves compact objects, and so therefore it makes sense to take the trace of Frobenius, and that's exactly going to give me a map from this Ger_E of global sections of locus.
+
+IndCoh_Nilp, 小于 E，到这个 LocSys_{H_E} 的拟凝聚的、扭曲版本的函子，而整个程序的最后一步是取 Frobenius 的迹。哦，它会给出一个这样的函子，而你会证明它保持紧对象，因此取 Frobenius 的迹是有意义的，而那恰好会给我一个从这个 Ger_E 到 LocSys 的整体截面的映射。
+
+**[01:45:17–01:46:43]** p18 · §5.2 · `rem:proof` · 构造
+
+> G∨ arithmetic with coefficients in omega to global sections of this LocSys_{H_E} arithmetic with coefficients in some line bundle, which is itself the trace of this gerbe, some slightly enhanced sense. And so in order to do this, I have to tell you some general Lie theory around nilpotent elements. So remember I have this Jacobson-Morozov of SL_2. So this gives rise to a grading on the Lie algebra. I'm going to take, for example, g∨_{≥i}. I'll just use notation like this to be the direct sum of j greater than or equal to i.
+
+从 LocSys_{G∨} 的算术版本、系数取在 omega 中的整体截面，到 LocSys_{H_E} 的算术版本、系数取在某个线丛中的整体截面，而这个线丛本身是这个 gerbe 的迹，在某种略微加强的意义上。那么，为了做这件事，我得给你们讲一些关于幂零元的普遍 Lie 理论。还记得我有这个 SL_2 的 Jacobson–Morozov。所以这给出 Lie 代数上的一个分次。我准备取，比如说，g∨_{≥i}。我就用这样的记号，表示 j 大于等于 i 的直和。
+
+**[01:46:43–01:47:21]** p18 · §5.2 · `rem:proof` · 构造
+
+> j-th graded piece. So this g∨_{≥1} is nilpotent for every i greater than 0. So this integrates to some group. I should say, maybe a good way to think about what this construction that I'm going to explain is doing is that it's extracting some kind of Whittaker coefficient in some sense, but on the spectral side and for general nilpotent elements.
+
+第 j 个分次片。所以这个 g∨_{≥1} 对每个大于 0 的 i 都是幂零的。所以它可以积分成某个群。我应该说，也许思考我接下来要解释的这个构造在做什么的一个好方式是：它在某种意义上是在提取某种 Whittaker 系数，但是在谱侧，而且是对一般的幂零元。
+
+**[01:47:21–01:48:52]** p18 · §5.2 · `rem:proof` · 构造
+
+> So, that's the kind of thing I'm trying to articulate here. And, yeah, so this integrates to this g∨_{≥1}. And so, here's what people say. So, okay, I guess I have this SL_2. I'm going to write E, yeah. That's right, yeah. Let me explain explicitly what the line bundle is, maybe after giving the discussion. I mean, I can explain it very abstractly. What am I trying to say? So if you take this thing restricted, so what are...
+
+所以，这就是我在这里想努力说清楚的那类东西。然后，对，所以这个可积到这个 g∨_{≥1}。那么，人们是这么说的。那么，好，我猜我有这个 SL_2。我准备写 E，对。是这样，对。让我明确地解释这个线丛是什么，也许放在讲完这段讨论之后。我是说，我可以非常抽象地解释它。我想说的是什么呢？那么，如果你取这个东西的限制，那么……
+
+**[01:48:52–01:50:04]** p18 · §5.2 · `rem:proof` · 构造
+
+> gerbe gives us is a map like this and this gerbe you can see is actually Frobenius equivariant so on Frobenius fixed points this is going to give rise to a map to the fixed points here under the identity which is Bμ_2 × B²μ_2 that's like sort of usually the is it okay it's like usually you get g mod g if you take the fixed points under the identity of on BG. And so this maps canonically to B μ_2, and in particular to BGM. So that's the construction. OK, so what people say is you try to consider the homomorphism
+
+gerbe 给我们的就是这样一个映射，而这个 gerbe 你能看出它实际上是 Frobenius 等变的，所以在 Frobenius 不动点上，这会给出一个到这里的恒等映射下的不动点的映射，也就是 Bμ_2 × B²μ_2，那有点像是通常——这样可以吗——就像通常如果你取 BG 上恒等映射下的不动点，你会得到 G/G。所以这个典范地映射到 Bμ_2，特别地映射到 BG_m。这就是那个构造。好，那么人们说的是，你试着考虑这个同态
+
+**[01:50:04–01:51:06]** p18 · §5.2 · `rem:proof` · 构造
+
+> So I choose kappa to be the killing form, let's say, in this simple case. So you can consider this homomorphism from g∨_{≥1} to k, but this is sort of a bad idea unless the grading is only by even numbers, because this is in degree minus 2, and so there's something a little bit off about it, and so what you're supposed to do instead is, the following game. So there's this character, first of all, pairing with F. And then you also have the actual space g∨_1, which is greater than or equal to 1 mod greater than or equal to 2. And this is a symplectic vector space with the pairing between two elements given by
+
+所以我取 kappa 是 Killing 型，就说在这个单的情形里。那么你可以考虑这个从 g∨_{≥1} 到 k 的同态，但这是个坏主意，除非分次只在偶数上，因为这东西在次数 −2 上，所以它有点不太对，所以你该做的是下面这个游戏。首先，有这个特征，与 F 配对。然后你还有实际的空间 g∨_1，也就是大于等于 1 模大于等于 2。而这是一个辛向量空间，两个元素之间的配对由下式给出：
+
+**[01:51:06–01:52:07]** p18 · §5.2 · `rem:proof` · 构造
+
+> kappa of F against the bracket between C1 and C2 and a good picture to have in mind for the sort of and the fact that this is symplectic that's non-degenerate follows from the representation theory of SL_2 and sort of a good picture to have in mind here is that you have this g∨_{≥2}. This is mapping via the character I just defined, size of f, to this one-dimensional vector space. Here's this g∨_{≥1}. Here's this G∨ 1. And I guess maybe from now on I'm going to call this v, because that's just the notation I use. Here's the pushout.
+
+κ 把 F 与 C1 和 C2 的括号配起来，而一个好用的图像是——以及它是辛的、也就是非退化这件事，都是从 SL_2 的表示论推出来的——而这里一个好用的图像是：你有这个 g∨_{≥2}。它通过我刚才定义的那个特征，也就是与 f 配对，映射到这个一维向量空间。这里是这个 g∨_{≥1}。这里是这个 g∨_1。而我猜也许从现在起我就把它叫做 v，因为这就是我用的记号。这里是推出。
+
+**[01:52:07–01:53:33]** p18 · §5.2 · `rem:proof` · 构造
+
+> and in fact this is a Heisenberg extension of V by K. This is a Heisenberg extension. And so this is sort of what replaces, this Heisenberg extension in some sense is kind of what might replace the character in the case of the principal nilpotent element. So now, so what's the gerbe? So I guess let me give some, So, over this LocSys_{H_E}, I have a sort of symplectic bundle, whose fibre at a given local system is going to be the cohomology of X with coefficients in this V sigma, and I shift by one. And this has an obvious, oh sorry, it's an orthogonal bundle.
+
+而事实上这是 V 被 K 的一个 Heisenberg 扩张。这是一个 Heisenberg 扩张。所以这在某种意义上就是替代物，这个 Heisenberg 扩张在某种意义上就是主幂零元情形下可能替代特征（character）的那个东西。那么现在，这个 gerbe 是什么？那我猜让我给一些……那么，在这个 LocSys_{H_E} 上，我有一个某种辛丛，它在给定局部系统处的纤维将是 X 的、系数在这个 V sigma 里的上同调，然后我移位一。而它有一个显然的——哦抱歉，它是一个正交丛。
+
+**[01:53:35–01:54:05]** p18 · §5.2 · `rem:proof` · 构造
+
+> This has an obvious... So this formula with the shift by one, you're supposed to think of as kind of the derived version of H¹(X) with coefficients in this V twisted by sigma. V is the same one as above. So this V has a symplectic inner product. So this is the symplectic local system on X. And then when I try to cup the two classes together, I get minus one times minus one is an even.
+
+这有一个显然的……那么这个带移位一的公式，你应该把它想成 H¹(X) 系数在这个被 sigma 扭过的 V 里的某种导出版本。V 就是上面那同一个 V。所以这个 V 有一个辛内积。所以这是 X 上的辛局部系统。然后当我把两个类杯积在一起时，我得到负一乘负一是一个偶数。
+
+**[01:54:05–01:55:04]** p18 · §5.2 · `rem:proof` · 构造
+
+> interproduct on this bundle. Good so far? And so you can form the corresponding Clifford algebra, and that gives rise to a gerbe, essentially modules over the Clifford algebra. So that's what the gerbe is. So there's a nice interpretation of this gerbe.
+
+……在这个丛上的内积。到这里还好吧？于是你可以构造相应的 Clifford 代数，而这就给出一个 gerbe，本质上就是 Clifford 代数上的模。所以 gerbe 就是这个东西。那么这个 gerbe 有一个很好的解释。
+
+**[01:55:14–01:56:34]** p18 · §5.2 · `rem:proof` · 构造
+
+> Yeah, maybe let me call this orthogonal bundle E. There's a nice interpretation of this gerbe due to Preygel. Well, probably building on earlier works of Kapustin. Well, I don't know exactly the history. I learned it from a paper of Preygel. And so what is it? So basically it's you do the following game. So you take this space of local systems. It has this orthogonal bundle, so this is some quadratic bundle, if you like. In particular, there's a canonical map down to A¹ from here, so this is the quadratic form. Then you take IndCoh on the fibre over zero. Basically, because this is the fibre over zero of something, there's some quotients you can form. I guess I'll take this in a moment.
+
+对，也许让我把这个正交丛叫作 E。这个 gerbe 有一个很好的解释，是 Preygel 的。嗯，大概是建立在 Kapustin 更早的一些工作之上。嗯，我不太清楚确切的历史。我是从 Preygel 的一篇论文里学到的。那么它是什么呢？基本上就是，你玩下面这个游戏。你取这个局部系统的空间。它带有这个正交丛，所以如果你愿意，这是某个二次丛。特别地，从这里有一个典范的映射向下到 A¹，所以这就是那个二次形式。然后你在零上的纤维取 IndCoh。基本上，因为这是某个东西在零上的纤维，你可以构造一些商。我想我过一会儿再讲这个。
+
+**[01:56:35–01:57:53]** p18 · §5.2 · `rem:proof` · 构造
+
+> There's some quotient. It's called matrix factorizations of Q, which is just a name. It's some kind of notation. And if you pass to the G_m-equivariant category on both sides, then it turns out that this is this IndCoh twisted by the gerbe on the space. I mean, this is something which works for any Y. And what's this MF of Q? This is the following thing. So if you take IndCoh on 0 times 0 over A1, this acts on anything that has the form F, I can't call it F, phi inverse of 0 for any function phi. And this has this quotient category.
+
+有一个商。它叫作 Q 的矩阵分解（matrix factorizations of Q），这只是一个名字。它是某种记号。而如果你在两边都过到 G_m-等变范畴，那么结果就是，这是该空间上被 gerbe 扭过的 IndCoh。我是说，这是对任何 Y 都成立的东西。那么这个 MF of Q 是什么？是这样的东西。如果你在 A1 上的 0 乘 0 上取 IndCoh，它作用在任何形如 F——我不能叫它 F——φ 逆零的东西上，对任意函数 φ。而它有这个商范畴。
+
+**[01:57:54–01:59:20]** p18 · §5.2 · `rem:proof` · 构造
+
+> This is K of beta module. Why am I saying, am I wrong to say quotient? Yeah, quotient category. And this has this quotient, which is K of beta plus or minus one modules. And so you, MF is obtained by tensoring up. There's a weird thing with two-fold co-modular shifts here. Like that, if you're saying that is in code twisted by the gerbe. But doesn't that depend on exactly what you mean by how you twist a category by a gerbe? Because this thing is a two-periodic category. But the G_m-invariance eats up the two-periodicity. So, like for me, what a gerbe is is basically a category with an action of QCoh, that's sort of invertible. Yeah, even better is, the actual definition is it's locally trivial, yeah. And so, yeah, here I defined a category with an action, and then it's a yes or no question, is it a gerbe, and yeah.
+
+这是 β-模的 K。我为什么说——我说商说错了吗？对，是商范畴。而它有这个商，就是 β 加一或减一模的 K。于是你，MF 是通过往上张出来的。这里有个奇怪之处，是关于二重的上同调移位的〔?〕。就像那样，如果你说那是被 gerbe 扭过的 IndCoh。但这不就取决于你说的「用一个 gerbe 去扭一个范畴」到底是什么意思吗？因为这东西是一个二周期的范畴。但 G_m-不变性把这二周期性吃掉了。所以，对我来说，gerbe 基本上就是一个带 QCoh 作用的范畴，而这个作用在某种意义上是可逆的。对，更好的说法是，真正的定义是它局部平凡，对。所以，对，这里我定义了一个带作用的范畴，然后问题就变成是或否：它是不是 gerbe，对。
+
+**[01:59:20–01:59:45]** p18 · §5.2 · `rem:proof` · 构造
+
+> But so the G_m-invariance here is like saying, if I take these sorts of modules in the Z-graded world, that's a category which is a little non-canonically equivalent to fact, maybe. Or different, reasonable people might make different choices about the isomorphism they chose there.
+
+但这里 G_m-不变性相当于说，如果我在 Z-分次的世界里取这类模，那是一个多少非典范地等价的范畴〔?〕，也许吧。或者说，不同的人对他们在那里选的同构可能做出不同的、合理的选择。
+
+**[02:00:02–02:01:03]** p18 · §5.2 · `rem:proof` · 构造
+
+> And then, how does the construction go? So what I'm going to do is take LocSys, and then I'll take HE, semi-direct product, this g∨_{≥1}. So this HE, remember, was the centraliser of the full SL_2, and so it really acts on everything coming from the Jacobson-Morozov theory. of course I should quotient by some GM and you need a little bit of care about that but let me not do it right now and then what do I want to say so now this is going to map down to LocSys_{H_E} semi-direct product with this Heisenberg for V and then further it'll map down to this LocSys_{H_E} semi-direct V
+
+然后，这个构造是怎么走的？那么我要做的是取 LocSys，然后我取 H_E，半直积，这个 g∨_{≥1}。所以这个 H_E，记得，是整个 SL_2 的中心化子，所以它确实作用在来自 Jacobson–Morozov 理论的一切东西上。当然我应该对某个 G_m 取商，这上面需要小心一点，但我现在先不做。然后我想说什么？那么现在这将映射向下到 LocSys_{H_E} 与这个 V 的 Heisenberg 的半直积，然后再往下它会映射到 LocSys_{H_E} 半直积 V
+
+**[02:01:03–02:02:16]** p18 · §5.2 · `rem:proof` · 构造
+
+> and this is our quadratic bundle in this case and then further it'll map down to LocSys_{H_E} and everywhere it's mod G_m, mod G_m and let me just make a remark so okay so this had this quadratic form Q that went down to A¹ and so what I'd like to say is that this maps to Q inverse of zero. Because then what I can do is I can take a coherent sheaf, pull it back, push it forward, push it forward, and then by design, IndCoh on this space maps down to this, my category, twisted by the gerbe. And in order to do that, there's just a very beautiful, I mean, it's a very nice exercise somehow with Heisenberg groups, which is that if you think
+
+而在这个情形里这是我们的二次丛，然后再往下它会映射到 LocSys_{H_E}，而且到处都要 mod G_m、mod G_m。让我就说一句评注。好，那么这个东西有这二次形式 Q，它向下走到 A¹，所以我想说的是，这映射到 Q 逆零。因为那样我就可以做的是：取一个凝聚层，拉回、前推、前推，然后按设计，这个空间上的 IndCoh 映射向下到我的这个范畴，被 gerbe 扭过的那个。而为了做到这一点，有一个非常漂亮——我是说，这某种意义上是一个关于 Heisenberg 群的很好的练习——就是，如果你考虑
+
+**[02:02:16–02:03:10]** p18 · §5.2 · `rem:proof` · 构造
+
+> sort of what's happening okay so here there's a V so just sort of ignore the HE everywhere so this is basically LocSys_V this is basically locus of the Heisenberg group and what I'm doing is I'm saying V maps to BG_a that's that's sort of what the Heisenberg group is doing for you so this is a homomorphism of stacks and And that lets me map from local systems for V to local systems for BG_a. This is itself the cohomology of X with a shift by 2. And in particular, it maps down to just actual H²(X). And that's my copy of this A1. And the statement is that this diagram commutes.
+
+大概发生了什么。好，这里有一个 V，所以到处都把 H_E 忽略掉，那么这基本上就是 LocSys_V，这基本上就是那个 Heisenberg 群所在的地方，而我在做的是说 V 映射到 BG_a，这就是 Heisenberg 群为你做的事，所以这是叠的同态。而这就让我可以从 V 的局部系统映射到 BG_a 的局部系统。这本身是 X 的上同调，移位 2。特别地，它映射向下到真正的 H²(X)。那就是我这个 A¹ 的副本。而断言是，这个图表交换。
+
+**[02:03:12–02:04:13]** p18 · §5.2 · `rem:proof` · 构造
+
+> So that quadratic, if you unwind what the quadratic form is on this bundle, you can interpret it as mapping to LocSys_{BG_a} and then going down to this H², which makes sense because of kind of what I explained the inner product on this space was, it was wedging and then sort of working with the H2 itself. It lands in H². And maybe a small comment is that in the situation in which Frobenius is around, the restricted setting with Frobenius, you shouldn't really think of this as an A1, you should think of it, well, if you want to make this all Frobenius equivariant, you should remember that Frobenius is acting on here by multiplication by Q, and that's ultimately where the Qs come from in the story I was saying before. So, anyway, okay, that was just some outline of the construction. So, okay, thanks everyone.
+
+所以那个二次的，如果你把这个丛上的二次形式展开，你可以把它解释为映射到 LocSys_{BG_a}，然后再向下到这个 H²，这是合理的，因为我解释过这个空间上的内积是什么：它是楔积，然后某种意义上是拿 H2 本身来做事。它落在 H² 里。也许一个小评论是：在 Frobenius 在场的情形里，也就是带 Frobenius 的限制设定里，你其实不应该把它想成 A1，你应该把它想成——嗯，如果你想把这整套都做成 Frobenius 等变的，你应该记得 Frobenius 在这里是按 Q 相乘来作用的，而那最终就是我之前讲的那个故事里这些 Q 的来源。那么，不管怎样，好，那只是构造的一个概要。好，谢谢大家。
+
+**[02:04:13–02:05:00]** p18 · §5.2 · 题外
+
+> Is there some connection of this story we're here with, like, the representation? Yeah. Yeah. Yeah. I think that's how, yeah, maybe I should have said that this construction of the functor is really joint with Ben-Zvi and Venkatesh. And I think that they think about this all as some spectral relative Langlands. The construction of the functor is joint with them. So basically the construction I was just explaining. Oh, the functor from, I would say from here to here.
+
+这个故事跟我们这儿讲的——比如表示——之间有什么联系吗？对。对。对。我觉得是这样的，对，也许我该说一下，这个函子的构造其实是跟 Ben-Zvi 和 Venkatesh 合作的。而且我觉得他们把这整套东西看成某种谱相对 Langlands。函子的构造是跟他们合作的。所以基本上就是我刚才在解释的那个构造。哦，是从——我会说是从这里到这里的函子。
+
+**[02:05:00–02:05:32]** p18 · §5.2 · 题外
+
+> and then the various properties maybe are, I don't know, some complicated. So we're actually doing a spectral analogue of generalised Whittaker coefficients? Correct. Yeah, this is a spectral analogue of generalised Whittaker coefficients. So it's, yeah, I don't know exactly in what sense to say it's like the spectral analogue of the fate representation, but that's kind of...
+
+然后各种性质也许是，我不知道，有点复杂。所以我们实际上是在做广义 Whittaker 系数的谱类比？对。对，这是广义 Whittaker 系数的谱类比。所以它，对，我不知道该在什么意义上说它像是 fate 表示〔?〕的谱类比，但那差不多是……
+
+**[02:05:33–02:06:02]** p18 · §5.2 · 题外
+
+> So I believe there's a, in the geometric setting, that there's an understanding of the Weil representation before passing the Frobenius fixed points. I mean, you know, the Weil representation has some meaning in geometric Langlands. On the, on the automorphic side. Yeah, on the automorphic side. Yeah. So then maybe there's, then it becomes purely a question in geometric Langlands to relate the two, right?
+
+所以我相信，在几何设定里，在取 Frobenius 不动点之前，对 Weil 表示是有某种理解的。我是说，你知道，Weil 表示在几何 Langlands 里是有某种含义的。在——在自守侧。对，在自守侧。对。那么也许就有——那么把这两者联系起来就纯然成了几何 Langlands 里的一个问题，对吧？
+
+**[02:06:03–02:06:35]** p18 · §5.2 · 题外
+
+> I wouldn't, but I'm not saying that this is Langland's dual to anything. Okay, I'm asking though. Oh, that's, that's not, yeah, I don't want to say that at all. Yeah, in general, I don't know at all. There's a sort of very interesting question, which is like, yeah, there's these like generalized Whitaker models for arbitrary nilpotent elements, and what do they correspond to under Langland's duality? No idea. And so, and for me, this is kind of the spectral slipping A and B or something side of.
+
+我不会，但我不是在说这个是什么东西的 Langlands 对偶。好，可我是在问啊。哦，那不是，那不是，对，我完全不想那么说。对，一般情形下，我完全不知道。有一个很有意思的问题，就是，对，对任意幂零元素有这些所谓的广义 Whittaker 模型，它们在 Langlands 对偶下对应什么？毫无头绪。所以，对我来说，这差不多就是谱的、那个……A 和 B 之类的〔?〕那一侧。
+
+**[02:06:35–02:07:24]** p18 · §5.2 · 题外
+
+> of that question we're asking now. Yeah, I don't know the interpretation of these in terms of geometric things, and maybe if I did, this whole story would be a lot simpler in some sense, but... Maybe I can say, at least if you do everything geometrically, on the spectral side, the... Yeah, I mean, that's essentially what's happening in this story. It's just that I'm not talking about... Yeah, I don't know what the, like... Yeah, anyway.
+
+就是我们此刻在问的那个问题的。对，我不知道怎么用几何的东西来解读这些，也许如果我知道的话，这整个故事在某种意义上会简单得多，但是……也许我可以说，至少如果你一切都几何地做，在谱侧……对，我是说，这本质上就是这个故事里正在发生的事。只是我不在讲……对，我不知道那个，就像……对，不管怎样。
+
+**[02:07:28–02:07:55]** p18 · §5.2 · 题外
+
+> Alright, which paper of Tony's is this? The big one about matrix factorization, I forget what it was called, do you know the name? His thesis, yeah. There's one about, there's one that probably has the word matrix factorizations in it, and in the title, and if you search Clifford algebras and Tony Preygel, I think it's the only one that comes up on Google. It's the one that comes up first on Google, yeah, but his thesis, yeah.
+
+好，这是 Tony 的哪篇论文？关于矩阵分解的那篇大的，我忘了它叫什么了，你知道名字吗？他的学位论文，对。有一篇关于——有一篇标题里多半有矩阵分解这个词，如果你搜 Clifford algebras 和 Tony Preygel，我觉得谷歌上只会出来那一篇。就是谷歌上第一个出来的那篇，对，不过那是他的学位论文，对。
+
+**[02:08:01–02:09:00]** p18 · §5.2 · 题外
+
+> But, you know, it's a nice exercise to try to prove also. Yeah, that's the interpretation of these. I can try it. I can tell you after the... I can tell you after the... Also, this Ger_E can be related to some filtration just on automorphic side. Yeah. like we can do filtration on the singular support like for example in SL_2 case that's Ger_E principle should have trivial singular support and how this Ger_E is related to another filtration okay so the most direct construction I know of this filtration goes through derived geometric Satake
+
+不过，你知道，试着把它也证出来是个不错的练习。对，那就是对这些东西的解读。我可以试试。我可以在……之后告诉你。我可以在……之后告诉你。另外，这个 Ger_E 可以跟自守侧上的某个滤过联系起来。对。比如我们可以对奇异支撑做滤过，比如在 SL_2 的情形，那个 Ger_E 原则上应该有平凡的奇异支撑；还有这个 Ger_E 跟另一个滤过是怎么联系起来的——好，所以我知道的这个滤过，最直接的构造要经过导出几何 Satake。
+
+**[02:09:00–02:09:26]** p18 · §5.2 · 题外
+
+> So you can extract the filtration from staring at derived Satake, essentially, and it'll give you the right filtration on the automorphic side. There's another filtration, which is the filtration by singular support, and that's a filtration by nilpotent elements in G, whereas this is a filtration by nilpotent elements in G-Chak. So we expect some, like, other reversion.
+
+所以本质上你盯着导出 Satake 就能把这个滤过抽出来，它会在自守侧给你正确的滤过。还有另一个滤过，就是按奇异支撑的滤过，那是按 G 里的幂零元素的滤过，而这个是按 G∨ 里的幂零元素的滤过。所以我们期待某种，比如，反过来的东西。
+
+**[02:09:26–02:10:11]** p18 · §5.2 · 题外
+
+> You might expect some order-reversing thing, but yeah, there's this, I forget, it's called maybe Lusztig-Spaltenstein duality, other names get attached to it. There's a map, a duality map, which is not a isomorphism, it's an isomorphism for GL_n, and it's not an isomorphism in general, between nilpotent elements and G and G∨. It's a duality on what are called special nilpotent elements. And so there's a nice paper by Sergey Lysenko which is contemplating exactly these kinds of questions in general. So it is known that sort of at the lowest and highest levels, like the zero and principal behave the way you're suggesting.
+
+你也许会期待某种反序的东西，但是对，有这个——我忘了，也许叫 Lusztig-Spaltenstein 对偶，还有别的名字被挂上去。有一个映射，一个对偶映射，它不是同构——对 GL_n 它是同构，一般情形它不是同构——是在 G 和 G∨ 的幂零元素之间。它是所谓特殊幂零元素上的对偶。所以有一篇 Sergey Lysenko 的很好的论文，一般地正是在考虑这类问题。所以已知的是，在最底层和最顶层，比如零和主幂零，行为正如你所说的那样。
+
+**[02:10:11–02:11:02]** p18 · §5.2 · 题外
+
+> That's known due to, I guess, my work with Joachim and then also a paper, a solo paper of Joachim's. And, yeah. That's basically my full knowledge of the question. In the classical theory, there is a conjecture that the maximal orbit in the wavefront set of any chromatic representation should be special. Do we have a geometric analogue, please? That's what Sergei is suggesting in his paper. So it could be that if you deal with the singular support of an automorphic sheaf, you can ask for what's the largest nilpotent where the singular support is non-zero, and it could be that's always a special nilpotent. Definitely I don't know any counterexample to that fact.
+
+那是已知的，我想是出自我跟 Joachim 的工作，然后还有一篇论文，Joachim 单独的一篇论文。对。这基本上就是我对这个问题的全部了解。在经典理论里有一个猜想：任何 chromatic 表示的波前集里的极大轨道都应该是特殊的。请问我们有几何的类比吗？那就是 Sergei 在他论文里提议的东西。所以可能是这样：如果你考虑一个自守层的奇异支撑，你可以问奇异支撑非零的最大的幂零元素是什么，而那可能总是特殊幂零。我肯定不知道这个事实的任何反例。
+
+**[02:11:02–02:11:34]** p18 · §5.2 · 题外
+
+> But that's the kind of thing that Sergei is suggesting in his paper. So instead of wavefront set, you say singular support. But I just, I have no, yeah, I have no way of testing that question. Alright, well, thanks.
+
+但那就是 Sergei 在他论文里提议的那类东西。所以不是波前集，而是说奇异支撑。但我只是，我没有——对，我没有办法检验那个问题。好，那么，谢谢。

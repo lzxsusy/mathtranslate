@@ -1,6 +1,6 @@
 # Sam Raskin，Hadamard 讲座 2026（2026-03），几何 Langlands 的若干方面 · 第 6 讲（6/6）— 英文转写
 
-全讲时长 02:11:41（7901 s）；本文件覆盖 00:00:00–01:30:00（第一段，90 分钟处切分；余下 01:30:00–02:11:41 次日续做）。
+全讲时长 02:11:41（7901 s）；本文件覆盖 00:00:00–02:11:34。
 英文为 faster-whisper large-v3 转写 + `BLK-002_p6_fixes.tsv` 纠错后的结果，
 口语未做书面化改写；黑板上写出的公式在文中按纯文本记号出现（`Bun_G`、`coeff_D`、`Rep(G∨)_Ran`…）。
 逐块元数据（页码、节、锚点、资料卡）见 `alignment.jsonl`。
@@ -343,3 +343,179 @@ And so what that corresponds to in the excursion algebra is just a one-dimension
 **[01:29:32–01:30:00]** p18 · §5.2 · `rem:concrete` · 注
 
 and there's a boring way which is that your ring can just be a product of these two factors and then you take this and that'll be a submodule and geometrically what that's corresponding to is saying like okay you can have some kind of like a little like here the geometric picture is like there's some little infinitesimal thing sticking up in this affine line but I'm saying that if you're actually reduced then your affine scheme will be a disjoint union of two pieces one of which is
+
+**[01:30:00–01:30:57]** p18 · §5.2 · 题外
+
+whatever it is, and the other of which is just a point. So, yeah. And so just to complement, if at the very beginning O was omega on the stack of parameters, that would imply that it's only isolated points by exactly this. That is not correct. But you would have the same duality, I mean, no, it's not correct? well because you could argue in this I mean that any eigen I mean each time you have an eigen function it would arise as a sub I mean if O is omega yes and you can't argue as you just did in that case well but the point is that you can't just diagonalize the operators on compactly supported functions
+
+**[01:30:57–01:32:01]** p18 · §5.2 · 题外
+
+because because um so to say like if you try to diagonalize something that's like eisenstein then you've got an actual eisenstein series which isn't compactly supported yeah um yeah um yeah yeah and i guess um what i was explaining before is that you can check this is also sort of one of the known phenomenon in the business is that You're supposed to be able to ignore the SL_2 exactly in the case that you have a Whittaker model, and that follows from what I was explaining before, that this zeroth term in the filtration, the nilpotent being zero, is exactly the span of the Poincaré function. So, yeah, so what this is saying is like, if you, yeah. Could you explain what Eisenstein series would look like in this case of SL_2? Sense. In any sense you care to.
+
+**[01:32:01–01:33:18]** p18 · §5.2 · `thm:LG` · 定义
+
+To take it. I feel like I'll just write down the definition of what X and Y series are. I'll try to find a better sense for my question. You can move on in the meantime if you like. Let me, let me, I'll just... Or how about this? Oh no, you're just going to... No. Yeah, I'll probably just say nothing, but it's quick enough. So what I call Eisenstein series here, sometimes maybe it's better to call pseudo-Eisenstein series. So there's this operator where you do sort of pullback and pushforward, so it means that you start with a function on this space of, well, maybe it's all of F_q. So if you start with a function on line bundles on your curve,
+
+**[01:33:18–01:34:06]** p18 · §5.2 · `thm:LG` · 定义
+
+but a function with finite support so it lives only on finitely at zero away from finitely many degrees then you form a function here by saying for my given vector bundle E I look at all possible extensions like this and then I sum over the values of my initial function from there that's called pseudo-Eisenstein series that's always sort of a A very easy operation, so it's like a finite sum, because for a fixed degree, there's only finitely many such extensions. There's a more serious thing you can do. So what that forbids is taking an honest character of the G_m(F_q), because those don't have finite support. Characters don't take the value zero, famously.
+
+**[01:34:06–01:35:13]** p18 · §5.2 · `thm:LG` · 注
+
+that's what the sort of like true theory of Eisenstein series is about is like if you start with something that doesn't have compact support then you're going to form an infinite sum when you do this and there are ways to manage that that were more or less invented by but let's on the dual side let's say you have a SL_2 parameter that's maybe semi-simple but not irreducible so It's kind of similar to this picture where there's going to be some kind of quotient of the space of compactly supported functions, which is like tensoring over the excursion algebra with your point. And that's... And then it's... It's sort of...
+
+**[01:35:14–01:35:55]** p18 · §5.2 · `thm:LG` · 注
+
+I guess that projection onto that space is going to be given by something like a dot product with the honest Eisenstein series. So it's again sort of giving you a way to make sense of some... It's like there's some object that doesn't quite exist, but it exists in the quotient. I understand. Okay, so in particular you're seeing those Hecke eigen values.
+
+**[01:35:56–01:37:11]** p18 · §5.2 · `thm:LG` · 注
+
+in some quotient of your space of automorphic forms. Yeah, I mean, yep, yep. Because you see it, like, you know, when we talk about, like, we're talking about, like, some character from here to, see, it's a quotient, it's not a sub, you know, usually. Other questions? Maybe it's kind of similar to what you just said, but... but Eisenstein series themselves typically have trivial constant terms so they should be seen as something inside the function there was this frustration on compactly supported functions which were essentially given by the constant term but the constant term of Eisenstein series in those concatenals is trivial so shouldn't they sit inside the function of compact support even though they don't have compact support?
+
+**[01:37:12–01:38:28]** p18 · §5.2 · 题外
+
+Can you usually set inside of the tempered functions, the 0-th term? Yes, they are tempered, but maybe what he said of the attacks is... Never mind, I'm good kids. Okay. I mean, like, you get the constant function as a residue of Eisenstein series, so Eisenstein series do produce non-tempered parts of the spectrum also. Yeah, okay, so... So I guess what I want to I probably have time to explain one thing and the two things I would ideally like to explain are kind of where these line bundles come from and the construction of the map between the associated graded and the sections of the line bundle but the other thing I could explain is why
+
+**[01:38:28–01:39:11]** p18 · §5.2 · 题外
+
+global sections of LocSys^{arith}. Looks the way I say it does. I think I'll do the first thing. There's no major... If anyone has a major objection, speak up. So, where LE comes from and the construction of an app from this Ger_E to sections of LE. And this is a slightly...
+
+**[01:39:16–01:40:01]** p18 · §5.2 · 题外
+
+funny construction. So what I'll do is... Sorry, Sam, can I just make sure I understand the definition of this Ger_E? So let's imagine, so E, we have our poset, we have E, we have the things that are less than it. Yeah. And we take the homotopy-colimit of all the things that are global. So when I say that it's... Okay, so what happened was...
+
+**[01:40:01–01:40:32]** p18 · §5.2 · 题外
+
+I wrote just less than or equal to E, and then I also wrote less than E, but really, okay, it's for every downwardly closed thing. So the fact that this is a filtration is, I think, what you're... That doesn't just mean that the maps are injective. That means something more. It means something more. It means that when you collate all of the things that are less than E, that collation lives in degree zero and is a sub-object of the... Yeah, I would say just the fact that it was a filtration in the...
+
+**[01:40:52–01:41:22]** p18 · §5.2 · 题外
+
+Let me just make sure that... Like, if this were even, we just had two things less than it, then we'd be saying that the map from the direct sun into this is an injection, right? Correct. Yeah. Okay. And if it were three, like this and a diamond, then we'd be saying that the pushout sits inside. That's correct. Okay. And you're also saying that the homotopy pushout is the same as the pushout, or are you? I am. Okay, good. So, it's absolutely the strongest thing.
+
+**[01:41:22–01:42:02]** p18 · §5.2 · 题外
+
+It is absolutely the strongest thing possible, yeah, that all is correct. And what I'm, what I'm, how should I say, fumbling at the moment is, is that, in fact, that's part of my definition of a filtration indexed by a poset, is like, for this, like if it were like a square, I'm saying the term for this downwardly closed set is the push out of.
+
+**[01:42:02–01:43:21]** p18 · §5.2 · 题外
+
+The things that you're saying. Yeah, okay. So, other questions? Okay, so what we'll do is we'll construct the following data. So first, a gerbe on this LocSys HE restricted. So we're going to do everything kind of at the geometric level. So GE is a gerbe. In other words, it's the data of kind of a, well, it's a point to B²G_m, or if you like, it's a twisted version of quasi-coherent sheaves. And in fact, this GE is going to have the property that its square is trivial. So this is kind of categorification of this line bundle LE.
+
+**[01:43:21–01:44:28]** p18 · §5.2 · `rem:proof` · 构造
+
+And then I'll also have a functor from this IndCoh of LocSys_{G∨}. And the restricted doesn't matter anymore. What I'm saying now makes sense in any context. So let me just be a little bit ambivalent. I'm going to have a functor from here to the gerbe-twisted version of this IndCoh. And if I take this IndCoh, Nilp, less than or equal to E, then the map from here to here is going to factor through the category QCoh inside of here. And in fact, it's going to give rise to a functor from IndCoh, Nilp, less than or equal to E, mod,
+
+**[01:44:29–01:45:17]** p18 · §5.2 · `rem:proof` · 构造
+
+IndCoh_Nilp, less than E, into this quasi-coherent, twisted version of this LocSys_{H_E}, and then the last step of the program is you take the trace of Frobenius. Oh, and it'll give rise to a functor like this, and you'll prove that this preserves compact objects, and so therefore it makes sense to take the trace of Frobenius, and that's exactly going to give me a map from this Ger_E of global sections of locus.
+
+**[01:45:17–01:46:43]** p18 · §5.2 · `rem:proof` · 构造
+
+G∨ arithmetic with coefficients in omega to global sections of this LocSys_{H_E} arithmetic with coefficients in some line bundle, which is itself the trace of this gerbe, some slightly enhanced sense. And so in order to do this, I have to tell you some general Lie theory around nilpotent elements. So remember I have this Jacobson-Morozov of SL_2. So this gives rise to a grading on the Lie algebra. I'm going to take, for example, g∨_{≥i}. I'll just use notation like this to be the direct sum of j greater than or equal to i.
+
+**[01:46:43–01:47:21]** p18 · §5.2 · `rem:proof` · 构造
+
+j-th graded piece. So this g∨_{≥1} is nilpotent for every i greater than 0. So this integrates to some group. I should say, maybe a good way to think about what this construction that I'm going to explain is doing is that it's extracting some kind of Whittaker coefficient in some sense, but on the spectral side and for general nilpotent elements.
+
+**[01:47:21–01:48:52]** p18 · §5.2 · `rem:proof` · 构造
+
+So, that's the kind of thing I'm trying to articulate here. And, yeah, so this integrates to this g∨_{≥1}. And so, here's what people say. So, okay, I guess I have this SL_2. I'm going to write E, yeah. That's right, yeah. Let me explain explicitly what the line bundle is, maybe after giving the discussion. I mean, I can explain it very abstractly. What am I trying to say? So if you take this thing restricted, so what are...
+
+**[01:48:52–01:50:04]** p18 · §5.2 · `rem:proof` · 构造
+
+gerbe gives us is a map like this and this gerbe you can see is actually Frobenius equivariant so on Frobenius fixed points this is going to give rise to a map to the fixed points here under the identity which is Bμ_2 × B²μ_2 that's like sort of usually the is it okay it's like usually you get g mod g if you take the fixed points under the identity of on BG. And so this maps canonically to B μ_2, and in particular to BGM. So that's the construction. OK, so what people say is you try to consider the homomorphism
+
+**[01:50:04–01:51:06]** p18 · §5.2 · `rem:proof` · 构造
+
+So I choose kappa to be the killing form, let's say, in this simple case. So you can consider this homomorphism from g∨_{≥1} to k, but this is sort of a bad idea unless the grading is only by even numbers, because this is in degree minus 2, and so there's something a little bit off about it, and so what you're supposed to do instead is, the following game. So there's this character, first of all, pairing with F. And then you also have the actual space g∨_1, which is greater than or equal to 1 mod greater than or equal to 2. And this is a symplectic vector space with the pairing between two elements given by
+
+**[01:51:06–01:52:07]** p18 · §5.2 · `rem:proof` · 构造
+
+kappa of F against the bracket between C1 and C2 and a good picture to have in mind for the sort of and the fact that this is symplectic that's non-degenerate follows from the representation theory of SL_2 and sort of a good picture to have in mind here is that you have this g∨_{≥2}. This is mapping via the character I just defined, size of f, to this one-dimensional vector space. Here's this g∨_{≥1}. Here's this G∨ 1. And I guess maybe from now on I'm going to call this v, because that's just the notation I use. Here's the pushout.
+
+**[01:52:07–01:53:33]** p18 · §5.2 · `rem:proof` · 构造
+
+and in fact this is a Heisenberg extension of V by K. This is a Heisenberg extension. And so this is sort of what replaces, this Heisenberg extension in some sense is kind of what might replace the character in the case of the principal nilpotent element. So now, so what's the gerbe? So I guess let me give some, So, over this LocSys_{H_E}, I have a sort of symplectic bundle, whose fibre at a given local system is going to be the cohomology of X with coefficients in this V sigma, and I shift by one. And this has an obvious, oh sorry, it's an orthogonal bundle.
+
+**[01:53:35–01:54:05]** p18 · §5.2 · `rem:proof` · 构造
+
+This has an obvious... So this formula with the shift by one, you're supposed to think of as kind of the derived version of H¹(X) with coefficients in this V twisted by sigma. V is the same one as above. So this V has a symplectic inner product. So this is the symplectic local system on X. And then when I try to cup the two classes together, I get minus one times minus one is an even.
+
+**[01:54:05–01:55:04]** p18 · §5.2 · `rem:proof` · 构造
+
+interproduct on this bundle. Good so far? And so you can form the corresponding Clifford algebra, and that gives rise to a gerbe, essentially modules over the Clifford algebra. So that's what the gerbe is. So there's a nice interpretation of this gerbe.
+
+**[01:55:14–01:56:34]** p18 · §5.2 · `rem:proof` · 构造
+
+Yeah, maybe let me call this orthogonal bundle E. There's a nice interpretation of this gerbe due to Preygel. Well, probably building on earlier works of Kapustin. Well, I don't know exactly the history. I learned it from a paper of Preygel. And so what is it? So basically it's you do the following game. So you take this space of local systems. It has this orthogonal bundle, so this is some quadratic bundle, if you like. In particular, there's a canonical map down to A¹ from here, so this is the quadratic form. Then you take IndCoh on the fibre over zero. Basically, because this is the fibre over zero of something, there's some quotients you can form. I guess I'll take this in a moment.
+
+**[01:56:35–01:57:53]** p18 · §5.2 · `rem:proof` · 构造
+
+There's some quotient. It's called matrix factorizations of Q, which is just a name. It's some kind of notation. And if you pass to the G_m-equivariant category on both sides, then it turns out that this is this IndCoh twisted by the gerbe on the space. I mean, this is something which works for any Y. And what's this MF of Q? This is the following thing. So if you take IndCoh on 0 times 0 over A1, this acts on anything that has the form F, I can't call it F, phi inverse of 0 for any function phi. And this has this quotient category.
+
+**[01:57:54–01:59:20]** p18 · §5.2 · `rem:proof` · 构造
+
+This is K of beta module. Why am I saying, am I wrong to say quotient? Yeah, quotient category. And this has this quotient, which is K of beta plus or minus one modules. And so you, MF is obtained by tensoring up. There's a weird thing with two-fold co-modular shifts here. Like that, if you're saying that is in code twisted by the gerbe. But doesn't that depend on exactly what you mean by how you twist a category by a gerbe? Because this thing is a two-periodic category. But the G_m-invariance eats up the two-periodicity. So, like for me, what a gerbe is is basically a category with an action of QCoh, that's sort of invertible. Yeah, even better is, the actual definition is it's locally trivial, yeah. And so, yeah, here I defined a category with an action, and then it's a yes or no question, is it a gerbe, and yeah.
+
+**[01:59:20–01:59:45]** p18 · §5.2 · `rem:proof` · 构造
+
+But so the G_m-invariance here is like saying, if I take these sorts of modules in the Z-graded world, that's a category which is a little non-canonically equivalent to fact, maybe. Or different, reasonable people might make different choices about the isomorphism they chose there.
+
+**[02:00:02–02:01:03]** p18 · §5.2 · `rem:proof` · 构造
+
+And then, how does the construction go? So what I'm going to do is take LocSys, and then I'll take HE, semi-direct product, this g∨_{≥1}. So this HE, remember, was the centraliser of the full SL_2, and so it really acts on everything coming from the Jacobson-Morozov theory. of course I should quotient by some GM and you need a little bit of care about that but let me not do it right now and then what do I want to say so now this is going to map down to LocSys_{H_E} semi-direct product with this Heisenberg for V and then further it'll map down to this LocSys_{H_E} semi-direct V
+
+**[02:01:03–02:02:16]** p18 · §5.2 · `rem:proof` · 构造
+
+and this is our quadratic bundle in this case and then further it'll map down to LocSys_{H_E} and everywhere it's mod G_m, mod G_m and let me just make a remark so okay so this had this quadratic form Q that went down to A¹ and so what I'd like to say is that this maps to Q inverse of zero. Because then what I can do is I can take a coherent sheaf, pull it back, push it forward, push it forward, and then by design, IndCoh on this space maps down to this, my category, twisted by the gerbe. And in order to do that, there's just a very beautiful, I mean, it's a very nice exercise somehow with Heisenberg groups, which is that if you think
+
+**[02:02:16–02:03:10]** p18 · §5.2 · `rem:proof` · 构造
+
+sort of what's happening okay so here there's a V so just sort of ignore the HE everywhere so this is basically LocSys_V this is basically locus of the Heisenberg group and what I'm doing is I'm saying V maps to BG_a that's that's sort of what the Heisenberg group is doing for you so this is a homomorphism of stacks and And that lets me map from local systems for V to local systems for BG_a. This is itself the cohomology of X with a shift by 2. And in particular, it maps down to just actual H²(X). And that's my copy of this A1. And the statement is that this diagram commutes.
+
+**[02:03:12–02:04:13]** p18 · §5.2 · `rem:proof` · 构造
+
+So that quadratic, if you unwind what the quadratic form is on this bundle, you can interpret it as mapping to LocSys_{BG_a} and then going down to this H², which makes sense because of kind of what I explained the inner product on this space was, it was wedging and then sort of working with the H2 itself. It lands in H². And maybe a small comment is that in the situation in which Frobenius is around, the restricted setting with Frobenius, you shouldn't really think of this as an A1, you should think of it, well, if you want to make this all Frobenius equivariant, you should remember that Frobenius is acting on here by multiplication by Q, and that's ultimately where the Qs come from in the story I was saying before. So, anyway, okay, that was just some outline of the construction. So, okay, thanks everyone.
+
+**[02:04:13–02:05:00]** p18 · §5.2 · 题外
+
+Is there some connection of this story we're here with, like, the representation? Yeah. Yeah. Yeah. I think that's how, yeah, maybe I should have said that this construction of the functor is really joint with Ben-Zvi and Venkatesh. And I think that they think about this all as some spectral relative Langlands. The construction of the functor is joint with them. So basically the construction I was just explaining. Oh, the functor from, I would say from here to here.
+
+**[02:05:00–02:05:32]** p18 · §5.2 · 题外
+
+and then the various properties maybe are, I don't know, some complicated. So we're actually doing a spectral analogue of generalised Whittaker coefficients? Correct. Yeah, this is a spectral analogue of generalised Whittaker coefficients. So it's, yeah, I don't know exactly in what sense to say it's like the spectral analogue of the fate representation, but that's kind of...
+
+**[02:05:33–02:06:02]** p18 · §5.2 · 题外
+
+So I believe there's a, in the geometric setting, that there's an understanding of the Weil representation before passing the Frobenius fixed points. I mean, you know, the Weil representation has some meaning in geometric Langlands. On the, on the automorphic side. Yeah, on the automorphic side. Yeah. So then maybe there's, then it becomes purely a question in geometric Langlands to relate the two, right?
+
+**[02:06:03–02:06:35]** p18 · §5.2 · 题外
+
+I wouldn't, but I'm not saying that this is Langland's dual to anything. Okay, I'm asking though. Oh, that's, that's not, yeah, I don't want to say that at all. Yeah, in general, I don't know at all. There's a sort of very interesting question, which is like, yeah, there's these like generalized Whitaker models for arbitrary nilpotent elements, and what do they correspond to under Langland's duality? No idea. And so, and for me, this is kind of the spectral slipping A and B or something side of.
+
+**[02:06:35–02:07:24]** p18 · §5.2 · 题外
+
+of that question we're asking now. Yeah, I don't know the interpretation of these in terms of geometric things, and maybe if I did, this whole story would be a lot simpler in some sense, but... Maybe I can say, at least if you do everything geometrically, on the spectral side, the... Yeah, I mean, that's essentially what's happening in this story. It's just that I'm not talking about... Yeah, I don't know what the, like... Yeah, anyway.
+
+**[02:07:28–02:07:55]** p18 · §5.2 · 题外
+
+Alright, which paper of Tony's is this? The big one about matrix factorization, I forget what it was called, do you know the name? His thesis, yeah. There's one about, there's one that probably has the word matrix factorizations in it, and in the title, and if you search Clifford algebras and Tony Preygel, I think it's the only one that comes up on Google. It's the one that comes up first on Google, yeah, but his thesis, yeah.
+
+**[02:08:01–02:09:00]** p18 · §5.2 · 题外
+
+But, you know, it's a nice exercise to try to prove also. Yeah, that's the interpretation of these. I can try it. I can tell you after the... I can tell you after the... Also, this Ger_E can be related to some filtration just on automorphic side. Yeah. like we can do filtration on the singular support like for example in SL_2 case that's Ger_E principle should have trivial singular support and how this Ger_E is related to another filtration okay so the most direct construction I know of this filtration goes through derived geometric Satake
+
+**[02:09:00–02:09:26]** p18 · §5.2 · 题外
+
+So you can extract the filtration from staring at derived Satake, essentially, and it'll give you the right filtration on the automorphic side. There's another filtration, which is the filtration by singular support, and that's a filtration by nilpotent elements in G, whereas this is a filtration by nilpotent elements in G-Chak. So we expect some, like, other reversion.
+
+**[02:09:26–02:10:11]** p18 · §5.2 · 题外
+
+You might expect some order-reversing thing, but yeah, there's this, I forget, it's called maybe Lusztig-Spaltenstein duality, other names get attached to it. There's a map, a duality map, which is not a isomorphism, it's an isomorphism for GL_n, and it's not an isomorphism in general, between nilpotent elements and G and G∨. It's a duality on what are called special nilpotent elements. And so there's a nice paper by Sergey Lysenko which is contemplating exactly these kinds of questions in general. So it is known that sort of at the lowest and highest levels, like the zero and principal behave the way you're suggesting.
+
+**[02:10:11–02:11:02]** p18 · §5.2 · 题外
+
+That's known due to, I guess, my work with Joachim and then also a paper, a solo paper of Joachim's. And, yeah. That's basically my full knowledge of the question. In the classical theory, there is a conjecture that the maximal orbit in the wavefront set of any chromatic representation should be special. Do we have a geometric analogue, please? That's what Sergei is suggesting in his paper. So it could be that if you deal with the singular support of an automorphic sheaf, you can ask for what's the largest nilpotent where the singular support is non-zero, and it could be that's always a special nilpotent. Definitely I don't know any counterexample to that fact.
+
+**[02:11:02–02:11:34]** p18 · §5.2 · 题外
+
+But that's the kind of thing that Sergei is suggesting in his paper. So instead of wavefront set, you say singular support. But I just, I have no, yeah, I have no way of testing that question. Alright, well, thanks.

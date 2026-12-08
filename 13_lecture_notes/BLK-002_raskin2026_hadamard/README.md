@@ -29,7 +29,7 @@
 | 3/6 | 02:06:59 | 36678993563 | **完成**（B 级，124 块，跨两日） | `source/p3/` |
 | 4/6 | 02:00:33 | 36751150012 | **完成**（B 级，118 块，跨两日） | `source/p4/` |
 | 5/6 | 02:14:04 | 36776249857 | **完成**（B 级，128 块，跨两日） | `source/p5/` |
-| 6/6 | 02:11:41 | 36844864971 | **进行中**（第一段 90 分钟，84 块；余 0:90–2:11:41 待续） | `source/p6/` |
+| 6/6 | 02:11:41 | 36844864971 | **完成**（B 级，128 块，跨两日） | `source/p6/` |
 
 ## p1 规模与质量（2026-11-29）
 
@@ -159,30 +159,31 @@
 4. ASR 错在 `Bun_G`、`LocSys`、`G∨`、`Q̄ℓ`、`ℓ-adic`、`Shtuka`、`Witt` 与人名：讲者念的 "Kang–Zhui"、"Simon Sheeter"、"von Söldner-Forg"/"Vinson" 照音保留或按上下文归一为 V. Lafforgue 一系；143 条规则压到可用，`Etal`、`locus`、`least sheaves` 一类只在固定搭配上归一。
 5. 翻译子代理把 ASR 崩坏处按上下文归一，不确定处中文侧共 18 处 `〔?〕`（第一段 11 处，第二段 id 85/92/97/99/126/127 新增 7 处）；`IndCoh nilp`、`locus irreducible`、`Beilinson projector` 一类记号照原文保留。英文列保留原话，不加标记。
 
-## p6 规模与质量（2026-12-07 起，第一段）
+## p6 规模与质量（2026-12-07 至 12-08，全讲跨两日）
 
 | 指标 | 值 |
 | --- | --- |
-| 时长 / 覆盖 | 全讲 02:11:41（0.0–7893.8 s 有转写）；**第一段** 0–5400 s 成块（90.0 分钟，84 块），5400 s 后待续 |
+| 时长 / 覆盖 | 全讲 02:11:41（0.0–7893.8 s，131.6 分钟成块）；5400 s 处按完整句切两段：12-07 做 0–5400 s 的 84 块（id 0–83），12-08 续完 5400–7893.8 s 的 44 块（id 84–127），共 128 块 |
 | ASR | 218 段 / 12442 词（原始，未清洗；5 个 1800 s chunk，wall 157/136/127/134/66 s） |
 | 纠错表 | 134 条规则（`mk_fixes_p6.py` 生成），fix_asr 命中 114 条、264 处替换 |
-| 块 | 第一段 84 块，均 64 s（`make_blocks 340` 切 128 块，`align --until 5400` 重编号为 0–83） |
-| 英文 / 中文 | 8137 词 / 45494 字符；中文 15001 字（不计空白） |
-| 锚点 | 4 个（`thm:categorical-ultimate` / `rem:concrete` / `thm:LG` / `rem:proof`，100% 可在讲义 tex 里 grep 到），69 块锚住，15 块 `aside` |
-| 置信度 | high 48 / medium 36 / low 0 |
-| 页码分布 | p18: 84 |
-| 小节分布 | §5.2: 84（第一段全在 §5.2） |
-| 资料卡 | 2 张（`categorical-geometric-langlands`、`hecke-eigensheaf`） |
-| 听不清 | 7 处 `〔?〕`（中英合计；`GUR`、`YI`、`hospital`→honest 一类照音保留） |
-| 自检 | `tools/check_all.py --partial` 6/6（partial：结尾致谢不查，因只做了第一段） |
+| 块 | 128 块，均 64 s（`make_blocks 340` 切 128 块；第二段沿用 `align.py` 的 id 84–127） |
+| 英文 / 中文 | 12302 词 / 中文 24111 字符（其中汉字 16670 字） |
+| 锚点 | 4 个（`thm:categorical-ultimate` 19 / `rem:concrete` 44 / `thm:LG` 7 / `rem:proof` 23，100% 可在讲义 tex 里 grep 到），93 块锚住，35 块 `aside` |
+| 置信度 | high 69 / medium 59 / low 0 |
+| 页码分布 | p18: 128 |
+| 小节分布 | §5.2: 128 |
+| 资料卡 | 3 张（`categorical-geometric-langlands`、`hecke-eigensheaf`、`whittaker-coefficient`） |
+| 听不清 | 17 处 `〔?〕`（中文侧；`GUR`、`YI` 一类照音保留） |
+| 自检 | `tools/check_all.py` 6/6（全量：结尾、时间码、锚点、术语、卡片、统计） |
 
 **p6 已知问题**：
 
-1. 全讲 02:11:41 超过 100 分钟上限：按 90 分钟切两段，12-07 做 0–5400 s（块 0–83，seg 0–147），余下 5400–7893.8 s（原块 84–127，含约 124:13 起的 Q&A 到 131:20）待次日续；两段合起来才是完整一讲。
-2. 本讲**同样不在讲义正文的几何 GLC 谱系里**（讲义只到 §5），整场讲 `IndCoh_Nilp(LocSys)` 的过滤、Arthur SL_2 与 excursion 代数、fake automorphic forms、L_E 线束与 `Γ(LocSys_{H_E}, L_E)` 定理（与 Dennis Gaitsgory、Vincent Lafforgue 合作）；锚点只挂 §5.2 的 4 个 entry，新内容 `confidence` 多为 medium（high 48 / medium 36），不改写讲义。
-3. ASR 错在 `LocSys`（"locus"）、`Bun_G`（"bungee"）、`G∨`（"G-check"）、`Ger_E`（"gerb"）、`Fil^0`、`Q̄ℓ`（"QL bar"）、`Hecke`（"hecky/henkey"）与 "honest"→"hospital" 一类：134 条规则压到可用；仍存 `GUR`（id 47）、`YI`（id 54）两处不明记号与 7 处 `〔?〕`，未臆造。
-4. 讲者口语与数学混说、"so/right/yeah" 密度很高，译文保留了自我纠正痕迹；`LocSys_{H_E^±}`、`μ_2`-twist、`Sp_4` 反例（Saito–Kurokawa）一类按冻结术语表处理。
-5. 第一段覆盖 theorem 1（约 8:52 起）、过滤与 SL_2 例、`Γ(LocSys_{H_E}, L_E)` 同构、fake forms 与 Arthur 参数、Ramanujan 的推出（约 80:41）、Whittaker 与第 0 层（约 91:26）、L_E 的构造（约 98:28 起）——每块时间码（`**[hh:mm:ss–hh:mm:ss]**`）见 `source/p6/BLK-002_p6_corpus_en_zh.md`。
+1. 全讲 02:11:41 超过 100 分钟单元上限：按 90 分钟切两段，12-07 做 0–5400 s（块 0–83，seg 0–147），12-08 续 5400–7893.8 s（块 84–127，seg 148–217）；两段合起来才是完整一讲。
+2. 本讲**同样不在讲义正文的几何 GLC 谱系里**（讲义只到 §5），整场讲 `IndCoh_Nilp(LocSys)` 的过滤、Arthur SL_2 与 excursion 代数、fake automorphic forms、L_E 线束与 `Γ(LocSys_{H_E}, L_E)` 定理（与 Dennis Gaitsgory、Vincent Lafforgue 合作）；锚点只挂 §5.2 的 4 个 entry，新内容 `confidence` 多为 medium（128 块中 high 69 / medium 59），不改写讲义。
+3. 本讲 Q&A 与插话占 35 块 `aside`，含第二段末尾的 Eisenstein 级数与常数项、`L_E` 构造细节（`Ger_E`、正交丛、Heisenberg 扩张）、与 Ben-Zvi–Venkatesh 的谱相对 Langlands 问答，以及 Lusztig–Spaltenstein 对偶、特殊幂零与 chromatic 类比的收尾；这些不挂锚点。主定理与证明纲要分别钉 `thm:categorical-ultimate`（19 块）与 `rem:proof`（23 块），`rem:concrete`（44 块）承载具体化与例子，`thm:LG`（7 块）是 `Γ(LocSys_{H_E}, L_E)` 的形式推论。
+4. ASR 错在 `LocSys`（"locus"）、`Bun_G`（"bungee"）、`G∨`（"G-check"）、`Ger_E`（"gerb"）、`Fil^0`、`Q̄ℓ`（"QL bar"）、`Hecke`（"hecky/henkey"）与 "honest"→"hospital" 一类：134 条规则压到可用；仍存 `GUR`（id 47）、`YI`（id 54）两处不明记号与 17 处 `〔?〕`，未臆造。
+5. 讲者口语与数学混说、"so/right/yeah" 密度很高，译文保留了自我纠正痕迹；`LocSys_{H_E^±}`、`μ_2`-twist、`Sp_4` 反例（Saito–Kurokawa）一类按冻结术语表处理。
+6. 全讲覆盖 theorem 1（约 8:52 起）、过滤与 SL_2 例、`Γ(LocSys_{H_E}, L_E)` 同构、fake forms 与 Arthur 参数、Ramanujan 的推出（约 80:41）、Whittaker 与第 0 层（约 91:26）、L_E 的构造（约 98:28 起）；第二段 5400 s 后接 Eisenstein/常数项、`L_E` 的几何实现与 Ben-Zvi–Venkatesh 合作方向的问答。每块时间码（`**[hh:mm:ss–hh:mm:ss]**`）见 `source/p6/BLK-002_p6_corpus_en_zh.md`。
 
 ## 目录
 
