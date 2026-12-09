@@ -1,0 +1,206 @@
+% 续上（§18.7 末，原文 p.195）
+
+现在我们作第三个假设。这个假设几乎肯定可以去掉，我们只是为了简化论证才作它：
+
+\emph{假设 3：}存在一个集合 $\mathcal{S}$，使得若 $\Omega(\gamma)\ne0$ 则 $\gamma\in\mathcal{S}$，并且此时对一切满足 $|d|>1$ 的整数 $d$ 都有 $\Omega(d\gamma)=0$。
+
+到这一步，我们必须对谱作第四个、也是最后一个假设，而这是一个关键假设：
+
+\emph{假设 4：}我们假定存在正常数 $\kappa_0,R_0$，使得对 $R\ge R_0$ 以及一切 $k=1,2,3,\dots$ 有
+\begin{equation}
+    \sum_{\gamma\in\mathcal{S}}\|\gamma\|^{k+1}\Omega(\gamma)e^{-2\pi R|Z_\gamma|} \le e^{-\kappa_0 R}
+    \tag{18.73}
+\end{equation}
+于是，由\emph{无标号树}之和的收敛性可以推出绝对收敛性：
+\begin{equation}
+    \sum_{t\in\mathcal{T}}\bigl(B_1B_2B_3B_4 e^{-\kappa_0 R}\bigr)^{V(t)}
+    \tag{18.74}
+\end{equation}
+现在我们用一个组合学的结果来断定：当
+\begin{equation}
+    4B_1B_2B_3B_4 < e^{\kappa_0 R}
+    \tag{18.75}
+\end{equation}
+时，我们的级数绝对收敛。
+% [Tutor Note: (18.73)–(18.75) 的逻辑链需要留意：假设 4 只控制“单个 $\gamma$ 的谱密度随 $\|\gamma\|$ 与 $R$ 的衰减”，而 (18.74) 的界 $\bigl(B_1B_2B_3B_4e^{-\kappa_0R}\bigr)^{V(t)}$ 是对树逐顶点、逐边相乘得到的（$V(t)$ 是树的顶点数），二者相乘后求和才给出 (18.75) 的收敛判据。作者并未写出这里所用的“组合学的结果”；按通行做法应是对树作指数公式（生成函数）估计，并用到带标号树的 Cayley 计数 $n^{n-2}$，而 (18.75) 中的常数 4 就是这一估计留下的余量。原文未给细节，此处不代为补全，读者可对照文献 [136] 中的同类收敛性讨论。]
+
+总之：只要 BPS 谱满足上述四个假设，我们就能证明，在 $R$ 足够大时，由迭代积分方程得到的求和是绝对收敛的。
+
+% 第 19 节（原文 p.195）
+\section{第八讲（下）（10 月 11 日，周四）：超凯勒几何}
+
+\begin{keypoints}
+    \item \textbf{物理图像：} $\N=2$ 理论在圆上紧化后的低能有效理论是一个超凯勒 sigma 模型，其靶空间 $\Mm$ 同时是 $C$ 上 Hitchin 方程解的模空间；本讲要回答的核心问题是：如何把这个超凯勒度规真正“构造”出来。
+    \item \textbf{数学工具：} 四元数结构 $J_a$、扭量空间 $Z=\Mm\times S^2$、Hitchin 扭量定理（全纯辛形式 $\varpi_\zeta$ 的三项 Laurent 展开加上 $\zeta\to-1/\bar\zeta$ 的反全纯对称唯一决定超凯勒度规）、以及 Darboux 坐标 $\mathcal{Y}_\gamma$ 与 Darboux 展开。
+    \item \textbf{关键结论：} 由 Darboux 展开得到的 $\omega_\zeta$ 是良定义的复辛形式；因为 KS 变换是辛变换，它跨边缘稳定墙连续，于是 $\omega_\zeta$ 的三项展开给出全局定义的超凯勒度规——这正是 4d 墙穿越公式的物理论证。
+    \item \textbf{半平坦近似：} 严格紧化给出半平坦度规 $g^{\rm sf}=R(\Im\tau)|\dd a|^2+R^{-1}(\Im\tau)^{-1}|\dd z|^2$，其扭量截面恰为 $\mathcal{Y}^{\rm sf}_\gamma(\zeta)$，可作为完整量子修正的出发点。
+\end{keypoints}
+
+\subsection{超凯勒几何回顾}
+
+让我们总结关于超凯勒流形的一些基本定义与事实。关于这个美妙课题的一篇很好的综述可参见 Hitchin 的综述 [109]，另见 [108]。
+
+\textbf{定义：}\emph{超凯勒流形}是一个黎曼流形 $M$，其切丛上有三个正交变换 $J_a\in\mathrm{End}(TM)$（$a=1,2,3$），使得
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item $J_a$ 满足四元数代数：
+\begin{equation}
+    J_aJ_b = -\delta_{ab} + \epsilon_{abc}J_c
+    \tag{19.1}
+\end{equation}
+\item $\nabla J_a = 0$。
+\end{enumerate}
+
+由于切空间具有四元数结构，$M$ 的实维数必须是 4 的倍数。设 $\dim M=4r$。那么在任一点 $p\in M$ 附近，我们可以为四元数向量空间 $T_p^*M$ 选取一组正交基，使得（比如说在复结构 $J_3$ 下）余切空间的一组基可以写成 $dz^I,dw_I$（$I=1,\dots,r$），而在这组基下各复结构的作用为：
+\begin{align}
+    J_3:(dz^I,dw_I) &\to (i\,\dd z^I,\, i\,\dd w_I) \notag\\
+    J_2:(dz^I,dw_I) &\to (-\overline{\dd w_I},\, \overline{\dd z^I}) \notag\\
+    J_1:(dz^I,dw_I) &\to (i\,\overline{\dd w_I},\, -i\,\overline{\dd z^I})
+    \tag{19.2}
+\end{align}
+% [Tutor Note: (19.2) 中 $J_2,J_1$ 作用在基上时出现了复共轭 $\overline{\dd w_I},\overline{\dd z^I}$，这是因为 $J_2,J_1$ 与 $J_3$ 不交换，它们把 $(1,0)$ 形式送到 $(0,1)$ 形式。核对时可用 (19.1) 检验：$J_1J_2=-\delta_{12}+\epsilon_{12c}J_c=J_3$，逐项作用可验证与 (19.2) 的三行相容（注意 $\overline{\overline{\dd z}}= \dd z$ 的约定）。]
+
+对超凯勒流形 $M$，可以证明它关于每一个复结构 $J_a$ 都是凯勒流形，因而有三个凯勒形式 $\omega_a$（$a=1,2,3$）。在上述局部坐标下可写为：
+\begin{equation}
+    \omega_3 = \frac{i}{2}\dd z^I\overline{\dd z^I} + \frac{i}{2}\dd w_I\overline{\dd w_I}
+    \tag{19.3}
+\end{equation}
+而
+\begin{equation}
+    \omega_1 + i\omega_2 := \omega_+ = \dd z^I\dd w_I
+    \tag{19.4}
+\end{equation}
+是 $(2,0)$ 型的。
+
+事实上，$M$ 拥有一整球面的复结构！若 $n^a$ 是实单位三重矢量，$n^an^a=1$，则注意
+\begin{equation}
+    (n^aJ_a)^2 = -1
+    \tag{19.5}
+\end{equation}
+这个复结构之球面称为\emph{扭量球}（twistor sphere）。空间 $Z=M\times S^2$ 称为\emph{扭量空间}（twistor space）。取 $S^2=\mathbb{CP}^1$，并令 $\zeta\in\mathbb{C}$ 为 $\mathbb{CP}^1$ 上的非齐次坐标，就可以给 $Z$ 赋予复流形结构：$\zeta\in\mathbb{CP}^1$ 上方的纤维是把 $M$ 看成复结构 $\zeta$ 下的复流形，记作 $\Mm^\zeta$。
+
+让我们取北极对应于复结构 $J_3$，并考虑从 $S^2=\mathbb{CP}^1$ 到 $\mathbb{C}$ 的球极投影。全纯辛形式为
+\begin{equation}
+    \omega_\zeta = -\frac{i}{2\zeta}\omega_+ + \omega_3 - \frac{i}{2}\zeta\omega_-
+    \tag{19.6}
+\end{equation}
+% [Tutor Note: (19.6) 中 $\omega_-$ 未在本页定义，按 (19.4) 的约定应为 $\omega_-:=\overline{\omega_+}$（在复结构 $J_3$ 下为 $(0,2)$ 型）；原文从简。另注意三项的系数：$\zeta^{-1}$ 项带 $\omega_+$、$\zeta$ 项带 $\omega_-$，这一配对方式在扭量理论中固定了 $\zeta$ 的选取（即“$\omega_+$ 在 $\zeta=0$ 处全纯”）。]
+
+\subsubsection{扭量定理}
+
+Hitchin 的扭量定理粗略地说：由全纯辛流形构成的全纯族 $M^\zeta$（配备 $\omega_\zeta$）唯一地刻画了超凯勒度规。事实上，定理陈述中的一些技术要点意味着 $\omega_\zeta$ 关于 $\zeta$ 有一个三项 Laurent 展开，并且具有 $\zeta\to-1/\bar\zeta$ 下的反全纯对称性
+\begin{equation}
+    \zeta \to -1/\bar\zeta
+    \tag{19.7}
+\end{equation}
+由此就得到展开式 (19.9)；反过来，由 (19.9) 又可以提取出凯勒形式 $\omega_3$ 从而得到超凯勒度规。
+
+更确切地说，Hitchin 定理是关于扭量空间 $Z:=M\times S^2$ 的全纯数据与 $M$ 上超凯勒度规之间的一个等价：
+
+\textbf{定理}（Hitchin）：\emph{若 $(M,g)$ 是实维数为 $4r$ 的超凯勒流形，则}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 存在一个全纯纤维化
+\begin{equation}
+    p : Z \to \mathbb{CP}^1
+    \tag{19.8}
+\end{equation}
+使得 $\Mm^\zeta=p^{-1}(\zeta)$ 就是复结构 $\zeta$ 下的 $\Mm$。
+\item 存在 $\Omega^2_{Z/\mathbb{CP}^1}\otimes\mathcal{O}(2)$ 的一个全纯截面 $\varpi$，使得 $\varpi_\zeta=\varpi|_{M^\zeta}$ 是 $M^\zeta$ 的全纯辛形式。
+\item 存在一个反全纯映射 $\sigma:Z\to Z$，它覆盖 $\zeta\to-1/\bar\zeta$。
+\item 对每个 $x\in\Mm$，存在全纯截面 $s_x:\mathbb{CP}^1\to Z$，其法丛 $\cong\mathcal{O}(1)^{\oplus 2r}$。
+\end{enumerate}
+
+反过来，给定上述四组全纯数据，我们就能重构超凯勒度规。具体地说，我们找到一族具有三项 Laurent 展开的全纯辛形式
+\begin{equation}
+    \omega_\zeta = -\frac{i}{2\zeta}\omega_+ + \omega_3 - \frac{i}{2}\zeta\omega_-
+    \tag{19.9}
+\end{equation}
+于是 $\omega_+$ 是复结构 $\zeta=0$ 下的全纯 $(2,0)$ 形式，而 $\omega_3$ 是 $\zeta=0$ 处的凯勒度规。
+% [Tutor Note: 原文此处写 “$\omega_3$ is the Kähler metric at $\zeta=0$”，严格说 $\omega_3$ 是凯勒\emph{形式}，由它才给出度规 $g(\cdot,\cdot)=\omega_3(\cdot,J_3\cdot)$；这是原文的一处笔误（或口语化写法），译文按原文保留并在此注明。同理，$\omega_+$ 的“全纯 $(2,0)$ 形式”是相对于复结构 $J_3$ 而言。另，上一页（原文 p.196）“the holomorphic family of of holomorphic symplectic manifolds” 中衍出一个 “of”，系手稿笔误，译文按单次 “of” 处理。]
+
+\subsubsection{超全纯联络}
+
+$F^{2,0}=0$ 对一切复结构成立。还有什么可说的呢？
+% [Tutor Note: 原文此小节只有这一句话，属于作者未展开的备忘录（“What more to say?” 是作者自问）。这里的 $F^{2,0}$ 指联络曲率在任一复结构 $J_a$ 下的 $(2,0)$ 部分；条件“对一切 $a$ 成立”即所谓\emph{超全纯联络}（hyperholomorphic connection）的定义，它等价于曲率是 $J_a$-不变的 $(1,1)$ 形式（在四维即自对偶瞬时子解）。原文未给定义与证明，读者可参看 Hitchin 综述 [109]。]
+
+\subsection{超凯勒度规的构造}
+
+最后，让我们指出 $\Mm$ 上的超凯勒度规可以如何构造。
+
+我们已看到，平坦联络模空间上的全纯函数 $\mathcal{Y}_\gamma$ 是具有简单 Poisson 括号的 Darboux 函数。这意味着，事实上全纯辛形式 $\omega_\zeta$ 正比于
+\begin{equation}
+    \omega_\zeta = C^{st}\frac{\dd\mathcal{Y}_{\bar\gamma_s}}{\mathcal{Y}_{\bar\gamma_s}}\wedge\frac{\dd\mathcal{Y}_{\bar\gamma_t}}{\mathcal{Y}_{\bar\gamma_t}}
+    \tag{19.10}
+\end{equation}
+它是真正全纯辛的；而且，由于 KS 变换是辛变换，它跨边缘稳定墙连续。
+
+用我们求解 Hitchin 系统时所用的同类论证可知，$\varpi_\zeta$ 作为 $\zeta$ 的函数有三项 Laurent 展开：（即式 (19.9)）
+\begin{equation}
+    \omega_\zeta = -\frac{i}{2\zeta}\omega_+ + \omega_3 - \frac{i}{2}\zeta\omega_-
+    \tag{19.11}
+\end{equation}
+因此我们可以从凯勒形式 $\omega_3$ 提取出 $\Mm$ 上的超凯勒度规。
+% [Tutor Note: (19.10) 与 (19.11) 的编号关系值得注意：二者是同一个 $\omega_\zeta$ 的两种表达——(19.10) 用 Darboux 坐标写出，(19.11) 用三项 Laurent 展开写出，故 (19.11) 是“同一公式的另一面”，不是新内容。作者在 (19.10) 处留了一个未编号的公式（本片段起始页 p.197 上方的无编号式），到 (19.11) 才补上编号，这是讲稿式的行文痕迹。另：$C^{st}$ 与 (19.13) 下方的 $C_{st}:=\langle\bar\gamma_s,\bar\gamma_t\rangle$ 互为逆矩阵，指标位置（上/下）正是这一互逆关系的记号，不要读成笔误。]
+
+人们或许会担心：这个度规在跨边缘稳定墙时会极其不连续，也就是在 Hitchin 纤维化 $\pi:\Mm\to\mathcal{B}$ 下 $MS(\gamma_1,\gamma_2)$ 的像上不连续。然而事实并非如此，原因恰恰是 4d KSWCF。的确，KSWCF 最初的物理论证正是：从物理考虑，度规必须是连续的，而这一连续性蕴含了 4d KSWCF [91]。
+
+现在让我们把这一点与把 $\mathcal{Y}_\gamma$ 解释为类 cluster 坐标联系起来。正如我们已经提到的，$\mathcal{Y}_\gamma$ 满足扭群代数
+\begin{equation}
+    \mathcal{Y}_\gamma\mathcal{Y}_{\gamma'} = (-1)^{\langle\gamma,\gamma'\rangle}\mathcal{Y}_{\gamma+\gamma'}
+    \tag{19.12}
+\end{equation}
+因此它们生成的代数同构于代数环面 $T_c=\Gamma^*\otimes\mathbb{C}^*$ 上的（扭）全纯函数代数。
+% [Tutor Note: (19.12) 中的因子 $(-1)^{\langle\gamma,\gamma'\rangle}$ 说明这不是普通的交换群代数，而是“扭”群代数：当 $\langle\gamma,\gamma'\rangle$ 为奇数时两个生成元反交换，故必须把 $(-1)$ 的幂次写清楚（另一方面，这正是 $\mathcal{Y}_\gamma$ 作为 $\Gamma$ 的“二次型”生成元在扭环面上的实现）。作者紧接着用 $T_c=\Gamma^*\otimes\mathbb{C}^*$ 说明“类 cluster 坐标”的含义：$\mathcal{Y}_\gamma$ 是 $T_c$ 上的“全纯 Fourier 模式”，见下页。]
+
+注意，对 $T_c$ 而言，与 $\gamma$ 缩并给出一个典则定义的函数（“全纯 Fourier 模式”）$\mathcal{Y}_\gamma:T_c\to\mathbb{C}^*$。$T_c$ 是一个全纯辛流形，其全纯辛形式为
+\begin{equation}
+    \omega_{T_c} = C^{st}\frac{\dd\mathcal{Y}_{\bar\gamma_s}}{\mathcal{Y}_{\bar\gamma_s}}\wedge\frac{\dd\mathcal{Y}_{\bar\gamma_t}}{\mathcal{Y}_{\bar\gamma_t}}
+    \tag{19.13}
+\end{equation}
+其中 $C^{st}$ 是“按辛商的一组基 $\{\bar\gamma_s\}$ 计算出的交截矩阵”之逆：$C_{st}:=\langle\bar\gamma_s,\bar\gamma_t\rangle$。
+
+因此我们把 $\mathcal{Y}_{\bar\gamma_s}$ 看作 $\Mm$ 上映射到代数环面 $T_c$ 的局部坐标，正如 Fock–Goncharov 那一套故事中那样。于是 $\Mm^\zeta$ 上的全纯辛形式就只是 $T_c$ 上自然辛形式的一个拉回。
+
+\subsection{物理解释}
+
+\subsubsection{半平坦几何}
+
+$\N=2$ 理论 $S(\fg,C,D)$ 的低能 $d=4$ 有效作用量的玻色部分为：
+\begin{equation}
+    -\frac{1}{4\pi}\int \Im\tau_{IJ}\,\dd a^I\star\dd\bar a^J + \Im\tau_{IJ}F^I\star F^J + \Re\tau_{IJ}F^IF^J
+    \tag{19.14}
+\end{equation}
+其中 $I,J=1,\dots,r$，$F^I$ 是 2-形式场强，$\tau_{IJ}$ 是 $\Sigma$ 的周期矩阵。
+% [Tutor Note: (19.14) 被积函数的三项中，前两项的 $\star$ 是 Hodge 星，而第三项 $\Re\tau_{IJ}F^IF^J$ 没有 $\star$（即 $F\wedge F$ 型拓扑项）。原文在 (19.14) 中把外积写成并置（未写 $\wedge$），译文照原文处理；而 (19.10)/(19.13) 中原文明写了 $\wedge$，故两处排版不同是原文自身的差异，不是笔误。另注意第一项中 $a^I$ 与 $\bar a^J$ 的指标都是自由指标，$\Im\tau_{IJ}$ 负责缩并。]
+
+含标量场的那一项的紧化很直接。规范场的约化则可以容易地证明为
+\begin{equation}
+    \int -\frac{1}{2R}(\Im\tau)^{-1,IJ}\dd z_I\star\dd\bar z_J
+    \tag{19.15}
+\end{equation}
+其中 $\dd z_I = \dd\theta_{m,I}-\tau_{IJ}\dd\theta^J_e$，而 $\theta^I_e$ 与 $\theta_{m,J}$ 是周期为 1 的实标量场。它们可以看作电 Wilson 线与磁 Wilson 线。我们可以定义
+\begin{equation}
+    \theta^I_e = \oint_{S^1}A^I
+    \tag{19.16}
+\end{equation}
+然后在三维中把规范场对偶化，以定义相应的周期标量
+\begin{equation}
+    \dd\theta_{m,I} := \Re\tau_{IJ}\dd\theta^J_e + \star\bigl(\Im\tau_{IJ}F^J\bigr)
+    \tag{19.17}
+\end{equation}
+这个公式来自对偶化。其实，一个更好的观点是：我们可以定义\footnote{【作者边注】请多讲些细节，这些在 PiTP 讲义里。}
+\begin{equation}
+    \theta = \oint_{S^1_R}\mathbb{A}
+    \tag{19.18}
+\end{equation}
+用上面第 *** 节的自对偶形式。
+% [Tutor Note: “第 *** 节”是原文的占位符（作者尚未填入节号），属未完成稿痕迹，照译保留。另注意 (19.15) 中的指标：$\dd z_I$ 的下标与 $(\Im\tau)^{-1,IJ}$ 的上标 $I$ 缩并，而 $\tau_{IJ}$ 的 $I$ 与 $\dd\theta^J_e$ 缩并——(19.15) 与 (19.17) 的指标位置不一致（一个用 $(\Im\tau)^{-1,IJ}$，另一个用 $\Im\tau_{IJ}F^J$），核对时请留意这正是 $\tau$ 与 $\Im\tau$ 的互逆矩阵在自对偶势中的表达方式。]
+
+无论如何，人们得到的是一个 sigma 模型：对每个 $I=1,\dots,r$，有一个复标量场 $a^I$ 和两个实周期场 $\theta^I_e$ 与 $\theta_{m,I}$。严格的紧化给出具有如下\emph{半平坦度规}的模型：
+\begin{equation}
+    g^{\rm sf} = R(\Im\tau)|\dd a|^2 + R^{-1}(\Im\tau)^{-1}|\dd z|^2
+    \tag{19.19}
+\end{equation}
+半平坦度规的扭量截面恰好就是 $\mathcal{Y}^{\rm sf}_\gamma(\zeta)$ [145]。这一点可以通过用半平坦坐标计算 $\varpi_\zeta$ 并提取 $\omega_3$ 相当直接地验证。
+% [Tutor Note: (19.19) 中 $R(\Im\tau)|\dd a|^2$ 是按分量缩写的：确切地写应为 $R\,\Im\tau_{IJ}\,\dd a^I\dd\bar a^J$，第二项为 $R^{-1}(\Im\tau)^{-1,IJ}\dd z_I\dd\bar z_J$；作者用 $|\dd a|^2$、$|\dd z|^2$ 的记号把指标吞掉了，读者需回看 (19.14)–(19.17) 才能对上。另注意半平坦度规的“半平坦”含义：它精确到指数小（$e^{-2\pi R}$ 量级）的修正，与 (18.73) 的假设 4 所控制的修正同阶。]
