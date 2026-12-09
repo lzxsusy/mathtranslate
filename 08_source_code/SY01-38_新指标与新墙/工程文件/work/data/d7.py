@@ -1,0 +1,52 @@
+# -*- coding: utf-8 -*-
+# slides 47-51
+D = {
+47: (
+ [r"Example: SU(2) $N_f=0$",
+  r"Lamination on the sphere with two punctures",
+  r"Wilson loop: charge $(0,1)$",
+  r"'t Hooft-Wilson loops: charge $(1,2n)$",
+  r"The lamination weights are $2$ and $-1$"],
+ [r"例：SU(2) $N_f=0$",
+  r"带两个穿刺点的球面上的叶层",
+  r"Wilson 环：电荷 $(0,1)$",
+  r"'t Hooft-Wilson 环：电荷 $(1,2n)$",
+  r"叶层的权重为 $2$ 与 $-1$"],
+),
+48: (
+ [r"$N_f=0$ Framed BPS Degeneracies",
+  r"$\Gamma=\Z^2$, $X_\gamma=X^mY^n$",
+  r"$\langle W_2\rangle=(XY)^{1/2}+(XY)^{-1/2}+\sqrt{\dfrac{X}{Y}}$",
+  r"The first two terms are the naive answer; the last term is a surprise!",
+  r"Many elaborate results for lamination vevs"],
+ [r"$N_f=0$ 的带框 BPS 简并度",
+  r"$\Gamma=\Z^2$，$X_\gamma=X^mY^n$",
+  r"$\langle W_2\rangle=(XY)^{1/2}+(XY)^{-1/2}+\sqrt{\dfrac{X}{Y}}$",
+  r"前两项是朴素答案；最后一项才是惊喜！",
+  r"叶层真空期望值已有许多精细结果"],
+),
+49: (
+ [r"Quantum Holonomy",
+  r"Classically, we have interpreted the framed BPS indices as traces of holonomy: $\mathrm{Hol}(\cR,\wp)=\sum_\gamma\bar\Omega(L_\zeta(\wp),\gamma)X_\gamma$",
+  r"What about the PSC?",
+  r"Combining with results of Teschner on quantization of Teichm\"uller space shows that $\cO(\mathrm{Hol}(\cR,\wp))\sim\sum_\gamma\bar\Omega(L_\zeta(\wp),\gamma;y)X_\gamma$",
+  r"Satisfy the same operator algebra."],
+ [r"量子和乐（quantum holonomy）",
+  r"经典层面，我们把带框 BPS 指标解释为和乐的迹：$\mathrm{Hol}(\cR,\wp)=\sum_\gamma\bar\Omega(L_\zeta(\wp),\gamma)X_\gamma$",
+  r"那么 PSC 呢？",
+  r"结合 Teschner 关于 Teichm\"uller 空间量子化的结果可知 $\cO(\mathrm{Hol}(\cR,\wp))\sim\sum_\gamma\bar\Omega(L_\zeta(\wp),\gamma;y)X_\gamma$",
+  r"它们满足同一套算子代数。"],
+),
+50: (
+ [r"Looking Ahead\ldots",
+  r"There's been lots of progress on $\cN=2$, and there's lots more to do: this will surely keep us focused in the near future\ldots",
+  r"Litmus test: there is no effective algorithm for computing the BPS spectrum of an arbitrary $\cN=2$ field theory or string compactification."],
+ [r"展望……",
+  r"$\cN=2$ 方向已有大量进展，但要做的事还很多：这无疑会让我们在近期保持专注……",
+  r"试金石：对于任意的 $\cN=2$ 场论或弦紧致化，目前还没有计算 BPS 谱的有效算法。"],
+),
+51: (
+ [r"(photo of Mount Everest) M5"],
+ [r"（珠穆朗玛峰照片）M5"],
+),
+}
