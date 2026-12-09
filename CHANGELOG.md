@@ -3,6 +3,25 @@
 > **历史快照**（2026-11-21）：日志按日期如实保留，其中统计数字（工程数、段数、页数、体积）为当日口径，不再回改；引用请以 `_meta/stats.json` + `_meta/口径.md` 为准。
 
 
+## 2026-12-09 · SY02-132 Lafforgue《非线性 Poisson 公式与 Langlands 函子性原理》中译注本 v1
+
+- 新增工程 `08_source_code/SY02-132_非线性Poisson公式与Langlands函子性原理/`。底本：Laurent Lafforgue,
+  *Formules de Poisson non linéaires et principe de fonctorialité de Langlands*，作者自印讲稿 2013，
+  **29 页**（2013-05-26/27 东京 Takagi 研讨会、2013-11-08 清华「Loo-Keng Hua Distinguished Lecture」底稿）。
+  开工前查重：本库无该文全译/节译；最接近的 SY02-60 是同作者 2014 年 Japan J. Math. 那篇，篇目不同。
+- **9 块全译**（S1 单会话施工，每块只读契约卡 + 本块原文 + 术语表）：成品 **21 页**（书名页 + 目录 + 正文 19 页），
+  中文 **6,475 字**；三遍 xelatex **0 error / 0 Overfull / 0 Underfull / 0 Missing character / 0 undefined**。
+- 结构全照原文：§1–§10 + 引言 + 参考文献；命题 7、引理 7、定理 5、推论 1、定义 2、注 6，
+  原文不编号者译文亦不编号；`\srcpage` 页锚 30 个覆盖 p2–p29；无图、无索引。
+- **11 条批注**（`工程文件/work/疑点清单.tsv` Q01–Q11，全部已解）：含 §2 命题 (ii) 的 $\overline\psi_x$
+  文字层丢失上划线（页图确认原文有横线）、§6 定理的 $M_n/M_r$ 混写、§7 $I^N$ 定义两处「逆」的指代歧义。
+  一律照原文译 + 批注，未改正文。
+- 流水线：`translate_kit.py gate` 与 `check` 通过；S3 三线验收（术语 grep 异译 0、定理类环境计数逐类一致、
+  每 5 页抽样差异 0），其中 G3 修掉一处 TOC 重复条目（`\section*{参考文献}` 后多余的手动 `\addcontentsline`）。
+- 资料卡：`00-速览`、`01-概念.tsv`（12 条）、`02-命题.tsv`（13 条）、`03-条款索引`、`04-术语文献勘误` 五件套；
+  `精选片段.md` 9 条判定链；`成品/` 交 PDF + 页码对照。
+- 成品 PDF 按 17 号 §3.2 仅作工程件入库（底本为作者自印讲稿，非 arXiv），不单发 Release；`RELEASE_REGISTER.csv` 已加一行（L2 公开·受限）。
+
 ## 2026-12-06 · SY02-110–114 五卷入库，威腾 12 篇滚动队列启用
 
 - 12-05 晚批三卷：`SY02-110`《代数圈与 Hitchin 系统》（2407.05177v3，48 页 → 49 页）、
