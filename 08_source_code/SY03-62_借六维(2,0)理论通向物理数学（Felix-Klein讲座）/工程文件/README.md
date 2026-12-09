@@ -4,7 +4,7 @@
 Hausdorff Mathematical Institute（波恩），2012 年 10 月 1–11 日；原文日期 2012 年 12 月 5 日。
 原 PDF 210 页（dvips 排版）。
 
-**成品规模**（编译后 213 页）：
+**成品规模**（编译后 215 页）：
 
 | 项目 | 数量 |
 |---|---|
@@ -22,7 +22,7 @@ Hausdorff Mathematical Institute（波恩），2012 年 10 月 1–11 日；原�
 main.tex                     ← 主文件（导言区 + 标题页 + 摘要 + 译注说明 + \input 全部片段）
 sections/chunk_01..32.tex    ← 正文 32 个片段（可单独编辑；按原文页序 \input）
 figures/fig01..fig65.png     ← 从原 PDF 300 dpi 裁出的 65 幅图
-main.pdf                     ← 编译产物（XeLaTeX 两遍，213 页）
+main.pdf                     ← 编译产物（XeLaTeX 三遍，215 页）
 审校批注汇总.md               ← 676 条 [Tutor Note] 的全文索引（按原文页序，不读源码也能查阅）
 README.md                    ← 本文件
 ```
@@ -39,7 +39,7 @@ xelatex main.tex     # 第二遍：生成目录、书签、正确的交叉页号
 - 文档类：`ctexart`（**必须 XeLaTeX**，中文排版；ctex + fandol 字体）。
 - 依赖宏包：`amsmath, amssymb, amsthm, mathtools, bm, graphicx, float, xcolor, booktabs,
   array, enumitem, caption, hyperref, fancyhdr, geometry`，均为 TeX Live 常见安装自带。
-- 本译本在 **Windows + TeX Live 2026** 下实测：**0 error、0 overfull hbox、0 缺字**，213 页，目录与 PDF 书签正常。
+- 本译本在 **Windows + TeX Live 2026** 下实测：**0 error、0 overfull hbox、0 缺字**，215 页，目录与 PDF 书签正常。
 
 ## 体例与排版约定
 
