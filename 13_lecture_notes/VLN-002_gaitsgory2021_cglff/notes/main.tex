@@ -1,0 +1,382 @@
+% !TEX program = xelatex
+% VLN-002 讲义导读：Classical and geometric Langlands over function fields（第 1 讲）
+% 由 13_lecture_notes/VLN-002_gaitsgory2021_cglff 的语料整理；规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者原话引用：[t=hh:mm:ss]，末尾 \textsuperscript{核} 表示尚未回听核对
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!55}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\Bun}{\mathrm{Bun}_n}
+\newcommand{\BunG}{\mathrm{Bun}_G}
+\newcommand{\LocA}{\mathrm{LocSys}^{\mathrm{arith}}_n}
+\newcommand{\LocAc}{\mathrm{LocSys}^{\mathrm{arith,coarse}}_n}
+\newcommand{\LocG}{\mathrm{LocSys}^{\mathrm{geom}}_n}
+\newcommand{\LocCrit}{\mathrm{LocSys}^{\mathrm{crit}}_n}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\Qlb}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+
+\title{\bfseries 讲义导读：\\[2pt]Classical and geometric Langlands\\ over function fields（第 1 讲）}
+\author{Dennis Gaitsgory（Harvard）\\[2pt]
+\small 整理：数译 · 视频讲义专栏 VLN-002}
+\date{报告日期 2021-12-02 \quad·\quad 导读版本 2026-12-09（B 级：完整转写，公式抽核 4 处）}
+
+\ctexset{section/format={\Large\bfseries\raggedright},subsection/format={\large\bfseries\raggedright}}
+\begin{document}\pagestyle{plain}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\small\color{black!60}
+华罗庚讲座（Tsinghua University）· 八讲系列第 1 讲 · 01:25:53
+\end{center}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{12.3cm}@{}}
+\toprule
+来源 & PACM（Princeton–AMS–Columbia–MIT 联合讲座）站点，\texttt{pacm\textunderscore{}index.html} 的 \texttt{2021.12.2-1.mp4}\\
+语言 & 讲义英文（iPad 手写）；音轨英文；Q\&A 有听众提问\\
+形态 & \textbf{电子手写}：Zoom 共享 iPad 白板（Notability），非幻灯片、非黑板；画面右侧为讲者摄像头\\
+实际讲授区间 & 00:12:32 起（开场致辞）— 01:11:00 正课结束；01:11:00–01:25:31 为问答。\textbf{00:00:00–00:09:29 为静音黑屏占位}，00:09:29 起才有人声\\
+转写 & faster-whisper large-v3（本地 CTranslate2，int8 / CPU 16 线程），669 段 / 5,152.9 秒全覆盖；繁简与专名经术语表清洗\\
+权利 & 讲者观点与手写内容归讲者；本导读的中文叙述、结构、时间轴、术语对齐为本仓自产（CC BY 4.0）。\textbf{手写页截图、录像、关键帧不入仓}（本机 \texttt{\_local/}）；不逐字翻印手写页\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读：这一讲在做什么，没做什么}
+
+2021 年 12 月，Gaitsgory 在清华「华罗庚讲座」开了八讲系列，总题 \emph{Classical and geometric Langlands over function fields}：
+第 1 讲交代\textbf{经典（算术）Langlands 在函数域上的形式}，并把问题「找 Hecke 算子的联立特征值」重写成
+「自守函数空间在某个 Galois 侧交换代数的谱上做分解」；几何侧的陈述与证明从第 2 讲才真正开始。
+所以副标题里的 "geometric" 在这一讲只以一个问题的形式出现：\emph{这个模究竟是哪个模？}\,[t=01:09:19]
+
+现场情况值得记一笔：这是线上报告，讲者在家，用 iPad 共享手写板。开头十分钟在调试设备，
+主办方先问录音许可，再让讲者把 iPad 设成共同主持人、取消静音。正式致辞由主办方给出（ASR 记作 "Professor Yao"；
+发言人称与讲者是「哈佛同事」，据语境应为 Shing-Tung Yau 丘成桐），随后主持人介绍讲者履历，
+宣告题目并请讲者开始。讲者开场即声明本系列的路线图：先做 $X$ 上的丛，下周换成一般约化群，
+几何部分再往后。\footnote{讲者在 00:15:45 说 "i'll first explain the framework of classical Langlands... and then we'll move on to other topics"，
+并在 00:25:53 说 "next week we'll generalize it to other reductive groups"。}
+
+\subsection*{一句话概括}
+
+在函数域上，\textbf{经典 Langlands 猜想}说：自守函数空间上 Hecke 算子族的联立特征值系统，
+恰好来自 $\ell$ 进 Galois 表示（取 Frobenius 的迹）。这是 L.~Lafforgue 的定理。
+本讲的贡献是把「特征值系统」升级成「谱分解」：先在 $\Qlb$ 上造一个\textbf{代数叠} $\LocA$（其点是 $n$ 维 Galois 表示），
+取其整体函数环的谱得到\textbf{仿射粗模空间} $\LocAc$（其点是半单化意义下的同构类），
+再让这个函数环典范地作用在自守函数空间上、把 $a_x$ 映到 $T_x$（V.~Lafforgue 及其学生）。
+两条定理拼起来，自守函数空间就成了 $\LocAc$ 上的模——但定理没说它是哪个模，这正是下一讲的起点。
+
+\section{舞台：$\Bun$ 与 Hecke 叠}
+
+\subsection{$\Bun$：秩 $n$ 丛的模空间，按测试概形定义}
+
+设 $X$ 是光滑紧合曲线（本讲底域先取任意域，稍后取 $\Fq$）。基本对象是秩 $n$ 代数向量丛的模空间 $\Bun=\Bun(X)$。
+讲者强调这里必须按 Grothendieck 的方式定义：\textbf{不取点集，而取函子}——
+对任意仿射测试概形 $S$，$\Hom(S,\Bun)$ 是 $X\times S$ 上秩 $n$ 向量丛的\textbf{群胚}；
+等价地，$\Bun$ 的值不是集而是群胚，这正是\textbf{代数叠}与概形的区别所在。
+「向量丛构成范畴、其态射全是同构，这样的范畴叫群胚」\,[t=00:18:10]；
+局部上这类对象都形如 $Y/G$（$Y$ 是概形，$G$ 是作用其上的代数群），即「不仅记轨道，还记住稳定化子」。
+用 Hilbert 概形可以证明 $\Bun$ 确实是代数叠\,[t=00:18:53]。
+
+\subsection{Hecke 叠：一维商的三元组}
+
+固定曲线上的闭点 $x$。Hecke 叠 $H_x$ 分类三元组 $(M,M',\alpha)$：
+$M,M'$ 是秩 $n$ 丛（在 $X\times S$ 上），$\alpha\colon M\to M'$ 是凝聚层映射，
+且其余核在 $x$ 处是\textbf{摩天层}：按讲者的说法，
+$M'/M$ 被「概形论地支撑在整个 $x\times S$ 上」，而在该除子上是线丛——当 $S$ 是一个点时，这就是说它在该点是一维的。\,[t=00:22:41]
+（提问环节里讲者补了一句：此处的摩天层指长度 $1$，即剩余域；换到一般约化群还会有别的可能性\,[t=00:26:57]。）
+
+$H_x$ 有两条投影 $h^\leftarrow,h^\rightarrow$ 到 $\Bun$，分别送 $(M,M',\alpha)$ 到 $M$ 与 $M'$。
+一个「小练习」给出两条投影的纤维：固定 $M$，$h^\leftarrow$ 的纤维是
+\[
+  \mathbb{P}(M|_x)\;\cong\;\mathbb{P}^{n-1},
+\]
+即 $M$ 在 $x$ 处 $n$ 维纤维里过原点的直线构成的射影空间；
+固定 $M'$ 时，$h^\rightarrow$ 的纤维是 $\mathbb{P}((M'|_x)^\vee)$，即\textbf{超平面}构成的射影空间。\,[t=00:24:02]
+这两句是本讲后面所有算子定义的几何基础：纤维有限，才能「求和」。
+
+讲者还讲了两件容易搞混的事：其一，$\Bun$ 里「秩 $n$」这个整数背后藏着一个群 $\GL_n$，
+Langlands 纲领真正的输入是约化群；今天只做 $\GL_n$「为了让事情简单」，下周换成一般约化群，
+届时 $\Bun$ 变 $\BunG$，而 $\GL_n(\Qlb)$ 要换成\textbf{Langlands 对偶群}的 $\Qlb$-点——
+「$\GL_n$ 的对偶还是 $\GL_n$」这件事纯属巧合，很误导人。\,[t=00:39:29]
+
+\section{算术侧：$\Fq$ 上的点、自守函数、Hecke 算子}
+
+\subsection{$\Bun(\Fq)$ 的双商与自守函数}
+
+取底域 $k=\Fq$。算术侧研究的是 $\Bun$ 的 $\Fq$-点。讲者给出经典描述（并说明本讲不真用它）：
+\[
+  \Bun(\Fq)\;=\;\GL_n(K)\backslash \GL_n(\mathbb{A})/\GL_n(\mathcal{O}),
+\]
+其中 $K$ 是 $X$ 的有理函数域（全局域），$\mathbb{A}$ 是阿代尔环，$\mathcal{O}\subset\mathbb{A}$ 是整阿代尔环。\,[t=00:28:16]
+之所以要这个公式，是因为它把函数域的情形和数域上熟悉的双商放在同一条线上：
+「这个公式解释了为什么 $\Bun$ 和我们通常说的自守函数有关系。」\,[t=00:29:38]
+
+在这个群胚上取函数，取值在特征 $0$ 的代数闭域（可写 $\mathbb{C}$ 或 $\Qlb$），
+并且为保持代数的口径只取\textbf{紧支撑}的函数（记作 $c$，对应 $\mathrm{SL}_2(\mathbb{Z})$ 基本域「有角不紧」的同一现象）。\,[t=00:31:08]
+这一步把群胚压成了集：「函数在群胚上 = 函数在同构类集合上」。所得空间记作
+$\mathcal{C}_c(\Bun(\Fq),\Qlb)$，即\textbf{自守函数空间}。
+
+\begin{quote}\small
+Langlands 纲领研究这个空间在某一族算子作用下的谱分解。
+\end{quote}
+\noindent 这族算子就是 Hecke 算子，与曲线的闭点一一对应\,[t=00:31:36]。
+
+\subsection{Hecke 算子 $T_x$}
+
+对闭点 $x$，$T_x$ 是自守函数空间的自同态：沿 $h^\leftarrow$ 拉回，再沿 $h^\rightarrow$ 的有限纤维求和。具体地，
+\[
+  (T_x f)(M')\;=\;\sum_{\substack{(M,M',\alpha)\in H_x\\ \text{固定 }M'}}\; f(M).
+\]
+讲者当场把它写成「先拉回、再沿纤维求和」两步，并强调这是全场最重要的定义\,[t=00:33:20]。
+一个容易的引理（未证）：不同的 $T_x$ 两两交换\,[t=00:35:25]。
+于是问题变成：这一族两两交换的算子，在自守函数空间上有什么样的\textbf{联立谱}？
+
+\begin{quote}\small
+All right. So you have this family of pairwise commuting operators on a certain vector space,
+and what we want to do we want to find their joint spectrum.\,\textsuperscript{核}
+\end{quote}
+
+\subsection{经典问题的答案：Frobenius 的迹}
+
+讲者先按「朴素」的方式提问：找联立特征向量，即 $T_x f=\lambda_x f$，问哪些系统 $\{\lambda_x\}_{x\in X^{\mathrm{cl}}}$ 能出现\,[t=00:37:16]。
+Langlands 在六十年代末致 André Weil 的信里给出了答案：\,[t=00:38:04]
+从完全不同的对象出发——曲线平展基本群的 $\ell$ 进表示
+\[
+  \sigma\colon \pi_1(X)\;\longrightarrow\;\GL_n(\Qlb),
+\]
+并对每个闭点取 Frobenius 共轭类的迹
+\[
+  \lambda_x \;=\; \operatorname{Tr}\bigl(\sigma(\Frob_x)\bigr).
+\]
+于是\textbf{Langlands 猜想}（本讲的「一种形式」）说：$T_x$ 在自守函数上的特征值系统，
+恰好都来自某个 Galois 表示；这已经是 \textbf{Laurent Lafforgue} 的定理（约 2000 年，讲者只说陈述、不给证明）\,[t=00:43:06]。
+
+\begin{quote}\small
+So here's what Langlands predicted ... that the systems of eigenvalues of the action of the operators
+$T_x$ on the space of automorphic functions are all ... they all come from Galois representations.\,\textsuperscript{核}
+\end{quote}
+
+\zm{这一步是整讲的分水岭：在几何侧，「从 Galois 表示造特征值」会换成「从局部系统层造 Hecke 特征层」，
+函数换成层、求和换成推前。第 2 讲之后才会展开；读者可对照 \texttt{08\_source\_code/SY02-45} 里几何陈述的现代形式。}
+
+\section{把问题升级：从特征向量到「代数 $A$ 上的谱分解」}
+
+\subsection{为什么不能只找特征向量}
+
+联立特征向量未必存在。讲者改用更灵活的表述\,[t=00:47:40]：不去找 $V$ 的特征向量，
+而是找三元组 $(A,\;A\curvearrowright V,\;\{a_x\})$：
+\begin{enumerate}[label=(\roman*)]
+  \item $A$ 是交换 $\Qlb$-代数；
+  \item $A$ 作用在 $V=\mathcal{C}_c(\Bun(\Fq),\Qlb)$ 上；
+  \item 对每个闭点 $x$，给元素 $a_x\in A$，要求它的作用等于 $T_x$。
+\end{enumerate}
+一旦有了这个三元组，就把 $V$ 看成 $\operatorname{Spec} A$ 上的拟凝聚层：
+$A$ 的一个极大理想（即 $\operatorname{Spec} A$ 的一个闭点）就是一组联立特征值；
+而 $V$ 里被某个特征值对「打中」的部分，恰好是\textbf{支撑在闭点上的挠子层}。\,[t=00:52:24]
+\begin{quote}\small
+And eigenvectors correspond to subsheaves that are supported, well, that are torsion.
+But all of $V$ doesn't have to be torsion.\,\textsuperscript{核}
+\end{quote}
+这句话是本讲的技术核心：只盯特征向量等于只看 $V$ 的挠部分，会丢掉绝大部分信息。
+
+\subsection{一个「同义反复」的模型：$A=\Qlb[t]$，$\operatorname{Spec}A=\mathbb{A}^1$}
+
+若 $X$ 只有一个点、只有一族算子 $\{e\}$，令 $A=\Qlb[t]$、$e$ 按 $t$ 作用，
+则 $S=\operatorname{Spec}A=\mathbb{A}^1$；特征向量就是支撑在闭点的子模。\,[t=00:57:17]
+讲者用它说明「谱分解」这个提法的含义：把算子家族打包成代数，再看 $V$ 如何在 $\operatorname{Spec}A$ 上层化。
+
+\subsection{一个必须的修正：只看得到半单化}
+
+但 Galois 侧不能直接取「表示的同构类」：若 $\sigma_1,\sigma_2$ 半单化后同构，
+则对一切 $x$ 有 $\operatorname{Tr}(\sigma_1(\Frob_x))=\operatorname{Tr}(\sigma_2(\Frob_x))$，
+特征值系统分辨不出二者\,[t=01:00:30]。另一方面，若坚持按共轭类取商，得到的不是仿射概形而是叠；
+而这里需要一个\textbf{仿射概形}（因为要用它的函数环当 $A$）。
+讲者指出这两个毛病恰好互相抵消：「按半单化取商确实会给出仿射概形」\,[t=01:02:18]。
+
+\section{两条关键定理：Galois 侧的叠与自守侧的模}
+
+\subsection{定理一：$\LocA$ 与它的粗模空间}
+
+\begin{quote}\small
+There exists an algebraic stack over $\Qlb$ whose $\Qlb$-points are exactly $n$-dimensional Galois representations.
+\end{quote}
+\noindent 这个叠记作 $\LocA$（$n$ 表示秩）：它是 $\pi_1(X)$ 的 $n$ 维 $\ell$ 进表示的模叠。\,[t=01:03:17]
+讲者特意说这件工作是「反讽地」出现在 Lafforgue 之后，且由三方独立完成：\textbf{Scholze}、\textbf{朱歆文}（Xinwen Zhu）、
+以及六人合作 \textbf{AGKRRV}（Arinkin–Gaitsgory–Kazhdan–Rozenblyum–Raskin–Varshavsky）。
+
+定理的后半：取这个叠上整体函数环的谱，得到\textbf{粗模空间}
+\[
+  \LocAc \;=\; \operatorname{Spec}\, \mathrm{H}^0\bigl(\LocA,\;\mathcal{O}\bigr),
+\]
+它的 $\Qlb$-点是 $n$ 维 Galois 表示在\textbf{半单化意义下}的同构类。\,[t=01:05:28]
+「这个叠和这个仿射概形的存在并不显然，但它给出了 $A$ 的候选者。」
+
+\subsection{定理二：自守函数空间是这个环上的模}
+
+第二条定理（V.~Lafforgue，及其学生的工作补全）说：\,[t=01:07:15]
+这个仿射概形的函数环（等价地，叠上的函数环）\textbf{典范地作用}在自守函数空间上，
+且对每个闭点 $x$ 存在元素 $a_x$ 使其作用恰为 $T_x$。
+于是
+\[
+  \mathcal{C}_c\bigl(\Bun(\Fq),\Qlb\bigr)\quad\text{在}\quad \LocAc\ \text{上谱分解}.
+\]
+这就是把第一节那个「找特征值」的问题，整体地、代数几何地解决掉了。
+
+\subsection{留下的问题：它是哪个模？}
+
+定理只说明自守函数空间是 $\mathrm{H}^0(\LocA)$-模，没说它是哪个模。
+而 Galois 侧真正细的对象是\textbf{叠} $\LocA$，不是被压扁的粗模空间。讲者的下一个问题因此是：
+能否用 $\LocA$ 这层更细的几何，\textbf{显式描述}自守函数空间？\,[t=01:09:19]
+——「这就是我们下周要做的事」，也是几何 Langlands 的入口。
+
+\section{问答里的六件事（都是本讲的延长线）}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2em]
+  \item \textbf{为什么在有限域上取点？} 因为 $\Bun(\Fq)$ 的双商与数域情形完全平行；
+  先把函数域上的现象做透，再据此对 $\mathbb{Q}$ 提出猜想。\,[t=00:44:19]
+  \item \textbf{$T_x$ 的动机}：经典数论研究模函数时的 Hecke 算子；本讲是把数论的算子搬进几何设置。\,[t=00:46:10]
+  \item \textbf{代数闭包上还剩什么算术信息？} $\LocG$ 对任意底域都有定义，是\textbf{形式代数叠}；
+  当曲线定义在 $\Fq$ 上时它带 Frobenius 作用，$\LocA$ 取的就是 Frobenius 不动点。这与 AGKRRV 的
+  $\LocCrit=(\LocG)^{\Frob}$ 是同一句话。\,[t=01:12:02]
+  \item \textbf{与 Galois 形变环的关系}：不是一回事。叠 $\LocA$ 映到粗模空间，记作 $r$；取一点的形式邻域得到形变环，
+  但 $r$ 把它压扁了。$r$ 在\textbf{不可约轨迹}上是同构（那里没有形变），非不可约轨迹才长出有趣的代数几何。\,[t=01:16:00]
+  \item \textbf{这个交换代数能否显式写出}：可用 V.~Lafforgue 的\textbf{巡游算子}（excursion operators）代数去逼近，
+  但不完全相同——他的代数对应「把 $\pi_1$ 当离散群」，而真实的 $\pi_1$ 带射有限拓扑，所以还要多加关系；
+  除亏格 $0$ 外讲者不知道显式公式。\,[t=01:17:40]
+  \item \textbf{射有限与凝聚态}：对有限生成群 $\Gamma$，$\Hom(\Gamma,\GL_n)/$共轭当然是代数叠；
+  难点是 $\pi_1$ 射有限，「连续」在族里怎么说。Scholze 与朱歆文用凝聚态数学，AGKRRV 走另一条路。\,[t=01:19:13]
+\end{enumerate}
+被问到整个函数环有没有 Poisson 结构时，讲者笑说：\emph{You took me by surprise}——没想过，会去想。\,[t=01:21:34]
+
+\section{与仓内其他材料的接口}
+
+本讲是「经典侧」的规范陈述；几何侧在后续讲次里，仓内可以对照的现成材料如下。
+
+\begin{center}\small
+\begin{tabular}{@{}p{4.7cm}p{11.2cm}@{}}
+\toprule
+本讲的物件 & 几何侧的对应（见 \texttt{08\_source\_code} 与术语库）\\
+\midrule
+$\Bun$（秩 $n$ 丛） & $\BunG$：$G$-丛的模叠；Hecke 叠 $H_x$ 仍由一维商定义\\
+自守\textbf{函数}空间 & 自守\textbf{层}（D-模或 $\ell$ 进层）的导出范畴 $\mathrm{D}(\BunG)$\\
+Hecke \textbf{算子} $T_x$ & Hecke \textbf{函子} $H_x^\leftarrow{}_!\,(H_x^\rightarrow)^!$（或 $\ast$ 版本）\\
+特征函数/特征向量 & \textbf{Hecke 特征层}（Hecke eigensheaf），特征值为局部系统\\
+Galois 表示 $\sigma\colon\pi_1(X)\to\GL_n$ & 局部系统 $\mathcal{E}$（$G^\vee$-局部系统）\\
+$\LocA$ 与其粗模空间 & $\mathrm{LocSys}_{G^\vee}$，及其限制变差版本 $\mathrm{LocSys}^{\mathrm{crit}}$\\
+「这个模是哪个模」 & 几何 Langlands 猜想：$\mathrm{D}(\BunG)\simeq \mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{G^\vee})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\zm{上表最后一行是 2024 年 GLC 系列（Gaitsgory–Raskin 等）所证的形式；2021 年这场报告里，讲者只把它作为「下一讲的问题」提出。
+本导读不把后续结果倒灌进讲者当时的话里。}
+
+\section{术语}
+
+只列本讲反复出现的 14 个；完整 30 条（含等级、术语库依据、首次出现时间）见 \texttt{source/terms.tsv}。
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+英文 & 中文 & 首次出现 & 依据\\
+\midrule
+algebraic stack & 代数叠 & 00:18:22 & 术语库 I frozen\\
+groupoid & 群胚 & 00:18:10 & 术语库 I frozen\\
+Hecke stack & Hecke 叠 & 00:20:10 & 术语库 A confirmed\\
+Hecke operator & Hecke 算子 & 00:31:48 & 术语库 A confirmed\\
+skyscraper sheaf & 摩天层 & 00:21:20 & 术语库 B candidate\\
+automorphic function & 自守函数 & 00:31:36 & 本条新增\\
+function field & 函数域 & 00:27:41 & 术语库 B frozen\\
+adele & 阿代尔 & 00:28:30 & 术语库 B frozen\\
+Frobenius element & Frobenius 元素 & 00:40:11 & 术语库 I frozen\\
+Galois representation & Galois 表示 & 00:38:56 & 术语库 I frozen\\
+semisimplification & 半单化 & 01:00:30 & 术语库 D candidate\\
+coarse moduli space & 粗模空间 & 01:05:28 & 术语库 I frozen\\
+excursion operator & 巡游算子 & 01:18:16 & 术语库 I frozen\\
+deformation ring & 形变环 & 01:16:19 & 本条新增\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{章节时间轴}
+
+完整 26 条（含问答逐条）见 \texttt{source/timeline.jsonl}；下表是骨架。
+
+\begin{center}\small
+{\small
+\begin{longtable}{@{}p{1.9cm}p{9.45cm}@{}}
+\toprule
+时间 & 内容\\
+\midrule\endhead
+\bottomrule\endfoot
+00:09:29 & 开场前：录音许可、iPad 取消静音、申请共同主持人\\
+00:12:32 & 主办方致辞（华罗庚讲座由来）与主持人介绍\\
+00:14:57 & 讲者开场：八讲框架，今天只讲经典侧\\
+00:15:53 & $\Bun$ 的定义：测试概形、群胚、代数叠\\
+00:20:04 & Hecke 叠 $H_x$：三元组、一维商\\
+00:24:02 & 纤维引理：两侧纤维都是 $\mathbb{P}^{n-1}$\\
+00:27:25 & 取 $k=\Fq$：双商与自守函数\\
+00:33:20 & Hecke 算子 $T_x$ 与两两交换\\
+00:38:04 & Langlands 的信：$\lambda_x=\operatorname{Tr}\sigma(\Frob_x)$\\
+00:43:06 & L.~Lafforgue 定理（$\GL_n$）\\
+00:47:40 & 改写：找交换代数 $A$，$a_x\mapsto T_x$\\
+00:53:13 & 问题：是否存在仿射概形（后来的 $\LocA$）\\
+01:00:12 & 修正：只看得到半单化\\
+01:03:17 & 定理一：叠与粗模空间（Scholze / 朱歆文 / AGKRRV）\\
+01:07:15 & 定理二：V.~Lafforgue 的作用\\
+01:09:19 & 下一个问题：它是哪个模\\
+01:11:00 & 问答（6 问）\\
+\end{longtable}
+}
+
+\end{center}
+
+\section{方法与可信度}
+
+\begin{itemize}
+  \item \textbf{转写}：faster-whisper large-v3（int8，CPU，16 线程），vad 断开、关闭「依赖前文」的条件；
+  669 段覆盖 5,152.9 秒。三块各约 8–12 分钟墙钟。
+  \item \textbf{清洗}：只做技术词规整（banan $\to$ Bun$_n$、Laporgue $\to$ Lafforgue、Scholz $\to$ Scholze、
+  Kashdan $\to$ Kazhdan、Xin-Wen Zhu $\to$ 朱歆文），不改句法、不删重复。
+  \item \textbf{公式}：抽帧核对 4 条（$H_x$ 三元组与一维商、两侧纤维 $\mathbb{P}^{n-1}$ 与对偶、
+  $\lambda_x=\operatorname{Tr}\sigma(\Frob_x)$、$\LocCrit=(\LocG)^{\Frob}$）；
+  双商公式与粗模空间的写法按讲者口述整理，未回听核对。
+  \item \textbf{未做}：没有逐句回听全部录音；三处带「核」标记的英文直引仍是 ASR 原文，未做听感核对。
+  专名（尤其人名、机构名）以回放为准。
+\end{itemize}
+
+\section*{引用与权利}
+\addcontentsline{toc}{section}{引用与权利}
+
+\begin{quote}\small
+Dennis Gaitsgory. \emph{Classical and geometric Langlands over function fields}（第 1 讲）.
+华罗庚讲座（Hua Luogeng Lecture），Tsinghua University，2021-12-02. 01:25:53.
+\\
+本导读：数译 \texttt{13\_lecture\_notes/VLN-002}（2026-12-09，B 级）。
+\\
+讲者观点与手写内容归讲者；本导读的中文叙述、结构、时间轴与术语对齐为整理者自产，
+以 CC BY 4.0 发布。\textbf{手写页截图、录像与关键帧不入仓}；需要回看请用来源链接。
+\end{quote}
+
+\end{document}
