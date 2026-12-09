@@ -12,9 +12,9 @@ Gaiotto–Moore–Neitzke（GMN）是 2008–2013 年间把 **4d N=2 超对称�
 
 | 篇 | 编号 | 原文 | 页数 | 状态 |
 |---|---|---|---:|---|
-| GMN1 | SY01-27 | Four-dimensional wall-crossing via three-dimensional field theory（arXiv:0807.4723v3） | 66 | **译文 v1.0 完成**（65 页）+ 资料卡五件套 + 阅读报告 |
-| GMN2 | SY01-28 | Wall-crossing, Hitchin Systems, and the WKB Approximation（arXiv:0907.3987v2） | 180 | **译文 v1.0 完成**（169 页）+ 资料卡五件套 + 阅读报告 |
-| GMN3 | SY01-29 | Framed BPS States（arXiv:1006.0146v2） | 124 | **译文 v1.0 完成**（126 页）+ 资料卡五件套 + 阅读报告 |
+| GMN1 | SY01-27 | Four-dimensional wall-crossing via three-dimensional field theory（arXiv:0807.4723v3） | 66 | **译文 v1.1 完成**（65 页）+ 资料卡五件套 + 阅读报告 |
+| GMN2 | SY01-28 | Wall-crossing, Hitchin Systems, and the WKB Approximation（arXiv:0907.3987v2） | 180 | **译文 v1.1 完成**（169 页）+ 资料卡五件套 + 阅读报告 |
+| GMN3 | SY01-29 | Framed BPS States（arXiv:1006.0146v2） | 124 | **译文 v1.1 完成**（126 页）+ 资料卡五件套 + 阅读报告 |
 | GMW1 | SY03-（预留） | An Introduction to the Web-Based Formalism（arXiv:1506.04086v2） | 51 | **推迟**：等地基文献齐备（导读版） |
 | GMW2 | SY03-（预留） | Algebra of the Infrared（arXiv:1506.04087v1） | 430 | **推迟**：等地基文献齐备（详细版） |
 
@@ -52,10 +52,18 @@ Gaiotto–Moore–Neitzke（GMN）是 2008–2013 年间把 **4d N=2 超对称�
 │   ├─ 01_下载台账.tsv           ← arXiv 号、页数、sha256；PDF 不入仓（L4）
 │   ├─ README.md                 ← 六阶段读序 + 5 篇必读
 │   └─ <arxiv>_<短名>.md         ← 逐篇四段式摘要
-└─ 术语/
-    ├─ 跨篇记号对照.md           ← **先读这个**：四套 X、B/M 三重含义、十项同名不同义
-    └─ glossary_master.tsv       ← 全系列冻结术语（184 条，带依据列）
+├─ 术语/
+│   ├─ 跨篇记号对照.md           ← **先读这个**：四套 X、B/M 三重含义、十项同名不同义
+│   └─ glossary_master.tsv       ← 全系列冻结术语（184 条，带依据列）
+└─ 概念卡/                        ← 跨篇概念卡（第一批 12 张，v0.1 draft）
+    ├─ README.md                 ← 卡片集说明（与项目内「资料卡五件套」的分工）
+    ├─ 00-索引.md                ← 12 卡总表 + 5 篇 × 12 卡主/辅读矩阵 + 读卡顺序
+    ├─ C01…C12-*.md              ← 12 张概念卡（BPS 简并度 → 叶层与穿刺点）
+    └─ GMW_开工前读什么.md       ← GMW1/GMW2 开工前的地基文献必读清单
 ```
+
+> **概念卡**（`概念卡/`，2026-11-28 第一批，v0.1 / draft / 待复核）：一张卡讲清一个概念在
+> GMN1–GMN3 里的位置、依赖与主/辅读，服务讨论班的跨篇串讲；单篇精读仍用五件套。
 
 每篇的**资料卡五件套**与项目同处：`08_source_code/SY01-27_四维穿墙：经由三维场论/资料卡/`：
 
