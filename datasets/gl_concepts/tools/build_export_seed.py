@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build the ModelScope v0.0 seed export.
+"""Build the ModelScope export.
 
-Only reviewed/published cards from five high-quality sets:
-  glc, bdh, gaits04, raskin_lcft, sy0246
+Only reviewed/published cards from the high-quality sets:
+  glc, bdh, gaits04, raskin_lcft, sy0246, glc1
 
-Outputs to exports/modelscope-v0.0/.
+Outputs to exports/modelscope-<VERSION>/.  v0.1 adds the 20 GLC I cards
+(SY02-35) to the v0.0 seed of 261.
 """
 
 from __future__ import annotations
@@ -19,11 +20,12 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 DATASETS = ROOT / "datasets"
-OUT = DATASETS / "gl_concepts" / "exports" / "modelscope-v0.0"
+VERSION = "v0.1"
+OUT = DATASETS / "gl_concepts" / "exports" / ("modelscope-" + VERSION)
 OUT_DATA = OUT / "data"
 OUT_DATA.mkdir(parents=True, exist_ok=True)
 
-SETS = ["glc", "bdh", "gaits04", "raskin_lcft", "sy0246"]
+SETS = ["glc", "bdh", "gaits04", "raskin_lcft", "sy0246", "glc1"]
 KEEP = {"reviewed", "published"}
 
 
@@ -170,10 +172,10 @@ def main() -> int:
 
     info = {
         "default": {
-            "description": "数译·几何 Langlands 概念资料卡与推理评测集（v0.0 seed）",
+            "description": "数译·几何 Langlands 概念资料卡与推理评测集（%s）" % VERSION,
             "license": "cc0-1.0",
             "homepage": "https://github.com/lzxsusy/mathtranslate",
-            "citation": "数译项目组 (2026). 数译·几何 Langlands 概念资料卡与推理评测集, v0.0.",
+            "citation": "数译项目组 (2026). 数译·几何 Langlands 概念资料卡与推理评测集, %s." % VERSION,
             "features": {
                 "cards": {
                     "id": "string",

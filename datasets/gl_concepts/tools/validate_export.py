@@ -41,7 +41,7 @@ def load_jsonl(path: Path) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default="datasets/gl_concepts/exports/modelscope-v0.0")
+    ap.add_argument("--dir", default="datasets/gl_concepts/exports/modelscope-v0.1")
     args = ap.parse_args()
     root = Path(args.dir)
     errors: list[str] = []

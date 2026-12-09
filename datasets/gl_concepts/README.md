@@ -22,7 +22,7 @@ size_categories:
 
 > **v0.1 目标**：300 张 reviewed 概念卡 · 5,000 段中英对齐 · 100 道评测题 · 10 条 Lean 陈述。
 >
-> 当前 v0.0 种子：261 张 `reviewed/published` 卡（glc 154、bdh 43、gaits04 23、raskin_lcft 27、sy0246 14），另附综述 draft。只有 `reviewed` / `published` 的卡会进入正式导出。
+> 当前 v0.1：281 张 `reviewed/published` 卡（glc 154、bdh 43、gaits04 23、raskin_lcft 27、sy0246 14、glc1 20），另附综述 draft。只有 `reviewed` / `published` 的卡会进入正式导出。
 
 ## 这是什么
 
@@ -126,7 +126,7 @@ v0.1 的来源以“主线闭合”为准，不追求 52 篇全覆盖：
   title  = {数译·几何 Langlands 概念资料卡与推理评测集},
   author = {数译项目组},
   year   = {2026},
-  note   = {v0.0 seed, 261 cards; ModelScope: lzxSUSY/shuyi-gl-concepts},
+  note   = {v0.1, 281 cards; ModelScope: lzxSUSY/shuyi-gl-concepts},
   url    = {https://github.com/lzxsusy/mathtranslate}
 }
 ```
