@@ -163,6 +163,56 @@ def fmt_num(v):
     return "%d" % v
 
 
+UNIT_CHARS = {
+    "projects.": {"部"},
+    "translation_meta.": {"部"},
+    "datasets.cards_total": {"张"},
+    "datasets.sets": {"个"},
+    "corpus.": {"段"},
+    "repo.tracked_files": {"个"},
+    "repo.tracked_bytes": {"MB", "GB"},
+    "termbase": {"条"},
+    "sources.rows": {"行"},
+    "norm.conflicts": {"个"},
+}
+ALL_UNITS = {"部", "张", "个", "段", "条", "页", "行", "组", "篇", "份", "集", "门", "MB", "GB", "万"}
+
+
+def units_for(key):
+    for pref, us in UNIT_CHARS.items():
+        if key.startswith(pref) if pref.endswith(".") else key == pref:
+            return us
+    return ALL_UNITS
+
+
+# 一次扫描出「数字 + 单位」，再查字典；避免按历史值逐个 re.finditer 造成的
+# O(行数 × 历史值数) 爆炸（2026-12-09：stats_history 增长后 pre-commit 卡死 20 分钟）。
+NUM_UNIT_RE = re.compile(
+    r"(?<![\d,，.])(\d[\d,，]{1,12})\s*(部|张|个|段|条|页|行|组|篇|份|集|门|MB|GB|万)")
+
+
+def hist_lookup(hist):
+    """{(规范数字串, key): None} —— 按数值与指标查表，替代逐值正则。"""
+    table = {}
+    for key, vs in hist.items():
+        for v in vs:
+            if abs(v) < 100:
+                continue
+            table.setdefault((fmt_num(v).replace(",", "").replace("，", ""), key), None)
+    return table
+
+
+def hist_num_map(hist):
+    """{规范数字串: {key,...}} —— 一行只查一次字典。"""
+    out = {}
+    for key, vs in hist.items():
+        for v in vs:
+            if abs(v) < 100:
+                continue
+            out.setdefault(fmt_num(v).replace(",", "").replace("，", ""), set()).add(key)
+    return out
+
+
 def is_historical(lines):
     return any(HIST_MARK in ln for ln in lines[:8])
 
@@ -180,6 +230,7 @@ def main():
 
     cur = flatten(load_stats())
     hist = history_values()
+    num_map = hist_num_map(hist)
     total = 0
     bad_files = 0
 
@@ -203,17 +254,15 @@ def main():
                     if key and key in cur:
                         hint = "现为 %s" % make_stats.fmt_value(cur[key], None)
                     hits.append((i, m.group(0), why, hint))
-            # 历史值：只在紧跟单位时命中，避免页码/年份误报
-            for key, vs in hist.items():
-                for v in vs:
-                    if abs(v) < 100:
-                        continue
-                    num = fmt_num(v)
-                    # 前置边界：避免「3,800 个」误命中历史值 800 个（3800 的尾数不是独立计数）
-                    pat = r"(?<![\d,，.])" + re.escape(num) + r"\s*" + unit_for(key)
-                    for m in re.finditer(pat, ln):
+            # 历史值：一次扫描「数字+单位」，再查表（只在紧跟单位时命中，避免页码/年份误报）
+            for m in NUM_UNIT_RE.finditer(ln):
+                num = m.group(1).replace(",", "").replace("，", "")
+                unit = m.group(2)
+                for key in num_map.get(num, ()):
+                    if unit in units_for(key):
                         hint = "现为 %s" % make_stats.fmt_value(cur[key], None) if key in cur else ""
                         hits.append((i, m.group(0), "历史值（%s）" % key, hint))
+                        break
         if not hits:
             continue
         total += len(hits)
