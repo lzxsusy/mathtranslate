@@ -25,12 +25,13 @@
 | `2012-FelixKlein-6d20ToPhysicalMathematics.pdf` | 2012 Felix Klein 讲座 | 210 页 | 6d (2,0) 到物理数学（有文本层，最系统） | 需要「物理侧完整叙述」时的唯一长文 |
 | `2014-Lyon-BPSStatesHitchinSystemsQuivers.pdf` | 2014 Lyon | 88 页 | BPS 态、Hitchin 系统、箭图 | Hitchin 与箭图/四维理论的桥 |
 | `2018-Hamburg-L2-ClassS.pdf` | 2018 Hamburg，Lecture 8 | 39 页 | 谱网络讲座第 8 讲 | 承接 L1、L3 的中间讲 |
-| `2015-Munich-Handwritten-L1..L2.pdf` | 2015 Munich | 27 + 28 页手写 | 手写讲义（L1、L2；L3 下载中） | 推导细节与板书顺序；术语的英文化写法 |
-| `2008-Trieste-Handwritten-L1..L4.pdf` | 2008 Trieste | 下载中 | 手写讲义（4 部分） | 更早期、更慢的推导 |
-| `2017-SCGP-Handwritten-L1..L3.pdf` | 2017 SCGP | 下载中 | 手写讲义（3 部分） | 与 2011 SCGP 幻灯配套 |
+| `2015-Munich-Handwritten-L1..L3.pdf` | 2015 Munich | 27 + 28 + 43 页手写 | 手写讲义（3 部分） | 推导细节与板书顺序；术语的英文化写法 |
+| `2008-Trieste-Handwritten-L1..L4.pdf` | 2008 Trieste | 35 + 27 + 34 + 68 页手写 | 手写讲义（4 部分，共 164 页） | 更早期、更慢的推导 |
+| `2017-SCGP-Handwritten-L1..L3.pdf` | 2017 SCGP | 16 + 13 + 16 页手写 | 手写讲义（3 部分） | 与 2011 SCGP 幻灯配套 |
 
 > 完整性：全部文件按 `%%EOF` 校验；若某文件缺失或截断，重跑 `D:/数译发布/_refs/fetch_moore.py` 即续传（Range 断点，最多 4 轮）。
-> 抓取状态（2026-12-09 11:10）：**17 份已完整落盘**（上文表格所列 + Caltech pptx）；Munich L3、Trieste 四讲、SCGP 手写三份仍在续传（服务器端限速，单份 3–15 MB，预计 30–60 分钟）。
+> 抓取状态（2026-12-09 11:26）：**25 份全部完整落盘、共 1,263 页、约 100 MB**（24 个 PDF + 1 个 pptx）。
+> 其中 210 页的 `2012-FelixKlein-6d20ToPhysicalMathematics.pdf` 是 SY03-02 那篇 ICMP 短文的「详尽版本」（见其审校批注 N1），库内尚无译本。
 
 ## 二、怎么用（三条，按性价比排序）
 
