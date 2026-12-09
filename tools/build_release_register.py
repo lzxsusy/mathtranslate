@@ -24,9 +24,6 @@ MANUAL = {
     "SY01-38": ("会议报告（作者自制幻灯片，未出版）",
                 'Gregory Moore, Say "Halo!" to New Indices & New Walls, Strings 2010（Texas A&M, 2010-03-15）, 51 页幻灯片',
                 "低", "随仓公开"),
-    "SY01-39": ("会议报告（作者自制幻灯片，未出版）",
-                'Gregory Moore, Algebra of the Infrared, SCGP（Simons Center for Geometry and Physics）, 2013-10-15, 86 页幻灯片',
-                "低", "随仓公开"),
     # ---- 在版图书（Springer / AMS / CUP / OUP / 岩波 / 高教社 / 中国科大 / SGC …）----
     "SY01-08": ("图书", "Mirror Symmetry（Clay 专著，AMS/Clay 出版）", "高", "成品不公开"),
     "SY01-17": ("图书", "同调镜像对称性浅入门（出版本，365 页）", "高", "成品不公开"),
