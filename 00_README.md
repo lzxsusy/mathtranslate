@@ -48,9 +48,9 @@
 | `03_translations_meta/<编号>/成品/` 的 41 部预印本成品 PDF | <!--stats:pdf.bytes|mb-->50.8 MB<!--/stats--> | 仅限 arXiv / 开放许可底本；逐部直链见 `03_translations_meta/_PDF清单.tsv` |
 
 <<<<<<< HEAD
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->26,350<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->780.7 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->26,374<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->782.0 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 =======
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->26,350<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->780.7 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->26,374<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->782.0 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 >>>>>>> atomgit/main
 
 ## 合规
