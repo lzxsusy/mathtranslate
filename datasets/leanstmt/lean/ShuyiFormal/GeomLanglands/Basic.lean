@@ -4,19 +4,23 @@
 本文件只做定义，不声称任何定理。四个对象对应 adic 空间/perfectoid
 这一层最靠前的类型：
 
-* `HuberPair`：环 + 开子环（Huber 对），完备性/有界性先作为 `Prop` 字段；
-* `Spa`：Huber 对的 adic 谱，先用 `PrimeSpectrum` 上满足 `A⁺` 条件的子类型；
+* `HuberPair`：交换环 + 拓扑 + 开子环（Huber 对的第一层骨架，
+  adic 性与完备性留作后续谓词）；
+* `Spa`：Huber 对的 adic 谱的赋值层——所有 `A⁺` 上有界的赋值，
+  模 Wedhorn 的等价关系 `IsEquiv`；
 * `Perfectoid`：显式 `p` 的 perfectoid 环，Frobenius 满射作为字段；
 * `tilt`：`R^♭` 的骨架，先用 `ℕ → R` 上满足 Frobenius 兼容条件的子环实现；
   `R/p` 商环版本与完备化留到 B2（见 `tiltSubring` 的说明）。
 
 硬约束：不用 `PUnit` 占位，不用 `axiom`；本文件不写 `sorry`。
 -/
+
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.CharP.Pi
 import Mathlib.Algebra.CharP.Subring
 import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.RingTheory.Spectrum.Prime.Basic
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Topology.Basic
 
 set_option linter.unusedVariables false
 
@@ -24,26 +28,71 @@ universe u
 
 namespace ShuyiFormal.GeomLanglands
 
-/-- Huber 对：一个交换环 `A`，连带开子环 `A⁺`。
+/-- Huber 对的第一层骨架：一个交换环 `A`，带拓扑与开子环 `A⁺`。
 
-完备性与有界性暂时只作为 `Prop` 字段保留位置；等 adic 谱的赋值层建好后，
-再把它们换成真正的 `IsComplete` / `IsBounded` 谓词。 -/
+`A⁺` 由 `A⁺⁺` 的某个理想 of definition 给出的 adic 性、以及完备性
+尚未接入，留作后续谓词；本结构不写任何空 `Prop` 字段。 -/
 structure HuberPair where
   A : Type u
   [commRing : CommRing A]
+  [topology : TopologicalSpace A]
   Aplus : Subring A
-  isComplete : Prop
-  isBounded : Prop
+  isOpen : IsOpen (Aplus : Set A)
 
-attribute [instance] HuberPair.commRing
+attribute [instance] HuberPair.commRing HuberPair.topology
 
-/-- Huber 对的 adic 谱。
+/-- adic 谱的赋值点：值群 `Γ` 上、在 `A⁺` 上取值 `≤ 1` 的赋值。
 
-真正的 `Spa(A, A⁺)` 是 `A` 上连续赋值等价类的集合；这里先取
-`PrimeSpectrum A` 中素理想落在 `A⁺` 里的点作为可陈述的骨架。
-等赋值层建好后，把这个子类型替换成 `ValuationSpectrum`。 -/
-def Spa (P : HuberPair.{u}) : Type u :=
-  { p : PrimeSpectrum P.A // (p.asIdeal : Set P.A) ⊆ (P.Aplus : Set P.A) }
+值群 `Γ` 的拓扑（刻划 `v` 的连续性、并与 `A` 的 adic 拓扑匹配）尚未接入。 -/
+structure ValuationPoint (P : HuberPair.{u}) where
+  Γ : Type u
+  [inst : LinearOrderedCommGroupWithZero Γ]
+  v : Valuation P.A Γ
+  bounded : ∀ a ∈ (P.Aplus : Set P.A), v a ≤ 1
+
+attribute [instance] ValuationPoint.inst
+
+namespace ValuationPoint
+
+variable {P : HuberPair.{u}}
+
+/-- 两个赋值点等价：它们在 `A` 上诱导相同的预序（Wedhorn 1.27）。 -/
+def IsEquiv (p q : ValuationPoint P) : Prop := p.v.IsEquiv q.v
+
+theorem isEquiv_refl (p : ValuationPoint P) : p.IsEquiv p :=
+  Valuation.IsEquiv.refl
+
+theorem isEquiv_symm {p q : ValuationPoint P} (h : p.IsEquiv q) : q.IsEquiv p :=
+  Valuation.IsEquiv.symm h
+
+theorem isEquiv_trans {p q r : ValuationPoint P} (h₁ : p.IsEquiv q) (h₂ : q.IsEquiv r) :
+    p.IsEquiv r :=
+  Valuation.IsEquiv.trans h₁ h₂
+
+end ValuationPoint
+
+/-- `Spa` 的赋值层上的等价关系。 -/
+def valuationSetoid (P : HuberPair.{u}) : Setoid (ValuationPoint P) where
+  r := ValuationPoint.IsEquiv
+  iseqv :=
+    ⟨ValuationPoint.isEquiv_refl, ValuationPoint.isEquiv_symm,
+      ValuationPoint.isEquiv_trans⟩
+
+/-- Huber 对的 adic 谱，赋值层。
+
+真正的 `Spa(A, A⁺)` 还要求赋值连续（值群拓扑与 `A` 的 adic 拓扑匹配），
+并商去等价；这里先把「取值群上、`A⁺` 上有界」的赋值模 `IsEquiv` 取出来，
+连续性作为后续谓词接入。 -/
+def Spa (P : HuberPair.{u}) : Type (u + 1) := Quotient (valuationSetoid P)
+
+/-- `Spa` 的商映射。 -/
+def Spa.mk {P : HuberPair.{u}} (p : ValuationPoint P) : Spa P :=
+  Quotient.mk (valuationSetoid P) p
+
+/-- `Spa` 中两点相等当且仅当代表元等价。 -/
+theorem Spa.mk_eq_mk_iff {P : HuberPair.{u}} {p q : ValuationPoint P} :
+    Spa.mk p = Spa.mk q ↔ p.IsEquiv q :=
+  Quotient.eq
 
 /-- 显式 `p` 的 perfectoid 环。
 
