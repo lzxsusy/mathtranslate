@@ -14,6 +14,7 @@
 | `data/dag01.bricks.jsonl` | 1,763 | raw | 《导出代数几何 第一卷》LaTeX 源（`\pnum` + 定理环境） |
 | `data/dag02.bricks.jsonl` | 1,560 | raw | 《导出代数几何 第二卷》LaTeX 源 |
 | `data/sy02-33.bricks.jsonl` | 54 | raw | 《几何 Langlands 理论导论（陈麟）》`chapters/*.tex` |
+| `data/glc.cards.jsonl` | 141 | reviewed | `datasets/glc/cards` 概念卡（自带三锚，`related` → `concept:` 依赖） |
 
 字段（schema.json v0）：
 
