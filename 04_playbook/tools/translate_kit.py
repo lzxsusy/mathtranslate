@@ -528,6 +528,23 @@ def cmd_gate(args):
         if len(body) < 3:
             fails.append(f"术语表只有 {len(body)} 行，定义/定理名/核心概念必须已入表")
 
+    # 冻结术语门禁（2026-12-10 起）：正文出现冻结表的「弃用」译名就拦下。
+    # 只认 01_corpus_zh/数语规范/_清洁/冻结术语.tsv，不拿历史裁定表全量误报。
+    _repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    _tf = os.path.join(_repo, "tools", "term_freeze.py")
+    if os.path.exists(_tf):
+        import subprocess
+        _r = subprocess.run(
+            [sys.executable, _tf, "--check", root],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if _r.returncode != 0:
+            _lines = [ln for ln in (_r.stdout or "").strip().splitlines() if ln.strip()]
+            _msg = "术语冻结表：正文用了已弃用译名"
+            if _lines:
+                _msg += " — " + "；".join(_lines[:3])
+            (warns if args.legacy else fails).append(_msg)
+
     # definitions.tsv：定义先行（北大经验里最贵的一条，我们零成本版就是这个文件）
     defs = os.path.join(work, "definitions.tsv")
     if not os.path.exists(defs):
