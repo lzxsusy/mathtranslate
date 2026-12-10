@@ -1,0 +1,342 @@
+{
+ "thread_id": "C-GEO-BETTI-SPECTRAL",
+ "title": "Betti 谱叠与局部到整体定理：从 LocSys(Y) 到因子化 Hecke 作用",
+ "status": "candidate",
+ "layer": "concept",
+ "concept": {
+  "concept_id": "C-GEO-BETTI-SPECTRAL",
+  "canonical_name_zh": "Betti 谱叠与局部到整体定理",
+  "canonical_name_en": "Betti spectral stack and local-to-global theorem",
+  "definition_zh": "$\\LocSys(Y)=\\{Y\\text{ 上局部系统}\\}\\simeq\\operatorname{Fun}(Y,\\operatorname{Vect})$；这里 $\\operatorname{Vect}$ 取 DG/稳定 $\\infty$-范畴，$\\operatorname{Fun}(Y,\\operatorname{Vect})$ 依赖 $Y$ 的整个同伦型，不只 $\\pi_1$（E1/E2）。若把 $\\operatorname{Vect}$ 当普通 1-范畴，局部系统确实只依赖 $\\pi_1$；本 thread 采用源文的 DG/稳定约定。",
+  "review_status": "candidate",
+  "distinctions": [
+   "$\\LocSys(Y)$ 依赖 $Y$ 的整个同伦型，不只依赖 $\\pi_1(Y)$；即使 $Y$ 连通，$\\infty$-群胚结构仍可能贡献更高同伦信息。",
+   "Betti 局部到整体定理不是「$\\operatorname{Perf}$ 作用等于 $\\QCoh$ 作用」：它先编码每个有限 $I$ 的因子化幺半函子，$\\QCoh$-完备化是另一个层次。",
+   "$\\Delta_!:\\LocSys(Y^J)\\to\\LocSys(Y^I)$ 一般不是幺半函子（例如 $\\mathrm{pt}\\to S^1$ 会产生无限 Jordan 块），所以不能把 Hecke 数据朴素地取余极限当成一个幺半范畴。",
+   "de Rham 侧 $\\Rep(\\check G)_{\\mathrm{Ran}}\\to\\QCoh(\\LocSys^{\\mathrm{dR}}_{\\check G})$ 的核很大，这正是消失猜想的来源；Betti 侧清楚不等于完全形式化。",
+   "Hecke 光滑是「所有迭代 Hecke 变换沿 $X^I$ 局部常值」；幂零支撑条件蕴涵它，AGKRRV 将蕴涵加强为等价。",
+   "Betti 谱叠的 $S$-点看的是 $S\\times Y$ 的同伦型；$\\Delta$ 的相容方块与 $\\Delta_!$ 的非幺半是两件事，不能把 E8 的 $\\mathrm{pt}\\to S^1$ 例强行代入 E4 的 $\\Delta:Y^J\\to Y^I$。"
+  ]
+ },
+ "evidence": [
+  {
+   "evidence_id": "E1",
+   "source_file": "08_source_code/SY02-33_几何Langlands理论导论（陈麟）_中文译注校订版/源码/chapters/ch12.tex",
+   "source_lines": "10-16",
+   "page_pdf": [
+    60
+   ],
+   "relation": "definition",
+   "claim_type": "definition",
+   "verification": "source_checked",
+   "role": "定义 LocSys(Y) 为 Y 上局部系统范畴，等价于 Fun(Y,Vect) / 常值图表的极限。",
+   "quote": "令 $Y\\in\\operatorname{Spc}$ 为一个同伦型；例如，$Y$ 可以是某个拓扑空间的同伦型。定义\n\\begin{definition*}{}\n\\[\\LocSys(Y):=\\{Y\\text{ 上的局部系统}\\}\\simeq\\operatorname{Fun}(Y,\\operatorname{Vect}).\\]\n\\end{definition*}\n等价地，将 $Y$ 看作 $\\infty$-群胚，并采用取值为 $\\operatorname{Vect}$ 的常值图表，则\n\\[\\LocSys(Y)\\simeq\\lim_Y\\operatorname{Vect}\\simeq\\underset{Y}{\\operatorname{colim}}\\operatorname{Vect}.\\]\n最后一个识别使用 $\\operatorname{Vect}$ 作为 DG 范畴的自对偶性。",
+   "quote_kind": "source_lines"
+  },
+  {
+   "evidence_id": "E2",
+   "source_file": "08_source_code/SY02-33_几何Langlands理论导论（陈麟）_中文译注校订版/源码/chapters/ch12.tex",
+   "source_lines": "17-19",
+   "page_pdf": [
+    60
+   ],
+   "relation": "boundary",
+   "claim_type": "boundary",
+   "verification": "source_checked",
+   "role": "注：LocSys(Y) 依赖同伦型而非只依赖 pi_1(Y)，即使 Y 连通。",
+   "quote": "\\begin{note}\n应当注意，$\\LocSys(Y)$ 依赖于 $Y$ 的同伦型，而不只依赖于 $\\pi_1(Y)$，即使 $Y$ 连通也是如此。\n\\end{note}",
+   "quote_kind": "source_lines"
+  },
+  {
+   "evidence_id": "E3",
+   "source_file": "08_source_code/SY02-33_几何Langlands理论导论（陈麟）_中文译注校订版/源码/chapters/ch12.tex",
+   "source_lines": "26-32",
+   "page_pdf": [
+    60
+   ],
+   "relation": "definition",
+   "claim_type": "definition",
+   "verification": "source_checked",
+   "role": "Betti 谱叠 Maps(Y,B\\check G) 的点函子：S-点 = Maps(S×Y,B\\check G)，等价于对称幺半函子 Rep(check G)→QCoh(S)⊗LocSys(Y)。",
+   "quote": "对于同伦型 $Y$，考虑 Betti 谱叠\n\\[\\operatorname{Maps}(Y,B\\checkG).\\]\n它由以下点函子描述刻画。对测试仿射概形 $S$，\n\\[\\operatorname{Maps}(S,\\operatorname{Maps}(Y,B\\checkG))\\simeq\\operatorname{Maps}(S\\times Y,B\\checkG).\\]\n等价地，一个 $S$-点是一个对称幺半函子\n\\[\\Rep(\\checkG)\\longrightarrow\\QCoh(S)\\otimes\\LocSys(Y),\\]\n当所选的层理论带有相应结构时，还须满足通常的右正合或右 $t$-正合条件。对于 $Y=X(\\mathbb C)$，这就是 $\\LocSys^{\\mathrm{Betti}}_{\\checkG}(X)$。",
+   "quote_kind": "source_lines"
+  },
+  {
+   "evidence_id": "E4",
+   "source_file": "08_source_code/SY02-33_几何Langlands理论导论（陈麟）_中文译注校订版/源码/chapters/ch12.tex",
+   "source_lines": "33-40",
+   "page_pdf": [
+    60,
+    61
+   ],
+   "relation": "mechanism",
+   "claim_type": "theorem",
+   "verification": "source_checked",
+   "role": "Betti 局部到整体定理：Perf(Maps(Y,B\\check G)) 的作用由每个有限 I 的幺半函子 Rep(check G)^{⊗I}→End(C)⊗LocSys(Y^I) 及对角相容性编码。",
+   "quote": "\\begin{theorem*}{Betti 局部到整体定理\\cite{NY19,AGK20a}}\n谱幺半范畴 $\\operatorname{Perf}(\\operatorname{Maps}(Y,B\\checkG))$ 在可对偶 DG 范畴 $\\mathcal C$ 上的作用，或者在允许相应完备化时，它的可呈示 $\\QCoh$-完备化的作用，由下列因子化数据编码。对每个有限集合 $I$，有幺半函子\n\\[\\Rep(\\checkG)^{\\otimes I}\\longrightarrow\\End(\\mathcal C)\\otimes\\LocSys(Y^I),\\]\n\\srcpage{61}\n并且与有限集合之间的所有映射相容。若 $I\\to J$ 是这样的映射，则相应的对角映射 $\\Delta:Y^J\\to Y^I$ 给出相容性方块\n\\origdiagram{p061-square.pdf}{0.4781}\n\\end{theorem*}\n要点在于，单个谱范畴 $\\operatorname{Perf}(\\operatorname{Maps}(Y,B\\checkG))$，或它的 $\\QCoh$-完备化，将所有有限集合上的 Hecke 相容性统一编码起来。",
+   "quote_kind": "source_lines"
+  },
+  {
+   "evidence_id": "E5",
+   "source_file": "08_source_code/SY02-33_几何Langlands理论导论（陈麟）_中文译注校订版/源码/chapters/ch12.tex",
+   "source_lines": "46-55",
+   "page_pdf": [
+    61
+   ],
+   "relation": "boundary",
+   "claim_type": "mechanism",
+   "verification": "source_checked",
+   "role": "de Rham Ran 比较中因子化数据与 QCoh 作用的比较；Δ_! 技术说明在 E8。",
+   "quote": "\\section{与 de Rham Ran 构造的比较}\\label{sec:12.3}\\index{Ran 空间!Betti 与 de Rham 比较|hyperpage}\n在 de Rham 情形，将 $Y=X(\\mathbb C)$ 与 $\\LocSys(Y^I)$ 替换为 de Rham 层理论 $\\DMod(X^I)$。局部 Hecke 范畴组织成 Ran 范畴表达式\n\\[\\Rep(\\checkG)_{\\mathrm{Ran}}\\simeq\\underset{I}{\\operatorname{colim}}\\bigl(\\Rep(\\checkG)^{\\otimes I}\\otimes\\DMod(X^I)\\bigr),\\]\n\n\\begin{transnote}{含糊点拨}\nRan 空间是有限子集配置空间的余极限：$\\Rep(\\check G)_{\\mathrm{Ran}}$ 就是把各 $X^I$ 上的局部 Hecke 范畴沿对角映射粘起来所得的范畴，过渡映射来自 $X^I\\to X^J$。取余极限而不是直积，是因为 Hecke 数据只在有限个点上局部存在，粘起来才能把因子化结构编码成单个范畴；核很大、难以描述，正是消失猜想要处理的对象。[来源：nLab \"Ran space\"，https://ncatlab.org/nlab/show/Ran+space（Last revised 2020-07-27；2026-11-17 访问）；并见 nLab \"factorization algebra\"（Last revised 2026-08-16）。]\n\\end{transnote}\n其中过渡映射由对角映射构造。有一个自然的幺半函子\n\\[\\Rep(\\checkG)_{\\mathrm{Ran}}\\longrightarrow\\QCoh(\\LocSys^{\\mathrm{dR}}_{\\checkG}).\\]\n它的核很大，而且难以描述；这就是前面各章消失猜想的来源。",
+   "quote_kind": "source_lines"
+  },
+  {
+   "evidence_id": "E6",
+   "source_file": "08_source_code/SY02-33_几何Langlands理论导论（陈麟）_中文译注校订版/源码/chapters/ch12.tex",
+   "source_lines": "62-70",
+   "page_pdf": [
+    61
+   ],
+   "relation": "definition",
+   "claim_type": "definition",
+   "verification": "source_checked",
+   "role": "Hecke 光滑的定义（迭代 Hecke 变换落在 Shv^all(Bun_G)⊗LocSys(X^I)）；为 T05/T06 提供定义基础。",
+   "quote": "令 $X$ 为曲线，并取 $\\cF\\in\\Shv^{\\mathrm{all}}(\\Bun_G)$。整体 Hecke 对应为每个 $V\\in\\Rep(\\checkG)$ 给出函子\n\\[H(V,\\text{--}):\\Shv^{\\mathrm{all}}(\\Bun_G)\\longrightarrow\\Shv^{\\mathrm{all}}(\\Bun_G\\times X).\\]\n\\begin{definition*}{}\n若对每个有限集合 $I$ 及每个 $V_I\\in\\Rep(\\checkG)^{\\otimes I}$，迭代 Hecke 变换都位于沿曲线方向光滑的子范畴中，即\n\\[\\begin{split}\nH_I(V_I,\\cF)&\\in\\Shv^{\\mathrm{all}}(\\Bun_G)\\otimes\\LocSys(X(\\mathbb C)^I)\\\\\n&\\subset\\Shv^{\\mathrm{all}}(\\Bun_G\\times X^I),\n\\end{split}\\]\n则称 $\\cF$ 是 Hecke 光滑的。等价地，所有 Hecke 变换都沿 $X^I$ 方向局部常值。",
+   "quote_kind": "source_lines"
+  },
+  {
+   "evidence_id": "E7",
+   "source_file": "08_source_code/SY02-33_几何Langlands理论导论（陈麟）_中文译注校订版/源码/chapters/ch12.tex",
+   "source_lines": "73-78",
+   "page_pdf": [
+    61,
+    62
+   ],
+   "relation": "mechanism",
+   "claim_type": "theorem",
+   "verification": "source_checked",
+   "role": "幂零支撑 ⇒ Hecke 光滑（AGKRRV 加强为等价，源文转引），故得到 Perf(LocSys^Betti_checkG) 对 Shv_Nilp^all(Bun_G) 的谱作用。",
+   "quote": "\\secref{12.2}中讨论的 Betti 局部到整体定理说明，幂零支撑条件蕴涵 Hecke 光滑性质\\cite{NY19}，而 AGKRRV 使用的形式将这一结论加强为等价\\cite{AGK20a}\n\\[\\Shv^{\\mathrm{all}}_{\\mathrm{Nilp}}(\\Bun_G)\\simeq\\Shv^{\\mathrm{all}}(\\Bun_G)_{\\mathrm{Hecke}\\text{-}\\mathrm{lisse}}.\\]\n因此，$\\Shv^{\\mathrm{all}}_{\\mathrm{Nilp}}(\\Bun_G)$ 上的 Hecke 作用满足 Betti 局部到整体定理的假设，从而得到谱作用\n\\[\\operatorname{Perf}(\\LocSys^{\\mathrm{Betti}}_{\\checkG})\\curvearrowright\\Shv^{\\mathrm{all}}_{\\mathrm{Nilp}}(\\Bun_G),\\]\n\\srcpage{62}\n或者，在进行可呈示完备化之后，得到相应的 $\\QCoh$ 作用。",
+   "quote_kind": "source_lines"
+  },
+  {
+   "evidence_id": "E8",
+   "source_file": "08_source_code/SY02-33_几何Langlands理论导论（陈麟）_中文译注校订版/源码/chapters/ch12.tex",
+   "source_lines": "57-59",
+   "page_pdf": [
+    61
+   ],
+   "relation": "boundary",
+   "claim_type": "mechanism",
+   "verification": "source_checked",
+   "role": "Δ_! 一般并非幺半函子；pt→S^1 产生无限 Jordan 块；不能把 Hecke 数据朴素取余极限成单个幺半范畴。",
+   "quote": "Betti 情形较为清楚，但也不是完全形式化的。对于对角映射 $\\Delta:Y^J\\to Y^I$，构造 Ran 型余极限所需的左 Kan 延拓\n\\[\\Delta_!:\\LocSys(Y^J)\\longrightarrow\\LocSys(Y^I)\\]\n一般并非幺半函子；甚至像 $\\mathrm{pt}\\to S^1$ 这样的映射，也会产生具有无限 Jordan 块的局部系统。因此，不能朴素地对取值于 $\\LocSys(Y^I)$ 的 Hecke 数据取余极限，就形成单个幺半范畴。\\thref{9.3.1}（局部到整体定理）说明，正确的幺半对象仍然是 $\\operatorname{Perf}(\\operatorname{Maps}(Y,B\\checkG))$，或它的 $\\QCoh$-完备化。",
+   "quote_kind": "source_lines"
+  }
+ ],
+ "relations": [
+  {
+   "from_evidence": "E1",
+   "to_evidence": "E2",
+   "relation": "boundary",
+   "note": "E2 说明 E1 的 LocSys(Y) 依赖整个同伦型，不只 pi_1。"
+  },
+  {
+   "from_evidence": "E1",
+   "to_evidence": "E3",
+   "relation": "mechanism",
+   "note": "E3 把局部系统范畴用于 Betti 谱叠的点函子。"
+  },
+  {
+   "from_evidence": "E3",
+   "to_evidence": "E4",
+   "relation": "mechanism",
+   "note": "E4 是 Betti 谱叠上的局部到整体定理。"
+  },
+  {
+   "from_evidence": "E4",
+   "to_evidence": "E5",
+   "relation": "boundary",
+   "note": "E5 与 de Rham Ran 构造比较，说明 Betti 侧的特殊性。"
+  },
+  {
+   "from_evidence": "E6",
+   "to_evidence": "E7",
+   "relation": "mechanism",
+   "note": "E7 从幂零支撑/Hecke 光滑得到谱作用。"
+  },
+  {
+   "from_evidence": "E5",
+   "to_evidence": "E8",
+   "relation": "boundary",
+   "note": "E8 是 de Rham 比较之后的 Δ_! 技术说明，支撑 T04/T08(c) 的非幺半断言。"
+  }
+ ],
+ "tasks": [
+  {
+   "task_id": "T01",
+   "type": "state_theorem",
+   "source_refs": [
+    "E1",
+    "E3"
+   ],
+   "prompt": "写出 $\\LocSys(Y)$ 的定义与 Betti 谱叠 $\\operatorname{Maps}(Y,B\\check G)$ 的点函子描述。",
+   "expected_points": [
+    "$\\LocSys(Y)$ 是 $Y$ 上局部系统范畴，等价于 $\\operatorname{Fun}(Y,\\operatorname{Vect})$；$\\operatorname{Vect}$ 取 DG/稳定 $\\infty$-范畴。",
+    "Betti 谱叠 $\\operatorname{Maps}(Y,B\\check G)$ 的 $S$-点为 $\\operatorname{Maps}(S\\times Y,B\\check G)$。",
+    "等价地是对称幺半函子 $\\Rep(\\check G)\\to\\QCoh(S)\\otimes\\LocSys(Y)$；层理论有结构时还须右正合/右 $t$-正合。"
+   ],
+   "difficulty": "medium",
+   "status": "candidate",
+   "verification": "source_checked"
+  },
+  {
+   "task_id": "T02",
+   "type": "explain_mechanism",
+   "source_refs": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "prompt": "解释为什么 $\\LocSys(Y)$ 不能只由 $\\pi_1(Y)$ 决定；说明在什么范畴约定下成立，以及普通 1-范畴读法为何会退化到 $\\pi_1$。",
+   "expected_points": [
+    "$\\LocSys(Y)\\simeq\\operatorname{Fun}(Y,\\operatorname{Vect})$ 是 $\\infty$-函子；测试对象 $S$ 的 $S$-点看 $S\\times Y$ 的同伦型，不能只通过 $\\pi_1$ 分解。",
+    "这里 $\\operatorname{Vect}$ 必须是 DG/稳定 $\\infty$-范畴（标准约定/E1 末句）；若取普通 1-范畴，局部系统确实只依赖 $\\pi_1$，源文断言会失效。",
+    "因此不要求强行举连通反例；$K(\\pi,1)$ 时退化为 $\\pi_1$ 表示是标准事实（解释性补充，源文未逐字写）。"
+   ],
+   "difficulty": "medium",
+   "status": "candidate",
+   "verification": "source_checked"
+  },
+  {
+   "task_id": "T03",
+   "type": "state_theorem",
+   "source_refs": [
+    "E4"
+   ],
+   "prompt": "陈述 Betti 局部到整体定理的因子化数据，并说明相容性方块由什么映射给出（正文与图分别说了什么）。",
+   "expected_points": [
+    "对每个有限 $I$，幺半函子 $\\Rep(\\check G)^{\\otimes I}\\to\\End(\\mathcal C)\\otimes\\LocSys(Y^I)$。",
+    "与有限集合之间的所有映射相容。",
+    "$I\\to J$ 时对角映射 $\\Delta:Y^J\\to Y^I$ 给相容性方块；源文正文未写出映射，E4 所引图 p061-square.pdf 标 $Id\\otimes\\Delta^*$。本 thread 不把图内容改写成文字定理。"
+   ],
+   "difficulty": "medium",
+   "status": "candidate",
+   "verification": "source_checked"
+  },
+  {
+   "task_id": "T04",
+   "type": "explain_mechanism",
+   "source_refs": [
+    "E4",
+    "E8"
+   ],
+   "prompt": "解释为什么不能把 Betti 侧的 Hecke 数据朴素地取余极限，得到一个幺半范畴；$\\Delta_!$ 的问题在哪里？",
+   "expected_points": [
+    "$\\Delta_!:\\LocSys(Y^J)\\to\\LocSys(Y^I)$ 一般不是幺半函子。",
+    "源文用 $\\mathrm{pt}\\to S^1$ 说明会出现无限 Jordan 块；该映射不属于同一 $Y$ 的 $I\\to J$ 对角族（$J=\\varnothing$、$I=\\{\\mathrm{pt}\\}$ 时无 $\\{\\mathrm{pt}\\}\\to\\varnothing$），不是 E4 的同一个 $\\Delta$；E8 与 E4 记号同为 $\\Delta:Y^J\\to Y^I$。",
+    "正确对象是 $\\operatorname{Perf}(\\operatorname{Maps}(Y,B\\check G))$ 或它的 $\\QCoh$-完备化（E8）。"
+   ],
+   "difficulty": "medium",
+   "status": "candidate",
+   "verification": "source_checked"
+  },
+  {
+   "task_id": "T05",
+   "type": "state_theorem",
+   "source_refs": [
+    "E6"
+   ],
+   "prompt": "写出 Hecke 光滑层 $\\cF\\in\\Shv^{\\mathrm{all}}(\\Bun_G)$ 的定义（用迭代 Hecke 变换与 $\\LocSys(X^I)$）。",
+   "expected_points": [
+    "对每个有限 $I$ 与 $V_I\\in\\Rep(\\check G)^{\\otimes I}$，$H_I(V_I,\\cF)\\in\\Shv^{\\mathrm{all}}(\\Bun_G)\\otimes\\LocSys(X(\\mathbb C)^I)$；$H_I$ 是沿 $I$ 的迭代 Hecke 变换。",
+    "等价地，所有 Hecke 变换沿 $X^I$ 方向局部常值。",
+    "这是 Hecke 光滑的定义，不是「所有层都 Hecke 光滑」的断言。"
+   ],
+   "difficulty": "medium",
+   "status": "candidate",
+   "verification": "source_checked"
+  },
+  {
+   "task_id": "T06",
+   "type": "explain_mechanism",
+   "source_refs": [
+    "E4",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "prompt": "把「幂零奇异支撑 → Hecke 光滑 → 谱作用」写成一条链，并说明 AGKRRV 把哪一步加强为等价。",
+   "expected_points": [
+    "幂零奇异支撑蕴含 Hecke 光滑（NY19，二手转述）。",
+    "AGKRRV 加强为等价 $\\Shv^{\\mathrm{all}}_{\\mathrm{Nilp}}(\\Bun_G)\\simeq\\Shv^{\\mathrm{all}}(\\Bun_G)_{\\mathrm{Hecke-lisse}}$。",
+    "故得到 $\\operatorname{Perf}(\\LocSys^{\\mathrm{Betti}}_{\\check G})\\curvearrowright\\Shv^{\\mathrm{all}}_{\\mathrm{Nilp}}(\\Bun_G)$；$\\QCoh$-完备化后得到 $\\QCoh$ 作用是源文允许的替代形式（E8），不是另一个定理。"
+   ],
+   "difficulty": "medium",
+   "status": "candidate",
+   "verification": "source_checked"
+  },
+  {
+   "task_id": "T07",
+   "type": "compare_statements",
+   "source_refs": [
+    "E4",
+    "E5",
+    "E8"
+   ],
+   "prompt": "比较 Betti 局部到整体定理与 de Rham Ran 构造：各自的对象、核/困难、以及为什么 de Rham 侧出现消失猜想。",
+   "expected_points": [
+    "Betti：$\\operatorname{Perf}(\\operatorname{Maps}(Y,B\\check G))$ 的作用由每个有限 $I$ 的幺半函子编码；$\\mathcal C$ 为可对偶 DG 范畴。",
+    "de Rham：$\\Rep(\\check G)_{\\mathrm{Ran}}\\to\\QCoh(\\LocSys^{\\mathrm{dR}}_{\\check G})$，核很大，是消失猜想的来源；$\\Rep(\\check G)_{\\mathrm{Ran}}$ 指 Ran 空间上的因子化 Rep 模，$\\LocSys^{\\mathrm{dR}}$ 指 de Rham 局部系统谱叠。",
+    "de Rham 的核/消失猜想与 Betti 侧 $\\Delta_!$ 非幺半是两类困难，不能混为一条。"
+   ],
+   "difficulty": "medium",
+   "status": "candidate",
+   "verification": "source_checked"
+  },
+  {
+   "task_id": "T08",
+   "type": "error_detection",
+   "source_refs": [
+    "E2",
+    "E4",
+    "E8"
+   ],
+   "prompt": "下面三种说法错在哪里：(a)「$\\LocSys(Y)$ 只依赖 $\\pi_1(Y)$」；(b)「Betti 局部到整体定理说 $\\operatorname{Perf}$ 作用等于 $\\QCoh$ 作用」；(c)「所有 $\\Delta_!$ 都是幺半函子，所以可以放心取余极限」。",
+   "expected_points": [
+    "(a) 错：$\\LocSys(Y)=\\operatorname{Fun}(Y,\\operatorname{Vect})$ 依赖整个同伦型；普通 1-范畴约定下才只看 $\\pi_1$，DG/稳定约定下该退化说法不成立。",
+    "(b) 错：定理以 Perf 作用为主，$\\QCoh$-完备化是同一结论的替代形式——不能说两者相同，也不能说两者无关/另一个定理。",
+    "(c) 错：$\\Delta_!$ 一般非幺半；$\\mathrm{pt}\\to S^1$ 是源文例，且不属于同一 $Y$ 的 $I\\to J$ 对角族，不是 E4 的同一个 $\\Delta$；正确对象是 $\\operatorname{Perf}(\\operatorname{Maps}(Y,B\\check G))$。"
+   ],
+   "difficulty": "medium",
+   "status": "candidate",
+   "verification": "source_checked"
+  }
+ ],
+ "caveats": [
+  "Betti 谱叠需要 $\\infty$-范畴/同伦型语言；源文只给点函子与定理陈述，未展开全部技术假设。",
+  "E4 的相容性方块在源文用 `\\origdiagram{p061-square.pdf}` 引用图，本 thread 只保留文字陈述。",
+  "E5 的 de Rham 侧只给幺半函子与核很大的定性描述，未展开消失猜想。",
+  "page_pdf 按原书 85 页 PDF 的 \\srcpage 索引：E1-E3 p60，E4 p60-61，E5/E6 p61，E7 p61-62；未做 PDF 逐页人工核。",
+  "T04/T08 的「非幺半」只引源文对 $\\Delta_!$ 的说明与 pt→S^1 例子，未给完整反例证明。",
+  "Δ_! 非幺半的断言在 E8（ch12.tex:57-59），不在 E5（46-55）；引用时不要混。",
+  "页面枚举：E1–E3 p60，E4 p60-61，E5/E6 p61，E7 p61-62，E8 p61；B2 复评确认 E8 page 61 自洽。"
+ ],
+ "quality": {
+  "status": "release_candidate",
+  "source_checked": 8,
+  "pdf_checked": false,
+  "pdf_checked_note": "未做 PDF 逐页人工核；page_pdf 由 ch12.tex 的 \\srcpage 索引推得。",
+  "human_reviewed": false,
+  "ai_reader": "B0 27/30 PASS (betti-b0-r3); B2 28/30 PASS (betti-b2-r2/r3)",
+  "formula_check": "KaTeX 65 formulas 0 errors",
+  "b2_score": 28,
+  "b2_hf": 0,
+  "b2_final": "28/30 PASS, 0 HF (B2 r2/r3); M1 fixed: p061-square diagram labels Id⊗Δ^*, not \"unspecified\"; M2 E6 role, M3 direction wording, M4 T08(a), M5 stale line, M6 H_I/T02 refs fixed"
+ },
+ "source_policy": {
+  "primary": "ch12.tex",
+  "quote": "逐字 source_lines",
+  "external": "E5 内 ch12.tex:50-52 为译注并引 nLab，仅背景；E8 覆盖 Δ_! 技术说明；AGKRRV/NY19 为二手转述，不作为逐字 quote。"
+ }
+}

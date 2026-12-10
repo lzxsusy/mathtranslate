@@ -3,6 +3,15 @@
 > **历史快照**（2026-11-21）：日志按日期如实保留，其中统计数字（工程数、段数、页数、体积）为当日口径，不再回改；引用请以 `_meta/stats.json` + `_meta/口径.md` 为准。
 
 
+## 2026-12-10 · 术语清洗：thimble 全库统一为「顶针」
+
+- **裁定**：`Lefschetz thimble` / `thimble` 一律译「Lefschetz 顶针」/「顶针」，弃用旧译「厚片」。依据：thimble 直译；香蕉空间无 thimble 专条（2026-12-10 经 `legacy/w/api.php` 复核：全站 `thimble` 0 命中，`顶针`、`厚片` 命中均为无关分词/「加厚」），不作社区标准援引。用户 2026-12-10 拍板全库统一。
+- 台账：`01_corpus_zh/数语规范/_清洁/裁定表.tsv`、`正文迁移表.tsv`、`变体映射.tsv` 各加一行；`TERMS.tsv` T2009 `thimble` 中文改「顶针」、新增 T2777 `Lefschetz thimble → Lefschetz 顶针`（A 级 frozen）；`termbase.jsonl` 同步。
+- 正文迁移：`tools/term_migrate.py` 单条目映射对 SY02-102 / SY02-109 / SY02-125 / SY02-128 四部工程执行，**124 处 / 17 个 .tex**；另手工改脚注内 5 处（term_migrate 默认跳过 `\footnote{}`）。四张 `04-术语文献勘误.md` 与 36 个资料卡/工程 md、tsv 同步改词并注明 2026-12-10 统一。
+- 受影响成品重编译（三遍 xelatex，0 error / 0 Overfull / 0 Missing character）：SY02-125《Chern–Simons 理论的解析延拓》89 页、1,039,640 字节、sha256 前 16 `71ff345547db2178`；SY02-128《五膜与纽结》106 页、1,148,925 字节、sha256 前 16 `04dedc1f9d848546`。两份 `资料卡/00-速览`、`工程文件/BRIEF`、`STATUS`、`03_translations_meta/投稿信息.md` 的哈希已同步。
+- 验收：`term_align.py` 对 SY02-102/109/128 各 0 冲突；SY02-125 残留 3 个与本词无关的旧冲突（semistable / monodromy / cocharacter），报告存 `工程文件/reports/term_alignment.tsv`，留待后续术语清洗。
+- **冻结机制**（负责人要求“以后冻结数据表”）：新增 `_清洁/冻结术语.tsv`（执行清单）与 `tools/term_freeze.py`；`translate_kit.py gate` 现在会调用它，正文 `.tex` 出现「弃用」译名即拦下（`--legacy` 只降为提醒）。`--check-all` 全库 0 违规；已用负例（含「Lefschetz 厚片」的临时工程）验证能拦住。规范说明见 `数语规范/README.md` §3.5。
+
 ## 2026-12-09 · SY02-132 Lafforgue《非线性 Poisson 公式与 Langlands 函子性原理》中译注本 v1
 
 - 新增工程 `08_source_code/SY02-132_非线性Poisson公式与Langlands函子性原理/`。底本：Laurent Lafforgue,
