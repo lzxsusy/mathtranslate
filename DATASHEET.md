@@ -52,7 +52,7 @@
 | `dup_of` / `dup_pkg` | str\|null | 与前面某段文本完全重复时指向首次出现（重复段保留，便于下游按需过滤） |
 
 统计（`python make_stats.py` 写 `_meta/stats.json`，为唯一事实源；下列值由占位符在写入时展开）：
-**<!--stats:corpus.paragraphs-->51,496<!--/stats--> 段 / <!--stats:corpus.packages-->85<!--/stats--> 个工程有语料 / 唯一 <!--stats:corpus.unique-->49,930<!--/stats--> / 含公式 <!--stats:corpus.with_math-->44,361<!--/stats-->（86%）/ 汉字 <!--stats:corpus.zh_chars-->4,205,685<!--/stats--> 字**。
+**<!--stats:corpus.paragraphs-->51,496<!--/stats--> 段 / <!--stats:corpus.packages-->85<!--/stats--> 个工程有语料 / 唯一 <!--stats:corpus.unique-->49,930<!--/stats--> / 含公式 <!--stats:corpus.with_math-->44,361<!--/stats-->（86%）/ 汉字 <!--stats:corpus.zh_chars-->4,205,461<!--/stats--> 字**。
 另标 `near_dup_of`（MinHash-LSH，Jaccard≥0.8，<!--stats:corpus.near_dup-->1,418<!--/stats--> 段，保留不删；SY01-23 之后未重算，为下界）。
 `flags` 记录质检动作与已知缺陷（见 §5）：`orphan_number`（独占一行的公式号/页码 2,610 段）、
 `empty_ref`（引用编号被吞，只剩空括号 481 段）、`junk_trimmed`（清除残渣 207 段）、
