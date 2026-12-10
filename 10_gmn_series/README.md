@@ -15,10 +15,8 @@ Gaiotto–Moore–Neitzke（GMN）是 2008–2013 年间把 **4d N=2 超对称�
 | GMN1 | SY01-27 | Four-dimensional wall-crossing via three-dimensional field theory（arXiv:0807.4723v3） | 66 | **译文 v1.1 完成**（65 页）+ 资料卡五件套 + 阅读报告 |
 | GMN2 | SY01-28 | Wall-crossing, Hitchin Systems, and the WKB Approximation（arXiv:0907.3987v2） | 180 | **译文 v1.1 完成**（169 页）+ 资料卡五件套 + 阅读报告 |
 | GMN3 | SY01-29 | Framed BPS States（arXiv:1006.0146v2） | 124 | **译文 v1.1 完成**（126 页）+ 资料卡五件套 + 阅读报告 |
-| GMW1 | SY03-（预留） | An Introduction to the Web-Based Formalism（arXiv:1506.04086v2） | 51 | **推迟**：等地基文献齐备（导读版） |
-| GMW2 | SY03-（预留） | Algebra of the Infrared（arXiv:1506.04087v1） | 430 | **推迟**：等地基文献齐备（详细版） |
 
-合计 851 页。编号在正式登记后回填本表。
+合计 851 页（原文）。编号已回填：GMW1 = SY03-24、GMW2 = SY03-25（2026-12-10 入库，见 `RELEASE_REGISTER.csv`）。
 
 > **2026-11-21 范围决定**：先做 GMN 前三篇（本周内尽量推进），GMW 两篇（51 + 430 页）**不急于开工**——
 > 430 页的详细版需要先补齐「地基文献」（KS、Cecotti–Vafa、Seiberg–Witten、Denef–Moore、Hitchin、谱网络、TBA 等），
@@ -102,6 +100,8 @@ Gaiotto–Moore–Neitzke（GMN）是 2008–2013 年间把 **4d N=2 超对称�
   19 块并行译毕；GMN3 立项与 §1 样板章启动中。
 - **2026-11-21 深夜**：GMN3 全译完成（126 页、333 个编号公式逐节对齐、54 幅图、0 error/0 overfull>3pt），
   16 块并行译毕，资料卡五件套与阅读报告同日交付；系列导读 `研究笔记/00_系列导读.md` 写入。
+- **2026-12-10**：GMW1 与 GMW2 全译完成并入库——GMW1 = **SY03-24**（51 页 v1.2）、GMW2 = **SY03-25**（407 页 v1.0），
+  各带资料卡五件套与十段通读报告；仓库内重建验证通过（GMW1 xelatex×3、GMW2 lualatex×3，均 0 error / 0 overfull>3pt）。
 - 地基文献库：33 条清单、29 篇 PDF（8 主题），逐篇四段式摘要随本目录 `地基文献/` 发布；PDF 依 COMPLIANCE L4 不入仓。
 - 记号对照：`术语/跨篇记号对照.md`——三篇同名不同义的十项清单与四套 `X` 的区分，讨论班开场先读。
 - 每篇完成后在此表回填编号与状态，并在 `RELEASE_REGISTER.csv` 登记。

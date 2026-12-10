@@ -1,0 +1,160 @@
+=== 0. counts ===
+evidence: 9 tasks: 9 relations: 8
+tasks.jsonl: 9
+
+=== 1. srcpage markers in ch01.tex ===
+[(2, 5), (51, 6), (110, 7), (162, 8), (193, 9), (225, 10), (270, 11)]
+
+=== 2. evidence quote verbatim + page ===
+E1: lines 9-16 page_calc=5 page_json=[5] page_ok=True quote_ok=True quote_len=491 src_len=491
+E2: lines 18-21 page_calc=5 page_json=[5] page_ok=True quote_ok=True quote_len=485 src_len=485
+E3: lines 23-33 page_calc=5 page_json=[5] page_ok=True quote_ok=True quote_len=346 src_len=346
+E4: lines 37-46 page_calc=5 page_json=[5] page_ok=True quote_ok=True quote_len=377 src_len=377
+E5: lines 49-50 page_calc=5 page_json=[5] page_ok=True quote_ok=True quote_len=155 src_len=155
+E6: lines 52-64 page_calc=6 page_json=[6] page_ok=True quote_ok=True quote_len=309 src_len=309
+E7: lines 66-70 page_calc=6 page_json=[6] page_ok=True quote_ok=True quote_len=375 src_len=375
+E8: lines 72-79 page_calc=6 page_json=[6] page_ok=True quote_ok=True quote_len=197 src_len=197
+E9: lines 34-35 page_calc=5 page_json=[5] page_ok=True quote_ok=True quote_len=127 src_len=127
+ALL_QUOTES_AND_PAGES_OK = True
+
+=== 3. task refs / types consistency (thread.json vs tasks.jsonl) ===
+T01: type=state_theorem refs=['E1'] diffs=none
+T02: type=explain_mechanism refs=['E1', 'E9'] diffs=none
+T03: type=state_theorem refs=['E3'] diffs=none
+T04: type=proof_completion refs=['E1', 'E3', 'E4', 'E5', 'E6'] diffs=none
+T05: type=boundary refs=['E3', 'E9'] diffs=none
+T06: type=cross_source_synthesis refs=['E3', 'E4', 'E5', 'E6', 'E7'] diffs=none
+T07: type=explain_mechanism refs=['E5', 'E6', 'E7'] diffs=none
+T08: type=error_detection refs=['E3', 'E4', 'E9'] diffs=none
+T09: type=cross_source_synthesis refs=['E4', 'E6', 'E7', 'E8'] diffs=none
+
+=== 4. E2 conflict status / E2 used by tasks ===
+E2 relation: conflict | claim_type: boundary | role: 源文译注把数域/函数域方向写反：它称数域‘单射、稠密不满’，又说取 pi_0 后核是单位分支，二者矛盾。此条只作为源文内部冲突记录，不作为任何任务的判定依据。
+relations from E2: [{'from_evidence': 'E1', 'to_evidence': 'E2', 'relation': 'conflict', 'note': 'E2 是源文译注的方向错误（数域单射 vs 连通核），仅作冲突记录；E9 与标准互反律修正。'}]
+tasks referencing E2: []
+
+=== 5. T04/T09 specifics ===
+T04 | type: proof_completion | refs: ['E1', 'E3', 'E4', 'E5', 'E6']
+T09 | type: cross_source_synthesis | refs: ['E4', 'E6', 'E7', 'E8']
+
+=== 6. direction / kernel statements across files ===
+THREAD.md:22: **数域**：$\theta_K$ 是**满射**，$\ker\theta_K=D_K$（$C_K$ 的单位连通分支），故 $C_K/D_K\cong\Gal^{\mathrm{ab}}$。$\Qell^\times$ 完全不连通，取值于它的特征标在 $D_K$ 上平凡，检测不到 $D_K$，所以定理只能是「几乎」。
+THREAD.md:24: **函数域**：$\theta_K$ 是**单射、像稠密不满**；把 $\Gal^{\mathrm{ab}}$ 换成 Weil 群 $W_K^{\mathrm{ab}}$ 后，$C_K\cong W_K^{\mathrm{ab}}$ 才是同构。
+THREAD.md:26: > E2 的错误：译注写「数域只是单射、像稠密不满」，又说「取 $\pi_0$ 后核是单位分支」；有连通核就不可能是单射。以 E9 正文与标准互反律为准。
+THREAD.md:30: - Galois 侧（E5）：$\pi_1(\Spec K)\to\pi_1(X)$，非分歧 $\rho$ 经此满射分解。
+THREAD.md:36: 1. 把「几乎双射」当同构——错；数域有 $D_K$，函数域要 Weil 群。
+THREAD.md:37: 2. 把 $\theta_K$ 在数域说成单射——错；数域是满射、$\ker=D_K$。
+THREAD.md:47: | E2 | `ch01.tex:18-21` | [5] | conflict | 源文译注把数域/函数域方向写反：它称数域‘单射、稠密不满’，又说取 pi_0 后核是单位分支，二者矛盾。此条只作为源文内部冲突记录，不作为任何任务的判定依据。 |
+THREAD.md:54: | E9 | `ch01.tex:34-35` | [5] | boundary | 源文正文确认‘对数域…互反映射的连通核’；这与 E2 的‘单射’矛盾。标准互反律：数域 theta_K 满射、ker=D_K=单位连通分支；函数域 theta_K 单射稠密不满，换 Weil 群后同构。 |
+THREAD.md:61: | T02 | explain_mechanism | E1,E9 | 解释为什么整体类域论称「几乎」同构：数域上 theta_K 的核/像是什么？为什么 Qell^× 值特征标检测不到连通核？ |
+THREAD.md:64: | T05 | boundary | E3,E9 | 说明「几乎双射」在数域与函数域两种情形分别精确到什么程度；为什么不能把定理 1.1.1 直接写成同构。 |
+THREAD.md:67: | T08 | error_detection | E3,E4,E9 | 下面三种说法错在哪里：(a)「定理 1.1.1 说 theta_K 是同构」；(b)「Pic(X) 就是 Z」；(c)「非分歧 rho 可以任意选 Fr_v 的提升，所以 xi(pi_v)=rho(Fr_v) 不 well-defined」。 |
+THREAD.md:74: - B2 首评 21/30、1 HF（数域方向写反）；本版已改为「数域满射、ker=D_K；函数域单射稠密」，并加 E8/E9。复评 pending。
+ch01.tex:3: 本章概述从整体类域论通向几何 Langlands 理论的整体、局部和量子形式的路径。关键在于，Galois 数据与自守函数之间的经典关系具有几何提升：将函数替换为模叠上的层，将 Frobenius 特征值替换为 Hecke 特征同构。现代的函子化表述见文献\cite{GR24a,AG15}。
+ch01.tex:9: 设 $K$ 为整体域，$\A_K$ 为其阿代尔环，$\Gal_{\overline K/K}$ 为其绝对 Galois 群。整体类域论给出一个“几乎”同构；在本概述中，这个词有意使用得不甚精确，后续讲授将以严格陈述取代这一概括：
+ch01.tex:14: 其中 $K^{\mathrm{ab}}\subset\overline K$ 是最大阿贝尔扩张。这个同构由局部 Frobenius 元刻画：对每个有限素位 $v$，
+ch01.tex:19: 「几乎」在此是数学限定而非修辞。互反映射 $\theta_K$ 对数域只是单射、像稠密而不满；取 $\pi_0(K^\times\backslash\A_K^\times)$ 后核恰为单位分支，此时才得到同构（Artin 互反律的连通核即此分支）。对 $\mathbb F_q$ 上的函数域——本节随后转入的情形——精确陈述把 $\Gal^{\mathrm{ab}}$ 换成 Weil 群 $W_K^{\mathrm{ab}}$，$\theta_K$ 才是同构。下一段关于 $\mathbb Q_\ell^\times$ 完全不连通、因而无法检测连通核的说明，正是这一点的直接后果。
+ch01.tex:35: 对数域而言，由于 $\Qell^\times$ 完全不连通，互反映射的连通核无法被取值于 $\Qell^\times$ 的特征标检测到。对 $\mathbb F_q$ 上的函数域而言，精确表述使用 Weil 群 $W_{\overline K/K}$。
+ch01.tex:49: 在 Galois 一侧，对于 $\Spec K$ 的一个几何点 $\eta$，有 $\Gal_{\overline K/K}\simeq\pi_1(\Spec K,\eta)$。非分歧表示经由以下满射分解：
+ch01.tex:91: 设 $\cF$ 是 $\Pic_{X/k}$ 上的层，$\sigma$ 是 $X$ 上秩为一的局部系统。若 $\cF$ 配备同构
+ch01.tex:93: 且该同构满足连续两次修改的通常交换性条件，就称 $\cF$ 是以 $\sigma$ 为特征值的 Hecke 特征层。这里
+ch01.tex:101: 「连续两次修改的通常交换性条件」指把 $\sigma$-等变性做成对有序点组一致的相容数据。对 $v\ne w$，先改 $v$ 再改 $w$ 与先改 $w$ 再改 $v$ 在 $\Pic_{X/k}$ 上落到同一点（$L(v)(w)=L(w)(v)$）；条件要求由此得到的两个同构 $\operatorname{add}^*_{v,w}\cF\simeq\sigma_v\otimes\sigma_w\otimes\cF$ 相等。缺了这条一致性，$\cF$ 只在每条 $\operatorname{add}$ 的纤维上「是特征的」，拼不成 $X\times_k\Pic_{X/k}$ 上带对称群相容性的层，\lemref{1.1.4} 也就无从谈起。一般 $G$ 的完整形式见 \S\ref{sec:2.6}：Hecke 函子给出的同构须与 $\Rep(\checkG)$ 中的张量积相容。
+ch01.tex:111: \lemref{1.1.4}说明，Hecke 特征同构是在层的层面上对类域论中乘法性方程和 Frobenius 特征值方程的替代。
+ch01.tex:152: 在关于 $G$ 与 $X$ 的标准假设下，双陪集集合 $G(K)\backslash G(\A_K)/G(\cO_K)$ 自然等同于 $X$ 上主 $G$ 丛的同构类集合，也就是 $G$ torsor 的同构类集合。这些假设将在后面精确说明；这里所考虑的是曲线上的连通约化群。
+ch01.tex:155: 与 $\Pic_{X/k}$ 不同，$G$ 丛的模对象通常不是概形。稳定子群随丛而变化，因此正确的对象是代数叠：它记住各点的自同构群。这些附加结构在单纯的双陪集集合中不可见，却对一般的 $G$ 至关重要。
+ch01.tex:158: 存在 $k$ 上的光滑 Artin 叠 $\Bun_G$，分类 $X$ 上的 $G$ torsor 族。在 $k$-点的同构类层面，
+thread.json.concept.distinctions[0]: 数域：$\theta_K$ 是**满射**，$\ker\theta_K=D_K$（$C_K$ 的单位连通分支），故 $C_K/D_K\cong\Gal^{\mathrm{ab}}$；不是单射。函数域：$\theta_K$ 是**单射、像稠密不满**，换 Weil 群 $W_K^{\mathrm{ab}}$ 后才是同构。源文译注 E2 把这两句写反，以 E9/标准互反律为准。
+thread.json.concept.distinctions[1]: 「几乎双射」在特征标层面是定理 1.1.1 的断言，不是把 $\theta_K$ 本身写成同构；$\Qell^\times$ 完全不连通，故取值于它的特征标检测不到 $D_K$。
+thread.json.evidence[0].quote: 设 $K$ 为整体域，$\A_K$ 为其阿代尔环，$\Gal_{\overline K/K}$ 为其绝对 Galois 群。整体类域论给出一个“几乎”同构；在本概述中，这个词有意使用得不甚精确，后续讲授将以严格陈述取代这一概括：
+\[
+\theta_K:K^\times\backslash\A_K^\times\longrightarrow
+\Gal_{\overline K/K}^{\mathrm{ab}}\simeq\Gal_{K^{\mathrm{ab}}/K},
+\]
+其中 $K^{\mathrm{ab}}\subset\overline K$ 是最大阿贝尔扩张。这个同构由局部 Frobenius 元刻画：对每个有限素位 $v$，
+\[\theta_K(\pi_v)=\Fr_v.\]
+这里 $\pi_v$ 是 $K_v$ 的一个素元所确定的类，模 $\cO_v^\times$ 后有
+thread.json.evidence[1].role: 源文译注把数域/函数域方向写反：它称数域‘单射、稠密不满’，又说取 pi_0 后核是单位分支，二者矛盾。此条只作为源文内部冲突记录，不作为任何任务的判定依据。
+thread.json.evidence[1].quote: \begin{transnote}{含糊点拨}
+「几乎」在此是数学限定而非修辞。互反映射 $\theta_K$ 对数域只是单射、像稠密而不满；取 $\pi_0(K^\times\backslash\A_K^\times)$ 后核恰为单位分支，此时才得到同构（Artin 互反律的连通核即此分支）。对 $\mathbb F_q$ 上的函数域——本节随后转入的情形——精确陈述把 $\Gal^{\mathrm{ab}}$ 换成 Weil 群 $W_K^{\mathrm{ab}}$，$\theta_K$ 才是同构。下一段关于 $\mathbb Q_\ell^\times$ 完全不连通、因而无法检测连通核的说明，正是这一点的直接后果。
+[来源：nLab "class field theory"，https://ncatlab.org/nlab/show/class+field+theory（Last 
+thread.json.evidence[4].quote: 在 Galois 一侧，对于 $\Spec K$ 的一个几何点 $\eta$，有 $\Gal_{\overline K/K}\simeq\pi_1(\Spec K,\eta)$。非分歧表示经由以下满射分解：
+\[\pi_1(\Spec K,\eta)\longrightarrow\pi_1(X,\eta)\]
+thread.json.evidence[8].role: 源文正文确认‘对数域…互反映射的连通核’；这与 E2 的‘单射’矛盾。标准互反律：数域 theta_K 满射、ker=D_K=单位连通分支；函数域 theta_K 单射稠密不满，换 Weil 群后同构。
+thread.json.evidence[8].quote: 对数域而言，由于 $\Qell^\times$ 完全不连通，互反映射的连通核无法被取值于 $\Qell^\times$ 的特征标检测到。对 $\mathbb F_q$ 上的函数域而言，精确表述使用 Weil 群 $W_{\overline K/K}$。
+thread.json.tasks[0].expected_points[2]: 数域上 theta_K 满射、ker=D_K；函数域上单射稠密不满；不能把局部等式当成整体同构。
+thread.json.tasks[1].prompt: 解释为什么整体类域论称「几乎」同构：数域上 theta_K 的核/像是什么？为什么 Qell^× 值特征标检测不到连通核？
+thread.json.tasks[1].expected_points[0]: 数域：theta_K 满射，ker=D_K（C_K 的单位连通分支），C_K/D_K ≅ Gal^ab；不是单射。
+thread.json.tasks[1].expected_points[1]: Qell^× 完全不连通，取值于它的特征标在 D_K 上平凡，故检测不到连通核。
+thread.json.tasks[1].expected_points[2]: 函数域：theta_K 单射、像稠密不满；换 Weil 群 W_K^ab 后才是同构；「几乎」是数学限定。
+thread.json.tasks[3].expected_points[1]: Gal(Kbar/K)=pi_1(Spec K) 经满射到 pi_1(X)；非分歧 rho 经此分解。
+thread.json.tasks[4].prompt: 说明「几乎双射」在数域与函数域两种情形分别精确到什么程度；为什么不能把定理 1.1.1 直接写成同构。
+thread.json.tasks[4].expected_points[0]: 数域：theta_K 满射，ker=D_K；C_K/D_K ≅ Gal^ab，故群映射本身不是同构。
+thread.json.tasks[4].expected_points[1]: 函数域：theta_K 单射、稠密不满；用 Weil 群 W_K^ab 替代 Gal^ab 后才是同构。
+thread.json.tasks[4].expected_points[2]: 特征标层面：Qell^× 完全不连通，检测不到 D_K，故只能是几乎双射；把「几乎」写成同构会丢掉 D_K/Weil 群修正。
+thread.json.tasks[7].prompt: 下面三种说法错在哪里：(a)「定理 1.1.1 说 theta_K 是同构」；(b)「Pic(X) 就是 Z」；(c)「非分歧 rho 可以任意选 Fr_v 的提升，所以 xi(pi_v)=rho(Fr_v) 不 well-defined」。
+thread.json.tasks[7].expected_points[0]: (a) 错：数域 theta_K 满射、ker=D_K；函数域单射稠密；定理是特征标的几乎双射，且要 Weil 群修正。
+thread.json.caveats[1]: 源文译注 E2 把数域/函数域的互反映射方向写反（数域说成单射、又承认连通核）；thread 以 E9 正文与标准互反律为准，E2 只作冲突记录。
+thread.json.caveats[2]: 数域：theta_K 满射、ker=D_K；函数域：theta_K 单射稠密不满，换 Weil 群后同构；不要把两者混用。
+thread.json.caveats[4]: E5/E6 的 pi_1(X) 是几何基本群；源文只给满射 pi_1(Spec K)→pi_1(X)，未展开 pi_1(X) 的完整定义。
+
+=== 7. markdown table integrity ===
+delimiter at line 44: '|---|---|---|---|---|' -> next line 45: '' blank=True
+delimiter at line 58: '|---|---|---|---|' -> next line 59: '' blank=True
+
+=== 8. Pic / F_q occurrences ===
+THREAD.md:1: # 非分歧类域论（特征标形式）：从 $\theta_K$ 到 $\Pic(X)$ 与秩一局部系统
+THREAD.md:4: 整体互反映射 $\theta_K$ 由局部 Frobenius 刻画；非分歧类域论断言非分歧 $\xi$ 与非分歧 $\rho$ 几乎双射，由 $\xi(\pi_v)=\rho(\Fr_v)$ 联系。函数域情形把它化为 $\Pic(X)$ 的特征标与 $X$ 上秩一局部系统的几乎双射。
+THREAD.md:15: - $\Pic(X)$ 是光滑完备曲线 $X/\mathbb F_q$ 的 Picard 群；$f_\sigma(v)=\Tr(\Fr_v,\sigma_{\bar v})$ 是局部系统 $\sigma$ 的迹函数。
+THREAD.md:29: - 自守侧（E4）：$C_K/\cO_K^\times\simeq\Pic(X)$，$\pi_v\mapsto\cO_X(v)$；非分歧 $\xi$ 对应 $\Pic(X)$ 的特征标。
+THREAD.md:33: - 注意 $\Pic(X)\cong\mathbb Z\oplus\Pic^0(X)(\mathbb F_q)$（有 $\mathbb F_q$-点时取次数 1 的截面）；非分歧特征标可带 Jacobian 部分，不能只按次数分类。
+THREAD.md:38: 3. 把 $\Pic(X)$ 当 $\mathbb Z$——错；还有 $\Pic^0(X)(\mathbb F_q)$。
+THREAD.md:49: | E4 | `ch01.tex:37-46` | [5] | mechanism | 函数域情形：K^×\A_K^×/O_K^× ≅ Pic(X)，pi_v↦O_X(v)；非分歧自守特征标 = Pic(X) 的特征标。 |
+THREAD.md:53: | E8 | `ch01.tex:72-79` | [6] | application | 推论 1.1.2（几何形式）：{xi: Pic(X)→Qell^×} 与 {X 上秩一 l-进局部系统 sigma} 几乎双射，由 xi(O_X(v))=f_sigma(v) 刻画。 |
+THREAD.md:63: | T04 | proof_completion | E1,E3,E4,E5,E6 | 在函数域 K=F_q(X) 情形，把定理 1.1.1 的两侧分别化为 Pic(X) 的特征标与 pi_1(X) 的秩一表示，并写出中间的商映射。 |
+THREAD.md:65: | T06 | cross_source_synthesis | E3,E4,E5,E6,E7 | 把定理 1.1.1 在函数域情形写成一条链：非分歧 xi ↔ Pic(X) 的特征标 ↔ pi_1(X) 的秩一表示 ↔ X 上秩一局部系统 ↔ 迹函数，并指出每步用什么。 |
+THREAD.md:67: | T08 | error_detection | E3,E4,E9 | 下面三种说法错在哪里：(a)「定理 1.1.1 说 theta_K 是同构」；(b)「Pic(X) 就是 Z」；(c)「非分歧 rho 可以任意选 Fr_v 的提升，所以 xi(pi_v)=rho(Fr_v) 不 well-defined」。 |
+thread.json.tasks[3]: {"task_id": "T04", "type": "proof_completion", "source_refs": ["E1", "E3", "E4", "E5", "E6"], "prompt": "在函数域 K=F_q(X) 情形，把定理 1.1.1 的两侧分别化为 Pic(X) 的特征标与 pi_1(X) 的秩一表示，并写出中间的商映射。", "expected_points": ["K^×\\A_K^×/O_K^× ≅ Pic(X)，pi_v↦O_X(v)；非分歧 xi 对应 Pic(X) 的特征标。", "Gal(Kbar/K)=pi_1(Spec K) 经满射到 pi_1(X)；非分歧 rho 经此分解。", "于是定理化为 {xi: Pic(X)→Qell^×} ↔ {rho: pi_1(X)→Qell^×}（再等价于秩一局部系统）。"], "difficulty": "medium", "status": "candidate", "verification": "source_checked"}
+thread.json.tasks[5]: {"task_id": "T06", "type": "cross_source_synthesis", "source_refs": ["E3", "E4", "E5", "E6", "E7"], "prompt": "把定理 1.1.1 在函数域情形写成一条链：非分歧 xi ↔ Pic(X) 的特征标 ↔ pi_1(X) 的秩一表示 ↔ X 上秩一局部系统 ↔ 迹函数，并指出每步用什么。", "expected_points": ["xi ↦ xi 在 Pic(X) 上的限制（E3+E4，Weil 定理）。", "rho ↦ rho 经 pi_1(X) 的分解（E5，非分歧条件）。", "rho ↦ 秩一局部系统 sigma（E6，pi_1(X) 的秩一 Qell 表示）。", "sigma ↦ f_sigma(v)=Tr(Fr_v,sigma_bar v)（E7，层–函数对应）；xi(O_X(v))=f_sigma(v)。"], "difficulty": "medium", "status": "candidate", "verification": "source_checked"}
+thread.json.tasks[7]: {"task_id": "T08", "type": "error_detection", "source_refs": ["E3", "E4", "E9"], "prompt": "下面三种说法错在哪里：(a)「定理 1.1.1 说 theta_K 是同构」；(b)「Pic(X) 就是 Z」；(c)「非分歧 rho 可以任意选 Fr_v 的提升，所以 xi(pi_v)=rho(Fr_v) 不 well-defined」。", "expected_points": ["(a) 错：数域 theta_K 满射、ker=D_K；函数域单射稠密；定理是特征标的几乎双射，且要 Weil 群修正。", "(b) 错：Pic(X)≅Z⊕Pic^0(X)(F_q)，还有 Jacobian；非分歧特征标可带 Jacobian 部分。", "(c) 错：Fr_v 只在模 I_v 后良定义，rho 非分歧意味着 rho(I_v)=1，故 rho(Fr_v) 与提升无关。"], "difficulty": "medium", "status": "candidate", "verification": "source_checked"}
+thread.json.tasks[8]: {"task_id": "T09", "type": "cross_source_synthesis", "source_refs": ["E4", "E6", "E7", "E8"], "prompt": "写出定理 1.1.1 的几何形式（推论 1.1.2），并说明它与原定理的差别只是把 rho 换成局部系统 sigma。", "expected_points": ["存在几乎双射 {xi: Pic(X)→Qell^×} ↔ {X 上秩一 l-进局部系统 sigma}。", "由 xi(O_X(v))=f_sigma(v)=Tr(Fr_v,sigma_bar v) 刻画。", "这不是新定理，只是把 Galois 表示 rho 翻译成局部系统 sigma 后的重述（E8）。"], "difficulty": "medium", "status": "candidate", "verification": "source_checked"}
+caveat[3]: Pic(X)≅Z⊕Pic^0(X)(F_q)（有 F_q-点时取次数 1 截面）；非分歧特征标不能只按次数分类。
+
+=== 9. blank-line table row counts / raw line dump around tables ===
+MD  40: '5. 把几何形式当新定理——错；只是把 $\\rho$ 换成局部系统后的重述。'
+MD  41: ''
+MD  42: '## 6. 证据表'
+MD  43: '| 证据 | 源 | 页 | 关系 | 作用 |'
+MD  44: '|---|---|---|---|---|'
+MD  45: ''
+MD  46: '| E1 | `ch01.tex:9-16` | [5] | definition | 整体互反映射 theta_K 与局部 Frobenius 的定义；pi_v 模 O_v^×、Fr_v 模 I_v 后良定义。 |'
+MD  47: '| E2 | `ch01.tex:18-21` | [5] | conflict | 源文译注把数域/函数域方向写反：它称数域‘单射、稠密不满’，又说取 pi_0 后核是单位分支，二者矛盾。此条只作为源文内部冲突记录，不作为任何任务的判定依据。 |'
+MD  48: '| E3 | `ch01.tex:23-33` | [5] | mechanism | 非分歧类域论的特征标形式（定理 1.1.1）：非分歧 xi 与非分歧 rho 几乎双射，由 xi(pi_v)=rho(Fr_v) 刻画；xi 在 O_v^× 平凡、rho 在 I_v 平凡，ell≠char(K)。 |'
+MD  49: '| E4 | `ch01.tex:37-46` | [5] | mechanism | 函数域情形：K^×\\A_K^×/O_K^× ≅ Pic(X)，pi_v↦O_X(v)；非分歧自守特征标 = Pic(X) 的特征标。 |'
+MD  50: '| E5 | `ch01.tex:49-50` | [5] | mechanism | 非分歧 rho 经 pi_1(Spec K)→pi_1(X) 分解；这是非分歧条件在 Galois 一侧的几何化。 |'
+MD  51: '| E6 | `ch01.tex:52-64` | [6] | mechanism | 非分歧 rho 等价于 pi_1(X) 的秩一 Qell 表示，等价于 X 上秩一 l-进局部系统 sigma。 |'
+MD  52: '| E7 | `ch01.tex:66-70` | [6] | definition | 层–函数对应：f_F(y)=Tr(Fr_y,F_{bar y})；rho(Fr_v)=f_sigma(v)，把 xi(pi_v)=rho(Fr_v) 变为 xi(O_X(v))=f_sigma(v)。 |'
+MD  53: '| E8 | `ch01.tex:72-79` | [6] | application | 推论 1.1.2（几何形式）：{xi: Pic(X)→Qell^×} 与 {X 上秩一 l-进局部系统 sigma} 几乎双射，由 xi(O_X(v))=f_sigma(v) 刻画。 |'
+MD  54: '| E9 | `ch01.tex:34-35` | [5] | boundary | 源文正文确认‘对数域…互反映射的连通核’；这与 E2 的‘单射’矛盾。标准互反律：数域 theta_K 满射、ker=D_K=单位连通分支；函数域 theta_K 单射稠密不满，换 Weil 群后同构。 |'
+MD  55: ''
+MD  56: '## 7. 任务'
+MD  57: '| 任务 | 类型 | 证据 | 要求 |'
+MD  58: '|---|---|---|---|'
+MD  59: ''
+MD  60: '| T01 | state_theorem | E1 | 写出整体互反映射 theta_K 的定义域/值域、局部 Frobenius 元 Fr_v 的定义，并说明 theta_K(pi_v)=Fr_v 中两边分别模什么才良定义。 |'
+MD  61: '| T02 | explain_mechanism | E1,E9 | 解释为什么整体类域论称「几乎」同构：数域上 theta_K 的核/像是什么？为什么 Qell^× 值特征标检测不到连通核？ |'
+MD  62: '| T03 | state_theorem | E3 | 陈述定理 1.1.1，并分别写出 xi 与 rho「非分歧」的平凡性条件。 |'
+
+=== 10. quality/metadata ===
+{
+ "status": "candidate",
+ "source_checked": 9,
+ "pdf_checked": false,
+ "pdf_checked_note": "B0/B2 前未做 PDF 人工逐页；page_pdf 由 ch01.tex \\srcpage 索引推得。",
+ "human_reviewed": false,
+ "ai_reader": "B0 12/30 (self-containment fail); B2 21/30 FAIL (HF-1 number-field direction) — fixed; recheck pending",
+ "formula_check": "KaTeX 61 formulas 0 errors",
+ "b2_score": 21,
+ "b2_hf": 1,
+ "b2_final": "FAIL 21/30, 1 HF (classfield-b2); corrected, recheck pending"
+}
+qa.json: {   "ok": true,   "hard_failures": [],   "warnings": [     "pdf_checked is false",     "human_reviewed is false"   ],   "info": {     "thread": "C:\\Users\\admin\\Downloads\\_audit\\mathtranslate\\concept_threads\\C-GEO-CLASS-FIELD\\thread.json",     "evidence_count": 9,     "task_count": 9   },   "next": [     "manually resolve every warning",     "run KaTeX render on all quotes",     "run AI reader B0/B2 eval before any expansion"   ] }
