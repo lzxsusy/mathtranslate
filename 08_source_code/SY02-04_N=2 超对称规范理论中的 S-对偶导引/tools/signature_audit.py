@@ -79,6 +79,13 @@ FINGERPRINTS = [
     ("metric-tuple", PLUS,
      r"\(\s*[-−]\s*,\s*\+\s*,\s*\+\s*,\s*\+\s*\)",
      r"signature (-,+,+,+)"),
+    # 数字写法（Bilal 等老论文常用）
+    ("metric-tuple", MINUS,
+     r"\(\s*1\s*,\s*-\s*1\s*,\s*-\s*1\s*,\s*-\s*1\s*\)",
+     "(1,-1,-1,-1)"),
+    ("metric-tuple", PLUS,
+     r"\(\s*-\s*1\s*,\s*1\s*,\s*1\s*,\s*1\s*\)",
+     "(-1,1,1,1)"),
     ("metric-word", MINUS, r"mostly\s*minus", "mostly minus"),
     ("metric-word", PLUS, r"mostly\s*plus", "mostly plus"),
 
@@ -315,9 +322,9 @@ def flip_text(text: str, frm: str) -> tuple[str, list[dict]]:
 
     # 3) (+,-,-,-) / (-,+,+,+)
     if frm == MINUS:
-        new, n = re.subn(r"\(\s*\+\s*,\s*-\s*,\s*-\s*,\s*-\s*\)", "(-,+,+,+)", text)
+        new, n = re.subn(r"\(\s*(?:\+|1)\s*,\s*-\s*,\s*-\s*,\s*-\s*\)", "(-1,1,1,1)", text)
     else:
-        new, n = re.subn(r"\(\s*-\s*,\s*\+\s*,\s*\+\s*,\s*\+\s*\)", "(+,-,-,-)", text)
+        new, n = re.subn(r"\(\s*-\s*,\s*(?:\+|1)\s*,\s*(?:\+|1)\s*,\s*(?:\+|1)\s*\)", "(1,-1,-1,-1)", text)
     if n:
         changes.append({"rule": "metric-tuple", "count": n})
     text = new
