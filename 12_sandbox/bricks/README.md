@@ -61,6 +61,11 @@ PY="C:/Users/admin/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/pyt
 "$PY" tools/link_deps.py --bricks data/dag01.bricks.jsonl data/dag02.bricks.jsonl
 "$PY" tools/dedupe.py --bricks data/dag01.bricks.jsonl data/dag02.bricks.jsonl
 
+# 2d) 页锚机检（抽样）：确认/改锚/记疑点
+"$PY" tools/review.py --bricks data/dag01.bricks.jsonl \
+  --pdf "08_source_code/DAG01_导出代数几何第一卷/成品/vol1.pdf" \
+  --n 40 --doubts 疑点.tsv
+
 # 3) 校验
 "$PY" tools/validate.py --raw data/dag01.bricks.jsonl data/dag02.bricks.jsonl
 ```
