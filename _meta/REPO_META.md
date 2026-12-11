@@ -24,9 +24,15 @@
 
 ```
 <<<<<<< HEAD
-数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->254<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,107<!--/stats--> 资料卡 / Lean 4 对齐
+<<<<<<< HEAD
+数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->260<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,108<!--/stats--> 资料卡 / Lean 4 对齐
 =======
-数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->254<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,107<!--/stats--> 资料卡 / Lean 4 对齐
+数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->260<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,108<!--/stats--> 资料卡 / Lean 4 对齐
+=======
+数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->260<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,108<!--/stats--> 资料卡 / Lean 4 对齐
+=======
+数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->260<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,108<!--/stats--> 资料卡 / Lean 4 对齐
+>>>>>>> 237fb7d21 (SY02-76 GLC II 精读加注本 v1.1：521 页成品 + 导读 + 176 条译注 + glc2 17 卡)
 >>>>>>> atomgit/main
 ```
 
