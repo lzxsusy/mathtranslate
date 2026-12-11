@@ -25,16 +25,16 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 | `08_source_code/` | **<!--stats:projects.total-->260<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->245<!--/stats--> 部带 `源码/*.tex`；12 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/05-19/05-20/05-21/05-22`） |
-| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->94<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,108<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
+| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->95<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,124<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
 =======
 | `08_source_code/` | **<!--stats:projects.total-->260<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->245<!--/stats--> 部带 `源码/*.tex`；12 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/05-19/05-20/05-21/05-22`） |
-| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->94<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,108<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
+| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->95<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,124<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
 =======
 | `08_source_code/` | **<!--stats:projects.total-->260<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->245<!--/stats--> 部带 `源码/*.tex`；12 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/05-19/05-20/05-21/05-22`） |
-| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->94<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,108<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
+| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->95<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,124<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
 =======
 | `08_source_code/` | **<!--stats:projects.total-->260<!--/stats--> 部**译注工程的 LaTeX 源码与工程文档 | <!--stats:projects.with_tex-->245<!--/stats--> 部带 `源码/*.tex`；12 部无源码（`GRASSMANN`、`SY01-18/01-19/02-11/03-02/03-16/03-17/03-18/05-19/05-20/05-21/05-22`） |
-| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->94<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,108<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
+| `datasets/` | 可训练数据集：**<!--stats:datasets.sets-->95<!--/stats--> 个集 / <!--stats:datasets.cards_total-->3,124<!--/stats--> 张资料卡**（按规模排序的完整清单见 `_meta/stats.json` 的 `datasets.by_dataset`）——`leanstmt/`（47 条中文↔Lean 4 对齐卡）、`math/`（数学推理）、`parallel/`（原文↔译文↔译法）、`deepread/`、`highlights/`、`traces/`、`kg/`、`bench/`，以及按概念组织的词条库与单章资料卡 | 规则见 `datasets/README.md`；权利分 `self / arxiv / book / rewritten` **四层**，`book` 派生只进 `datasets/_internal/`，永不发布 |
 >>>>>>> 237fb7d21 (SY02-76 GLC II 精读加注本 v1.1：521 页成品 + 导读 + 176 条译注 + glc2 17 卡)
 >>>>>>> atomgit/main
 | `MEMORANDUM_01_论证精读与语料生产.md` | **强制前置读本**：精读与语料生产的科学规程（七条铁律、七级证据、三席三轮协议、unit 八字段、八道闸门、十条红线） | 任何人/智能体开工前必须通读；与任务书冲突时以它为准；网页版 `site/memo.html` |
@@ -57,13 +57,13 @@
 
 <<<<<<< HEAD
 <<<<<<< HEAD
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->28,484<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->854.4 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->28,873<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->855.5 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 =======
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->28,484<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->854.4 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->28,873<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->855.5 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 =======
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->28,484<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->854.4 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->28,873<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->855.5 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 =======
-Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->28,484<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->854.4 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
+Git 仓库内保留全部源码、元数据、语料、轨迹与工程文档（<!--stats:repo.tracked_files-->28,873<!--/stats--> 个跟踪文件 / <!--stats:repo.tracked_bytes|mb-->855.5 MB<!--/stats-->）；需要整包离线数据时，先 clone 仓库再按清单下载附件即可。
 >>>>>>> 237fb7d21 (SY02-76 GLC II 精读加注本 v1.1：521 页成品 + 导读 + 176 条译注 + glc2 17 卡)
 >>>>>>> atomgit/main
 
