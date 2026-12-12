@@ -14,6 +14,7 @@
 | `data/dag01.bricks.jsonl` | 1,763 | raw | 《导出代数几何 第一卷》LaTeX 源（`\pnum` + 定理环境） |
 | `data/dag02.bricks.jsonl` | 1,560 | raw | 《导出代数几何 第二卷》LaTeX 源 |
 | `data/sy02-33.bricks.jsonl` | 54 | raw | 《几何 Langlands 理论导论（陈麟）》`chapters/*.tex` |
+| `data/glc.cards.jsonl` | 141 | reviewed | `datasets/glc/cards` 概念卡（自带三锚，`related` → `concept:` 依赖） |
 
 字段（schema.json v0）：
 
@@ -59,6 +60,11 @@ PY="C:/Users/admin/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/pyt
 # 2c) 连依赖边 + 去重
 "$PY" tools/link_deps.py --bricks data/dag01.bricks.jsonl data/dag02.bricks.jsonl
 "$PY" tools/dedupe.py --bricks data/dag01.bricks.jsonl data/dag02.bricks.jsonl
+
+# 2d) 页锚机检（抽样）：确认/改锚/记疑点
+"$PY" tools/review.py --bricks data/dag01.bricks.jsonl \
+  --pdf "08_source_code/DAG01_导出代数几何第一卷/成品/vol1.pdf" \
+  --n 40 --doubts 疑点.tsv
 
 # 3) 校验
 "$PY" tools/validate.py --raw data/dag01.bricks.jsonl data/dag02.bricks.jsonl
