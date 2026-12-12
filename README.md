@@ -15,7 +15,7 @@
 | 译文 | 底本译成中文译注本，公式逐符号核对原文页面 | <!--stats:projects.total-->266<!--/stats--> 部译注工程（<!--stats:projects.with_tex-->251<!--/stats--> 部带 LaTeX 源码） | 主体完成，仍在补 |
 | 资料卡 | 一部译本拆成可单独拿起的卡（概念/定理/例子），带页码与前提 | <!--stats:datasets.cards_total-->3,270<!--/stats--> 张卡 / <!--stats:datasets.sets-->99<!--/stats--> 个数据集 | 已成形，正在扩 |
 | 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 <!--stats:norm.terms-->2,778<!--/stats--> 条、冲突 <!--stats:norm.conflicts-->160<!--/stats--> 组、宏 <!--stats:norm.macros-->1,326<!--/stats--> 个 | v1.0 首次成文 |
-| 对齐卡 | 一条中文陈述 ↔ 一条 Lean 4 命题，由编译器判定 | `datasets/leanstmt/` 47 条（21 certified + 26 gap） | 试点，2026-Q1 目标 100 条 certified |
+| 对齐卡 | 一条中文陈述 ↔ 一条 Lean 4 命题，由编译器判定 | `datasets/leanstmt/` <!--stats:datasets.leanstmt.cards-->47<!--/stats--> 条（<!--stats:datasets.leanstmt.certified-->21<!--/stats--> certified + <!--stats:datasets.leanstmt.gap-->26<!--/stats--> gap） | 试点；100 条 certified 的目标原定 2026-Q1，顺延到 2027-Q2 |
 
 为什么把后两层当重心：**术语不统一，形式化就无法映射；陈述不成卡，中文数学就只能被阅读，
 不能被检索、被验证、被讲给机器听。** 所以：
@@ -31,17 +31,19 @@
 
 一句话：**能被人复核的留下，只能被自己相信的别留，能重跑的不要存结果、存命令。**
 
-## 最近更新（2026-12-05 ~ 12-06）
+## 最近更新（2026-12-09 ~ 12-12）
 
-- **12-05 晚批三卷交付**：`SY02-110`《代数圈与 Hitchin 系统》（arXiv:2407.05177v3，48 页底本 → 49 页中译）、`SY02-111`《复现与反常层》（2512.22718v1，44 页 → 46 页）、`SY02-112`《正特征下驯顺分歧的几何朗兰兹对应》（1810.12491v3，37 页 → 42 页）。三卷成品与资料卡五件套均已随工程入库。
+- **GLC 四卷收官**：`SY02-76` GLC II 精读加注本 v1.1（521 页，176 条译注；删重复参考文献后成品 519 页）、`SY02-77` GLC III（373 页，85 条译注）、`SY02-78` GLC IV 首轮审校本 v1.1；配套 `glc2` 17 卡、`glc3` 扩到 104 张、`glc4` 12 张。
 
-- **译名裁决：resurgence → 复现**。`SY02-111` 原题曾写作「重生」，经查《首都师范大学学报（自然科学版）》2024 年申文等《Resurgence 理论及其应用》的术语建议，改用「复现」「复现理论」；依据与讨论记入该工程 `资料卡/04-术语文献勘误.md`。
+- **12-12 两篇入库**：`SY02-144` Raskin《W-代数与 Whittaker 范畴》（86 页；8 名校对员逐段对读、采纳 64 条勘误；`sy0144` 20 卡）；`SY02-145` Drinfeld–Gaitsgory《D-mod(Bun_G) 的紧生成》完成 78 页底本与工具模板预置，转入正式翻译。
 
-- **12-06 上午两卷交付**：`SY02-113`《Wilson–'t Hooft 算符代数》（Kapustin–Saulina，0710.2097v1，56 页 → 39 页）与 `SY02-114`《Nahm 极点边界条件》（Mazzeo–Witten，1311.3167v2，61 页 → 52 页）；两卷三遍 xelatex 0 error / 0 Overfull / 0 Missing character，`translate_kit.py gate` 与 `check` 均通过。
+- **12-12 并行批**：`SY22-01`《4d N=2 SCFT 与奇点理论 III：刚性奇点》、`SY22-02`《Darboux 坐标、Yang–Yang 泛函与规范场论》入库，**P2022 全景批接棒**；`SY03-63`《六维 SCFT 分类与广义 ADE 轨形》38 页入库。
 
-- **12-06 三卷完成并入库**：`SY02-115`《四维拓扑规范理论中的曲面算子与 Langlands 对偶》（1002.0385v1，61 页 → 55 页）、`SY02-116`《规范理论与野分歧》（0710.0631v1，63 页 → 58 页）、`SY02-117`《膜、瞬子与 Taub–NUT 空间》（0902.0948v2，64 页 → 66 页）三卷已完成，`translate_kit.py gate` 与 `check` 均通过；源码、资料卡与投稿信息已随工程入库。同日启用 12 篇威腾文献滚动队列（排到 12-11，每日 2 篇，见 `_meta/威腾文献翻译队列_2026-12.tsv`）。
+- **12-09 ~ 12-10 一批**：`SY02-132`（Lafforgue 非线性 Poisson 公式）、`SY02-133/134`（Zhu 参数叠凝聚层；Gaiotto–Witten Janus 与 Nekrasov–Witten Ω 形变）、`SY02-135`（Lafforgue ICM 2002，拉夫格队列首篇）、`SY02-136/137`（Witten 四维场论 / N=2 超共形场论）、`SY03-24/25`（GMW 形式化导论 51 页 / 红外代数 407 页）、`SY01-38/39` 与 `SY05-31/32`（Moore 谱网络与穿墙）、`SY03-62`（Felix Klein 讲座）。
 
-- **规模**（12-06 历史快照，现以 `_meta/stats.json` 为准）：译注工程 222 部（210 部带 LaTeX 源码）；资料卡 2,756 张 / 83 个数据集；中文段落语料 51,496 段；术语基 2,400 条。
+- **队列交接**：**Witten 滚动队列 16 篇已全部入库清零**；2026-12-10 起滚动翻译队列换为 **Lafforgue 线**（`_meta/拉夫格文献排期_2026-12.md`、`_meta/拉夫格文献翻译队列_2026-12.tsv`）。
+
+- **工程侧**：`DAG01/02` 署名重编；`13_lecture_notes` 增 VLN-002/003 与 KIT-007~010；`12_sandbox` 形式化线推进到 B2b（Spa 赋值层与连续性字段）；统计、站点、`MANIFEST` 已按合并后树重算——当前 **<!--stats:projects.total-->266<!--/stats--> 部 / <!--stats:datasets.cards_total-->3,270<!--/stats--> 张卡**。
 
 ## 不用克隆，先看内容
 
@@ -162,6 +164,8 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 
 ### 收什么（按优先级）
 
+**当前投放重心（2026-12）：几何朗兰兹与规范理论。** `SY02` 已有 <!--stats:projects.by_theme.SY02.projects-->135<!--/stats--> 部，占全库一半强，12 月新增也集中在这条线与「物理数学」（GLC I–IV、Raskin、Drinfeld–Gaitsgory、GMN/谱网络、P2022 全景批）。镜像对称（`SY01`）是这条路的起点，库存够用，转为存量维护；威腾单篇队列已清零。
+
 1. **主线奠基性论文与系统讲义**：Fukaya 范畴与同调镜像对称、Gromov–Witten 不变量与量子上同调、SYZ 猜想、
    Batyrev–Borisov 环面构造、Kontsevich / Givental 的镜像对称公式、Floer 同调与 Hofer 几何。
 2. **数学物理交叉的综述与讲义**：N=(2,2) 超共形场论、拓扑弦、CY 三维流形紧致化、
@@ -172,7 +176,7 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
    - **法国学派**：Bourbaki 报告（946 / 981 / 884 / 801）、Astérisque、Claire Voisin 的 K3 与镜像；
    - **俄罗斯学派**：Batyrev–Borisov 组合镜像对称、Orlov 的导出范畴与镜像。
 4. **威腾（Witten）系列**：拓扑弦与量子上同调、Gauge Theory and Geometric Langlands、Kapustin–Witten 对偶、
-   Jones 多项式与 Chern–Simons。本库已建 12 篇威腾文献滚动翻译队列（`_meta/威腾文献翻译队列_2026-12.tsv`），另有独立的威腾研讨班工程 `papers/`。
+   Jones 多项式与 Chern–Simons。威腾 16 篇滚动队列已于 2026-12 完成清零（`_meta/威腾文献翻译队列_2026-12.tsv` 留档）；2026-12-10 起滚动队列换成 Lafforgue 线（`_meta/拉夫格文献翻译队列_2026-12.tsv`，自 `SY02-135` 起），另有独立的威腾研讨班工程 `papers/`。
 5. **有工程价值的博士论文与专题论文集**：能补上主线某个技术缺口的（例如正特征几何朗兰兹、驯顺分歧、
    Hitchin 系统的自对偶解）。
 
@@ -188,17 +192,19 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 
 | 主线 | 编号 | 部数 | 带源码 | 内容举例 |
 |---|---|---|---|---|
-| 辛几何 · 拓扑 · 纽结 · 指标定理 | `SY05` | 30 | 26 | Hofer 几何、Floer 同调、K-理论、指数定理、Jost 黎曼几何 |
-| 量子场论与规范理论 | `SY03` | 22 | 18 | 超对称、AGT、共形场论、瞬子、Seiberg–Witten |
-| 镜像对称与同调镜像对称 | `SY01` | 31 | 29 | SYZ、深谷范畴、Kontsevich 对偶、Batyrev 构造、植田一石讲义 |
-| 弦论与紧致化 | `SY04` | 4 | 4 | 拓扑弦、CY 紧致化、D-膜 |
-| 几何朗兰兹与电磁对偶 | `SY02` | 111 | 110 | Hecke 本征层、Hitchin 系统、Kapustin–Witten、Frenkel 圈群讲义 |
-| 其他几何（热带 / 范畴 / 量子力学与几何） | `SY07` | 11 | 11 | 热带几何、导出范畴、几何量子化、圏論 |
-| 双有理几何 | `SY08` | 6 | 6 | Kollár–森重文《双有理几何》、导出范畴指南 |
-| 拓扑学与专题 | `SY99` | 4 | 4 | Novikov 拓扑学、TQFT 博士论文、讨论班讲义 |
+| 几何朗兰兹与电磁对偶 | `SY02` | <!--stats:projects.by_theme.SY02.projects-->135<!--/stats--> | <!--stats:projects.by_theme.SY02.with_tex-->134<!--/stats--> | Hecke 本征层、Hitchin 系统、Kapustin–Witten、Frenkel 圈群讲义 |
+| 镜像对称与同调镜像对称 | `SY01` | <!--stats:projects.by_theme.SY01.projects-->38<!--/stats--> | <!--stats:projects.by_theme.SY01.with_tex-->36<!--/stats--> | SYZ、深谷范畴、Kontsevich 对偶、Batyrev 构造、植田一石讲义 |
+| 辛几何 · 拓扑 · 纽结 · 指标定理 | `SY05` | <!--stats:projects.by_theme.SY05.projects-->33<!--/stats--> | <!--stats:projects.by_theme.SY05.with_tex-->29<!--/stats--> | Hofer 几何、Floer 同调、K-理论、指数定理、Jost 黎曼几何 |
+| 量子场论与规范理论 | `SY03` | <!--stats:projects.by_theme.SY03.projects-->27<!--/stats--> | <!--stats:projects.by_theme.SY03.with_tex-->23<!--/stats--> | 超对称、AGT、共形场论、瞬子、Seiberg–Witten |
+| 其他几何（热带 / 范畴 / 量子力学与几何） | `SY07` | <!--stats:projects.by_theme.SY07.projects-->11<!--/stats--> | <!--stats:projects.by_theme.SY07.with_tex-->11<!--/stats--> | 热带几何、导出范畴、几何量子化、圏論 |
+| 弦论与紧致化 | `SY04` | <!--stats:projects.by_theme.SY04.projects-->7<!--/stats--> | <!--stats:projects.by_theme.SY04.with_tex-->4<!--/stats--> | 拓扑弦、CY 紧致化、D-膜 |
+| 双有理几何 | `SY08` | <!--stats:projects.by_theme.SY08.projects-->6<!--/stats--> | <!--stats:projects.by_theme.SY08.with_tex-->6<!--/stats--> | Kollár–森重文《双有理几何》、导出范畴指南 |
+| 拓扑学与专题 | `SY99` | <!--stats:projects.by_theme.SY99.projects-->4<!--/stats--> | <!--stats:projects.by_theme.SY99.with_tex-->4<!--/stats--> | Novikov 拓扑学、TQFT 博士论文、讨论班讲义 |
+| 全景物理数学 2022（P2022 批） | `SY22` | <!--stats:projects.by_theme.SY22.projects-->2<!--/stats--> | <!--stats:projects.by_theme.SY22.with_tex-->2<!--/stats--> | 4d N=2 SCFT、Darboux 坐标与 Yang–Yang 泛函 |
 | 精读稿（无编号） | `GRASSMANN` | 1 | 0 | 格拉斯曼模空间与向量丛精读 |
 | 导出代数几何（两卷） | `DAG` | 2 | 2 | Gaitsgory–Rozenblyum《导出代数几何》I–II |
-| **合计** | | **222** | **210** | |
+
+合计以页首统计块（`_meta/stats.json`）为准，本表不再手写合计——`GRASSMANN` 与 `DAG` 两行不进 `by_theme`，所以分项之和小于全库总数是正常的。
 
 「带源码」= 该工程目录下有被 git 跟踪的 `.tex`（与「有 `源码/` 目录」不是一回事：`SY02-11` 的 `源码/` 目录是空的）。口径定义见 [`_meta/口径.md`](_meta/口径.md)。
 
@@ -295,8 +301,8 @@ Bourbaki 报告、Astérisque 专辑、arXiv 预印本、论文集（proceedings
 - 放的是**翻译工程本身**：`工程文件/` + `源码/`（LaTeX + figures）。
 - 装 TeX Live / MiKTeX 后进 `源码/` 跑 `xelatex main.tex` 即可重建中文译注本；
   少数工程的根文件叫 `main.tex` 之外的名称，见该工程 `工程文件/编译说明.md`。
-- **13 部没有 LaTeX 源码**（`GRASSMANN`、`SY01-18 / 01-19 / 02-11 / 03-02 / 03-16 / 03-17 / 03-18 / 03-21 / 05-19 / 05-20 / 05-21 / 05-22`），
-  这些目录只有 `投稿信息.md`（其中 `SY02-11` 的 `源码/` 是空目录）；其余 **<!--stats:projects.with_tex-->251<!--/stats--> 部**有可编译源码（`make_stats.py` 口径）。
+- **<!--stats:projects.without_tex|len-->15<!--/stats--> 部没有 LaTeX 源码**（清单见 `_meta/stats.json` 的 `projects.without_tex`，由 `make_stats.py` 生成，此处不逐部手抄），
+  这些目录只有 `投稿信息.md` 或缺 `源码/`（其中 `SY02-11` 的 `源码/` 是空目录）；其余 **<!--stats:projects.with_tex-->251<!--/stats--> 部**有可编译源码。
 - **`工程文件/` 覆盖 <!--stats:projects.with_gongcheng-->257<!--/stats--> 部**（<!--stats:projects.total-->266<!--/stats--> 部工程中 9 部暂无；2026-11-14 从投稿包回填了 38 部缺失的 `工程文件/`，共 223 文件 / 2.8 MB；2026-11-22 起每部另有一份生成的 `00_开工必读.md`）；
   其余 9 部（`GRASSMANN`、`SY01-18 / 01-19 / 02-11 / 03-16 / 03-18 / 05-20 / 05-21 / 05-22`）的原始投稿包本身就没有工程文档，只有 `源码/` 或仅成品。
 - **自 2026-11-14 起，`03_translations_meta/<编号>/` 不再重复保存 `源码/` 与 `工程文件/`**：
@@ -399,18 +405,18 @@ python tools/gen_docs.py        # taxonomy.md + MAP.md
 
 ### 资料卡试点：几何 Langlands（`datasets/glc/`）
 
-把陈麟《Introduction to Geometric Langlands Theory》（清华 2023 秋讲义，2025-08-08 修订，85 页、16 章 119 节）拆成 **154 张概念卡**，九条轨道：O 总览 → A 整体类域论 → B Hecke 特征层与几何 Satake → C Whittaker 与 Laumon → D Fourier 与洁净性 → E 因子化与 Ran 空间 → F 消失与范畴猜想 → G 谱侧与 Hitchin → H 局部等价与证明架构。
+把陈麟《Introduction to Geometric Langlands Theory》（清华 2023 秋讲义，2025-08-08 修订，85 页、16 章 119 节）拆成 **<!--stats:datasets.by_dataset.glc-->155<!--/stats--> 张概念卡**，九条轨道：O 总览 → A 整体类域论 → B Hecke 特征层与几何 Satake → C Whittaker 与 Laumon → D Fourier 与洁净性 → E 因子化与 Ran 空间 → F 消失与范畴猜想 → G 谱侧与 Hitchin → H 局部等价与证明架构。
 
 这一批的独特点是**逐卡外部核验**：8 名 drafter 起草，16 名 verifier 一章一人独立复核，逐句对齐讲义原句后再去 nLab / Stacks Project / 讲义参考文献逐字找依据，记下「哪句支持哪条断言」。结果 **external-confirmed 66 张、source-only 88 张、rejected 0**；核验抓出 9 处实质错误（水平 vs 临界水平、Whittaker 指数符号、$\operatorname{QLisse}$ 的定义、范畴迹的单位/余单位、$t$-正合性、平均函子基础情形、消失定理秩条件、$P=G$ 归属、整体函子提升方向），已全部改正并复验。
 
 - [`README.md`](datasets/glc/README.md)：核验状态表、九条轨道、生产流程、9 条修订记录、纠错办法
-- [`taxonomy.md`](datasets/glc/taxonomy.md)：154 张卡总表，逐卡标核验状态（E / S）与出处
+- [`taxonomy.md`](datasets/glc/taxonomy.md)：<!--stats:datasets.by_dataset.glc-->155<!--/stats--> 张卡总表，逐卡标核验状态（E / S）与出处
 - [`verification.jsonl`](datasets/glc/verification.jsonl)：一行一卡的核验台账（对齐结论、核验页面、URL、`last_revised`、支持断言、判定）
 - [`SCHEMA.md`](datasets/glc/SCHEMA.md) / [`workflow/PRODUCTION.md`](datasets/glc/workflow/PRODUCTION.md)：卡片规范（csw v1 + `verification` 扩展）与四道闸
 
 ```bash
 cd datasets/glc
-python tools/lint_glc.py       # 154 卡 0 error / 0 warning
+python tools/lint_glc.py       # 155 卡 0 error / 0 warning
 python tools/build_index.py    # index.jsonl
 python tools/render_md.py      # md/
 python tools/gen_docs.py       # taxonomy.md + MAP.md
@@ -426,10 +432,10 @@ Lean 定义；一个宏名若在两个导言区里展开不同，把陈述搬进
 
 | 产物 | 规模（2026-11-25） | 用途 |
 |---|---|---|
-| `TERMS.tsv` | **<!--stats:norm.terms-->2,778<!--/stats--> 条**术语（A 460 / B 236 / I 238 / D 1,753） | 写作时查译名；`术语ID` 是对齐卡与资料卡的外键 |
+| `TERMS.tsv` | **<!--stats:norm.terms-->2,778<!--/stats--> 条**术语（A/B/I/D 分级分布见 `stats.json` 的 `norm.by_level`） | 写作时查译名；`术语ID` 是对齐卡与资料卡的外键 |
 | `SYMBOLS.tsv` | **76 条**记号（仅 1 部工程，覆盖是已知缺陷） | 排版与形式化时查读法、含义、出处 |
-| `CONFLICTS.tsv` | **<!--stats:norm.conflicts-->160<!--/stats--> 组**冲突（一外多中 17、一中多外 40、等级不一致 69、空格/连字符 12、命名不合规 2） | 裁定清单；高严重度组待仓主裁决 |
-| `MACROS.tsv` | **<!--stats:norm.macros-->1,326<!--/stats--> 个**跨工程同名不同义的宏（396 个出现在 ≥5 工程） | 形式化前先看这张表，`\R` 一个名字有 6 种定义 |
+| `CONFLICTS.tsv` | **<!--stats:norm.conflicts-->160<!--/stats--> 组**冲突（类型分布见 `stats.json` 的 `norm.conflict_types`） | 裁定清单；高严重度组待仓主裁决 |
+| `MACROS.tsv` | **<!--stats:norm.macros-->1,326<!--/stats--> 个**跨工程同名不同义的宏 | 形式化前先看这张表，`\R` 一个名字有 6 种定义 |
 
 三份规范：[`README.md`](01_corpus_zh/数语规范/README.md)（分级 A/B/I/D、命名、记号、四表口径）、
 [`STYLE_NL.md`](01_corpus_zh/数语规范/STYLE_NL.md)（中文数学语体：句子层、术语层、公式、译注、交付、质量闸门）、
@@ -447,8 +453,8 @@ python tools/build_norm.py --check   # 与已提交版本不一致则失败（CI
 页数是库存，**对齐卡才是产能**。对齐卡 = 一条中文陈述 + 一条英文陈述 + 一条 Lean 4 命题 + 编译证据 +
 盲翻回译，五者互相约束。现有试点 [`datasets/leanstmt/`](datasets/leanstmt/README.md)：
 
-- **39 张卡**：21 张 certified（编译通过、`sorry` 为 0）+ 18 张 gap（陈述已写出，依赖或证明未完成）；
-- 覆盖 GNO 1977、Witten 2015、Witten 2008 三条底本批次；6 个 `.lean` 文件，22 处 `sorry`（18 条声明）全部记账；2026-11-21 在本地 `leanprover/lean4:v4.36.0` + mathlib `d33c49ca` 上独立复跑，6 个文件 0 error，三个 `Statements.lean` 均 0 sorry；
+- **<!--stats:datasets.leanstmt.cards-->47<!--/stats--> 张卡**：<!--stats:datasets.leanstmt.certified-->21<!--/stats--> 张 certified（编译通过、`sorry` 为 0）+ <!--stats:datasets.leanstmt.gap-->26<!--/stats--> 张 gap（陈述已写出，依赖或证明未完成）；
+- 覆盖 GNO 1977、Witten 2015、Witten 2008 三条底本批次；<!--stats:datasets.leanstmt.lean_files-->12<!--/stats--> 个 `.lean` 文件，<!--stats:datasets.leanstmt.sorry-->36<!--/stats--> 处 `sorry`（<!--stats:datasets.leanstmt.sorry_decls-->26<!--/stats--> 条声明）全部记账；2026-11-21 在本地 `leanprover/lean4:v4.36.0` + mathlib `d33c49ca` 上独立复跑，全部 0 error；
 - 工具链固定 `leanprover/lean4:v4.36.0` + mathlib commit `d33c49c…`，每张卡写死版本。
 
 四层对齐（只做前两层也能产生价值，但不要跳过 L1 直接做 L2）：
@@ -462,7 +468,7 @@ python tools/build_norm.py --check   # 与已提交版本不一致则失败（CI
 
 路线（详见 [`04_playbook/15_形式化与自然语言对齐_2026-11.md`](04_playbook/15_形式化与自然语言对齐_2026-11.md)）：
 
-1. **2026-Q1 先做 100 条 certified**（不是 1,000 条草稿），集中在不依赖大量几何基础设施的 `discrete-core`；
+1. **先做 100 条 certified**（不是 1,000 条草稿），集中在不依赖大量几何基础设施的 `discrete-core`；原定 2026-Q1，实际到 2026-12 为 <!--stats:datasets.leanstmt.certified-->21<!--/stats--> 条，目标顺延到 2027-Q2；
 2. 全年按课程分四档推进：T1 基础陈述 600 / T2 需定义的陈述 250 / T3 需证明的陈述 100 / T4 反例 50；
 3. 陈述的第一来源是资料卡的 `01-结果清单.md` 与 `03-条款索引.md`（已带编号、页码、前提），不从译文随机摘句；
 4. 每条 gap 必须归入 G1 缺定义 / G2 缺定理 / G3 版本漂移 / G4 陈述歧义 / G5 证明未完成之一。
@@ -490,7 +496,7 @@ python tools/thinking_audit.py check --require-coverage
 
 - [`ASSESSMENT_2026-11-20_AI消耗.md`](ASSESSMENT_2026-11-20_AI消耗.md)：33 天、200,366 次调用、¥2,437.38；¥25.7/部（原报告另算了「每页成本」，页数分母已退役，见 [`_meta/口径.md`](_meta/口径.md) §2）；输出 token 占 45.6%。
 - [`ASSESSMENT_2026-11-20_产出作用.md`](ASSESSMENT_2026-11-20_产出作用.md)：只问“有没有用”；结论是页数已过拐点，稀缺的是可验证判断（240 条核验断言、一百五十三份校对 JSON、<!--stats:trajectories-->402<!--/stats--> 条轨迹）。
-- [`04_playbook/15_形式化与自然语言对齐_2026-11.md`](04_playbook/15_形式化与自然语言对齐_2026-11.md)：算力受限下的路线——Lean 陈述层做验证器，2026-Q1 先做出 100 条 certified 的 NL↔Lean 对齐卡。
+- [`04_playbook/15_形式化与自然语言对齐_2026-11.md`](04_playbook/15_形式化与自然语言对齐_2026-11.md)：算力受限下的路线——Lean 陈述层做验证器；100 条 certified 的 NL↔Lean 对齐卡目标顺延到 2027-Q2（现 <!--stats:datasets.leanstmt.certified-->21<!--/stats--> 条）。
 
 > 两份 ASSESSMENT 与 AUDIT 是当日快照，数字不回改；**所有统计以 [`_meta/stats.json`](_meta/stats.json) 为准**，口径定义见 [`_meta/口径.md`](_meta/口径.md)。
 
@@ -502,7 +508,7 @@ python tools/thinking_audit.py check --require-coverage
 - **其余工程的成品不公开**：在版图书、非 arXiv 讲义、学位论文等，成品 PDF 不发布、不给直链；确需研读可按 [`COMPLIANCE.md`](COMPLIANCE.md) §4 申请，逐部登记在 [`RELEASE_REGISTER.csv`](RELEASE_REGISTER.csv)。
 - **原文不发布、不给直链**：本库只发布译文、工程源码、元数据与自建语料；原文（无论 arXiv 版还是出版书）请按书目信息自行从 arXiv、出版社或图书馆获取。
 - **2026-11-16 已撤下**：SY02-09 随仓的袁瑶课程讲义原本、SY07-08 随仓的扶磊《代数几何》成品，以及另外 4 部误入仓的成品 PDF。撤下记录见 `CHANGELOG.md` 与 `RELEASE_REGISTER.csv`。
-- **为什么这样**：① 图书译文的再分发权在出版社，公开全文会累积下架与封仓风险；② 成品 PDF 是二进制大文件，留在 Git 历史里会让每次 clone 都下载全部版本。移出后检出体积约 280 MB。
+- **为什么这样**：① 图书译文的再分发权在出版社，公开全文会累积下架与封仓风险；② 成品 PDF 是二进制大文件，留在 Git 历史里会让每次 clone 都下载全部版本。移出后 git 跟踪体积为 <!--stats:repo.tracked_bytes|mb-->867.8 MB<!--/stats-->（源码、语料、站点与卡片仍在库内）。
 
 ## 校验（`MANIFEST.json`）
 

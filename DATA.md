@@ -13,7 +13,7 @@
 | `data/parallel.jsonl` | 段落级平行语料：同一段落的英文底本 TeX 与中文译文 TeX | **5,485 对**；中文 243,307 tokens / 767,579 字符；英文 334,458 tokens / 1,415,788 字符 | 翻译模型 SFT、双语检索、术语抽取 |
 | `data/glossary.tsv` | 系列术语总表（英—中—依据—范围—状态） | 311 条 | 术语约束、评测、词表注入 |
 | `data/cards.jsonl` | 资料卡按 `##` 小节切分 | **197 张卡**（8 部 × 5 文件，226,306 字符） | 检索增强、结构化知识、卡式评测 |
-| （后续）`data/zh_mono.jsonl` | 中文单语长文（现有 `01_corpus_zh/zh_paragraphs.jsonl` 已覆盖） | 51,496 段 | 中文 CPT / 语言模型冷启动 |
+| （后续）`data/zh_mono.jsonl` | 中文单语长文（现有 `01_corpus_zh/zh_paragraphs.jsonl` 已覆盖） | <!--stats:corpus.paragraphs-->51,650<!--/stats--> 段 | 中文 CPT / 语言模型冷启动 |
 
 ## 2. `parallel.jsonl` 字段
 
