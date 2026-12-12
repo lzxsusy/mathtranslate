@@ -1,0 +1,489 @@
+% !TEX program = xelatex
+% VLN-005 讲义导读：Classical and geometric Langlands over function fields（第 4 讲）
+% 由 13_lecture_notes/VLN-005_gaitsgory2021_cglff_p4 的语料整理；规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者原话引用：[t=hh:mm:ss]
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!55}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\Bun}{\mathrm{Bun}_n}
+\newcommand{\BunG}{\mathrm{Bun}_G}
+\newcommand{\LocSys}{\mathrm{LocSys}_n}
+\newcommand{\LocSysdR}{\mathrm{LocSys}^{\mathrm{dR}}_n}
+\newcommand{\LocSysB}{\mathrm{LocSys}^{\mathrm{Betti}}_n}
+\newcommand{\Qcoh}{\mathrm{Qcoh}}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Shv}{\mathrm{Shv}}
+\newcommand{\Dmod}{\mathrm{D}\text{-}\mathrm{mod}}
+\newcommand{\IndCoh}{\mathrm{IndCoh}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Nilp}{\mathrm{Nilp}}
+\newcommand{\Higgs}{\mathrm{Higgs}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\CAT}{\mathrm{Cat}}
+\newcommand{\Qlb}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Loc}{\mathrm{loc}}
+\newcommand{\ghat}{\check{G}}
+
+\title{\bfseries 讲义导读：\\[2pt]Classical and geometric Langlands\\ over function fields（第 4 讲）}
+\author{Dennis Gaitsgory（Harvard）\\[2pt]
+\small 整理：数译 · 视频讲义专栏 VLN-005}
+\date{报告日期 2021-12-09 \quad·\quad 导读版本 2026-12-13（B 级：完整转写，公式抽核）}
+
+\ctexset{section/format={\Large\bfseries\raggedright},subsection/format={\large\bfseries\raggedright}}
+\begin{document}\pagestyle{plain}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\small\color{black!60}
+华罗庚讲座（Tsinghua University）· 系列第 4 讲 · 01:41:42
+\end{center}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{12.3cm}@{}}
+\toprule
+来源 & PACM（Princeton--AMS--Columbia--MIT 联合讲座）站点，\texttt{pacm\_lecture} 的 \texttt{2021.12.9-1.mp4}\\
+语言 & 讲义英文（iPad 手写）；音轨英文；Q\&A 有听众提问\\
+形态 & \textbf{电子手写}：Zoom 共享 iPad 白板（Notability），非幻灯片、非黑板；画面右下角有页码 $k/N$\\
+时长 & \textbf{01:41:42}（6,102.5 s）；正课到 01:00:00，01:02--01:04 技术休息，其余为问答\\
+转写 & faster-whisper large-v3（本地 CTranslate2，float16 / CUDA，RTX 3060），981 行分段覆盖全片\\
+权利 & 讲者观点与手写内容归讲者；本导读的中文叙述、结构、时间轴、术语对齐为本仓自产（CC BY 4.0）。\textbf{手写页截图、录像、关键帧不入仓}（本机 \texttt{\_local/}）；不逐字翻印手写页\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==== 正文 ====
+
+\section{导读：这一讲要解决什么，结论是什么}
+
+第 3 讲（VLN-004）把几何侧的入口搭好，停在两个愿望上：要有局部系统的叠 $\LocSys$，
+要有对象 $\mathcal A$ 作用成 Hecke 函子，并希望由此把自守侧按 Galois 侧分解。
+第 4 讲把这两个愿望\emph{逐一检验}，而不是再往上加一层抽象。
+
+整理者的判断：这一讲真正的产出是一张\textbf{三格表}。D-模、Betti、平展三种层论里各问同样三个问题：
+$\LocSys$ 有没有、万有对象 $\mathcal A$ 有没有、$\mathcal A$ 的作用是否\emph{等于}大 Hecke 函子 $T$。
+D-模一格三问全通（谱作用由 Drinfeld 与讲者证明，随后是几何 Langlands 猜想本身）；
+Betti 一格第三问\emph{失败}，必须把自守侧缩小到幂零奇异支撑子范畴才救回来；
+平展一格当天没做。由此得到一个可迁移的方法论：愿望能否实现取决于\emph{层论}，
+而不取决于 Langlands 猜想有多难。
+
+第二层结论是\textbf{代价}。为了把「让点 $x$ 在族里动」写清楚，$\mathcal A$ 必须住在张量积范畴里，
+而范畴的张量积、以及堆上拟凝聚层的下降，都只能在稳定 $\infty$-范畴里做；讲者为此专门插了一段技术说明。
+这也是本讲唯一一处「数学没变、语言必须升级」的地方。
+
+一句话概括：\textbf{这一讲把「谱分解」从愿望变成三种层论下可逐条判真假的命题，
+其中 Betti 情形必须加幂零奇异支撑才成立，而把这一格接到经典（算术）理论要等下一次讲。}
+
+\subsection*{论证线（八步）}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+  \item 复习三种层论与它们的「小」子范畴，说明今天要把几何理论推到与经典理论接触\,[t=00:00:33]。
+  \item 三个愿望：$\LocSys$、$\mathcal A\in\Qcoh(\LocSys)\otimes\Shv(X)$、$\Qcoh(\LocSys)$ 的作用\,[t=00:03:56]。
+  \item 技术插曲：范畴 $=$ 稳定 $\infty$-范畴；张量积由双线性函子的泛性质刻画\,[t=00:07:55]。
+  \item D-模情形：Tanaka 对偶定义 $\LocSysdR$，秩 $n$ 条件自动满足\,[t=00:14:22]。
+  \item 定理（Drinfeld--Gaitsgory）：谱作用存在且唯一；接着写出几何 Langlands 猜想\,[t=00:32:21]。
+  \item Betti 情形：Tanaka 模板照用，但「$\mathcal A$ 的作用 $=T$」做不到\,[t=00:44:23]。
+  \item 挽救：$T$ 落在局部常值子范畴当且仅当 $F$ 有幂零奇异支撑（NY, AGKRRV）\,[t=00:47:07]。
+  \item 平展与另外两个小理论留到下一讲；那时才与经典理论相接\,[t=01:00:00]。
+\end{enumerate}
+
+\section{从复习到三个愿望（00:00:33--00:13:48）}
+
+\subsection{三种层论与「小理论」}
+
+本节要回答的问题：上一讲的词汇表里，哪些范畴今天要真的用上？
+
+讲者把上一讲的三种层论重列一遍\,[t=00:00:33]：
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{D-模}：定义在任意特征 $0$ 的代数闭域上，系数域就是该底域；子理论为完整 $D$-模
+        与带正则奇点的完整 $D$-模\,[t=00:01:54]。
+  \item \textbf{Betti 层}（经典拓扑下的层）：底域必须是 $\mathbb{C}$，系数域是任意特征 $0$ 的域
+        \, [t=00:00:50]。
+  \item \textbf{平展 $\ell$ 进层}：底域任意，系数恒为 $\Qlb$，并且只取可构造的那些\,[t=00:01:33]。
+\end{enumerate}
+关键的一句是：完整 $D$-模、可构造 Betti 层、可构造平展层三者\textbf{表现一致}，
+讲者把它们合称小理论（small theories）；而完整的 $D$-模范畴与整个 Betti 范畴彼此不同、
+也与这三者不同\,[t=00:02:18]。今天末尾会把三者一起处理，这正是它们能接上经典理论的原因。
+
+\subsection{三个愿望}
+
+基本对象照旧：秩 $n$ 丛的模叠 $\Bun$、Hecke 叠，以及带一个动点的大 Hecke 函子
+\[
+  T(\mathcal F)\;=\;(h^{\to}\times s)_{*}\,h^{\leftarrow !}(\mathcal F)\,[\text{移位}],
+  \qquad T\colon \Shv(\Bun)\longrightarrow \Shv(\Bun\times X).
+\]
+移位项的数值〔此处听写不清，待回看〕：手写板的形状近 $[-(n-1)]$，数字判读不能确定，正文只写「移位」。要解的是上一讲规定过的特征值问题\,[t=00:03:35]。随后讲者把「愿望」拆成三条\,[t=00:03:56]：
+
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{局部系统的叠}：一个住在\emph{系数域}上的叠 $\LocSys$，其 $E$-点是所选层论中秩 $n$ 的局部常值层。
+        讲者强调系数域与曲线的定义域是两件事，平展情形下前者是 $\Qlb$\,[t=00:04:25]。
+  \item \textbf{万有对象}：$\mathcal A\in\Qcoh(\LocSys)\otimes\Shv(X)$，沿第一个因子在 $\lambda$ 处取纤维，
+        得到的 $X$ 上的层恰是局部系统 $\lambda$ 本身\,[t=00:05:47]。手写板就写
+        $\mathcal A\in\Qcoh(\LocSys)\otimes\Shv(X)$，并对每个 $\lambda\in\LocSys$ 记 $\mathcal A_\lambda$。
+  \item \textbf{作用}：$\Qcoh(\LocSys)$ 幺半作用在 $\Shv(\Bun)$ 上，且 $\mathcal A$ 的作用经外积 $\boxtimes$
+        之后等于 $T$。把第 1、2 两个因子合起来看，$\mathcal A$ 给出函子
+        $\Shv(\Bun)\to\Shv(\Bun)\otimes\Shv(X)$，愿望是这个复合与 $T$ 交换\,[t=00:13:18]。
+\end{enumerate}
+
+\begin{center}\small
+$\begin{array}{ccc}
+\Shv(\Bun) & \xrightarrow{\ \ \mathcal A\ \ } & \Shv(\Bun)\otimes\Shv(X)\\[2pt]
+{\scriptstyle T}\searrow & & \big\downarrow{\scriptstyle\boxtimes}\\[2pt]
+& \Shv(\Bun\times X) &
+\end{array}$
+\end{center}
+
+\subsection{技术插曲：范畴的张量积（00:07:55）}
+
+本小节要回答的问题：$\Qcoh(\LocSys)\otimes\Shv(X)$ 里的 $\otimes$ 是什么？
+
+此处的「范畴」有确切含义：以系数域 $E$ 为基、有任意直和的稳定 $\infty$-范畴\,[t=00:07:55]。
+最基本的例子是结合代数 $B$ 上的模复形范畴 $B\text{-}\mathrm{mod}$；不熟悉高阶代数的听众可以就把它当导出范畴。
+张量积由泛性质定义：从 $C_1\otimes C_2$ 到 $D$ 的函子，等同于从 $C_1\times C_2$ 到 $D$、
+对每个变量分别线性的函子\,[t=00:09:50]。于是
+\[
+  (B_1\text{-}\mathrm{mod})\otimes(B_2\text{-}\mathrm{mod})\;\simeq\;(B_1\otimes_E B_2)\text{-}\mathrm{mod}.
+\]
+讲者说这条不是定理而是「装配要求」：张量积就是被设计成让上式成立的\,[t=00:09:31]。
+
+\section{D-模情形：Tanaka 对偶与谱作用定理（00:14:22--00:37:51）}
+
+\subsection{用 Tanaka 对偶定义局部系统的叠}
+
+本节要回答的问题：$\LocSysdR$ 到底是什么？
+
+讲者先回看 $\Bun$ 的定义：$\Hom(\Spec R,\Bun)$ 是 $\Spec R\times X$ 上秩 $n$ 的向量丛\,[t=00:15:23]。
+局部系统只需把「向量丛」换成「带联络的向量丛」，即沿 $X$ 有联络的拟凝聚层\,[t=00:15:51]。
+但「每个极大理想处都是秩 $n$ 的带联络向量丛」这种写法讲者自己否掉了，因为一旦诉诸极大理想就不牢靠
+\, [t=00:17:50]。于是他改用 Tanaka 的写法\,[t=00:19:11]：
+\[
+  \Hom(\Spec R,\ \mathrm{LocSys}_{\ghat})
+  \;=\;\Bigl\{\ \text{对称幺半函子}\ \ \Rep(\ghat)\longrightarrow
+  \{\,X\ \text{上带}\ R\ \text{作用的}\ D\text{-模}\,\}\ \Bigr\},
+\]
+而右边这个范畴又等于
+\[
+  R\text{-}\mathrm{mod}\otimes\Dmod(X)\;=\;\Qcoh(\Spec R)\otimes\Dmod(X).
+\]
+这里 $\ghat$ 是 Langlands 对偶群，当下 $\ghat=\GL_n$\,[t=00:18:43]。好处是\textbf{秩 $n$ 条件自动满足}：
+把这个函子作用在标准表示上，得到的正是秩 $n$ 的带联络向量丛\,[t=00:20:36]。
+同一个模板也重写了 $\Bun$ 本身：
+\[
+  \Hom(\Spec R,\Bun)=\Bigl\{\ \text{对称幺半函子}\ \ \Rep(\GL_n)\longrightarrow \Qcoh(\Spec R\times X)\ \Bigr\}.
+\]
+
+问答里这一点的技术含量被追问出来。要保证得到的模在 $R$ 上自由，需两件事：
+函子是\textbf{右 $t$-正合}的（真实表示送到上同调次数 $\le 0$ 的复形）；
+以及标准表示与其对偶对应的对象可对偶，对偶性反过来逼出向量丛条件\,[t=00:24:22]。
+
+\subsection{定理：谱作用存在（Drinfeld--Gaitsgory）}
+
+本节要回答的问题：三个愿望在 D-模情形是否全部实现？
+
+第二个愿望的实现方式很省力。对每个 $S\to\LocSys$ 有对象
+$\mathcal A_S\in\Qcoh(S)\otimes\Dmod(X)$，它们对覆盖相容，粘成万有对象 $\mathcal A$；
+所以第二个愿望其实是随定义一起来的\,[t=00:26:49]。
+
+第三个愿望则是一条定理\,[t=00:32:53]：
+
+\begin{quote}\small
+存在\emph{唯一确定}的幺半作用，使 $\Qcoh(\LocSys)$ 作用在 $\Dmod(\Bun)$ 上，且 $\mathcal A$ 的作用等于 Hecke 函子。
+\end{quote}
+讲者明确说这\emph{不是}一个容易的定理，并把它称为谱作用（spectral action）\,[t=00:33:46]；
+证明思路留到问答（见 \S6）。
+
+\subsection{几何 Langlands 猜想（00:34:21）}
+
+下一个问题是：能不能\textbf{整个地}用 Galois 侧描述 $\Dmod(\Bun)$？这就是几何 Langlands 猜想。
+手写板的写法是\,[t=00:34:21]：
+\[
+  \Dmod(\Bun)\;\simeq\;\IndCoh_{\Nilp}(\LocSys).
+\]
+其中 $\IndCoh$ 要比 $\Qcoh$ 大：$\Qcoh(Y)$ 是完美复形的 Ind-完备化，而
+$\IndCoh(Y)=\Ind(\Coh(Y))$；当 $Y$ 光滑时两者一致，$Y$ 奇异时凝聚复形不必完美，
+这个「上同调维数无界」的毛病正是要补的\,[t=00:36:02]。手写板把它写成 $\IndCoh(y):=\Ind(\Coh(y))$。
+下标 $\Nilp$ 则不是补丁：介于 $\IndCoh$ 与 $\Qcoh$ 之间的范畴可以用几何数据分类，
+这个下标指的就是那组数据\,[t=00:37:04]，细节在 Arinkin 与讲者的文章里。
+讲者给的一句话是：从 $\Qcoh$ 放大到 $\IndCoh$，是因为局部系统的叠\textbf{奇异}、不光滑\,[t=00:37:45]。
+
+\section{Betti 情形：愿望失效与幂零奇异支撑（00:37:51--00:55:12）}
+
+\subsection{同一个模板，一个惊喜}
+
+本节要回答的问题：换成 Betti 层，三个愿望还成立吗？
+
+定义照抄：$\Hom(\Spec R,\LocSysB)$ 是对称幺半函子 $\Rep(\GL_n)\to\{X$ 上带 $R$ 作用的 Betti 层$\}$，
+等价于 $\Qcoh(\Spec R)\otimes\Shv^{\mathrm{Betti}}(X)$\,[t=00:40:19]。惊喜在于：这样的函子
+\textbf{自动}落在局部常值层里，而不是落在全部层里\,[t=00:42:02]。机制与秩 $n$ 丛那条一样——
+对偶可逆性被强加上来。于是 $\LocSysB$ 就是传统的 Betti 局部系统叠，万有对象 $\mathcal A$ 照旧存在。
+
+\subsection{第三步做不到}
+
+问题出在作用上。$\mathcal A$ 把 $\Shv^{\mathrm{Betti}}(\Bun)$ 送到
+$\Shv^{\mathrm{Betti}}(\Bun)\otimes\Shv^{\mathrm{Betti}}_{\mathrm{loc.const}}(X)$，
+而大 Hecke 函子 $T$ 根本\emph{不}把整个层范畴送进这个子范畴\,[t=00:45:42]。手写板写得很直白\,[t=00:46:03]：
+\begin{quote}\small\itshape
+Impossible to have an action of $\Qcoh(\LocSysB)$ on $\Shv^{\mathrm{Betti}}(\Bun)$ with this property.
+\end{quote}
+
+\slq{00:47:07}{So this is impossible to realize, but let's try to save the situation.}
+
+\subsection{挽救：幂零奇异支撑}
+
+怎么救？不再要求整个范畴，而是问：哪些 $\mathcal F$ 使 $T(\mathcal F)$ 落在局部常值那一格？
+讲者说答案\textbf{奇迹般地}是「有」\,[t=00:48:31]：
+
+\begin{quote}\small
+$T(\mathcal F)$ 落在 $\Shv^{\mathrm{Betti}}(\Bun)\otimes\Shv^{\mathrm{Betti}}_{\mathrm{loc.const}}(X)$，
+当且仅当 $\mathcal F$ 有\textbf{幂零奇异支撑}。
+\end{quote}
+署名按手写板：若的一侧是 Nadler--Yun，仅当的一侧是 AGKRRV（即讲者与 Arinkin 等人的文章）
+\, [t=00:48:39]。奇异支撑的定义来自 Kashiwara--Shapira：对代数簇 $Y$，每条 Lagrangian
+$N\subset T^{*}Y$ 对应 Betti 层的一个全子范畴，即奇异支撑含于 $N$ 的对象\,[t=00:49:58]。
+用在 $Y=\Bun$ 上：$T^{*}\Bun$ 就是 Higgs 丛的模叠，点写作 $(M,\alpha\colon M\to M\otimes\omega_X)$，
+$\alpha$ 称为 Higgs 场\,[t=00:51:04]；$\alpha$ 幂零（即 $\alpha^{n}=0$）给出一条 Lagrangian 子概形
+$\Nilp\subset\Higgs$\,[t=00:51:25]。于是
+\[
+  \Shv^{\mathrm{Betti}}_{\Nilp}(\Bun)\;\subset\;\Shv^{\mathrm{Betti}}(\Bun)
+\]
+就是可以工作的自守侧。在这一格上，整张图表重新成立，并且有定理\,[t=00:52:24]：
+\[
+  \exists!\ \text{幺半作用 of }\ \Qcoh(\LocSysB)\ \text{on}\ \Shv^{\mathrm{Betti}}_{\Nilp}(\Bun),
+  \quad \mathcal A\ \text{作用为}\ T .
+\]
+相应的猜想（Ben-Zvi--Nadler）写作 $\Shv^{\mathrm{Betti}}_{\Nilp}(\Bun)\simeq\IndCoh_{\Nilp}(\LocSysB)$
+\, [t=00:54:18]，形式与 D-模版完全平行。
+
+\section{三个小理论与下一讲的接口（00:55:12--01:01:41）}
+
+本节要回答的问题：真正要用的平展情形怎么办？
+
+讲者说得很清楚：以上都是准备，真正关心的是平展 $\ell$ 进层\,[t=00:55:12]。
+而完整 $D$-模、可构造 Betti 层、可构造平展层三者从今天的观点看\textbf{表现相同}，
+可以一起处理\,[t=00:55:31]。当天没有做，留给下一次的是一族「restricted」版本的 $\LocSys$
+以及对应的谱分解定理，而那正是与经典理论相接的地方\,[t=01:01:00]。
+
+\zm{为什么 D-模情形不出现幂零支撑条件，是当天最尖锐的一个问题。讲者的回答是「事实如此」，
+并答应下次给概念解释\,[t=00:57:25]。他给了一个 $n=1$ 的对照：此时 $\mathrm{Bun}_{1}$ 就是 Picard 簇，
+$D$-模一侧经 Fourier--Mukai 得到 $\Qcoh(\mathrm{LocSys}^{\mathrm{dR}}_{1})$，幂零锥为 $0$ 所以条件自动满足；
+Betti 一侧得到的却是 Pic 上的局部常值层。两边看起来就是不一样，讲者称之为「实验事实」
+\, [t=00:59:43]。}
+
+\section{讲者留下的问题与问答（01:01:41--01:40:56）}
+
+\subsection{留给下一讲的三件事}
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+  \item \textbf{restricted 的 $\LocSys$}：三个小理论共用的那一版 $\LocSys$，以及相应的谱分解定理
+        \, [t=01:01:00]。这是全讲的悬念。
+  \item \textbf{幂零条件的来源}：为什么 D-模一侧不必加、Betti 一侧必须加\,[t=00:57:25]。
+  \item \textbf{两种 $\Nilp$ 的关系}：Galois 侧那个 $\Nilp$ 正是 Arthur $\mathrm{SL}_2$，
+        它度量的是非缓增性；讲者说下次尽量讲\,[t=01:15:51]。
+\end{enumerate}
+
+\subsection{高阶代数：极限为什么要到 $\infty$-范畴里取（01:06:20）}
+
+听众问稳定 $\infty$-范畴比导出范畴多记住什么。讲者用极限来答\,[t=01:08:37]：
+取一个指标范畴 $I$ 与函子 $I\to C$，在三角范畴里取 $\varprojlim C_i$ 会得到「无意义的东西」。
+最小的例子是两个对象、两个箭头、复合为零的等化子图：Abel 范畴里极限是核，三角范畴里想要的是锥，
+而三角范畴只对这张特定图表规定了锥（相差一次移位）\,[t=01:10:41]；图稍复杂就没有合理极限。
+要修就得回到复形层面（DG 增强）\,[t=01:11:32]。
+抬高一层同理：$\Qcoh(Y)$ 应该是所有 $\Spec R\to Y$ 上 $\Qcoh(\Spec R)$ 的极限，
+而这个极限只能在稳定范畴的 $\infty$-范畴 $\CAT_{\mathrm{st}}$ 里形成\,[t=01:12:44]。
+多记住的信息，说到底是不把同伦压成同伦类，而是把高阶同伦本身全部留档\,[t=01:14:16]。
+
+\subsection{$n=1$ 的练习（01:19:38）}
+
+讲者把前面留的练习当场做掉。$\mathrm{Bun}_{1}=\mathrm{Pic}$，Hecke 函子在此时就是沿加法映射 $m$ 的拉回。
+一个方向容易：局部常值层拉回仍局部常值，而拓扑上「积的基本群等于基本群之积」，
+所以 $\Shv_{\text{局部常值}}(Y\times X)\simeq\Shv_{\text{局部常值}}(Y)\otimes\Shv_{\text{局部常值}}(X)$
+\, [t=01:21:41]。反方向迭代 Hecke 函子，得到 $X^{d}$ 上的层；再沿 Abel--Jacobi 型映射拉回，
+$d$ 足够大时该映射光滑，而对称化映射 $\mathrm{sym}^{d}$ 有限平展，由此反推 $\mathcal F$ 局部常值
+\, [t=01:23:36]。〔此处听写不清，待回看：$\mathrm{sym}^{d}$ 有限平展这一步在推理里的确切作用。〕
+$\mathrm{GL}_2$ 的证明「并不复杂多少」，只需知道奇异支撑在真像下的行为，有上方与下方两个估计
+\, [t=01:24:24]；$\mathrm{GL}_1$ 只用到拉回，$\mathrm{GL}_n$ 要拉回加推前，靠这两个估计控制\,[t=01:25:00]。
+
+\subsection{谱作用的证明：局部化、核与两类生成元（01:27:23）}
+
+证明对任意群做（假定几何 Satake）。一方面 $\Rep(\ghat)$ 以同义反复的方式编码 Hecke 作用、
+作用在 $\Dmod(\BunG)$ 上；另一方面有函子
+\[
+  \Loc\colon \Qcoh(\mathrm{LocSys}_{\ghat})\longrightarrow \Dmod(\BunG),
+\]
+讲者称之为 $\mathcal A$ 的加强版，是一个局部化函子，其右伴随全忠实\,[t=01:28:42]。〔此处听写不清，待回看：$\Loc$ 的来源与目标按手写板判读，讲者口述未逐字点明。〕定理是：
+\[
+  \operatorname{Ker}(\Loc)\ \text{在}\ \Dmod(\BunG)\ \text{上作用为}\ 0 ,
+\]
+即一个消没定理。证法：只需在生成元上验证为零，而生成元有两类\,[t=01:29:18]：
+(1) 来自 Levi 子群的 Eisenstein 级数，用归纳处理（此处用的是 shriek 版本）；
+(2) 更神秘的一类，来自另一半的局部化——临界水平的 Kac--Moody 代数表示，
+即 $\mathrm{KL}(\hat{\mathfrak g}_{\mathrm{crit}})\to\Dmod(\BunG)$；Beilinson--Drinfeld 关于
+Hecke 特征层的书给出这个函子的 Hecke 特征性质，于是它的像也被核杀掉\,[t=01:30:52]。两类合起来生成整个范畴。
+
+\subsection{量子 Langlands（01:34:05）}
+
+量子版本把 $D$-模换成\textbf{扭曲 $D$-模}，扭曲参数是 Kac--Moody 水平 $\kappa$；
+$\kappa=0$ 是临界水平，而因为它整，临界扭曲 $D$-模与普通 $D$-模相同——这就是前面一直说普通 $D$-模的原因
+\, [t=01:34:15]。猜想的一般形状是：$\Dmod^{\kappa}(\BunG)$ 从同水平的 Kazhdan--Lusztig 范畴接受一个局部化函子。
+对偶侧：局部系统对应水平 $\infty$，一般的对偶水平是 $1/\kappa$（$G$ 与 $\ghat$ 的 Cartan 互为对偶空间，
+非退化双线性形式取逆）\,[t=01:35:31]。最有趣的是那个「局部化」的对偶物完全不同：
+它是 $\ghat$ 的仿射 Grassmann 形上水平 $1/\kappa$ 的 Whittaker 范畴，配一个 Poincaré 级数函子，
+等价性就是 FLE（基本局部等价）\,[t=01:36:18]。整张图对 $G$ 与 $\ghat$ 对称。
+讲者顺带说明：几何 Langlands 里 Whittaker 对象的出现不是巧合，它是这张图的极限情形\,[t=01:38:00]。
+
+\subsection{技术红利（01:38:47）}
+
+最后一段问答收在「值不值得」上。听众问稳定 $\infty$-范畴对反常层、权重有没有改进；
+讲者说那里没有，但对 Poincaré 型问题有：Brown 可表性在稳定 $\infty$ 世界里好用得多，
+因为粘合变自动了\,[t=01:39:18]。他举了两个例子：有人在对偶复形的粘合上费力，
+以及 Bernstein--Lunts 构造等变导出范畴的辛苦；这些在 $\infty$-范畴里都是现成的\,[t=01:40:02]。
+讲者的口号是：凡出现粘合，就该搬到稳定 $\infty$-范畴里做。随后收场。
+
+\section{术语}
+
+只列本讲反复出现的 16 个；完整 40 条（含等级、术语库依据、首次出现时间）见
+\texttt{source/terms.tsv}。
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+英文 & 中文 & 首次出现 & 依据\\
+\midrule
+D-module & D-模 & 00:00:37 & 术语库 T0455 A confirmed\\
+Betti sheaf & Betti 层 & 00:00:50 & 本条登记（VL4-010 同）\\
+constructible sheaf & 可构造层 & 00:02:04 & 术语库 T0388 B frozen\\
+Hecke stack & Hecke 叠 & 00:03:00 & 术语库 T0907 A confirmed\\
+Hecke functor & Hecke 函子 & 00:03:10 & 术语库 T0901 I frozen\\
+local system & 局部系统 & 00:03:59 & 术语库 T1181 A confirmed\\
+tensor product of categories & 范畴的张量积 & 00:07:55 & 术语库 T2002 D candidate\\
+stable infinity category & 稳定 $\infty$-范畴 & 00:07:55 & 本条登记（VL4-027 同）\\
+Tanaka duality & Tanaka 对偶 & 00:20:36 & 本条新增（新词待裁定）\\
+spectral action & 谱作用 & 00:33:46 & 术语库 T1823 I frozen\\
+ind-coherent sheaves & 归纳凝聚层 & 00:35:16 & 术语库 T0997 A confirmed\\
+nilpotent singular support & 幂零奇异支撑 & 00:49:06 & 术语库 T1332 I frozen\\
+Higgs bundle & Higgs 丛 & 00:50:28 & 术语库 T0915 I frozen\\
+spectral decomposition & 谱分解 & 00:54:05 & 本条新增（新词待裁定）\\
+Kazhdan--Lusztig category & Kazhdan--Lusztig 范畴 & 01:34:50 & 本条新增（新词待裁定）\\
+fundamental local equivalence & 基本局部等价（FLE） & 01:36:22 & 本条新增（新词待裁定）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{章节时间轴}
+
+完整 43 条（含问答逐条、首尾相接覆盖 00:00:00--01:41:42）见 \texttt{source/timeline.jsonl}；
+下表是骨架。
+
+\begin{center}\small
+{\small
+\begin{longtable}{@{}p{1.9cm}p{9.45cm}@{}}
+\toprule
+时间 & 内容\\
+\midrule\endhead
+\bottomrule\endfoot
+00:00:00 & 开场：目标是把几何理论推到与经典理论接触\\
+00:00:33 & 复习三种层论：D-模、Betti、平展 $\ell$ 进\\
+00:01:50 & 子理论：完整 D-模、可构造层，合称小理论\\
+00:02:51 & $\Bun$、Hecke 叠与带动点的 Hecke 函子 $T$\\
+00:03:56 & 愿望一：适配层论的 $\LocSys$\\
+00:05:11 & 愿望二：$\mathcal A\in\Qcoh(\LocSys)\otimes\Shv(X)$\\
+00:07:55 & 技术插曲：稳定 $\infty$-范畴与张量积泛性质\\
+00:11:13 & 愿望三：$\Qcoh(\LocSys)$ 作用在 $\Shv(\Bun)$ 上\\
+00:13:18 & 基本愿望：$\mathcal A$ 的作用经 $\boxtimes$ 等于 $T$\\
+00:14:22 & Tanaka 对偶定义 $\LocSysdR$；秩 $n$ 自动满足\\
+00:21:27 & $\Bun$ 的 Tanaka 写法\\
+00:22:13 & 问答：Tanaka 从哪来；模在 $R$ 上为何自由\\
+00:25:26 & 万有对象 $\mathcal A$ 与 $\mathcal A_S$ 的粘合\\
+00:27:36 & 问答：堆上拟凝聚层＝图卡上的相容数据\\
+00:32:21 & 定理（Drinfeld--Gaitsgory）：谱作用\\
+00:34:21 & 几何 Langlands 猜想：$\IndCoh_{\Nilp}(\LocSys)$\\
+00:37:51 & 转向 Betti；问答：证明思路留到问答\\
+00:39:20 & Betti 版 $\LocSys$ 的 Tanaka 定义\\
+00:42:02 & 惊喜：函子自动落到局部常值层\\
+00:44:23 & 愿望失效：$T$ 不落在局部常值子范畴\\
+00:47:07 & 挽救：幂零奇异支撑（NY, AGKRRV）\\
+00:49:06 & 奇异支撑、Higgs 丛与幂零锥\\
+00:52:24 & 定理与 Betti 版猜想（Ben-Zvi--Nadler）\\
+00:54:51 & 平展情形才是目标；三种小理论表现一致\\
+00:56:15 & 问答：D-模为何不必加幂零条件；$n=1$ 对照\\
+01:00:00 & 正课结束：restricted 版本留给下一讲\\
+01:02:14 & 休息与通知：下周同一时间是最后一讲\\
+01:06:20 & 问答：三角范畴里的极限为何无意义\\
+01:11:48 & 问答：极限要在稳定范畴的 $\infty$-范畴里取\\
+01:14:29 & 问答：幂零支撑与 Arthur $\mathrm{SL}_2$\\
+01:17:02 & 问答：局部版本与量子 Langlands 文献\\
+01:19:01 & 问答：$n=1$ 的练习（Abel--Jacobi）\\
+01:24:15 & 问答：$\mathrm{GL}_2$ 与 $\mathrm{GL}_n$ 的证明思路\\
+01:25:12 & 问答：函子能显式写出吗（Whittaker 对象）\\
+01:27:23 & 问答：谱作用的证明（局部化与两类生成元）\\
+01:34:05 & 问答：量子 Langlands、$1/\kappa$ 与 FLE\\
+01:38:47 & 问答：稳定 $\infty$-范畴的技术红利\\
+01:40:34 & 收尾：道别与下次时间确认\\
+\end{longtable}
+}
+\end{center}
+
+\section{方法与可信度}
+
+\begin{itemize}
+  \item \textbf{转写}：faster-whisper large-v3（本地 CTranslate2，int8，CPU），vad 断句，
+  981 行分段覆盖 6,102.5 秒。逐段读完（分四段），时间戳全部取自转写，未估算。
+  \item \textbf{清洗}：只做技术词规整（Banji/band N/bungee $\to$ $\Bun$、shifts/sheeps $\to$ sheaves、
+  loxis/loxys/logSys $\to$ LocSys、intko/int co $\to$ IndCoh、hege/Hecker $\to$ Hecke、
+  etal/elatic $\to$ \'etale、d-mod $\to$ D-module、four yamukai $\to$ Fourier--Mukai、
+  Arthur Dessel 2 $\to$ Arthur $\mathrm{SL}_2$、Kashdan-Lusik $\to$ Kazhdan--Lusztig），不改句法、不删重复。
+  \item \textbf{抽帧核对}：看 detail 帧 12 张（t00380--t05720），
+核对 9 处公式/定义：
+  $T(\mathcal F)=(h^{\to}\times s)_*h^{\leftarrow!}(\mathcal F)[\text{移位}]$；
+  $\mathcal A\in\Qcoh(\LocSys)\otimes\Shv(X)$ 与 $\mathcal A_\lambda$；
+  基本愿望的图表（$\mathcal A$ 作用后接 $\boxtimes$，等于 $T$）；
+  $\Hom(\Spec R,\Bun)$ 与 $\Hom(\Spec R,\mathrm{LocSys}_{\ghat})$ 的 Tanaka 写法；
+  $\Qcoh(\Spec R)\otimes\Dmod(X)$ 的等价链；
+  $\Dmod(\Bun)\simeq\IndCoh_{\Nilp}(\LocSys)$ 与 $\IndCoh(y)=\Ind(\Coh(y))$；
+  $\Shv^{\mathrm{Betti}}_{\Nilp}(\Bun)\subset\Shv^{\mathrm{Betti}}(\Bun)$ 与定理署名 (NY, AGKRRV)；
+  $(B_1\text{-mod})\otimes(B_2\text{-mod})\simeq(B_1\otimes_E B_2)\text{-mod}$；
+  $\operatorname{Ker}(\Loc)$ 与生成元 $\mathrm{KL}(\hat{\mathfrak g}_{\mathrm{crit}})\to\Dmod(\BunG)$。
+  \item \textbf{可能错在哪}：一，$T$ 的移位项（手写板近 $[-(n-1)]$，数字不能确定，正文只写「移位」，
+  ASR 作 comological shift）；二，$\Loc$ 的来源与目标按手写板判读，口述未逐字点明；
+  三，$\mathrm{sym}^{d}$ 有限平展在 $n=1$ 论证中的作用，转写含混。三处均已在正文标「待回看」。
+  \item \textbf{编号说明}：讲者把下一次（12 月 16 日）称为「第四讲，也是本系列的最后一讲」
+  \, [t=01:02:15]，与本条目按站点文件名（\texttt{2021.12.9-1.mp4}）排出的「第 4 讲」不同。
+  本导读按任务口径记第 4 讲，正文写「下一次讲」。
+  \item \textbf{B 级的含义}：有完整转写、逐条时间轴与抽帧核对的公式；但未逐句回听，英文直引仍是 ASR 原文，
+  也没有回看录像处理所有含混处。凡标〔待回看〕的位置，读者应回录像复核。
+\end{itemize}
+
+\section*{引用与权利}
+\addcontentsline{toc}{section}{引用与权利}
+
+\begin{quote}\small
+Dennis Gaitsgory. \emph{Classical and geometric Langlands over function fields}（第 4 讲）.
+华罗庚讲座（Hua Luogeng Lecture），Tsinghua University，2021-12-09. 01:41:42.
+\\
+本导读：数译 \texttt{13\_lecture\_notes/VLN-005}（2026-12-13，B 级）。
+\\
+讲者观点与手写内容归讲者；本导读的中文叙述、结构、时间轴与术语对齐为整理者自产，
+以 CC BY 4.0 发布。\textbf{手写页截图、录像与关键帧不入仓}；需要回看请用来源链接。
+\end{quote}
+
+\end{document}

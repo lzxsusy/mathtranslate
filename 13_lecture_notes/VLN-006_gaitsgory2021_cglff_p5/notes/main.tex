@@ -1,0 +1,503 @@
+% !TEX program = xelatex
+% VLN-006 讲义导读：Classical and geometric Langlands over function fields（第 5 讲）
+% 由 13_lecture_notes/VLN-006_gaitsgory2021_cglff_p5 的语料整理；规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者原话引用：[t=hh:mm:ss]
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!55}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\Bun}{\mathrm{Bun}_n}
+\newcommand{\LocSys}{\mathrm{LocSys}_n}
+\newcommand{\LocSysB}{\mathrm{LocSys}^{\mathrm{Betti}}_n}
+\newcommand{\LocSysR}{\mathrm{LocSys}^{\mathrm{restr}}_n}
+\newcommand{\LocSysAr}{\mathrm{LocSys}^{\mathrm{arith}}_n}
+\newcommand{\Qcoh}{\mathrm{Qcoh}}
+\newcommand{\IndCoh}{\mathrm{IndCoh}}
+\newcommand{\Shv}{\mathrm{Shv}}
+\newcommand{\Shvlc}{\Shv_{\mathrm{loc.const}}}
+\newcommand{\Shvc}{\Shv_{\mathrm{loc.const}}^{\mathrm{cstr}}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\Nilp}{\mathrm{Nilp}}
+\newcommand{\DGCat}{\mathrm{DGCat}}
+\newcommand{\Funct}{\mathrm{Funct}}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fqb}{\overline{\mathbb{F}}_q}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+
+\title{\bfseries 讲义导读：\\[2pt]Classical and geometric Langlands\\ over function fields（第 5 讲）}
+\author{Dennis Gaitsgory（Harvard）\\[2pt]
+\small 整理：数译 · 视频讲义专栏 VLN-006}
+\date{报告日期 2021-12-12 \quad·\quad 导读版本 2026-12-13（B 级：完整转写，公式抽核）}
+
+\ctexset{section/format={\Large\bfseries\raggedright},subsection/format={\large\bfseries\raggedright}}
+\begin{document}\pagestyle{plain}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\small\color{black!60}
+华罗庚讲座（Tsinghua University）· 系列第 5 讲（本栏连续编号）· 01:36:32
+\end{center}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{12.7cm}@{}}
+\toprule
+来源 & PACM（Princeton--AMS--Columbia--MIT 联合讲座）站点，\texttt{pacm\_lecture} 的 \texttt{2021.12.12-1.mp4}\\
+语言 & 讲义英文（iPad 手写）；音轨英文；提问为英文\\
+形态 & \textbf{电子手写}：Zoom 共享 iPad 白板（Notability），竖版；无幻灯片、无黑板\\
+时长 & \textbf{01:36:32}（5,792.4 s）；正课到 01:19:20，余下为问答与道别\\
+日期 & 录制 2021-12-12；系列第 5 讲（第 1--3 讲见 VLN-002/003/004，第 4 讲见 VLN-005）\\
+转写 & faster-whisper large-v3（本地 CTranslate2，float16 / CUDA，RTX 3060），948 行分段覆盖全片\\
+权利 & 讲者观点与手写内容归讲者；本导读的中文叙述、结构、时间轴、术语对齐为本仓自产（CC BY 4.0）。\textbf{手写页截图、录像、关键帧不入仓}（本机 \texttt{\_local/}）；不逐字翻印手写页\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==== 正文 ====
+
+\section{导读：这一讲要解决什么，结论是什么}
+
+第 4 讲把几何侧推到「希望 $\Qcoh(\LocSys)$ 作用在 $\Shv(\Bun)$ 上，某个普适对象 $A$ 的作用等于
+Hecke 函子 $T$」为止。这一讲是\textbf{收口}：先花半小时把这个愿望在
+\textbf{限制变分}（restricted variation）的局部系统上重讲一遍，再用半小时造一台新机器——范畴迹，
+最后用十分钟把经典侧接回来。
+
+整理者的判断有三条。第一，换目标范畴\textbf{不是图省事，而是被迫}：Betti 局部系统叠「太胖」，
+可构造层在那里写不出谱分解，于是把目标从全部局部常值层缩到可构造局部常值层，
+几何对象随之变成形式完备化的不交并。第二，\textbf{范畴迹才是这一讲真正的新工具}：
+Frobenius 作用在层的范畴上，取范畴迹得到的是向量空间，Grothendieck 的层→函数字典正是它的影子。
+第三，\textbf{主定理只差一个技术条件}：在全范畴上迹只给出到紧支撑函数的映射，
+缩到幂零奇异支撑子范畴才是同构；讲者称它是全系列的中心结果。
+
+于是末段的猜想有了确切形状：自守函数 $=$ 算术局部系统叠上\textbf{对偶化层}的整体截面。
+讲者说这大概是第一个用 Galois 侧说清「自守函数是什么」的陈述\,[t=01:18:52]。
+
+一句话概括：\textbf{这一讲用「Frobenius 的范畴迹」把几何侧的作用译成经典侧的作用，
+并说明译文要成为同构，唯一已知的办法是先缩到幂零奇异支撑子范畴。}
+
+\subsection*{论证线（八步）}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+  \item 复习：$\Hom(\Spec R,\LocSysB)$ 是对称幺半函子 $\Rep(GL_n)\to\Shvlc(X,R)$，
+        目标范畴等价于 $R\text{-}\mathrm{mod}\otimes\Shvlc(X)$\,[t=00:07:56]。
+  \item 幂零奇异支撑子范畴恰是使 $T(F)$ 落在 $\Shv(\Bun)\otimes\Shvlc(X)$ 里的层；
+        $\Qcoh(\LocSysB)$ 在其上作用，且 $A\mapsto T$\,[t=00:10:56]。
+  \item 换到可构造层论：定义 $\LocSysR$，目标范畴改为 $R\text{-}\mathrm{mod}\otimes\Shvc(X)$\,[t=00:16:43]。
+  \item 几何描述：$\LocSysR$ 是「半单化固定」的闭子叠的形式完备化之不交并，故称限制变分\,[t=00:23:51]。
+  \item 平行定理：$\Qcoh(\LocSysR)$ 的作用由 $A\mapsto T$ 唯一确定；
+        范畴按半单局部系统分裂成直和\,[t=00:30:36]。
+  \item 造机器：DG 范畴里可对偶对象的自函子有迹，取值于 $\Vect$；
+        $\Qcoh(Y)$ 上 $\phi_*$ 的迹是 $\Gamma(Y^\phi,\mathcal{O})$\,[t=00:48:19]。
+  \item 可构造层上外积不是等价，迹只给出到 $Y(\Fq)$ 上函数的一条单向映射，讲者称之为局部项\,[t=01:01:58]。
+  \item 主定理：缩到幂零奇异支撑子范畴后该映射成为同构，自守函数由几何还原\,[t=01:09:59]。
+\end{enumerate}
+
+\section{复习与限制变分局部系统（00:07:56--00:19:36）}
+
+本节要回答的问题：几何侧的谱分解在「可构造层」这种层论里还成立吗；若成立，
+该把局部系统的叠换成什么？
+
+\subsection{第 4 讲的两件事}
+
+仍是 $G=\GL_n$、$X$ 为底域上的曲线。Betti 局部系统叠的定义照旧：对仿射概形 $\Spec R$，
+\[
+  \Hom\bigl(\Spec R,\ \LocSysB\bigr)
+  \;=\;
+  \Bigl\{\ \text{对称幺半函子}\ \Rep(GL_n)\longrightarrow \Shvlc(X,R)\ \Bigr\},
+\]
+而右边的目标范畴有三种写法，讲者说最后一种最便于推广\,[t=00:09:46]：
+\[
+  \Shvlc(X,R)\;\cong\; R\text{-}\mathrm{mod}\bigl(\Shvlc(X)\bigr)
+  \;\cong\; R\text{-}\mathrm{mod}\otimes\Shvlc(X).
+\]
+取标准表示在该函子下的像，得一个普适对象 $A$；它只在族里定义，住在
+$\Qcoh(\LocSysB)\otimes\Shvlc(X)$ 里\,[t=00:10:09]。
+
+定理（第 4 讲的复习）陈述如下：在 $\Shv(\Bun)$ 中取全子范畴
+\[
+  \Shv_{\Nilp}(\Bun)\;=\;\Bigl\{\,F\ \Bigm|\ T(F)\in \Shv(\Bun)\otimes\Shvlc(X)\,\Bigr\},
+\]
+它是\textbf{幂零奇异支撑}的层构成的子范畴；$\Qcoh(\LocSysB)$ 在其上作用，
+且普适对象的作用恰等于 Hecke 函子 $A\mapsto T$\,[t=00:11:49]。
+讲者强调这个子范畴是「能指望有谱分解的极大子范畴」\,[t=00:12:06]。
+
+\subsection{两个「nilp」}
+
+右端不是 $\Qcoh$ 而是 $\IndCoh_{\Nilp}$，于是同一个词在一行公式里出现两次而含义截然不同
+\,[t=00:14:38]。左边的 $\Nilp$ 是 Kashiwara--Schapira 意义下可构造层的奇异支撑落在幂零锥里；
+右边的 $\Nilp$ 是复形\textbf{不完美}的障碍——它度量局部系统叠作为代数叠有多不光滑\,[t=00:14:55]。
+\zm{这是本讲最容易混的一处。前一个 $\Nilp$ 是层的性质，后一个 $\Nilp$ 是叠的几何性质；
+两者只在「幂零锥」这个交集上同名。}
+
+\subsection{换层论，换叠}
+
+从此刻起，层可以取三种中的任一种：完整 $D$-模、可构造 Betti 层、可构造平展 $\ell$ 进层
+\,[t=00:15:53]。于是要重新定义局部系统叠，讲者称之为\textbf{限制变分}版：
+\[
+  \Hom\bigl(\Spec R,\ \LocSysR\bigr)
+  \;=\;
+  \Bigl\{\ \Rep(GL_n)\longrightarrow R\text{-}\mathrm{mod}\otimes\Shvc(X)\ \Bigr\}.
+\]
+差别只在最后那个范畴：从「全部局部常值层」换成「\textbf{可构造}局部常值层」，也就是从
+无限维局部系统换成有限维局部系统\,[t=00:21:43]。系数域也随层论变：Betti 情形是 $\overline{\mathbb{Q}}_\ell$，
+$D$-模情形是任意系数域，平展情形就是底域 $k$\,[t=00:16:43]。
+
+普适对象仍记为 $A$，这次住在 $\Qcoh(\LocSysR)\otimes\Shvlc(X)$ 里\,[t=00:18:50]。
+讲者说这是「整个系列最重要的定义」\,[t=00:19:16]。
+
+\section{这个叠长什么样（00:20:05--00:28:40）}
+
+本节要回答的问题：为什么「把目标范畴限制到有限维」会把一个正常的代数叠变成怪东西？
+
+\subsection{两个对象与一个映射}
+
+有两个不同的几何对象：Betti 版与限制变分版。其间有一个自然的映射，从限制变分版打到 Betti 版
+\,[t=00:21:00]。Betti 版我们很熟悉：它是仿射概形被 $\GL_n$ 作用的商，
+是很好的代数叠\,[t=00:22:28]。限制变分版则是\,[t=00:22:37]：
+\begin{gather*}
+  \LocSysR \;=\; \bigsqcup_{\sigma\ \text{半单}}\ \bigl(Z_{\sigma}\bigr)^{\wedge},\\
+  Z_{\sigma}\subset\LocSysB\ \text{为半单化恰为}\ \sigma\ \text{的闭子叠},\\
+  (\cdot)^{\wedge}\ \text{表示沿}\ Z_{\sigma}\ \text{的形式完备化}.
+\end{gather*}
+不可约局部系统贡献的是可以叫作「胖点」的东西；若 $\sigma$ 不可约性更差，例如平凡的局部系统，
+那里的几何会更有趣\,[t=00:24:19]。
+
+\subsection{为什么会有完备化}
+
+听众追问：凭什么限制到有限维目标范畴就得到形式完备化\,[t=00:24:45]？讲者的回答是代数的：
+设 $R'=R/I$，$I$ 幂零；若一个对象在「全部局部常值层」那边，而它其实落在「可构造」这个全子范畴里，
+那么它自动落在 $R'$ 那一侧\,[t=00:27:03]。这条「右上角落到右下角必落在左上角」的纤维积陈述，
+与「形式完备化」是同一件事\,[t=00:27:53]。讲者说这就是名字的来历：Betti 局部系统可以连续地变，
+这里把变化\textbf{限制}在半单化固定的形式完备化之内\,[t=00:28:54]。
+
+\slq{00:24:39}{I'm afraid that I'm going too fast because I'm trying to kind of tell the entire story.}
+
+\section{谱作用与幂零版猜想（00:28:40--00:41:00）}
+
+本节要回答的问题：换了层论，谱分解定理还成立吗；证明难在哪里？
+
+\subsection{平行定理与分裂}
+
+定理完全平行：$\Shv_{\Nilp}(\Bun)$ 同样由「$T$ 的像落在张量积里」刻画；并且存在
+$\Qcoh(\LocSysR)$ 在 $\Shv_{\Nilp}(\Bun)$ 上的典范作用，由 $A\mapsto T$ 唯一确定\,[t=00:29:39]。
+讲者说这个定理「已经算了点东西」：这个子范畴的重要性 Laumon 在 1987 年就看出，
+但当时没人知道它有什么性质\,[t=00:32:31]。
+
+推论是整个范畴按半单局部系统分裂\,[t=00:33:16]：
+\[
+  \Shv_{\Nilp}(\Bun)\;=\;\bigoplus_{\sigma\ \text{半单}}\ \Shv_{\Nilp}(\Bun)_{\sigma}.
+\]
+讲者把它类比于 Lusztig 特征标层理论里按单值性的分解，但说这里复杂得多\,[t=00:33:33]。
+
+\subsection{幂零版几何 Langlands 猜想}
+
+猜想说这个作用「非常接近自由、秩 $1$」\,[t=00:34:45]，等价地：
+\[
+  \Shv_{\Nilp}(\Bun)\ \simeq\ \IndCoh_{\Nilp}\bigl(\LocSysR\bigr).
+\]
+因为群是 $\GL_n$，这个猜想非常接近定理\,[t=00:35:33]。讲者随即总结三种上下文的差别：
+$D$-模情形要仿射代数的表示论；Betti 情形「近乎同义反复」；限制变分情形极其技术，
+要从 Betti 情形经过一道「很疯的程序」推出来，正特征下的平展层尤其如此\,[t=00:39:33]。
+\zm{这段话是整场最实用的一处方法论。三个定理的\textbf{陈述}长得几乎一样，
+\textbf{证明}的难度却跨了三个量级；读这一系列时应把「陈述」和「证明」分开记账。}
+
+\section{范畴迹的机器（00:41:00--01:08:01）}
+
+本节要回答的问题：怎样把「Frobenius 作用在范畴上」变成一个能算出具体向量空间的程序？
+
+\subsection{从向量空间到可对偶对象}
+
+最基本的情形：$V$ 有限维，$F\in\End(V)$，迹由
+$E\to V\otimes V^*\xrightarrow{F\otimes\mathrm{id}}V\otimes V^*\to E$ 给出\,[t=00:43:16]。
+把 $E$ 换成对称幺半范畴 $\mathcal{O}$ 的单位对象、$V$ 换成\textbf{可对偶}对象，
+同一个公式给出 $\Tr(F)\in\End(\mathbf{1})$\,[t=00:44:21]。在 $\Vect$ 里可对偶就是有限维\,[t=00:44:51]。
+
+真正的用场是取 $\mathcal{O}=\DGCat_E$，即系数域 $E$ 上的 DG 范畴，张量积取 Lurie 张量积
+\,[t=00:45:14]。这时「可对偶」几乎免费：任何\textbf{紧生成}范畴都可对偶，而实践中遇到的范畴
+（例如某个代数的模范畴）基本都是紧生成的\,[t=00:45:57]。讲者给了一句经验之谈：
+在向量空间、范畴、……这个层级上越往上，可对偶越容易\,[t=00:46:19]。
+
+\slq{00:46:11}{In practice, the categories that you know are dualizable.}
+
+$\DGCat_E$ 的单位对象是 $\Vect$，而 $\End_{\Vect}(\Vect,\Vect)=\Vect$\,[t=00:47:20]，
+所以\textbf{范畴迹是一个向量空间}；同一个东西也叫自函子的 Hochschild 同调\,[t=00:48:09]。
+
+\subsection{算例：$\Qcoh(Y)$ 上 $\phi_*$ 的迹}
+
+取 $C=\Qcoh(Y)$、$F=\phi_*$，$\phi\colon Y\to Y$。结论是
+\[
+  \Tr\bigl(\phi_*\,;\ \Qcoh(Y)\bigr)\;=\;\Gamma\bigl(Y^{\phi},\ \mathcal{O}\bigr),
+\]
+即不动点上的整体函数\,[t=00:50:31]。证明用的是 $\Qcoh(Y)$ 的\textbf{自对偶性}：
+余单位由 $\boxtimes$、限制到对角、取整体截面复合而成；单位由 $\mathcal{O}_Y$ 沿对角的前推给出
+\,[t=00:51:39]。把迹的图表写成「拉回—推前—推前—拉回—推前」的之字形，
+再用 base change，那个纤维积恰好是 $\phi$ 的不动点\,[t=00:55:00]。
+
+\subsection{二范畴与 2-态射}
+
+$DG$ 范畴不只是范畴而是二范畴，于是迹多出一层结构：给定两个可对偶范畴 $C_1,C_2$、
+自函子 $F_1,F_2$，以及 $\phi\colon C_1\to C_2$（要求 $\phi$ 有连续右伴随），
+方形只交换到自然变换 $\alpha$，就得到两个迹之间的映射\,[t=00:57:22]。特例是 Chern 类构造：
+一个紧对象加一个映射 $c\to F(c)$，给出迹里的一个元素\,[t=00:58:46]。
+
+\subsection{可构造层这一步为何失效}
+
+把 $C$ 换成可构造层，同一算法\textbf{不成立}。原因是 $\Qcoh$ 情形用的关键性质——
+外积 $\boxtimes$ 是等价——对可构造层不再成立\,[t=01:01:27]。于是只能得到单向映射，
+而且离同构很远\,[t=01:01:54]。取 $\phi=\Frob$ 时，不动点就是 $Y(\Fq)$，是离散集，
+对偶化层与常值层一致，于是得到函数；讲者把这个映射叫\textbf{局部项}，并说它是
+Grothendieck 层→函数字典的范畴化身\,[t=01:03:14]。带映射 $\alpha\colon F\to\Frob^*(F)$ 的对象
+给出迹里的元素，其像正是 Grothendieck 用 Frobenius 逐点迹给出的那个函数\,[t=01:04:34]。
+
+\section{取 Frobenius 的迹：主定理与最后的猜想（01:08:01--01:21:02）}
+
+本节要回答的问题：把机器开到 $\Bun$ 上，能得到经典侧的自守函数吗？
+
+\subsection{主定理}
+
+先看全范畴：局部项给出
+\[
+  \Tr\bigl(\Frob_*\,;\ \Shv(\Bun)\bigr)\ \longrightarrow\ \Funct_c\bigl(\Bun(\Fq)\bigr),
+\]
+而右边正是自守函数空间；这个映射远非同构\,[t=01:08:21]。定理是：把它复合上
+「幂零奇异支撑子范畴的迹 → 全范畴的迹」，得到的映射\textbf{是同构}，即
+\[
+  \Tr\bigl(\Frob_*\,;\ \Shv_{\Nilp}(\Bun)\bigr)\ \xrightarrow{\ \sim\ }\ \Funct_c\bigl(\Bun(\Fq)\bigr).
+\]
+讲者说这是全系列的中心结果\,[t=01:10:08]。他补了一句：迹一般只是链复形，各次项都可能非零；
+这里却只有 $0$ 次项，这一点远非先验\,[t=01:11:22]。
+
+\slq{01:09:51}{It's crucially important that you work not with all sheaves, but with sheaves with nilpotent singular support.}
+
+\subsection{算术局部系统与 Lafforgue 的作用}
+
+$\LocSysR$ 上带 Frobenius，于是可以定义
+$\LocSysAr:=(\LocSysR)^{\Frob}$，即限制变分叠的 Frobenius 不动点\,[t=01:11:44]。
+讲者说 Shin、Wen、Zhu、Schultz 对该叠各有不同的定义，此处取的是他自己的定义\,[t=01:12:18]。
+把上一节算出的迹作用在作用图表上，得到\,[t=01:13:28]：
+\[
+  \Gamma\bigl(\LocSysAr,\mathcal{O}\bigr)\otimes \Funct_c\bigl(\Bun(\Fq)\bigr)
+  \ \longrightarrow\ \Funct_c\bigl(\Bun(\Fq)\bigr),
+\]
+这正是 V.~Lafforgue 的那个作用——即第 1 讲末尾说的「整体函数代数作用在自守函数上」
+\,[t=01:14:02]。讲者说，也就是说经典侧的作用是几何侧作用的 Frobenius 迹\,[t=01:14:22]。
+
+\subsection{最后一步：把猜想也取迹}
+
+把限制变分的几何 Langlands 猜想两边取迹，左边按主定理是自守函数。右边须用 $\IndCoh$ 而非
+$\Qcoh$，这一步「看似只是小变动，其实很要紧」：取迹后出现的不是结构层而是\textbf{对偶化层}
+\,[t=01:17:39]。又因为 $\LocSysR$ 是局部完全交、而其 Frobenius 不动点不再是局部完全交，
+结构层与对偶化层差得很远\,[t=01:18:17]。于是猜想是：
+\[
+  \Funct_c\bigl(\Bun(\Fq)\bigr)\ \overset{?}{=}\ \Gamma\bigl(\LocSysAr,\ \omega\bigr).
+\]
+\slq{01:18:52}{Maybe the first conjecture that tells you what the space of automorphic functions is in terms of Galois side.}
+讲者说，做法就是：取 Galois 表示的叠、取对偶化层、取整体截面\,[t=01:19:02]。
+
+\section{讲者留下的问题与问答（01:21:02--01:36:32）}
+
+正课在 01:19:20 结束，后面的问答里有几个真问题，逐条记下。
+
+\subsection{为什么要把变分限制住\,[t=00:24:45]}
+见第 2 节：限制到有限维目标范畴等价于取形式完备化；讲者用幂零理想给出代数论证，
+并说这正是「restricted」一词的来历。
+
+\subsection{半单是什么意思；原猜想右端为何只有 restricted\,[t=00:34:23]}
+答：半单就是不可约局部系统的直和。至于右端，取决于「层」指什么：可构造层只能看到
+restricted 那一块；用全部 Betti 层时，右端是整个 $\LocSysB$ 上的 $\IndCoh_{\Nilp}$，
+左边则是\textbf{集论支撑}在 $\LocSysR$ 上的那些拟凝聚层\,[t=00:37:08]。
+
+\subsection{有没有行列式的范畴版本；$\Vect$ 是否限有限维\,[t=00:48:58]}
+答：没有行列式——行列式要用外幂，那是维度的东西，范畴里只有迹。另外 $\DGCat$ 里的
+$\Vect$ 不限有限维，所以迹一般是无穷维的\,[t=00:56:17]。
+
+\subsection{不动点叠要不要导出拉回；固定 Lagrangian 支撑时 $\boxtimes$ 等价吗\,[t=01:06:06]}
+答：要，那个不动点确是导出纤维积；但可构造层感受不到导出结构——概形与其既约子概形上的
+可构造层是同一个范畴\,[t=01:06:42]。至于 $\boxtimes$：Betti 情形下固定 Lagrangian 支撑时是等价，
+正特征下绝对不是；这个不等价「非常实质」，正是可构造层上算不出同构的根源\,[t=01:07:17]。
+
+\subsection{低维情形下左边的迹长什么样\,[t=01:10:20]}
+答：$\Vect$ 指链复形，迹是 Hochschild 同调，一般各次都有；这里只有 $0$ 次，是定理的一部分。
+
+\subsection{混合层有没有特殊作用；「Frobenius 不动点」指哪一种\,[t=01:20:19]}
+答：不知道。带 Weil 结构的层给出迹空间里的元素，但混合性没有扮演可辨认的角色\,[t=01:21:02]。
+讲者在这里区分两件事：一是「层连同到它 Frobenius 平移的映射」（弱 Weil 结构），
+二是「叠的 Frobenius 不动点」。后者的点是算术局部系统，即平展基本群到 $\GL_n$ 的表示
+\,[t=01:22:52]。
+
+\subsection{这些 Hecke 算子与经典模形式的 Hecke 算子什么关系\,[t=01:23:57]}
+答：把 $\Bun(\Fq)$ 换成模曲线、把闭点换成素数；$p$ 处的对应分类「一对椭圆曲线加上核为
+$\mathbb{Z}/p\mathbb{Z}$ 的 $p$ 次同源」\,[t=01:26:00]。理想化地重写两件事，就得到同一个东西。
+
+\subsection{partial Frobenius 在迹形式体系里在哪里\,[t=01:14:51]}
+答：见四位作者那篇论文的第五节，那里在模型情形下解释了如何从迹形式体系得到 partial Frobenius。
+
+\subsection{能不能加级结构；有分歧时怎么办\,[t=01:27:33]}
+答：谱作用可以有带级结构的版本，但没写下来；几何 Langlands 猜想没有对应版本，
+所以不能指望纯用 Galois 数据描述有分歧的自守函数，还必须给局部数据\,[t=01:28:29]。
+
+\subsection{能按全部局部系统做更细的分解吗；半单化参数怎么延拓成真参数\,[t=01:31:08]}
+答：不能。$\Qcoh(Y)$ 在 $C$ 上的作用只好像「按 $Y$ 的点分解 $C$」，而真能拆成直和的只有
+连通分支；就像多项式作为自身的模，没法真的按 $\mathbb{A}^1$ 的点拆开\,[t=01:32:02]。
+关于延拓：讲者不同意这个提法——经典自守表示能看到的就只有半单化参数，这正是 Varshavsky
+证明的；几何故事能区分更多，经典故事不能\,[t=01:33:20]。
+
+\subsection{$\ell$ 进情形 $\boxtimes$ 失效的反例\,[t=01:34:04]}
+答：在 $\mathbb{A}^1\times\mathbb{A}^1$ 上取零 Lagrangian，函数 $\exp(xy)$ 是光滑的，
+却写不成两个因子上的张量积\,[t=01:34:26]。野分歧正是障碍；若其中一个因子光滑且 proper，则成立
+\,[t=01:34:43]。
+
+\section{术语}
+
+只列本讲反复出现的 14 个；完整 37 条（含等级、术语库依据、首次出现时间）见
+\texttt{source/terms.tsv}。
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+英文 & 中文 & 首次出现 & 依据\\
+\midrule
+local system & 局部系统 & 00:08:05 & 术语库 A confirmed\\
+nilpotent singular support & 幂零奇异支撑 & 00:11:05 & 术语库 I frozen\\
+Hecke functor & Hecke 函子 & 00:11:25 & 术语库 I frozen\\
+quasi-coherent sheaves & 拟凝聚层 & 00:12:19 & 术语库 A confirmed\\
+ind-coherent sheaves & 归纳凝聚层 & 00:14:24 & 术语库 A confirmed\\
+restricted variation local system & 限制变分局部系统 & 00:16:31 & 本条新增\\
+formal completion & 形式完备化 & 00:22:37 & 术语库 A confirmed\\
+semisimple local system & 半单局部系统 & 00:23:28 & 本条新增\\
+character sheaf & 特征标层 & 00:33:33 & 术语库 I frozen\\
+categorical trace & 范畴迹 & 00:42:01 & 术语库 B candidate\\
+Hochschild homology & Hochschild 同调 & 00:48:09 & 术语库 A confirmed\\
+local term & 局部项 & 01:03:23 & 本条新增\\
+arithmetic local system & 算术局部系统 & 01:11:44 & 本条新增\\
+automorphic function & 自守函数 & 01:08:22 & 主干已登记（VLN-002）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{章节时间轴}
+
+完整 43 条（含开场设备调试、中段问答、结尾道别）见 \texttt{source/timeline.jsonl}；
+下表是骨架。
+
+\begin{center}\small
+{\small
+\begin{longtable}{@{}p{1.9cm}p{9.45cm}@{}}
+\toprule
+时间 & 内容\\
+\midrule\endhead
+\bottomrule\endfoot
+00:00:00 & 开场前：设备连接；转写首句在 00:02:32\\
+00:02:32 & 调试 Zoom，请人把自己设为 iPad 共同主持\\
+00:04:57 & 等人、寒暄；在线人数从 31 人往上加\\
+00:07:39 & 主持人欢迎，讲者说要给整个系列收尾\\
+00:07:56 & 复习：$\LocSysB$ 的定义与目标范畴的三种写法\\
+00:10:56 & 幂零奇异支撑子范畴的刻画；$A$ 的作用等于 $T$\\
+00:13:36 & 「几乎自由」；左右两个 $\Nilp$ 含义不同\\
+00:15:14 & 转向经典；定义 $\LocSysR$\\
+00:17:55 & 普适对象 $A$；「系列最重要的定义」\\
+00:20:05 & 更正笔误；两个几何对象与它们之间的映射\\
+00:22:06 & 形式完备化的不交并；不可约局部系统给「胖点」\\
+00:24:45 & 问：限制到有限维为何得到形式完备化\\
+00:28:41 & 「restricted」得名于限制变分；平行定理\\
+00:30:36 & 问：$T$ 是什么；$A$ 的作用唯一刻画它\\
+00:33:16 & Laumon 1987；范畴按半单化分裂\\
+00:34:17 & 类比特征标层；幂零版几何 Langlands 猜想\\
+00:36:18 & $\GL_n$ 时猜想接近定理；几何部分收尾\\
+00:39:02 & 问：原猜想右端在全部局部系统上\\
+00:43:23 & 新话题：$\Fq$ 底域、Frobenius 与范畴迹\\
+00:48:19 & 迹的复习：从向量空间到 DG 范畴\\
+00:51:04 & 问：行列式？算例：$\Qcoh(Y)$ 上 $\phi_*$ 的迹\\
+00:55:00 & 自对偶性与 base change：迹是不动点上的整体函数\\
+00:57:58 & 二范畴结构：2-态射给出迹之间的映射\\
+01:01:58 & 可构造层：外积不是等价，只有单向映射\\
+01:04:59 & 取 Frobenius：不动点 $=Y(\Fq)$，局部项\\
+01:08:01 & 主定理：幂零支撑子范畴上的迹同构于自守函数\\
+01:09:59 & 迹只在 $0$ 次；定义 $\LocSysAr$\\
+01:12:21 & 取作用图表的迹：恢复 Lafforgue 的作用\\
+01:15:02 & 猜想两边取迹：自守函数与 Galois 侧\\
+01:16:58 & $\IndCoh$ 而非 $\Qcoh$：出现对偶化层\\
+01:18:58 & 第一个用 Galois 侧说出自守函数是什么的猜想\\
+01:21:02 & 问答：混合层；$\Vect$ 与不动点叠\\
+01:23:57 & 问答：经典模形式的 Hecke 算子；级结构与分歧\\
+01:28:00 & 问答：结构层与对偶化层；更细的分解；半单参数\\
+01:33:06 & 问答：$\ell$ 进情形 $\boxtimes$ 的反例；野分歧\\
+01:35:11 & 道别\\
+\end{longtable}
+}
+\end{center}
+
+\section{方法与可信度}
+
+\begin{itemize}
+  \item \textbf{转写}：faster-whisper large-v3（本地 CTranslate2，int8，CPU），948 行分段覆盖
+  5,792.4 秒。ASR 错字按上下文与手写页规整（\texttt{Banji/banana/bungee} $\to$ $\Bun$、
+  \texttt{intko} $\to$ $\IndCoh$、\texttt{loxis} $\to$ LocSys、\texttt{hege} $\to$ Hecke、
+  \texttt{Lomond} $\to$ Laumon、\texttt{kashivari shapiro} $\to$ Kashiwara--Schapira、
+  \texttt{vansana} $\to$ Varshavsky、\texttt{churn class} $\to$ Chern 类）；不改句法、不删重复。
+  \item \textbf{抽帧}：从 \texttt{\_local/frames/detail/} 取 11 帧逐张看原图，核对 11 处公式与记号：
+  (1) $\Hom(\Spec R,\LocSysB)$ 的三重等价；(2) $\Hom(\Spec R,\LocSysR)$ 的目标范畴；
+  (3) $A\in\Qcoh(\LocSysR)\otimes\Shvlc(X)$；(4) $\Shvc\subset\Shvlc$；
+  (5) $\{F:T(F)\in\Shv(\Bun)\otimes\Shvlc(X)\}=\Shv_{\Nilp}(\Bun)$；
+  (6) $\Shv_{\Nilp}(\Bun)\simeq\IndCoh_{\Nilp}(\LocSysR)$；
+  (7) $\End_{\Vect}(\Vect,\Vect)=\Vect$；(8) 二范畴方形与「$\phi$ 有连续右伴随」；
+  (9) $Y^{\phi}=Y(\Fq)$ 与局部项；(10) $\Gamma(\LocSysAr,\mathcal{O})$ 作用在 $\Funct_c$ 上；
+  (11) $\mathbb{A}^1\times\mathbb{A}^1$ 上的 $\exp(xy)$。
+  画面右下角 Notability 页码最后读到 $17/18$，讲义规模约 18 板。
+  \item \textbf{未做}：没有逐句回听录音；英文直引仍是 ASR 原文。讲义规模按抽帧所见页码估计，
+  未逐页清点。
+  \item \textbf{「待回看」清单}（本讲不确定处，均已在此声明，正文不外推）：
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+    \item $\LocSysR$ 的定义式里，手写板写作 $\Spec(R)\otimes\Shv_{\mathrm{loc.const}}(X)$，
+          而 $\Spec(R)$ 不是环；ASR 亦作「spec R tensor ...」。正文按前一块板的
+          $R\text{-}\mathrm{mod}\otimes\Shvlc(X)$ 写。\textbf{〔此处记号待回看〕}
+    \item 01:04:21 处的「weak V structure / weak-based structure」，ASR 听不清；
+          按 Grothendieck 字典的通行说法读作\textbf{弱 Weil 结构}（层连同到 Frobenius 平移的映射）。
+          \textbf{〔此处听写不清，待回看〕}
+    \item 01:12:18 的四个人名「Shin、Wen、Zhu、Schultz」为 ASR 原文，未核。
+          \textbf{〔人名待回看〕}
+    \item 01:10:08 讲者说主定理出自「我们的长论文」，论文名与确切假设未在音轨中出现，
+          正文只写「讲者所称的中心结果」，不补引用。\textbf{〔出处待回看〕}
+    \item 手写板上 $\Shv_{\Nilp}(\Bun)$ 一侧的上标（是 $\mathrm{cstr}$ 还是别的）在抽帧里被裁掉，
+          正文不写该上标。\textbf{〔此处记号待回看〕}
+  \end{enumerate}
+  \item \textbf{B 级意味着什么}：转写完整、时间轴逐条对过 ASR 窗口、11 处公式经手写页抽核；
+  但没有逐句回听，英文直引未做听感核对，故不标 A。凡上面「待回看」五条涉及的数学，
+  读时请回录像对应时刻。
+\end{itemize}
+
+\section*{引用与权利}
+\addcontentsline{toc}{section}{引用与权利}
+
+\begin{quote}\small
+Dennis Gaitsgory. \emph{Classical and geometric Langlands over function fields}（第 5 讲）.
+华罗庚讲座（Hua Luogeng Lecture），Tsinghua University，2021-12-12. 01:36:32.
+\\
+本导读：数译 \texttt{13\_lecture\_notes/VLN-006}（2026-12-13，B 级）。
+\\
+讲者观点与手写内容归讲者；本导读的中文叙述、结构、时间轴与术语对齐为整理者自产，
+以 CC BY 4.0 发布。\textbf{手写页截图、录像与关键帧不入仓}；需要回看请用来源链接。
+\end{quote}
+
+\end{document}
