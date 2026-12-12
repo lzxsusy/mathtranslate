@@ -23,17 +23,7 @@
 三个平台的 Description 统一写：
 
 ```
-<<<<<<< HEAD
-<<<<<<< HEAD
-数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->262<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,224<!--/stats--> 资料卡 / Lean 4 对齐
-=======
-数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->262<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,224<!--/stats--> 资料卡 / Lean 4 对齐
-=======
-数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->262<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,224<!--/stats--> 资料卡 / Lean 4 对齐
-=======
-数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->262<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,224<!--/stats--> 资料卡 / Lean 4 对齐
->>>>>>> 237fb7d21 (SY02-76 GLC II 精读加注本 v1.1：521 页成品 + 导读 + 176 条译注 + glc2 17 卡)
->>>>>>> atomgit/main
+数译 Shuyi：面向中文数学的开源语料库——<!--stats:projects.total-->264<!--/stats--> 部译注 / <!--stats:corpus.paragraphs-->51,496<!--/stats--> 段语料 / 2,400 术语 / <!--stats:datasets.cards_total-->3,258<!--/stats--> 资料卡 / Lean 4 对齐
 ```
 
 GitHub Topics 粘贴（逗号分隔，最多 20 个）：

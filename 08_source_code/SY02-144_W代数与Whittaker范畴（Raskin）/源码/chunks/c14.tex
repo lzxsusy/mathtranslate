@@ -1,0 +1,656 @@
+\appendix
+
+\section{滤过、Harish-Chandra 模与半无限上同调}\label{a:hc}
+
+\subsection{}
+
+本附录中，我们给出（量子）Drinfeld--Sokolov 约化 $\Psi:\widehat{\fg}_{\kappa}\mod \to \Vect$ 的一个略非标准的构造，并讨论它与各种滤过的相容性。这些材料支撑 \S \ref{s:ds} 的计算。
+
+\subsection{}\label{ss:sinf-intro}
+
+我们在这里的处理相当冗长，但这并不反映内容的分量。这里只有少量想法，我们在此把它们概括为若干值得留意的主题：
+
+\begin{itemize}
+
+\item 回忆 Drinfeld--Sokolov 函子定义为 $M \mapsto C^{\sinf}(\fn((t)),\fn[[t]],M \otimes (-\psi))$，其中 $C^{\sinf}$ 是\emph{半无限上同调}函子。应当把这个函子想成「沿 $\fn[[t]]$ 的上同调、沿 $\fn((t))/\fn[[t]]$ 的同调」，尽管这并不完全说得通。这里我们回忆：上同调对预有限维 Lie 代数表现良好\footnote{例如是连续的——至少在对源范畴作适当定义时如此。}，而同调对「离散」Lie 代数（即未赋拓扑者）表现良好。
+
+我们给出这个半无限上同调函子的一个略非标准的处理，避开无关的 Clifford 代数。我们改为定义：
+
+\[
+C^{\sinf}(\fn((t)),\fn[[t]],-) \coloneqq 
+\underset{n \geq 0}{\colim} \, 
+C^{\dot}(\Ad_{-n\check{\rho}(t)} \fn[[t]],-)
+[\dim (\Ad_{-n\check{\rho}(t)} \fn[[t]]/\fn[[t]])].
+\]
+
+\noindent 这里我们回忆：对有限维 Lie 代数，Lie 代数上同调与同调相差一个行列式扭转与一个上同调平移，因此（在这些扭转与平移的意义下）关于该 Lie 代数同时具有协变与反变函子性。对预有限维 Lie 代数，其 Lie 代数上同调中还留有此事的痕迹，它给出上述余极限中的结构态射。（所以事实上，我们本应再补上一条线 $\det(\Ad_{-n\check{\rho}(t)} \fn[[t]]/\fn[[t]])$ 的扭转，才能使上述结构映射成为典范的。）
+
+人们为构造这类态射倾注了如此多的注意力。
+
+\item 另一个主要主题是\emph{滤过}。
+
+第一个问题是：给定 Lie 代数上的一个（PBW）滤过模，它的上/同调如何滤过？其分次伴随是什么？
+
+但在处理（有限或仿射）$\sW$-代数时还有一个更微妙之处：人们希望对应于 $\fn$ 的特征 $\psi$（或类似地，对应于 $\fn((t))$ 的特征）的一维模，其分次伴随是 $\QCoh(\fn^{\vee}) = \Sym(\fn)\mod = \gr_{\dot} U(\fn) \mod$ 中位于 $\psi \in \fn^{\vee}$ 的 skyscraper sheaf（摩天楼层）。然而这不可能：它是一个分次模，因而必须位于 $\fn^{\vee}$ 的原点。
+
+这一问题的（标准）解决办法是 \emph{Kazhdan--Kostant} 方法，它用 $\check{\rho}:\bG_m \to T$ 来\emph{扭转}滤过。这是在 $\sW$-代数上获得（非导出）滤过的\emph{唯一}典范方式。
+
+最后，我们用\emph{双滤过}来强调 PBW 滤过与 Kazhdan--Kostant 滤过之间的关系；这部分材料在 \S \ref{s:ds} 中用于解决涉及某些 Kazhdan--Kostant 滤过的一个微妙同调代数问题。
+
+\end{itemize}
+
+以上每一条都归结为关于 Lie 代数上/同调、以及它与 Harish-Chandra 条件之关系的完全初等的构造与陈述。
+
+本节之所以这么长，更多是出于一种坚持：以强调范畴面貌的方式来展开这套理论。一个首要原因是：遵循 \cite{dmod-aff-flag}，$\fg[[t]]$ 或 $\fg((t))$-模的导出范畴颇为微妙，通过范畴而非（拓扑）代数来理解它更好。然而这要求有某种一般的形式化，来处理\emph{范畴}上的滤过，而非代数及其模上的滤过。
+
+本节还把这套理论放进 \cite{grbook} 的 $\IndCoh$ 形式化中。好处是它为 Lie 代数上同调提供了一个稳健的框架，不依赖显式公式。但这也解释了篇幅的一部分：我们详细解释了一些初等的点，希望这对理解该形式化有所教益。我们还希望 $\IndCoh$ 式的处理能让人感受到事情为何如此，以及为何不可能是别的样子。
+
+最后，我们建议读者参看 \S \ref{ss:fil-summary}：那里给出了本节实际所需内容的另一份小结，这也有助于辨明这里最重要的是什么。
+
+\subsection{滤过}\label{ss:fil-intro}
+
+我们先讲一些关于滤过的抽象语言。
+
+\begin{defin}
+
+设给定 $\sC \in \DGCat_{cont}$。$\sC$ 上的一个\emph{滤过}，是如下数据：一个 $\widetilde{\sC} \in \QCoh(\bA_{\hbar}^1/\bG_m)\mod$，外加一个同构\zhnote{[译者按（无外部依据）：定义在此处先用 $\Fil \sC$ 指称所给的数据 $\widetilde{\sC}$，即令 $\Fil\sC \coloneqq \widetilde{\sC}$；紧随的那个同构正是要求它在开点处的纤维等同于 $\sC$，此处并不构成循环定义。]}：
+
+\[
+\sC \simeq
+\Fil \sC 
+\underset{\QCoh(\bA_{\hbar}^1/\bG_m)}{\otimes} 
+\QCoh((\bA_{\hbar}^1\setminus 0)/\bG_m) = 
+\underset{\QCoh(\bA_{\hbar}^1/\bG_m)}{\otimes} 
+\Vect.
+\]
+
+\noindent 这里 $\bA_{\hbar}^1$ 是以 $\hbar$ 为坐标的 $\bA^1$，$\bG_m$ 按逆位似作用\footnote{这是为了使 $\hbar \in \Gamma(\bA_{\hbar}^1,\sO_{\bA_{\hbar}^1})$ 关于该 $\bG_m$-作用的权为 $1$：我们提醒，当群作用在一个概形上时，诱导到函数代数上的作用公式里会出现一个相反的符号。}。
+
+$\Fil \sC$ 的一个对象称为 $\sC$ 的\emph{滤过}对象。注意有典范的限制函子 $\Fil \sC \to \sC$。对 $\sF \in \sC$，我们把 $\sF$ 到 $\Fil \sC$ 的一个扩充 $\widetilde{\sF}$ 称为 $\sF$ 上的一个\emph{滤过}。
+
+若给定一个 $\QCoh(\bA_{\hbar}^1/\bG_m)$-线性函子 $\Fil F: \Fil \sC \to \Fil \sD$ 的数据，便称滤过范畴之间的态射 $F:\sC \to \sD$ 是\emph{滤过的}。
+
+\end{defin}
+
+用 \cite{shvcat} 的语言，我们会说 $\Fil \sC$ 是 $\bA_{\hbar}^1/\bG_m$ 上的一个\emph{范畴的层}，其在该叠开点处的纤维为 $\sC$。
+
+\begin{notation}
+
+对如上所述的滤过范畴\footnote{我们使用这个术语，尽管我们的范畴总是特殊类型的：DG 且余完备。} $\sC$，以 $\sC^{cl}$ 记 $\Fil \sC$ 在 $0$ 处的纤维；它称为\emph{半经典范畴}。注意 $\bG_m$ 弱作用于 $\sC^{cl}$。对滤过对象 $\sF \in \sC$，以 $\gr_{\dot} \sF$ 记 $\sC^{cl}$ 中由取 $\hbar = 0$ 处的纤维得到的对象。注意 $\gr_{\dot}(\sF)$ 来自 $\sC^{cl,\bG_m,w}$ 的一个对象，我们也把它记作 $\gr_{\dot}(\sF)$。对滤过函子 $F: \sC \to \sD$，我们得到函子 $F^{cl}:\sC^{cl} \to \sD^{cl}$，称之为相应的\emph{半经典}函子。
+
+\end{notation}
+
+\begin{example}\label{e:filt-vect}
+
+$\Vect$ 带有典范滤过，$\Fil \Vect \coloneqq \QCoh(\bA_{\hbar}^1/\bG_m)$。\footnote{于是我们可以把原来的定义改写得更形象：滤过范畴就是（$\DGCat_{cont}$ 中的）$\Fil \Vect$-模范畴。}此时，滤过对象就是带一个次数 $1$ 自同态的 $\bG_m$-表示。$\bG_m$-表示等同于 $\bZ$-分次向量空间，我们把这个分次向量空间的第 $n$ 项暗示性地记作 $F_n(V)$。于是该次数 $1$ 自同态就是一列映射 $F_n(V) \to F_{n+1}(V)$。
+
+$\Vect$ 中的诱导对象由把该次数 $1$ 自同态 $\hbar$ 可逆化并取次数 $0$ 分量得到：这由余极限 $V \coloneqq \colim_n F_n(V)$ 算出。（于是在这个形式化中，滤过按定义就是穷尽的。）我们通过取 $\hbar$ 作用在 $\oplus_n F_nV$ 上的余核来计算 $\gr V$，它就是 $\oplus_n \Coker(F_{n-1} V \to F_n V)$。在本例中，我们以 $\gr_n V$ 记第 $n$ 个直和项。
+
+\end{example}
+
+\begin{example}\label{e:cnst-fil}
+
+把 $\Vect$ 换成一般的 $\sC$，上例即可推广：它有由范畴 $\sC \otimes \QCoh(\bA_{\hbar}^1/\bG_m)$ 定义的典范滤过，上面的计算照样成立。我们称之为 $\sC$ 上的\emph{常值}滤过。
+
+\end{example}
+
+\begin{example}\label{e:filt-ass}
+
+对滤过结合 DG 代数 $A$，Rees 构造给出一个代数对象 $A_{\hbar} \in \QCoh(\bA_{\hbar}^1/\bG_m)$，其一般纤维为 $A$。于是范畴 $\Fil A\mod \coloneqq A_{\hbar}\mod(\QCoh(\bA_{\hbar}^1/\bG_m))$ 给出 $A\mod$ 上的一个滤过。注意 $A\mod^{cl}$ 是 $\gr_{\dot} A$-模的 DG 范畴。诱导函子 $A\mod \to \Vect$ 是典范滤过的。
+
+\end{example}
+
+\begin{example}\label{e:fil-gm}
+
+设 $\sC$ 带有 $\bG_m$ 的弱作用。则定义：
+
+\[
+\Fil \sC \coloneqq 
+\sC^{\bG_m,w} \underset{\Rep(\bG_m)}{\otimes} 
+\QCoh(\bA_{\hbar}^1/\bG_m).
+\]
+
+\noindent 这里 $\Rep(\bG_m)$ 作用在这些范畴中的每一个上，如同作用在任何弱 $\bG_m$-不变量上一样。这个张量积按显然的方式被视为受 $\QCoh(\bA_{\hbar}^1/\bG_m)$ 作用。注意这确实定义了 $\sC$ 上的一个滤过，并且有典范函子 $\sC^{\bG_m,w} \to \Fil \sC$，它由与 $\bA_{\hbar}^1/\bG_m$ 的结构层作外积给出。
+
+具体地说，设 $\sC = A\mod$，其中 $A = \oplus_{i\in \bZ} A^i$ 是 $\bZ$-分次代数。注意 $A$ 从其分次继承一个滤过：令 $F_i A = \oplus_{j \leq i} A^j$。\footnote{几何上，这个构造相当于沿映射 $\bA_{\hbar}^1/\bG_m \to \bB \bG_m$ 拉回。}于是 $\Fil A\mod$ 是该滤过代数上滤过模的 DG 范畴。此时，函子 $A\mod^{\bG_m,w} \to \Fil A\mod$ 把一个分次模用与上面相同的构造变成一个滤过模。
+
+\end{example}
+
+\subsection{}
+
+下文我们将使用如下术语：若对所有 $i \ll 0$ 都有 $F_i V = 0$，则称滤过向量空间 $F_{\dot} V$ \emph{下有界}。注意函子 $\gr_{\dot}:\Fil\Vect \to \Vect$ 限制到滤过下有界的滤过向量空间所构成的全子范畴上是保守的。\footnote{尽管「下有界」对一般的滤过范畴说不通，滤过的\emph{（导出）完备性}却可以。不过我们不会在实质的一般性层面使用这个概念，只指出：在我们的许多例子中它并不那么容易验证。}
+
+\subsection{有限维设定}
+
+我们的半无限上同调形式化将从有限维设定搭建起来，所以我们花些时间讨论这一情形。
+
+我们固定一个有限维 Lie 代数 $\fh \in \Vect^{\heart}$。
+
+\subsection{}\label{ss:pbw}
+
+$U(\fh)$ 上的\footnote{就个人而言，我觉得接下来的讨论不怎么有趣，但其 Harish-Chandra 推广（我们下面会讨论）至少多少澄清了一些事情。}PBW 滤过定义了 $\fh\mod$ 上的一个滤过，且 $\fh\mod^{cl} = \QCoh(\fh^{\vee})$。
+
+这里有一个更几何的视角。以 $\exp(\fh)$ 记与 $\fh$ 相伴的形式群。回忆 $\fh\mod = \IndCoh(\bB \exp(\fh))$，于是遗忘函子对应于到点的 $!$-拉回。
+
+我们有 $\bA_{\hbar}^1$ 上诱导的 Lie 代数族 $\fh_{\hbar}$，它由 $\fh \otimes \sO_{\bA_{\hbar}^1}$ 给出，括号取来自 $\fh$ 的括号乘以 $\hbar$。这个族显然是 $\bG_m$-等变的，故定义了 $\bA_{\hbar}^1/\bG_m$ 上的 Lie 代数 $\Fil \fh$。$\Fil\fh$ 的一般纤维是 $\fh$，特殊纤维则是\emph{赋予 abel Lie 代数结构}的向量空间 $\fh$。我们指出，后一个 abel Lie 代数的底层形式群是 $\fh_0^{\wedge}$，即\emph{向量空间 $\fh$} 在 $0$ 处的形式完备化；我们在多处使用这个记号以强调其 abel 本性。
+
+因此我们得到 $\Fil \fh\mod \coloneqq \IndCoh(\bB \exp(\Fil\fh))$，它是 $\fh\mod$ 上的一个滤过。注意「特殊纤维」$\fh\mod^{cl}$ 是 $\IndCoh(\bB \fh_0^{\wedge}) = \Sym(\fh)\mod = \QCoh(\fh^{\vee})$。
+
+\begin{warning}
+
+出于显然的理由，我们更愿意把 $\IndCoh(\bB \fh_0^{\wedge})$ 想成 $\QCoh(\fh^{\vee})$，同时记住这个范畴实际上来自一个交换形式群的分类空间。记住这一点的一部分含义是：要把「这一过渡中发生了对偶」内化于心，于是各种拉回与推前会互换。例如，纤维函子 $\Sym(\fh)\mod \to \Vect$（对应于 $!$-拉回 $\Spec(k) \to \bB \fh_0^{\wedge}$）变成整体截面 $\QCoh(\fh^{\vee})\to \Vect$。
+
+\end{warning}
+
+\begin{example}
+
+$U(\fh)$ 是滤过的，其分次伴随是 $\fh^{\vee}$ 的结构层。
+
+\end{example}
+
+\begin{warning}\label{w:fil-abelian}
+
+构造 $\fh \mapsto \Fil \fh$ 有一些微妙之处。我们可以改写其输出：$\Fil \fh \in \LieAlg(\QCoh(\bA_{\hbar}^1/\bG_m))$ 等同于 $\fh$ 上的一个滤过，加上该滤过向量空间上的一个 Lie 括号，它延拓 $\fh$ 上原有的括号。在我们的情形中，滤过为 $i \leq 0$ 时 $F_i \fh = 0$、$i>0$ 时 $F_i \fh = \fh$，于是括号 $[-,-]:F_i \fh \otimes F_j \fh \to F_{i+j} \fh$ 恰好穿过 $F_{i+j-1}\fh$（因而 $\gr_{\dot} \fh$ 是 abel 的，正如我们所预期）。特别地，$\fh = \gr_1 \fh$。
+
+当 $\fh$ 是 abel 时，这略有迷惑性：由于一般纤维与特殊纤维相同，很容易错误地把这个滤过与常值滤过混为一谈。
+
+\end{warning}
+
+\subsection{}
+
+现在回忆函子：
+
+\[
+C_{\dot}(\fh,-):\fh\mod \to \Vect
+\]
+
+\noindent 对应于 $\bB \exp(\fh)$ 的 $\IndCoh$-推前函子。因此我们看到，这个函子是自然滤过的，即它扩充为 $\Fil\fh\mod \to \Fil\Vect$。注意相应的半经典函子 $\QCoh(\fh^{\vee}) \to \Vect$ 是到 $0$ 的 $*$-限制。
+
+\begin{rem}\label{r:filt-chev-hom}
+
+设 $F_{\dot} M \in \Fil\fh\mod$，为简单起见设 $M$ 落在该 $t$-结构的心中，且 $F_iM \into F_{i+1}M$。回忆 $C_{\dot}(\fh,M)$ 由如下复形计算：
+
+\[
+\ldots \to \Lambda^2 \fh \otimes M \to \fh \otimes M \to M \to 0 \to 0 \to \ldots
+\]
+
+\noindent 微分取适当者。于是 $C_{\dot}(\fh,M)$ 上得到的滤过的 $F_i$ 项为：
+
+\[
+\ldots \to \Lambda^2 \fh \otimes F_{i-2} M \to \fh \otimes F_{i-1} M \to F_i M \to 0 \to 0 \to \ldots
+\]
+
+\end{rem}
+
+\subsection{}
+
+此外，回忆 $\omega_{\bB \exp(\fh)}$ 是\emph{紧}的，其扩充 $\omega_{\bB \exp(\Fil\fh)}$ 也是。\footnote{这里实质地用到了我们对 $\fh$ 的假设。我们回忆，任何形式预叠（在 \cite{grbook} 的意义下「带形变理论」）的 $\omega$ 上的标准滤过，在此情形下给出一个有界自由消解。这对应于 $U(\fh)$（或其 Rees 代数）的平凡模的标准消解。}
+
+注意 $\omega_{\bB \exp(\fh)}$ 对应于 $\fh\mod$ 中的平凡表示。因此，Lie 代数上同调函子：
+
+\[
+C^{\dot}(\fh,-):\fh\mod \to \Vect
+\]
+
+\noindent 带有典范的滤过结构，其分次 $\QCoh(\fh^{\vee}) \to \Vect$ 由到 $0 \in \fh^{\vee}$ 的 $(\QCoh,!)$-拉回给出，即从 $0$ 出发的推前函子的（连续）右伴随。
+
+\begin{rem}\label{r:filt-chev-coh}
+
+我们沿用注 \ref{r:filt-chev-hom} 的记号。回忆 $C^{\dot}(\fh,M)$ 由如下复形计算：
+
+\[
+\ldots \to 0 \to M \to \fh^{\vee} \otimes M \to \Lambda^2 \fh^{\vee} \otimes M 
+\to \ldots
+\]
+
+\noindent 微分取适当者。于是 $C^{\dot}(\fh,M)$ 上得到的滤过的 $F_i$ 项为：
+
+\[
+\ldots \to 0 \to F_i M \to \fh^{\vee} \otimes F_{i+1} M \to 
+\Lambda^2 \fh^{\vee} \otimes F_{i+2} M 
+\to \ldots
+\]
+
+注意（与 Lie 代数同调的情形不同）即使 $M$ 上的滤过满足 $F_{-1}M = 0$，也未必有 $F_{-1}C^{\dot}(\fh,M) = 0$（不过 $F_{-\dim \fh-1}C^{\dot}(\fh,M)$ 会为零）。
+
+\end{rem}
+
+\subsection{}
+
+我们现在回忆如下事实。
+
+\begin{lem}\label{l:lie-shift}
+
+有典范的函子同构：
+
+\[
+C^{\dot}(\fh,(-)\otimes \det(\fh)[\dim\fh]) \simeq C_{\dot}(\fh,-).
+\]
+
+\noindent
+
+此外，设我们把 $\det(\fh)[\dim\fh]$ 视为滤过 $\fh$-模，使得对所有 $i \geq 0$ 有 $F_{\dim\fh-i-1} \det(\fh)[\dim\fh] = 0$ 且 $F_{\dim\fh+i}\det(\fh)[\dim\fh] = \det(\fh)[\dim\fh]$。则该同构扩充为滤过函子的同构，诱导出到点 $0 \in \fh^{\vee}$ 的 $*$-限制与 $!$-限制之间通常那个「差一个扭转与平移」的同构。\zhnote{[译者按（无外部依据）：原文此处作「of filtered functors, g inducing the usual isomorphism」，多出一个孤立的「g」，本译文按显然的意图略去。本附录另有两处同类排印疏漏——「On associated, graded, this functor」当作「On the associated graded, this functor」，「the semi-cl\{cl\}assical $\Av_*^{cl}$」当作「the semi-classical $\Av_*^{cl}$」——均不影响数学内容。]}
+
+\end{lem}
+
+\begin{proof}
+
+回忆对任何 $M \in \fh\mod$（可以未加滤过），$C^{\dot}(\fh,M)$ 带有典范滤过 $F_{\dot}^{Chev} C^{\dot}(\fh,M)$（以非正整数为指标，但下有界），且 $\gr_{-i}^{Chev} C^{\dot}(\fh,M) = M \otimes \Lambda^i\fh^{\vee}[-i]$。类似地，沿 $0 \into \fh^{\vee}$ 的 $!$-限制函子带有同一分次伴随的滤过。人们立刻看出这两者「粘得起来」：$C^{\dot}(\fh,-)$ \emph{作为滤过函子}带有典范滤过。
+
+特别地，我们得到滤过函子 $\fh\mod \to \Vect$ 的自然变换：
+
+\[
+(-) \otimes \det(\fh)^{\vee}[-\dim \fh] \to C^{\dot}(\fh,-)
+\]
+
+\noindent 其中左端的 $\det(\fh)^{\vee}[-\dim \fh]$ 带有在次数 $-\dim \fh$ 处一次跳跃的滤过。把它作用在 $U(\fh)$ 上，我们断言复合
+
+\[
+\det(\fh)^{\vee}[-\dim \fh] \to 
+U(\fh) \otimes \det(\fh)^{\vee}[-\dim \fh] \to 
+C^{\dot}(\fh,U(\fh))
+\]
+
+\noindent 是滤过复形的同构。确实，只需在分次伴随的层面验证，而在那里该断言是标准的。
+
+然后注意：利用 $U(\fh)$ 上的（滤过）双模结构，$C^{\dot}(\fh,U(\fh))$ 实际上可以看作滤过 $\fh$-模。我们断言上述计算在附加这一结构后仍成立，其中 $\det(\fh)^{\vee}$ 按显然的方式看作 $\fh$-模。
+
+确实，若通过\emph{右}作用把 $U(\fh)$ 看作滤过 $\fh$-模，则态射
+
+\[
+U(\fh) \otimes \det(\fh)^{\vee}[-\dim \fh] \to C^{\dot}(\fh,U(\fh))
+\] 
+
+\noindent 按定义就是滤过 $\fh$-模的态射。此外，由标准论证，若改为通过\emph{伴随}作用把 $U(\fh)$ 看作滤过 $\fh$-模，此事仍成立。这就证明了断言。
+
+现在注意：由通常的 Morita 理论，$C^{\dot}(\fh,U(\fh))$ 作为滤过 $\fh$-模的数据，完全等价于滤过函子 $C^{\dot}$ 的数据。于是结论由下述观察得出：
+
+\[
+C^{\dot}(\fh,U(\fh) \otimes \det(\fh)[\dim \fh]) = k =
+C_{\dot}(\fh,U(\fh))
+\] 
+
+\noindent 作为滤过 $\fh$-模成立。
+
+\end{proof}
+
+\begin{rem}
+
+从通常复形的视角看：对 $\fh$-模的复形 $M$，Lie 代数同调是 $M \otimes \Lambda^{\dot} \fh$，带适当的分次与微分；而上同调是 $M \otimes \Lambda^{\dot} \fh^{\vee}$。注意 $\Lambda^i \fh = \det(\fh) \otimes \Lambda^{\dim \fh - i} \fh^{\vee}$，再把微分与分次对应起来，即得断言。
+
+\end{rem}
+
+\begin{rem}
+
+这个同构归结为把 $C^{\dot}(U(\fh))$ 作为受 $\fh$ 作用的滤过复形（利用 $U(\fh)$ 上的双模结构）计算出来。由于断言说结果在某个上同调次数上是 $1$ 维的、且滤过只在一个次数处跳跃，上面的同构很容易被唯一地确定下来。
+
+\end{rem}
+
+\subsection{}
+
+我们还注意到，上述内容按自然的方式推广到（有限维、非导出的）Lie 代数之间的态射 $\fh_1 \to \fh_2$ 的情形。这里的「推广」是指：考虑结构映射 $\fh \to 0$ 便得到先前的讨论。
+
+我们提请读者注意引理 \ref{l:lie-shift} 在此情形下的下述推论，它在下文将起重要作用。以 $\ind_{\fh_1}^{\fh_2}:\fh_1\mod \to \fh_2\mod$ 记遗忘函子的左伴随。注意：把 $\ind_{\fh_1}^{\fh_2}$ 实现为 $\IndCoh$-推前，我们发现它自然是滤过的，且其半经典函子为沿 $\fh_2^{\vee} \to \fh_1^{\vee}$ 的拟凝聚拉回。
+
+\begin{cor}\label{c:coh-ind}
+
+有典范的滤过函子同构：
+
+\[
+C^{\dot}\Big(\fh_2,\ind_{\fh_1}^{\fh_2}\big((-) \otimes 
+\det(\fh_2/\fh_1)[\dim \fh_2/\fh_1]\big)\Big) = 
+C^{\dot}(\fh_1,-).
+\]
+
+\noindent 这里 $\det(\fh_2/\fh_1)[\dim \fh_2/\fh_1]$ 视为平凡滤过，只在次数 $\fh_2/\fh_1$ 处有一次跳跃。
+
+\end{cor}
+
+\begin{rem}
+
+若 $\fh_1 \to \fh_2$ 不是单射，则上面的商应换成锥。
+
+\end{rem}
+
+\subsection{Harish-Chandra 设定}\label{ss:hc-fd-start}
+
+现在设 $(\fh,K)$ 是有限维 Harish-Chandra 对，即 $\fh$ 如上，$K$ 是作用在 $\fh$ 上的仿射代数群，并且给定 $K$-等变态射 $\Lie(K) \eqqcolon \fk \to \fh$。
+
+回忆群对其分类叠总是平凡地作用。因此，$K$ 在 $\bB \exp(\fh)$ 上的诱导作用通过 $K_{dR}$ 在 $\bB \exp(\fh)$ 上的作用分解。我们采用略有些古怪的记号\footnote{我们不在记号中写 $\exp$，因为相信有了逗号之后，就不会有把 $\fh$ 的底层向量空间与其相伴形式群混淆的危险——而在记号 $\bB \fh$ 中则可能有这种危险。}，以 $\bB(\fh,K)$ 记商 $\bB \exp(\fh)/K_{dR}$。以 $\fh\mod^K$ 记 $\IndCoh(\bB \exp(\fh)/K_{dR})$，并注意该范畴按定义就是 $K$ 在 $\fh\mod$ 上诱导强作用的 $K$-等变范畴。
+
+\begin{example}
+
+对 Harish-Chandra 对 $(\fk,K)$，我们得到 $\bB(\fk,K) = \bB K$。
+
+\end{example}
+
+\begin{example}\label{e:fh-hc-integrates}
+
+注意投影映射 $\Spec(k) \to \bB (\fh,K)$ 定义了一个群 $(\fh,K)$，其分类叠的记号如上。若 $\fh = \Lie(H)$ 且 $K \subset H$，则 $(\fh,K)$ 是 $K$ 在 $H$ 中的形式完备化。
+
+\end{example}
+
+\subsection{}
+
+现在我们回忆，对预叠之间的任何 ind-仿射幂零同构 $f:X \to Y$，\cite{grbook} \S IV.5.2 对该映射附上一个\emph{形变}，即 $\bA_{\hbar}^1/\bG_m$ 上的预叠 $Y_{\hbar}$，以及一个 $\bA_{\hbar}^1/\bG_m$-态射 $X \times \bA_{\hbar}^1/\bG_m \to Y_{\hbar}$，它在一般点处给出 $f$。
+
+例如，对 $\Spec(k) \to \bB \exp(\fh)$，我们得到对应于 PBW 滤过的形变 $\bB \Fil \fh$。
+
+对如上所述的 Harish-Chandra 数据，我们得到与映射 $\bB K \to \bB (\fh,K)$ 相伴的形变 $\bB \Fil(\fh,K)$。该形变的特殊纤维是 $(\bB (\fh/\fk)_0^{\wedge} )/K$，其中我们注意 $(\fh/\fk)_0^{\wedge}$ 是\footnote{实践中我们不需要这一点，但若 $\fk \to \fh$ 不是单射，则 $\fh/\fk$ 应视为复形并按锥来理解；相应的概形应按通常意义理解。}把 $\fh/\fk$ \emph{视为 abel Lie 代数}时的 $\exp(\fh/\fk)$。
+
+因此，我们得到 $\fh\mod^K$ 上的一个滤过，且 $\fh\mod^{K,cl} = \QCoh((\fh/\fk)^{\vee}/K)$。
+
+\begin{example}
+
+当 $\fk \isom \fh$ 时，这是 $\Rep(K)$ 上的常值滤过（在例 \ref{e:cnst-fil} 的意义下）。
+
+\end{example}
+
+\subsection{}
+
+从现在起，我们假定 $\fk \to \fh$ 是单射。
+
+\subsection{}
+
+沿 ind-仿射幂零同构 $\bB K \to \bB(\fh,K)$ 的 $\IndCoh$ 推前与拉回诱导一对伴随函子：
+
+\[
+\ind = \ind_{\fk}^{\fh}:\Rep(K) \rightleftarrows \fh\mod^K:\Oblv.
+\]
+
+这些函子显然与滤过相容。在半经典层面，它们诱导伴随：
+
+\[
+\Rep(K) \rightleftarrows \QCoh((\fh/\fk)^{\vee}/K)
+\]
+
+\noindent 它由沿结构映射 $(\fh/\fk)^{\vee}/K \to \bB K$ 的拉回与推前给出。
+
+特别地，我们发现 $\fh\mod^K$ 带有典范 $t$-结构，使得 $\Oblv:\fh\mod^K \to \Rep(K)$ 是 $t$-正合的，并且函子 $\ind$ 关于该 $t$-结构也是 $t$-正合的。
+
+\subsection{}
+
+我们集中于\emph{Harish-Chandra 上同调}的情形。
+
+利用由 ind-仿射幂零同构 $\bB K \to \bB(\fh,K)$ 诱导的 $\omega_{\bB (\fh,K)}$ 的标准消解，我们发现 $\omega_{\bB (\fh,K)}$ 是紧的。此外，这一紧性（出于同样的理由）对 $\omega_{\bB \Fil(\fh,K)}$ 仍然成立。
+
+因此，从它映射出去便定义了一个滤过函子：
+
+\[
+C^{\dot}(\fh,K,-):\fh\mod^K \to \Vect.
+\]
+
+在分次伴随上，该函子由沿 $0/K \into (\fh/\fk)^{\vee}/K$ 取 $!$-限制、再取整体截面（即 $K$ 的群上同调）给出。
+
+\begin{example}
+
+若 $\fk \isom \fh$，则 $C^{\dot}(\fk,K,-)$ 计算群上同调 $\fk\mod^K = \Rep(K) \to \Vect$。该函子上的滤过是常值滤过。
+
+\end{example}
+
+\begin{example}
+
+若 $K$ 幂幺，则 $C^{\dot}(\fh,K,-)$ 与 $C^{\dot}(\fh,-)$（与遗忘函子 $\fh\mod^K \to \fh\mod$ 复合后）重合。然而滤过结构受 $K$ 存在的影响很大，例如在半经典层面即可看出。
+
+\end{example}
+
+\begin{rem}\label{r:hc-cplx}
+
+我们用通常的复形来解释上面的构造。为简单起见设 $K$ 幂幺，于是作为非滤过函子有 $C^{\dot}(\fh,K,-) = C^{\dot}(\fh,-)$。沿用注 \ref{r:filt-chev-hom} 的记号，若 $F_i M$ 都是 $M$ 的 $K$-子模——即若该滤过在 $M \in \fk\mod^K = \Rep(K)$ 的像上诱导出滤过——则 $F_{\dot} M$ 是 $\fh\mod^K$ 中的滤过。
+
+此时，我们在上同调 Chevalley 复形上得到滤过，其第 $i$ 项为：
+
+\[
+\begin{gathered}
+\ldots \to 0 \to F_i M \to 
+(\fh/\fk)^{\vee} \otimes F_{i+1} M + \fh^{\vee} \otimes F_i M
+\to \\
+\Lambda^2 (\fh/\fk)^{\vee} \otimes F_{i+2} M +
+(\fh/\fk)^{\vee} \wedge \fh^{\vee} \otimes F_{i+1} M + 
+\Lambda^2 \fh^{\vee} \otimes F_i M
+\to \ldots
+\end{gathered}
+\]
+
+\end{rem}
+
+\subsection{}
+
+我们现在在这个设定下给出推论 \ref{c:coh-ind} 的几个版本。
+
+\begin{lem}\label{l:coh-ind-hc-from-gp}
+
+以 $\ind$ 记诱导函子 $\Rep(K) \to \fh\mod^K$。有典范同构：
+
+\[
+C^{\dot}\Big(\fh,K,\ind\big((-) \otimes 
+\det(\fh/K)[\dim \fh/\fk]\big)\Big) = 
+C^{\dot}(K,-):\Rep(K) \to \Vect
+\]
+
+\noindent 为滤过函子的同构。如前，$\det(\fh/\fk)[\dim \fh/\fk])$ 的滤过只在次数 $\dim \fh/\fk$ 处有一次跳跃。
+
+\end{lem}
+
+\begin{proof}
+
+证明与引理 \ref{l:lie-shift} 类似：我们需要把两边都在正则表示\footnote{我们偷懒，不区分视为层的 $\sO_K$ 与其整体截面。}$\sO_K$ 上求值，并把结果看作滤过 $K$-模。对右端，我们得到平凡表示（在上同调次数 $0$ 处，滤过只在次数 $0$ 处跳跃）。
+
+然后用引理 \ref{l:lie-shift} 中的标准滤过算出 $C^{\dot}(\fh,K,\ind \sO_K )$ 为 $\det(\fh/\fk)^{\vee}[-\dim \fh/\fk]$，即得断言。这里我们指出：对 $C^{\dot}(\fh,K,-)$（仅视为滤过函子），标准滤过的分次伴随为：
+
+\[
+\gr_{-i}C^{\dot}(\fh,K,-) = 
+C^{\dot}(K, (-) \otimes \Lambda^i (\fh/\fk)^{\vee}[-i]).
+\]
+
+\end{proof}
+
+现在设 $(\fh_1,K) \to (\fh_2,K)$ 是 Harish-Chandra 对的态射。注意 $\IndCoh$ 推前定义了函子 $\ind_{\fh_1}^{\fh_2}:\fh_1\mod^K \to \fh_2\mod^K$，它与遗忘函子相容，并满足与先前类似的性质。
+
+我们有引理 \ref{l:coh-ind-hc-from-gp} 的下述推广。
+
+\begin{lem}\label{l:coh-ind-hc-fd}
+
+有典范的滤过函子同构：
+
+\[
+C^{\dot}\Big(\fh_2,K,\ind_{\fh_1}^{\fh_2}\big((-) \otimes 
+\det(\fh_2/\fh_1)[\dim \fh_2/\fh_1]\big)\Big) = 
+C^{\dot}(\fh_1,K,-): \fh_1\mod^K \to \Vect.
+\]
+
+\noindent 如前，$\det(\fh_2/\fh_1)[\dim \fh_2/\fh_1]$ 的滤过只在次数 $\dim \fh_2/\fh_1$ 处有一次跳跃。
+
+\end{lem}
+
+论证与前面几个类似，故从略。
+
+\subsection{滤过范畴上的群作用}\label{ss:q-gp-action}
+
+现在我们把这些内容放进一个更具概念性的框架，其视角在某些地方会很方便。我们基本上是用群作用在范畴上的理论的一个版本重写上述内容。
+
+与 ind-仿射幂零同构 $K \to K_{dR}$ 相伴，有形变 $\Fil K_{dR}$，它是 $\bA_{\hbar}^1/\bG_m$ 上的一个\emph{相对群\footnote{要看出 \cite{grbook} 的形变形式化为何强制出（相对的）群结构，一种办法是改为在分类预叠中工作。}预叠}，一般纤维为 $K_{dR}$，特殊纤维为 $K \ltimes \bB \fk_0^{\wedge}$。注意由于 $\fk_0^{\wedge}$ 是交换形式群，$\bB \fk_0^{\wedge}$ 实际上是一个交换群预叠（受 $K$ 作用）。
+
+注意我们有相对群的纤维序列：
+
+\begin{equation}\label{eq:k-dr-seq}
+1 \to \exp(\Fil \fk) \to \Fil K \to 
+\Fil K_{dR} \to 1
+\end{equation}
+
+\noindent 其中 $\Fil K$ 只是指 $K \times \bA_{\hbar}^1/\bG_m$。
+
+注意通常的卷积幺半结构使 $\IndCoh(\Fil K_{dR})$ 成为 $\Alg(\QCoh(\bA_{\hbar}^1/\bG_m)\mod)$ 中的代数对象。
+
+\begin{defin}
+
+设 $\sC$ 是滤过范畴。$K$ 在 $\Fil \sC$ 上的一个\emph{（强）作用}，是 $\Fil\sC \in \QCoh(\bA_{\hbar}^1/\bG_m)\mod$ 上的一个 $\IndCoh(\Fil K_{dR})$-模结构。\footnote{由对偶性，等价地也可以用余作用来工作。好处是：可以借助形式光滑性把 $\IndCoh$ 与 $\QCoh$ 等同起来，然后至少试着忘掉 $\IndCoh$。}
+
+\end{defin}
+
+\begin{warning}
+
+术语上有一处冗余：「$K$ 作用在 $\Fil \sC$ 上」可能被误认为 $\Fil \sC \in \DGCat_{cont}$ 是一个 $D(K)$-模范畴。不过我们确信，在我们使用上述术语时并没有混淆的危险：含义完全取决于被作用的对象前面有没有 $\Fil$。
+
+我们还指出，对\emph{弱}作用没有这种危险：即若 $K$ 作用在 $\Fil \sC$ 上，则 $K$ 弱作用于 $\Fil \sC$，意思是 $\Fil \sC$ 是 $\QCoh(K)$-模范畴。
+
+\end{warning}
+
+注意若 $K$ 作用在 $\Fil \sC$ 上，则 $K$ 特别地（按通常意义）作用在 $\sC$ 上。
+
+此外，$\sC^{cl}$ 带有 $\IndCoh(K \ltimes \bB \fk_0^{\wedge})$ 的作用。这等价于说：$\QCoh(\fk^{\vee})$（带通常的对称幺半结构）作用在 $\sC^{cl}$ 上，$K$ 弱作用在 $\sC^{cl}$ 上，且这两个作用在 $K$ 对 $\fk^{\vee}$ 的伴随作用下相容。特别地，$\sC^{cl,K,w}$ 可以看作 $\fk^{\vee}/K$ 上范畴的层。
+
+利用 $K$ 在作为滤过范畴的 $\Fil \Vect$ 上的「平凡」作用，我们得到不变量与余不变量的形式化。由与 \cite{dario-*/!} \S 2 相同的论证，二者被典范地等同。
+
+特别地，我们得到 $\sC^K$ 上的一个滤过，且 $\sC^{K,cl} = (\sC^{cl} \underset{\QCoh(\fk^{\vee})}{\otimes} \Vect)^{K,w}$，其中 $\QCoh(\fk^{\vee})$ 通过到 $0$ 的限制函子作用在 $\Vect$ 上。几何上，这意味着：取我们在 $\fk^{\vee}/K$ 上的范畴的层，限制到 $0/K$，再取整体截面。
+
+伴随函子 $\Oblv: \sC^K \rightleftarrows \sC: \Av_*$ 带有自然滤过。半经典地，$\Oblv^{cl}$ 是函子：
+
+\[
+(\sC^{cl} \underset{\QCoh(\fk^{\vee})}{\otimes} \Vect)^{K,w} \to
+\sC^{cl} \underset{\QCoh(\fk^{\vee})}{\otimes} \Vect \to
+\sC^{cl}
+\]
+
+\noindent 其中第一个函子是遗忘，第二个是沿 $0 \into \fk^{\vee}$ 的 $*$-推前。当然，半经典的 $\Av_*^{cl}$ 正是我们刚描述的函子的右伴随：先沿 $0 \into \fk^{\vee}$ 作 $!$-拉回，再作 $*$-推前到 $\bB K$。
+
+\begin{example}
+
+我们可以把先前的某些构造重述为：对 Harish-Chandra 对 $(\fh,K)$，$K$ 作用在 $\Fil \fh\mod$ 上。它在 $\fh\mod^K$ 上诱导的滤过正是我们先前得到的那个。
+
+\end{example}
+
+\subsection{导出范畴}
+
+下述结果对我们很重要，但初读时可以跳过。
+
+\begin{lem}[Bernstein--Lunts, \cite{bernstein-lunts}]\label{l:bernstein-lunts-fd}
+
+$\fh\mod^K$ 是其心的导出范畴。（这里我们继续假定 $\fk \to \fh$ 是单射。）
+
+\end{lem}
+
+\begin{proof}
+
+若 $\fk \to \fh$ 是同构，则 $\fh\mod^K = \Rep(K)$，而这是关于代数叠的一般性质（例如见 \cite{qcoh} Proposition 5.4.3）。
+
+一般地，我们有 $t$-正合的遗忘函子 $\Oblv:\fh\mod^K \to \Rep(K)$。此外，该函子有左伴随 $\ind$，几何上由 $\IndCoh$-推前给出。
+
+现在注意，我们的假设蕴含态射 $\bB K \to \bB(\fh,K)$ 的切复形集中在上同调次数 $0$：它就是视为 $K$-表示的 $\fh/\fk$。因此，单子 $\Oblv\circ \ind$ 带有标准滤过，其分次伴随由与 $\Sym(\fh/\fk)$ 作张量给出，特别地，该单子是 $t$-正合的。既然 $\Oblv$ 是 $t$-正合的，我们发现 $\ind$ 也是。
+
+因此，我们在 $D(\Rep(K)^{\heart}) = \Rep(K)$ 与 $D(\fh\mod^{K,\heart})$ 之间得到一对类似的伴随函子。两个遗忘函子 $\fh\mod^K \to \Rep(K)$ 与 $D(\fh\mod^{K,\heart}) \to \Rep(K)$ 都是保守的且与余极限交换，从而是单子的。然后我们注意到 $\Rep(K)$ 上的这两个单子被自然地等同，即得断言。
+
+\end{proof}
+
+\subsection{Kazhdan--Kostant 扭转}\label{ss:kk-start}
+
+我们现在讨论如何把某个标准问题的标准解决办法放进我们的框架。
+
+我们先描述问题所在。设 $\fg$ 与 $\fn$ 如常，$\psi:\fn \to k$ 是非退化特征。我们选取 $G$-等变的对称同构 $\fg \simeq \fg^{\vee}$，并取 $f \in \fg = \fg^{\vee}$ 为映入 $\psi \in \fn^{\vee}$ 的主幂零元。
+
+回忆 $\sW^{fin}\mod \simeq \fg\mod^{N,\psi}$，且 $\sW^{fin}$ 是滤过的，其分次伴随是 $f+\fb$ 上的函数代数。特别地，$C^{\dot}(\fn,(-\psi) \otimes \ind_{\fn}^{\fg}(\psi))$ 是滤过的，其分次伴随正是这个函数代数。
+
+然而，这个滤过\emph{不是}由 $\ind_{\fn}^{\fg}(\psi)$ 上显然的 PBW 滤过诱导的。确实，更一般地设 $M$ 是任一（PBW）滤过 $\fn$-模。则 $M \otimes -\psi$ 上诱导的滤过\emph{与 $M$ 有相同的分次伴随}。（于是在上述情形中，我们看到的将是 DG 代数 $\Gamma(\fb/N,\sO_{\fb/N})$。）
+
+问题出在一维表示 $\psi$ 上的滤过：由于只在一个次数跳跃，其分次伴随将成为 $\Sym(\fn)$ 的增广模。换句话说，其分次伴随将是 $\fn^{\vee}$ 上 $\bG_m$-等变的拟凝聚层，因而必须是原点处的 skyscraper，而我们更愿意看到的是 $\psi \in \fn^{\vee}$ 处的 skyscraper。
+
+这一问题的解决办法\footnote{据我所知，它实质上是 \cite{kostant-whittaker} \S 1 引入的，那里把它归功于 Kazhdan。}是用 $\check{\rho}$ 来修改 $U(\fn)$ 上的滤过，使其分次伴随仍是 $\Sym(\fn)$（但分次被修改了！），而模 $\psi$ 的滤过的分次伴随则变成 $\psi \in \fn^{\vee}$ 处的 skyscraper。即，令：
+
+\[
+\begin{gathered}
+F_i^{KK} U(\fn) = \underset{j}{\oplus} \,  
+F_{i-j}^{PBW} U(\fn) \cap U(\fn)^j \\
+U(\fn)^j \coloneqq 
+\{x \in U(\fn) \mid \Ad_{-\check{\rho}(\lambda)}(x) = \lambda^j \cdot x\}.
+\end{gathered}
+\]
+
+\noindent 我们强调，这里用的分次是由 $-\check{\rho}: \bG_m \to G^{ad}$ 诱导的，而不是 $\check{\rho}$ 本身（所以 $\fn$ 是负分次的）。例如，对 $i \in \cI_G$ 有 $e_i \in F_0^{KK} U(\fn)$；而对一般根 $\alpha$，$e_{\alpha} \in F_{1-(\check{\rho},\alpha)}^{KK} U(\fn)$。
+
+$U(\fg)$ 上也有类似的滤过。此外，这些滤过自然地诱导出 $\sW^{fin}$ 上「正确的」滤过（例如，它是 abel 范畴中的滤过，而不只是导出范畴中的滤过）。
+
+我们当前的目标是把上述想法放进范畴框架。我们先讨论一些一般性，然后把它们应用于 Harish-Chandra 模这个例子。
+
+\begin{warning}\label{w:kk-bdd}
+
+我们立刻看到，Kazhdan--Kostant 滤过通常不是下有界的，也不是完备滤过。这会造成一些技术问题（例如在 \S \ref{s:ds} 中），需要小心处理。
+
+\end{warning}
+
+\subsection{}\label{ss:kk-vect}
+
+我们先讨论如何用分次来扭转一个滤过以得到新滤过。受我们特定关切的驱使，我们用记号 \emph{PBW} 表示「旧的」滤过，用 \emph{KK} 表示「新的」滤过。
+
+于是设 $F_{\dot}^{PBW} V \in \Fil \Rep(\bG_m)$，即 $V$ 带有分次 $V = \oplus_j V^j$，并带有\emph{作为分次向量空间}的滤过 $F_{\dot}^{PBW} V$，从而有分次 $F_i^{PBW} V = \oplus_j F_i^{PBW} V^j$，它按自然意义与 $i$ 的变化相容。
+
+于是我们可以用分次来\emph{扭转}滤过 $F_{\dot}^{PBW}$，得到滤过：
+
+\[
+F_i^{KK} V = \underset{j}{\oplus} \, F_{i-j}^{PBW} V^j
+\]
+
+\noindent 如前。
+
+这里有一个几何解释。回忆滤过向量空间等同于 $\bA_{\hbar}^1/\bG_m$ 上的拟凝聚层。如上相容的滤过与分次的数据，等价于 $\bA_{\hbar}^1/\bG_m \times \bB \bG_m$ 上的一个拟凝聚层，其中底层滤过向量空间由沿第一投影拉回得到。
+
+KK 滤过的形成，则对应于改为沿投影 $\bA_{\hbar}^1/\bG_m \to \bB \bG_m$ 的图拉回。
+
+无论从哪个视角，我们都立刻发现：
+
+\[
+\gr_{i}^{KK} V = \underset{j}{\oplus} \,  \gr_{i-j}^{PBW} V^j.
+\]
+
+\noindent 也就是说，作为向量空间有 $\gr_{\dot}^{KK} V = \gr_{\dot}^{PBW} V$，尽管分次不同。
+
+\subsection{}\label{ss:kk-cat}
+
+现在我们给出上述内容的一个范畴版本。
+
+设 $\sC$ 是滤过范畴。我们用记号 $\Fil\!^{PBW} \sC$ 表示底层的 $\QCoh(\bA_{\hbar}^1/\bG_m)$-模范畴，因为我们想在这个 $\sC$ 上构造另一个滤过。
+
+我们所需的额外数据，是 $\QCoh(\bG_m)$（带其卷积幺半结构）在 $\Fil\!^{PBW} \sC$ 上一个与 $\QCoh(\bA_{\hbar}^1/\bG_m)$-作用交换的作用。此时，我们可以再次用这个作用来\emph{扭转}我们的滤过，即构造：
+
+\[
+\Fil\!^{KK} \sC \coloneqq 
+\Fil\!^{PBW} \sC^{\bG_m,w} 
+\underset{\QCoh(\bA_{\hbar}^1/\bG_m) \otimes \Rep(\bG_m)}{\otimes} 
+\QCoh(\bA_{\hbar}^1/\bG_m)
+\]
+
+\noindent 其中右端项上的作用由对称幺半函子
+
+\[
+\QCoh(\bA_{\hbar}^1/\bG_m) \otimes \Rep(\bG_m) \to 
+\QCoh(\bA_{\hbar}^1/\bG_m)
+\]
+
+\noindent 诱导，该函子是沿结构映射 $\bA_{\hbar}^1/\bG_m \to \bB \bG_m$ 的图作拉回。\zhnote{[译者按（无外部依据）：按上下文（以及本块末例中的同类写法），此处的弱 $\bG_m$-不变量应对整个 $\Fil\!^{PBW}\sC$ 取，即 $\QCoh(\bG_m)$ 的作用落在 $\Fil\!^{PBW}\sC$ 上；原文把上标 $^{\bG_m,w}$ 写在 $\sC$ 上。公式照原样排。]}
+
+更几何地说：我们被给定 $\bA_{\hbar}^1/\bG_m \times \bB \bG_m$ 上范畴的层这一数据，并注意到可以沿映射
+
+\[
+\id \times p,\Gamma: \bA_{\hbar}^1/\bG_m \to
+\bA_{\hbar}^1/\bG_m \times \bB \bG_m
+\]
+
+\noindent 拉回，从它构造出\emph{两个}滤过范畴；其中 $p:\Spec(k) \to \bB \bG_m$ 是同义反复的投影，$\Gamma$ 是如上结构映射的图。这两个映射在开点 $\bA_{\hbar}^1\setminus 0/\bG_m$ 上重合，故是同一范畴 $\sC$ 上的滤过。按定义，沿 $\id \times p$ 的拉回定义「PBW」滤过，沿 $\Gamma$ 的拉回定义 KK 滤过。
+
+\begin{rem}\label{r:gr-fil-kk-twist}
+
+有同义反复的函子 $\Fil\!^{PBW} \sC^{\bG_m,w} \to \Fil\!^{KK} \sC$。
+
+\end{rem}
+
+\begin{rem}
+
+注意 $\sC^{cl}$ 也是 $\Fil\!^{KK} \sC$ 在 $0$ 处的纤维，但弱 $\bG_m$-作用不同：它是把 $\bG_m$ 在 $\sC^{cl}$ 上的标准作用与由 $\Fil\!^{PBW} \sC$ 上弱 $\bG_m$-作用而来的作用混合起来的对角作用。
+
+\end{rem}
+
+\begin{example}
+
+在 \S \ref{ss:kk-vect} 中，同义反复地，KK 扭转构造是对称幺半的。于是若 $A$ 是带有相容滤过 $F_{\dot}^{PBW}$ 与分次的代数，我们在 $A$ 上（作为代数）得到滤过 $F_{\dot}^{KK}$。因此，我们在 $A\mod$ 上得到两个滤过 $\Fil\!^{PBW},\Fil\!^{KK}$。当然，$A$ 上的分次诱导了 $\Fil\!^{PBW} A$ 上的弱 $\bG_m$-作用，而上述一般范畴构造产生 $\Fil\!^{KK} A$。函子 $\Fil\!^{PBW} A\mod^{\bG_m,w} \to \Fil\!^{KK} A\mod$ 对应于：取一个分次且 PBW 滤过的 $A$-模，然后施加相应的 KK 扭转，得到一个 KK 滤过 $A$-模。
+
+\end{example}
+
