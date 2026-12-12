@@ -3,6 +3,26 @@
 > **历史快照**（2026-11-21）：日志按日期如实保留，其中统计数字（工程数、段数、页数、体积）为当日口径，不再回改；引用请以 `_meta/stats.json` + `_meta/口径.md` 为准。
 
 
+## 2026-12-13 · SY02-146 Gaitsgory《几何朗兰兹理论的近期进展》中译注本 v1
+
+- 新增工程 `08_source_code/SY02-146_几何朗兰兹理论的近期进展（Gaitsgory）/`。底本：Dennis Gaitsgory,
+  *Recent progress in geometric Langlands theory*, arXiv:1606.09462v2（2016-09-10，22 页；Séminaire Bourbaki
+  2016-02-16 报告文本的英文版）。开工前查重：本库无该文全译/节译（`RELEASE_REGISTER.csv` 与 `08_source_code/`
+  均无 1606.09462）；队列见 `03_文献资料/未译清单_2026-12-05.md` 与 `待完成清单_几何朗兰兹.md` A03。
+- **4 块全译**（§1 引言 / §2 Hecke 作用 / §3 整体非分歧 / §4 局部几何朗兰兹 + 文献）：成品 **19 页**；
+  三遍 xelatex **0 error / 0 Overfull / 0 Missing character / 0 未定义引用**；源/译环境数逐块相等
+  （0/0、6/6、13/13、8/8）；`\srcpage` 页锚 22 个覆盖 p1–p22；24 条文献照排。
+- **术语与疑点**：`work/glossary.tsv` 112 条、`definitions.tsv` 12 条、`疑点清单.tsv` 24 条全 `已解`；
+  原文笔误 E1–E14 逐条登记（摘要 "The is"、Grothedieck、reason reason、inifinite 等），译文按语义处理，不悄悄改数学。
+- **资料卡**：五件套 `00-速览`、`01-概念.tsv`（38 条）、`02-命题.tsv`（12 条）、`03-条款索引`、
+  `04-术语文献勘误`（术语 112 条 / 文献 24 条 / 勘误 E1–E14）；结构化卡 `datasets/sy02146/` **19 张**
+  （14 concept + 3 derivation + 2 correction），`card_spec_check.py --set sy02146 --strict` **hard=0 / warn=0**；
+  `tools/gen_index.py` 校验 19 张卡的 quote / anchor / related，0 issue，重建 `index.jsonl` 与 `verification.jsonl`。
+- **登记**：`RELEASE_REGISTER.csv` 新增 SY02-146 行（L2 公开·受限，成品随仓）；`03_translations_meta/SY02-146/投稿信息.md`；
+  `.gitignore` 加本工程成品 PDF 白名单（与 SY03-20、SY07-10 等公开成品同口径）。
+- **施工说明**：本工程在独立 worktree `D:/数译发布/wt_sy02146`（branch `sy02-146`）施工，未触碰主检出的 1664 项
+  未提交改动；`make_stats.py --write` 按本 worktree 的跟踪文件重算。
+
 ## 2026-12-10 · 术语清洗：thimble 全库统一为「顶针」
 
 - **裁定**：`Lefschetz thimble` / `thimble` 一律译「Lefschetz 顶针」/「顶针」，弃用旧译「厚片」。依据：thimble 直译；香蕉空间无 thimble 专条（2026-12-10 经 `legacy/w/api.php` 复核：全站 `thimble` 0 命中，`顶针`、`厚片` 命中均为无关分词/「加厚」），不作社区标准援引。用户 2026-12-10 拍板全库统一。
