@@ -6,7 +6,7 @@
 
 * `HuberPair`：交换环 + 拓扑 + 开子环（Huber 对的第一层骨架，
   adic 性与完备性留作后续谓词）；
-* `Spa`：Huber 对的 adic 谱的赋值层——所有 `A⁺` 上有界的赋值，
+* `Spa`：Huber 对的 adic 谱的赋值层——所有 `A⁺` 上有界、且对 `A` 的拓扑连续的赋值，
   模 Wedhorn 的等价关系 `IsEquiv`；
 * `Perfectoid`：显式 `p` 的 perfectoid 环，Frobenius 满射作为字段；
 * `tilt`：`R^♭` 的骨架，先用 `ℕ → R` 上满足 Frobenius 兼容条件的子环实现；
@@ -21,6 +21,7 @@ import Mathlib.Algebra.CharP.Subring
 import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Topology.Basic
+import Mathlib.Topology.Order.Basic
 
 set_option linter.unusedVariables false
 
@@ -41,16 +42,21 @@ structure HuberPair where
 
 attribute [instance] HuberPair.commRing HuberPair.topology
 
-/-- adic 谱的赋值点：值群 `Γ` 上、在 `A⁺` 上取值 `≤ 1` 的赋值。
+/-- adic 谱的赋值点：值群 `Γ` 上、在 `A⁺` 上取值 `≤ 1`、且对 `A` 的拓扑连续的赋值。
 
-值群 `Γ` 的拓扑（刻划 `v` 的连续性、并与 `A` 的 adic 拓扑匹配）尚未接入。 -/
+值群 `Γ` 的拓扑由 `OrderTopology` 钉死为序拓扑——不能随手取平凡拓扑，
+否则 `Continuous` 会变成空条件。`A` 的拓扑由 `HuberPair` 携带；本结构只把
+「对给定拓扑连续」写成字段，没有声称它恰是 Wedhorn 的 adic 拓扑匹配。 -/
 structure ValuationPoint (P : HuberPair.{u}) where
   Γ : Type u
   [inst : LinearOrderedCommGroupWithZero Γ]
+  [topology : TopologicalSpace Γ]
+  [orderTopology : OrderTopology Γ]
   v : Valuation P.A Γ
   bounded : ∀ a ∈ (P.Aplus : Set P.A), v a ≤ 1
+  continuous : Continuous (v : P.A → Γ)
 
-attribute [instance] ValuationPoint.inst
+attribute [instance] ValuationPoint.inst ValuationPoint.topology
 
 namespace ValuationPoint
 
@@ -80,9 +86,9 @@ def valuationSetoid (P : HuberPair.{u}) : Setoid (ValuationPoint P) where
 
 /-- Huber 对的 adic 谱，赋值层。
 
-真正的 `Spa(A, A⁺)` 还要求赋值连续（值群拓扑与 `A` 的 adic 拓扑匹配），
-并商去等价；这里先把「取值群上、`A⁺` 上有界」的赋值模 `IsEquiv` 取出来，
-连续性作为后续谓词接入。 -/
+真正的 `Spa(A, A⁺)` 还要求值群序拓扑与 `A` 的 adic 拓扑匹配（Wedhorn 的连续性条件）；
+这里取「值群序拓扑下连续、`A⁺` 上有界」的赋值，模 `IsEquiv`。**未证**的一步是
+`IsEquiv` 是否保持连续性（mathlib 无此引理）——若不保持，下面的商只作类型层骨架。 -/
 def Spa (P : HuberPair.{u}) : Type (u + 1) := Quotient (valuationSetoid P)
 
 /-- `Spa` 的商映射。 -/
