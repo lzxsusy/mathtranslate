@@ -68,7 +68,8 @@ def main():
     picks = sorted(rng.sample(pool, min(a.n, len(pool))))
 
     doc = fitz.open(a.pdf)
-    pages = [cjk(doc[i].get_text() or "") for i in range(doc.page_count)]
+    raw_pages = [doc[i].get_text() or "" for i in range(doc.page_count)]
+    pages = [cjk(t) for t in raw_pages]
     full, offsets = "", []
     for t in pages:
         offsets.append(len(full))
@@ -108,7 +109,7 @@ def main():
                     verdict, ev, newpage = "relocated", f"p{p}:{phrase[:14]}", p
         if verdict == "unlocated" and num:
             for p in range(max(1, page - 2), min(len(pages), page + 2) + 1):
-                if num in pages[p - 1]:
+                if num in raw_pages[p - 1]:
                     verdict, ev, newpage = "confirmed", f"p{p}:{num}", p
                     break
         r["anchors"]["product_pdf_page"] = newpage
