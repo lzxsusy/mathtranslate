@@ -34,6 +34,10 @@
 
 - 源包来源：`https://arxiv.org/e-print/1112.2402`（gzip 单文件，解压即 `DG.tex`）。
 - 投喂 PDF：`Drinfeld-Gaitsgory_Compact_generation_Dmod_BunG.pdf`（78 页）。
+- 注意：`work/pages/` 被 `.gitignore` 排除（底本页文本不入库）。若你拿到的是干净 clone，按下面重建：
+  ```bash
+  for i in $(seq 1 78); do pdftotext -f $i -l $i -layout "<投喂PDF>" - > 工程文件/work/pages/p$(printf %03d $i).txt; done
+  ```
 - **编号避让**：`SY02-134`–`143` 已被姊妹仓（gitee）的 Witten/Lafforgue 队列占用，`144` 是刚做完的 Raskin；本工程取 **`145`**。
 
 ---
