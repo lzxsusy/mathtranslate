@@ -1,0 +1,434 @@
+% !TEX program = xelatex
+% VLN-004 讲义导读：Classical and geometric Langlands over function fields（第 3 讲）
+% 由 13_lecture_notes/VLN-004_gaitsgory2021_cglff_p3 的语料整理；规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者原话引用：[t=hh:mm:ss]
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!55}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\Bun}{\mathrm{Bun}_n}
+\newcommand{\LocSysA}{\mathrm{LocSys}^{\mathrm{arith}}_n}
+\newcommand{\LocSys}{\mathrm{LocSys}_n}
+\newcommand{\Qcoh}{\mathrm{Qcoh}}
+\newcommand{\Shv}{\mathrm{Shv}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Qlb}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{\bfseries 讲义导读：\\[2pt]Classical and geometric Langlands\\ over function fields（第 3 讲）}
+\author{Dennis Gaitsgory（Harvard）\\[2pt]
+\small 整理：数译 · 视频讲义专栏 VLN-004}
+\date{报告日期 2021-12-07 \quad·\quad 导读版本 2026-12-12（B 级：完整转写，公式抽核）}
+
+\ctexset{section/format={\Large\bfseries\raggedright},subsection/format={\large\bfseries\raggedright}}
+\begin{document}\pagestyle{plain}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\small\color{black!60}
+华罗庚讲座（Tsinghua University）· 八讲系列第 3 讲 · 01:10:54
+\end{center}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{12.3cm}@{}}
+\toprule
+来源 & PACM（Princeton--AMS--Columbia--MIT 联合讲座）站点，\texttt{pacm\_lecture} 的 \texttt{2021.12.7-1.mp4}\\
+语言 & 讲义英文（iPad 手写）；音轨英文；Q\&A 有听众提问\\
+形态 & \textbf{电子手写}：Zoom 共享 iPad 白板（Notability），非幻灯片、非黑板；画面为竖版白板\\
+时长 & \textbf{01:10:54}（4,254.9 s）；正课到 00:58:13，余下为问答\\
+转写 & faster-whisper large-v3（本地 CTranslate2，int8 / CPU），分段覆盖全片\\
+权利 & 讲者观点与手写内容归讲者；本导读的中文叙述、结构、时间轴、术语对齐为本仓自产（CC BY 4.0）。\textbf{手写页截图、录像、关键帧不入仓}（本机 \texttt{\_local/}）；不逐字翻印手写页\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==== 正文 ====
+
+\section{导读：这一讲要解决什么，结论是什么}
+
+前两讲都在\textbf{经典（算术）}一侧：第 1 讲搭出 $\Bun$、Hecke 叠、自守函数与 Hecke 算子，
+第 2 讲把「求联立特征值」改写成「找交换代数在函数空间上的作用」，并给出两条定理——
+Galois 表示的叠 $\LocSysA$ 存在，其粗模空间的函数环作用在自守函数上。
+第 3 讲是\textbf{转轴}：前 12 分钟把上述结论重讲一遍，然后宣布「换一个范式」，
+用一个小时把几何 Langlands 的入口搭起来。
+
+「换范式」具体是换一层：基本对象从\textbf{自守函数空间}变成\textbf{自守层的范畴}。
+于是 Hecke 算子变成 Hecke 函子，特征值变成「张量一个向量空间」。讲者随即给出第一个
+定理：非零 Hecke 特征层的特征值必是秩 $n$ 的局部系统——这在经典侧是 Langlands 猜想的内容，
+在几何侧却是容易的。但讲者马上说这「太容易、不够有趣」，因为它只说明特征层必然来自局部系统，
+没有回答\textbf{自守层范畴本身如何按局部系统分解}。
+
+后半场把经典侧的谱分解愿望翻译到范畴层面：希望 $\Qcoh(\LocSys)$ 作用在 $\Shv(\Bun)$ 上，
+某个对象 $A_x$ 的作用等于 $T_x$。讲者指出逐点的愿望不够，必须让 $x$ 在族里动，
+于是 $A$ 要住进张量积范畴 $\Qcoh(\LocSys)\otimes\Shv(X)$；而这一步已经\textbf{必须用高阶代数}
+（稳定 $\infty$-范畴的 Lurie 张量积），在导出范畴的层面做不了。
+
+一句话概括：\textbf{这一讲是把「函数侧的谱分解」升级为「范畴侧的谱分解」，并说明升级的代价是
+高阶代数；它没有给出最终定理，而是把问题精确化到「$A$ 是否等于 $T$」以及「$\LocSys$ 到底是什么」。}
+特征值为何是局部系统、以及为何要引入幂零奇异支撑，都留给下一讲。
+
+\subsection*{论证线（八步）}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+  \item 复习经典侧：$\Bun$、Hecke 叠、$T_x$、两条定理与粗模空间\,[t=00:00:00]。
+  \item 留下问题：自守函数空间是粗模空间上的哪个拟凝聚层\,[t=00:08:12]。
+  \item 换范式：底域代数闭，基本对象升为自守层的范畴 $\Shv(\Bun)$\,[t=00:12:21]。
+  \item 铺层论：Betti / 可构造 / D-模 / 平展 $\ell$ 进层，全部取导出范畴\,[t=00:13:21]。
+  \item Hecke 函子与大 Hecke 叠，定义逐点与整体 Hecke 特征层\,[t=00:24:06]。
+  \item 第一个惊喜：非零特征层的 $\Lambda$ 是秩 $n$ 局部系统——但「太容易」\,[t=00:36:23]。
+  \item 范畴谱分解：$\Qcoh(\LocSys)$ 作用，$A_x$ 的纤维是 $\lambda|_x$\,[t=00:43:25]。
+  \item 让 $x$ 动：$A\in\Qcoh(\LocSys)\otimes\Shv(X)$，需要高阶代数；终点是「$A$ 是否等于 $T$」\,[t=00:52:10]。
+\end{enumerate}
+
+\section{复习与留下的问题（00:00--00:11:49）}
+
+\subsection{经典侧的三件东西}
+
+设 $X$ 是底域 $k$ 上的曲线，这一讲仍取 $G=\GL_n$（讲者说下周再换约化群）。
+$\Bun=\mathrm{Bun}_n(X)$ 是秩 $n$ 代数向量丛的模叠；固定闭点 $x$，Hecke 叠 $H_x$ 分类
+$X$ 上的三元组 $(M,M',\alpha)$，其中 $\alpha\colon M\to M'$ 是凝聚层映射、$M'/M$ 支撑在
+$x$ 上且是长度 $1$ 的摩天层\,[t=00:00:47]。两条投影 $h^\leftarrow,h^\rightarrow$ 分别送
+$(M,M',\alpha)$ 到 $M$、$M'$。
+
+上一讲的经典故事取 $k=\Fq$：在 $\Bun(\Fq)$ 上取紧支撑 $\Qlb$-值函数（集合离散，紧支撑即有限支撑），
+Hecke 算子 $T_x$ 沿 $h^\leftarrow$ 拉回、沿 $h^\rightarrow$ 推前，并乘一个 $\sqrt{q}$ 的因子
+（讲者说这一讲先忽略该因子）\,[t=00:02:14]。诸 $T_x$ 两两交换，问题是求它们的联立谱；
+上一讲把这个谱问题改写成「某个交换代数作用在自守函数空间上」\,[t=00:02:47]。
+
+\subsection{两条定理与一个粗模空间}
+
+\begin{quote}\small
+There exists an algebraic stack over $\Qlb$ whose $\Qlb$-points are exactly
+$n$-dimensional Galois representations.
+\end{quote}
+\noindent 这个叠记作 $\LocSysA$，其 $\Qlb$-点是 $\pi_1^{\mathrm{\acute et}}(X)\to\GL_n(\Qlb)$
+的 Galois 表示，按叠意义取共轭商（所以保留自同构）。讲者特意加「arith」，因为底域是有限域、
+不是代数闭包\,[t=00:03:39]。
+
+定理二（讲者口述作「Manson--Lafforgue 定理」；第 2 讲把这条归给
+V.~Lafforgue、X.~Cong 与 AGKRRV）说：取该叠上的整体函数代数 $A$，它\textbf{典范地}
+作用在自守函数空间上；且对每个闭点 $x$ 存在 $a_x\in A$，满足
+\[
+  a_x(\sigma)=\Tr\bigl(\sigma(\Frob_x)\bigr),\qquad
+  a_x\ \text{的作用}=T_x .
+\]
+\,[t=00:04:26]。对 $G=\GL_n$，诸 $a_x$ 生成整个 $A$\,[t=00:05:08]。
+
+于是有推论：若 $f$ 是联立特征向量，$T_x f=\lambda_x f$，则存在局部系统
+$\sigma\colon\pi_1(X)\to\GL_n(\Qlb)$ 使 $\lambda_x=\Tr\sigma(\Frob_x)$；
+$\sigma$ 只在\textbf{半单化}意义下确定\,[t=00:05:52]。取 $A$ 的谱，得局部系统的
+\textbf{粗模空间}；讲者强调，自守函数空间的谱分解发生在粗模空间上，
+\textbf{不是}在局部系统的模叠本身上\,[t=00:06:55]。这是第 2 讲已经出现的「两个毛病相消」的延续。
+
+\subsection{留下的问题：是哪个拟凝聚层\,[t=00:08:12]}
+
+自守函数空间既然是粗模空间上的拟凝聚层，定理却没有说它是\textbf{哪一个}。
+讲者把问题提得很直白：能不能用 Galois 侧显式描述它？如果能，Langlands 纲领就算「完整解」；
+他说这一系列讲座的最后会给出一个猜想答案，对 $\GL_n$ 已非常接近定理\,[t=00:09:20]。
+随后暂停提问，转入几何侧。
+
+\section{换范式：从函数到层（00:12:21--00:22:58）}
+
+\subsection{为什么高一层}
+
+从这一刻起底域 $k$ 取代数闭（不再取 $\Fq$）。几何 Langlands 比经典侧高一个范畴层级：
+基本对象不再是 $\Bun$ 上的\textbf{函数空间}，而是 $\Bun$ 上的\textbf{层范畴}
+$\Shv(\Bun)$，称为自守层的范畴\,[t=00:12:21]。讲者说他不打算公理化「层论」，
+只列出这一系列要用的具体例子。
+
+\subsection{四种层论}
+
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Betti 层}：$k=\mathbb{C}$，把 $Y$ 看成拓扑空间，取取值在系数域 $E$
+        （代数闭、特征 $0$）的向量空间层；其中再取\textbf{可构造层}子范畴\,[t=00:13:21]。
+  \item \textbf{D-模}：$k$ 任意代数闭、特征 $0$，取 $D$-模（\textbf{不要求完整}），
+        此时 $E=k$；其中再取完整 $D$-模与正则完整 $D$-模\,[t=00:16:28]。
+        当 $k=\mathbb{C}$、$E=\mathbb{C}$ 时，Riemann--Hilbert 对应给出
+        「可构造 Betti 层 $\simeq$ 正则完整 $D$-模」\,[t=00:19:10]。
+  \item \textbf{平展 $\ell$ 进层}：$k$ 任意（可正特征），$\ell\ne\operatorname{char}(k)$，
+        取平展 $\ell$ 进层，且\textbf{只取可构造的}；非可构造的 $\ell$ 进层过于难处理
+        \, [t=00:19:58]。
+\end{enumerate}
+讲者两次强调：这里的「层范畴」一律指\textbf{导出范畴}，因为后面的操作必然涉及高阶上同调
+\,[t=00:20:38]。听众追问系数域 $E$ 与底域 $\mathbb{C}$ 的关系，讲者说这正是要点：
+\textbf{几何发生的域}与\textbf{层的系数域}是两件不同的事\,[t=00:15:40]。
+
+\subsection{层上的基本运算}
+
+对映射 $f\colon Y_1\to Y_2$，有拉回 $f^*$ 与推前 $f_*$，它们构成伴随对。讲者说之所以
+从 $f^*$ 讲起，是因为对\textbf{非完整} $D$-模只有这两个操作总被定义；其余操作作为左伴随
+不一定存在\,[t=00:21:13]。此外还有外积：$F_1\in\Shv(Y_1)$、$F_2\in\Shv(Y_2)$ 给出
+$F_1\boxtimes F_2\in\Shv(Y_1\times Y_2)$\,[t=00:22:22]。这三样（拉回、推前、外积）
+是整场反复使用的全部词汇。
+
+\section{几何侧的 Hecke 结构（00:22:58--00:36:23）}
+
+\subsection{Hecke 函子}
+
+自守层范畴就是 $\Shv(\Bun)$。把经典 Hecke 算子的拉回-推前照搬过来，得到 Hecke 函子
+\[
+  T_x\colon \Shv(\Bun)\longrightarrow \Shv(\Bun),\qquad
+  T_x(F)=(h^\rightarrow)_*\,h^{\leftarrow *}(F)[\text{余次移位}],
+\]
+与函数情形一样要带一个余次移位；不同 $x$ 的 $T_x$ 两两交换\,[t=00:24:06]。
+
+\subsection{大 Hecke 叠与整体函子}
+
+讲者引用 Grothendieck 的话：「能动的对象就让它动」。把 $x$ 放进族里，得到纤维在 $X$ 上的
+\textbf{大 Hecke 叠} $H\to X$，投影记 $s$，且 $s^{-1}(x)=H_x$\,[t=00:25:00]。用 $H$
+可把诸 $T_x$ 打包成一个函子
+\[
+  T\colon \Shv(\Bun)\longrightarrow \Shv(\Bun\times X),\qquad
+  T(F)=(h^\rightarrow\times s)_*\,h^{\leftarrow *}(F)[\text{余次移位}],
+\]
+限制到 $x$ 就回到 $T_x$\,[t=00:25:49]。
+
+\subsection{逐点与整体特征层}
+
+\begin{quote}\small
+An $F\in\Shv(\Bun)$ is a pointwise Hecke eigensheaf if for every $x$ there exists
+$V_x\in\Vect$ such that $T_x(F)\simeq F\otimes V_x$.
+\end{quote}
+\noindent 仅此还不够：范畴里的「交换」不是命题而是\textbf{附加数据}。要对每对不同的点
+$x,y$ 给出同构 $\alpha$，并使 Hecke 图表交换；特征同构 $\alpha$ 本身是特征层数据的一部分
+\,[t=00:28:40]。不施加这个交换性，定义会变得没有意义\,[t=00:33:18]。
+
+更强的定义是整体的：存在 $\Lambda\in\Shv(X)$ 使
+\[
+  T(F)\;\simeq\; F\boxtimes\Lambda ,
+\]
+取纤维即得 $V_x=\Lambda_x$，所以整体定义推出逐点定义；反过来要满足额外的交换性
+\,[t=00:31:02]。
+
+\section{第一个惊喜：特征值必是局部系统（00:36:23--00:40:38）}
+
+讲者说接下来是第一个「惊喜」。经典侧「特征值来自局部系统」是 Langlands 猜想的困难部分；
+几何侧这却是容易的：
+
+\begin{quote}\small
+If $F$ is a non-zero Hecke eigensheaf, then this $\Lambda$ is a rank $n$ local system on $X$.
+\end{quote}
+\noindent 这里\textbf{局部系统} = 局部常值层 = lisse 层，等价于表示
+$\pi_1(X)\to\GL_n(E)$；在平展情形、$k=\overline{\Fq}$ 时，它就是几何基本群的表示，
+与经典侧的 Galois 表示是同一类对象，区别只在底域从 $\Fq$ 换成了 $\overline{\Fq}$
+\,[t=00:36:23, t=00:37:20]。手写板把 $\lambda$ 与经典侧的 $\sigma$ 标为「the same」
+\,[t=00:40:50]。
+
+但讲者立刻说这\textbf{太容易}：这是可以当练习做的定理，可在约二十年前的
+「消没猜想」文章里找到相关证明；提示是取 $T^n$，结果带有对称群作用，最后归结为
+Springer 理论\,[t=00:38:57]。更关键的是它\textbf{不够有趣}：经典侧我们关心特征函数，
+是因为尖点形式天然就是特征函数；几何侧的特征层却是人为造出来的，
+「造出来再证明它来自局部系统」并不说明自守层范畴的结构\,[t=00:39:30]。
+于是要问更一般的谱分解问题。
+
+\section{为什么这还不够：范畴版谱分解（00:40:38--00:58:13）}
+
+\subsection{朴素愿望：$\Qcoh(\LocSys)$ 作用在 $\Shv(\Bun)$ 上}
+
+仿照经典侧「交换代数作用在向量空间上」，范畴侧要「对称幺半范畴作用在范畴上」：
+希望 $\Qcoh(\LocSys)$ 作用在 $\Shv(\Bun)$ 上，且对每个 $x$ 有对象
+$A_x\in\Qcoh(\LocSys)$，其在局部系统 $\lambda$ 处的纤维是 $\lambda|_x$，
+作用是 $T_x$\,[t=00:43:25]。这是经典公式 $a_x(\sigma)=\Tr\sigma(\Frob_x)$ 的类比。
+
+讲者强调一处\textbf{重要差别}：经典侧的谱分解发生在\textbf{粗模空间}上；
+几何侧要求作用的是局部系统的\textbf{叠本身}，不是被压扁的粗模空间\,[t=00:45:30]。
+
+\subsection{让 $x$ 动起来：张量积与高阶代数}
+
+逐点的 $A_x$ 不够——Hecke 函子本来就是在族里定义的。于是把 $A_x$ 升级为一个整体对象
+\[
+  A\;\in\;\Qcoh(\LocSys)\otimes\Shv(X).
+\]
+讲者说这里正是\textbf{高阶代数}的入口：两个范畴都是导出的，要在范畴层面取张量积，
+必须把它们看成稳定 $\infty$-范畴、取 Lurie 张量积；停在导出范畴（同伦范畴）上做不了
+\,[t=00:52:10]。他给出张量积最基本的性质：
+\[
+  (B_1\text{-}\mathrm{mod})\otimes(B_2\text{-}\mathrm{mod})
+  \;\simeq\;(B_1\otimes B_2)\text{-}\mathrm{mod},
+\]
+其中范畴指 $E$ 上的 DG 范畴\,[t=00:54:50]。
+
+\subsection{最终愿望}
+
+有了 $A$，就可以把愿望写成图表：$A$ 经作用给出 $\Shv(\Bun)\to\Shv(\Bun)\otimes\Shv(X)$，
+再用外积落到 $\Shv(\Bun\times X)$；要求这个复合等于大 Hecke 函子 $T$\,[t=00:55:05]。
+讲者说这个愿望\textbf{能否实现取决于层论}：某些层论里可以，某些不行；不行时要做技术修正，
+而修正的过程正好能接回函数侧。今日的新材料到此为止\,[t=00:58:13]。
+
+\section{讲者留下的问题}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+  \item \textbf{$\LocSys$ 到底是什么}：它要是「适配于所选层论」的局部系统叠，
+        今日只作为黑箱使用，下一讲才定义\,[t=01:03:04]。
+  \item \textbf{幂零奇异支撑}：$T^*\Bun$ 是 Higgs 丛的模空间，奇异支撑落在幂零锥中的层
+        构成一个子范畴；讲者说这正是让 $A=T$ 总能成立的技术修正，也是接回函数侧的桥梁
+        \, [t=01:02:40]。
+  \item \textbf{Frobenius 的范畴迹}：在 $\overline{\Fq}$ 上层的范畴带 Frobenius 作用，
+        取范畴迹应得到自守函数；这条路线把 Grothendieck 的函数-层对应装进范畴迹的机器
+        \, [t=00:58:13, t=01:00:32]。
+  \item \textbf{特征层的分类}：这就是几何 Langlands 猜想；不可约局部系统情形，
+        猜想是「唯一特征层张量一个向量空间」，对 $\GL_n$ 已接近定理\,[t=01:08:54]。
+\end{enumerate}
+
+\section{问答（00:58:13--01:10:45）}
+
+\subsection{Frobenius 的范畴迹与幂零奇异支撑\,[t=00:58:13]}
+提问者注意到 $\Bun$ 带 Frobenius 作用，问能否取该范畴的范畴迹。讲者说这「正问到点上」，
+并说这正是后续方向：在平展层范畴里取「幂零奇异支撑」子范畴，Frobenius 在其上的迹
+恰好是自守函数。
+
+\subsection{混合层与 $\overline{\Fq}$ 上的层\,[t=01:00:32]}
+问：这里考虑混合层还是普通层？答：取 $\overline{\Fq}$ 上的层（非混合层），Frobenius 有作用，
+才能取范畴迹；若取 Weil 层，它对 Frobenius 不变，就没有作用可取了。一般机制是：
+范畴带一个自函子，取迹得向量空间；带同构（Weil 层）的对象给出迹中的元素，
+这正是 Grothendieck 的函数-层对应。
+
+\subsection{奇异支撑、Higgs 丛与 Laumon\,[t=01:04:06]}
+问：奇异支撑是否与 Lagrangian 支撑有关？答：取决于层论。$T^*\Bun$ 是 Higgs 丛的模空间；
+Betti 情形奇异支撑是 Lagrangian，$D$-模情形是余迷向的、完整时才 Lagrangian；
+正特征下它半维但\textbf{不是} Lagrangian。幂零奇异支撑子范畴由 Laumon 1987 年引入，
+本系列配套论文建立其性质。
+
+\subsection{分层、半稳定与 Hecke 的不保持性\,[t=01:07:13]}
+问：能否用半稳定轨迹的示性函数造特征函数？答：不行。Hecke 函子不保持这些轨迹，
+会把函数抛出有限个分层之外；所以本质上不能把不稳定度限制在有限范围里。
+
+\subsection{特征层分类＝几何 Langlands 猜想\,[t=01:08:54]}
+问：Hecke 特征层有分类吗？答：分类就是几何 Langlands 猜想——用 $\Qcoh(\LocSys)$
+描述自守层范畴。对不可约局部系统，猜想是有唯一特征层、再张量一个向量空间；
+对 $\GL_n$ 已非常接近定理。讲者随后收尾，约定下周四继续\,[t=01:10:20]。
+
+\section{术语}
+
+只列本讲反复出现的 14 个；完整 34 条（含等级、术语库依据、首次出现时间）见
+\texttt{source/terms.tsv}。
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+英文 & 中文 & 首次出现 & 依据\\
+\midrule
+automorphic sheaf & 自守层 & 00:23:00 & 本条新增\\
+Betti sheaf & Betti 层 & 00:13:21 & 本条新增\\
+constructible sheaf & 可构造层 & 00:15:38 & 术语库 B frozen\\
+D-module & D-模 & 00:16:28 & 术语库 A confirmed\\
+holonomic D-module & 完整 D-模 & 00:17:58 & 术语库 A frozen\\
+Riemann--Hilbert correspondence & Riemann--Hilbert 对应 & 00:19:10 & 术语库 B frozen\\
+derived category & 导出范畴 & 00:20:38 & 术语库 B frozen\\
+Hecke functor & Hecke 函子 & 00:24:06 & 术语库 I frozen\\
+Hecke eigensheaf & Hecke 特征层 & 00:27:07 & 术语库 A confirmed\\
+local system & 局部系统 & 00:37:00 & 术语库 B frozen\\
+symmetric monoidal category & 对称幺半范畴 & 00:41:00 & 术语库 A confirmed\\
+Lurie tensor product & Lurie 张量积 & 00:52:30 & 本条新增\\
+nilpotent singular support & 幂零奇异支撑 & 01:02:40 & 术语库 I frozen\\
+geometric Langlands conjecture & 几何 Langlands 猜想 & 01:09:10 & 术语库 A confirmed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{章节时间轴}
+
+完整 41 条（含问答逐条）见 \texttt{source/timeline.jsonl}；下表是骨架。
+
+\begin{center}\small
+{\small
+\begin{longtable}{@{}p{1.9cm}p{9.45cm}@{}}
+\toprule
+时间 & 内容\\
+\midrule\endhead
+\bottomrule\endfoot
+00:00:00 & 开场：先复习第 2 讲，今晚转向几何侧\\
+00:00:47 & $\Bun$、Hecke 叠与经典故事（复习）\\
+00:02:46 & 联立谱问题与交换代数作用（复习）\\
+00:03:39 & 定理一：$\LocSysA$ 是代数叠\\
+00:04:26 & 定理二：函数环作用、$a_x\mapsto T_x$\\
+00:06:55 & 谱是粗模空间；谱分解在粗模空间上\\
+00:08:12 & 未答问题：是哪个拟凝聚层\\
+00:12:21 & 换范式：代数闭底域、范畴层面的自守层\\
+00:13:21 & 层论例子一：Betti 层与可构造层\\
+00:16:28 & 层论例子二：$D$-模与 Riemann--Hilbert\\
+00:19:58 & 层论例子三：平展 $\ell$ 进层\\
+00:20:38 & 所有范畴都是导出的\\
+00:21:13 & 基本运算：拉回/推前、伴随、外积\\
+00:22:58 & 自守层范畴 $=\Shv(\Bun)$\\
+00:24:06 & Hecke 函子 $T_x$\\
+00:25:00 & 大 Hecke 叠 $H\to X$\\
+00:25:49 & 大 Hecke 函子 $T$\\
+00:26:55 & 逐点 Hecke 特征层\\
+00:28:40 & 交换性图表；特征同构是数据\\
+00:31:02 & 整体特征层：$T(F)\simeq F\boxtimes\Lambda$\\
+00:36:23 & 第一个惊喜：$\Lambda$ 是秩 $n$ 局部系统\\
+00:38:57 & 这太容易：经典侧特征函数来自尖点形式\\
+00:40:38 & 转向范畴谱分解：$\Qcoh(\LocSys)$ 作用\\
+00:43:25 & $A_x$ 的纤维与作用\\
+00:45:30 & 重要差别：用叠而非粗模空间\\
+00:47:34 & 让 $x$ 动：$A\in\Qcoh(\LocSys)\otimes\Shv(X)$\\
+00:52:10 & 高阶代数与 Lurie 张量积\\
+00:55:05 & 最终愿望；今日新材料结束\\
+00:58:13 & 问答：Frobenius 范畴迹、幂零奇异支撑\\
+01:00:32 & 问答：混合层 vs $\overline{\Fq}$ 上的层\\
+01:04:06 & 问答：奇异支撑、Higgs 丛、Laumon\\
+01:07:13 & 问答：分层与半稳定；Hecke 不保持\\
+01:08:54 & 问答：特征层分类＝几何 Langlands 猜想\\
+01:10:20 & 收尾：下周四继续\\
+\end{longtable}
+}
+\end{center}
+
+\section{方法与可信度}
+
+\begin{itemize}
+  \item \textbf{转写}：faster-whisper large-v3（本地 CTranslate2，int8，CPU 16 线程），
+  vad 断句、关闭「依赖前文」；592 段覆盖 4,254.9 秒。分三块（1800/1800/655 秒），
+  墙钟约 930 / 980 / 302 秒，每块落盘、可断点续跑。
+  \item \textbf{清洗}：只做技术词规整（Hecker $\to$ Hecke、banan/bound end $\to$ Bun$_n$、
+  loxis $\to$ LocSys、Hegel/HECI $\to$ Hecke、LeMond $\to$ Laumon、vase $\to$ Weil、
+  beta theory $\to$ Betti theory、etal $\to$ \'etale、modulo $\to$ D-module），
+  不改句法、不删重复。
+  \item \textbf{公式}：抽帧核对 6 处（Hecke 函子的拉回-推前与余次移位；
+  逐点特征层 $T_x(F)\simeq F\otimes V_x$；$\Lambda\in\Shv(X)$ 是秩 $n$ 局部系统与
+  $\pi_1(X)\to\GL_n(E)$；$A_x\in\Qcoh(\LocSys)$ 及其纤维 $\lambda|_x$；
+  $A\in\Qcoh(\LocSys)\otimes\Shv(X)$；$(B_1\text{-mod})\otimes(B_2\text{-mod})
+  \simeq(B_1\otimes B_2)\text{-mod}$）。
+  \item \textbf{未做}：没有逐句回听全部录音；英文直引仍是 ASR 原文。定理二的署名按第 2 讲
+  的整理（V.~Lafforgue、X.~Cong、AGKRRV）记，ASR 在本讲作「Manson--Lafforgue」；
+  人名与机构名以回放为准。
+  \item \textbf{本讲的定位}：前 12 分钟是第 2 讲的复习（与 VLN-003 重合），本导读从简；
+  重点是 12 分钟以后「换范式」的词汇表，以及 40 分钟以后范畴谱分解为何必须用高阶代数。
+\end{itemize}
+
+\section*{引用与权利}
+\addcontentsline{toc}{section}{引用与权利}
+
+\begin{quote}\small
+Dennis Gaitsgory. \emph{Classical and geometric Langlands over function fields}（第 3 讲）.
+华罗庚讲座（Hua Luogeng Lecture），Tsinghua University，2021-12-07. 01:10:54.
+\\
+本导读：数译 \texttt{13\_lecture\_notes/VLN-004}（2026-12-12，B 级）。
+\\
+讲者观点与手写内容归讲者；本导读的中文叙述、结构、时间轴与术语对齐为整理者自产，
+以 CC BY 4.0 发布。\textbf{手写页截图、录像与关键帧不入仓}；需要回看请用来源链接。
+\end{quote}
+
+\end{document}

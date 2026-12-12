@@ -5,7 +5,7 @@
 > - **性质**：本栏是**测试项目**，产物只服务于「录像 → 英中对照语料」实验，不是正式语料。
 > - **隔离**：与正常语料完全隔离——`08_source_code/`、`01_corpus_zh/`、`datasets/` 中没有任何文件引用本栏；本栏只读取 `datasets/` 的资料卡做核对，产物（含视频锚点索引）全部落在本栏 `cards/`。
 > - **整栏撤除**：`git rm -r 13_lecture_notes`（或把整个目录移出仓）后，只需回滚 `00_README.md` 目录表里本栏那一行，以及 `04_playbook/24`、`04_playbook/32` 中提到本栏的段落，其余不受影响。
-> - **现有条目**：VLN-001–003、BLK-001、BLK-002（见下表）；KIT-001–010 见 [`queue/KITP讲座索引.tsv`](queue/KITP讲座索引.tsv)。队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
+> - **现有条目**：VLN-001、VLN-002、VLN-003、VLN-004、BLK-001、BLK-002（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
 
 本专栏收**视频形式**的数学讲义（会议报告、系列课、暑期学校），把「只有录像」的知识变成
 可检索、可引用、可训练的文本：**逐页幻灯片转写 + 讲者原话摘录 + 时间轴**。
@@ -54,6 +54,7 @@
 | [VLN-001](VLN-001_witten2021_branes_gl/) | Edward Witten（IAS） | Quantization by Branes and Geometric Langlands | 02:04:53 | 228 | 109 | B | [PDF](VLN-001_witten2021_branes_gl/notes/VLN-001_讲义笔记_v1.pdf) |
 | [VLN-002](VLN-002_gaitsgory2021_cglff/) | Dennis Gaitsgory（Harvard） | Classical and geometric Langlands over function fields · 第 1 讲 | 01:25:53 | —（电子手写） | — | B | [PDF](VLN-002_gaitsgory2021_cglff/notes/VLN-002_讲义导读_v1.pdf) |
 | [VLN-003](VLN-003_gaitsgory2021_cglff_p2/) | Dennis Gaitsgory（Harvard） | Classical and geometric Langlands over function fields · 第 2 讲 | 01:10:10 | —（电子手写） | — | B | [PDF](VLN-003_gaitsgory2021_cglff_p2/notes/VLN-003_讲义导读_v1.pdf) |
+| [VLN-004](VLN-004_gaitsgory2021_cglff_p3/) | Dennis Gaitsgory（Harvard） | Classical and geometric Langlands over function fields · 第 3 讲 | 01:10:54 | —（电子手写） | — | B | [PDF](VLN-004_gaitsgory2021_cglff_p3/notes/VLN-004_讲义导读_v1.pdf) |
 | [BLK-001](BLK-001_raskin2025_glpc/) | Sam Raskin（Columbia） | Geometric Langlands for projective curves · 第五讲 | 01:24:08 | —（黑板） | 89 | B | [英中对照](BLK-001_raskin2025_glpc/source/BLK-001_corpus_en_zh.md) |
 | [BLK-002](BLK-002_raskin2026_hadamard/) | Sam Raskin（Columbia） | Hadamard 讲座：几何 Langlands 的若干方面 · 6 讲 | 12:22:44（p1 02:01:44） | —（黑板） | 115（p1） | B | [p1 英中对照](BLK-002_raskin2026_hadamard/source/p1/BLK-002_p1_corpus_en_zh.md) |
 
@@ -64,8 +65,8 @@
 ## 排队与每日节拍
 
 手上的视频不止这三条，队列账本在 [`视频语料排队_2026-11.md`](视频语料排队_2026-11.md) 与
-[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 29 条：Gaitsgory 2021 八讲、Gan 2025 两讲、
-Simpson 2024 三讲、Lin Chen 2023 前七讲，另有 IR 相关 3 条置 P2 可选池）。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
+[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 26 条：Gaitsgory 2021 八讲、Gan 2025 两讲、
+Simpson 2024 三讲、Lin Chen 2023 前七讲）。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
 不追进度。PACM 来源的录像**只做中文导读**（页面明写不得转载），不做逐字稿；只有可自由引用的
 公开讲座才走 `BLK-`/逐页转写的全量路线。
 
