@@ -1,0 +1,413 @@
+% !TEX program = xelatex
+% VLN-007 讲义导读：The Langlands program for Classical Groups（第 1 讲）
+% 由 13_lecture_notes/VLN-007_gan2025_classicalgroups 的语料整理；规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者原话引用：[t=hh:mm:ss]
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!55}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\Gd}{G^{\vee}}
+\newcommand{\Hd}{H^{\vee}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Irr}{\mathrm{Irr}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\LocSys}{\mathrm{LocSys}}
+\newcommand{\At}{\mathbb{A}}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{\bfseries 讲义导读：\\[2pt]The Langlands program for Classical Groups（第 1 讲）}
+\author{Wee Teck Gan（National University of Singapore）\\[2pt]
+\small 整理：数译 · 视频讲义专栏 VLN-007}
+\date{报告日期 2025-02-25 \quad·\quad 导读版本 2026-12-13（B 级：全片转写 + 七处幻灯片抽核）}
+
+\ctexset{section/format={\Large\bfseries\raggedright},subsection/format={\large\bfseries\raggedright}}
+\begin{document}\pagestyle{plain}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\small\color{black!60}
+华罗庚讲座（Hua Luogeng Distinguished Lecture Series，Tsinghua YMSC）· 两讲之一 · 01:00:04
+\end{center}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{12.7cm}@{}}
+\toprule
+来源 & PACM 站点 \texttt{pacm\_lecture} 讲座页内直链：\texttt{2025.2.25.mp4}（535,553,133 字节）\\
+语言 & 幻灯片英文；音轨英文；开场有中文场合的英文致辞\\
+形态 & \textbf{投影幻灯片}（1920$\times$1080，25 fps）：左半屏放映、右半屏讲者现场；无黑板、无手写\\
+时长 & \textbf{01:00:04}（3,604.3 s）；开场 0--04:22 为主持人介绍，讲者正课 04:22--59:48，末尾预告第二讲\\
+日期 & 录制 2025-02-25；本系列共两讲，第二讲在 2025-02-27（讲者在 [t=00:59:53] 说 ``I have a lecture on Thursday''）\\
+转写 & faster-whisper large-v3（本地 CTranslate2，float16 / CUDA，RTX 3060），910 段覆盖全片\\
+抽帧 & 5 s 步长采 721 帧，裁出投影区算相邻帧差，得 106 个换页/变化点；另抽 8 帧判形态\\
+权利 & 讲者观点与幻灯片内容归讲者；本导读的中文叙述、结构、时间轴、术语对齐为本仓自产（CC BY 4.0）。\textbf{幻灯片截图、录像、关键帧不入仓}（本机 \texttt{\_local/}）；按 PACM 页面声明，不出逐字稿\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==== 正文 ====
+
+\section{导读：这一讲要解决什么，结论是什么}
+
+这是华罗庚讲座两讲中的第一讲，题目是「典型群的 Langlands 纲领」。讲者没有打算把
+Langlands 纲领的全部分支铺开，而是选了一条主线：\textbf{先承认 $\GL_n$ 的互反已经解决，
+再问「其它群怎么办」}。围绕这个问题，他把半个世纪的路线压成两个方案——「造桥」与「修路」——
+并说明为什么最终要落到\textbf{内窥（endoscopy）与稳定迹公式}，以及 Arthur 在 2012--2013
+年的书如何用这套机器对拟分裂典型群一次做完局部与整体。
+
+讲座的前半（约到 34 分钟）是给非专家铺路的：典型群是什么、周期表式的「分类」是什么意思、
+局部与整体的差别只在「自守」这个形容词、以及 Langlands 为什么选 Galois 表示作参数。
+后半（34 分钟以后）才是讲者真正想讲的东西：Harris--Taylor 之后为什么「造桥」这条路对一般群走不通、
+「修路」如何把问题转成函子性、而函子性唯一有精确内蕴定义的情形就是内窥。
+结论可以压成一句话：\textbf{典型群的 Langlands 对应，是把典型群用扭内窥接到 $\GL_N$ 上，
+再用稳定迹公式把 $\GL_N$ 已知的结论搬回来}。
+
+这是一份导读，不是逐字稿；幻灯片原文只作短句引用并标时间，讲者未说的因果一律以「整理者按」标明。
+
+\section{论证线（七条，每条一句）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{分类不是命名。}周期表按原子序数排，但同一格里有同位素，所以「分类」是有限到一的映射；
+      L-包就是表示论里的同位素。[t=00:10:12]，[t=00:25:49]
+\item \textbf{局部与整体的差别，就是「自守」这个形容词。}若只问 $G(\At)$ 的不可约表示，
+      把各处的局部答案张起来就完了；难的是识别其中「出现在自然里」的那部分子集。[t=00:15:56]
+\item \textbf{Langlands 的两次洞察：参数集要取在 Galois 侧，且要经过对偶群 $\Gd$。}
+      参数是 $\phi:\Gal(F^s/F)\to\Gd$（模 $\Gd$-共轭），称为 L-参数。[t=00:21:39]，[t=00:22:46]
+\item \textbf{$\GL_n$ 之后，「造桥」对一般群走不通。}要造的那个带 $G$ 作用的簇 $X$ 对一般 $G$
+      不存在；近五年 V.~Lafforgue 与 Fargues--Scholze 靠扩大「几何空间」才把它造出来，讲者明说本讲不表。[t=00:36:09]，[t=00:39:42]
+\item \textbf{于是改「修路」。}函子性是互反的形式推论；反过来，只要能不借 Galois 侧造出函子性提升，
+      就离互反不远。二者是同一枚硬币的两面。[t=00:41:23]，[t=00:43:07]
+\item \textbf{内窥是目前唯一能把「修路」讲精确的机制。}它给 $I(G(F))=SI(G(F))\oplus\E(G(F))$
+      一个补空间，于是能内蕴地定义 L-包；再用内窥群的传递因子把误差项 $\E$ 摊到更小的群上。[t=00:53:03]，[t=00:54:04]
+\item \textbf{扭内窥把典型群接回 $\GL_N$，Arthur 用稳定迹公式收口。}取 $\GL_N$ 与
+      $\sigma={}^t(\cdot)^{-1}$，典型群正是其扭内窥群；Arthur（2012--2013）对拟分裂典型群建立了局部与整体互反。[t=00:57:02]，[t=00:58:29]
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{典型群，以及「两个域」}
+
+讲者先把 $F$ 固定为特征不为 $2$ 的域，列出 $\GL_n(F)$、正交群、辛群、酉群，指出除五个例外群之外，
+几乎所有单 Lie 群都在此列，这解释了它们为何无处不在。[t=00:07:43]
+按 Dynkin 图分类的语言，例外群只有 $G_2,F_4,E_6,E_7,E_8$ 五个，讲者没有逐个点名，但从这里
+转向了「两个域」：局部域（$\R$、$\C$、$\Qp$）与整体域（主要就是 $\Q$）。[t=00:08:47]，[t=00:08:52]
+
+\zm{讲者把「典型群」当作不需定义的名词使用：他只说这些是「线性代数里容易遇到的群」。
+本导读保留这一处理，不在正文补定义；术语表里登记了「典型群」但标为待裁定。}
+
+\subsection{周期表：什么叫「一个有意义的分类」}
+
+这是全场最值得单独拎出来的一节，也是后面所有「L-包」讨论的隐喻来源。讲者用元素周期表作类比，
+把「分类」拆成三层意思：\emph{给名字}（元素 1、2、3……）只是最弱的一种；进一步，名字本身有含义
+（hydrogen 出自希腊语「生水」，helium 出自 Helios）；而真正让周期表有用的是\textbf{原子序数}这个
+「几乎完全的」不变量。之所以只是「几乎」，是因为同一格里有中子数不同的同位素，于是
+\[
+  \{\text{原子}\}\;\longrightarrow\;\{\text{格子}\}
+\]
+是有限到一的满射，而不是双射。[t=00:12:02]，[t=00:12:33]
+
+讲者由此给出两个判断，后面反复回到：
+（i）分类的价值在于「同一格里的东西共享一个不变量」；
+（ii）分类不是化学的终点而是起点——有了分类才能研究分子。[t=00:13:14]
+\zm{这两条正好对应后面 L-包（同一格）与「用 $\GL_n$ 的已知结论反推典型群」（分子）两个层次，
+讲者没有明说这个对应，但讲座结构是按它搭的。}
+
+\subsection{局部与整体：``automorphic'' 这个形容词}
+
+局部情形：目标是把约化群 $G(F)$ 的不可约表示分类，$F$ 为局部域。讲者提醒表示的语境：
+在无限维复向量空间上作用、模 $\GL(V)$ 共轭、不可约即不能拆出真的 $G$-不变子空间；于是不可约表示
+就是「原子」，$G$ 对应一个「星系」，LLC 就是这个星系的周期表。[t=00:14:24]，[t=00:15:05]
+他也点明这并非全新东西：紧群有最高权理论，LLC 是它在非紧群上的推广。[t=00:15:27]
+
+整体情形：先把 $\Q$ 的各个完备化（$\R$ 与所有 $\Qp$）拼成阿代尔环 $\At$，$\Q$ 经对角嵌入成为
+离散余紧子环；于是 $G(\Q)$ 是 $G(\At)$ 的离散子群。[t=00:16:26]
+取 $L^2\big(G(\Q)\backslash G(\At)\big)$ 上的右正则表示，它分解为离散谱与连续谱；
+\textbf{自守表示}就是出现在这个分解里的不可约成分。[t=00:19:59]，[t=00:20:09]
+$\GL_2$ 的例子最直观：全纯模形式给出尖点形式（进离散谱）与 Eisenstein 级数（进连续谱）。[t=00:21:20]
+
+关键的转折在这里：如果只问 $G(\At)$ 的不可约表示，由于 $\At$ 是各局部的「几乎直积」，
+把局部不可约表示张起来就得到全部，问题在局部互反已知时就「结束了」。
+整体纲领真正问的是\textbf{识别}——给定每个素处的局部表示，它们张起来是不是自守的？[t=00:18:19]，[t=00:20:59]
+讲者用一个比喻收束：自守表示是「出现在自然里」的那些。
+
+\subsection{参数化：Galois 表示、对偶群、L-包}
+
+不想用 1、2、3 编号，那用什么参数化 $\Irr(G)$？讲者把答案归给 Langlands 1967 年给 Weil 的信：
+用 Galois 表示作参数，并且要经过一个与 $G$ 自然相伴的复群 $\Gd$：
+\[
+  \phi:\ \Gal(F^s/F)\ \longrightarrow\ \Gd \qquad(\text{模 } \Gd\text{-共轭}),
+\]
+这样的 $\phi$ 称为 L-参数。[t=00:21:39]，[t=00:22:52]，[t=00:23:43]
+对偶群表里大多数群「什么都不变」，$G^\vee\cong G$；但有例外（讲者指 $\Sp_{2n}$ 与 $\SO_{2n+1}$
+互换一类），且 $G\mapsto\Gd$ 是对合，做两次回到自身。[t=00:23:17]
+
+局部互反猜想（LLC）于是写成
+\[
+  L:\ \Irr(G(F))\ \longrightarrow\ \Phi(G,F),
+\]
+自然满射、纤维有限；纤维叫 L-包，构成 $\Irr(G(F))$ 的一个划分，每根纤维还可用额外数据
+（enhanced L-parameters）参数化。[t=00:25:09]，[t=00:25:49]
+讲者特意留了一个「为什么叫互反」的注：$G=\mathbb{G}_m$ 时猜想退化为局部类域论，
+后者又是二次互反律的推广。[t=00:26:46]，[t=00:27:09]
+他还提出一个方法论问题：随便给个双射没有意义，要让这个映射「自然」，就得要求它保持两边
+各自自然定义的 L 因子与 $\varepsilon$ 因子。[t=00:28:16]
+
+整体互反则是把每处的 $L_p$ 乘起来：
+\[
+  \prod_p L_p:\ \Irr(G(\At))=\prod_p{}'\Irr(G(\Qp))\ \longrightarrow\ \prod_p{}'\Phi(G,\Qp),
+\]
+并断言\textbf{自守子集 $\Irr_{\mathrm{aut}}(G(\At))$ 与整体 Galois 参数子集 $\Phi(G,\Q)$ 在该映射下互相识别}。
+[t=00:29:05]，[t=00:30:00]
+
+\zm{讲者随后用一整页「Warning」说明这是理想化图像：局部要把 $\Gal(F^s/F)$ 换成 Weil 群 $W_F$，
+再换成 $W_F\times\SL_2(\C)$；整体要把 Galois 群换成\textbf{猜想的} Langlands 群 $L_F$，
+再乘一个 $\SL_2$ 得到 A-参数；只有「代数」自守表示才对应真正的 Galois 表示。他表示整体情形
+「你不知道该换成什么群」，这点比局部严重得多。[t=00:33:05] 本导读不展开，因为讲者明确说这是
+搭台子而非主题。}
+
+\subsection{$\GL_n$ 之后：造桥，还是修路}
+
+2000 年前后，Harris--Taylor（以及 Henniart 独立地）对 $\GL_n$ 证明了互反。[t=00:34:09]
+讲者给出证明的骨架，这一段值得记下来：对每个 $n$ 造一个 $\Fq$ 上的簇，$\GL_n$ 与 Galois 群
+交换地作用在其 $\ell$ 进上同调上；两个群交换作用自然给出表示之间的对应；
+关键是证明这个对应其实是某个函数的图像。用讲者的话，就是
+\slq{00:34:59}{You look for it in nature.}
+于是「桥」在 $\GL_n$ 的村庄里已经搭好。[t=00:35:16]，[t=00:36:09]
+
+接着是全场的分水岭。讲者换了比喻：你是蓝色村庄（群 $G$）里的猫，想去对岸参加家族团聚，
+桥在橘色村庄（$\GL_n$）里有，你怎么办？两条路：
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{自己造一座同样的桥}——即对 $G$ 找那个带作用的簇 $X$。讲者说这条路走不通：
+      「某些宇宙里根本没有铁」，这样的 $X$ 对一般 $G$ 不存在；即便存在，地形也比 $\GL_n$ 复杂，
+      桥只能修到一半。[t=00:37:17]，[t=00:37:53]
+\item \textbf{修路}：从自己的村庄修一条路到橘色村庄，再请对岸的亲戚把路修过来，两段一接就过去了。
+      [t=00:39:47]
+\end{enumerate}
+讲者声明今天只讲第二条，并顺带交代第一条的近况：V.~Lafforgue 与 Fargues--Scholze 通过扩大
+「几何空间」的概念（他借弦论「多出来的六个维度」打比方）把 $X$ 造了出来，但本讲不表。[t=00:38:52]，[t=00:39:42]
+
+修路这一侧的机制正是函子性。Galois 侧的路「很便宜」：有同态 $f:\Gd\to\GL_n$，
+与 Galois 表示复合就得到 $\GL_n$ 的表示；再借 $\GL_n$ 的互反拉回自守侧，就得到
+$\Irr(G)\to\Irr(\GL_n)$ 的\textbf{函子性提升}。[t=00:40:48]，[t=00:42:06]
+反过来，若能独立造出这条提升（不借 Galois 侧），就能反过来逼近互反：
+\[
+  \begin{array}{ccc}
+  \Irr(G) & \longrightarrow & \Phi(G)\\[2pt]
+  \downarrow & & \downarrow\\[2pt]
+  \Irr(\GL_n) & \longleftrightarrow & \Phi(\GL_n)
+  \end{array}
+\]
+底下那条横的双射是 Harris--Taylor 的定理，右边竖箭头是便宜的复合，缺的正是左边竖箭头——
+这就是要修的路。[t=00:43:07] 讲者由此下判断：互反与函子性「基本上是同一枚硬币的两面」。[t=00:42:30]
+
+已有先例有两个。1972 年 Jacquet--Langlands 取 $G=D^\times$（$D$ 为四元数代数），
+$G^\vee=\GL_2$，取 $f$ 为恒等映射，得到的提升就是 Jacquet--Langlands 对应。[t=00:44:09]
+约二十年前讲者与 Takeda 用 theta 对应为 $\GSp_4$ 修出这条路：从 $\GSp_4$ 走到
+$\GL_4\times\GL_1$ 或 $\GL_2\times\GL_2$，再用已知的 $\GL$ 情形过河，从而得到 $\GSp_4$ 的局部 Langlands。
+[t=00:44:52]，[t=00:45:23] 但讲者对这个办法的评价很直白：theta 对应相当 ad hoc，能奏效但不够一般。[t=00:45:51]
+
+\subsection{稳定共轭、内窥与传递因子}
+
+Langlands 在 1970 年代就给出了通用方案：内窥（endoscopy）与稳定迹公式（stable trace formula）。[t=00:46:19]
+讲者花了近十分钟铺垫「稳定共轭」，因为整个内窥都建在它上面。
+
+表示取迹得到特征标；在无限群情形特征标是分布而非函数，记 $I(G(F))$ 为 $G(F)$-共轭不变的
+函数/分布空间，$\Tr:\Irr(G(F))\to I(G(F))$ 是单射（取迹不丢信息）。[t=00:47:02]
+\textbf{稳定共轭}是比共轭更粗的等价关系：$g,g'$ 称为稳定共轭，若它们在 $G(F^s)$ 中共轭。
+它对应的子空间记 $SI(G(F))\subseteq I(G(F))$。之所以要这个更粗的关系，理由很实际：
+在代数闭包上解共轭方程比在 $F$ 上容易。[t=00:47:56]，[t=00:48:43]
+例子：$\GL_n$ 上两种共轭没有差别（$SI=I$）；$\SL_2$ 上已经能找到在 $\C$ 上共轭、
+在 $\R$ 上不共轭的元素；几乎所有典型群上稳定共轭都严格更粗。[t=00:49:10]
+
+内窥给出两个东西，讲者用绿色方框逐条列出：
+\begin{enumerate}[label=(\roman*)]
+\item 一个\textbf{有意义的}向量空间补空间 $\E(G(F))$，使
+      \[
+        I(G(F))\ =\ SI(G(F))\ \oplus\ \E(G(F)),
+      \]
+      于是有沿 $\E$ 的投影 $p:I(G(F))\to SI(G(F))$。[t=00:49:56]
+\item 用 $p$ 定义 $\Irr(G(F))$ 上的等价关系：$\pi\sim\pi'$ 若 $p(\pi)$ 与 $p(\pi')$ 互为
+      \emph{非零}标量倍数。等价类给出一个划分；这就是 L-包的\textbf{内蕴}定义——
+      完全不提 Galois 侧。[t=00:51:01]，[t=00:51:49]
+\end{enumerate}
+讲者自己点出这个定义的前提：必须选到一个使 $p(\pi)\neq 0$ 对一切 $\pi$ 成立的补空间，
+他直接「let's assume that」带过。[t=00:51:29]
+
+补空间的「有意义」体现在第二组结论：$\E(G(F))$ 可以摊到一族更小的群上。
+具体地，有一族\textbf{内窥群} $H$，对每个 $H$ 有线性映射
+\[
+  \mathcal{T}_H:\ SI(H(F))\ \longrightarrow\ \E(G(F)),
+\]
+对 $H$ 取和（局部情形是有限和）后是满射；这些 $\mathcal{T}_H$ 叫\textbf{传递因子}（transfer factors）。[t=00:53:18]，[t=00:54:04]
+于是「理解 $I(G)$」化归为「理解各 $H$ 的 $SI(H)$ 加上传递因子」。[t=00:54:20]
+讲者强调，这些内窥群的对偶群自然映入 $\Gd$，所以传递因子本身就给出函子性在该情形下的
+\textbf{精确定义}——这是「修路」一词第一次有了严格内容。[t=00:54:49]，[t=00:56:10]
+
+最小的例子是 $\SO_{2n+1}$：内窥群恰是 $\SO_{2a+1}\times\SO_{2b+1}$（$a+b=n$），
+其对偶群 $\Sp_{2a}\times\Sp_{2b}$ 自然含入 $\Sp_{2n}$，于是
+$I(\SO_{2n+1})$ 化归为这些 $SI(H_{a,b})$ 与传递因子。[t=00:55:26]，[t=00:55:57]
+
+\subsection{扭内窥与 Arthur：把典型群接回 $\GL_N$}
+
+内窥本身还不能直接给出到 $\GL$ 的路——$\GL$ 根本不在这张图里。[t=00:56:57]
+于是需要 Kottwitz--Shelstad 的\textbf{扭内窥}（twisted endoscopy）：取一个有限阶自同构 $\sigma$，
+用 $\sigma$-共轭代替共轭，理论几乎照搬，只是「内窥群」换成「扭内窥群」。[t=00:57:05]，[t=00:57:34]
+标准例子正是本讲需要的：$G=\GL_N$，$\sigma={}^t(\cdot)^{-1}$（转置求逆），
+此时扭内窥群恰是\textbf{典型群}；例如 $\SO_{2n+1}$ 是 $\GL_{2n}$ 在 $\sigma$ 下的扭内窥群。[t=00:58:06]，[t=00:58:18]
+这一步把「典型群」与「$\GL_N$」接上了，于是 $\GL_N$ 的已知结论可以搬回来。
+
+收尾是 Arthur。讲者说 Arthur 在 2012--2013 年出一本书，
+\slq{00:58:41}{in 2012--2013 Arthur released a book which establishes the local and global reciprocity for the classical groups.}
+幻灯片同一页写作 ``the local and global \emph{Langlands conjecture} for the (quasi-split) classical groups''，
+与口述的用词略有出入（口述说 reciprocity，幻灯片说 Langlands conjecture），本导读两处并存、不替讲者统一。
+这本书用稳定迹公式把内窥与扭内窥的程序对典型群跑完；讲者特别提到这是长期工作——
+Arthur 从博士论文做起，中间需要很多人，包括 Ngô Bảo Châu 证明的基本引理。[t=00:59:26]，[t=00:59:41]
+
+\zm{讲者在本讲结尾停在 Arthur 的「宣告」处，没有展开稳定迹公式的技术内容
+（他明说第二讲继续）。所以本导读对 Arthur 一节只能交代到「用什么工具做了什么」，
+不宜补写证明结构；若要补，应等第二讲（VLN-008 候选）。}
+
+\section{讲者留下的问题（他明确说「不讲」或「不说」的地方）}
+
+\begin{itemize}
+\item \textbf{「造桥」那条路不展开。}V.~Lafforgue 与 Fargues--Scholze 如何用扩大几何空间的办法造出 $X$，
+      讲者只说了一句「这不是我今天要讲的」。[t=00:39:42]
+\item \textbf{L-包内部怎么参数化不说。}他提到纤维可以用额外数据（enhanced L-parameters）参数化，
+      随即声明「这里不深入」。[t=00:26:19]
+\item \textbf{补空间的存在性条件被跳过。}为了让 L-包的内蕴定义可用，需要 $p(\pi)\neq0$ 对一切 $\pi$；
+      他说「assume that」而不给构造。[t=00:51:29]
+\item \textbf{内窥群的族怎么定义没给。}他明说「我没有告诉你怎么定义这族群」，
+      只在 $\SO_{2n+1}$ 的例子把答案写出来。[t=00:53:40]
+\item \textbf{扭内窥的 $\sigma$-共轭细节只带一句。}公式与不变量都没写，只说明「几乎一样」。[t=00:57:34]
+\item \textbf{Arthur 的技术内容与整体情形留到第二讲。}讲者的原话是
+      「since I have a lecture on Thursday, I'm going to go on from here」。[t=00:59:50]
+\end{itemize}
+
+\section{术语与记号表}
+
+\begin{center}\small
+\begin{longtable}{@{}p{3.5cm}p{4.2cm}p{7.0cm}@{}}
+\toprule
+记号 / 英文 & 中文 & 说明（本讲用法）\\
+\midrule
+\endhead
+$F$, $F^s$ & 域、可分闭包 & 局部域（$\R,\C,\Qp$）或整体域（主要是 $\Q$）；$F^s$ 为可分闭包\\
+$\At$ & 阿代尔环 & $\Q$ 的全部完备化之「几乎直积」；$\Q$ 对角嵌入为离散余紧子环\\
+$G(F)$, $G(\At)$ & —— & 典型群（$\GL_n$、$\SO$、$\Sp$、$U$）的 $F$ 点、$\At$ 点\\
+$\Irr(G(F))$ & 不可约表示集 & 「原子」；LLC 的定义域\\
+$\Irr_{\mathrm{aut}}(G(\At))$ & 自守表示集 & 出现在 $L^2(G(\Q)\backslash G(\At))$ 分解中的不可约成分\\
+$\Gd$ & Langlands 对偶群 & 复群；1967 年给 Weil 的信中引入；$G\mapsto\Gd$ 为对合\\
+$\Phi(G,F)$ & L-参数空间 & $\Gal(F^s/F)\to\Gd$ 模 $\Gd$-共轭；整体情形换成 $L_F$\\
+$\phi$ & L-参数 & 见上；参数化的目标集\\
+L-packet & L-包 & 映射 $L$ 的纤维；对应周期表里的「同位素」\\
+$I(G(F))$ & 共轭不变分布空间 & 特征标所在的分布空间\\
+$SI(G(F))$ & 稳定不变子空间 & 在 $G(F^s)$-共轭下不变的那些分布\\
+$\E(G(F))$ & 内窥补空间 & $I=SI\oplus\E$ 中的补；又叫「误差项」\\
+$p$ & 投影 & 沿 $\E$ 投到 $SI$；用来内蕴地定义 L-包\\
+$H$, $\mathcal{T}_H$ & 内窥群、传递因子 & $\mathcal{T}_H:SI(H(F))\to\E(G(F))$；求和为满射\\
+$W_F$, $W_F\times\SL_2(\C)$ & Weil 群、Weil--Deligne 群 & 局部参数的真受体（讲者 ``warning'' 一节）\\
+$L_F$ & Langlands 群 & 整体情形替代 Galois 群的\textbf{猜想}对象\\
+A-parameter & A-参数 & $L_F\times\SL_2(\C)\to\Gd$ 型参数\\
+$\sigma$-conjugacy & $\sigma$-共轭 & 扭内窥用的共轭变体；$\sigma$ 取转置求逆时典型群出现\\
+theta correspondence & theta 对应 & 讲者与 Takeda 造 $\GSp_4$ 那条路所用工具\\
+stable trace formula & 稳定迹公式 & Arthur 把内窥程序跑完的工具\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\zm{等级与依据逐条见 \texttt{source/terms.tsv}（31 条；库内已有 13 条，本讲新登记 18 条，均标「新词待裁定」）。
+本讲反复出现的「典型群」在库内无条目，是这批新词里最需要裁定的一个。}
+
+\section{时间轴}
+
+\begin{center}\footnotesize
+\begin{longtable}{@{}r l p{9.4cm}@{}}
+\toprule
+时刻 & 小节 & 内容\\
+\midrule
+\endhead
+00:00:00 & 开场 & 丘成桐介绍华罗庚讲座与讲者（至 00:04:22）\\
+00:04:22 & 致谢 & 南洋华侨中学、陈嘉庚、华罗庚的典型群工作\\
+00:07:40 & 典型群 & $\GL_n$、正交、辛、酉；五个例外群；局部域与整体域\\
+00:09:09 & 周期表 & 命名 / 原子序数 / 同位素：分类是有限到一\\
+00:13:33 & 局部 & 不可约表示＝原子；LLC 是紧群最高权理论的推广\\
+00:15:56 & 整体 & 阿代尔环；$L^2(G(\Q)\backslash G(\At))$；自守＝「出现在自然里」\\
+00:21:39 & 参数化 & Langlands 1967 信；$\phi:\Gal(F^s/F)\to\Gd$；对偶群表\\
+00:25:09 & LLC & $L:\Irr(G(F))\to\Phi(G,F)$ 满射、纤维有限、纤维＝L-包\\
+00:26:27 & 互反 & 与局部类域论、二次互反律的历史联系；L 因子与 $\varepsilon$ 因子\\
+00:29:05 & 整体互反 & 把 $L_p$ 乘起来；自守子集 ↔ 整体 Galois 参数子集\\
+00:33:05 & Warning & $W_F$、$W_F\times\SL_2$、$L_F$、A-参数；理想化图像\\
+00:34:09 & 河流 & 两岸与村庄；互反＝搭桥\\
+00:36:09 & $\GL_n$ & Harris--Taylor / Henniart；上同调里「在自然中找」\\
+00:39:40 & 两条路 & 造桥（$X$ 一般不存在）vs 修路（本讲主题）\\
+00:41:40 & 修路 & $\Gd\to\GL_n$ 复合得便宜的路；函子性提升\\
+00:43:39 & 先例 & Jacquet--Langlands 1972；$\GSp_4$ 的 theta 对应\\
+00:46:19 & 方案 & Langlands 1970 年代：内窥 + 稳定迹公式\\
+00:49:34 & 内窥 & $I=SI\oplus\E$；投影 $p$；L-包的内蕴定义\\
+00:53:45 & 传递因子 & 内窥群 $H$；$\mathcal{T}_H$ 求和满射；$\SO_{2n+1}$ 例\\
+00:57:02 & 扭内窥 & Kottwitz--Shelstad；$\GL_N$ 与 $\sigma={}^t(\cdot)^{-1}$；典型群\\
+00:58:29 & Arthur & 2012--2013 书；拟分裂典型群；基本引理\\
+00:59:48 & 收尾 & 预告周四第二讲\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{方法与可信度}
+
+\paragraph{怎么取的。}录像取自 PACM 讲座页内直链（\texttt{2025.2.25.mp4}，535.6 MB），
+本机 \texttt{\_local/} 保存；用 PyAV 读时长与流参数（1920$\times$1080、25 fps、3,604.3 s、AAC 48 kHz）。
+ASR 用 faster-whisper large-v3（CTranslate2、float16、CUDA、RTX 3060），按 1800 s 分块、
+每块落盘可续跑，全片 3 块共 910 段、8,961 词。形态判定用 8 张等距帧；
+章节定位用 5 s 步长采样、裁出投影区算相邻帧差，得 106 个变化点，再逐段回对转写时间。
+
+\paragraph{抽核了什么。}本讲抽核 7 张幻灯片（[t=00:22:00]、[t=00:25:15]、[t=00:30:50]、
+[t=00:36:05]、[t=00:44:10]、[t=00:49:10]、[t=00:58:30]），逐字比对公式与措辞：
+$\phi:\Gal(F^s/F)\to\Gd$、$L:\Irr(G(F))\to\Phi(G,F)$、整体互反的乘积记号、
+$I(G(F))=SI(G(F))\oplus\E(G(F))$、$\mathcal{T}_H:SI(H(F))\to\E(G(F))$ 均与画面一致。
+另外对照了 $\SO_{2n+1}$ 一页（[t=00:55:26]）与扭内窥一页（[t=00:58:06]）的口述与画面。
+
+\paragraph{可能错在哪。}（i）专名：转写把 Serre 记作 ``JP Sear''、Gross 记作 ``Dick Rose''、
+Ngô Bảo Châu 记作 ``Guo Baozhou''、Henniart 记作 ``Hennia''、Kottwitz--Shelstad 记作
+``Kottwik and Shellstead''、Takeda 记作 ``Suishiro Takeda''；本导读按通行拼写改正，
+其中哈佛师承一句转写太糊，正文不点名。（ii）口述数字：讲者说 Harris--Taylor 是
+「2000 年前后」、Jacquet--Langlands 是「1972 年」、Arthur 书是「2012--2013 年」，
+这些均按讲者口述照录，未逐一查文献核实。（iii）术语：「典型群」「内窥」等 18 条为本次新登记，
+译法待 owner 裁定，见 \texttt{source/terms.tsv} 的 \texttt{status} 列。
+（iv）权利口径：按 PACM 页面声明只做中文导读，本导读\textbf{不含}逐字稿；
+引文均为单句并带时间戳，幻灯片页面图像不入仓。
+
+\paragraph{等级。}B 级：全片转写完整、七处幻灯片抽核、时间轴未逐条回放。
+引用前请回录像核对对应时刻。
+
+\vspace{1.2em}
+\noindent{\footnotesize\color{black!55}
+条目：\texttt{13\_lecture\_notes/VLN-007\_gan2025\_classicalgroups/}；
+队列行：\texttt{queue/视频语料队列.tsv} 的 V09（seq 15）。}
+
+\end{document}
