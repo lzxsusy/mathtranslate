@@ -1,5 +1,7 @@
 # SY02-79 工程简介（BRIEF）
 
+> 状态：v1.1「精读加注本」已完成，2026-12-14；成品 76 页，资料卡 19 张（`datasets/glc5`）。
+
 ## 一、原文表
 
 | 项 | 内容 |
@@ -22,17 +24,17 @@
 
 | 块 | 节标题 | 源行数 | 目标文件 | 状态 |
 |---|---|---|---:|---|
-| ch00 | front | 47 行 | `源码/chunks/ch00.tex` | 待译 |
-| ch01 | Introduction | 774 行 | `源码/chunks/ch01.tex` | 待译 |
-| ch02 | Summary of the preceding results | 172 行 | `源码/chunks/ch02.tex` | 待译 |
-| ch03 | Reduction to the case when \texorpdfstring{$G$ | 804 行 | `源码/chunks/ch03.tex` | 待译 |
-| ch04 | Low genus cases | 95 行 | `源码/chunks/ch04.tex` | 待译 |
-| ch05 | Calculation of the fundamental group | 374 行 | `源码/chunks/ch05.tex` | 待译 |
-| ch06 | The core of the proof | 497 行 | `源码/chunks/ch06.tex` | 待译 |
-| ch07 | The vacuum Poincar\'e object | 265 行 | `源码/chunks/ch07.tex` | 待译 |
-| ch08 | Geometry of \texorpdfstring{$\Bun_G$ | 453 行 | `源码/chunks/ch08.tex` | 待译 |
-| ch09 | 2-Fourier-Mukai transform of the automorphic category | 1668 行 | `源码/chunks/ch09.tex` | 待译 |
-| ch10 | Review of (semi-)stability for \texorpdfstring{$G$ | 959 行 | `源码/chunks/ch10.tex` | 待译 |
+| ch00 | front | 47 行 | `源码/chunks/ch00.tex` | 已完成（v1.1） |
+| ch01 | Introduction | 774 行 | `源码/chunks/ch01.tex` | 已完成（v1.1） |
+| ch02 | Summary of the preceding results | 172 行 | `源码/chunks/ch02.tex` | 已完成（v1.1） |
+| ch03 | Reduction to the case when \texorpdfstring{$G$ | 804 行 | `源码/chunks/ch03.tex` | 已完成（v1.1） |
+| ch04 | Low genus cases | 95 行 | `源码/chunks/ch04.tex` | 已完成（v1.1） |
+| ch05 | Calculation of the fundamental group | 374 行 | `源码/chunks/ch05.tex` | 已完成（v1.1） |
+| ch06 | The core of the proof | 497 行 | `源码/chunks/ch06.tex` | 已完成（v1.1） |
+| ch07 | The vacuum Poincar\'e object | 265 行 | `源码/chunks/ch07.tex` | 已完成（v1.1） |
+| ch08 | Geometry of \texorpdfstring{$\Bun_G$ | 453 行 | `源码/chunks/ch08.tex` | 已完成（v1.1） |
+| ch09 | 2-Fourier-Mukai transform of the automorphic category | 1668 行 | `源码/chunks/ch09.tex` | 已完成（v1.1） |
+| ch10 | Review of (semi-)stability for \texorpdfstring{$G$ | 959 行 | `源码/chunks/ch10.tex` | 已完成（v1.1） |
 
 ## 四、完稿对账
 
