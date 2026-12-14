@@ -1,0 +1,223 @@
+% SY02-188 几何 Langlands 引论（Beilinson, 1999 讨论班手稿）—— 版式与记号
+\documentclass[11pt,a4paper,UTF8,fontset=windows,openany,oneside]{ctexbook}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{geometry}
+\geometry{left=2.4cm,right=2.9cm,top=2.6cm,bottom=2.6cm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\linespread{1.16}
+\emergencystretch=2.5em
+\setlength{\parskip}{0.15em}
+
+% ---------- 章节样式（手写编号，与原稿标题对应） ----------
+\ctexset{
+  chapter/number   = {},
+  chapter/name     = {},
+  chapter/format   = \Large\bfseries\centering,
+  chapter/aftername= {},
+  section/format   = \large\bfseries\raggedright,
+  contentsname     = 目录,
+}
+\makeatletter
+\newcommand{\mysection}{\@ifstar\mysection@nostar\mysection@star}
+\newcommand{\mysection@star}[2]{\clearpage\mysection@body{#1}{#2}}
+\newcommand{\mysection@nostar}[2]{\mysection@body{#1}{#2}}
+\newcommand{\mysection@body}[2]{%
+  \thispagestyle{plain}%
+  \@makeschapterhead{\texorpdfstring{#1\quad #2}{#1\ #2}}%
+  \@afterheading
+  \addcontentsline{toc}{chapter}{\texorpdfstring{#1\quad #2}{#1\ #2}}%
+  \markboth{#1\quad #2}{#1\quad #2}%
+}
+\makeatother
+
+% 不编号的一级标题（前言、译注说明、文献等）
+\makeatletter
+\newcommand{\mysectionfront}[1]{%
+  \clearpage\thispagestyle{plain}%
+  \@makeschapterhead{#1}%
+  \@afterheading
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 几何 Langlands 引论（Beilinson 1999）}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 页锚与译注 ----------
+\usepackage{marginnote}
+\newcommand{\ysrc}[1]{\marginnote{\raggedleft\scriptsize\color{black!55}[#1]}%
+  \hypertarget{src:#1}{}}
+\newcommand{\tn}[1]{\footnote{译者注：#1}}
+\newenvironment{ynote}{\par\smallskip\noindent{\small\color{black!70}【译注】\ }}{\par\smallskip}
+\newenvironment{jiaokan}{\par\smallskip\noindent{\small\color{black!70}【校勘】\ }}{\par\smallskip}
+
+% 手稿中的「小标题 / 便签框」：不编号，居中偏左，风格区别于 \mysection
+\newcommand{\handhead}[1]{\par\medskip\noindent{\large\bfseries #1}\par\nobreak\smallskip}
+% 段首编号：\pn{1.1}
+\newcommand{\pn}[1]{\par\medskip\noindent\textbf{#1.}\hspace{0.35em}\ignorespaces}
+% 手稿旁注（原稿页边的小字）
+\newcommand{\sidenote}[1]{\marginnote{\raggedleft\scriptsize\color{black!70} #1}}
+
+% 定理类环境（编号手写时用 \thm{...} 的可选参数）
+\theoremstyle{plain}
+\newtheorem*{thmA}{定理}
+\newtheorem*{lemmA}{引理}
+\newtheorem*{conjA}{猜想}
+\newtheorem*{propA}{命题}
+\newtheorem*{corA}{推论}
+\newtheorem*{remA}{注}
+\newtheorem*{defA}{定义}
+\newtheorem*{exA}{例}
+\newtheorem*{questA}{问题}
+\renewcommand{\proofname}{证明}
+\newenvironment{thm}[1]{\begin{thmA}[#1]}{\end{thmA}}
+\newenvironment{lem}[1]{\begin{lemmA}[#1]}{\end{lemmA}}
+\newenvironment{conj}[1]{\begin{conjA}[#1]}{\end{conjA}}
+\newenvironment{prop}[1]{\begin{propA}[#1]}{\end{propA}}
+\newenvironment{cor}[1]{\begin{corA}[#1]}{\end{corA}}
+\theoremstyle{definition}
+\newenvironment{rem}[1]{\begin{remA}[#1]}{\end{remA}}
+\newenvironment{defn}[1]{\begin{defA}[#1]}{\end{defA}}
+\newenvironment{expl}[1]{\begin{exA}[#1]}{\end{exA}}
+\theoremstyle{plain}
+\newenvironment{quest}[1]{\begin{questA}[#1]}{\end{questA}}
+
+% 参考文献
+\newenvironment{refs}{\begin{list}{}{\leftmargin=3.2em\labelwidth=2.3em\labelsep=0.9em
+  \itemindent=0pt\parsep=0.35em\topsep=0.4em\small\raggedright}}{\end{list}}
+
+% ---------- 常用记号 ----------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\XX}{\mathcal{X}}
+\newcommand{\YY}{\mathcal{Y}}
+\newcommand{\ZZ}{\mathcal{Z}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\Ran}{\mathrm{Ran}}
+\newcommand{\Bun}{\mathrm{Bun}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\QCoh}{\mathrm{QCoh}}
+\newcommand{\IndCoh}{\mathrm{IndCoh}}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\LocSys}{\mathrm{LocSys}}
+\newcommand{\Loc}{\mathrm{Loc}}
+\newcommand{\Eis}{\mathrm{Eis}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Maps}{\mathrm{Maps}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\isom}{\simeq}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\ol}{\overline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\on}[1]{\mathrm{#1}}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\frakb}{\mathfrak{b}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakn}{\mathfrak{n}}
+\newcommand{\frakt}{\mathfrak{t}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Shv}{\mathrm{Shv}}
+\newcommand{\Graser}{\mathrm{Gr}}
+\newcommand{\Perv}{\mathrm{Perv}}
+\newcommand{\Dmod}{\mathrm{D}\text{-}\mathrm{mod}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\ptdR}{\mathrm{pt}_{\mathrm{dR}}}
+\newcommand{\fppf}{\text{fppf}}
+\newcommand{\et}{\text{\'et}}
+\newcommand{\colim}{\operatorname{colim}}
+\newcommand{\ilim}{\operatorname*{lim}}
+\newcommand{\dinfty}{\infty}
+\newcommand{\n}{\mathfrak{n}}
+\newcommand{\Tdual}{T^{\vee}}
+\newcommand{\Gdual}{G^{\vee}}
+\newcommand{\fgl}{\mathfrak{gl}}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\frakgdual}{\mathfrak{g}^{\vee}}
+\newcommand{\Triv}{\mathrm{Triv}}
+\newcommand{\Hecke}{\mathrm{Hecke}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Adele}{\mathbb{A}}
+\newcommand{\OK}{\mathcal{O}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\TrivRep}{\mathrm{Triv}}
+\newcommand{\Cx}{\mathbb{C}^{\times}}
+\newcommand{\Fv}{F_v}
+\newcommand{\Kv}{K_v}
+\newcommand{\Ov}{\mathcal{O}_v}
+\newcommand{\BunG}{\mathrm{Bun}_G}
+\newcommand{\Orb}{\mathrm{Orb}}
+\newcommand{\LocSysG}{\mathrm{LocSys}}
+\newcommand{\DmodX}{\mathrm{D}\text{-}\mathrm{mod}}
+
+% \dot 在 ctex/unicodemath 组合下易与数学重音冲突：统一在文档开始时重新定义
+\AtBeginDocument{%
+  \providecommand{\dot}{\relax}%
+  \renewcommand{\dot}[1]{\overset{\cdot}{#1}}%
+}

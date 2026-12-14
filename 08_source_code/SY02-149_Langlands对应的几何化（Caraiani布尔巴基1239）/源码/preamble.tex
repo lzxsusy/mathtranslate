@@ -1,0 +1,207 @@
+% SY02-149 局部 Langlands 对应的几何化（Caraiani, Bourbaki 1239, 2025） —— 版式与记号
+\documentclass[11pt,a4paper,UTF8,fontset=windows,openany,oneside]{ctexbook}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{geometry}
+\geometry{left=2.4cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{marginnote}
+
+\linespread{1.16}
+\emergencystretch=2.5em
+\setlength{\parskip}{0.15em}
+\setlength{\marginparwidth}{2.0cm}
+
+% ---------- 章节样式（手写编号，与原文章号一致） ----------
+\ctexset{
+  chapter/number   = {},
+  chapter/name     = {},
+  chapter/format   = \Large\bfseries\centering,
+  chapter/aftername= {},
+  section/format   = \large\bfseries\raggedright,
+  subsubsection/format = \normalsize\bfseries\raggedright,
+  contentsname     = 目录,
+}
+% 手写一级标题：\mysection 另起页，\mysection* 不另起页
+\makeatletter
+\newcommand{\mysection}{\@ifstar\mysection@nostar\mysection@star}
+\newcommand{\mysection@star}[2]{\clearpage\mysection@body{#1}{#2}}
+\newcommand{\mysection@nostar}[2]{\mysection@body{#1}{#2}}
+\newcommand{\mysection@body}[2]{%
+  \thispagestyle{plain}%
+  \@makeschapterhead{\texorpdfstring{#1\quad #2}{#1\ #2}}%
+  \@afterheading
+  \addcontentsline{toc}{chapter}{\texorpdfstring{#1\quad #2}{#1\ #2}}%
+  \markboth{#1\quad #2}{#1\quad #2}%
+}
+\newcommand{\mysectionfront}[1]{% 无编号前言页标题
+  \clearpage\thispagestyle{plain}%
+  \@makeschapterhead{#1}%
+  \@afterheading
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+}
+\makeatother
+
+% 二级标题：手写编号 \mysub{1.1}{标题}；无编号用 \mysubn{标题}
+\makeatletter
+\newcommand{\mysub}[2]{%
+  \par\medskip
+  \refstepcounter{subsection}%
+  \noindent\textbf{#1\quad #2}\par\nobreak
+  \@afterheading}
+\newcommand{\mysubn}[1]{%
+  \par\medskip
+  \noindent\textbf{#1}\par\nobreak
+  \@afterheading}
+\makeatother
+\setcounter{tocdepth}{1}
+
+% ---------- 定理类环境（编号手写，与原文章号一致） ----------
+\makeatletter
+\newcommand{\bkhead}[2]{%
+  \par\medskip\noindent
+  \def\@currentlabel{#2}%
+  \textbf{#1\ #2.}\hspace{0.4em}—\hspace{0.4em}\ignorespaces}
+\newenvironment{bkenv}[2]{\bkhead{#1}{#2}}{\par\medskip}
+\makeatother
+
+\newenvironment{thm}[1]{\begin{bkenv}{定理}{#1}}{\end{bkenv}}
+\newenvironment{prop}[1]{\begin{bkenv}{命题}{#1}}{\end{bkenv}}
+\newenvironment{lem}[1]{\begin{bkenv}{引理}{#1}}{\end{bkenv}}
+\newenvironment{cor}[1]{\begin{bkenv}{推论}{#1}}{\end{bkenv}}
+\newenvironment{defn}[1]{\begin{bkenv}{定义}{#1}}{\end{bkenv}}
+\newenvironment{rem}[1]{\begin{bkenv}{注}{#1}}{\end{bkenv}}
+\newenvironment{exa}[1]{\begin{bkenv}{例}{#1}}{\end{bkenv}}
+\newenvironment{conj}[1]{\begin{bkenv}{猜想}{#1}}{\end{bkenv}}
+\newenvironment{quest}[1]{\begin{bkenv}{问题}{#1}}{\end{bkenv}}
+\newenvironment{notn}[1]{\begin{bkenv}{记号}{#1}}{\end{bkenv}}
+\newenvironment{thmconj}[1]{\begin{bkenv}{定理—猜想}{#1}}{\end{bkenv}}
+\newenvironment{claim}[1]{\begin{bkenv}{断言}{#1}}{\end{bkenv}}
+\renewcommand{\proofname}{证明}
+
+% ---------- 页锚与译注 ----------
+\newcommand{\ysrc}[1]{\marginnote{\raggedleft\scriptsize\color{black!55}[#1]}%
+  \hypertarget{src:#1}{}}
+\newcommand{\tn}[1]{\footnote{译者注：#1}}
+\newcommand{\ofn}[1]{\footnote{#1}}
+\newenvironment{ynote}{\par\smallskip\noindent{\small\color{black!70}【译注】\ }}{\par\smallskip}
+\newenvironment{jiaokan}{\par\smallskip\noindent{\small\color{black!70}【校勘】\ }}{\par\smallskip}
+
+% ---------- 参考文献 ----------
+\newenvironment{refs}{\begin{list}{}{\leftmargin=3.2em\labelwidth=2.3em\labelsep=0.9em
+  \itemindent=0pt\parsep=0.35em\topsep=0.4em\small\raggedright}}{\end{list}}
+
+% ---------- 常用记号 ----------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\XX}{\mathcal{X}}
+\newcommand{\YY}{\mathcal{Y}}
+\newcommand{\ZZ}{\mathcal{Z}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\PPt}{\mathcal{P}}
+\newcommand{\Ran}{\mathrm{Ran}}
+\newcommand{\Bun}{\mathrm{Bun}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\QCoh}{\mathrm{QCoh}}
+\newcommand{\IndCoh}{\mathrm{IndCoh}}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\LocSys}{\mathrm{LocSys}}
+\newcommand{\Loc}{\mathrm{Loc}}
+\newcommand{\Eis}{\mathrm{Eis}}
+\newcommand{\Sect}{\mathrm{Sect}}
+\newcommand{\CDO}{\mathrm{CDO}}
+\newcommand{\Op}{\mathrm{Op}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Spf}{\mathrm{Spf}}
+\newcommand{\Spa}{\mathrm{Spa}}
+\newcommand{\Spd}{\mathrm{Spd}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Maps}{\mathrm{Maps}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\isom}{\simeq}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\ol}{\overline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\on}[1]{\mathrm{#1}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\fppf}{\text{fppf}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\Stk}{\mathrm{Stk}}
+\newcommand{\Shv}{\mathrm{Shv}}
+\newcommand{\colim}{\operatorname{colim}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Art}{\mathrm{Art}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\Isoc}{\mathrm{Isoc}}
+\newcommand{\Div}{\mathrm{Div}}
+\newcommand{\Spac}{\mathrm{Sp}}
+\newcommand{\FFC}{\mathrm{FF}}
+\newcommand{\LG}{{}^{L}G}
+\newcommand{\LGphi}{{}^{L}G(\Lambda)}
+\newcommand{\Gb}{\widehat{G}}
+\newcommand{\LGb}{{}^{L}\widehat{G}}
+\newcommand{\Zb}{\widehat{Z}}
+\newcommand{\breveE}{\breve E}
+\newcommand{\Witt}{W}
+\newcommand{\WOE}{W_{\OO_E}}
+\newcommand{\Hck}{\mathrm{Hck}}
+\newcommand{\Sht}{\mathrm{Sht}}
+\newcommand{\Shtloc}{\mathrm{Sht}_{\mathrm{loc}}}
+\newcommand{\BunO}{\mathrm{Bun}^{0}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\DivX}{\mathrm{Div}_X}
+\newcommand{\Sat}{\mathrm{Sat}}
+\newcommand{\Weil}{W_E}
+\newcommand{\GammE}{\Gamma_E}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Lcorr}{\text{--}}
+\newcommand{\dg}{^{\dagger}}
+
+% ---------- 已知坑：ctex 会重置 \dot ----------
+\AtBeginDocument{%
+  \renewcommand{\dot}[1]{\accentset{\cdot}{#1}}%
+}
