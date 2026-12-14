@@ -85,3 +85,11 @@ paper_exam/
   本目录已有的一份中译（1610 的译文）**留在 `08_source_code/` 的译本工程里**，本目录只引路径、不复制。
 - **不发布原文 PDF / 页图**：本目录零二进制文件。
 - **不另造术语**：题面与量规里的术语，凡与 `01_corpus_zh/数语规范/TERMS.tsv` 冲突的，以规范为准。
+
+---
+
+## 魔搭（ModelScope）镜像
+
+数据集页：<https://modelscope.cn/datasets/lzxSUSY/shuyi-paper-sandboxes>
+
+本仓库仍为唯一真相源；魔搭上是同一份内容的镜像（全量发布，public，CC-BY-4.0）。
