@@ -64,7 +64,7 @@ paper_exam/
 
 ## 已有沙盒
 
-六条，分三批：
+八条，分四批：
 
 | id | 论文 | 难度 | 盲考得分 |
 |---|---|---|---:|
@@ -74,6 +74,8 @@ paper_exam/
 | `sw_9407087` | Seiberg–Witten, *Electric-Magnetic Duality, Monopole Condensation, and Confinement*（hep-th/9407087） | 高 | **69** |
 | `sy0363_scft_orbifold` | Heckman–Morrison–Vafa, *On the Classification of 6D SCFTs and Generalized ADE Orbifolds*（arXiv:1312.5746） | 高 | **87.25** |
 | `sy0516_moduli_rs` | Giacchetto–Lewański, *Les Houches lecture notes on moduli spaces of Riemann surfaces*（arXiv:2410.13273） | 中高 | **76** |
+| `sy0523_elliptic_qft` | Berwick-Evans, *Elliptic cohomology and quantum field theory*（arXiv:2408.07693） | 中高 | **83.05** |
+| `sy0101_mirror_tst` | Alim, *Lectures on Mirror Symmetry and Topological String Theory*（arXiv:1207.0496） | 中高 | **72.3** |
 
 前四条是较早的批次（其中 `06_martone_sw` / `sw_9407087` 早于三阶段流水线，**题面缺 §0.5 记号约定**，
 已在 2026-12-14 补写，见 `INCIDENTS.md` INC-0008）；后两条来自仓库 `08_source_code` 存量工程的分诊
