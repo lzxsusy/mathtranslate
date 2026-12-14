@@ -40,6 +40,20 @@
 | 15 | `gcg2607_resurgent_modularity` | 2607.00880 | Modularity of Resurgent Topological String | Guo–Chen–Gu | 45 | 298 | 拓扑弦 /  resurgence | ★★ Borel 奇点 + 模性 | 中高 |
 | 16 | `gu2611_bps_resurgent` | 2611.15480 | BPS Invariants from Resurgent Topological String | Gu | 33 | 114 | 拓扑弦 / BPS | ★★ 综述型，推导链较弱，宜作"综述不设沙盒"对照 | 中 |
 
+### 查重（2026-12-14，对 AtomGit 主库 `lzxSUSUY/mathtranslate`）
+
+16 篇里有 **1 篇已经译过**：
+
+| arXiv | 主库位置 | 说明 |
+|---|---|---|
+| 2411.14396 | `08_source_code/SY02-153_…`（commit `bc65cd1a8`） | Moore–Saxena–Singh，拓扑扭曲 |
+
+处理：
+- **译文不必重做**，做沙盒时可直接用主库已有译本对照（省一道工序）；
+- 其余 15 篇主库 `git log --all --grep` 无命中，属新增；
+- 主库另有 1 条相关线索：`04_playbook/16_译中验算与原文缺陷发现.md`——本轮查出的 (5.18) 排印错
+  正好与那份文件同一主题，批次 B 开工前先读它，避免重复造方法。
+
 > 编号公式数为 PDF 文本层里 `(N.M)` 形态的出现次数，仅作篇幅/密度参考；`km2010_categorical_wc` 的 0 是抽取问题（该 PDF 用另一套编号排版），排版时须回页图。
 
 ---
