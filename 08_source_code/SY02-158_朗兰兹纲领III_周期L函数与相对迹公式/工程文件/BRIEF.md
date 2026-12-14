@@ -1,0 +1,11 @@
+# 工程简报 · SY02-158 朗兰兹纲领 III：周期、L-函数与相对迹公式
+
+- 认领：2026-12-15，用户指定底本（微信收到的 AMS PSPM 112.3 书稿）。
+- 工程号：SY02-158（SY02-157 已占用，取下一个空号）。
+- 数据集合：`datasets/sy02-158/`，卡 id 前缀 `sy02-158/`。
+- 规模：455 PDF 页；8 篇独立讲义，印刷页 3–441；印刷页 = PDF 页 − 13。
+- 产出：8 篇各一轨，共 **109 张 JSON 资料卡**（97 concept + 12 derivation），
+  全部 `status=dev`、`rights=rewritten`；逐卡 quote 对 PDF 页文本层机械校验 0 error；`card_spec_check --strict` hard=0 warn=0。
+- 工作方式：lead 抽页/建脚手架/定 schema/终验；8 个写卡子代理并行（a1、a4、a6 为 max，其余 high）；
+  复核阶段再派 2 个复核子代理（max）逐篇回原文页抽检并修正；lead 完成交叉链接、最终验收与 push。
+- 原文 PDF 与逐页抽取文本按 L4 不入库；详见 `工程文件/work/验收报告.md`。
