@@ -1,10 +1,10 @@
-# SY02-158《朗兰兹纲领 III：周期、L-函数与相对迹公式》资料卡工程
+# SY02-158《朗兰兹纲领 III：周期、L-函数与相对迹公式》中文翻译源码与资料卡工程
 
 > 底本：Pierre-Henri Chaudouard, Wee Teck Gan, Tasho Kaletha, Yiannis Sakellaridis (eds.),
 > *The Langlands Program III. Periods, L-Functions, and the Relative Trace Formula*,
 > Proceedings of Symposia in Pure Mathematics 112.3, American Mathematical Society, 2025。
 > 455 个 PDF 页（正文印刷页 3–441，本卷另有前言与丛书目）。
-> 本库按 `COMPLIANCE.md` 不收录原文 PDF；只收录派生文本、工程文件、资料卡与书目信息。
+> 本库按 `COMPLIANCE.md` 不收录原文 PDF；只收录中文翻译 LaTeX 源码、工程文件、资料卡与书目信息。
 
 ## 一句话
 
@@ -16,6 +16,11 @@ theta 对应与自守下降、分支律同调、相对迹公式、广义 Hitchin
 
 | 路径 | 内容 |
 |---|---|
+| `源码/main.tex` | 中文翻译 LaTeX 主文件（XeLaTeX，ctexbook；只提交源码，不提交编译 PDF） |
+| `源码/preamble.tex` | 版式、页锚 `\ysrc{印刷页}`、定理环境与数学宏 |
+| `源码/chunks/ch-aN-MM.tex` | 21 个分块译文（八篇，按节边界切块；正文与参考文献） |
+| `源码/front/translator.tex` | 译注说明 |
+| `工程文件/work/翻译施工须知.md` | 翻译块的 LaTeX 格式与质量规程 |
 | `工程文件/work/articles/aN_notes.md` | 分篇笔记：结构图、编号条目、卡清单、术语、疑点、复核记录 |
 | `工程文件/work/article_map.json` | 篇 → 印刷页/PDF 页范围、作者、标题、目标卡数 |
 | `工程文件/work/page_index.json` | PDF 页 → 印刷页、字符数、行数 |
@@ -37,7 +42,20 @@ theta 对应与自守下降、分支律同调、相对迹公式、广义 Hitchin
 - 资料卡的 `sources[].pages` 用印刷页，`pdf_pages = pages + 13`，`anchor` 固定 `A p.N (PDF p.M)`。
 - 定理、命题、公式、节号沿用底本编号，不重排。
 
+## 编译（本地验证用；成品 PDF 不入库）
+
+```bash
+cd 源码
+xelatex main.tex
+xelatex main.tex
+xelatex main.tex
+```
+
+2026-12-15 本机 XeLaTeX（MiKTeX 4.18，`ctexbook` + `fontset=windows`）三遍编译结果：
+**0 error / 0 undefined control sequence / 0 missing character**，本地 396 页；
+按用户要求仓库**只上传 `.tex` 源代码，不提交编译出的 PDF、aux、log**。
+
 ## 权利
 
-底本为在版图书，著作权归原作者与 AMS。本工程中的卡片、笔记、文本抽取件是学习研究用的派生材料，
+底本为在版图书，著作权归原作者与 AMS。本工程中的中文翻译源码、卡片、笔记是学习研究用的派生材料，
 仅供学术研读，不替代原书；权利人通知即撤下。见 `版权与署名.md` 与仓库 `COMPLIANCE.md`。

@@ -9,3 +9,5 @@
 - 工作方式：lead 抽页/建脚手架/定 schema/终验；8 个写卡子代理并行（a1、a4、a6 为 max，其余 high）；
   复核阶段再派 2 个复核子代理（max）逐篇回原文页抽检并修正；lead 完成交叉链接、最终验收与 push。
 - 原文 PDF 与逐页抽取文本按 L4 不入库；详见 `工程文件/work/验收报告.md`。
+
+- 2026-12-15 01:30–02:30 追加中文翻译源码工程：`源码/main.tex` + `preamble.tex` + `front/translator.tex` + 21 个 `chunks/ch-aN-MM.tex`（八篇全篇，按节边界切块，共 436 印刷页）。由 21 个分块译者（high）并行翻译，lead 统一处理 preamble/编译错误；xelatex 三遍编译 0 error / 0 undefined / 0 missing char（本地 396 页）。按用户要求只提交 `.tex` 源码，不提交编译 PDF。
