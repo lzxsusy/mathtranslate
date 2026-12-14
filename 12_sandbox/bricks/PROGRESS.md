@@ -8,12 +8,12 @@
 
 | 层 | 数量 | 说明 |
 | --- | --- | --- |
-| 已核（表/卡，人工整理） | 427 | SY02-27 286（「已核」）+ 陈麟概念卡 141（卡片自带 reviewed/published 与外部核验） |
-| 机检页锚通过（reviewed） | 945 | DAG 两卷 861（438/469 条环境记录全查，其中 confirmed 516 / relocated 345）+ 概念卡 84 |
+| 已核（命题表，人工整理） | 286 | SY02-27《无穷范畴讲义》，状态「已核」 |
+| 机检页锚通过（reviewed） | 962 | DAG 两卷 861 + 概念卡 101（陈麟 84 + GLC II 17） |
 | published | 57 | 概念卡中已发布者 |
 | draft | 46 | 页锚与编号都回找失败，待人工定位；明细见 `疑点.tsv`（48 条，含 SY02-27 2 条） |
 | raw | 2,470 | 未审（全部 `\pnum` 段落，1,410 条 + 未抽查的环境记录） |
-| **合计** | **3,804** | 原书页 100%、译文锚点 100%、成品页 3,409（89.6%） |
+| **合计** | **3,821** | reviewed 及以上 1,305；带依赖边 1,127；成品页锚 3,409+17 |
 
 > 注意：`reviewed` 只代表「陈述文本与成品 PDF 页锚对上了」，**不等于数学审校**；数学正确性仍以底本与译文对照为准。
 
@@ -41,7 +41,12 @@
 │   ├── dag01.bricks.jsonl   # 1,763 条，status=raw
 │   ├── dag02.bricks.jsonl   # 1,560 条，status=raw
 │   ├── sy02-33.bricks.jsonl # 54 条，status=raw
-│   └── glc.cards.jsonl     # 141 条，概念卡导入，status=reviewed
+│   ├── glc.cards.jsonl     # 141 条，概念卡导入，status=reviewed
+│   └── glc2.cards.jsonl    # 17 条，GLC II 概念卡，status=reviewed
+├── manual/
+│   └── manual_v0.md        # 说明书 v0（10 页当量）
+├── tasks/
+│   ├── T-0001.json … T-0010.json   # 任务包（L1/L2）
 └── tools/
     ├── import_props.py      # 02-命题.tsv → bricks（A 母版 13 列 / B 通用表）
     ├── extract_dag.py       # DAG 源码 → bricks（\pnum + 定理环境）
@@ -50,6 +55,9 @@
     ├── map_pages.py         # 用成品 PDF 回填 product_pdf_page（章跨度 + 行首编号 + 偏移回填）
     ├── link_deps.py         # 依赖边：\ref{label} 与中文「定理 X.Y.Z / 第 N 章定理 X.Y.Z」
     ├── dedupe.py            # 按陈述文本去重，环境记录优先于 \pnum 段落
+    ├── review.py            # 页锚机检：confirmed/relocated/unlocated
+    ├── fix_altanchors.py    # SY02-27 按讲估页偏移
+    ├── taskgen.py           # 积木 → 任务包（L1/L2/L3）
     └── validate.py          # schema 校验（--raw 模式只查通用字段）
 ```
 
@@ -126,6 +134,19 @@
    `疑点.tsv` 只留 unlocated **48 条**（relocated 已改锚，不再列为疑点）。
 5. 口径：`reviewed` = 陈述内容与成品 PDF 页锚对得上（含 relocated 后改正），**不是数学审校**。
 
+## 2026-12-14（D4/D5：说明书 v0 + 任务生成器）
+
+1. **新增 `data/glc2.cards.jsonl` 17 条**：GLC II（arXiv:2405.03648v3）精读加注本的 17 张概念卡，
+   三锚齐全、`related` → `concept:` 依赖，status=reviewed。
+2. **写 `manual/manual_v0.md`**（10 页当量，底座盒说明书 v0）：封闭世界规则、卡片体系、
+   提交格式（use/derive/subgoal/conclude/note 五种步型）、真实玩具例子（`T-0004`：
+   `DAG01:ch04:prop6.3.7` 由 `DAG01:ch04:lem6.3.2` 装配）、惯例、领域地图、禁止项。
+3. **新增 `tools/taskgen.py`** 并生成 `tasks/T-0001..T-0010.json`：从 reviewed 卡片出发，
+   L2 链（目标依赖目标）+ L1 单目标；任务包含 goal/usable/budget/hidden/manual，校验 0 error。
+4. 当前：**3,821 条**（reviewed 及以上 1,305）；`validate.py` 0 error；draft 46；deps 1,127。
+5. **未做**：SY02-76 的 GLC II 正文陈述暂不抽——该工程 chunks 没有 `\ysrc` 页锚，需先定页锚规则
+   （建议用 `工作/pages` 映射或重编译带 synctex），否则新卡只有两锚。
+
 ## 已知问题（下一批修）
 
 1. **类型靠关键词猜**：`definition` 里混有「本章定义…」的叙述段落；人审时必须逐条改。
@@ -142,7 +163,8 @@
 
 - D3：人审 120 条（DAG01 40 + DAG02 40 + SY02-27 40），达到 `reviewed` 才进盒；同步补 `疑点.tsv`。
 - D2b（已完成）：陈麟 54 条环境 + 141 张概念卡，共 195 条，覆盖定义与定理两层。
-- D4：按《计划书》§7 写第一份说明书（sl₂ FLE 陈述层 10 页）。
-- D3c（已完成）：DAG 环境记录 907 条全量机检、SY02-27 286 条全量复核；剩 1,410 条 `\pnum` 段落未抽。
-- D5：`taskgen.py` 出 10 个任务包，跑 L0 校验。
+- D4（已完成）：说明书 v0 写在 `manual/manual_v0.md`。
+- D5（已完成）：`tools/taskgen.py` + 10 个任务包。
+- D6：写 `tools/judge_l0.py`（12 条机器检查）+ 提交器；任务扩到 30 个并把 L3 链跑通。
+- D7：定 SY02-76 页锚规则（synctex 或 `工作/pages` 映射），抽 GLC II 前 3 章 30–50 条陈述。
 - 每晚 18:00 由定时任务继续（`schedule-81f1133e-02be-47b2-8204-db91f0e4f0a7`）。
