@@ -109,3 +109,7 @@ paper_exam/
 数据集页：<https://modelscope.cn/datasets/lzxSUSY/shuyi-paper-sandboxes>
 
 本仓库仍为唯一真相源；魔搭上是同一份内容的镜像（全量发布，public，CC-BY-4.0）。
+
+---
+
+**交接必读**：[`HANDOVER.md`](HANDOVER.md) —— 完整工程方法论（四阶段流水线、脚本速查、发布流程、踩过的坑、当前状态与待办）。
