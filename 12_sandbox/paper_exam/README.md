@@ -64,14 +64,20 @@ paper_exam/
 
 ## 已有沙盒
 
-四条，分两批：
+六条，分三批：
 
 | id | 论文 | 难度 | 盲考得分 |
-|---|---|---|---|
+|---|---|---|---:|
 | `bm1610_framed_bps` | Brennan–Moore, *A Note on the Semiclassical Formulation of BPS States in 4d N=2 Theories*（arXiv:1610.00697） | 中 | **79.5** |
 | `mn1711_ad4` | Moore–Nidaiev, *The Partition Function of Argyres-Douglas Theory on a Four-Manifold*（arXiv:1711.09257） | 中高 | **51.5** |
 | `06_martone_sw` | Martone, *The constraining power of Coulomb Branch Geometry*（arXiv:2006.14038） | 中高 | **82** |
 | `sw_9407087` | Seiberg–Witten, *Electric-Magnetic Duality, Monopole Condensation, and Confinement*（hep-th/9407087） | 高 | **69** |
+| `sy0363_scft_orbifold` | Heckman–Morrison–Vafa, *On the Classification of 6D SCFTs and Generalized ADE Orbifolds*（arXiv:1312.5746） | 高 | **87.25** |
+| `sy0516_moduli_rs` | Giacchetto–Lewański, *Les Houches lecture notes on moduli spaces of Riemann surfaces*（arXiv:2410.13273） | 中高 | **76** |
+
+前四条是较早的批次（其中 `06_martone_sw` / `sw_9407087` 早于三阶段流水线，**题面缺 §0.5 记号约定**，
+已在 2026-12-14 补写，见 `INCIDENTS.md` INC-0008）；后两条来自仓库 `08_source_code` 存量工程的分诊
+（`TRIAGE_QUEUE.md` A 类）。
 
 **后两条是本目录的前身**（2026-12-12 的单篇实验，早于 author→solver→grader 三阶段流水线），
 它们也是整套方法论的来源：`sw_9407087` 那次"给不给评分标准，分数从 100 掉到 69，掉的 31 分全在推导"

@@ -175,3 +175,7 @@ verify.py              # 作者独立复核脚本
    （Tab 会跳到浏览器刷新按钮）→ 点击要带 `restore=false`。
 3. License 下拉框滚动后再点必先关闭 → GUI 选不中；**改用本机 token + SDK**（`modelscope` 1.40.3）
    直接调 `HubApi`，比点 GUI 稳，且可复跑。
+
+**v0.3.0（2026-12-14 晚）**：6 条。增收 `sy0363_scft_orbifold`（87.25）与 `sy0516_moduli_rs`（76.0），
+两条从仓库 `08_source_code` 存量按分诊队列选出（非 Moore zip）；并补齐两条 SW 旧沙盒的 §0.5 记号约定
+（INC-0008）。六条 `accept.py` 全 PASS。
