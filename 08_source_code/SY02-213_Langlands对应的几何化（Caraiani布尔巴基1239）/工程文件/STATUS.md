@@ -1,14 +1,14 @@
-# STATUS —— SY02-149《局部 Langlands 对应的几何化》中译注本
+# STATUS —— SY02-213《局部 Langlands 对应的几何化》中译注本
 
 ## 一、基本信息
 
-- 工程目录：`08_source_code/SY02-149_Langlands对应的几何化（Caraiani布尔巴基1239）/`
+- 工程目录：`08_source_code/SY02-213_Langlands对应的几何化（Caraiani布尔巴基1239）/`
 - 底本：A. Caraiani, *The Geometrization of Local Langlands [after L. Fargues and P. Scholze]*,
   Séminaire Bourbaki, 77e année, 2024–2025, exposé no 1239, juin 2025。
   原件：`Z_基础补充/Caraiani_Bourbaki-1239-Geometrization-of-local-Langlands.pdf`
 - 底本页数：**53 页**（版面页码 1239–01 至 1239–53）
 - 译文页数：**45 页**（PDF 总页数；封面 1 页 + 目录 1 页 + 译者说明 2 页 + 正文 41 页，正文自阿拉伯页码 1 起）
-- 成品：`成品/SY02-149_Langlands对应的几何化_中译注本.pdf`（约 496 KB，45 页）
+- 成品：`成品/SY02-213_Langlands对应的几何化_中译注本.pdf`（约 496 KB，45 页）
 
 ## 二、结构统计
 
@@ -126,7 +126,7 @@
 ## 六、复现
 
 ```
-cd 08_source_code/SY02-149_Langlands对应的几何化（Caraiani布尔巴基1239）/源码
+cd 08_source_code/SY02-213_Langlands对应的几何化（Caraiani布尔巴基1239）/源码
 xelatex -interaction=nonstopmode main.tex   # 连续三遍
-cp main.pdf ../成品/SY02-149_Langlands对应的几何化_中译注本.pdf
+cp main.pdf ../成品/SY02-213_Langlands对应的几何化_中译注本.pdf
 ```

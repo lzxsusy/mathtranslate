@@ -64,7 +64,7 @@ for r in body:
     by_sec.setdefault(r[6] or "（未归节）", []).append(r)
 
 with open(os.path.join(OUT, "03-条款索引.md"), "w", encoding="utf-8") as f:
-    f.write("# 03 条款索引 · SY02-148\n\n")
+    f.write("# 03 条款索引 · SY02-213\n\n")
     f.write("> 由 `tools/make_5sets.py` 从 `工程文件/work/结构图.tsv`（底本 PDF 文本层）与译稿 chunks 生成；页码为底本印刷页。\n")
     f.write("> 用途：逐条核对译文是否漏译/错编号；施工手交接时对照。\n\n")
     f.write("共 %d 条，其中编号定理类 %d 条。\n\n" % (len(body), len(props)))

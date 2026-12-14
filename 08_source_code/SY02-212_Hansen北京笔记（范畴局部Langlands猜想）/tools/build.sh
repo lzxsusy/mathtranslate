@@ -9,5 +9,5 @@ for i in 1 2 3; do
 done
 cd "$ROOT"
 python tools/verify_all.py
-cp 源码/main.pdf "成品/SY02-149_W代数与Whittaker范畴_中译注本.pdf"
-echo "成品: 成品/SY02-149_W代数与Whittaker范畴_中译注本.pdf"
+cp 源码/main.pdf "成品/SY02-212_W代数与Whittaker范畴_中译注本.pdf"
+echo "成品: 成品/SY02-212_W代数与Whittaker范畴_中译注本.pdf"

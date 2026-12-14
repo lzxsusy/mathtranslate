@@ -1,4 +1,4 @@
-# SY02-148 Hansen《Beijing notes on the categorical local Langlands conjecture》中译注本 —— 交付状态
+# SY02-212 Hansen《Beijing notes on the categorical local Langlands conjecture》中译注本 —— 交付状态
 
 更新日期：2026-12-14（第二版：补译第 3 章与附录 A、B，全书完成）
 
@@ -8,7 +8,7 @@
 |---|---|
 | 底本 | David Hansen, *Beijing notes on the categorical local Langlands conjecture*, with an appendix by Adeel Khan, arXiv:2310.04533v2 [math.NT], 2024-09-11（末署 2024-09-12），**72 页** |
 | 已译范围 | **全部散文**：致谢、本笔记试图做什么、记号与约定（pp.1–3）；第 1 章 §1.1–§1.7（pp.3–27）；第 2 章 §2.1–§2.5（pp.28–48）；第 3 章 §3.1–§3.4（pp.49–62）；附录 A（pp.63–67）；附录 B（Adeel Khan 撰，p.68）；参考文献（pp.69–72，照录）。即底本 72 页全部完成 |
-| 译文成品 | `成品/SY02-148_Hansen北京笔记_中译注本.pdf`，**68 页**（A4；封面 1 + 目录 1 + 译者说明 1 + 前置 3 + 第 1 章 21 + 第 2 章 19 + 第 3 章 11 + 附录 A 5 + 附录 B 1 + 参考文献 4 左右，含节首分页取整） |
+| 译文成品 | `成品/SY02-212_Hansen北京笔记_中译注本.pdf`，**68 页**（A4；封面 1 + 目录 1 + 译者说明 1 + 前置 3 + 第 1 章 21 + 第 2 章 19 + 第 3 章 11 + 附录 A 5 + 附录 B 1 + 参考文献 4 左右，含节首分页取整） |
 | 编译 | `源码/` 下三遍 `xelatex -interaction=nonstopmode main.tex`：**0 error、0 Missing character**；余 1 个 8.8pt 的 Overfull（§3.2 一处长行内公式），无 undefined reference |
 | 分块数 | 16 个分块文件 `源码/chunks/c00.tex`–`c15.tex`，**全部完成**（c11=§3.1–3.2，c12=§3.3–3.4，c13=附录 A，c14=附录 B，c15=参考文献） |
 | 章节数 | 章（`\mysection`）3 个：第 1、2、3 章；无编号节（`\mysectionfront`）5 个：致谢、本笔记试图做什么、记号与约定、参考文献（+ 封面/译者说明属前置）；附录（`\mysection*`）2 个：A、B；二级节（`\subsection*`）17 个：1.1–1.7、2.1–2.5、3.1–3.4、A.1；三级节（`\subsubsection*`）4 个：1.1.1、1.7.1、2.1.1、2.1.2 |
