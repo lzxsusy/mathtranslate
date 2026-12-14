@@ -119,3 +119,4 @@
 | `GL.C.glc.grothendieck-springer-parabolic-restriction` | `ch07.tex:101-109` | E7 | 抛物限制卡；anchor 在 SY02-33，quote 为空。 |
 
 **注意**：这 4 张卡均属 glc SY02-33；`sources[0].quote` 为空，anchor 只证明位置，不证明逐字；补 quote 前保持 `queued`。
+- 2026-12-11 重复披露：本条与另一已发布 thread 有 1 条逐字相同 evidence（见 reports/OVERLAP_AUDIT.md），概念分工不同，披露保留。

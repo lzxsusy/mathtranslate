@@ -40,6 +40,9 @@ TOKEN_FILES = [
     "datasets/README.md",
     "_meta/口径.md",
     "_meta/REPO_META.md",
+    "DATA.md",
+    "04_playbook/19_译中检索与冲突上报.md",
+    "04_playbook/32_概念数据集与魔搭发布_2026-12.md",
 ]
 TOKEN_RE = re.compile(r"\{\{stats:([A-Za-z0-9_.]+)(?:\|([a-z]+))?\}\}")
 
@@ -68,6 +71,7 @@ THEMES = OrderedDict([
     ("SY05", "辛几何·拓扑·纽结·指标定理"),
     ("SY07", "其他几何（热带/范畴/量子力学与几何）"),
     ("SY08", "双有理几何"),
+    ("SY22", "全景物理数学 2022（P2022 文献批）"),
     ("SY99", "拓扑学与专题"),
 ])
 

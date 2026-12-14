@@ -1,6 +1,6 @@
 # C-GEO-FLE · 临界 FLE：点态定理、因子化版本、相对局部化预期与量子猜想
 
-> 状态：**candidate（source_checked 7/7；7/7 quote 已逐字核对；KaTeX 100 公式 0 错；page_pdf 7/7 文本定位，未人工逐页核；B2 三评 28/30，0 HF）**。第六条概念 thread；已进 release_v0.1 第六席。
+> 状态：**release_candidate（source_checked 7/7；7/7 quote 已逐字核对；KaTeX 100 公式 0 错；page_pdf 7/7 文本定位，未人工逐页核；B2 三评 28/30，0 HF）**。第六条概念 thread；已进 release_v0.1 第六席。
 > 机器可读：`thread.json`；任务：`tasks.jsonl`；候选：`candidates.jsonl`。
 
 ## 1. 概念卡
