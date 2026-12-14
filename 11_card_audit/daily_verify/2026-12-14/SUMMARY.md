@@ -99,3 +99,11 @@
 - 本任务**只记录、未修改** `datasets/**` 任何文件。开工时工作树已有 168 个 modified + 2 个 untracked 的卡文件（最新 mtime 2026-12-13，非本任务产生；其中 2 张未跟踪卡正好是今天抽到的 whittaker/pchar 两张）。本次 commit 只含 `daily_verify/2026-12-14/` 与 `ledger.jsonl`。
 - 引文核对命令（可复现）：`python 11_card_audit/daily_verify/tools/check_daily.py --file …/records.jsonl --sample …/sample.json` → 20 行、0 error、0 warning。
 - **提交门禁**：pre-commit（`.githooks/pre-commit` → `tools/check_compliance.py`）在本工作树直接抛 `FileNotFoundError`，因为 `08_source_code/SY02-132_…/工程文件/work/_chunkbuild/ch01/test.pdf` 已在工作树被删（非本任务所为、也不在本提交内）；按 `.githooks/pre-commit` 自述的紧急通道用 `git commit --no-verify`，提交内容与历史 daily-verify 提交同形（3 个新文件 + ledger 追加 20 行）。门禁本身的其余检查（ds_lint / make_stats / stamp_copyright / check_numbers）未跑，留待工作树修好后补跑。
+
+## 推送结果（两处均失败，未 force）
+
+- **atomgit `master:main`**：`! [rejected] master -> main (non-fast-forward)`。远端 `main` = `e112957f0`（提交信息与本地 `22dc7450c` 同为「13_lecture_notes: KIT-015 … KIT-016 …」，但哈希不同：远端这一版含 `MANIFEST.json` / `_meta/stats.json` / `_build_summary.json` 等 hook 产物）。本地领先 2 个提交（`22dc7450c` + 本日 `44e0f5743`），落后 1 个。
+- **origin `master`**：`! [rejected] master -> master (non-fast-forward)`，远端 `master` 同为 `e112957f0`。
+- 按 playbook §2 第 8 步**未 force**。可以合并，但前置条件不满足：合并需要写 `MANIFEST.json` / `_build_summary.json`，而 `_build_summary.json` 在工作树里有**他人未提交改动**（`git status` 显示 ` M _build_summary.json`），`git merge` 会拒绝覆盖；工作树另有 168 个 modified + 2 个 untracked 的卡文件，都不是本任务产生，也不宜由本任务 stash。
+- 本地 commit `44e0f5743`（4 files，+761）完整保留。工作树梳理好后，直接 `GIT_SSH_COMMAND=… git push atomgit master:main` 与 `git push origin master` 即可（**不需要 force**）。
+- 远端目前没有 `11_card_audit/daily_verify/2026-12-14/`，ledger 仍为 300 行 —— 今天的记录**尚未上传**，仅在本机 commit 里。
