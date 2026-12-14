@@ -1,0 +1,512 @@
+% !TEX program = xelatex
+% VLN-008 讲义导读：The Langlands program for Classical Groups（第 2 讲）
+% 由 13_lecture_notes/VLN-008_gan2025_classicalgroups 的语料整理；规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者原话引用：[t=hh:mm:ss]
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedright\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!55}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\Gd}{G^{\vee}}
+\newcommand{\GL}{{\mathrm{GL}}}
+\newcommand{\SL}{{\mathrm{SL}}}
+\newcommand{\SO}{{\mathrm{SO}}}
+\newcommand{\Sp}{{\mathrm{Sp}}}
+\newcommand{\GSp}{{\mathrm{GSp}}}
+\newcommand{\Irr}{{\mathrm{Irr}}}
+\newcommand{\Gal}{{\mathrm{Gal}}}
+\newcommand{\WD}{{\mathrm{WD}}}
+\newcommand{\At}{{\mathbb{A}}}
+\newcommand{\C}{{\mathbb{C}}}
+\newcommand{\F}{{\mathbb{F}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\E}{{\mathcal{E}}}
+\newcommand{\tr}{{\operatorname{Tr}}}
+\newcommand{\SI}{{\mathrm{SI}}}
+\newcommand{\Ind}{{\mathrm{Ind}}}
+\newcommand{\Hom}{{\mathrm{Hom}}}
+\newcommand{\triv}{{\mathbf{1}}}
+
+\title{\bfseries 讲义导读：\\[2pt]The Langlands program for Classical Groups（第 2 讲）}
+\author{Wee Teck Gan（National University of Singapore）\\[2pt]
+\small 整理：数译 · 视频讲义专栏 VLN-008}
+\date{报告日期 2025-02-27 \quad·\quad 导读版本 2026-12-14（B 级：全片转写 + 十九处幻灯片抽核）}
+
+\ctexset{section/format={\Large\bfseries\raggedright},subsection/format={\large\bfseries\raggedright}}
+\begin{document}\pagestyle{plain}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\small\color{black!60}
+华罗庚讲座（Hua Luogeng Distinguished Lecture Series，Tsinghua YMSC）· 两讲之二 · 01:08:25
+\end{center}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{12.7cm}@{}}
+\toprule
+来源 & PACM 站点 \texttt{pacm\_lecture} 讲座页内直链：\texttt{2025.2.27.mp4}（1,191,378,232 字节）\\
+语言 & 幻灯片英文；音轨英文\\
+形态 & \textbf{投影幻灯片}（1920$\times$1080，25 fps）：左半屏放映、右半屏讲者现场；与第 1 讲同机位，无黑板、无手写\\
+时长 & \textbf{01:08:25}（4,105.6 s）；正课 00:00:11--01:01:33，其后为问答与主持通知\\
+日期 & 录制 2025-02-27；本系列第 2 讲（也是末讲，主持人在 [t=01:08:16] 宣布系列结束）\\
+转写 & faster-whisper large-v3（本地 CTranslate2，float16 / CUDA，RTX 3060），1,190 段覆盖全片\\
+抽帧 & 5 s 步长采 822 帧，裁出投影区算相邻帧差，得 35 个换页/变化点；另抽 8 帧判形态，并补抽关键页全文\\
+权利 & 讲者观点与幻灯片内容归讲者；本导读的中文叙述、结构、时间轴、术语对齐为本仓自产（CC BY 4.0）。\textbf{幻灯片截图、录像、关键帧不入仓}（本机 \texttt{\_local/}）；按 PACM 页面声明，不出逐字稿\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==== 正文 ====
+
+\section{导读：这一讲要解决什么，结论是什么}
+
+这是华罗庚讲座两讲中的第二讲，也是收尾讲。与第 1 讲铺陈「典型群的 Langlands 纲领是什么」不同，
+本讲几乎全部围绕一项\textbf{合作工作的动机与结果}展开：Arthur 2012--2013 年的书对拟分裂典型群
+建立了局部与整体 Langlands 对应，但书中引用四个「待完成」预印本 A24--A27，并假设稳定迹公式可推广到
+扭曲迹公式；十余年来其中三个预印本一直未出现，使 Arthur 的结果在严格意义上仍是条件性的。
+Gan 与 Atobe、Ichino、Kaletha、M\'inguez、Shin 六人 2023 年 5 月在京都合住两周，
+2024 年 10 月交出 220 页预印本，补齐 A25--A27。于是 Arthur 的工作现在\textbf{只条件于}
+扭曲加权基本引理 [t=00:10:03]。
+
+讲者用后半场依次解释这三个预印本在做什么：
+\begin{itemize}
+\item \textbf{A27}（典型群）与 \textbf{A26}（扭化 $\GL_N$）都是关于\textbf{交织算子的归一化}：
+      说明 Arthur 的归一化与 Whittaker/Shahidi 的归一化在何种自然构造下相容，即两条
+      \textbf{局部交织关系（LIR）} [t=00:30:55]，[t=00:46:38]，[t=00:52:23]；
+\item \textbf{A25} 是更实质的一条：Arthur 的第 7 章需要\textbf{余缓增 A-包}作为归纳法的种子情形，
+      讲者等人用 \textbf{Aubert--Zelevinsky 对合}从已知的缓增 L-包构造出这组局部 A-包，
+      并证明它们满足内窥特征关系（ECR）与局部交织关系（LIR）[t=00:54:45]，[t=00:59:01]。
+\end{itemize}
+一句话总结全讲：\textbf{Arthur 的典型群 Langlands 对应仍是条件性的，但条件已从四个预印本加扭曲迹公式，
+压缩到唯一一条扭曲加权基本引理；为此付出的工作，本质上是把内窥理论里处处存在的「选什么归一化」
+变成两条可检验的局部关系。}这是一份导读，不是逐字稿；幻灯片原文只作短句引用并标时间，
+讲者未说的因果一律以「整理者按」标明。
+
+\section{论证线（八条，每条一句）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Arthur 的工作是「把典型群接入交通网」。}GL$_n$ 像有直飞航线的首都，Arthur 之前典型群之间联系稀疏，
+      Arthur 用稳定迹公式把无限多个典型群家族彼此并接入首都，于是别的群只要接进网络即可到北京。[t=00:02:44]
+\item \textbf{但 Arthur 的书留下四个预印本与扭曲迹公式的假设。}A24--A27 被列为 under preparation 直接引用，
+      稳定迹公式推广到扭曲情形本身是巨大工程；Moeglin--Waldspurger 补上扭曲稳定化，
+      却仍留下扭曲加权基本引理这一未知 [t=00:04:49]，[t=00:06:56]。
+\item \textbf{京都预印本把条件性压到一条。}六人 2023 年 5 月同住京都两周，2024 年 10 月交出
+      220 页《Local Intertwining Relations and Co-tempered A-Packets of Classical Groups》，
+      补齐 A25--A27 [t=00:08:06]，[t=00:09:50]。
+\item \textbf{A-参数之所以必需，是因为离散谱含非缓增表示。}缓增/local L-参数只描述谱的缓增部分；
+      平凡表示是非缓增的（常数函数在无限体积群上不可积），却出现在 $L^2_{\mathrm{disc}}(G(F)\backslash G(\At))$
+      中（因为 $G(F)\backslash G(\At)$ 有限体积）。[t=00:16:17]，[t=00:18:24]
+\item \textbf{要消去猜想的 $L_F$，用整体互反把它换成 GL 的尖点表示。}SO$_{2n+1}$ 的椭圆辛 L-参数分解为
+      $\oplus_i\phi_i$，每个 $\phi_i$ 对应 $\GL_{2n(i)}$ 的尖点表示 $\pi_i$，辛条件变成
+      $\Lambda^2 L$-函数在 $s=1$ 有极点；Arthur 的结果在整体上不是关于互反，而是把两边联系起来。[t=00:20:25]，[t=00:22:27]
+\item \textbf{内窥理论处处要选归一化，A27/A26 把选择说清楚。}基本选择是固定 Whittaker 数据；
+      由此可定义 generic 表示与 Whittaker 归一化扩充，并正规化交织算子。A27 证明在 $\lambda=0$
+      处 Arthur 的球面归一化与 Shahidi 的 Whittaker 归一化一致；A26 是扭化 $\GL_N$ 的平行结果。[t=00:28:49]，[t=00:46:38]，[t=00:52:23]
+\item \textbf{A25 用 AZ 对合造种子情形。}局部 A-参数 $W_F\times \SL_2^D\times \SL_2^A\to \Gd$ 在
+      $\SL_2^D$ 上平凡者称余缓增；令 $\psi=\phi\circ sw$ 并取
+      $\Pi_\psi:=\{AZ(\pi):\pi\in\Pi_\phi\}$，存在修正过的双射 $J(\psi):\Pi_\psi\leftrightarrow\Irr(A_\psi)$
+      使 ECR 与 LIR 成立。[t=00:54:34]，[t=00:58:58]
+\item \textbf{最难的标量用 A26 的办法算。}LIR 归结为交织算子与 AZ 对合交换到差一个标量；Arthur 设想用
+      Hecke 代数有限计算，他们试了近一年未成，最终用加强 A26 论证的另一条路解决；这也是整项工作最麻烦的部分。[t=01:01:05]
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{Arthur 的框架与「条件性」的由来}
+
+讲者先重提前一讲的图景：Harris--Taylor 为 $\GL_n$ 造好了桥；对一般的群 $G$，可以仿造桥，也可以修路
+（他与 Takeda 约二十年前为 $\GSp_4$ 修过路）[t=00:00:33]，[t=00:01:04]。
+Arthur 2012--2013 年的书是对拟分裂典型群建立局部与整体 Langlands 猜想的突破性工作，
+主要工具是稳定迹公式，其关键组件之一是由 Ng\^o B\^ao Ch\^au 在 2010 年前证明的基本引理 [t=00:01:39]--[t=00:02:32]。
+讲者用中国高铁网络作比：2008 年线路稀疏，2020 年已成密集网络；Arthur 的工作把原本只是一个个孤立家族的
+典型群彼此以及和「首都」连了起来，别处的城市只要接上网络就能到北京 [t=00:03:20]--[t=00:04:38]。
+
+然而「有一个 catch」[t=00:04:49]：Arthur 书目中列了四个 \emph{under preparation} 的预印本 A24、A25、A26、A27，
+书中的若干命题直接引用它们而证明并未收入书内；此外他还假设其稳定迹公式理论可推广到扭曲情形。
+讲者强调扭曲情形「very serious」：稳定迹公式本身写了很长的篇幅，整套机器要在扭曲设定重做一遍
+[t=00:05:39]--[t=00:06:03]。Moeglin 与 Waldspurger 很快出版两卷
+\textit{Stabilization of the Twisted Trace Formula}，补上这一假设；但扭曲情形还需要\textbf{扭曲加权基本引理}，
+到今天仍未知 [t=00:06:12]--[t=00:06:58]。他们顺带处理了 A24 中承诺的结果，
+而 A25、A26、A27 十余年未出；有人因引用 Arthur 结果而被拒稿，讲者承认严格地说这些结果确实是条件性的
+[t=00:07:11]--[t=00:08:03]。
+
+2023 年 5 月，Gan 与五位合作者 Hiraku Atobe、Atsushi Ichino、Tasho Kaletha、Alberto M\'inguez、
+Sug Woo Shin 决定合住京都的一座传统房子两周集中攻关 [t=00:08:06]--[t=00:08:34]。
+成果是 2024 年 10 月的一篇 220 页预印本
+\textit{Local Intertwining Relations and Co-tempered A-Packets of Classical Groups}，
+提供了 A25--A27 承诺的结果 [t=00:09:08]--[t=00:09:19]。讲者指出其标题页摘要末句：
+这使内窥分类现在只条件于\emph{the validity of the twisted weighted fundamental lemma} [t=00:10:01]。
+他还透露这条引理「supposed to be someone's PhD thesis」，并笑说自己不知道那位学生本人是否已经知道这个安排 [t=00:10:12]--[t=00:10:21]。
+
+\zm{讲者所说的「扭曲加权基本引理」在分裂情形已由 Chaudouard--Laumon 约 2008 年的工作处理，
+Arthur 需要准分裂情形；问答时讲者说可沿同一几何路线（类似 Hitchin 纤维化）推进，但会有技术困难
+[t=01:03:01]--[t=01:04:04]。}
+
+\subsection{回顾 Arthur 的谱分解：A-参数与近等价类}
+
+整体问题是对 $L^2(G(F)\backslash G(\At))$ 的酉表示作谱分解；连续谱可由 Levi 子群的离散谱经
+Eisenstein 级数描述，所以只需关注离散谱，而它是不可约表示的直和 [t=00:10:47]--[t=00:11:23]。
+上一讲已说：理想化图像里参数取 Galois 表示到 $\Gd$，实际要把 Galois 群换成猜想的 $L_F$，
+再乘一个 $\SL_2(\C)$，于是参数是
+\[
+  \psi:\ L_F\times \SL_2(\C)\longrightarrow \Gd ,
+\]
+称为 A-参数；在 $\SL_2$ 上平凡时就是 generic/tempered 的（两个词意思相同）[t=00:11:23]--[t=00:12:39]。
+讲者提出三个问题：A-参数如何进入 Arthur 对 $L^2$ 谱分解的描述？为什么需要它们？
+以及（上一讲听众提出的）如何把猜想的 $L_F$ 从答案中删除 [t=00:12:49]--[t=00:13:17]。
+
+两个整体不可约表示 $\pi=\otimes_p\pi_p$、$\pi'=\otimes_p\pi'_p$ 称为\textbf{近等价}，
+若除有限多个 $p$ 外 $\pi_p\cong\pi'_p$ [t=00:13:34]。于是可先把离散谱按近等价类分解：
+\[
+  L^2_{\mathrm{disc}}(G(F)\backslash G(\At))
+  \;=\;\bigoplus_{\psi} L^2[\psi]
+  \qquad(\psi\ \text{遍历近等价类}).
+\]
+Arthur 定理断言：存在从 A-参数到近等价类的自然映射（讲者明说「I will not tell you what it is」），
+且离散谱中的近等价类恰好由\textbf{椭圆} A-参数参数化 [t=00:14:42]--[t=00:15:09]。
+剩下的问题是把每个 $L^2[\psi]$ 分解为不可约表示 [t=00:15:26]。
+
+\subsection{为什么需要 A-参数：非缓增表示与 $L_F$ 的消去}
+
+从 L-参数扩大到 A-参数的根本原因，是离散谱含\textbf{非缓增}表示 [t=00:16:17]。
+局部正则表示由 $G\times G$ 左右平移作用在 $L^2(G)$ 上给出 Plancherel 分解
+$L^2(G)=\int \pi^{\vee}\otimes\pi\,d\mu(\pi)$；紧群时每个不可约酉表示都出现（Peter--Weyl），
+非紧群时测度 $\mu$ 的支集不是整个 $\Irr_{\mathrm{unit}}(G)$ [t=00:16:50]--[t=00:17:57]。
+支集里的称为\textbf{缓增表示}，其余称为非缓增 [t=00:18:06]。
+非紧群上平凡表示就是非缓增的：它若作为离散直和项出现必须是常数函数，而常数函数在无限体积的 Haar 测度下不可积；
+可是平凡表示又确实是 $L^2_{\mathrm{disc}}(G(F)\backslash G(\At))$ 的直和项，由常数函数实现，
+因为 $G(F)\backslash G(\At)$ 是有限体积的 [t=00:18:24]--[t=00:19:09]。
+因此索引近等价类必须从 L-参数扩到 A-参数：在自然映射下，L-参数（即 generic/tempered A-参数）
+对应缓增表示，非 generic 的 A-参数对应非缓增表示 [t=00:19:25]--[t=00:19:55]。
+
+第三个问题是\textbf{如何不提到 $L_F$}。$L_F$ 的关键性质是整体互反：
+\[
+  \{\text{red. } n\text{-dim rep of }L_F\}
+  \;\longleftrightarrow\;
+  \{\text{irreducible cuspidal reps of }\GL_n\}.
+\]
+[t=00:20:25]--[t=00:20:41]。
+以 $G=\SO_{2n+1}$ 为例，$\Gd=\Sp_{2n}(\C)$，一个 L-参数是
+$\phi:L_F\to\Sp_{2n}(\C)$，即 $L_F$ 的一个 $2n$ 维辛表示；
+称 $\phi$ 椭圆，若它是互不相同（multiplicity-free）的辛表示直和
+$\phi=\bigoplus_i\phi_i$，$\phi_i:L_F\to\Sp_{2n(i)}(\C)$ [t=00:21:17]--[t=00:21:47]。
+由整体互反，每个 $\phi_i$ 对应一个 $\GL_{2n(i)}$ 的尖点表示 $\pi_i$；
+而 $\phi_i$ 是辛的条件可以改写成自守侧的条件：外平方 L-函数 $L(s,\pi_i,\Lambda^2)$ 在 $s=1$ 有极点
+[t=00:22:11]--[t=00:22:50]。于是椭圆 L-参数可以用形式直和
+$\bigoplus_i\pi_i$（满足 $\sum_i n(i)=n$ 与上述 L-函数条件）替代，不必提 $L_F$ [t=00:22:56]--[t=00:23:44]。
+讲者强调 Arthur 的结果\textbf{在整体上不是关于互反}，而是把两边联系起来；局部已经有桥，
+整体上桥尚未完全建好 [t=00:23:55]--[t=00:24:15]。
+
+\subsection{$L^2[\psi]$ 的描述与局部 A-包}
+
+固定整体 A-参数 $\psi:L_F\times \SL_2(\C)\to \Gd$。与 $\WD(F_v)\to L_F$ 复合得到每个素位 $v$ 的
+局部 A-参数 $\psi_v:\WD(F_v)\times\SL_2(\C)\to\Gd$ [t=00:24:55]--[t=00:25:08]。
+对每个 $\psi_v$，Arthur 用内窥传递（transfer to GL）给出 $G(F_v)$ 的有限多重集 $\Pi(\psi_v)$，
+称为该局部 A-参数对应的\textbf{局部 A-包} [t=00:25:08]--[t=00:25:25]。
+把各 $\Pi(\psi_v)$ 中的表示作张量积，得到 $\Irr_{\mathrm{unit}}(G(\At))$ 的一个子集 $\Pi(\psi)$；
+$L^2[\psi]$ 是 $\Pi(\psi)$ 中表示之和，系数由重数公式给出 [t=00:25:34]--[t=00:26:03]。
+
+局部 A-包的元素可以按某个有限群的不可约表示来指标化：这个有限群是
+\[
+  A(\psi_v)\;=\;\pi_0\big(C_{\Gd}(\operatorname{im}\psi_v)\big),
+\]
+即 $\psi_v$ 的像在 $\Gd$ 中中心化子的分支群 [t=00:26:19]--[t=00:26:53]。
+于是有映射 $J(\psi_v):\Pi(\psi_v)\to\Irr(A(\psi_v))$；一般未必满或单，
+但当 $\psi_v$ 是 generic/tempered 时它是双射，而建立局部互反正需要这个双射 [t=00:26:57]--[t=00:27:16]。
+讲者说这是回顾 Arthur 结果时唯一需要记住的技术点 [t=00:27:26]--[t=00:27:42]。
+
+\subsection{正规化的麻烦：Whittaker 数据与交织算子}
+
+讲者接着解释为什么要写 A27/A26/A25。先问 $J(\psi_v)$ 有多典范：tempered 时 $J(\psi_v)$ 是双射，
+右边 $\Irr(A(\psi_v))$ 总有平凡表示，因此左边应有一个特殊元素；但事实上双射依赖某些正规化（选择），
+而且整个内窥理论与 Arthur 工作中处处需要选择。人们希望有原则、且尽量少的正规化 [t=00:28:04]--[t=00:30:00]。
+A27 与 A26 的作用正是阐明不同正规化在抛物诱导、交织算子等自然构造下如何相容；
+A25 则是要手造某些局部 A-包（种子情形，类比归纳法的基例），再用稳定迹公式等整体论证生成其余 [t=00:30:37]--[t=00:32:21]。
+
+最基本的选择是 \textbf{Whittaker 数据}。设 $B=TU\subset G$ 是局部域 $F$ 上 Borel 子群，
+Whittaker 数据 $(U,\chi)$ 是 $U$ 的一般位置酉特征 $\chi:U\to\C^\times$，
+即其在 $T$ 中的稳定子恰为 $G$ 的中心 [t=00:32:43]--[t=00:33:13]。
+整个内窥理论中要固定它一次，用它正规化传递因子等基本对象 [t=00:33:21]--[t=00:33:35]。
+表示 $\pi$ 称为关于 $(U,\chi)$ 的 \textbf{generic} 表示，若
+$\Hom_{U(F)}(\pi,\chi)\neq0$；此时该空间为一维 [t=00:33:56]--[t=00:34:52]。
+
+若 $\theta:G\to G$ 是稳定 $U$ 且固定 $\chi$ 的二阶自同构，考虑 $\tilde G=G\rtimes\langle\theta\rangle$。
+$\theta$-不变的不可约表示 $\pi$ 可扩充到 $\tilde G$，但 $\pi(\theta)$ 有两种选择，差一个符号；
+若 $\pi$ generic，取非零 $\ell\in\Hom_{U(F)}(\pi,\chi)$，定义 $\pi(\theta)$ 使
+$\ell\circ\pi(\theta)=\ell$，称为 \textbf{Whittaker 归一化扩充} [t=00:35:04]--[t=00:36:29]。
+另一个例子：对 tempered $\psi_v$，双射 $J(\psi_v)$ 把右边的平凡表示对应到左边\textbf{唯一的 generic 表示}；
+若换到不同环面轨道的 Whittaker 数据 $\chi'$，这个特殊元素会改变，从而双射改变 [t=00:36:53]--[t=00:38:06]。
+
+\textbf{交织算子}则在另一处提供正规化。设 $P=MN\subset G$ 为（可设极大）抛物子群，$\sigma$ 为 $M(F)$ 的不可约表示，
+以 $M$ 的未分歧特征 $\lambda$ 扭曲得族 $\sigma(\lambda)$，作抛物诱导
+$I_P(\sigma,\lambda)=\Ind_P^G(\sigma(\lambda))$ [t=00:38:09]--[t=00:39:02]。
+若 $w\in G$ 正规化 $M$、把 $P$ 送到对面的 $P^{op}$ 且稳定 $\sigma$（$w\sigma\cong\sigma$），
+固定同构 $\iota:w\sigma\to\sigma$，则有标准交织算子
+\[
+  J_P(w,\iota,\sigma(\lambda)):\ I_P(\sigma,\lambda)\to I_P(\sigma,\lambda),
+\]
+它是 $G$-等变的，控制诱导表示的分解 [t=00:39:02]--[t=00:39:53]。
+$G$ 上的 Whittaker 数据诱导 $M$ 上的 $(U_M,\chi_M)$；若 $\sigma$ generic 且 $w$ 固定 $(U_M,\chi_M)$，
+可以对 $\iota$ 作 Whittaker 归一化，并在记号中省去它 [t=00:40:03]--[t=00:40:48]。
+
+\subsection{A27 与 A26：两套局部交织关系}
+
+\paragraph{A27（典型群）.}
+设定：$G$ 是典型群（如 $\SO_{2n+1}$），$P=MN\subset G$，$\phi_M:\WD_F\to M^\vee$ 是缓增 L-参数，
+与 $M^\vee\to\Gd$ 复合成 $\phi$；$M$ 的 L-包 $\Pi_{\phi_M}$ 已由对秩的归纳假设构造，并有参数化
+$\Pi_{\phi_M}\leftrightarrow\Irr(A_{\phi_M}/Z(M^\vee))$；$\phi$ 对应的 L-包由
+\[
+  \{\text{all irreducible summands of }\Ind_P^G\pi_M:\ \pi_M\in\Pi_{\phi_M}\}
+\]
+给出 [t=00:40:59]--[t=00:42:38]。问题是诱导后代数可能可约（例如两个直和项），
+如何把两个不可约直和项标成 $A(\phi)\cong\mathbb{Z}/2$ 的平凡/符号特征 [t=00:42:42]--[t=00:43:41]。
+
+Arthur 用交织算子区分不可约直和项，并需要一个归一化：标准交织算子 $J_P$ 平方不等于 1，
+乘上某个亚纯函数才能使其平方为 1；Arthur 的归一化 $R_P^A(w,\pi_M,\lambda)=\gamma_A(w,\phi_M,\lambda)J_P$
+使未分歧诱导的规范球面向量被固定，因为整体情形几乎处处未分歧，不能乘无穷多个 2 [t=00:45:01]--[t=00:46:14]。
+另一个归一化来自 Shahidi：$R_P^{Sh}(w,\pi_M,\lambda)=\gamma_{Sh}(w,\phi_M,\lambda)J_P$，
+设计成保持 Whittaker 线性泛函 $\ell_\lambda$ 不变，即 $\ell_\lambda\circ R_P^{Sh}=\ell_\lambda$ [t=00:46:18]--[t=00:46:38]。
+\textbf{A27 的定理}断言：在 $\lambda=0$ 处（即原来关心的表示），这两种归一化相同 [t=00:46:38]--[t=00:46:51]。
+证明归结为比较两个正规化因子：$\gamma_A$ 是 Galois 侧 L-函数与 $\varepsilon$-因子之比，
+$\gamma_{Sh}$ 用自守侧的 L/$\varepsilon$-因子；于是要证明局部 Langlands 对应把 Galois 侧的成对
+L-因子、$\varepsilon$-因子与 Shahidi 的因子匹配 [t=00:47:30]--[t=00:48:22]。
+讲者说这类相容性对 Arthur 结果的数论应用最重要 [t=00:48:31]。
+
+\paragraph{A26（扭化 $\GL_N$）.}
+这里讨论 $\tilde G=\GL_N\rtimes\langle\theta\rangle$，其中 $\theta(g)=s\cdot g^{-t}\cdot s^{-1}$
+（转置求逆经共轭）保持 Whittaker 数据 $(U,\chi)$ [t=00:48:43]--[t=00:49:09]。
+generic 且 $\theta$-不变的情形已有 Whittaker 归一化扩充；非 generic 情形不能直接用它，
+此时 $\pi$ 非缓增，而 $\GL_N$ 上缓增蕴含 generic，于是由 Langlands 分类，$\pi$ 是某个标准模的唯一不可约商；
+该标准模 generic 且 $\theta$-不变，有其 Whittaker 归一化扩充，再由交换图的唯一箭头定义 $\pi$ 的扩充 $\theta_A$ [t=00:49:30]--[t=00:50:36]。
+
+A26 的结果：设 $P=MN\subset \GL_N$ 满足 $\theta(P)=P$、$\theta(M)=M$，
+$w$ 正规化 $M$ 并把 $N$ 送到 $\bar N$，$\pi\in\Irr(M)$ 对应 A-参数 $\psi_M$ 且 $w\circ\theta(\pi)\cong\pi$，
+$I_P(\pi)$ 不可约且 $\theta$-不变（$\GL_N$ 上不可约酉表示的诱导仍不可约）[t=00:51:03]--[t=00:51:28]。
+这时有 $\theta_A$ 扩张到 $I_P(\pi)$，也有 $\theta_{M,A}:w\circ\theta(\pi)\to\pi$，
+由诱导的函子性得到 $I_P(\pi)$ 上的归一化交织算子 $R_P(\theta_{M,A})$。
+\textbf{定理断言 $\theta_A=R_P(\theta_{M,A})$}，称为扭化 $\GL_N$ 的局部交织关系（LIR）
+[t=00:52:19]--[t=00:52:35]。讲者总结：A27 与 A26 平行，前者对典型群，后者对扭化 $\GL_N$，
+因为扭内窥正是比较两者；它们「不算令人兴奋的结果」，但必须检验，否则一个负号会传遍全理论
+[t=00:52:46]--[t=00:53:12]。
+
+\subsection{A25：余缓增 A-包与 Aubert--Zelevinsky 对合}
+
+p 进局部 A-参数写作
+\[
+  \psi:\ W_F\times \SL_2^D(\C)\times \SL_2^A(\C)\to \Gd,
+\]
+其中 $D$ 来自 Weil--Deligne 群、$A$ 来自 Arthur；在 $\SL_2^A$ 上平凡即缓增 L-参数，
+在 $\SL_2^D$ 上平凡称为\textbf{余缓增（cotempered）A-参数} [t=00:53:51]--[t=00:54:38]。
+A25 出现在 Arthur 书第 7 章：第 6 章末已构造缓增 A-包，第 7 章处理非缓增谱与非缓增 A-包；
+要用手造的种子情形正是余缓增 A-参数，一旦有了种子，就能用整体手段（稳定迹公式）生成其余 [t=00:54:45]--[t=00:55:50]。
+
+记 $sw$ 为交换两个 $\SL_2$ 的操作。对缓增 L-参数 $\phi$，令
+$\psi:=\phi^D:=\phi\circ sw$，它是余缓增 A-参数 [t=00:55:51]--[t=00:56:19]。
+问题是 $sw$ 在表示层面如何实现；长期以来的理解是由 \textbf{Aubert--Zelevinsky 对合} $AZ$ 给出：
+在 Grothendieck 群中取各抛物子群的交替和再诱导回来（Jacquet 的观点），它也可定义为函子
+[t=00:56:27]--[t=00:57:13]。
+既然缓增 L-包已知，便定义
+\[
+  \Pi_\psi:=\{AZ(\pi):\ \pi\in\Pi_\phi\}.
+\]
+因为 $sw$ 只改参数定义域、不改像，中心化子与分量群不变，
+于是自然的双射可以从缓增情形继承到 $\Irr(A_\psi)$ [t=00:57:16]--[t=00:58:24]。
+但讲者指出：集合是对的，自然的双射却\textbf{不正确}，必须修正；
+Bing Liu、Chi-Heng Lo 与 Freydoon Shahidi 的文章也指出了这一点 [t=00:58:33]--[t=00:58:52]。
+
+\textbf{A25 的定理}：取 $\psi=\phi\circ sw$ 与 $\Pi_\psi:=\{AZ(\pi):\pi\in\Pi_\phi\}$，存在双射
+\[
+  J(\psi):\ \Pi_\psi\ \longleftrightarrow\ \Irr(A_\psi)
+\]
+使两条关键性质 ECR 与 LIR 成立 [t=00:58:58]--[t=00:59:26]。
+要检验这个修正后的双射是正确的，就要验证这两条 [t=00:59:26]--[t=00:59:33]。
+
+\subsection{ECR 与 LIR：为什么双射需要修正}
+
+\textbf{ECR（内窥特征关系）}回顾稳定--内窥分解
+\[
+  I(G(F))=\SI(G(F))\ \oplus\ \bigoplus_H \SI(H(F)),
+\]
+其中 $I(G(F))$ 是共轭不变分布空间，$\SI$ 是稳定不变子空间，$H$ 遍历内窥群 [t=00:59:35]--[t=00:59:47]。
+对 $\pi\in\Pi_\psi$，ECR 给出 $\pi$ 的迹按上述分解的精确表达式，而该表达式正由双射 $J(\psi)$ 写出；
+若用自然但错误的双射就会得到错误答案 [t=00:59:53]--[t=01:00:20]。
+对余缓增 A-包的 ECR 证明用 $AZ$ 的函子性及其与内窥传递的相容性；$AZ$ 需扩充到不连通群
+（为了处理扭化 $\GL_N$），这一步 Bin Xu 做了部分工作，他们再加以加强 [t=01:00:25]--[t=01:00:42]。
+
+\textbf{LIR（局部交织关系）}描述当 A-参数 $\psi$ 通过某个真 Levi 子群的 $M^\vee$ 分解时，
+由 $\Pi_{\psi_M}$ 抛物诱导得到 $\Pi_\psi$ 的归一化交织算子 [t=01:00:42]--[t:01:01:00]。
+讲者说这是整篇工作最麻烦的部分：它依赖交织算子与 $AZ$ 的相容性——两者交换到差一个标量，
+主要难题是确定这个标量 [t=01:00:50]--[t=01:01:05]。
+Arthur 书中提出用 Hecke 代数技术把计算化为有限维；他们试了接近一年没能做到，
+最终改用加强 A26 论证的办法证明 [t=01:01:08]--[t=01:01:31]。
+
+\subsection{问答：条件性、讲故事与京都两周}
+
+问答部分有三组内容（按发言顺序整理）。
+\begin{itemize}
+\item \textbf{分量群上的双射能否描述？}问 AZ 是否在分量群侧诱导恒等映射；
+      答可以描述，问题正是要找出正确的映射；自然的典范双射不能给出标准的内窥特征恒等式，
+      只会给出另一种表达式 [t=01:02:09]--[t=01:02:42]。
+\item \textbf{扭曲加权基本引理能否沿用已有方法？}答它是唯一缺失的一环，之所以适合做博士论文，
+      是因为分裂情形已由 Chaudouard--Laumon 约 2008 年用几何方法（类似 Hitchin 纤维化）完成；
+      Arthur 需要准分裂情形，沿同一路线走会有技术困难 [t=01:02:49]--[t=01:04:04]。
+\item \textbf{上一讲的 Calabi--Yau 类比？}讲者笑答「that was just storytelling」：
+      那只是为了说明互反的两条路（造桥 vs 绕道），不是说真有 Calabi--Yau；后来 Fargues--Scholze
+      等人为所有 $G$ 造了桥，与先前「缺少组件、造不成桥」的说法并不矛盾 [t=01:04:05]--[t=01:05:14]。
+\item \textbf{京都两周最重要的是什么？}讲者说出发前已邮件分工、安排背景阅读；两周期间几乎每天
+      24 小时在一起，结束时 A26 大致完成，A27 已看清路线但细节很多（要回查 Shahidi 1970--90 年代
+      独立于内窥理论的论文与其中的归一化选择），A25 明显最难；随后一年按 Arthur 建议试 Hecke 代数
+      进展不多，直到 2024 年夏才找到可仿 A26 但更复杂的论证 [t=01:05:14]--[t=01:07:39]。
+\end{itemize}
+主持人最后通知次日下午 3 点在双清有另一场与 Langlands 纲领有关的数论讨论会，并宣布华罗庚讲座系列结束
+[t=01:07:39]--[t=01:08:23]。
+
+\section{讲者留下的问题（他明确说「不讲」或「未给」的地方）}
+
+\begin{itemize}
+\item \textbf{A-参数到近等价类的自然映射不给。}定理断言存在自然映射，但讲者说
+      「I will not tell you what it is，just take it for granted」[t=00:14:42]--[t=00:14:50]。
+\item \textbf{局部 A-包的构造不展开。}在回顾 Arthur 时，他只给出形式
+      「每个局部参数对应有限多重集」，不解释 Arthur 如何造它 [t=00:25:08]--[t=00:25:30]。
+\item \textbf{修正后的双射如何「tweak」不讲。}讲者明确说集合对但自然双射不对，
+      「I won't explain how to tweak that」[t=00:59:15]--[t=00:59:17]。
+\item \textbf{扭曲加权基本引理仍未证明。}这是 Arthur 结果目前唯一剩下的条件；
+      讲者说它 \emph{supposed to be someone's PhD thesis}，但到报告时仍未完成 [t=00:10:12]--[t=00:10:29]。
+\item \textbf{证明细节全部跳过。}讲者开场即声明只讲三个预印本处理什么问题、结果是什么，
+      「I'm not going to talk about proofs」[t=00:09:30]--[t=00:09:35]。
+\end{itemize}
+
+\section{术语与记号表}
+
+\begin{center}\small
+\begin{longtable}{@{}p{3.5cm}p{4.2cm}p{7.0cm}@{}}
+\toprule
+记号 / 英文 & 中文 & 说明（本讲用法）\\
+\midrule
+\endhead
+$L_F$ & Langlands 群 & 猜想存在的整体对象，使 $n$ 维不可约表示与 $\GL_n$ 尖点表示双射\\
+$A(\psi_v)$ & 分量群 & $\psi_v$ 的像在 $\Gd$ 中中心化子的分支群 $\pi_0(C_{\Gd}(\operatorname{im}\psi_v))$\\
+$\psi$ & A-参数 & $L_F\times\SL_2(\C)\to\Gd$（局部为 $\WD(F_v)\times\SL_2(\C)\to\Gd$）\\
+$\phi$ & L-参数 & 在 Arthur $\SL_2$ 上平凡的 A-参数\\
+near equivalence & 近等价 & 除有限多个素位外局部成分都同构\\
+elliptic A-parameter & 椭圆 A-参数 & 离散谱近等价类的指标；无重数直和等非退化条件\\
+$\Pi(\psi_v)$ & 局部 A-包 & $G(F_v)$ 的有限多重集，由内窥传递得到\\
+$J(\psi_v)$ & 包参数化 & $\Pi(\psi_v)\to\Irr(A(\psi_v))$；generic/tempered 时为双射\\
+multiplicity formula & 重数公式 & 决定 $L^2[\psi]$ 中各表示张量积系数的公式\\
+$(U,\chi)$ & Whittaker 数据 & $U$ 的一般位置酉特征，固定一次以正规化内窥理论\\
+generic & generic 表示 & $\Hom_{U(F)}(\pi,\chi)\neq0$（一维）\\
+Whittaker-normalized extension & Whittaker 归一化扩充 & $\theta$-不变 generic $\pi$ 到 $G\rtimes\langle\theta\rangle$ 的典范扩充\\
+$I_P(\sigma,\lambda)$ & 抛物诱导 & $\Ind_P^G(\sigma(\lambda))$，$\lambda$ 为 $M$ 的未分歧特征\\
+$J_P$ & 标准交织算子 & $I_P(\sigma,\lambda)\to I_P(\sigma,\lambda)$ 的典范 $G$-等变映射\\
+$R_P^A$, $R_P^{Sh}$ & Arthur / Shahidi 归一化 & $J_P$ 乘 $\gamma_A$ 或 $\gamma_{Sh}$；A27 说 $\lambda=0$ 时相同\\
+$\tilde G=\GL_N\rtimes\langle\theta\rangle$ & 扭化 $\GL_N$ & $\theta$ 为转置求逆经共轭，保持 Whittaker 数据\\
+$sw$ & 交换两个 $\SL_2$ & 把 $\SL_2^D$ 与 $\SL_2^A$ 交换\\
+cotempered A-parameter & 余缓增 A-参数 & 在 $\SL_2^D$ 上平凡的局部 A-参数；A25 的种子情形\\
+$AZ$ & Aubert--Zelevinsky 对合 & Grothendieck 群中抛物交替和诱导；把缓增 L-包送到余缓增 A-包\\
+$\Pi_\psi$ & 余缓增 A-包 & $\{AZ(\pi):\pi\in\Pi_\phi\}$（$\psi=\phi\circ sw$）\\
+ECR & 内窥特征关系 & 由稳定--内窥分解与 $J(\psi)$ 写出的特征关系\\
+LIR & 局部交织关系 & 与抛物诱导及归一化交织算子相容的关系\\
+seed case & 种子情形 & Arthur 第 7 章需手造的基例；类似归纳法基例\\
+Hecke algebra & Hecke 代数 & Arthur 建议用于计算 LIR 标量的工具；他们未走通\\
+$I(G(F)),\SI(G(F))$ & 共轭不变/稳定不变分布 & ECR 中 $I(G(F))=\SI(G(F))\oplus\bigoplus_H\SI(H(F))$\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\zm{等级与依据逐条见 \texttt{source/terms.tsv}（37 条；库内已有 12 条，本讲新登记/沿用前一条目 25 条，
+新词均标「新词待裁定」）。与 VLN-007 重合的新词（典型群、稳定迹公式、基本引理、内窥、传递因子、
+A-参数、Langlands 群）沿用其登记，不重复造词；本讲新增的关键词是「Whittaker 数据」「余缓增 A-参数」
+「Aubert--Zelevinsky 对合」「内窥特征关系」「局部交织关系」。}
+
+\section{时间轴}
+
+\begin{center}\footnotesize
+\begin{longtable}{@{}r l p{9.4cm}@{}}
+\toprule
+时刻 & 小节 & 内容\\
+\midrule
+\endhead
+00:00:00 & 开场 & 第二讲开始；回顾造桥/修路与 GSp$_4$ 的路\\
+00:01:35 & Arthur & 2012--2013 书；稳定迹公式；Ng\^o 的基本引理\\
+00:02:44 & 高铁比喻 & 典型群家族彼此相连并接入「首都」\\
+00:04:49 & 条件性 & A24--A27；扭曲迹公式假设；扭曲加权基本引理\\
+00:07:11 & A24 & 已被 Moeglin--Waldspurger 覆盖；其余三个十五年未出\\
+00:08:06 & 京都 & 六人两周；2024 年 10 月 220 页预印本\\
+00:10:38 & 回顾 Arthur & $L^2$ 谱分解；$L_F$；A-参数\\
+00:12:49 & 三个问题 & A-参数如何进入、为何需要、如何去掉 $L_F$\\
+00:13:24 & 近等价类 & $L^2_{\mathrm{disc}}=\oplus_\psi L^2[\psi]$；椭圆 A-参数\\
+00:15:54 & 非缓增 & Plancherel；平凡表示非缓增却出现在离散谱\\
+00:19:57 & 消去 $L_F$ & 整体互反；$\SO_{2n+1}$ 的辛表示；$\Lambda^2 L$-函数\\
+00:24:23 & $L^2[\psi]$ & 局部 A-包；重数公式；分量群参数化\\
+00:27:50 & 三个预印本 & 正规化/选择；A27/A26 说相容性，A25 造种子\\
+00:32:40 & Whittaker & Whittaker 数据；generic；归一化扩充\\
+00:38:06 & 交织算子 & 抛物诱导；标准交织算子；Whittaker 归一化\\
+00:40:59 & A27 & 典型群：Arthur vs Shahidi 归一化；$\lambda=0$ 相同\\
+00:48:43 & A26 & 扭化 $\GL_N$：generic 与非 generic 扩充；LIR\\
+00:53:51 & A25 设定 & 余缓增 A-参数；第 7 章；种子情形\\
+00:55:51 & A25 构造 & 交换两个 $\SL_2$；AZ 对合；双射需修正\\
+00:58:58 & A25 定理 & ECR 与 LIR；证明思路；Hecke 代数未走通\\
+01:01:36 & 问答一 & 分量群上的双射；扭曲加权基本引理\\
+01:04:25 & 问答二 & Calabi--Yau 只是讲故事；造桥与绕道\\
+01:05:14 & 问答三 & 京都两周；A26 大致完成；A25 最难\\
+01:07:20 & 收尾 & 次日数论讨论会通知；讲座系列结束\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{方法与可信度}
+
+\paragraph{怎么取的。}录像取自 PACM 讲座页内直链（\texttt{2025.2.27.mp4}，1,191,378,232 字节），
+保存于本机 \texttt{\_local/}；用 PyAV 读时长与流参数（1920$\times$1080、25 fps、4,105.6 s）。
+ASR 用 faster-whisper large-v3（CTranslate2、float16、CUDA、RTX 3060），按 1800 s 分块、
+每块落盘可续跑，全片 3 块共 1,190 段、9,782 词。形态判定用 8 张等距帧；
+章节定位用 5 s 步长采样、裁出投影区算相邻帧差，得 35 个变化点，再逐段回对转写时间；
+另按转写时间点补抽 17 张关键幻灯片全文，用于逐字抽核公式与措辞。
+
+\paragraph{抽核了什么。}本导读逐字核对了下列幻灯片（均在抽帧中以原题与公式比对）：
+[t=00:01:35] Arthur 书与工作、[t=00:05:00] A24--A27 与 twisted trace formula、
+[t=00:09:00] 220 页预印本标题与摘要、[t=00:13:25] 近等价类与定理、
+[t=00:19:30] 非缓增表示、[t=00:21:55] 消去 $L_F$ 与 $\Lambda^2 L$-函数、
+[t=00:26:00] $L^2[\psi]$ 描述、[t=00:31:05] Comments on [A27,A26,A25]、
+[t=00:34:10] Whittaker 数据与归一化扩充、[t=00:40:00] 交织算子、
+[t=00:42:30] A27 Setting、[t=00:46:30] A27 Results（Arthur/Shahidi 归一化与积分公式）、
+[t=00:49:00] A26 Setting、[t=00:52:55] A26 Results（定理 $\theta_A=R_P(\theta_{M,A})$）、
+[t=00:53:50] A25 Setting、[t=00:55:50] A25 Construction、[t=00:59:00] A25 Results、
+[t=01:00:25] ECR、[t=01:01:00] LIR。共 19 处幻灯片抽核；另对照转写核对了 A26/A25 叙述中的公式与时间边界。
+
+\paragraph{可能错在哪。}（i）专名：转写把 Moeglin--Waldspurger 记为 ``Muglen and Walsh-Berg\'e''、
+Shahidi 记为 ``Shahidi''（部分句子作 ``Fredung Shahidi''）、Bing Liu 记为 ``Baing Liu''、
+Chi-Heng Lo 记为 ``Chi Heng Lo''、Aubert--Zelevinsky 记为 ``Albert-Zelovinsky''、
+Chaudouard--Laumon 记为 ``Chaudois and Le Monde''；本导读按通行拼写改正。
+（ii）口述时间：讲者所述「接近一年」「2024 年夏」等均按口述照录，未逐一查原文。
+（iii）部分公式（如 A27 中 $\ell_\lambda$ 的积分公式、$\theta(g)=s\cdot g^{-t}\cdot s^{-1}$）
+以幻灯片画面为准，幻灯片上是讲者手改的记号；原文笔误（如 $WDF$ 记号）以整理者按标注，不静默改正。
+（iv）权利口径：按 PACM 页面声明只做中文导读，本导读\textbf{不含}逐字稿；
+引文均为单句并带时间戳，幻灯片页面图像不入仓。
+
+\paragraph{等级。}B 级：全片转写完整、19 处幻灯片抽核、时间轴未逐条回放。
+引用前请回录像核对对应时刻。
+
+\vspace{1.2em}
+\noindent{\footnotesize\color{black!55}
+条目：\texttt{13\_lecture\_notes/VLN-008\_gan2025\_classicalgroups/}；
+队列行：\texttt{queue/视频语料队列.tsv} 的 V10（seq 16）。}
+
+\end{document}
