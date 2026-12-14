@@ -145,3 +145,33 @@ verify.py              # 作者独立复核脚本
 2. ~~许可证~~ → **已定：沿用 `12_sandbox/README.md` §许可 —— 代码 MIT + 文本 CC BY 4.0**（自产层统一 CC BY 4.0）。
 
 （"量规是否公开"已由全量发布决定：公开。）
+
+---
+
+## 9. 执行状态（2026-12-14 晚）
+
+| 步 | 状态 | 证据 |
+|---|---|---|
+| 沙盒跑通并验收 | ✅ | `ACCEPTANCE.md`：bm1610 79.5、mn1711 51.5 |
+| `_export/build_entry.py` | ✅ | 四步白名单 + 洗绝对路径 + expected 表解析 |
+| `_export/assemble_repo.py` | ✅ | 组装 + 二进制扫描 |
+| 进主库 | ✅ | AtomGit `main` 的 `12_sandbox/paper_exam/`，61 文件 |
+| 魔搭 Dataset | ✅ | `lzxSUSY/shuyi-paper-sandboxes`，public，CC-BY-4.0，61 文件 / 949 KB（commit `8829c31`） |
+| 反馈入口 | ✅ | `CONTRIBUTING.md` 三类入口 |
+
+**v0.2.0 收录 4 条**（2026-12-14 晚增收两条 Seiberg–Witten）：
+
+| id | 论文 | 分数 |
+|---|---|---:|
+| `bm1610_framed_bps` | Brennan–Moore 1610.00697 | 79.5 |
+| `mn1711_ad4` | Moore–Nidaiev 1711.09257 | 51.5 |
+| `06_martone_sw` | Martone 2006.14038 | 82 |
+| `sw_9407087` | Seiberg–Witten hep-th/9407087 | 69 |
+
+**踩到的坑（已解决，留痕）**：
+1. 魔搭仓库名**全局唯一**——`shuyi-paper-sandboxes` 早已被注册（今早 09:37 建过一次空仓库），
+   不能"新建"，只能**增量修正**：改 display_name / license 再上传。
+2. 夸克浏览器里 GUI 填表：点击默认会把前台交还 DSH 窗口，页面拿不到键盘焦点
+   （Tab 会跳到浏览器刷新按钮）→ 点击要带 `restore=false`。
+3. License 下拉框滚动后再点必先关闭 → GUI 选不中；**改用本机 token + SDK**（`modelscope` 1.40.3）
+   直接调 `HubApi`，比点 GUI 稳，且可复跑。
