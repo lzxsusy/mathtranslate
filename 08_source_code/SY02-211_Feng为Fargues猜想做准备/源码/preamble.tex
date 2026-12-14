@@ -1,0 +1,227 @@
+% SY02-211 几何化局部 Langlands 纲领（McGill 2019，Tony Feng 记录）—— 版式与记号
+\documentclass[11pt,a4paper,UTF8,fontset=windows,openany,oneside]{ctexbook}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{geometry}
+\geometry{left=2.4cm,right=2.8cm,top=2.6cm,bottom=2.6cm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\linespread{1.15}
+\emergencystretch=2.5em
+\setlength{\parskip}{0.15em}
+
+% ---------- 章节样式（手写编号，与底本一致） ----------
+\ctexset{
+  chapter/number   = {},
+  chapter/name     = {},
+  chapter/format   = \Large\bfseries\centering,
+  chapter/aftername= {},
+  section/format   = \large\bfseries\raggedright,
+  subsection/format= \normalsize\bfseries\raggedright,
+  contentsname     = 目录,
+}
+\makeatletter
+\newcommand{\mysection}{\@ifstar\mysection@nostar\mysection@star}
+\newcommand{\mysection@star}[2]{\clearpage\mysection@body{#1}{#2}}
+\newcommand{\mysection@nostar}[2]{\mysection@body{#1}{#2}}
+\newcommand{\mysection@body}[2]{%
+  \thispagestyle{plain}%
+  \setcounter{thmsec}{0}\setcounter{theorem}{0}%
+  \@makeschapterhead{\texorpdfstring{#1\quad #2}{#1\ #2}}%
+  \@afterheading
+  \addcontentsline{toc}{chapter}{\texorpdfstring{#1\quad #2}{#1\ #2}}%
+  \markboth{#1\quad #2}{#1\quad #2}%
+}
+% 节：\mysubsection{节号}{标题}；同时重置该节的定理计数器
+\newcommand{\mysubsection}[2]{%
+  \setcounter{thmsec}{#1}\setcounter{theorem}{0}%
+  \subsection*{\texorpdfstring{#1.\quad #2}{#1\ #2}}%
+  \addcontentsline{toc}{subsection}{#1\quad #2}%
+  \markright{#1\quad #2}}
+\newcommand{\mysectionfront}[1]{%
+  \clearpage\thispagestyle{plain}%
+  \@makeschapterhead{#1}%
+  \@afterheading
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 几何化局部 Langlands 纲领（McGill 2019）}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 页锚与译注 ----------
+\usepackage{marginnote}
+\setlength{\marginparwidth}{1.5cm}
+\setlength{\marginparsep}{2pt}
+\newcommand{\ysrc}[1]{\marginnote{\raggedleft\scriptsize\color{black!55}[#1]}%
+  \hypertarget{src:#1}{}}
+\newcommand{\tn}[1]{\footnote{译者注：#1}}
+\newenvironment{ynote}{\par\smallskip\noindent{\small\color{black!70}【译注】\ }}{\par\smallskip}
+\newenvironment{jiaokan}{\par\smallskip\noindent{\small\color{black!70}【校勘】\ }}{\par\smallskip}
+
+% 段首编号：\pn{1.1}
+\newcommand{\pn}[1]{\par\medskip\noindent\textbf{#1.}\hspace{0.35em}\ignorespaces}
+
+% 定理类环境：与底本一致，按「节.序号」编号，条目共享计数器
+\newcounter{thmsec}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[thmsec]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{conjecture}[theorem]{猜想}
+\newtheorem{fact}[theorem]{事实}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{construction}[theorem]{构造}
+\newtheorem{question}[theorem]{问题}
+\newtheorem{notation}[theorem]{记号}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{warning}[theorem]{警告}
+\renewcommand{\proofname}{证明}
+
+% 参考文献
+\newenvironment{refs}{\begin{list}{}{\leftmargin=3.2em\labelwidth=2.3em\labelsep=0.9em
+  \itemindent=0pt\parsep=0.35em\topsep=0.4em\small\raggedright}}{\end{list}}
+
+% ---------- 常用记号 ----------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\XX}{\mathcal{X}}
+\newcommand{\YY}{\mathcal{Y}}
+\newcommand{\ZZ}{\mathcal{Z}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\PPt}{\mathcal{P}}
+\newcommand{\Ran}{\mathrm{Ran}}
+\newcommand{\Bun}{\mathrm{Bun}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\QCoh}{\mathrm{QCoh}}
+\newcommand{\IndCoh}{\mathrm{IndCoh}}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\LocSys}{\mathrm{LocSys}}
+\newcommand{\Loc}{\mathrm{Loc}}
+\newcommand{\Eis}{\mathrm{Eis}}
+\newcommand{\Sect}{\mathrm{Sect}}
+\newcommand{\CDO}{\mathrm{CDO}}
+\newcommand{\Op}{\mathrm{Op}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Spf}{\mathrm{Spf}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Maps}{\mathrm{Maps}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\isom}{\simeq}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\ol}{\overline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\on}[1]{\mathrm{#1}}
+\newcommand{\Shv}{\mathrm{Shv}}
+\newcommand{\Tot}{\mathrm{Tot}}
+\newcommand{\colim}{\operatorname{colim}}
+\newcommand{\fppf}{\text{fppf}}
+\newcommand{\et}{\text{ét}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\BdR}{B_{\mathrm{dR}}}
+\newcommand{\Bcris}{B_{\mathrm{cris}}}
+\newcommand{\Bst}{B_{\mathrm{st}}}
+\newcommand{\BHT}{B_{\mathrm{HT}}}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Ql}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\Zl}{\mathbb{Z}_\ell}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fl}{\mathbb{F}_\ell}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Spa}{\mathrm{Spa}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Sht}{\mathrm{Sht}}
+\newcommand{\Div}{\mathrm{Div}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\HN}{\operatorname{HN}}
+\newcommand{\spa}{\operatorname{Spa}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\fd}{\mathrm{fd}}
+\newcommand{\cont}{\mathrm{cont}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\etale}{\text{\'et}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GLn}{\mathrm{GL}_n}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\h}{\mathrm{h}}
+\newcommand{\diam}{\diamondsuit}
+\newcommand{\perf}{\mathrm{perf}}
+\newcommand{\Adic}{\mathrm{Adic}}
+\newcommand{\Crys}{\mathrm{Crys}}
+\newcommand{\Isoc}{\mathrm{Isoc}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakp}{\mathfrak{p}}
