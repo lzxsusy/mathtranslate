@@ -62,7 +62,7 @@ def main():
     pool = [i for i, r in enumerate(rows) if kind_source(r) == "env"]
     if a.skip_reviewed:
         pool = [i for i in pool if "review" not in rows[i]]
-    if len(pool) < a.n:
+    if not pool:
         pool = list(range(len(rows)))
     rng = random.Random(a.seed)
     picks = sorted(rng.sample(pool, min(a.n, len(pool))))
@@ -103,10 +103,19 @@ def main():
             if hit:
                 verdict, ev, newpage = "confirmed", f"p{hit}:{phrase[:14]}", hit
             else:
-                off = full.find(phrase[:12])
-                if off >= 0:
-                    p = page_of(off)
-                    verdict, ev, newpage = "relocated", f"p{p}:{phrase[:14]}", p
+                key = phrase[:12]
+                hits, start = [], 0
+                while True:
+                    off = full.find(key, start)
+                    if off < 0:
+                        break
+                    hits.append(page_of(off))
+                    start = off + 1
+                    if len(hits) > 200:
+                        break
+                if hits:
+                    p = min(hits, key=lambda q: abs(q - page))
+                    verdict, ev, newpage = "relocated", f"p{p}:{key}", p
         if verdict == "unlocated" and num:
             for p in range(max(1, page - 2), min(len(pages), page + 2) + 1):
                 if num in raw_pages[p - 1]:
