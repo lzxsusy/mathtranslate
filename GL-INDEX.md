@@ -5,8 +5,10 @@
 
 ## 1. 先读哪一篇
 
-长篇中文综述：[`datasets/encyclopedia/pages/geometric-langlands.md`](datasets/encyclopedia/pages/geometric-langlands.md)
-（当前 v2.0.7（2026-11-29），status: reviewed；§0 导读 → §1 罗塞塔石碑/历史 → §2 现代陈述 → §3 2024 五部曲 → §4 物理侧 → §5 展望 → 附录 A–E）
+两篇长篇中文综述并排（数学版 + 物理版）：
+
+- **数学版** —— [`datasets/encyclopedia/pages/geometric-langlands.md`](datasets/encyclopedia/pages/geometric-langlands.md)：从数学侧建立几何 Langlands 的现代陈述、2024 五部曲证明与现状（当前 v2.0.7（2026-11-29），status: reviewed；§0 导读 → §1 罗塞塔石碑/历史 → §2 现代陈述 → §3 2024 五部曲 → §4 物理侧 → §5 展望 → 附录 A–F）；站点入口 [`site/gl/geometric-langlands.html`](site/gl/geometric-langlands.html)。
+- **物理版** —— [`datasets/encyclopedia/pages/geometric-langlands-physics.md`](datasets/encyclopedia/pages/geometric-langlands-physics.md)：从物理侧出发，沿 4d N=4 SYM 的 S-对偶、GL 扭化、Hitchin 模空间、镜像对称、膜与 Hecke 特征层走到量子 Langlands、六维起源与 2024 数学证明（v1.0.0（2026-12-15），status: reviewed；§0–§11 + 附录 A–F，207 页，36 张图版，阅读路线见其附录 C）；站点入口 [`site/gl/geometric-langlands-physics.html`](site/gl/geometric-langlands-physics.html)。
 
 | 想做什么 | 读什么 |
 | --- | --- |

@@ -562,7 +562,9 @@ GLC V 用 arXiv v3 62 页（zip 内是 v2 54 页）；BSV 用 2024-09 版 474 �
 <h2 class="sec">专题综述与导航</h2>
 <div class="themes">
 <a class="tcard" href="gl/index.html"><h3>几何 Langlands 纲领</h3><div class="en">Geometric Langlands</div>
-<div class="cnt">长篇中文综述 · 已译文献与源码索引 · 历史版本</div></a>
+<div class="cnt">数学版与物理版两篇长篇综述并排 · 已译文献与源码索引 · 历史版本</div></a>
+<a class="tcard" href="gl/geometric-langlands-physics.html"><h3>物理进路综述 · 规范场论与几何 Langlands 纲领</h3><div class="en">Gauge Theory &amp; Geometric Langlands</div>
+<div class="cnt">207 页 · 36 张图版 · 与数学版综述并排</div></a>
 <a class="tcard" href="topics/index.html"><h3>全部专题页</h3><div class="en">Encyclopedia topics</div>
 <div class="cnt">百科 topic 页的静态渲染版 · 无需插件</div></a>
 </div>
@@ -779,7 +781,7 @@ q.oninput=()=>{const v=q.value.toLowerCase();rows.forEach(r=>r.style.display=r.d
 
     # ---------- 专题综述与导航：百科 topic 页 + 综述版本页 + 几何 Langlands 导航 ----------
     topic_info = build_topics(ROOT, out, projs, reg, page, write_page)
-    print("topics: %(topics)d pages, %(gl_versions)d survey versions -> %(gl_hub)s" % topic_info)
+    print("topics: %(topics)d topic rows, %(gl_versions)d survey versions -> %(gl_hub)s (physics: %(phys_page)s)" % topic_info)
 
     # ---------- 爬虫/大模型发现层：robots、sitemap、llms.txt ----------
     pages_found = []
@@ -863,8 +865,9 @@ Sitemap: %s/sitemap.xml
 - [语料样例](%s/corpus.html): 段落级中文语料（带公式与环境类型）
 - [术语基](%s/terms.html): 外文 / 中文 / 语种 / 状态 / 来源工程
 - [许可与合规](%s/compliance.html): 三层许可、五条红线、可训练范围
-- [几何 Langlands 专题](%s/gl/index.html): 长篇中文综述、已译文献与源码索引、历史版本（无需插件）
-- [百科专题页](%s/topics/index.html): 百科 topic 页的静态渲染版
+- [几何 Langlands 专题](%s/gl/index.html): 数学版与物理版两篇长篇综述并排入口、已译文献与源码索引、历史版本（无需插件）
+- [物理进路综述](%s/gl/geometric-langlands-physics.html): 规范场论与几何 Langlands 纲领（207 页 · 36 张图版）
+- [百科专题页](%s/topics/index.html): 百科 topic 页的静态渲染版（两篇长篇综述入口也在其中）
 
 ## 数据（仓库内 JSONL / JSON）
 - [zh_paragraphs.jsonl](https://github.com/lzxsusy/mathtranslate/raw/master/01_corpus_zh/zh_paragraphs.jsonl): 段落级中文语料，字段见 DATASHEET.md
@@ -878,7 +881,7 @@ Sitemap: %s/sitemap.xml
 - 引用元数据：CITATION.cff；数据集 DOI：见 .zenodo.json（归档后回填）
 """ % (len(projs), fmtn(total_paras), fmtn(n_term), fmtn(n_card),
        SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE,
-       SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE)
+       SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE, SITE_BASE)
     io.open(os.path.join(out, "llms.txt"), "w", encoding="utf-8", newline="\n").write(llms)
 
     llms_full = """# 数译 Shuyi — llms-full

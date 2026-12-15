@@ -33,8 +33,13 @@ ARXIV = "https://arxiv.org/abs/"
 GL_DIR = "datasets/encyclopedia/pages"
 VERSIONS_FILE = "VERSIONS.json"
 GL_SLUG = "geometric-langlands"
+PHYS_SLUG = "geometric-langlands-physics"
+# 与数学版综述并排、直接渲染到 site/gl/ 的长篇综述（不写入 topics/）
+GL_REVIEW_SLUGS = (GL_SLUG, PHYS_SLUG)
+# 物理版综述成品 PDF 的页数（v1.0.0，2026-12-15）；图版数从正文 ![..] 自动统计
+PHYS_PAGES = 207
 # 站点上已有渲染页的百科 topic（新增 topic 页时同步这里，以便 md 互链改写）
-TOPIC_SLUGS = ("geometric-langlands", "kapustin-witten", "langlands-program")
+TOPIC_SLUGS = ("geometric-langlands", "geometric-langlands-physics", "kapustin-witten", "langlands-program")
 # 与几何 Langlands 直接相关、但不在 SY02 主线里的工程由 _meta/gl_taxonomy.json 决定，
 # 这里只保留历史默认值，供 taxonomy 缺失时兜底。
 GL_EXTRA = ("SY01-07", "SY05-25", "SY03-20", "SY99-02")
@@ -191,13 +196,22 @@ def _render_markdown(md, md2html, loc="gl"):
                 lambda m: "[〔资料卡 %s〕](../cards/index.html)" % m.group(1), md)
     md = re.sub(r"\{\{entry:([^}\s]+)\}\}", lambda m: "`%s`" % m.group(1), md)
 
-    imgs = []
+    imgs = []  # (src, 已做属性转义的 alt)
 
     def stash_img(m):
-        imgs.append(m.group(0).replace("../assets/", "assets/"))
+        # 图片先整体占位、等 md2html 之后再还原：alt 里的行内公式还原成纯 TeX
+        # 文本并做属性转义，避免把 <span class="math"> 插进 alt="…" 破坏标签。
+        alt = re.sub(r"@@IMATH(\d+)@@",
+                     lambda mm: "$%s$" % inlines[int(mm.group(1))], m.group(1))
+        src = m.group(2)
+        if loc == "gl":
+            src = src.replace("../assets/", "assets/", 1)
+        else:
+            src = src.replace("../assets/", "../gl/assets/", 1)
+        imgs.append((src, html.escape(alt, quote=True)))
         return "@@IMG%d@@" % (len(imgs) - 1)
 
-    md = re.sub(r"!\[[^\]]*\]\([^)\s]+\)", stash_img, md)
+    md = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", stash_img, md)
 
     def fix_link(m):
         label, href = m.group(1), m.group(2)
@@ -211,8 +225,9 @@ def _render_markdown(md, md2html, loc="gl"):
         slugm = re.match(r"^(?:\.{2}/)*(?:datasets/encyclopedia/pages/)?([a-z0-9-]+)\.md$", base)
         if slugm and slugm.group(1) in TOPIC_SLUGS:
             slug = slugm.group(1)
-            if slug == GL_SLUG:
-                site_href = "geometric-langlands.html" if loc == "gl" else "../gl/geometric-langlands.html"
+            if slug in GL_REVIEW_SLUGS:
+                # 两篇长篇综述都渲染在 gl/ 下：gl 页内互链用同目录文件名，其它页用 ../gl/…
+                site_href = (slug + ".html") if loc == "gl" else ("../gl/%s.html" % slug)
             elif loc == "topics":
                 site_href = slug + ".html"
             else:
@@ -225,26 +240,37 @@ def _render_markdown(md, md2html, loc="gl"):
 
     md = _LINK_RE.sub(fix_link, md)
 
-    for i, img in enumerate(imgs):
-        md = md.replace("@@IMG%d@@" % i, img)
-
     for i, f in enumerate(fences):
         md = md.replace("@@FENCE%d@@" % i, f)
 
     htm = md2html.convert(md)
 
+    for i, (src, alt) in enumerate(imgs):
+        htm = htm.replace("@@IMG%d@@" % i,
+                          '<img src="%s" alt="%s" loading="lazy">' % (_esc(src, quote=True), alt))
+
+    used_ids = {}
+
     def heading_id(m):
         lvl, inner = m.group(1), m.group(2)
         text = re.sub(r"<[^>]+>", "", inner)
-        mm = re.search(r"§\s*(\d+)(?:\s*\.\s*(\d+))?", text)
+        # 只有二级标题「## §N」才用 sN 锚点；三级标题里提到「向 §4 的接口」等走普通 slug
+        mm = re.search(r"§\s*(\d+)(?:\s*\.\s*(\d+))?", text) if lvl == "2" else None
         if mm:
             sid = "s%s%s" % (mm.group(1), ("-" + mm.group(2)) if mm.group(2) else "")
         else:
-            am = re.match(r"\s*附录\s*([A-Ea-e])", text)
+            # 只有二级标题「## 附录 X」才用 appendix-x 锚点；「### 附录 D–F 小结」等保持普通 slug
+            am = re.match(r"\s*附录\s*([A-Fa-f])(?![A-Za-z0-9])", text) if lvl == "2" else None
             if am:
                 sid = "appendix-" + am.group(1).lower()
             else:
                 sid = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]+", "-", text).strip("-")[:60] or "section"
+        # 同名标题（如各章「本章小结与易错点」、含 §4 的三级标题）去重；首次出现保留原名
+        if sid in used_ids:
+            used_ids[sid] += 1
+            sid = "%s-%d" % (sid, used_ids[sid])
+        else:
+            used_ids[sid] = 1
         return '<h%s id="%s">%s</h%s>' % (lvl, sid, inner, lvl)
 
     htm = re.sub(r"<h([1-6])>(.*?)</h\1>", heading_id, htm)
@@ -398,15 +424,31 @@ def _render_topic(root, relpath, md2html, banner="", loc="gl"):
     return fm, title, desc[:240], '<article class="doc">%s</article>' % html_body
 
 
-def _hub_body(root, projs, versions_doc):
+def _hub_body(root, projs, versions_doc, phys_fm=None, phys_figs=0):
     current = ((versions_doc.get("versions") or [{}])[0])
+    phys_fm = phys_fm or {}
+    phys_version = phys_fm.get("version") or ""
+    phys_status = phys_fm.get("status") or ""
+    phys_date = phys_fm.get("updated") or phys_fm.get("date") or ""
     tax = _load_taxonomy(root)
     tax_ids = set(it["id"] for s in tax["sides"] for g in s["groups"] for it in g["items"])
     gl = _gl_projects(projs, tax_ids)
     n_total = _taxonomy_count(tax)
     n_cards = _card_count(root)
 
-    # 阅读路线
+    # 两篇并排的长篇综述卡片（数学版 + 物理版）
+    review_cards = (
+        '<a class="tcard" href="geometric-langlands.html"><h3>数学版 · 几何 Langlands 纲领：综述与导航</h3>'
+        '<div class="en">Geometric Langlands · v%s · %s</div>'
+        '<div class="cnt">§0 导读 → §1 罗塞塔石碑 → §2 现代陈述 → §3 2024 五部曲 → §4 物理侧 → §5 展望 · 附录 A–F · 定理级引用</div></a>'
+        '<a class="tcard" href="geometric-langlands-physics.html"><h3>物理版 · 规范场论与几何 Langlands 纲领：物理进路综述</h3>'
+        '<div class="en">Gauge Theory &amp; Geometric Langlands · v%s · %s</div>'
+        '<div class="cnt">%d 页 · %d 张图版 · §0–§11 + 附录 A–F · 从 4d N=4 SYM 的 S-对偶到 D-模与 Hecke 特征层</div></a>'
+        % (_esc(current.get("version", "")), _esc(current.get("status", "") or "—"),
+           _esc(phys_version), _esc(phys_status or "—"), PHYS_PAGES, phys_figs)
+    )
+
+    # 阅读路线（数学版）
     routes = [
         ("15 分钟", "只读 §0 导读与 §2 主定理", [("§0 导读", "#s0"), ("§2 主定理", "#s2")]),
         ("两小时", "§1 罗塞塔石碑 → §2 现代陈述", [("§1", "#s1"), ("§2", "#s2")]),
@@ -419,7 +461,7 @@ def _hub_body(root, projs, versions_doc):
                                       for l, h in links))
         for a, b, links in routes)
 
-    # 版本表
+    # 版本表（数学版；物理版 v1.0.0 只有一版）
     vrows = []
     for v in (versions_doc.get("versions") or []):
         file_stem = v["file"][:-3] if v["file"].endswith(".md") else v["file"]
@@ -491,25 +533,33 @@ def _hub_body(root, projs, versions_doc):
 
     body = """
 <h1>几何 Langlands 纲领 · 专题导航</h1>
-<p class="lead">这是一个<strong>无需任何插件</strong>的专题入口：先读长篇中文综述，再顺着综述里的
-〔…〕出处标记与〔资料卡 …〕链接跳到已译文献、源码目录与资料卡。
+<p class="lead">这是一个<strong>无需任何插件</strong>的专题入口：顶部并排放着两篇长篇中文综述——
+<b>数学版</b>《几何 Langlands 纲领：综述与导航》（v%s）与<b>物理版</b>《规范场论与几何 Langlands 纲领：物理进路综述》（v%s，%d 页 · %d 张图版）——
+再顺着综述里的〔…〕出处标记与〔资料卡 …〕链接跳到已译文献、源码目录与资料卡。
 所有页面都是普通 HTML，打开网页即可阅读；要编译或二次加工时再取仓库源码。</p>
 <p class="meta" style="color:var(--txt3);font-size:12.5px">不想开网页时，仓库根目录
 <a href="https://github.com/lzxsusy/mathtranslate/blob/master/GL-INDEX.md">GL-INDEX.md</a> 是同一套索引的纯 Markdown 版，AtomGit / GitHub 的仓库网页可直接渲染阅读。</p>
 
+<h2 class="sec">两篇长篇综述</h2>
+<div class="themes">%s</div>
+
 <div class="stats">
-<div class="stat"><b>%d</b><span>个综述版本</span></div>
+<div class="stat"><b>2</b><span>篇长篇综述（数学版 + 物理版）</span></div>
+<div class="stat"><b>%d</b><span>个数学版综述版本</span></div>
 <div class="stat"><b>%d</b><span>部相关译注工程</span></div>
 <div class="stat"><b>%d</b><span>张相关资料卡</span></div>
 <div class="stat"><b>%d</b><span>篇证明原始论文（arXiv）</span></div>
 </div>
 
 <h2 class="sec">先读哪条路</h2>
-<p>按时间预算选一条；链接直接跳到当前综述的对应小节。</p>
+<p>数学版按时间预算选一条；链接直接跳到数学版综述的对应小节。物理版按读者背景给出三条路线（物理研究生 / 数学背景 / 研究入门），见
+<a href="geometric-langlands-physics.html#appendix-c">物理版附录 C 阅读路线</a>；想先看结论，可直接读
+<a href="geometric-langlands-physics.html#s0">§0 导读与约定</a> 与
+<a href="geometric-langlands-physics.html#s10">§10 2021 解析形式、2024 数学证明与物理的地位</a>。</p>
 <table><tr><th>预算</th><th>读什么</th><th>直达</th></tr>%s</table>
 
-<h2 class="sec">综述版本</h2>
-<p>当前版是 v%s（%s）。旧版完整保留，可随时回看；以后出新版会自动出现在这张表里。</p>
+<h2 class="sec">数学版综述版本</h2>
+<p>数学版当前版是 v%s（%s）。旧版完整保留，可随时回看；以后出新版会自动出现在这张表里。物理版当前为 v%s（%s，status: %s），暂无历史版本，正文即上方「物理版」卡片。</p>
 <table><tr><th>版本</th><th>日期</th><th>状态</th><th>说明</th><th>入口</th></tr>%s</table>
 <p class="meta" style="color:var(--txt3);font-size:12.5px">版本规则见仓库
 <a href="%s">datasets/encyclopedia/pages/versions/VERSIONS.md</a>；
@@ -528,7 +578,7 @@ def _hub_body(root, projs, versions_doc):
 
 <h2 class="sec">怎么用这个站点</h2>
 <ol>
-<li><b>读综述</b>：打开 <a href="geometric-langlands.html">当前版</a>；每节开头有「本节回答」，结尾有易错点框。</li>
+<li><b>读综述</b>：数学版打开 <a href="geometric-langlands.html">当前版</a>；物理版打开 <a href="geometric-langlands-physics.html">物理进路综述</a>（%d 页 · %d 张图版）。两篇都按「本节回答」或「主要结论」开篇，并给出易错点提示。</li>
 <li><b>查引用</b>：正文里的〔简称 编号/节, 页码〕是出处；简称表与页码基准见综述 §0.5 与附录 C。
 有编号的定理/定义给编号，BZ26 这类无编号综述给节 + 页码。</li>
 <li><b>读文献</b>：点工程编号进 <code>../p/SY02-xx.html</code>；成品不公开的工程仍能看到底本信息与源码目录。</li>
@@ -540,23 +590,26 @@ def _hub_body(root, projs, versions_doc):
 
 <h2 class="sec">其它入口</h2>
 <div class="themes">
-<a class="tcard" href="geometric-langlands.html"><h3>几何 Langlands 综述</h3><div class="en">当前版 v%s</div>
-<div class="cnt">§0–§5 + 附录 A–E，定理级引用</div></a>
 <a class="tcard" href="../topics/index.html"><h3>全部专题页</h3><div class="en">Encyclopedia topics</div>
-<div class="cnt">百科 topic 页的渲染版本</div></a>
+<div class="cnt">百科 topic 页的渲染版本（含两篇长篇综述入口）</div></a>
 <a class="tcard" href="../p/index.html"><h3>工程总表</h3><div class="en">All projects</div>
 <div class="cnt">全部译注工程，可搜索</div></a>
+<a class="tcard" href="../plan.html"><h3>每日翻译计划</h3><div class="en">Daily translation plan</div>
+<div class="cnt">几何 Langlands 讲座清点与队列</div></a>
 <a class="tcard" href="../index.html"><h3>回到总览</h3><div class="en">Shuyi home</div>
 <div class="cnt">语料库规模与主线</div></a>
 </div>
 """ % (
+        _esc(current.get("version", "")), _esc(phys_version), PHYS_PAGES, phys_figs,
+        review_cards,
         len(versions_doc.get("versions") or []), n_total, n_cards, len(FIVE_PAPERS),
         route_rows,
-        _esc(current.get("version")), _esc(current.get("date")), "".join(vrows),
+        _esc(current.get("version")), _esc(current.get("date")),
+        _esc(phys_version), _esc(phys_date), _esc(phys_status or "—"), "".join(vrows),
         _gh("datasets/encyclopedia/pages/versions/VERSIONS.md"),
         _gh("datasets/encyclopedia/pages/versions/VERSIONS.json"),
         groups_html, paper_rows,
-        _esc(current.get("version")),
+        PHYS_PAGES, phys_figs,
     )
     return body
 
@@ -581,10 +634,18 @@ def build_topics(root, out, projs, reg, page, write_page):
             if os.path.isfile(src):
                 shutil.copy2(src, os.path.join(dest, fn))
 
-    # ---- 1. 几何 Langlands 当前综述（canonical） + 版本快照 ----
+    # ---- 1. 两篇并排的长篇综述：数学版（canonical + 版本快照）与物理版 ----
     fm, title, desc, doc_html = _render_topic(root, os.path.join(GL_DIR, GL_SLUG + ".md"), md2html)
     write_page(out, "gl/%s.html" % GL_SLUG, title, doc_html, depth=1, desc=desc,
                extra_head=DOC_HEAD)
+
+    # 物理进路综述：与数学版并排放在 site/gl/ 下；正文里的 ../assets/glp-*.jpg
+    # 由 loc="gl" 改写为 assets/glp-*.jpg（资产已在上方从 datasets/encyclopedia/assets 复制）。
+    phys_fm, phys_title, phys_desc, phys_html = _render_topic(
+        root, os.path.join(GL_DIR, PHYS_SLUG + ".md"), md2html, loc="gl")
+    write_page(out, "gl/%s.html" % PHYS_SLUG, phys_title, phys_html, depth=1, desc=phys_desc,
+               extra_head=DOC_HEAD)
+    phys_figs = phys_html.count("<img ")
 
     for v in (versions_doc.get("versions") or []):
         rel = os.path.join(GL_DIR, "versions", v["file"])
@@ -598,26 +659,31 @@ def build_topics(root, out, projs, reg, page, write_page):
                    vhtml, depth=1, desc=vdesc, extra_head=DOC_HEAD)
 
     # ---- 2. 专题导航页 ----
-    body = _hub_body(root, projs, versions_doc)
+    body = _hub_body(root, projs, versions_doc, phys_fm, phys_figs)
     write_page(out, "gl/index.html", "几何 Langlands 纲领 · 专题导航", body, depth=1,
-               desc="几何 Langlands 纲领专题入口：长篇中文综述（v%s）、已译文献与源码索引、"
-                    "综述历史版本，无需插件直接浏览。" % current.get("version", ""),
+               desc="几何 Langlands 纲领专题入口：数学版与物理版两篇长篇中文综述（数学版 v%s、"
+                    "物理版 v%s）、已译文献与源码索引、综述历史版本，无需插件直接浏览。"
+                    % (current.get("version", ""), phys_fm.get("version", "")),
                extra_head=DOC_HEAD)
 
-    # ---- 3. 其它百科 topic 页 ----
+    # ---- 3. 其它百科 topic 页（两篇长篇综述已渲染在 gl/，这里只列入口，不重复写 topics 页） ----
     topics = []
     for fn in sorted(os.listdir(pages_dir)):
         if not fn.endswith(".md"):
             continue
         slug = fn[:-3]
-        tfm, ttitle, tdesc, thtml = _render_topic(root, os.path.join(GL_DIR, fn), md2html,
-                                                  loc="topics")
-        if slug != GL_SLUG:
+        if slug in GL_REVIEW_SLUGS:
+            with io.open(os.path.join(pages_dir, fn), encoding="utf-8") as f:
+                tfm, tbody_md = _split_front_matter(f.read())
+            ttitle = tfm.get("title") or slug
+            tdesc = _strip_md(tfm.get("note") or "") or _first_paragraph(tbody_md) or ttitle
+            href = "../gl/%s.html" % slug
+        else:
+            tfm, ttitle, tdesc, thtml = _render_topic(root, os.path.join(GL_DIR, fn), md2html,
+                                                      loc="topics")
             write_page(out, "topics/%s.html" % slug, ttitle, thtml, depth=1, desc=tdesc,
                        extra_head=DOC_HEAD)
             href = "%s.html" % slug
-        else:
-            href = "../gl/%s.html" % GL_SLUG
         topics.append((href, ttitle, _strip_md(tfm.get("note") or "") or tdesc,
                        tfm.get("version", ""), tfm.get("status", "")))
 
@@ -632,17 +698,20 @@ def build_topics(root, out, projs, reg, page, write_page):
 <h1>专题页 · Encyclopedia topics</h1>
 <p class="lead">百科 topic 页的静态渲染版本。每个页面是一篇自足的专题综述/导航，
 用〔…〕标出处、用〔资料卡 …〕链到资料卡；全部无需插件。</p>
+<p class="meta" style="color:var(--txt3);font-size:12.5px">两篇长篇综述（数学版与物理版）的正文在
+<code>../gl/</code> 下并排展示；本表只给直达入口，不重复生成 topics 页。</p>
 <table><tr><th>专题</th><th>说明</th><th>版本</th><th>状态</th></tr>%s</table>
 <p class="meta" style="color:var(--txt3);font-size:12.5px">
 原始 markdown 在仓库 <a href="%s">datasets/encyclopedia/pages/</a>；版本规则见
 <a href="%s">VERSIONS.md</a>。</p>
 """ % (trows, _gh(GL_DIR + "/"), _gh(GL_DIR + "/versions/VERSIONS.md"))
     write_page(out, "topics/index.html", "专题页 · Encyclopedia topics", tbody, depth=1,
-               desc="数译百科专题页：几何 Langlands 纲领、Kapustin–Witten、Langlands 纲领等长文的静态渲染版。",
+               desc="数译百科专题页：数学版与物理版几何 Langlands 长篇综述、Kapustin–Witten、Langlands 纲领等长文的静态渲染版。",
                extra_head=DOC_HEAD)
 
     return {
         "gl_page": "gl/%s.html" % GL_SLUG,
+        "phys_page": "gl/%s.html" % PHYS_SLUG,
         "gl_hub": "gl/index.html",
         "gl_versions": sum(1 for v in (versions_doc.get("versions") or [])
                            if os.path.exists(os.path.join(root, GL_DIR, "versions", v["file"]))),

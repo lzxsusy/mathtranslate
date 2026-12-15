@@ -1,0 +1,45 @@
+#!/bin/bash
+cd "$(dirname "$0")/pdfs"
+declare -A U=(
+[KW06]="https://arxiv.org/pdf/hep-th/0604151v3"
+[W08]="https://arxiv.org/pdf/0802.0999v1"
+[F09]="https://arxiv.org/pdf/0906.2747v1"
+[W09N]="https://arxiv.org/pdf/0905.4795v2"
+[W09-6D]="https://arxiv.org/pdf/0905.2720v1"
+[K08QGL]="https://arxiv.org/pdf/0811.3264v1"
+[GW08B]="https://arxiv.org/pdf/0804.2902v2"
+[W15]="https://arxiv.org/pdf/1506.04293v3"
+[G16]="https://arxiv.org/pdf/1609.09030v2"
+[GW21]="https://arxiv.org/pdf/2107.01732v4"
+[G21]="https://arxiv.org/pdf/2110.02255v2"
+[K10]="https://arxiv.org/pdf/1004.2307v2"
+[KS07]="https://arxiv.org/pdf/0710.2097v1"
+[KSV10]="https://arxiv.org/pdf/1002.0385v1"
+[W07]="https://arxiv.org/pdf/0710.0631v1"
+[GW08SD]="https://arxiv.org/pdf/0807.3720v1"
+[GW08J]="https://arxiv.org/pdf/0804.2907v1"
+[GW06R]="https://arxiv.org/pdf/hep-th/0612073v2"
+[FG20]="https://arxiv.org/pdf/1805.00203v2"
+[T11]="https://arxiv.org/pdf/1111.0691v3"
+[GW08Q]="https://arxiv.org/pdf/0809.0305v2"
+[GW08R]="https://arxiv.org/pdf/0804.1561v1"
+[T07]="https://arxiv.org/pdf/0710.5796v5"
+[W11]="https://arxiv.org/pdf/1108.3103v2"
+[W14]="https://arxiv.org/pdf/1401.6996v1"
+[MW13]="https://arxiv.org/pdf/1311.3167v2"
+[SCHOLZE1252]="https://people.mpim-bonn.mpg.de/scholze/Exp1252_Scholze.pdf"
+[BENZVI26]="https://arxiv.org/pdf/2605.23167v1"
+[GR25]="https://arxiv.org/pdf/2508.02237v1"
+[GT24]="https://arxiv.org/pdf/2402.00494v1"
+[AFO25]="https://arxiv.org/pdf/2510.20948v1"
+[BZN16]="https://arxiv.org/pdf/1606.08523v1"
+[GLC1]="https://arxiv.org/pdf/2405.03599v3"
+[GLC5]="https://arxiv.org/pdf/2409.09856v3"
+)
+for k in "${!U[@]}"; do
+  f="$k.pdf"
+  if [ ! -s "$f" ]; then
+    curl -L --max-time 90 -s -o "$f" "${U[$k]}" || echo "FAIL $k"
+  fi
+done
+ls -la *.pdf | wc -l
