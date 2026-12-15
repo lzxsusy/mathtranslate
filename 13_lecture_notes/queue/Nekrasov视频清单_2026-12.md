@@ -1,6 +1,6 @@
 # Nekrasov 在 B 站的讲座视频清单（2026-12-15 检索）
 
-> 已完成：`BLK-004_nekrasov2026_gauge_origami/`（Pre-Strings 2026 五讲，8:32:40，595 块）。
+> 已完成：`BLK-004_nekrasov2026_gauge_origami/`（Pre-Strings 2026 五讲，8:32:40，595 块）；`BLK-005_nekrasov2024_bimsa_integrable/`（BIMSA 2024 雁栖湖五讲，8:09:22，571 块）。
 > 本文件记录同一位讲者 Nikita Nekrasov（尼基塔·涅克拉索夫）在 B 站可找到的其他搬运/转载讲座，供排队。
 > 检索方式：Bilibili 搜索 API + 合集/分 P 元数据核对（`api.bilibili.com/x/web-interface/view`）；时长、cid 以 API 为准。
 
@@ -12,6 +12,7 @@
 - UP 主：BIMSA；发布 2024-07-03 / 07-05；合集 `BV15y411i7rU`（38 P，其中 Nekrasov 5 P）
 - 形式：**黑板**（抽帧确认：黑板书 "GAUGE THEORIES and MANY-BODY SYSTEMS"）
 - 总时长：**08:09:22**（29362 s）
+- **状态：已完成 → `BLK-005_nekrasov2024_bimsa_integrable/`（B 级，571 块，44 节，5 讲笔记；30/30 自检）**
 - 分讲：
 
 | 讲 | BV | cid | 时长 | 标题 |
@@ -61,11 +62,10 @@
 
 ## 三、总计与建议
 
-- 已完成：Pre-Strings 2026 五讲 8:32:40（BLK-004）。
-- 新增可做：**3 个长系列 19:11:11**（BIMSA 08:09:22 + Les Houches 06:34:22 + Instantons 04:27:27）+ **6 个单讲 6:45:40**（去重后），合计约 **25:56:51**；连已完成共约 34.5 小时。
+- 已完成：Pre-Strings 2026 五讲 8:32:40（BLK-004）+ BIMSA 2024 雁栖湖五讲 8:09:22（BLK-005）。
+- 待做：**Les Houches 4 讲 6:34:22 + Instantons 3 讲 4:27:27 + 6 个单讲 6:45:40**（去重后），合计约 **17:47:29**；连已完成共约 **34:29:31**。
 - 建议排期：
-  1. 先做 **BIMSA 雁栖湖 5 讲**（用户点名；黑板，直接沿用 BLK-004 工具链，预计 BLK-005）。
-  2. 再做 **Les Houches 4 讲**（有官方 slides PDF 可作双重锚点；黑板视频 + slides 交叉核对，预计 BLK-006）。
-  3. **Instantons 3 讲**（先核对讲者身份；BLK-007）。
-  4. 单讲按主题插入，或合成一个「Nekrasov 单篇报告集」。
+  1. 下一步 **Les Houches 4 讲**（有官方 slides PDF 可作双重锚点；黑板视频 + slides 交叉核对，预计 BLK-006）。
+  2. **Instantons 3 讲**（先核对讲者身份；BLK-007）。
+  3. 单讲按主题插入，或合成一个「Nekrasov 单篇报告集」。
 - 所有 B 站源在未登录下最高 480p，黑板公式仍需抽帧/口述交叉确认，质量等级按 B 级口径。
