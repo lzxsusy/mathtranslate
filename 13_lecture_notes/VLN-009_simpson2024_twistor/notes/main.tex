@@ -1,0 +1,405 @@
+% !TEX program = xelatex
+% VLN-009 讲义导读：Twistor families of connections…（第 1 讲）
+% 由 13_lecture_notes/VLN-009_simpson2024_twistor 的语料整理；规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{cd,arrows.meta,positioning,decorations.pathreplacing,calc}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者原话引用：[t=hh:mm:ss]
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedright\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!55}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\C}{{\mathbb{C}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+\newcommand{\Hh}{{\mathbb{H}}}
+\newcommand{\PP}{{\mathbb{P}}}
+\newcommand{\Aone}{{\mathbb{A}^1}}
+\newcommand{\Gm}{{\mathbb{G}_m}}
+\newcommand{\GL}{{\mathrm{GL}}}
+\newcommand{\an}{{\mathrm{an}}}
+\newcommand{\Mb}{M_{\mathrm{B}}}
+\newcommand{\MdR}{M_{\mathrm{dR}}}
+\newcommand{\Mh}{M_{\mathrm{H}}}
+\newcommand{\MHod}{M_{\mathrm{Hod}}}
+\newcommand{\MDH}{M_{\mathrm{DH}}}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\Gsect}[1]{\Gamma(\PP^1,#1)}
+\newcommand{\Ooh}{\mathcal{O}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\gr}{\operatorname{gr}}
+
+\title{\bfseries 视频讲义导读\\[2pt]
+\large Twistor families of connections, Higgs bundle calculations and\\
+applications to spectral varieties in the geometric Langlands correspondence\\[2pt]
+\normalsize Carlos Simpson（Université Côte d'Azur）\quad 陈省身冠名讲座\ 第 1 讲}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}lp{12.3cm}@{}}
+\toprule
+编号 & VLN-009（视频语料队列 V11，seq 17）\\
+题名 & Twistor families of connections, Higgs bundle calculations and applications to spectral varieties in the geometric Langlands correspondence\\
+讲者/机构 & Carlos Simpson / CNRS, Universit\'e C\^ote d'Azur\\
+场合 & 陈省身冠名讲座（Chern Lectures），YMSC, Tsinghua University；两讲之一\\
+日期 & 2024-05-28（周二 10:30，清华西阶梯教室；第 2 讲 2024-05-30，见队列 V12）\\
+来源 & PACM \texttt{archive.ymsc.tsinghua.edu.cn/ftp/talk/}\\
+\multicolumn{2}{@{}l}{\texttt{\ Twistor\_families\_of\_connections\_Higgs\_bundle\_\dots/2024.5.28.mp4}}\\
+时长 & \textbf{01:07:11}（实测 4{,}031.3 s；排队表原估 71 min）\\
+讲义规模 & 官方讲义 PDF（YMSC 站，四节 15 页）；板书 211 个变化点（5 s 帧差）；\\
+\multicolumn{2}{@{}l}{本导读抽核 7 处板书，未逐页转写（PACM 口径：不做逐字稿）}\\
+语言 & 音轨 en；板书 en；本导读中文\\
+形式 & 屏幕电子手写（Xournal 式白板，右侧讲者小窗）为主，\\
+\multicolumn{2}{@{}l}{00:50:25 后一度改用实体黑板；开场为教室机位}\\
+工具链 & curl 直链下载 / PyAV 19.0.2 抽帧 / faster-whisper large-v3\\
+\multicolumn{2}{@{}l}{（CTranslate2, float16, CUDA, RTX 3060）449 段 / 6{,}608 词}\\
+质量等级 & B（全片转写 + 7 处板书抽核 + 官方讲义 PDF 双锚点；未逐句回听）\\
+权利 & 讲者观点与板书内容归讲者；本导读自撰（CC BY 4.0）。录像、音频、\\
+\multicolumn{2}{@{}l}{抽帧、官方讲义 PDF 一律只进本机 \texttt{\_local/}，不入仓；不发布逐字稿}\\
+复核 & 2026-12-15，抽核 7 处板书（00:13:20 / 00:16:47 / 00:23:25 / 00:41:00 /\\
+\multicolumn{2}{@{}l}{00:49:20 / 00:51:00 / 00:55:00）与官方讲义逐式比对}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读：这一讲要解决什么，结论是什么}
+本场是 Simpson 在清华陈省身冠名讲座两讲中的第一讲，主题是\emph{把非 Abel Hodge 理论的
+模空间（Higgs 丛、积分连接、局部系统）放进一个 twistor $\PP^1$-族里}：Deligne 看出
+Hitchin 超 Kähler 结构的 twistor 空间就是两份 Hodge 模空间 $\MHod(X)$ 与
+$\MHod(\bar X)$ 沿 $\Gm$ 的黏合（定理 $\MDH\cong\Tw(M)$，光滑点情形）。
+Simpson 的主线论点是一个\emph{预期现象}：在紧曲线情形，twistor 截面由一点取值即被
+决定；一旦 $X$ 拟射影（带 puncture），$\sigma$-不变截面空间多出实参数——它们恰好
+就是抛物权重，且与留数特征值在对应表中\emph{互相混合}，每个 puncture 处合成
+$\R^3$ 中的数据。这个混合不是病态，而是 $H^1(X)$ 混合 Hodge 结构自带 weight~2
+部分的必然投影；$\Gsect{\Ooh(2)}^{\sigma}\cong\R^3$ 给出其几何来源。
+遗留问题：不带固定抛物权重时 $\MDH$ 一般还定义不出来（没有稳定条件，商太大）。
+整理者认为，本讲把「抛物权重从哪里来」这一通常被公设吞掉的问题，转译成了
+twistor 几何里的自由度计数——这是它区别于讲义式综述的核心贡献。
+
+\section{论证线（七条，每条一句）}
+\begin{enumerate}[label=\arabic*.]
+\item 非 Abel Hodge 理论把 $\Mb,\MdR,\Mh$ 三个模空间放进 $\MHod\to\Aone$ 的
+$\lambda$-连接形变：$\lambda=0$ 是 Higgs 丛，$\lambda\neq0$ 归一后是连接
+[t=00:20:51]。
+\item 四元向量空间 $V$ 给出 $\PP^1$ 上斜率~1 半稳定丛
+$\mathcal{V}\cong\Ooh(1)^{\oplus2d}$ 与无不动点对合 $\sigma$，且
+$\Gsect{\mathcal{V}}^{\sigma}\cong V_{\kappa}$，四元结构 $\Longleftrightarrow$
+$(\mathcal{V},\sigma)$（讲义 Prop 2.1）[t=00:13:50]。
+\item 四元流形的 twistor 性质：preferred section 的法丛是
+$\Ooh(1)^{\oplus d}$，即 weight~1 判据，正反皆成立 [t=00:17:32]。
+\item Hitchin 在光滑模空间 $\Mb^s$ 上造出超 Kähler 结构；Deligne（承 Witten、
+Hitchin）给出 twistor 空间的显式黏合：
+$\Tw(\Mb^s)=\MHod(X)\amalg_{\Gm}\MHod(\bar X)$，黏合覆盖
+$\lambda\mapsto\lambda^{-1}$，得 $\MDH\to\PP^1$ [t=00:19:46, 00:23:25 板书]。
+\item 定理（光滑点）：$\MDH\cong\Tw(M)$；两步走——调和丛给出 preferred
+section，preferred section 的法丛有 weight~1 性质 [t=00:30:48]。
+\item 奇点处不能想当然：范畴商的 Zariski 切空间由次数不可控的单项式生成
+（Verbitsky 的提醒）；带标架版本给出权重 $0/1/2$ 的混合 twistor 分层
+[t=00:33:02, 00:34:27]。
+\item 拟射影情形：抛物权重与留数特征值被对应混合（每 puncture 处
+$\R^3$），来源是 $H^1(X;\C)$ 的 weight~2 部分与
+$\Gsect{\Ooh(2)}^{\sigma}\cong\R^3$；换算公式即 Sabbah--Mochizuki 转移公式
+[t=00:41:00 板书, 00:47:24, 00:48:47]。
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{$\lambda$-连接与 Hodge 模空间：三个模空间如何拼成一条线}
+本节要回答的问题：为什么说 Higgs 丛模空间与 de Rham 模空间是「同一个形变的两个纤维」。
+
+$X$ 为光滑射影簇（本讲后半限定为曲线），$r\ge1$。 motivic 非 Abel $H^1$ 的三个面：
+$\Mb$（$\pi_1(X)\to\GL(r,\C)$ 表示，S 等价）、$\MdR$（秩 $r$ 向量丛带积分连接）、
+$\Mh=M_{\mathrm{Dol}}$（半稳定 Higgs 丛，$c_1=c_2=0$ 于有理上同调）。
+把 Leibniz 法则里的 $1$ 换成参数 $\lambda$：
+\[
+\nabla(ae)=a\nabla(e)+\lambda\,\mathrm{d}(a)\,e,
+\qquad (\lambda,E,\nabla)\in\MHod\to\Aone,
+\]
+$\lambda=0$ 得 Higgs 丛，$\lambda\neq0$ 得 $\lambda^{-1}\nabla$ 为连接，故
+$\MHod$ 只有两种同构型纤维；讲者强调命名理由：
+\slq{00:22:07}{I'm calling this M Hodge because it is really sort of the non-abelian Hodge filtration.}
+历史链条（00:06--00:09 口述，与讲义 §1 一致）：Narasimhan--Seshadri（$X$ 曲线、
+Higgs 场为零即酉表示）→ Donaldson--Uhlenbeck--Yau（高维）→ Hitchin 引入 Higgs 丛与
+Hitchin 方程 → Hitchin/Donaldson/Corlette/Simpson 得
+$\Mb^{\mathrm{top}}\cong\Mh^{\mathrm{top}}$（非 Abel Hodge／Kobayashi--Hitchin 对应）；
+解析版 $\Mb^{\mathrm{an}}\cong\MdR^{\mathrm{an}}$ 是 Riemann--Hilbert；
+Hitchin 再在光滑点给出超 Kähler 结构，Deligne 认出 $\MHod$ 是其 twistor 空间的一张坐标卡。
+
+\begin{center}\small
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw[->] (-2.2,0) -- (2.2,0) node[right] {$\lambda$};
+\fill (-1.5,0) circle (1.6pt) node[below=1pt] {$0$};
+\fill (1.2,0) circle (1.6pt) node[below=1pt] {$1$};
+\draw[dashed] (-1.5,0.15) -- (-1.5,1.05) node[above,align=center] {$\Mh$\\ {\scriptsize Higgs 丛}};
+\draw[dashed] (1.2,0.15) -- (1.2,1.05) node[above,align=center] {$\MdR$\\ {\scriptsize 积分连接}};
+\node[below=9pt] at (0,0) {$\MHod\to\Aone$：$\lambda$-连接模空间（$\Gm$ 上平凡化，纤维皆 $\cong\MdR$）};
+\end{tikzpicture}
+\end{center}
+\noindent\hspace*{\fill}{\footnotesize 图 1（自绘，参照 00:23:25 板书下半）}
+
+这一节留下的东西：$\MHod$ 是「非 Abel 的 Hodge 滤过」这一句的几何化——后面所有
+twistor 构造都从这条 $\Aone$ 线出发。
+\zm{图 1 的 $\Gm$-平凡化即论证线 1 与 4 之间的桥：$\MHod^{\an}\times_{\Aone}\Gm\cong\MdR^{\an}\times\Gm$（00:22:40），它使「沿 $\Gm$ 黏合两张卡」成为可能。}
+
+\subsection{四元数与复结构之球：twistor 空间的最小模型}
+本节要回答的问题：一个四元向量空间如何等价于「$\PP^1$ 上的丛 + 对合」。
+
+板书（00:13:20，逐式核对讲义 §2.1）：
+\[
+S^2=\{(x,y,z):x^2+y^2+z^2=1\},\qquad
+\kappa=xI+yJ+zK,\quad \kappa^2=-1,
+\]
+每个 $\kappa\in S^2$ 给出 $V$ 的复结构 $V_\kappa$；$V\times S^2$ 的整体复结构由
+「纤维复结构 + 水平截面 $\{v\}\times S^2$ 全纯」共同决定，得向量丛
+$\Tw(V)\to\PP^1$（$S^2\cong\PP^1$，$\kappa=I\leftrightarrow0$，$J\leftrightarrow1$）。
+$S^2$ 上的对径映射即 $\sigma:\lambda\mapsto-\lambda^{-1}$——反线性、\emph{无不动点}。
+关键计数（00:13:48--00:15:14 口述，板书 00:16:47）：$\Gsect{\mathcal{V}}\cong\C^{2d}$
+型，$\mathcal{V}\cong\Ooh(1)^{\oplus2d}$；$\sigma$-不变截面在任一点取值即决定整条截面
+（对径点取值由 $\sigma$ 反定），故
+\[
+V_{\mathsf{R}}=\Gsect{\Tw(V)}^{\sigma}\;\xrightarrow{\;\sim\;}\;V_\kappa
+\quad\forall\,\kappa\in|\PP^1|,
+\]
+「we get a whole $S^2$ of complex structures」（板书原话），且这族同构反过来
+\emph{还原出四元作用}——这就是讲义 Prop 2.1 的内容：四元向量空间
+$\Longleftrightarrow$ 带 $\sigma$-相容对合的斜率~1 半稳定丛。
+
+\begin{center}\small
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw (0,0) circle (1.15);
+\fill (0:1.15) circle (1.5pt) node[right=1pt] {$J\leftrightarrow 1$};
+\fill (180:1.15) circle (1.5pt) node[left=1pt] {$I\leftrightarrow 0$};
+\fill (90:1.15) circle (1.5pt) node[above] {$K$};
+\draw[->,dashed] (90:1.15) .. controls (0.4,0.1) .. (-90:1.15)
+  node[midway,font=\scriptsize,xshift=-6pt] {$\sigma$ 对径};
+\fill (-90:1.15) circle (1.5pt);
+\coordinate (east) at (0:1.15);
+\node[right=42pt of east,align=left,font=\scriptsize]
+  {$\kappa=xI+yJ+zK,\ \kappa^2=-1$\\ $\Tw(V)=V\times S^2\to\PP^1$\\
+   $\mathcal{V}\cong\Ooh(1)^{\oplus2d}$，$\Gsect{\mathcal{V}}^{\sigma}\cong V_\kappa$};
+\end{tikzpicture}
+\end{center}
+\noindent\hspace*{\fill}{\footnotesize 图 2（自绘，参照 00:13:20 与 00:16:47 板书）}
+
+这一节留下的东西：「无不动点的反线性对合」是整套论证的杠杆——它把「一点取值」
+变成「整体截面」，从而把四元几何翻译成 $\PP^1$ 上的全纯代数。
+
+\subsection{Deligne 黏合：twistor 空间作为两张坐标卡的拼合}
+本节要回答的问题：模空间版的 twistor 空间长什么样、难点在哪。
+
+$X$ 曲线，$\Mb^s$ 稳定（不可约）locus 光滑，Hitchin 由 $\Mh\cong\Mb$ 的两个复结构
+得四元结构，再用全纯辛形式做超 Kähler。板书（00:23:25，逐式核对）：
+\[
+\Tw(\Mb^{s})\;=\;\MHod(X)\;\amalg\;\MHod(\bar X),\qquad
+\text{glued over }\;\MHod^{\an}\times_{\Aone}\Gm\;\cong\;\Mb^{\an}\times\Gm .
+\]
+讲者点明「the tricky thing」：第二张卡用的是\emph{共轭曲线} $\bar X$ 的 Hodge 模空间；
+两卡不能靠复共轭直接等同，靠的是 $X$ 与 $\bar X$ 底层拓扑空间相同（逐点共轭，非全纯），
+经 Riemann--Hilbert 只在\emph{解析}范畴内黏合，且 $\Gm$ 部分做 $\lambda\mapsto\lambda^{-1}$：
+\slq{00:28:15}{we want to make a chart: one of the charts is the neighborhood of the origin, the other chart is the neighborhood of infinity.}
+黏合后两张卡的 $\lambda$ 函数拼成整体映射 $\MDH\to\PP^1$，$\PP^1$ 即 twistor 线。
+命名（00:28:42）：$\MDH$ 为 Deligne--Hitchin 模空间；光滑点定理
+$\MDH\cong\Tw(M)$（讲义 Thm 2.2）。
+
+\begin{center}\small
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw[->] (-3.1,0) -- (3.1,0) node[right] {$\PP^1$（twistor 线）};
+\fill (-1.5,0) circle (1.5pt) node[below] {$0$};
+\fill (1.5,0) circle (1.5pt) node[below] {$\infty$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (-3.0,0.25) -- (0.0,0.25)
+  node[midway,above=7pt,font=\scriptsize] {$\MHod(X)$（0 附近卡）};
+\draw[decorate,decoration={brace,amplitude=5pt}] (0.0,0.25) -- (3.0,0.25)
+  node[midway,above=7pt,font=\scriptsize] {$\MHod(\bar X)$（$\infty$ 附近卡）};
+\node[below=16pt,align=center,font=\scriptsize] at (0,0)
+  {重叠区 $\Gm$：$\MHod^{\an}(X)\times_{\Aone}\Gm\cong\Mb^{\an}\times\Gm\cong\MHod^{\an}(\bar X)\times_{\Aone}\Gm$；\\
+   黏合覆盖 $\lambda\mapsto\lambda^{-1}$；同构只有复解析意义（Riemann--Hilbert）};
+\end{tikzpicture}
+\end{center}
+\noindent\hspace*{\fill}{\footnotesize 图 3（自绘，参照 00:25:22--00:26:00 板书示意图与讲义 §2.3）}
+
+这一节留下的东西：$\MDH\to\PP^1$ 是「解析空间」而非代数簇——这点在问答一被追问
+（00:58:22），讲者明确回答黏合不是代数操作。
+
+\subsection{两步定理、轶事与奇点：Verbitsky 的提醒}
+本节要回答的问题：为什么「调和丛」是这套几何的正确对象，以及奇点处坏在哪。
+
+定理内容拆两步（00:30:48--00:31:59）：（一）Hitchin 方程的解（调和丛）给出 $\MDH$
+的 preferred section 及乘积结构；（二）该截面处拉回法丛有 twistor 性质
+$\Ooh(1)^{\oplus d}$（weight 1）。对合 $\sigma$ 由 $X\leftrightarrow\bar X$ 的复共轭实现。
+轶事（00:29:31）：
+\slq{00:29:31}{Deligne wrote this to me in a letter, and then I sort of worked out \dots\ one of the parts of that letter was an idea for what to do at a singular point.}
+但 Mischa Verbitsky 近文指出奇点处「想当然」的说法未必成立（00:30:00）。讲者解释病根
+（00:32:53--00:33:43）：模空间取的是\emph{万有范畴商}，取商前是二次锥一类空间，
+商的 Zariski 切空间由次数不可控的单项式生成，沿 preferred section 的法丛失去
+$\oplus\Ooh(1)$ 形状——呈现的是\emph{更高权重}的 twistor 性质。
+出路是带标架（framed）版本：此时出现权重 $0/1/2$ 的分层——$0$ 来自标架改变、
+$1$ 来自超 Kähler 叶、$2$ 来自抛物权重的形变（讲义 Thm 2.3 的混合 twistor 结构
+$0\subset W^0\subset W^1\subset W^2=V$，分层 $\gr^k$ 为斜率 $k$ 半稳定）。
+\zm{这一段是全讲「诚实度」最高的部分：定理只在光滑点与带 genericity 假设时成立，
+讲者自己把反例文献（Verbitsky）与未解之处（奇点定义）都点名了。}
+
+\subsection{拟射影情形：抛物权重是 twistor 截面空间的实参数}
+本节要回答的问题：非紧时对应关系里「多出来的实参数」是什么、从哪来。
+
+设 $X=\bar X\setminus\{t_1,\dots,t_k\}$ 拟射影曲线。NAH 对应换成
+\textbf{tame 抛物对数 Higgs 丛} $(E_{\bullet},\Phi)$：$E_{\bullet}=\{E^{a_1\dots a_k}\}$
+为实数指标滤过丛，讲者的直观定义（00:37:36，板书）——$E^{a_1\dots a_k}$ 是增长率
+\[
+|s(z)|\;\lesssim\;|z-t_k|^{-a_k-\epsilon}
+\]
+意义下全纯截面的层；$\Phi$ 对数（跨除子各延伸相同）。对面是\textbf{滤波局部系统}：
+局部系统 $L$ 加上每个 $t_i$ 附近的 $\R$-指标滤过（单值不变）。板书（00:41:00）：
+\[
+\bigl(\text{par.\ wt},\ \text{eigenvals}\ \Res\varphi\bigr)
+\;\longleftrightarrow\;
+\bigl(\text{filtration level},\ \text{eigenvals monodromy}\bigr),
+\qquad \R^3\ \text{here at } t_i .
+\]
+对应\emph{不分别保持}抛物权重与留数特征值，而是把两者混合；每个 puncture 处
+数据合起来是 $\R^3$ 中的点。为什么这是预期现象（00:42:01--00:43:07）：
+$H^1(X;\C)$ 的混合 Hodge 结构带 weight 1 与 weight 2，weight 2 部分来自 puncture、
+维数 $k-1$（留数和为零）——所以 twistor 侧本就该有 weight 2 的自由度。
+几何来源（00:47:24--00:48:12，板书 00:49:20）：
+\[
+\Gsect{\Ooh(2)}\cong\C^3,\qquad
+\Gsect{\Ooh(2)}^{\sigma}\cong\R^3,
+\]
+$\R^3$ 的「2+1」分解正是（复特征值 + 实抛物权重）。换算公式即
+Sabbah--Mochizuki 转移公式（00:48:47）：给定 $(\alpha_i,a_i)$，在 $\lambda=0$
+（Higgs 侧）与各 $\lambda$ 处给出各自的权重/特征值组合。黑板收束（00:51:00）：
+调和丛 $(E,\partial,\bar\partial,\varphi,\bar\varphi)$ 给出
+\[
+\nabla_{\lambda}=\lambda\partial+\bar\partial+\varphi+\lambda\bar\varphi,
+\qquad \text{全纯结构 } \bar\partial+\lambda\bar\varphi,
+\]
+$\lambda=0$ 得 Higgs 丛、$\lambda=1$ 得连接——每个 $\lambda$ 一个纤维，即 preferred
+section；拟射影情形再取 Yang--Mills 度量算全纯截面增长率，抛物权重与留数自然长出
+（00:52:51--00:53:35）。与紧情形的本质差别（00:53:37--00:54:37）：
+\slq{00:54:07}{we no longer have this property that the value of a preferred section at one point determines the section \dots\ we need an additional real parameter.}
+
+\begin{center}\small
+\begin{tikzpicture}[baseline=(current bounding box.center),node distance=6mm]
+\node (w2) [draw,rounded corners,align=center,inner sep=3pt,font=\scriptsize] {weight 2：抛物权重（$\R^3$ 的实轴方向）};
+\node (w1) [draw,rounded corners,align=center,inner sep=3pt,font=\scriptsize,below=3mm of w2] {weight 1：超 Kähler 叶（$\oplus\Ooh(1)$ 法丛）};
+\node (w0) [draw,rounded corners,align=center,inner sep=3pt,font=\scriptsize,below=3mm of w1] {weight 0：标架改变};
+\node (fil) [right=15mm of w1,align=left,font=\scriptsize]
+  {$0\subset W^0\subset W^1\subset W^2=V$\\ $\gr^k$ 斜率 $k$ 半稳定\\（framed 版，讲义 Thm 2.3）};
+\draw[->] (w2.east) -- (fil.160);
+\draw[->] (w1.east) -- (fil.west);
+\draw[->] (w0.east) -- (fil.200);
+\end{tikzpicture}
+\end{center}
+\noindent\hspace*{\fill}{\footnotesize 图 4（自绘，参照 00:34:27 口述与讲义 §2.5）}
+
+这一节留下的东西：抛物权重不再是模空间构造的外加公设，而是 twistor 截面空间的
+内禀自由度——这是本讲标题里「twistor families」的真正落点。
+
+\subsection{问答：算术性、Fargues--Fontaine 与 uniformization}
+本节要回答的问题：这套解析构造能否被算术化、能否搬到特征 $p$。
+
+\begin{itemize}
+\item \textbf{Q1（00:58:22）} $X$ 定义在 $\bar{\Q}$ 上时 $\MDH$ 有自然 $\bar\Q$-模型吗？
+A：Riemann--Hilbert 是解析的，黏合非代数；两张 $\MHod$ 卡是代数簇（可定义在
+$\bar\Q$），但 $\MDH$ 目前只有解析结构。
+\item \textbf{Q2（01:00:00）} 特征 $p$ 类比中 twistor $\PP^1$ 是否对应
+Fargues--Fontaine 曲线（Peter Scholze 报告称 twistor 空间即无穷位处的 FF 曲线一类）？
+A：「I don't see a way.」[t=01:00:50]
+\item \textbf{Q3（01:00:55）} 直接在除子上选抛物结构不就定义了模空间吗？
+A：那是\emph{预先固定权重}；本理论要权重作为 $\sigma$-不变截面的实参数自己涌现，
+固定权重才能定稳定条件——「it's much finer」[t=01:04:54]。
+\item \textbf{Q4（01:05:22）} Greb--Kebekus--Peternell--Taji 一系 uniformization
+工作（要求奇集余维 $\ge2$）能否做到余维 1（除子型奇集）？A：是好主意，
+不确定他们是否已做；其系列首篇的余维条件正暗示这一目标。
+\end{itemize}
+\zm{Q4 人名 ASR 作 "Grab, Quebecus, Peternel, Taji"，按已知文献系列校订为
+Greb--Kebekus--Peternell--Taji（其 semi-stable sheaves / orbifold uniformization 系列
+确有「奇集余维 $\ge2$」假设），置信度中等，引用前回原文。}
+
+\section{讲者留下的问题}
+\begin{enumerate}[label=\arabic*.)]
+\item 奇点处 $\MDH$ 的定义：不用抛物权重就没有稳定条件，模空间太大；
+「in general we don't really know how to define this $M_{\mathrm{DH}}$」[t=00:56:04]。
+\item 混合 twistor 结构定理（讲义 Thm 2.3/2.4）目前带 restrictive genericity 假设，
+「It will be good to remove these hypotheses」（讲义 §2.5 原话，口头 00:55:28 呼应）。
+\item 特征 $p$/Fargues--Fontaine 类比：讲者明确表示看不到路 [t=01:00:50]。
+\item $\MDH$ 的 $\bar\Q$-结构是否存在（问答一，未解决）。
+\end{enumerate}
+
+\section{术语与记号表}
+完整 40 条见 \texttt{source/terms.tsv}（库内已有 15 条，新登记 25 条）。核心摘录：
+
+\begin{center}\small
+\begin{tabular}{@{}llp{7.6cm}@{}}
+\toprule
+记号 & 词条 & 含义（本讲用法）\\
+\midrule
+$\MHod\to\Aone$ & Hodge 模空间 & $(\lambda,E,\nabla)$，$\lambda$-连接；$\lambda=0$ Higgs、$\lambda\neq0$ 连接\\
+$\MDH$ & Deligne--Hitchin 模空间 & $\MHod(X)\amalg_{\Gm}\MHod(\bar X)$，$\lambda\mapsto\lambda^{-1}$ 黏合\\
+$\Tw(M)$ & 扭量空间 & 超 Kähler/四元流形的 $\PP^1$-族\\
+$\sigma$ & 对径对合 & $\lambda\mapsto-\lambda^{-1}$，反线性、无不动点\\
+preferred & 首选截面 & 常数截面 $\{m\}\times\PP^1$；调和丛给出\\
+$E_\bullet$ & 抛物丛 & 实数指标滤过丛；增长率观点 $|z-t_k|^{-a_k-\epsilon}$\\
+$\R^3$ & —— & 每 puncture 处（权重 1 + 特征值 2）实参数空间\\
+$\Gsect{\Ooh(2)}^{\sigma}$ & —— & $\cong\R^3$：weight 2 的几何来源\\
+$\nabla_\lambda$ & —— & $\lambda\partial+\bar\partial+\varphi+\lambda\bar\varphi$（00:51:00 黑板）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+31 条章节级时间轴见 \texttt{source/timeline.jsonl}（首尾相接覆盖 00:00:00--01:07:11，
+每条带 t0/t1、中文小标题、要点与综述/SY 映射）。骨架：
+00:00 丘成桐开场；00:02:19 设定与三个模空间；00:09:04 转入 twistor 主题；
+00:10:00--00:11:10 白板笔故障；00:11:14 复结构之球；00:13:50 Prop 2.1；
+00:16:00 四元流形；00:18:46 模空间版与 Deligne 黏合；00:20:36 $\MHod$ 定义；
+00:24:55 共轭曲线难点；00:28:31 命名 $\MDH$；00:29:31 Deligne 来信与 Verbitsky 提醒；
+00:33:55 framed 与权重 0/1/2；00:35:20 拟射影情形；00:39:00 滤波局部系统与 $\R^3$；
+00:41:42 混合 Hodge 解释；00:47:24 $\Gsect{\Ooh(2)}^{\sigma}\cong\R^3$；
+00:48:47 Sabbah--Mochizuki；00:50:25 切黑板 $\nabla_\lambda$；00:52:51 YM 度量算法；
+00:54:47 现状与遗留；00:57:30 丘成桐致谢；00:58:03--01:06:42 问答四则；
+01:06:53 收尾（周四第二讲）。
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{取流}：PACM 页内直链 \texttt{curl -C -}（1{,}902.7 MB，
+\texttt{Content-Length} 核对一致）；本机无 yt-dlp，直链支持断点续传故未装。
+\item \textbf{转写}：faster-whisper large-v3（float16/CUDA，RTX 3060），
+1800 s 分块 + 断点续跑，449 段/6{,}608 词，墙钟约 3 分钟。
+转写只落 \texttt{\_local/}，不发布（PACM 口径）。
+\item \textbf{换板定位}：5 s 步长帧差（裁屏幕区 16,224,1760,1396），211 个变化点；
+长稳定段（dur$\ge$100 s）用作章节边界。
+\item \textbf{双锚点}：官方讲义 PDF（YMSC 站同系列 15 页）与板书逐式比对；
+抽核 7 处（00:13:20 / 00:16:47 / 00:23:25 / 00:41:00 / 00:49:20 / 00:51:00 /
+00:55:00），全部与讲义 §1--§2.5、§3 公式一致。
+\item \textbf{可能错在哪}：（一）ASR 专名（已校订：Chern、Fargues--Fontaine、Scholze、
+Verbitsky、Sabbah--Mochizuki、Karlhede--Lindström--Roček、Wilfried Schmid；
+Q4 人名置信度中等）；（二）黑板 $\nabla_\lambda$ 的 $\partial/\bar\partial$ 摆法与讲义
+§3 的共轭约定互为镜像，本导读按板书原样记录并注明；（三）00:02:50 「chaotic case」
+疑为「$p$-adic case」，未能坐实，存疑照录；（四）口述与讲义的定理编号不完全对应
+（讲者不看讲义自由书写），时间轴以口述为准。
+\item \textbf{如何自行复核}：按 \texttt{tools/README.md} 重跑取流/抽帧/转写；
+板书帧存 \texttt{\_local/frames/}，对照官方讲义 PDF 即可逐式验证。
+\end{itemize}
+
+\end{document}
