@@ -1,0 +1,539 @@
+% ch04.tex — 第4章 SU(2)规范理论
+% 原文 §4 SU(2) Gauge Theories, pp.36-59 (PDF pages 37-61)
+% 说明：原文脚注按原样译为 \footnote；译者注用 \tnote{}。
+
+% ===== 本章箭图绘制的 TikZ 辅助 =====
+\usetikzlibrary{arrows.meta}
+\tikzset{
+  qn/.style={circle,fill=black,inner sep=1.8pt},
+  darr/.style={double,double distance=1pt,-{Implies[length=4pt,width=6pt]}}
+}
+% 两节点、一条双箭头的水平箭图：#1 x 坐标, #2 名字, #3 左标签, #4 右标签, #5 方向 r(→)/l(←)
+\newcommand{\qtwo}[5]{%
+  \node[qn] (l#2) at (#1,0) {}; \node[qn] (r#2) at ({#1+2.4},0) {};
+  \if#5r \draw[darr] (l#2) -- (r#2); \else \draw[darr] (r#2) -- (l#2); \fi
+  \node[below=3pt] at (l#2) {$#3$}; \node[below=3pt] at (r#2) {$#4$};}
+% 三角箭图：#1 名字, #2 x 坐标, #3 顶标签, #4 左下标签, #5 右下标签,
+% #6 左下—顶边 (u: 左下→顶, d: 顶→左下, U/D 同义但为双箭头),
+% #7 底边 (r: 左→右, l: 右→左, R/L 双箭头), #8 顶—右下边 (d: 顶→右下, u: 右下→顶, D/U 双箭头)
+\newcommand{\qtri}[8]{%
+  \node[qn] (t#1) at ({#2+1.4},1.5) {}; \node[qn] (l#1) at (#2,0) {}; \node[qn] (r#1) at ({#2+2.8},0) {};
+  \if#6u \draw[->] (l#1)--(t#1); \else\if#6d \draw[->] (t#1)--(l#1); \else\if#6U \draw[darr] (l#1)--(t#1); \else \draw[darr] (t#1)--(l#1); \fi\fi\fi
+  \if#7r \draw[->] (l#1)--(r#1); \else\if#7l \draw[->] (r#1)--(l#1); \else\if#7R \draw[darr] (l#1)--(r#1); \else \draw[darr] (r#1)--(l#1); \fi\fi\fi
+  \if#8d \draw[->] (t#1)--(r#1); \else\if#8u \draw[->] (r#1)--(t#1); \else\if#8D \draw[darr] (t#1)--(r#1); \else \draw[darr] (r#1)--(t#1); \fi\fi\fi
+  \node[above=3pt] at (t#1) {$#3$}; \node[below=3pt] at (l#1) {$#4$}; \node[below=3pt] at (r#1) {$#5$};}
+% 菱形（四节点）箭图：#1 名字, #2 x 坐标, #3 顶, #4 左, #5 右, #6 底, #7 o(上下→左右)/i(左右→上下)
+\newcommand{\qdia}[7]{%
+  \node[qn] (t#1) at ({#2+1.6},1.5) {}; \node[qn] (b#1) at ({#2+1.6},-1.5) {};
+  \node[qn] (l#1) at (#2,0) {}; \node[qn] (r#1) at ({#2+3.2},0) {};
+  \if#7o \draw[->] (t#1)--(l#1); \draw[->] (t#1)--(r#1); \draw[->] (b#1)--(l#1); \draw[->] (b#1)--(r#1);
+  \else \draw[->] (l#1)--(t#1); \draw[->] (r#1)--(t#1); \draw[->] (l#1)--(b#1); \draw[->] (r#1)--(b#1); \fi
+  \node[above=3pt] at (t#1) {$#3$}; \node[below=3pt] at (b#1) {$#6$};
+  \node[left=3pt] at (l#1) {$#4$}; \node[right=3pt] at (r#1) {$#5$};}
+
+\section{$\SU(2)$ 规范理论}\label{sec:4}
+
+我们从 $\SU(2)$ 规范理论开始对例子的研究。这是一个自然的起点，因为其中若干理论的 BPS 谱已经从不同的观点被算出~[9,62--64]。我们将用变异法直接了当地重现这些结果。这些例子既是对我们框架的非平凡检验，也是变异法威力的一次演示。
+
+\subsection{纯 $\SU(2)$}\label{sec:4.1}
+
+纯 $\SU(2)$ 规范理论的箭图已经在多篇文献中给出~[11,13,18,28,29]。这里我们满足于像第~2.1 节那样，根据已知的 $\SU(2)$ 谱把它固定下来，然后检验变异法确实给出正确的谱。
+
+我们所研究的箭图由下式给出：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtwo{0}{a}{\gamma_1=(0,1)}{\gamma_2=(2,-1)}{r}
+  \end{tikzpicture}
+  \eqorig{4.1}
+\end{equation}
+强耦合 腔 由 $\argfunc Z(\gamma_2) > \argfunc Z(\gamma_1)$ 给出。当我们旋转 $H$ 时，得到如下变异序列：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtwo{0}{i}{\gamma_1}{\gamma_2}{r}      \node at (1.2,-1.15) {(i)};
+    \qtwo{4.2}{ii}{\gamma_1}{-\gamma_2}{l}  \node at (5.4,-1.15) {(ii)};
+    \qtwo{8.4}{iii}{-\gamma_1}{-\gamma_2}{r} \node at (9.6,-1.15) {(iii)};
+  \end{tikzpicture}
+  \eqorig{4.2}
+\end{equation}
+我们看到最后得到的是反粒子箭图，并且此 腔 中仅有的态是 $\gamma_1$ 和 $\gamma_2$。这与众所周知的结果一致：强耦合处只有单极子和双子是稳定的。
+
+我们可以继续在弱耦合处做同样的分析，那里 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_2)$：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtwo{0}{i}{\gamma_1}{\gamma_2}{r}       \node at (1.2,-1.15) {(i)};
+    \qtwo{4.2}{ii}{-\gamma_1}{2\gamma_1+\gamma_2}{l} \node at (5.4,-1.15) {(ii)};
+    \qtwo{8.4}{iii}{3\gamma_1+2\gamma_2}{-2\gamma_1-\gamma_2}{r} \node at (9.6,-1.15) {(iii)};
+    \node at (12.6,0) {$\cdots$};
+    \qtwo{0}{iv}{(k+1)\gamma_1+k\gamma_2}{-k\gamma_1-(k-1)\gamma_2}{r} \node at (1.2,-3.75) {($k+1$)};
+    \node at (3.6,-3.75) {$\cdots$};
+  \end{tikzpicture}
+  \eqorig{4.3}
+\end{equation}
+很清楚，我们处于一个无穷 腔 中。我们将找到的整个序列是显然的：对 $k \geq 0$，我们将得到 $(k+1)\gamma_1 + k\gamma_2$，其荷为 $(2k,1)$。在 $Z$ 平面上，这些态的极限是射线 $\alpha Z(\gamma_1+\gamma_2)$。注意 $\gamma_1+\gamma_2$ 的 $(e,m)$ 荷是 $(2,0)$。我们找到的正是弱耦合谱中与矢量粒子——$W$ 玻色子——相联系的预期积累射线。用旋转半平面的语言说，$W$ 之所以不会成为节点，是因为它是超多重态双子的积累射线。用变异的语言说，“以 $W$ 为节点的箭图”在对偶空间中距离无穷多次变异，从而不会产生矛盾。如上所述，这条积累射线阻碍我们探索中心荷平面其余部分中的态。我们预期在纯 $\SU(2)$ 理论中只能找到一个矢量态，但还没有找到所有的双子。我们预期还有另一组双子 $(2k,-1)$，它们可分解为 $k\gamma_1+(k+1)\gamma_2$，$k \geq 0$。这些态都将位于 $W$ 玻色子 $\gamma_1+\gamma_2$ 的右侧；因此我们需要某种探索 $Z$ 平面该区域的方法。
+
+在本例中，以及在任何只有单条积累射线的情形中，我们都可以容易地绕过这一问题。
+
+为此，我们回顾我们的变异规则来自顺时针旋转半平面，$H \to e^{-i\theta} H$。我们称之为\textbf{左变异}（left-mutation），因为它与从 $H$ 左侧旋转出去的态相联系。当然，应当存在一个类似的变异规则，对应于逆时针旋转半平面，$H \to e^{i\theta} H$，我们称之为\textbf{右变异}（right-mutation）。这两条规则都可以表示为一个线性算子作用在标记箭图节点的荷集合 $\{\gamma_i\}$ 上。若把我们熟悉的、作用在荷上的左变异记为 $M_L$，右变异记为 $M_R$，则显然应当有关系
+\begin{equation}
+  M_L M_R = M_R M_L = \mathrm{Id}_{\{\gamma\}}.
+  \eqorig{4.4}
+\end{equation}
+
+可以验证，满足上述恒等式（对从 $H$ 中旋转出去的 $\gamma_1$ 而言）的变换就是
+\begin{align}
+  \tilde{\gamma}_1 &= -\gamma_1, \eqorig{4.5} \\
+  \tilde{\gamma}_j &= \begin{cases}
+    \gamma_j + (\gamma_1 \circ \gamma_j)\,\gamma_1 & \text{若 } \gamma_1 \circ \gamma_j > 0, \\
+    \gamma_j & \text{若 } \gamma_1 \circ \gamma_j \leq 0.
+  \end{cases}
+  \eqorig{4.6}
+\end{align}
+从图形上看，（在节点 1 处的）左变异非平凡地作用于节点 1 所指向的那些节点，而右变异则非平凡地作用于指向节点 1 的节点。有了这条新规则，我们就可以从箭图出发开始“向右”变异。然后我们将从 $H$ 的右侧开始探索 BPS 态，因为它们正是离开半平面的态。若 $H$ 中只有一条积累射线，左变异与右变异合起来就能让我们探索它的两侧，填满整个 $Z$ 平面，只留下积累点所在的射线除外。
+
+让我们从原始 $\SU(2)$ 箭图出发应用右变异，以求出其余的态。现在我们用 $\otimes$ 标记下一步将被右变异的最右节点。
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtwo{0}{i}{\gamma_1}{\gamma_2}{r}   \node[above=2pt] at (ri) {$\otimes$}; \node at (1.2,-1.15) {(i)};
+    \qtwo{4.2}{ii}{\gamma_1+2\gamma_2}{-\gamma_2}{l} \node[above=2pt] at (lii) {$\otimes$}; \node at (5.4,-1.15) {(ii)};
+    \qtwo{8.4}{iii}{-\gamma_1-2\gamma_2}{2\gamma_1+3\gamma_2}{r} \node[above=2pt] at (riii) {$\otimes$}; \node at (9.6,-1.15) {(iii)};
+    \node at (12.6,0) {$\cdots$};
+    \qtwo{0}{iv}{k\gamma_1+(k+1)\gamma_2}{-(k-1)\gamma_1-k\gamma_2}{l} \node[above=2pt] at (liv) {$\otimes$}; \node at (1.2,-3.75) {($k+1$)};
+    \node at (3.6,-3.75) {$\cdots$};
+  \end{tikzpicture}
+  \eqorig{4.7}
+\end{equation}
+我们生成了态 $k\gamma_1+(k+1)\gamma_2 = (2k,-1)$。于是向右变异得到了我们之前没有看到的、位于矢量粒子另一侧的双子。由于这些态在 $Z$ 平面上趋于同一条射线 $Z(\gamma_1+\gamma_2)$，我们已经理解了除位于这条射线上的态以外所有态的稳定性。为完成分析，原则上应当对沿射线 $\gamma_1+\gamma_2$ 的态做表示论。在参数的一般选取下，这条射线上可能存在的粒子只能是 $n(\gamma_1+\gamma_2)$ 的形式。\footnote{这一论断严重依赖于该理论是完备的这一事实。若各节点的中心荷不能独立变化，因而理论不完备，则在参数空间的所有点上，节点中心荷之间都满足非平凡的关系。例如，可能存在对所有参数选取都成立的关系 $\gamma_k = \gamma_1+\gamma_2$。此时射线 $Z(\gamma_1+\gamma_2)$ 上的一般粒子形如 $n(\gamma_1+\gamma_2)+m\gamma_k$。我们将在第~4.3 节看到这种情况如何出现。}结果表明，确实存在一个矢量态，其荷与预期一致。这看起来有点讨厌，因为我们仍需做一些表示论，但请记住工作量已大大减少：我们只需检验这条射线上的表示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.7]
+    \draw[->] (-1.7,0) -- (1.7,0) node[below] {$\mathrm{Re}$};
+    \draw[->] (0,-0.5) -- (0,1.9) node[left] {$\mathrm{Im}$};
+    \draw[gray] (0,0) -- (150:2.3) node[above left] {$Z_1$};
+    \draw[gray] (0,0) -- (30:2.3) node[above right] {$Z_2$};
+    \draw[green!55!black, very thick, ->] (0,0) -- (90:1.7) node[above] {$Z_1+Z_2$};
+    \foreach \k in {1,...,7} {
+      \fill ({90+60/\k}:{1.1+0.12*\k}) circle (1.1pt);
+      \fill ({90-60/\k}:{1.1+0.12*\k}) circle (1.1pt);
+    }
+  \end{tikzpicture}
+  \caption{纯 $\SU(2)$ 规范理论的 BPS 谱，画在中心荷 $Z$ 平面上。谱包含一个荷为 $Z_1+Z_2$ 的矢量态（画为绿色），它被迫出现在 $Z$ 平面上超多重态的一条积累射线处。在矢量态两侧各有一个无穷的双子序列，其中心荷渐近地趋近于矢量所在的射线。变异法通过向左旋转半平面（给出矢量粒子左侧的粒子）和向右旋转半平面（给出矢量粒子右侧的粒子），能够捕获理论的全部谱。}
+  \label{fig:4.5}
+\end{figure}
+
+总结起来，我们通过对变异法的一次完全平凡的运用求出了 $\SU(2)$ 的强耦合谱。对于弱耦合 腔，我们引入了右变异，以便能够探索 $W$ 玻色子处积累射线两侧的中心荷 $Z$ 平面。正如预期，这里我们找到了 $W$ 玻色子和无穷的双子塔。在图~\ref{fig:4.5} 中，我们把谱画在 $Z$ 平面上，以说明变异法如何能够得到理论的所有态。所得的著名谱总结在下表中：
+\begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    强耦合 & 弱耦合 \\
+    \midrule
+    单极子：$(0,1)$ & 正双子：$(2n,1)$ \\
+    双子：$(2,-1)$ & 负双子：$(2n+2,-1)$ \\
+    & $W$ 玻色子：$(2,0)$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+\tnote{原文表中 $W$ 玻色子一栏写作 $(2,0,0)$，多出的一个 $0$ 显系笔误，此处已改为 $(2,0)$。}
+
+\subsection{加入物质}\label{sec:4.2}
+
+$\SU(2)$ $N_f=1$ 的箭图已在~[18] 中用一般性论证导出。这里我们只是回顾其推理。我们预期箭图有 $2r+f=3$ 个节点。首先注意到我们可以把夸克的质量调到无穷大。此时有质量的夸克场应当从理论中退耦，留下纯 $\SU(2)$ 的 BPS 态。这提示箭图应当由纯 $\SU(2)$ 箭图（带有通常的单极子和双子荷）加上一个附加节点构成。在退耦极限中，应当存在 $(e,m)$ 荷为 $(\pm 1,0)$ 的附加态；第三个节点应当对应这两个荷之一。然而，我们需要为第三个节点作出正确选择，使得这两个新态都能由节点的正线性组合生成。若取 $(1,0)$，则箭图的所有节点都带正电荷，态 $(-1,0)$ 无法生成；正确的选择因而是 $(-1,0)$，它可以与 $\SU(2)$ 子箭图的 $W$ 玻色子 $(2,0)$ 组合成 $(1,0)$。计算电磁内积，我们得到如下箭图：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtri{T}{0}{\gamma_3=(-1,0)}{\gamma_1=(0,1)}{\gamma_2=(2,-1)}{u}{R}{d}
+  \end{tikzpicture}
+  \eqorig{4.8}
+\end{equation}
+我们可以重复这一论证，加入任意多个附加味；结果是产生 $N_f$ 个 $\gamma_3$ 节点的拷贝，它们带有不同的味荷。
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \node[qn] (g1) at (0,0) {}; \node[qn] (g2) at (6,0) {};
+    \draw[darr] (g1) -- (g2);
+    \node[below=3pt] at (g1) {$\gamma_1$}; \node[below=3pt] at (g2) {$\gamma_2$};
+    \foreach \x/\n in {1.3/3, 2.5/4, 4.7/N_f} {
+      \node[qn] (f\n) at (\x,1.6) {}; \node[above=3pt] at (f\n) {$\gamma_{\n}$};
+      \draw[->] (g2) -- (f\n); \draw[->] (f\n) -- (g1);}
+    \node at (3.6,1.6) {$\cdots$};
+  \end{tikzpicture}
+  \eqorig{4.9}
+\end{equation}
+或者，我们也可以加入在规范群的其他表示下带电的超多重态物质。若用 $\SU(2)$ 的 $j$ 表示代替 $\SU(2)$ 的基本表示 $\mathbf{2}$，我们发现 $\gamma_3$ 的荷为 $(-j,0)$。推广上面的分析，我们得出结论：若该理论的箭图描述存在，则它由一个类似的箭图给出，其中有 $j$ 条箭头 $\gamma_3 \to \gamma_1$、$\gamma_2 \to \gamma_3$：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtri{T}{0}{\gamma_3=(-j,0)}{\gamma_1=(0,1)}{\gamma_2=(2,-1)}{U}{R}{D}
+    \node at (0.55,0.75) {$j$}; \node at (2.25,0.75) {$j$};
+  \end{tikzpicture}
+  \eqorig{4.10}
+\end{equation}
+当然，这个箭图能够通过加上 $W$ 玻色子提升电荷来生成完整的 $j$ 表示。然而，对 $j \neq 1$，箭图有可能生成规范群的一些附加表示。事实上，这样的箭图对应于带有规范群的完整表示 $\mathbf{2}^{\otimes j}$ 的 $\SU(2)$ 理论。我们将在第~4.8 节看到这一点的一个具体出现：对 $j=2$，上面的箭图 (4.10) 产生物质表示 $\mathbf{3} \oplus \mathbf{1}$。
+\tnote{原文此处写的是“对 $j\neq 2$”，但根据上下文（$j=1$ 对应基本表示 $\mathbf 2$，$j=2$ 对应 $\mathbf 3\oplus\mathbf 1$），应为“对 $j\neq 1$”；此处按上下文译出。}
+
+\subsection{无质量 $N_f=1$}\label{sec:4.3}
+
+回顾一下，变异类中的单个箭图一般并不覆盖整个模空间。若我们从一个有效的箭图描述出发并在模空间中移动，可能在某一点上中心荷 $Z(\gamma_i)$ 不再位于一个共同的半平面内。我们是在夸克质量无穷大的退耦极限中导出带物质的 $\SU(2)$ 箭图的，所以没有理由期望它覆盖夸克裸质量置零的 腔。实际上，容易看出对 (4.8) 中给出的荷，无质量 腔 应当满足 $Z(\gamma_1+\gamma_2-2\gamma_3)=0$。\tnote{原文此处引用的是 (4.3)，显系 (4.8) 之误。}于是 $Z(\gamma_3) = -\tfrac12\left(Z(\gamma_1)+Z(\gamma_2)\right)$。这三个中心荷无论如何不可能位于同一个半平面内。
+
+通过恰当地应用变异，这一情形很容易补救。设想从参数空间中上述箭图有效的一点出发。然后我们考虑调节参数，直到到达所要的点。在此过程中，我们应当跟踪任何离开半平面的态，并进行相应的变异。这听起来似乎需要模空间几何的详细知识，但事实证明这完全没有必要。没有必要把我们的路径限制在物理参数空间内；相反，我们可以在理论的完整中心荷空间中自由移动。换言之，在调节参数时，我们可以自由地假装理论是完备的。\footnote{这个理论实际上是完备的；不过，在任何其他非完备的例子中，同样的方法也有效。}这极大地简化了程序。现在我们可以从某个参数选取下的有效箭图出发，然后逐一调节中心荷，以产生参数空间中所需终点处的排列。
+
+对于 $N_f=1$ 箭图 (4.8)，让我们在中心荷平面中保持 $\gamma_1,\gamma_2$ 固定，并把 $\gamma_3$ 从它在半平面内的初值出发向右旋转。它将从右侧离开，从而在 $\gamma_3$ 上引发一次右变异。我们应当继续旋转 $\gamma_3$，一直到 $Z(\gamma_3) = -Z(\gamma_1+\gamma_2)$，并跟踪被变异箭图的荷的变异。在本例中，没有额外的变异发生。这给出\footnote{单极子和双子获得了味荷~[2]，我们现在把味荷纳入荷标记。}
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtri{T}{0}{\gamma_3=(1,0,-1)}{\gamma_1=(0,1,1/2)}{\gamma_2=(1,-1,1/2)}{u}{r}{d}
+  \end{tikzpicture}
+  \eqorig{4.11}
+\end{equation}
+$N_f=1$ 的味群是 $\SO(2) \cong \Uone$，所以我们用态的 $\Uone$ 荷 $f$ 标记它们的荷；于是节点对应于上面给出的电磁荷与味荷 $(e,m,f)$。在裸质量为零时，中心荷函数只依赖于态的电荷和磁荷，所以第三个节点受约束满足 $Z(\gamma_3) = Z(\gamma_1)+Z(\gamma_2)$。因此，正如在纯 $\SU(2)$ 理论中一样，只有两个不同的 腔，一个满足 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_2)$，另一个满足 $\argfunc Z(\gamma_2) > \argfunc Z(\gamma_1)$。这将是我们考虑的所有无质量例子的一个共同特征。
+
+让我们先探索 $Z(\gamma_2)$ 超前于 $Z(\gamma_1)$ 的 腔。我们先在 $\gamma_2$ 上变异，之后得到节点 $\gamma_1$、$\gamma_3$ 和 $-\gamma_2$。此时 $\gamma_3$ 成为最左的，所以下一步必须在它上面变异，如此继续。
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtri{i}{0}{\gamma_3}{\gamma_1}{\gamma_2}{u}{r}{d}       \node at (1.4,-1.15) {(i)};
+    \qtri{ii}{4.4}{\gamma_3}{\gamma_1}{-\gamma_2}{u}{l}{u}    \node at (5.8,-1.15) {(ii)};
+    \qtri{iii}{0}{-\gamma_3}{\gamma_1}{-\gamma_2}{d}{l}{d}    \node at (1.4,-4.55) {(iii)};
+    \qtri{iv}{4.4}{-\gamma_3}{-\gamma_1}{-\gamma_2}{u}{r}{d}  \node at (5.8,-4.55) {(iv)};
+  \end{tikzpicture}
+  \eqorig{4.12}
+\end{equation}
+我们看到此 腔 中仅有的态就是原箭图的节点及其反粒子。我们发现了 $N_f=1$ 理论的强耦合 腔，其谱确实与这些超多重态一致。
+
+现在让我们探索另一个 腔。这里取 $Z(\gamma_1)$ 超前于 $Z(\gamma_2)$。我们有如下变异序列：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtri{i}{0}{\gamma_3}{\gamma_1}{\gamma_2}{u}{r}{d}       \node at (1.4,-1.15) {(i)};
+    \qtri{ii}{4.4}{\gamma_1+\gamma_3}{-\gamma_1}{\gamma_1+\gamma_2}{d}{l}{d} \node at (5.8,-1.15) {(ii)};
+    \qtri{iii}{0}{-\gamma_1-\gamma_3}{\gamma_3}{2\gamma_1+\gamma_2+\gamma_3}{u}{l}{u} \node at (1.4,-4.55) {(iii)};
+    \qtri{iv}{4.4}{\gamma_1+\gamma_2}{2\gamma_1+\gamma_2+2\gamma_3}{-2\gamma_1-\gamma_2-\gamma_3}{u}{r}{d} \node at (5.8,-4.55) {(iv)};
+  \end{tikzpicture}
+  \eqorig{4.13}
+\end{equation}
+\tnote{原文 (iv) 中左下节点的标记写作 $\gamma_1+\gamma_2+2\gamma_3$，但按变异规则由 (iii) 算得的正确荷为 $2\gamma_1+\gamma_2+2\gamma_3$（它是下文族 $(n+1)(\gamma_1+\gamma_3)+n\gamma_2$ 中 $n=1$ 的成员），此处已更正。}
+
+很清楚我们处于一个无穷 腔 中。照此继续，我们看到谱包含态
+\begin{equation*}
+  \begin{aligned}
+    (n+1)\gamma_1 + n(\gamma_2+\gamma_3) &= (2n,1,\tfrac12), \\
+    (n+1)(\gamma_1+\gamma_3) + n\gamma_2 &= (2n+1,1,-\tfrac12).
+  \end{aligned}
+\end{equation*}
+如同在纯 $\SU(2)$ 理论的弱耦合 腔 中一样，我们看到了应当包含理论中 $W$ 玻色子的积累射线。这里我们实际得到的超多重态是纯 $\SU(2)$ 情形中的两倍，因为我们既有偶电荷也有奇电荷的态。我们将把奇电荷的态认定为夸克--双子束缚态。
+
+和以前一样，让我们从原箭图出发向右变异，以研究积累射线另一侧的 BPS 态。这生成态
+\begin{equation*}
+  \begin{aligned}
+    n(\gamma_1+\gamma_3) + (n+1)\gamma_2 &= (2n+1,-1,\tfrac12), \\
+    n\gamma_1 + (n+1)(\gamma_2+\gamma_3) &= (2n+2,-1,-\tfrac12).
+  \end{aligned}
+\end{equation*}
+这一态序列同样积累于中心荷平面中的同一条射线；在这两个无穷序列之间，能够出现的中心荷只能与 $Z(\gamma_1+\gamma_2)$ 成比例。我们可能再次预期这些双子趋于中心荷平面中的单个矢量态。我们可以通过实际做这条射线上的表示论来检验这一假设，但让我们转而求助于一些物理推理，看看为什么它确实是错误的。也就是说，我们处于 $N_f=1$ 理论的弱耦合 腔。我们预期该理论确实包含与基本夸克超多重态相对应的 BPS 态，而在裸质量为零时，这个超多重态的中心荷恰好与 $W$ 玻色子处于同一 BPS 相位。这正是我们在上文关于完备理论的脚注（原文脚注 13）中暗示的非一般情形。
+
+实际上，鉴于这种非一般性，这个例子中发生了某种特殊的事情。这些夸克——由 $\gamma_3$ 和 $\gamma_1+\gamma_2$ 给出——是在有限次变异之后作为节点出现的。注意我们从未在这些夸克节点上变异，因为我们变异的节点是最左（或最右）的，而由于处于积累射线上，夸克永远不可能成为最左（或最右）的。相反，它们只是作为理论的某些对偶箭图描述中的其他“内部”节点之一而出现。这并不一定发生，实际上在下面未变形的 $N_f=2,3$ 情形中就不会发生。我们只是运气好。若我们没有以这种方式看到夸克，就不得不手工找到它。无论哪种情形，我们如何能确定没有其他超多重态位于矢量态之上、而又没有在别处作为内部节点出现呢？应当考虑一个 $m\neq 0$ 的稍加变形的 $N_f=1$ 理论，并检验没有附加的超多重态（除了壁交叉公式所预言的以外）。用这种方法可以检验，当 $m\to 0$ 时没有附加的超多重态与矢量态重合。原则上，我们所取的变形是否在物理上实现是无关紧要的——因此，即使在非完备理论中，同样的策略也适用于理解积累射线上的粒子。当然，另外也总是可以直接利用箭图表示论来排除具有该 BPS 相位的其他态。
+
+把所有这些综合起来，我们得到无质量 $N_f=1$ 的如下可能谱：
+\begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    强耦合 & 弱耦合 \\
+    \midrule
+    夸克：$(1,0,-1)$ & 夸克：$(1,0,\pm 1)$ \\
+    单极子：$(0,1,1/2)$ & 正双子：$(2n,1,1/2)$ \\
+    双子：$(1,-1,1/2)$ & 负双子：$(2n+2,-1,-1/2)$ \\
+    & 夸克--双子：$(2n+1,\mp 1,\pm 1/2)$ \\
+    & $W$ 玻色子：$(2,0,0)$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+其中 $n$ 取遍整数 $n \geq 0$。连同它们的反粒子，这一集合与无质量 $\SU(2)$ $N_f=1$ 著名的弱耦合谱一致~[63]。
+
+\subsection{有质量 $N_f=1$}\label{sec:4.4}
+
+对于仅仅一个味，实际求出 $m\neq 0$ 理论的所有可能谱并不太困难。结果表明，上一小节中使用的无圈箭图覆盖了所有 腔。遗憾的是，完整的 腔 谱存在大量的冗余——由于对偶，模空间中有许多不同的区域给出相同的谱。这里所谓的对偶是指：谱只依赖于箭图以及装饰节点的中心荷，而不依赖于实际的荷标记 $(e,m,f)$ 本身。因此，可能存在相距甚远的模空间区域，它们碰巧具有相同的箭图及相应的中心荷，但荷标记不同；这一框架的自洽性要求这样的区域实际上具有在荷的某个适当的 $\mathrm{Sp}(2r,\bZ)$ 重新标记下等价的谱。这里我们只是列出可能的谱，而不选取模空间中的特定点或特定对偶标架；这样做的缺点是我们无法给出态的电荷，因为电荷标记需要选取对偶标架。
+\begin{itemize}
+  \item 极小 腔：3 个节点是仅有的 BPS 态。
+  \item 4 态 腔：3 个节点和 1 个束缚态超多重态。
+  \item 5 态 腔：3 个节点和 2 个束缚态超多重态。
+  \item 弱耦合 腔，用 $k$ 标记。它们由以下成分构成：
+    \begin{itemize}
+      \item 2 个夸克超多重态，
+      \item $W$ 玻色子矢量多重态，
+      \item 无穷的双子超多重态塔，
+      \item $k$ 个附加的夸克--双子束缚态超多重态，$0 \leq k \leq \infty$。
+    \end{itemize}
+\end{itemize}
+这一列表穷尽了这个变异类中的箭图所能支撑的 BPS 谱。这一结果中嵌入着两个无质量 腔，它们分别对应于 3 态极小 腔 和 $k=\infty$ 的弱耦合 腔。从极小无质量谱出发，通过反复应用五边形恒等式和 $\SU(2)$ 壁交叉恒等式来求出所有这些 腔，是一个相对直接的练习。
+
+\subsection{无质量 $N_f=2$}\label{sec:4.5}
+
+无质量 $N_f=2$ 的相关箭图可由第~4.2 节的退耦极限箭图 (4.9) 经过类似的变异得到。这里我们得到
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qdia{D}{0}{\gamma_3=(0,1,\tfrac12,0)}{\gamma_1=(1,-1,0,-\tfrac12)}{\gamma_2=(1,-1,0,\tfrac12)}{\gamma_4=(0,1,-\tfrac12,0)}{o}
+  \end{tikzpicture}
+  \eqorig{4.14}
+\end{equation}
+味群现在是 $\mathrm{Spin}(4) \cong \SU(2)\times\SU(2)$，我们将用 $(e,m,f_1,f_2)$ 标记态，其中 $f_i$ 是在第 $i$ 个 $\SU(2)$ 因子所含 $\Uone$ 下的荷。我们看到，当裸质量为零时，四个节点之间只有两个不同的中心荷取值。这意味着仍然只有两个 腔，由 $Z(\gamma_1)=Z(\gamma_2)$ 与 $Z(\gamma_3)=Z(\gamma_4)$ 的相对顺序给出。
+
+这里有一个 $N_f=1$ 中不曾出现的小小的额外微妙之处。也就是说，严格讲我们无法让单个节点的中心荷独自旋转出半平面。所有变异都将同时在两个节点上发生。另外，如上所述，在这个例子中我们没有那么走运——当我们开始变异时，夸克并不作为任何箭图的内部节点出现。然而，如果我们对理论做质量变形，夸克的中心荷就不再与矢量态重合，我们将看到它们在有限次变异后出现。这告诉我们，当 $m\to 0$ 时有夸克超多重态位于矢量态之上，但没有额外的态。为简单起见，我们将在 $m=0$ 点上做计算并引用这一结果。
+
+对于强耦合，我们首先在节点 1 和 2 上变异，得到
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qdia{i}{0}{\gamma_3}{\gamma_1}{\gamma_2}{\gamma_4}{o}      \node at (1.6,-2.35) {(i)};
+    \qdia{ii}{5}{\gamma_3}{-\gamma_1}{-\gamma_2}{\gamma_4}{i}    \node at (6.6,-2.35) {(ii)};
+    \qdia{iii}{10}{-\gamma_3}{-\gamma_1}{-\gamma_2}{-\gamma_4}{o} \node at (11.6,-2.35) {(iii)};
+  \end{tikzpicture}
+  \eqorig{4.15}
+\end{equation}
+于是我们看到这个 腔 不包含束缚态，仅有的态是节点所贡献的超多重态。我们有一个电磁荷为 $(1,-1)$ 的超多重态，处于 $\SU(2)\times\SU(2)$ 的表示 $(\mathbf{1},\mathbf{2})$ 中，还有一个荷为 $(0,1)$ 的超多重态，处于 $(\mathbf{2},\mathbf{1})$ 中。
+
+另一个 腔 当然更有意思。我们有如下变异序列：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qdia{i}{0}{\gamma_3}{\gamma_1}{\gamma_2}{\gamma_4}{o}      \node at (1.6,-2.35) {(i)};
+    \qdia{ii}{5}{-\gamma_3}{\gamma_1+\gamma_3+\gamma_4}{\gamma_2+\gamma_3+\gamma_4}{-\gamma_4}{i} \node at (6.6,-2.35) {(ii)};
+    \qdia{iii}{0}{\gamma_1+\gamma_2+2\gamma_3+\gamma_4}{-\gamma_1-\gamma_3-\gamma_4}{-\gamma_2-\gamma_3-\gamma_4}{\gamma_1+\gamma_2+\gamma_3+2\gamma_4}{o} \node at (1.6,-5.75) {(iii)};
+  \end{tikzpicture}
+  \eqorig{4.16}
+\end{equation}
+照此继续，我们生成态
+\begin{equation*}
+  \begin{aligned}
+    n(\gamma_1+\gamma_2+\gamma_4) + (n+1)\gamma_3 &= (2n,1,\tfrac12,0), \\
+    (n+1)\gamma_4 + n(\gamma_1+\gamma_2+\gamma_3) &= (2n,1,-\tfrac12,0), \\
+    (n+1)(\gamma_1+\gamma_3+\gamma_4) + n\gamma_2 &= (2n+1,1,0,-\tfrac12), \\
+    (n+1)(\gamma_2+\gamma_3+\gamma_4) + n\gamma_1 &= (2n+1,1,0,\tfrac12).
+  \end{aligned}
+\end{equation*}
+另一方面，向右变异给出态
+\begin{equation*}
+  \begin{aligned}
+    n(\gamma_1+\gamma_3+\gamma_4) + (n+1)\gamma_2 &= (2n+1,-1,0,\tfrac12), \\
+    n(\gamma_2+\gamma_3+\gamma_4) + (n+1)\gamma_1 &= (2n+1,-1,0,-\tfrac12), \\
+    (n+1)(\gamma_1+\gamma_2+\gamma_4) + n\gamma_3 &= (2n+2,-1,-\tfrac12,0), \\
+    n\gamma_4 + (n+1)(\gamma_1+\gamma_2+\gamma_3) &= (2n+2,-1,\tfrac12,0).
+  \end{aligned}
+\end{equation*}
+它们填满了 $(\mathbf{2},\mathbf{1})$ 中的双子 $(2n,\pm 1)$ 以及 $(\mathbf{1},\mathbf{2})$ 中的夸克--双子 $(2n+1,\pm 1)$。
+
+夹在两个无穷序列之间的是矢量玻色子 $\gamma_1+\gamma_2+\gamma_3+\gamma_4 = (2,0,0,0)$，我们把它认定为 $W$。夸克也处于同一 BPS 相位，它们由 $\gamma_2+\gamma_4$、$\gamma_1+\gamma_4$、$\gamma_2+\gamma_3$、$\gamma_1+\gamma_3$ 给出。
+
+两种谱列表如下，其中我们现在把态组装成完整 $\SU(2)\times\SU(2)$ 的表示，荷记为 $(e,m)_{f_1,f_2}$：
+\begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    强耦合 & 弱耦合 \\
+    \midrule
+    单极子：$(0,1)_{2,1}$ & 夸克：$(1,0)_{2,2}$ \\
+    双子：$(1,-1)_{1,2}$ & 正双子：$(2n,1)_{2,1}$ \\
+    & 负双子：$(2n+2,-1)_{2,1}$ \\
+    & 夸克--双子：$(2n+1,\pm 1)_{1,2}$ \\
+    & $W$ 玻色子：$(2,0)_{1,1}$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+这与 $\SU(2)$ $N_f=2$ 理论著名的弱耦合谱一致。
+
+\subsection{无质量 $N_f=3$}\label{sec:4.6}
+
+$N_f=3$ 的箭图在经过到达无质量 腔 的变异后由下式给出：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex,scale=0.9]
+    \node[qn] (c) at (0,0) {}; \node[right=4pt] at (c) {$\gamma_1=(1,-2,0,0,0)$};
+    \node[qn] (t) at (0,1.7) {}; \node[above=3pt] at (t) {$\gamma_5=(0,1,1,0,0)$};
+    \node[qn] (l) at (-1.9,0) {}; \node[left=3pt] at (l) {$\gamma_2=(0,1,-1,1,0)$};
+    \node[qn] (r) at (1.9,0) {}; \node[right=3pt] at (r) {$\gamma_3=(0,1,0,-1,1)$};
+    \node[qn] (b) at (0,-1.7) {}; \node[below=3pt] at (b) {$\gamma_4=(0,1,0,0,-1)$};
+    \draw[->] (t)--(c); \draw[->] (l)--(c); \draw[->] (r)--(c); \draw[->] (b)--(c);
+  \end{tikzpicture}
+  \eqorig{4.17}
+\end{equation}
+味群是 $\SO(6)\cong\SU(4)$，箭图的节点构成一个电磁荷为 $(0,1)$、处于 $\SU(4)$ 的 $\mathbf{4}$ 表示中的单极子，以及一个荷为 $(1,-2)$、处于 $\mathbf{1}$ 表示中的双子。我们把味荷标记为 $(e,m,q_1,q_2,q_3)$，其中 $q_i$ 是在 $\SU(4)$ Cartan 子代数各生成元下的本征值。我们在 $N_f=2$ 情形中经历过的中心荷简并在这里再次出现，存在于 $2\leq i\leq 5$ 的 $\gamma_i$ 之间。谱的一半将来自每 4 个同时进行的变异。
+
+这里同样有两个 腔，一个满足 $\argfunc Z(\gamma_5) > \argfunc Z(\gamma_1)$，另一个满足 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_5)$。第二个 腔 是强耦合，只包含与箭图原有节点相对应的粒子。在另一个 腔 中，变异生成谱
+\begin{equation*}
+  \begin{aligned}
+    \gamma_i + n(\gamma_2+\gamma_3+\gamma_4+\gamma_5) + 2n\gamma_1 &= (2n,1,1,0,0), \\
+    (n+1)(\gamma_2+\gamma_3+\gamma_4+\gamma_5) + (2n+1)\gamma_1 &= (2n+1,2,0,0,0), \\
+    -\gamma_i + (n+1)(\gamma_2+\gamma_3+\gamma_4+\gamma_5) + (2n+1)\gamma_1 &= (2n+1,1,-1,0,0).
+  \end{aligned}
+\end{equation*}
+其中出现 $\gamma_i$ 的态对 $1\leq i\leq 4$ 重复出现。\tnote{对照 (4.17) 的节点标记，此处应为 $2\leq i\leq 5$；原文写 $1\leq i\leq 4$，显系笔误。}于是我们看到有一个磁荷为 2 的双子，它在味 $\SU(4)$ 下是单态；还有处于 $\overline{\mathbf{4}}$ 中的磁荷为 1 的双子，以及处于 $\mathbf{4}$ 中的夸克--双子。
+
+和通常一样，向右变异将填满积累射线另一侧的双子。右变异生成：
+\begin{equation*}
+  \begin{aligned}
+    n(\gamma_2+\gamma_3+\gamma_4+\gamma_5) + (2n+1)\gamma_1 &= (2n+1,-2,0,0,0), \\
+    \gamma_i + n(\gamma_2+\gamma_3+\gamma_4+\gamma_5) + (2n+1)\gamma_1 &= (2n+1,-1,1,0,0), \\
+    -\gamma_i + (n+1)(\gamma_2+\gamma_3+\gamma_4+\gamma_5) + (2n+2)\gamma_1 &= (2n+2,-1,-1,0,0).
+  \end{aligned}
+\end{equation*}
+矢量 $W$ 玻色子处于一条积累射线上，关于生成夸克的微妙之处与 $N_f=2$ 情形相同。这里夸克由 $\gamma_1+\gamma_i+\gamma_j$ 给出，其中 $2\leq i<j\leq 5$。
+\begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    强耦合 & 弱耦合 \\
+    \midrule
+    单极子：$(0,1)_{\mathbf{4}}$ & 夸克：$(1,0)_{\mathbf{6}}$ \\
+    双子：$(1,-2)_{\mathbf{1}}$ & 正双子：$(2n,1)_{\mathbf{4}}$ \\
+    & 负双子：$(2n+2,-1)_{\overline{\mathbf{4}}}$ \\
+    & $m=2$ 双子：$(2n+1,\pm 2)_{\mathbf{1}}$ \\
+    & 夸克--双子：$(2n+1,-1)_{\mathbf{4}}$，$(2n+1,1)_{\overline{\mathbf{4}}}$ \\
+    & $W$ 玻色子：$(2,0)_{\mathbf{1}}$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\subsection{$N_f=4$}\label{sec:4.7}
+
+对于 $N_f=4$，无质量理论是共形的；质量变形破坏共形性。退耦极限 $m\to\infty$ 中的箭图给出如下\footnote{我们的分析将破坏 $\SO(8)$ 味对称性，所以我们略去所有味数据。}：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex,scale=0.9]
+    \node[qn] (g1) at (0,0) {}; \node[left=3pt] at (g1) {$\gamma_1=(2,-1)$};
+    \node[qn] (g2) at (4.4,0) {}; \node[right=3pt] at (g2) {$\gamma_2=(0,1)$};
+    \draw[darr] (g1) -- (g2);
+    \foreach \x/\y/\n in {1.2/1.9/3, 3.2/1.9/4, 1.2/-1.9/5, 3.2/-1.9/6} {
+      \node[qn] (f\n) at (\x,\y) {}; \node[above=2pt] at (f\n) {$\gamma_{\n}=(-1,0)$};
+      \draw[->] (f\n) -- (g1); \draw[->] (g2) -- (f\n);}
+  \end{tikzpicture}
+  \eqorig{4.18}
+\end{equation}
+\tnote{按原文第~2.1.1 节的约定（$\gamma_i\circ\gamma_j>0$ 时箭头由节点 $j$ 指向节点 $i$），以 $\gamma_1=(2,-1)$、$\gamma_2=(0,1)$ 计算，图中所有箭头的方向应整体反转；原图的方向对应于交换 $\gamma_1\leftrightarrow\gamma_2$ 的标记。两种画法互为反向箭图，给出等价的谱，不影响下文的分析。}
+
+由于这个 BPS 谱对应于共形理论的质量变形，其中有许多额外的微妙之处。特别地，不存在描述 $m\to 0$ 极限的箭图；如果我们试图沿用渐近自由情形中的策略，把箭图从 $m=\infty$ 追踪到 $m=0$，就会发现任何路径都要经过无穷多次变异，这使我们无法为 $m=0$ 腔 识别出一个箭图。尽管如此，我们可以取有限的质量，并找到变异法能够成功计算 BPS 谱的各个 腔。下面是该理论一个有限 腔 的例子，其中 BPS 态按 BPS 相位递减的顺序列出：
+\begin{equation}
+  \gamma_3,\ \gamma_4,\ \gamma_2,\ \gamma_1+\gamma_3+\gamma_4,\ \gamma_2+\gamma_5,\ \gamma_2+\gamma_6,\ \gamma_1+\gamma_3,\ \gamma_1+\gamma_4,\ \gamma_2+\gamma_5+\gamma_6,\ \gamma_1,\ \gamma_5,\ \gamma_6.
+  \eqorig{4.19}
+\end{equation}
+这个理论是完备的，所以如前所述，这个 腔 必定出现在物理模空间中。
+
+原则上，通过对这个 腔 应用 KS 壁交叉公式，可以在整个模空间中求出 BPS 谱。然而，模空间某些区域中的谱变得极其复杂。为了对此给出一个大概的印象，我们将描述这个理论中的一些壁交叉，它们最早在~[9] 中被研究。
+
+关注前三个态 $\gamma_3,\gamma_4,\gamma_2$。若我们把 $\gamma_2$ 一直移到最左边，将产生 $\gamma_2$、$\gamma_2+\gamma_3$、$\gamma_2+\gamma_4$、$\gamma_2+\gamma_3+\gamma_4$、$\gamma_3$、$\gamma_4$。把谱的其余部分拆分成类似的、每组三个的连续组，类似的壁交叉将产生一个 24 个态的谱：
+\begin{equation}
+  \begin{gathered}
+    \gamma_2,\ \gamma_2+\gamma_3,\ \gamma_2+\gamma_4,\ \gamma_2+\gamma_3+\gamma_4,\ \gamma_3,\ \gamma_4, \\
+    \gamma_2+\gamma_5,\ \gamma_2+\gamma_6,\ \gamma_1+2\gamma_2+\gamma_3+\gamma_4+\gamma_5+\gamma_6,\ \gamma_1+\gamma_2+\gamma_3+\gamma_4+\gamma_6, \\
+    \gamma_1+\gamma_2+\gamma_3+\gamma_4+\gamma_5,\ \gamma_1+\gamma_3+\gamma_4, \\
+    \gamma_2+\gamma_5+\gamma_6,\ \gamma_1+\gamma_2+\gamma_3+\gamma_5+\gamma_6,\ \gamma_1+\gamma_2+\gamma_4+\gamma_5+\gamma_6, \\
+    2\gamma_1+\gamma_2+\gamma_3+\gamma_4+\gamma_5+\gamma_6,\ \gamma_1+\gamma_3,\ \gamma_1+\gamma_4, \\
+    \gamma_5,\ \gamma_6,\ \gamma_1+\gamma_5+\gamma_6,\ \gamma_1+\gamma_5,\ \gamma_1+\gamma_6,\ \gamma_1.
+  \end{gathered}
+  \eqorig{4.20}
+\end{equation}
+现在我们可以通过在四组（每组六个）之间交换态来产生各种矢量态；例如 $(\gamma_1+\gamma_3+\gamma_4)\circ(\gamma_2+\gamma_5+\gamma_6) = -2$，所以交换它们将根据 $\SU(2)$ 壁交叉恒等式产生一个双子塔和一个矢量态 $\gamma_1+\gamma_2+\gamma_3+\gamma_4+\gamma_5+\gamma_6 = (-2,0)$。类似地，交换 $\gamma_3,\gamma_4$ 与 $\gamma_2+\gamma_5,\gamma_2+\gamma_6$ 将产生一个矢量态 $2\gamma_2+\gamma_3+\gamma_4+\gamma_5+\gamma_6 = (-4,2)$，连同两个双子塔和四个附加的超多重态；这恰好是无质量 $\SU(2)$ $N_f=2$ 的壁交叉。由这一程序还会再产生两个矢量态，$2\gamma_1+\gamma_3+\gamma_4+\gamma_5+\gamma_6 = (0,-2)$ 和 $\gamma_1-\gamma_2 = (2,-2)$。\footnote{为得到最后一个矢量态，我们必须旋转半平面，让 $\gamma_2$ 离开并在箭图中对 $\gamma_2$ 变异。}这四个矢量态具有非平凡的电磁内积，因此矢量态之间的附加壁交叉将产生某个含有无穷多个矢量态、高度复杂的谱。
+
+人们会预期这种狂野的 BPS 行为出现在无质量共形极限中，那里共形对偶产生某个无穷的矢量态集合，它们对偶于熟悉的 $W$ 玻色子。有趣的是，可以观察到这种复杂结构甚至在有限质量处、在箭图描述完全有效的模空间区域中就开始出现。
+
+\subsection{$\cN=2^*$}\label{sec:4.8}
+
+$\cN=2^*$ 理论是共形 $\cN=4$ 理论的质量变形，其中我们给伴随超多重态以某个非零质量。换言之，它就是一个带有在规范群伴随表示下带电的有质量超多重态的规范理论。对于 $\SU(2)$，按照第~4.2 节的讨论，它由如下箭图给出：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qtri{T}{0}{\gamma_3=(-2,0)}{\gamma_1=(0,1)}{\gamma_2=(2,-1)}{D}{R}{D}
+  \end{tikzpicture}
+  \eqorig{4.21}
+\end{equation}
+如第~4.2 节所指出的，这个箭图确实生成了完整的 $\mathbf{2}\otimes\mathbf{2} = \mathbf{3}\oplus\mathbf{1}$ 的物质内容。因此它给出的是 $\cN=2^*$ 理论加上一个不带电的单态超多重态。在~[20] 中，这个箭图是在研究带一个穿孔的环面上的秩二 Gaiotto 理论时得到的。我们可以从~[32] 的观点来理解这一物质内容。我们从一个裤对出发，它对应于在三个 $\SU(2)$ 味群（由三个边界分量表示）下带电、作为三基本表示的半超多重态。把裤对的两个边界分量粘合起来，就使两个 $\SU(2)$ 等同起来并对它们进行规范化。为了构成穿孔环面，我们把两条腿粘合在一起，产生一个 $\SU(2)$ 规范群和物质内容 $\mathbf{2}\otimes\mathbf{2} = \mathbf{3}\oplus\mathbf{1}$。
+
+这一事实可以按如下方式从 BPS 谱来检验。考虑这个箭图的表示 $\gamma_1+\gamma_2+\gamma_3$。这个表示的荷为 $(0,0)$，意味着它是一个纯粹的味态。对于 $\cN=2^*$，我们预期有这样的超多重态，对应于 $\mathbf{3}$ 中在 $\Uone \subset \SU(2)$ 下不带电的那个态；若再加上一个未耦合的单态，我们将预期电荷格的这一点被两个 BPS 粒子占据。箭图表示论发现的是后一种情形，我们现在来演示。
+
+这个箭图的超势已在~[20] 中算出。结果是
+\begin{equation}
+  W = X_{12}X_{23}X_{31} + Y_{12}Y_{23}Y_{31} + X_{12}Y_{23}X_{31}Y_{12}X_{23}Y_{31}.
+  \eqorig{4.22}
+\end{equation}
+这里 $X_{ij}$、$Y_{ij}$ 对应于表示中节点 $i,j$ 之间的两个映射。由此得到的 F 项形如
+\begin{align}
+  X_{23}X_{31} + Y_{23}X_{31}Y_{12}X_{23}Y_{31} &= 0, \eqorig{4.23} \\
+  X_{12}X_{23} + Y_{12}X_{23}Y_{31}X_{12}Y_{23} &= 0, \eqorig{4.24} \\
+  X_{31}X_{12} + Y_{31}X_{12}Y_{23}X_{31}Y_{12} &= 0, \eqorig{4.25} \\
+  Y_{23}Y_{31} + X_{23}Y_{31}X_{12}Y_{23}X_{31} &= 0, \eqorig{4.26} \\
+  Y_{12}Y_{23} + X_{12}Y_{23}X_{31}Y_{12}X_{23} &= 0, \eqorig{4.27} \\
+  Y_{31}Y_{12} + X_{31}Y_{12}X_{23}Y_{31}X_{12} &= 0. \eqorig{4.28}
+\end{align}
+我们研究的是表示 $\gamma_1+\gamma_2+\gamma_3$，所以所有规范群都是 $\Uone$，这里的双基本场就是 $1\times 1$ 矩阵。在这个例子中，我们可以只截取二次部分并求解它们来解出完整的方程组，因为令二次部分为零也就使五次项为零。\footnote{还存在一个由二次项与五次项之间非平凡相消给出的解。然而，所得的模空间是非紧的，其上同调不含可正规化的形式，因此它对粒子谱没有贡献。}
+\begin{align}
+  X_{23}X_{31} &= 0, \eqorig{4.29} \\
+  X_{12}X_{23} &= 0, \eqorig{4.30} \\
+  X_{31}X_{12} &= 0, \eqorig{4.31} \\
+  Y_{23}Y_{31} &= 0, \eqorig{4.32} \\
+  Y_{12}Y_{23} &= 0, \eqorig{4.33} \\
+  Y_{31}Y_{12} &= 0. \eqorig{4.34}
+\end{align}
+这些方程将使两个 $X$ 和两个 $Y$ 为零。我们将关注两个非零场 $X_i$、$Y_j$，其中 $i,j \in \{(12),(23),(31)\}$。在继续之前，我们先停下来考虑可能的模空间是什么。对 $i,j$ 的任何选择，都存在足够的规范对称性把 $X_i$、$Y_j$ 都设为 1；因此模空间至多有 9 个点，每一个对应于 $(i,j)$ 的一种选择。其中一些点将被稳定性分析排除。注意 $\Pi$ 稳定性不区分 $X$ 与 $Y$，所以若 $X_i,Y_j \neq 0$ 是稳定的，则 $X_j,Y_i \neq 0$ 也是稳定的。我们将在下面证明，稳定性分析总是给出 2 个点的模空间。
+
+最简单的做法是对中心荷的可能顺序逐一进行情况分析。对每一种顺序，我们将考虑 $(i,j)$ 的以下情形：(a) $(12,23)$，(b) $(23,31)$，(c) $(31,12)$，(d) $(12,12)$，(e) $(23,23)$，(f) $(31,31)$。交换 $(i,j)$ 又得到另外三种情形。对交换图的一个简单研究表明，对 (a)，子表示为 $\gamma_3$、$\gamma_2+\gamma_3$。由循环对称性，(b) 的子表示为 $\gamma_1$、$\gamma_3+\gamma_1$，对 (c) 为 $\gamma_2$、$\gamma_1+\gamma_2$。对 (d) 我们得到子表示 $\gamma_2$、$\gamma_3$、$\gamma_2+\gamma_3$、$\gamma_1+\gamma_2$；(e) 和 (f) 的子表示由循环对称性给出。不失一般性，我们可以取 $\gamma_1$ 为最左的节点。(e) 和 (f) 自动地由于子表示 $\gamma_1$ 而不稳定，因为 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_1+\gamma_2+\gamma_3)$。假设 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_2) > \argfunc Z(\gamma_3)$。则表示 (b) 被子表示 $\gamma_1$ 破坏稳定性，表示 (c,d) 被子表示 $\gamma_1+\gamma_2$ 破坏稳定性。另一方面，表示 (a) 是稳定的，因为其子表示满足 $\argfunc Z(\gamma_1+\gamma_2+\gamma_3) > \argfunc Z(\gamma_2+\gamma_3) > \argfunc Z(\gamma_3)$。所以这里模空间是 2 个点，$X_{12},Y_{23}\neq 0$ 和 $X_{23},Y_{12}\neq 0$。接下来我们考虑 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_1+\gamma_2) > \argfunc Z(\gamma_3) > \argfunc Z(\gamma_2)$。表示 (a) 再次稳定，而表示 (b) 被 $\gamma_1$ 破坏稳定性，表示 (c,d) 被 $\gamma_1+\gamma_2$ 破坏稳定性。我们必须研究的最后一种情形是 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_3) > \argfunc Z(\gamma_1+\gamma_2) > \argfunc Z(\gamma_2)$。现在我们发现表示 (c) 是稳定的，而表示 (a,d) 被 $\gamma_3$ 破坏稳定性，表示 (b) 被 $\gamma_1$ 破坏稳定性。结论是，对参数的任何选择，表示 $(\gamma_1+\gamma_2+\gamma_3)$ 的模空间都只是两个点。因此，在这个理论参数空间的所有取值处，我们都发现两个不带电磁荷的超多重态。这证实了该箭图描述的是 Gaiotto 构造，即 $\cN=2^*$ 加上一个不带电的单态超多重态。
+
+对模空间的任何 腔，这个理论的谱都极其复杂。我们将证明，对中心荷的任何选择，至少存在两个矢量粒子。不失一般性，我们取 $\gamma_1$ 为最左的。于是我们应当考虑两种情形。若 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_2) > \argfunc Z(\gamma_3)$，则 $\Pi$ 稳定性分析给出 $\gamma_1+\gamma_2 = (2,0)$ 和 $\gamma_1+\gamma_3 = (-2,1)$ 作为稳定的矢量粒子。另一种情形，若 $\argfunc Z(\gamma_1) > \argfunc Z(\gamma_3) > \argfunc Z(\gamma_2)$，则 $\gamma_1+\gamma_2$ 是稳定的矢量粒子，连同 $(n+1)\gamma_1+n\gamma_2+\gamma_3$ 或 $n\gamma_1+(n+1)\gamma_2+\gamma_3$（对某个 $n$ 的选取）也是。在任何情形中，所识别出的两个矢量粒子都具有非零的电磁内积。因此，稳定的矢量态可能形成高度复杂的束缚态谱。多条积累射线（每个矢量态处一条）的存在，阻碍了如此定义的变异法给出关于谱的明确结果。我们可以用左变异和右变异来识别某些双子集合，以及最左和最右的矢量态；然而，两个矢量态之间的 $Z$ 平面区域可能是任意狂野的。尝试发展一种能够计算这个理论谱的算法推广，将是有意义的。
+
+\subsection{味对称与规范化}\label{sec:4.9}
+
+上面的 $\SU(2)$ 例子在参数空间的无质量点处涉及众所周知的 $\SO(2N_f)$ 味对称。事实上，分析中所用的箭图本身都显示出颇具启发性的对称性。在本节中，我们将研究物理理论的整体对称性与箭图的离散对称性之间的关系。这将被证明是通过规范化整体对称性来构造新理论箭图的一个强大工具。
+
+假设某个物理理论具有某种已知的整体对称性。一般而言，打开理论的各种变形会破坏整体对称性，所以这里我们考虑在保持所关心的完整整体对称性的参数空间精确点上研究理论。当然，BPS 谱应当反映这一对称性。我们想探讨的第一个问题是，这一对称性应当如何编码在 BPS 箭图中。
+
+有可能 BPS 谱中的每个态在整体对称性下都是单态；那样的话，无论在箭图中还是在完整 BPS 谱中都很难找到该对称性的证据。所以我们应该把问题稍加细化。让我们限制于整体 $\SU(n)$ 对称性，并且进一步研究存在某个处于 $\SU(n)$ 基本表示中的 BPS 超多重态的情形。在这种情形下，我们可以对问题给出一个非常直接的回答。BPS 态的完整基本多重态必须具有相同的中心荷。我们只需选择箭图的半平面，使这个多重态位于 $Z$ 平面的最左侧。\footnote{当超多重态基本表示的中心荷相位出现在 BPS 态的某条积累射线处时，这种半平面的选择将是不可能的。事实上，这种情况恰好出现在 $\SU(2)$ $\cN=2^*$ 的情形中。这个理论在无质量点具有增强的 $\SU(2)$ 味对称性。然而，我们在箭图中永远看不到这一对称性（该箭图只有单一的变异形式，由 (4.21) 给出）。无质量理论是共形的，谱是稠密的；因此不存在容许正整数基的半平面。除去这一复杂情形，存在一个半平面，它给出显式呈现该对称性的箭图变异形式。}由于它们携带张成权空间的不同味荷，基本表示的所有 $n$ 个态都必须出现在箭图中。\footnote{权空间只有 $n-1$ 维，所以人们可能担心只出现 $n-1$ 个态。然而，权重满足 $\sum_i f_i = 0$，所以最后一个权重由其他权重的负整数线性组合给出。只要多重态带有某个非零的电磁荷，最后一个态就与其他态线性无关。于是，为填满基本表示的 $n$ 个态，所有 $n$ 个态都必须出现在箭图中。}这些态当然具有不同的整体荷，但有相同的电磁荷。由于箭图只对电磁荷敏感，我们在所得箭图中将发现 $n$ 个全同的节点，从而有一个交换这些全同节点的 $S_n$ 置换对称性。
+
+上面带有无质量物质的 $\SU(2)$ 例子说明了这一事实。对 $N_f=2$，我们有 $\SO(4) = \SU(2)\times\SU(2)$ 味对称性，它在箭图中表现为两个 $S_2$ 离散对称性，分别由交换 $\gamma_1,\gamma_2$ 和 $\gamma_3,\gamma_4$ 给出。对 $N_f=3$，我们有 $\SO(6)=\SU(4)$ 对称性，表现为 $\gamma_1,\gamma_2,\gamma_3,\gamma_4$ 上的 $S_4$。\tnote{对照 (4.17)，$N_f=3$ 的四个全同节点是 $\gamma_2,\gamma_3,\gamma_4,\gamma_5$，原文此处写 $\gamma_1,\gamma_2,\gamma_3,\gamma_4$，显系笔误。}对 $N_f=4$，应当有完整的 $\SO(8)$ 味对称性；然而，它只在无质量共形点才得以保持，而我们在那里没有箭图描述。对任何质量变形，极大对称性是 $\SU(4)$，它对应于作用在 $\gamma_3,\gamma_4,\gamma_5,\gamma_6$ 上的显然的 $S_4$。
+
+反过来，假设我们从一个含有 $n$ 个全同节点和一个 $S_n$ 对称性的箭图出发。若我们给这些节点赋予相同的荷，则所得的 BPS 谱将被迫组织成 $\SU(n)$ 的表示，因为箭图表示论不区分这 $n$ 个全同节点。这些节点本身将构成基本表示中的一个多重态，而涉及全同节点组合的束缚态将形成各种张量表示。遗憾的是，我们不能由此得出结论说完整理论保持这一对称性——也许它被 BPS 态保持，却被某些非 BPS 态破坏。尽管如此，如果我们预期有一个 $\SU(n)$ 整体对称性，把它与箭图的这一离散对称性等同起来是很自然的。
+
+从这些观察出发，我们可以提出一条强大的规则，通过规范化具有已知箭图的理论的整体对称性来构造新理论的箭图。目前，让我们专注于规范化一个在箭图中表现为作用在一对全同节点上的 $S_2$ 对称性的整体 $\SU(2)$ 对称性。在我们讨论了更一般规范理论的箭图之后，再推广到一般的 $\SU(n)$。在物理上，为规范化一个对称性，我们加入规范自由度并以适当方式把它们与理论中已有的物质耦合。在箭图的层面上，程序十分类似。我们应当加入一个 $\SU(2)$ 子箭图的两个节点以添加规范自由度。然后我们必须把现有的这对全同节点耦合到这个子箭图上，以构成 $\SU(2)$ 的基本表示。回顾一下，当我们给 $\SU(2)$ 加入一个味时，我们只加入了二重态基本表示中的一个态，因为束缚态会生成另一个。这里我们必须做同样的事情——我们删除其中一个节点，并把另一个与 $\SU(2)$ 子箭图连成一个有向三角形。被删除的态现在将由与 $\SU(2)$ 节点的束缚态生成。
+
+举个例子，我们可以考虑规范化 $\SU(2)$ $N_f=2$ 的味对称性之一，即交换 $\gamma_1,\gamma_2$ 的那个。
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \qdia{L}{0}{\gamma_3}{\gamma_1}{\gamma_2}{\gamma_4}{o}
+    \node at (5.2,0) {$\xRightarrow{\text{规范化}}$};
+    % 右：规范化后的箭图
+    \node[qn] (r3) at (8.2,1.5) {}; \node[above=3pt] at (r3) {$\gamma_3$};
+    \node[qn] (r4) at (8.2,-1.5) {}; \node[below=3pt] at (r4) {$\gamma_4$};
+    \node[qn] (r2) at (10.0,0) {}; \node[above=3pt] at (r2) {$\gamma_2$};
+    \node[qn] (c) at (12.0,1.5) {}; \node[above=3pt] at (c) {$c$};
+    \node[qn] (b) at (12.0,-1.5) {}; \node[below=3pt] at (b) {$b$};
+    \draw[->] (r3)--(r2); \draw[->] (r4)--(r2);
+    \draw[->] (r2)--(b); \draw[darr] (b)--(c); \draw[->] (c)--(r2);
+  \end{tikzpicture}
+  \eqorig{4.35}
+\end{equation}
+我们加入了一个 $\SU(2)$ 子箭图 $b,c$，并让味节点 $\gamma_2$ 在它之下带电；现在我们有两个 $\SU(2)$ 规范群以及一个双基本物质场。在这种情形下，如果我们应用一些变异，实际上可以从箭图中看到所得理论的弱耦合描述。依次在 $\gamma_1,\gamma_2,b,c$ 上变异产生
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex]
+    \node[qn] (tl) at (0,1.5) {};
+    \node[qn] (bl) at (0,-1.5) {};
+    \node[qn] (m) at (1.9,0) {};
+    \node[qn] (tr) at (3.8,1.5) {};
+    \node[qn] (br) at (3.8,-1.5) {};
+    \draw[darr] (bl)--(tl); \draw[->] (tl)--(m); \draw[->] (m)--(bl);
+    \draw[darr] (br)--(tr); \draw[->] (tr)--(m); \draw[->] (m)--(br);
+  \end{tikzpicture}
+  \eqorig{4.36}
+\end{equation}
+其中有两个 $\SU(2)$ 子箭图，各自与同一个节点耦合作为基本物质态，从而产生一个双基本态。
+\tnote{原图 (4.35)、(4.36)、(4.37) 中的箭头方向已依据 PDF 中的字形位置逐条核对；(4.36) 的节点在原图中未标记。}
+
+从 Gaiotto 曲线~[32] 的视角，可以非常漂亮地理解这一规范化程序。该工作研究了把 $n$ 个 M5 膜的堆叠包裹在某个被称为 Gaiotto 曲线的穿孔 Riemann 曲线上所得到的共形 $\cN=2$ 理论；$n$ 称为理论的秩。穿孔点对应于理论的质量变形；精确共形理论将关闭所有穿孔点。在两个 M5 膜的情形中，所得理论的规范群为 $\SU(2)^k$。我们简要回顾秩二情形下 Gaiotto 曲线与弱耦合规范理论描述之间的对应。Gaiotto 曲线的每个穿孔点对应于一个 $\SU(2)$ 味对称性。这样的 Riemann 曲面可以在穿孔点处粘合起来：在每个穿孔点处打开一个洞，然后用一根管子把两个洞粘在一起。这导致对与穿孔点相对应的各个 $\SU(2)$ 的对角子群进行规范化。带三个穿孔点的球面对应于在与三个穿孔点相联系的三个 $\SU(2)$ 下作为三基本表示的半超多重态。于是，从 Riemann 曲面的裤对分解出发，我们可以把任何曲面分解成以某种方式连接起来的若干个三穿孔球面。由此我们可以确定任何这类理论的弱耦合描述。由于裤对分解不是唯一的，可能有许多不同的弱耦合描述；这些正是~[32] 中研究的 $\cN=2$ 对偶。就我们的目的而言，我们只想指出：如果我们能在各个箭图的某些变异形式中识别出适当的 $S_2$ 对称性，这一粘合程序就可以在箭图的层面上翻译为箭图规范化规则。于是粘合所得曲面的箭图，恰好就是通过同时规范化两个箭图中的 $S_2$ 对称性所得到的箭图。也就是说，我们加入一个 $\SU(2)$ 子箭图，在两个箭图中各删除每对全同节点中的一个，并把剩下的两个节点都耦合到同一个 $\SU(2)$ 子箭图上。
+
+作为另一个例子，考虑通过规范化对角子群 $\SU(2)_d \subset \SU(2)\times\SU(2) \subset \SU(4)$，把 $\SU(2)$ $N_f=4$ 的箭图与它自身粘合。原来的箭图呈现出 $S_2\times S_2 \subset S_4$ 对称性，分别由交换 $\gamma_3,\gamma_4$ 和 $\gamma_5,\gamma_6$ 给出。规范化程序如下所示：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.9ex,scale=0.9]
+    % 左：Nf=4 箭图
+    \node[qn] (g1) at (0,0) {}; \node[left=3pt] at (g1) {$\gamma_1$};
+    \node[qn] (g2) at (4.2,0) {}; \node[below=3pt] at (g2) {$\gamma_2$};
+    \draw[darr] (g1) -- (g2);
+    \foreach \x/\y/\n in {1.1/1.7/5, 3.1/1.7/6, 1.1/-1.7/3, 3.1/-1.7/4} {
+      \node[qn] (f\n) at (\x,\y) {}; \node[above=2pt] at (f\n) {$\gamma_{\n}$};
+      \draw[->] (f\n) -- (g1); \draw[->] (g2) -- (f\n);}
+    \node at (6.0,0) {$\xRightarrow{\text{规范化}}$};
+    % 右：规范化后的箭图
+    \node[qn] (h1) at (7.8,0) {}; \node[below=3pt] at (h1) {$\gamma_1$};
+    \node[qn] (h2) at (10.6,0) {}; \node[below=3pt] at (h2) {$\gamma_2$};
+    \draw[darr] (h1) -- (h2);
+    \node[qn] (k5) at (12.2,1.6) {}; \node[above=2pt] at (k5) {$\gamma_5$};
+    \node[qn] (k3) at (12.2,-1.6) {}; \node[below=2pt] at (k3) {$\gamma_3$};
+    \node[qn] (bb) at (13.2,0) {}; \node[above=3pt] at (bb) {$b$};
+    \node[qn] (cc) at (15.6,0) {}; \node[above=3pt] at (cc) {$c$};
+    \draw[darr] (bb) -- (cc);
+    \foreach \k in {k5,k3} { \draw[->] (\k) -- (h1); \draw[->] (h2) -- (\k); \draw[->] (\k) -- (bb); \draw[->] (cc) -- (\k); }
+  \end{tikzpicture}
+  \eqorig{4.37}
+\end{equation}
+对于这些秩二理论，实际上存在一种更系统的方法，通过特殊 Lagrange 流的三角剖分为所有曲面生成箭图，如~[18,20] 中所发展的。上面描述的箭图规范化规则事实上可以从这一三角剖分的视角来理解，如~[18] 中所解释的。例如，理论 $\SU(2)$ $N_f=4$ 对应于带 4 个穿孔点的球面；由那一分析可知，上面所示规范化后的箭图对应于带 2 个穿孔点的环面，这恰好是把 4 穿孔球面的两个穿孔点粘合之后所产生的曲面。注意，由于所得曲面含有 2 个穿孔点，我们预期还有两个可用于规范化的 $\SU(2)$。事实上，一个变异序列可以在箭图中产生一个 $S_2$，但没有办法产生两个这样的对称性。从三角剖分视角的分析表明，我们可以在箭图中产生除一个以外的所有 $S_2$；也就是说，我们可以实现的 $S_2$ 比穿孔点的总数少一个。实际上，我们无法规范化最后一个 $\SU(2)$ 有一个很好的理由。若这样做，我们将从曲面上移除所有穿孔点，并产生一个无穿孔曲面的箭图。然而，无穿孔曲面支撑一个精确共形理论——所有质量变形都被关闭。因此 BPS 谱将呈现某种对偶性，并且在中心荷平面中一般是稠密的，从而阻碍箭图的存在。所以为了自洽，我们必须不能规范化单穿孔曲面的 $\SU(2)$ 对称性。尽管如此，我们能够为任何至少带有一个穿孔点的曲面搭建箭图，而这些箭图都与从三角剖分得到的箭图一致。对于更高秩的理论，三角剖分方法的类似物尚不清楚；然而，规范化规则将使我们能够为一大类其箭图描述先前未知的理论构造箭图。

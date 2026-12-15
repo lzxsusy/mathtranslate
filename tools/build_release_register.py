@@ -19,10 +19,18 @@ OUT = os.path.join(ROOT, "RELEASE_REGISTER.csv")
 MANUAL = {
     # ---- arXiv 预印本（2026-11-16 校正：曾被 auto 规则误判为图书）----
     "SY02-06": ("arXiv 预印本", "arXiv:hep-th/0612073（Gukov–Witten）", "低", "Release 外链"),
+    # ---- 2026-12-15 BPS 态 × 箭图文库第一批（4 篇 arXiv 预印本，源码随仓、成品走 Release 外链）----
+    "SY01-51": ("arXiv 预印本", "arXiv:hep-th/9603167（Douglas–Moore，D-branes, Quivers, and ALE Instantons，50 页）", "低", "Release 外链"),
+    "SY01-52": ("arXiv 预印本", "arXiv:1112.3984（Alim–Cecotti–Córdova–Espahbodi–Rastogi–Vafa，N=2 QFTs and Their BPS Quivers，93 页）", "低", "Release 外链"),
+    "SY01-53": ("arXiv 预印本", "arXiv:0811.2435（Kontsevich–Soibelman，Stability structures, motivic DT invariants and cluster transformations，148 页）", "低", "Release 外链"),
+    "SY01-54": ("arXiv 预印本", "arXiv:0811.2801v2（Ooguri–Yamazaki，Crystal Melting and Toric Calabi-Yau Manifolds，27 页）", "低", "Release 外链"),
     "SY05-19": ("arXiv 预印本", "arXiv:2609.21182", "低", "Release 外链"),
     # ---- 会议报告（作者自制幻灯片）----
     "SY01-38": ("会议报告（作者自制幻灯片，未出版）",
                 'Gregory Moore, Say "Halo!" to New Indices & New Walls, Strings 2010（Texas A&M, 2010-03-15）, 51 页幻灯片',
+                "低", "随仓公开"),
+    "SY01-39": ("会议报告（作者自制幻灯片，未出版）",
+                'Gregory Moore, Algebra of the Infrared, SCGP（Simons Center for Geometry and Physics）, 2013-10-15, 86 页幻灯片',
                 "低", "随仓公开"),
     # ---- 在版图书（Springer / AMS / CUP / OUP / 岩波 / 高教社 / 中国科大 / SGC …）----
     "SY01-08": ("图书", "Mirror Symmetry（Clay 专著，AMS/Clay 出版）", "高", "成品不公开"),
