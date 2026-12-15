@@ -71,8 +71,8 @@
 ## 排队与每日节拍
 
 手上的视频不止这三条，队列账本在 [`视频语料排队_2026-11.md`](视频语料排队_2026-11.md) 与
-[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 42 条：Gaitsgory 2021 八讲、Gan 2025 两讲、
-Simpson 2024 三讲、Lin Chen 2023 前七讲、Sheridan 2013 HMS 十一讲、Nekrasov 2026 Gauge Origami 五讲）。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
+[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 60 条：Gaitsgory 2021 八讲、Gan 2025 两讲、
+Simpson 2024 三讲、Lin Chen 2023 前七讲、Sheridan 2013 HMS 十一讲、Nekrasov 2026 Gauge Origami 五讲、Nekrasov 其他讲座 18 个候选（见 `queue/Nekrasov视频清单_2026-12.md`））。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
 不追进度。PACM 来源的录像**只做中文导读**（页面明写不得转载），不做逐字稿；只有可自由引用的
 公开讲座才走 `BLK-`/逐页转写的全量路线。
 
