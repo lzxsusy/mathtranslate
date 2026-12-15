@@ -1,0 +1,338 @@
+% BLK-003_p04 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\newcommand{\BLKID}{BLK-003\_p04}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Mbar}{\overline{\mathcal{M}}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 4 讲 · 大数量子上同调与 Kontsevich 递推\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=04 · 时长 01:26:22
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p04/BLK-003\_p04\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{12.0cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p04（第 4/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：大数量子上同调与 Kontsevich 递推）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 04，cid 47448566\\
+时长 & 01:26:22；形式：黑板（无讲义页）\\
+语料规模 & 75 个 ASR 段 / 55 块 / 12 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做规范 §5 第 1 条的公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲把亏格零 Gromov--Witten 不变量给出的 operad 代数结构，从只记住三点运算的“小量子上同调”推进到打包全部运算的“大量子上同调”。讲者以参数 $V$ 的形式幂级数定义 $\alpha *_V\beta$，在原点的形式邻域中使它严格成为结合代数，并指出这些运算生成 $H_*(\Mbar_{0,k+1})$、结合律是唯一关系。最后在 $\mathbb{CP}^2$ 上由结合律得 $F=BC-AD$，结合除子公理推出 Kontsevich 递推，依次算出 $N_1=1,N_2=1,N_3=12,N_4=620$。主线是：用一个结合乘法编码整个 operad 结构，再把结合律变成计数递推。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 亏格零 GW 不变量把 $H^*(M;\Lambda_0)$ 变成 $H_*(\Mbar_{0,n+1})$ 上的代数；经 operad 态射 $\mathrm{Ass}\to H_*(\Mbar_{0,n+1})$ 得到小量子上同调的结合性。\srctime{00:04:36}
+\item 为读出更高运算，用参数 $V$ 定义大量子杯积 $\alpha *_V\beta=\sum_{k\ge0}(\alpha,\beta,V,\dots,V)_{k+2}/k!$；模去收敛性问题它结合。\srctime{00:12:48}
+\item 结合性的几何来源是 $\Mbar_{0,4}$ 上两个零维同调类相等；沿遗忘映射拉回，并额外插入标有 $V$ 的标记点。\srctime{00:16:15}
+\item 一般情形须在 $H^*(M;\Lambda)$ 原点的形式邻域中工作；完备化后 $*_V$ 使 $H^*(M)\otimes\Lambda_0[[H^*(M)]]$ 成为结合 $\Lambda_0[[H^*(M)]]$-代数。\srctime{00:24:03}
+\item 这些运算生成 $H_*(\Mbar_{0,k+1})$，且 $*_V$ 的结合律是它们之间唯一的关系。\srctime{00:48:46}
+\item 系数环的元素应看作参数：启发式的模空间解释给出 $\operatorname{Spec}\cong H^*(M)$，但收敛性迫使我们在 Novikov 环上作形式完备化。\srctime{00:54:23}
+\item 在 $\mathbb{CP}^2$ 上 $H^*(\mathbb{CP}^2;\Lambda_0)=\Lambda_0\langle1,u,p\rangle$，乘法表为 $u*u=p+Au+B$、$u*p=Cu+D$、$p*p=Eu+F$；结合律比较系数得 $F=BC-AD$。\srctime{01:00:00}
+\item 从 $F=BC-AD$ 提取系数并用除子公理把 $u$ 换成次数因子，得到 $N_D$ 的 Kontsevich 递推；$N_1=1$ 推出 $N_2=1,N_3=12,N_4=620$。\srctime{01:23:39}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{从 operad 到小量子上同调：小乘积记住了什么}
+\textbf{本节要回答的问题：} 上一讲的 operad 语言如何落到流形的上同调上？小量子上同调保留了 operad 结构的哪一部分？
+
+\slq{00:09:04}{... this equips cohomology of a manifold with the structure of an associative algebra and this was called the small quantum cohomology.}
+中文重述：亏格零 Gromov--Witten 不变量给 $H^*(M;\Lambda_0)$ 以 $H_*(\Mbar_{0,n+1})$ 上的代数结构。对每个 $n$，operad 的 $n$ 元运算给出映射
+\[
+H_*(\Mbar_{0,n+1})\longrightarrow \Hom\bigl(H^*(M)^{\otimes n},H^*(M)\bigr).
+\]
+实现方式是：取一个同调类，计数被上同调类约束、且定义域被该同调类约束的 $J$-全纯曲线。结合律对应节点曲线的分裂：分别计数两个分支上的曲线，再在节点处加一个点约束，与原来的计数相同。由于 $H_*(\Mbar_{0,n+1})$ 是对称 operad（$\mathfrak S_n$ 置换不作为输出的标记点），其上的代数须尊重这一等变性。存在 operad 态射
+\[
+\mathrm{Ass}\longrightarrow H_*(\Mbar_{0,n+1}),\qquad\text{由零次部分（点类）给出，}
+\]
+于是任何 $H_*(\Mbar_{0,n+1})$-代数经该映射成为结合代数；这就是以 Novikov 环为系数的小量子上同调。讲者用环同态 $R\to S$ 使 $S$-模成为 $R$-模作类比。
+
+\zm{小量子上同调只取 operad 的零次部分（点类），所以只记得三元运算；要看到全部 $k$ 元运算，必须把整个 operad 打包进一个乘积，这正是接下来大量子杯积的动机。}
+
+\textbf{这节留下的东西：} operad 与 Gromov--Witten 不变量之间的对应机制；问题变为：怎样用一个参数化的乘法读出所有 $k$ 元运算？
+
+\subsection{大量子杯积：把全部运算打包成一个乘积}
+\textbf{本节要回答的问题：} 如何将任意多个插入的运算合成一个乘积？它在什么意义下结合，几何上从何而来？
+
+\slq{00:12:48}{... this star V is an associative product as well.}
+记
+\[
+(\,\cdot\,)_k:\ H^*(M)^{\otimes k}\longrightarrow H^*(M)
+\]
+为对应于 $H_{2k-4}(\Mbar_{0,k+1})$ 基本类的运算。对 $V,\alpha,\beta\in H^*(M)$，讲者定义
+\[
+\alpha *_V\beta
+:=\sum_{k\ge0}\frac{(\alpha,\beta,\underbrace{V,\dots,V}_{k})_{k+2}}{k!}.
+\]
+这就是大量子杯积（big quantum cup product），以 $V$ 为参数。把输入的某一个变量对偶化后作为输出，就得到取值于 $H^*(M)$ 的运算；只取曲线计数而不作输出，则得到数值不变量。讲者先陈述“模收敛性”的定理：$*_V$ 是结合乘积，证明与 $C$ 中结合性的证明完全相同。对单调流形该级数确实收敛，一般情形则不然。
+
+\slq{00:16:15}{The small quantum cup product was really saying that these two points in degree zero chains on m bar zero four are homologous.}
+几何证明：小量子上同调的结合性，是说 $\Mbar_{0,4}$ 中代表 $\alpha\smile(\beta\smile\gamma)$ 与 $(\alpha\smile\beta)\smile\gamma$ 的两个点在零维同调中相等。沿遗忘映射
+\[
+\Mbar_{0,k+1}\longrightarrow \Mbar_{0,4}
+\]
+（忘掉除四个以外的所有标记点）把它拉回：先取 Poincaré 对偶，拉回到上同调，再取一次 Poincaré 对偶，便得到 $H_*(\Mbar_{0,k+1})$ 中的关系。然后在曲线上任意插入标有 $V$ 的标记点，重复同一图形论证，即得 $*_V$ 的结合性。
+
+\zm{“沿节点粘合两个分支”与“增加一个点约束”的等价，是亏格零 GW 理论结合律的通用机制。大量子杯积多出来的只是标有 $V$ 的标记点与对 $V$ 的求和，因此证明结构不变。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t001640.png}
+\caption*{\small 板书截图 [t=00:27:20]：上半板回顾亏格零 GW 不变量把 $H^*(M;\Lambda_0)$ 变成 $H_*(\Mbar_{0,n+1})$ 上的代数；下半板给出运算 $(\,\cdot\,)_k:H^*(M)^{\otimes k}\to H^*(M)$ 与大量子杯积的级数定义（整理者描述）。}
+\end{figure}
+
+\textbf{这节留下的东西：} 定义与结合性（暂模去收敛性）；下一个问题是级数一般不收敛，需要怎样的严格表述与对偶语言？
+
+\subsection{形式邻域、完备化与对偶表述}
+\textbf{本节要回答的问题：} 不收敛的级数如何严格定义？为什么要在原点的形式邻域中工作，对偶写法是什么？
+
+\slq{00:24:03}{... since we're working with formal power series, this sum here actually makes sense ...}
+讲者的处理是：为了对付不收敛，在 $H^*(M;\Lambda)$ 中原点的形式邻域里工作。不再把 $V$ 取成实际的上同调类，而把它当作形式参数；由于 $H^*(M)$ 是有限维向量空间，系数环只需在 $\Lambda_0$ 上添加与 $\Lambda_0$-生成元同样多的形式变量，得到完备环 $\Lambda_0[[H^*(M)]]$。于是 $*_V$ 使
+\[
+H^*(M)\otimes_{\Lambda_0}\Lambda_0[[H^*(M)]]
+\]
+成为结合 $\Lambda_0[[H^*(M)]]$-代数，这就是大量子上同调（the big quantum cohomology of $M$）。讲者强调：这不是域上的概形，而是环 $\Lambda_0$ 上、在对应原点的理想处完备化的对象。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002453.png}
+\caption*{\small 板书截图 [t=00:40:52]：上半板写 $H^*(M;\Lambda_0)\cong H^*(M;\C)\otimes\Lambda_0$ 与 $\Lambda_0[[N]]\cong\Lambda_0[[\alpha^*,\beta^*]]$；下半板写 $\alpha *_V\beta$ 的级数及 $\prod_{s\ge0}\Hom(H^*(M;\Lambda_0)^{\otimes s},\Lambda_0)$（整理者描述）。}
+\end{figure}
+
+关于系数与对偶：若 $N$ 是自由 $\Lambda_0$-模、$\{\alpha,\beta\}$ 是一组 $\Lambda_0$-基，则板书写出
+\[
+\Lambda_0[[N]]\cong\Lambda_0[[\alpha^*,\beta^*]],\qquad
+H^*(M;\Lambda_0)\cong H^*(M;\C)\otimes_{\C}\Lambda_0,
+\]
+其中 $\alpha^*,\beta^*$ 为对偶基。把乘积的系数写出来，等价地是给出一族映射
+\[
+\Sym^s\bigl(H^*(M)\bigr)\longrightarrow\Lambda_0\quad(s\ge0),
+\]
+或在黑板上写作 $\prod_{s\ge0}\Hom\bigl(H^*(M;\Lambda_0)^{\otimes s},\Lambda_0\bigr)$。讲者在此纠正自己：前面黑板上有些量本应写成对偶，他连说“these should have been dual”。因为 $H^*(M)$ 有限维，固定 $\alpha,\beta$ 后的无穷和与这个有限 $\Lambda_0$-模作张量相容，不会干扰完备化。
+
+\slq{00:40:32}{... these should have been dual. I'm sorry about that.}
+
+\zm{对偶表述的要点：$*_V$ 的系数把“插入若干 $V$”变成 $H^*(M)$ 上的对称函数；在完备环中无穷和被允许，因此不必逐点讨论收敛。讲者关于“dual”的更正提示我们：黑板上的括号与 $\Lambda_0[[H^*(M)]]$ 中的变量应成对偶关系来读。}
+
+\textbf{这节留下的东西：} 严格定义（完备化）与对偶表述；下一问题：这些运算是否生成整个 operad，结合律是否就是全部关系？
+
+\subsection{运算子生成定理与系数环的模空间解释}
+\textbf{本节要回答的问题：} 这些运算之间还剩什么关系？系数环为什么被当作“参数空间”？
+
+\slq{00:48:46}{... these operations generate the operad homology of m bar zero k plus one and associativity of this product star v is the only relation between them.}
+中文重述：讲者陈述定理——这些运算生成 operad $H_*(\Mbar_{0,k+1})$，而乘积 $*_V$ 的结合性是它们之间唯一的关系。他把定理归功于“Kiel and Kinsevich-Manin”〔按含义应为 Kontsevich--Manin，译名转写待核〕。换言之，大量子杯积已经包含所有这些运算的全部信息；引入 $*_V$ 正是为了说明这一点。
+
+关于系数环的启发式解释（讲者称之为 moral story）：在扩充的辛模空间上，其切空间本应是 $H^*(M)$，其中 $H^2(M)$ 是经典辛形式模空间的切空间（由 Moser 定理，辛形式模空间的切空间可等同于二阶上同调）。若不必担心收敛性、系数能取 $\C$ 且只作多项式，那么系数环的 $\operatorname{Spec}$ 就应是 $H^*(M)$，其元素正是参数化 $*_V$ 的参数，整套说法就行得通。但收敛性迫使我们使用 Novikov 环 $\Lambda_0$ 与原点的形式完备化，这个“故事”因此被弄模糊了。
+
+\slq{00:52:33}{You should think about elements of this as parameters.}
+
+\zm{生成定理把“代数结构”与“几何参数空间”接起来：结合律是唯一关系，因此整个 operad 结构可压缩为一个结合代数；而系数环的 Spec 故事解释了 $V$ 为何像模空间上的坐标。讲者随即说，虽然这个故事被收敛性遮住，但“that's the idea”。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002946.png}
+\caption*{\small 板书截图 [t=00:49:06]：为处理不收敛，在 $H^*(M;\Lambda)$ 原点的形式邻域中工作；$*_V$ 使 $H^*(M)\otimes\Lambda_0[[H^*(M)]]$ 成为结合 $\Lambda_0[[H^*(M)]]$-代数（整理者描述；左侧少量字被讲者遮挡）。}
+\end{figure}
+
+\textbf{这节留下的东西：} 生成定理（结合律是唯一关系）与系数环的模空间式解释；下一节转向 $\mathbb{CP}^2$ 的显式计算。
+
+\subsection{$\mathbb{CP}^2$ 的大量子上同调与乘法表}
+\textbf{本节要回答的问题：} 在 $\mathbb{CP}^2$ 上大量子乘法表是什么？结合律给出哪个关系？
+
+\slq{01:04:13}{They just give rise to the classical product, or intersection product, in which, of course, U cup U is P, U cup P is zero, P cup P is zero.}
+在 $\mathbb{CP}^2$ 上，
+\[
+H^*(M;\Lambda_0)=\Lambda_0\langle1,u,p\rangle,
+\]
+其中 $u$ 为超平面类、$p$ 为点类的 Poincaré 对偶。系数环按板书为 $\Lambda_0[[H^*(M)]]\cong\Lambda_0[[P,Q,R]]$（三个形式变量对应一组对偶基；具体字母对应〔?〕）。假设大量子乘法表为
+\[
+u*u=p+Au+B\cdot1,\qquad u*p=Cu+D\cdot1,\qquad p*p=Eu+F\cdot1,\qquad 1*\alpha=\alpha,
+\]
+其中 $A,B,C,D,E,F$ 是系数环中的元素。为什么 $p$ 只以系数 $1$ 出现在 $u*u$ 中、而不出现在 $u*p,p*p$ 中？若 $p$ 是乘积输出，除 $\alpha,\beta$ 外的剩余标记点必须扫出点类；非恒定球面至少扫出二维的东西，这只可能在球面为常值时发生。常值球面给出经典交乘积 $u\cdot u=p,\ u\cdot p=0,\ p\cdot p=0$，这解释了乘法表的第一列。
+
+用结合律 $(u*u)*p=u*(u*p)$：
+\[
+(p+Au+B)\cdot p=u\cdot(Cu+D)
+\]
+\[
+\Rightarrow\quad Eu+F+A(Cu+D)+Bp=C(p+Au+B)+Du.
+\]
+比较 $p,u,1$ 的系数，得 $B=C$、$E=D$，以及
+\[
+\boxed{\,F=BC-AD\,}.
+\]
+
+\slq{01:05:49}{... extracting the identity coefficients we get this relation F equals BC minus AD.}
+
+\zm{乘法表中的 $A,\ldots,F$ 不是常数，而是系数环中的形式幂级数：参数取原点时给出经典乘法，更高次项记录量子上同调修正。讲者反复强调这是“大量子”与“小量子”的差别：大量子乘法带三个参数类，小量子只保留单个 Novikov 参数。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004536.png}
+\caption*{\small 板书截图 [t=01:15:35]：左上为 $H^*(\mathbb{CP}^2;\Lambda_0)$ 与系数环，右上为大量子乘法表；下半板说明 $p$ 作为输出只在常值球面出现，并由结合律推出 $F=BC-AD$；右下角另写有 $\alpha *_V\beta$ 与两类括号的定义（整理者描述）。}
+\end{figure}
+
+\textbf{这节留下的东西：} 关系 $F=BC-AD$；下一问题：怎样从它抽出 $\mathbb{CP}^2$ 的曲线计数 $N_D$？
+
+\subsection{系数提取、除子公理与 Kontsevich 递推}
+\textbf{本节要回答的问题：} 如何从 $F=BC-AD$ 得到曲线计数 $N_D$，并把它们递推算出来？
+
+\slq{01:21:53}{... it's always going to intersect your divisor in D points, where D is its degree.}
+在 $\mathbb{CP}^2$ 上，讲者关心亏格零、次数 $D$ 的曲线计数。按语料原话，相关模空间的维数为 $6D-2$，需要 $3D-1$ 个点约束才能得到零维的可计数空间。令 $N_D$ 为过 $3D-1$ 个一般位置点、次数为 $D$ 的亏格零曲线数。$T$ 是 Novikov 参数，记录曲线的辛面积；$P$ 对应扩充系数环中的点类。把 $A,B,C,D$ 按 $T$ 与点类变量展开，代入 $F=BC-AD$，取 $T^D$ 与相应点类插入的系数。
+
+\zm{语料在此处的指数转写不清：先后出现“$P^{3D-1-1}$”“$P^{3D-1+1}$”等互相不一致的说法。按大量子杯积的定义与次数条件，$F$（$p*p$ 中单位元的系数）在固定次数 $D$、全部插入为点类时，对应 $N_D$；具体的变量幂次本笔记不逐字复述，待回原录像该段核对。}
+
+把这些系数化为 GW 不变量时，要处理其中的 $u$ 类插入。除子公理说：在次数 $D$ 的曲线上再加一个标记点约束到除子（$u$ 的对偶类，即直线）上，计数等于忘掉该标记点后的计数乘以 $D$，因为曲线与除子交于 $D$ 点。因此每从括号中拿出一个 $u$，就乘一次次数 $D$。
+
+把 $F=BC-AD$ 的系数展开、应用除子公理并对 $D_1+D_2=D$ 求和，得到 Kontsevich 递推：
+\[
+N_D=\sum_{\substack{D_1+D_2=D\\ D_1,D_2\ge1}}
+N_{D_1}N_{D_2}\left[
+D_1^2D_2^2\binom{3D-4}{3D_1-2}
+-D_1^3D_2\binom{3D-4}{3D_1-1}
+\right].
+\]
+\zm{上式由 $F=BC-AD$、除子公理和语料片段（如第二项中的“$D_1^3D_2$”、组合数下标“$3D-4,3D_1-1$”）整理；语料中分母阶乘的完整下标有转写噪声。取 $N_1=1$ 时，本式给出 $N_2=1,N_3=12,N_4=620$，与讲者给出的数值一致（整理者已用脚本验算）。}
+
+\slq{01:25:41}{... n3 equals 12, N4 equals 620, and so on.}
+初值 $N_1=1$：过 $3\cdot1-1=2$ 个点的直线唯一，所以 $N_1=1$；递推给出 $N_2=1$（过 5 个一般位置点的圆锥曲线唯一）、$N_3=12$、$N_4=620$，依此类推。讲者说，在他给出这个递推之前，人们并不知道能把这些数算到任意高的次数。
+
+\slq{01:26:13}{... just knowing one curve count in one degree gave you them in all degrees ...}
+结尾的教训：Gromov--Witten 理论与镜像对称中出现的代数结构往往庞大而复杂，但其中很大一部分可由一小部分重构。这里是一个极端情形——只知道一个次数下的一个曲线计数，便得到所有次数；这也是后续镜像对称内容的一个主题。
+
+\textbf{这节留下的东西：} 从 $F=BC-AD$ 到 $N_D$ 的完整递推，以及讲者对“大结构可由小数据重构”的总结。
+
+\section{讲者留下的问题}
+本讲没有明确说出“没搞懂”或“以后再说”的未解决问题。以下三处是讲者主动推迟或未展开的点：
+\begin{itemize}
+\item \textbf{收敛性的严格化}：\srctime{00:15:11} 讲者说 “this is not yet defined. In a sec I'll give the proper definition”，随后在 \S3.3 用原点的形式邻域与完备环处理，本讲内已给出严格表述，不构成遗留问题。
+\item \textbf{系数环的模空间解释}：\srctime{00:56:05} 前后讲者称其为 “moral story”，并说因 Novikov 环与完备化而 “gets a bit obscured”；他把它作为直观而非待证命题提出。
+\item \textbf{Kontsevich 递推的后续应用}：\srctime{00:56:37} 讲者说这个计算 “maybe doesn't have applications later on for what we're going to talk about”；结尾也未布置进一步问题。
+\end{itemize}
+
+\section{术语与记号表}
+\begin{center}\small
+\begin{tabular}{@{}p{5.0cm}p{9.6cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+operad & 运算子；本讲用对称（symmetric）、非单位（non-unital）变体\\
+$\Mbar_{0,n}$ & 亏格零、$n$ 个标记点的稳定曲线模空间\\
+$H_*(\Mbar_{0,n+1})$ & 亏格零 GW 运算的 operad；零次部分给出结合 operad $\mathrm{Ass}$\\
+Gromov--Witten invariants & 亏格零 $J$-全纯曲线计数，带约束与 Novikov 权\\
+$\Lambda_0$ & Novikov 环；形式变量 $T$ 记录曲线辛面积\\
+small quantum cohomology & 小量子上同调；由 operad 态射 $\mathrm{Ass}\to H_*$ 拉回得到\\
+$\alpha *_V\beta$ & 大量子杯积；参数 $V$ 以任意多个标记点插入\\
+$\Lambda_0[[H^*(M)]]$ & 在 $H^*(M)$ 的生成元上添形式变量的完备环\\
+formal neighborhood of origin & 原点形式邻域；处理级数不收敛的工作空间\\
+$\Mbar_{0,k+1}\to\Mbar_{0,4}$ & 遗忘除四点外所有标记点的遗忘映射\\
+dual basis $\alpha^*$ & 对偶基；用于把输入对偶化为输出\\
+$\Mbar_{0,4}$ & 结合律的几何发生地；两个边界点的零维同调关系\\
+$1,u,p$ & $H^*(\mathbb{CP}^2)$ 的生成元：单位、超平面类、点类（对偶于单位）\\
+$A,B,C,D,E,F$ & 大量子乘法表中的系数，属于系数环 $\Lambda_0[[H^*(M)]]$\\
+divisor axiom & 除子公理：插入除子类等于次数 $D$ 乘忘掉该插入后的计数\\
+$N_D$ & 次数 $D$、过 $3D-1$ 个一般位置点的亏格零曲线数\\
+Kontsevich recursion & 用 $N_{D_1},N_{D_2}$（$D_1+D_2=D$）表示 $N_D$ 的递推\\
+$T$ & Novikov 参数；$T^D$ 标记次数 $D$ 的曲线\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\small
+\begin{tabular}{@{}p{2.9cm}p{9.1cm}p{2.4cm}@{}}
+\toprule
+时间 & 主题 & 语料块\\
+\midrule
+\mbox{00:00:17--00:10:01} & 运算子回顾与小量子上同调 & 0--5\\
+\mbox{00:10:05--00:16:16} & 大数量子杯积与收敛性 & 6--8\\
+\mbox{00:16:16--00:21:19} & 结合律的几何图像与遗忘映射 & 9--13\\
+\mbox{00:21:27--00:37:07} & 形式邻域与完备化 & 14--20\\
+\mbox{00:37:08--00:48:46} & 对偶表述与收敛性处理 & 21--26\\
+\mbox{00:48:46--00:51:18} & 运算子生成定理 & 27\\
+\mbox{00:51:19--00:56:05} & 系数环的模空间解释 & 28--30\\
+\mbox{00:56:05--01:03:58} & $\mathbb{CP}^2$ 的大量子上同调与乘法表 & 31--37\\
+\mbox{01:04:13--01:10:27} & 结合律关系与 $\mathbb{CP}^2$ 计数不变量 & 38--40\\
+\mbox{01:10:27--01:19:48} & 系数提取与多项式展开 & 41--47\\
+\mbox{01:19:48--01:23:39} & 除子公理与递归关系 & 48--50\\
+\mbox{01:23:39--01:26:20} & Kontsevich 递推与总结 & 51--54\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{方法与可信度}
+\begin{itemize}[itemsep=0pt,topsep=0.2em]
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表，中文为逐块对照译文；本笔记据此重述，非逐字稿。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854$\times$480），本笔记选用 \texttt{t001640}、\texttt{t002453}、\texttt{t002946}、\texttt{t004536} 四帧。
+\item \textbf{黑板核对}：四张选用截图均经人工看图转写；正文关键公式（大量子杯积、完备化、$\mathbb{CP}^2$ 乘法表、$F=BC-AD$）与截图对应；其余板书未逐符号回帧抽核。
+\item \textbf{质量}：B 级（未核）。ASR 可能听错术语/人名（如 Kontsevich--Manin 被转成“Kiel and Kinsevich-Manin”）；系数提取的幂次与分母下标有转写噪声，已标“待核”或“〔?〕”，未臆造。
+\item \textbf{复核方法}：按时间锚点回看录像；递推数值已用脚本验证至 $N_4=620$；看不清处标〔?〕。
+\end{itemize}
+
+\end{document}

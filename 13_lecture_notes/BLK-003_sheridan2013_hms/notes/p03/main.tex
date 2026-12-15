@@ -1,0 +1,363 @@
+% BLK-003_p03 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\newcommand{\BLKID}{BLK-003\_p03}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.10}
+\setlength{\intextsep}{8pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Lectures on Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 3 讲 · 闭弦不变量与 operad 代数\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=03 · 时长 01:25:26
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p03/BLK-003\_p03\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{12.0cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p03（第 3/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：闭弦不变量与 operad 代数）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 03，cid 47448485\\
+时长 & 01:25:26；形式：黑板（无讲义页）\\
+语料规模 & 82 个 ASR 段 / 61 块 / 12 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做 §5① 的公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲从闭弦 Gromov--Witten 不变量的上同调定义出发，把 Deligne--Mumford 紧化的粘合相容性整理成非幺、非对称 operad 及其上的代数。核心结论：亏格零 GW 不变量使 $H^*(M;\Lambda_0)$ 成为 operad $H_*(\overline M_{0,k+1})$ 上的代数；经与结合 operad 的态射得量子上同调的结合性，并用 $\overline M_{0,4}\cong\C P^1$ 中两个节点点类的同调给出几何证明。整理者认为，本讲的看点不是 GW 的技术定义，而是示范如何把无穷多个相容运算打包成 operad，为开弦的高阶结构铺路。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 复述 GW 不变量：在 $\overline M_{g,k}(M,J,\beta)$ 上把定义域类与取值映射拉回的类积分，等价于用 Poincaré 对偶闭链数曲线。\srctime{00:03:48}
+\item DM 紧化的两类粘合（两条曲线在标记点处粘合、两个标记点碰成结点）给出 GW 不变量的递归相容条件，显式公式被略过。\srctime{00:10:41}
+\item 限制到亏格零并用 Poincaré 对偶把一个标记点变成输出，得到 $\widetilde I_k$，其相容性就是“先插入再整体”等于“先粘合再作用”。\srctime{00:15:00}
+\item 讲者说这条相容性“本该显然”：它无非是先粘合再计数与先分别计数再让两点重合是同一件事；一般亏格也能做，只是组合更繁。\srctime{00:31:01}
+\item 定义非幺、非对称 operad：$P(m)$ 上的 $\circ_i$ 满足三类结合图，$P(m)$ 的元素是“$m$ 个输入、一个输出”的工厂。\srctime{00:36:43}
+\item 给出 operad 上的代数与两个例子（$\mathrm{Ass}$ 对应结合代数、Lie 对应 Lie 代数），并解释 GW 的无穷多运算由模空间的同调/上同调类参数化。\srctime{00:53:31}
+\item 主定理：亏格零 GW 不变量使 $H^*(M;\Lambda_0)$ 成为 $H_*(\overline M_{0,k+1})$ 上的 operad 代数；经 $\mathrm{Ass}$ 的态射得量子上同调结合性，并用 $\overline M_{0,4}$ 的两个节点点类同调给出证明。\srctime{01:12:31}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{Gromov--Witten 不变量与 Deligne--Mumford 紧化的递归相容性}
+\textbf{本节要回答的问题：}本讲从上一讲哪里接着说？GW 不变量如何定义，它带有什么样的“相容性”？
+
+\slq{00:06:06}{the number of $J$-holomorphic curves mapping into $M$, sending the $K$-marked points onto these cycles}
+
+设 $(M,\omega)$ 为辛流形，固定一个殆复结构 $J$，取 $\beta\in H_2(M;\Z)$。记 $\overline M_{g,k}(M,J,\beta)$ 为亏格 $g$、带 $k$ 个标记点、代表类为 $\beta$ 的 $J$-全纯曲线模空间（允许结点）。它带有两个基本映射：
+\[
+\mathrm{ev}=(\mathrm{ev}_1,\dots,\mathrm{ev}_k):\overline M_{g,k}(M,J,\beta)\to M^k,\qquad
+s:\overline M_{g,k}(M,J,\beta)\to\overline M_{g,k},
+\]
+前者记录各标记点的像，后者忘掉映射、只留下定义域的复结构与标记点。这里 $\overline M_{g,k}$ 是亏格 $g$、$k$ 个标记点的 Deligne--Mumford 紧化。取系数在 Novikov 环 $\Lambda_0$ 中，GW 不变量写成
+\[
+I_{g,k}:H^*(\overline M_{g,k})\otimes H^*(M;\Lambda_0)^{\otimes k}\longrightarrow \Lambda_0,
+\]
+\[
+I_{g,k}(\psi;\alpha_1,\dots,\alpha_k)
+=\int_{\overline M_{g,k}(M,J,\beta)} s^*\psi\wedge \mathrm{ev}_1^*\alpha_1\wedge\cdots\wedge \mathrm{ev}_k^*\alpha_k .
+\]
+若 $\psi=\mathrm{PD}(S)$、$\alpha_i=\mathrm{PD}(C_i)$，则 $I_{g,k}$ 有直接的计数解释：数出满足第 $i$ 个标记点 $z_i\in C_i$（$i=1,\dots,k$）、且定义域落在闭链 $S$ 中的 $J$-全纯曲线。用讲者的话，这是“把类拉回模空间再积分”的 Poincaré 对偶图景：把楔积换成闭链相交（块 3--5）。
+
+使这个定义与“模空间边界”发生关系的是 Deligne--Mumford 紧化的两类粘合映射：
+\[
+\overline M_{g_1,k_1+1}\times\overline M_{g_2,k_2+1}\longrightarrow\overline M_{g_1+g_2,k_1+k_2},\qquad
+\overline M_{g,k+2}\longrightarrow\overline M_{g+1,k}.
+\]
+前者把两条曲线的标记点粘成结点（每边损失一个标记点，故只剩 $k_1+k_2$ 个），后者把两个标记点碰成一个结点。这些映射在上同调上诱导拉回，而 GW 不变量应当与这些拉回相容（块 5--7）。讲者本来想写出一般亏格的显式相容公式，但发现需要先为上同调选一组基，而且式子会很“丑”，于是干脆跳到亏格零的表述（块 9--10）。
+
+\zm{板书右上写的是 $H^*(\overline M_{g,k})\otimes H^*(M;\Lambda_0)$（未写 $\otimes k$），口述块 2 明确说取 $k$ 份，这里从口述。积分号下的模空间在板书上是 $\overline M_{g,k}(M,J,\beta)$，但板书的 $\beta$ 小字较模糊〔?〕；对 $\beta$ 的求和以及 $q^\beta$ 系数没有出现在板书上，上式按“固定 $\beta$ 积分”书写，完整的 Novikov 系数约定待核。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t000511.png}
+\caption*{\small 板书截图 [t=00:08:30]：左上为 $\overline M_{g,k}(M,J,\beta)$ 到 $M^k$ 的取值映射与到 $\overline M_{g,k}$ 的忘映射；右上为 $I_{g,k}$ 的定义式、积分式以及“$\psi=\mathrm{PD}(S)$、$\alpha_i=\mathrm{PD}(C_i)$ 时数曲线”的解释。讲者右手指向解释文字；板书小字部分〔?〕（整理者描述）}
+\end{figure}
+
+\noindent\textbf{这节留下的东西：}Deligne--Mumford 紧化的两类粘合映射，以及“GW 不变量与它们相容”这一尚未显式写出的要求；它将成为后面 operad 复合的几何原型。
+
+\subsection{亏格零的 $\widetilde I_k$ 运算与一条相容性公式}
+\textbf{本节要回答的问题：}限制到 $g=0$、并把一个标记点改成“输出”之后，运算和相容性长什么样？
+
+\slq{00:15:00}{restricting to $G$ equals zero and using Poincar\'e duality to turn one of the $K$ marked points into an output}
+
+令 $g=0$。讲者在 $\overline M_{0,k+1}$ 上做 Poincaré 对偶，把 $k$ 个标记点中的一个指定为输出、其余 $k$ 个作为输入，定义运算
+\[
+\widetilde I_k:H_*(\overline M_{0,k+1})\otimes H^*(M)^{\otimes k}\longrightarrow H^*(M).
+\]
+它由配对刻画：对 $S\in H_*(\overline M_{0,k+1})$ 与 $\alpha_1,\dots,\alpha_k,\gamma\in H^*(M)$，
+\[
+\big\langle \widetilde I_k(S,\alpha_1,\dots,\alpha_k),\gamma\big\rangle_M
+= I_{0,k+1}\big(\mathrm{PD}(S),\alpha_1,\dots,\alpha_k,\gamma\big),
+\]
+右边把 $S$ 的对偶上同调类代入 $I_{0,k+1}$ 的第一个变量，而 $\gamma$ 作为额外输入。与一般的 $I_{g,k}$ 相比，这里多做了一次对 $H^*(M)$ 的 Poincaré 对偶，把一份拷贝移到另一边，因此相容性的写法简单得多（块 9--11）。
+
+现在取 $S_1\in H_*(\overline M_{0,k_1+1})$、$S_2\in H_*(\overline M_{0,k_2+1})$ 以及 $1\le i\le k_1$。把 $S_2$ 对应的 $k_2$ 输入运算插进 $S_1$ 运算的第 $i$ 个输入，相容性要求
+\[
+\begin{aligned}
+&\widetilde I_{k_1}\big(S_1,\alpha_1,\dots,\alpha_{i-1},
+\widetilde I_{k_2}(S_2,\alpha_i,\dots,\alpha_{i+k_2-1}),
+\alpha_{i+k_2},\dots,\alpha_{k_1+k_2-1}\big)\\
+&\qquad=\widetilde I_{k_1+k_2}\big(S_1\circ_i S_2,\alpha_1,\dots,\alpha_{k_1+k_2-1}\big),
+\end{aligned}
+\]
+其中 $S_1\circ_i S_2\in H_*(\overline M_{0,k_1+k_2})$ 是粘合映射 $\overline M_{0,k_1+1}\times\overline M_{0,k_2+1}\to\overline M_{0,k_1+k_2}$ 的推前（把第二个球面的输出点与第一个球面的第 $i$ 个标记点粘成结点，二者不再算标记点）。对每个 $i=1,\dots,k_1$ 都有一条这样的等式，$i$ 告诉你结点粘在哪个输入位置（块 14--18）。讲者强调它关于 $S_1,S_2$ 并不对称：“it's not symmetrical between S1 and S2”（块 18）；也提醒这将变成一个 operad 型运算，其实质应是模空间之间映射的同调。
+
+\zm{上式按块 14--18 与录像帧 t=00:26:08 的黑板重排；$S_1\circ_i S_2$ 这个记号是整理者加的，讲者口述只说“粘合”。群作用标号与具体的输入编号可能因口述而省略，待回帧核对。等式的结构（外层 $k_1$ 输入、内层插入第 $i$ 位）正是下一节 operad 结合公理的原型。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t001163.png}
+\caption*{\small 板书截图 [t=00:19:23]：亏格零运算的定义。上方文字“Restrict to $g=0$, and use Poincar\'e duality to turn one of the $k$ marked points into an `output', we define”，下方为 $\widetilde I_k:H_*(\overline M_{0,k+1})\otimes H^*(M)^{\otimes k}\to H^*(M)$（整理者描述）}
+\end{figure}
+
+\noindent\textbf{这节留下的东西：}$\widetilde I_k$ 的输入是模空间同调类（每个同调类给出一个运算）；相容性是一条带位置 $i$ 的“插入等式”，已经具备 operad 结合公理的形状。
+
+\subsection{相容性为何“本该显然”：几何解释与亏格零的选择}
+\textbf{本节要回答的问题：}这条相容性公式的几何含义是什么？能不能不做亏格零？
+
+\slq{00:31:59}{if you can honestly make sense of this picture then it's meant to be obvious}
+
+讲者说，定义 GW 不变量牵涉很多技术细节；但如果能真正理解“这张图”，相容性就应当是显然的。理由是：在第一个球面的定义域模空间里取闭链 $S_1$，在第二个里取闭链 $S_2$，沿粘合映射推前，就得到粘合后模空间中的一个闭链；逐个计数这些曲线，再配合对其中一个因子的 Poincaré 对偶，恰好等于“分别取两个模空间并让这两个点重合”——也就是同一个模空间（块 20--21）。因此这是计数层面的几何恒等式，并不需要先有某种代数框架才成立。
+
+讲者随后承认这段讲法不够有启发性，自己是想把它一带而过（块 21）。关于亏格：高亏格当然也能写出这类相容性，但还必须处理“两个标记点碰成结点”的第二类粘合，组合上更复杂；没有任何理由非做亏格零不可，只是亏格零在代数上更容易打包（块 19）。于是话题转向：“this fits nicely into the algebraic framework of operads”（块 22，00:34:05）。
+
+\zm{讲者在本讲中两次自评这段可能“越讲越糊涂”（块 12、20--21），并明说这部分只是 motivation；所以“显然”是讲者的修辞，不是严格证明。整理者的理解是：相容性来自“先粘合、再数曲线”与“先分别数曲线、再要求标记点重合”是同一个计数。横截性、虚基本类、粗模空间等技术问题沿用第 2 讲，本讲没有重述。}
+
+\noindent\textbf{这节留下的东西：}相容性公式有直接的几何理由；一般亏格也能做，只是组合更繁；接下来把这些相容关系抽象成 operad 的定义。
+
+\subsection{非幺非对称 operad 的定义}
+\textbf{本节要回答的问题：}operad 到底是什么？这里为什么取“非幺、非对称”的版本？
+
+\slq{00:36:43}{a non-unital, non-symmetric operad of vector spaces consists of a collection of vector spaces}
+
+一个向量空间上的非幺、非对称 operad 是一族向量空间 $P(m)$（$m\ge 0$），配以复合映射
+\[
+\circ_i:P(m)\otimes P(n)\longrightarrow P(m+n-1),\qquad 1\le i\le m,
+\]
+满足如下三类结合公理（对 $a\in P(m)$、$b\in P(n)$、$c\in P(\ell)$；为简洁把复合记成 $a\circ_i b$）：
+\[
+(a\circ_i b)\circ_j c=
+\begin{cases}
+(a\circ_j c)\circ_{\,i+\ell-1} b, & j<i,\\[2pt]
+a\circ_i\big(b\circ_{\,j-i+1} c\big), & i\le j\le i+n-1,\\[2pt]
+(a\circ_{\,j-n+1} c)\circ_i b, & j\ge i+n.
+\end{cases}
+\]
+直观上，$P(m)$ 是“有 $m$ 个输入、一个输出”的工厂的空间，$\circ_i$ 是把一个 $n$ 输入工厂的输出塞进另一个工厂的第 $i$ 个输入。非对称意味着不置换因子、输入始终保持原有次序（块 29）；非幺意味着不要求单位元。讲者原话把 $P(m)$ 形容为“a space of factories with $M$ inputs and one output”（块 24），并说复合的相容性正是“这个插入运算的结合性”（块 23--25）。
+
+\zm{上面三类显式指标是按标准 operad 结合公理重排的；讲者在块 24--28 只口述“有三种图，这个可以往左、可以往右，三种图都要交换”，并在块 27 纠正过一处下标（$j-1$），所以具体下标仍需回帧核对。$m\ge 0$ 取自块 22 的明确说法；$P(0)$ 的作用与“非幺”条件讲者没有细说（块 26 转写不清），待核。把元素想成“工厂”是讲者的非正式类比，不是定义的一部分。}
+
+\noindent\textbf{这节留下的东西：}operad 的完整定义（复合 $\circ_i$ + 三类结合图）；“工厂”直觉；非对称即保持输入顺序。下一步是“在这个结构上定义代数”。
+
+\subsection{operad 上的代数：结合与 Lie 两个例子}
+\textbf{本节要回答的问题：}什么叫 operad 上的代数？它和通常的“结合代数”是什么关系？
+
+\slq{00:53:31}{you can define an algebra over an operad}
+
+设 $P$ 是上述 operad。$P$ 上的代数是一个向量空间 $V$，连同映射
+\[
+\Phi_m:P(m)\longrightarrow \Hom(V^{\otimes m},V),\qquad m\ge 0,
+\]
+使得对 $a\in P(m)$、$b\in P(n)$ 有
+\[
+\begin{aligned}
+&\Phi_{m+n-1}(a\circ_i b)(v_1,\dots,v_{m+n-1})\\
+&\qquad=\Phi_m(a)\big(v_1,\dots,v_{i-1},\Phi_n(b)(v_i,\dots,v_{i+n-1}),v_{i+n},\dots,v_{m+n-1}\big).
+\end{aligned}
+\]
+也就是说：先按 operad 的 $\circ_i$ 复合、再作用，等于先把 $b$ 的作用算出来、作为第 $i$ 个输入代入 $a$ 的作用（板书 t=00:55:05；块 43--45）。这正是“结合代数”被 operad 语言重新表述的方式。
+
+例子一：结合 operad $\mathrm{Ass}$ 取 $P(m)$ 为一维（基域 $k$），复合全为恒等映射。它上面的代数正是（非幺）结合代数：$\Phi_2(1)$ 给出乘法 $\mu$；而 $P(3)$ 仍是一维，所以“插入到第一个位置”与“插入到第二个位置”给出同一个元素，于是 $\mu(\mu(v_1,v_2),v_3)=\mu(v_1,\mu(v_2,v_3))$。讲者总结：因为所有变量上都一维，operad 的结构就在说“从一串 $m$ 个元素出发，按任意方式乘起来，最后总得到同一答案”（块 43--45）。
+
+例子二：Lie operad，其上的代数就是 Lie 代数；Lie 代数由括号与 Jacobi 关系定义（块 32）。本讲没有写出 Lie operad 的显式复合，只把它当作“operad 用来定义代数结构”的第二个例子。
+
+\zm{按录像帧 t=00:55:05，$\mathrm{Ass}$ 的板书是 $P(m)=k$（$m\ge 2$），而 $m=0,1$ 时为 $0$〔?〕；块 30 的口述却说“对每个 $m$ 都有一维向量空间”，块 51 又说“ground field in each degree greater than or equal to two”。两处在 $m<2$ 不一致，本笔记从板书与块 51。无论 $P(1)$ 取 $k$ 还是 $0$，用 $\Phi_2(1)$ 定义乘法、用 $P(3)$ 的一维性推出结合性都不受影响；引用此定义时请回帧核对。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t003306.png}
+\caption*{\small 板书截图 [t=00:55:05]：下半为 operad 上代数的定义（$\Phi_m:P(m)\to\Hom(V^{\otimes m},V)$ 及其复合相容式），右侧为 $\mathrm{Ass}$ 的一维分次与恒等复合；上半为 operad 复合相容性公式与两棵树（整理者描述；画面右侧讲者局部入镜）}
+\end{figure}
+
+\noindent\textbf{这节留下的东西：}operad 上代数的定义（把运算实现到 $V$ 上）；$\mathrm{Ass}$ 与 Lie 两个标准例子，以及“operad 编码了所有复合方式的相容性”这一读法。
+
+\subsection{为什么需要 operad：无穷多运算、与目标空间无关的结构}
+\textbf{本节要回答的问题：}结合代数可以一句话定义，为什么 GW 的情形非用 operad 不可？
+
+\slq{00:59:00}{when we get on to open string homological mirror symmetry, then the operad we'll be looking at, very crucially, you have to keep track of all the higher order operations}
+
+讲者回到 GW。GW 不变量给出无穷多个运算，它们由亏格 $g$ 与标记点数 $n$ 参数化（由 $\overline M_{g,n}$ 参数化）；更准确地说，由这些模空间的整个同调/上同调参数化——每个上同调类给出一个运算（块 37）。这些运算如何拼接、满足哪些关系，正是 operad 这套装置所编码的（块 38）。与 $\mathrm{Ass}$、Lie 那种“有限多个运算、有限多个关系”的简单情形不同，这里有无穷多个运算和无穷多个关系（块 36--37）。
+
+关键在于 operad 把两件事分离开来：“有哪些运算、满足哪些方程”只依赖模空间的结构，而与目标空间无关（块 40--41）。因此可以退后一步，先把“运算类型 + 关系”抽象成一个 operad，再研究它如何作用在 $H^*(M;\Lambda_0)$ 上；这就是“operad 上的代数”这一说法的来由（块 39）。关于闭弦与开弦：讲者说闭弦情形也许还能把结构压缩到少数低阶运算，但到开弦同调镜像对称时，必须追踪所有高阶运算、所有 $P(m)$ 及它们的相容性，不能只压缩成某个东西（块 33--34）。讲者还顺带提到：取自由代数时对应的就是 $P(n)$（块 41；口述简略，精确表述待核〔?〕）。
+
+\zm{块 33（00:57:31）中有一句转写为“I don't know if there's a notion of no theory in operad”，`no theory` 疑为 ASR 听错（可能是 homotopy theory 一类术语），本笔记不替讲者补全，在此标〔?〕。块 34 的“压缩/condense”是讲者对闭弦情形的预期，不是本讲的定理；闭弦情形究竟哪些高阶运算可由低阶生成，本讲没有展开。}
+
+\noindent\textbf{这节留下的东西：}无穷多运算与关系需要 operad 来打包；operad 的“类型”与“目标空间上的实现”分离；开弦时高阶运算不可压缩。下一节把这一切落到亏格零 GW 不变量上。
+
+\subsection{主定理与量子上同调结合性的几何证明}
+\textbf{本节要回答的问题：}亏格零 GW 不变量的全部结构，能否精确说成一个 operad 代数？量子上同调的结合性如何从几何上看出？
+
+\slq{01:15:32}{giving the structure of an algebra over the operad, which is the homology of the Deligne-Mumford compactification of genus zero Riemann surfaces with $K$ plus one marked points}
+
+\textbf{主定理}（块 49--50；板书 t=01:20:39）：亏格零 GW 不变量赋予 $H^*(M;\Lambda_0)$ 以 operad
+\[
+P(k)=H_*(\overline M_{0,k+1})
+\]
+上的代数结构；其复合映射由粘合 $\overline M_{0,k+1}\times\overline M_{0,\ell+1}\to\overline M_{0,k+\ell}$ 给出（在点 $i$ 处把第二条曲线的输出粘到第一条曲线的第 $i$ 个标记点），结构映射就是 $\widetilde I_k$。这正是块 48 中“取两条各带 $K+1$、$L+1$ 个标记点的亏格零曲线，指定一个输出，选 $i$，把一条粘到另一条第 $i$ 个点”的代数包装。
+
+\textbf{推论}（块 51--52）：存在 operad 态射
+\[
+\mathrm{Ass}\longrightarrow H_*(\overline M_{0,k+1}),
+\]
+把 $\mathrm{Ass}$ 的每个基元素送到点类 $[\mathrm{pt}]\in H_0(\overline M_{0,k+1})$。因此 $H^*(M;\Lambda_0)$ 带有结合代数结构，也就是上一讲末给出的量子上同调代数。讲者提醒：上一讲只给出了量子上杯积的描述，并没有证明结合性，所以这并非平凡推论。
+
+\textbf{几何证明}（块 54--58）：记量子上杯积为 $\ast$。按上一讲的“扫出闭链”描述，$\alpha\ast\beta$ 是当两个标记点被约束到 $\mathrm{PD}(\alpha),\mathrm{PD}(\beta)$ 时第三个标记点扫出的闭链；于是 $(\alpha\ast\beta)\ast\gamma$ 与 $\alpha\ast(\beta\ast\gamma)$ 对应两组不同的标记点约束构型，直觉上是两个不同的计数问题。关键事实是
+\[
+\overline M_{0,4}\cong \C P^1.
+\]
+这两种构型分别对应 $\C P^1$ 中的两条节点曲线，即两个点类 $[\mathrm{pt}]$；它们同调，因此在量子上同调上定义同一个运算。更显式地，可在 $\overline M_{0,4}$ 中取连接这两个点的路径，考虑一族亏格零 $J$-全纯曲线的模空间、令 $\beta$ 沿路径移动，它扫出一个闭链，其边界恰是结合律方程两项之差（块 57--58）。
+
+\textbf{补充与结束（§12）}：讲者还提到若干定理，说明“是此 operad 上的代数”这一陈述里究竟包含多少结构——它等价于给出与这些模空间基本类对应的全部运算；这是关于亏格零 Deligne--Mumford 紧化同调的定理（块 59，01:24:45）。随后因时间到，讲者感谢听众，并请大家去参加 Ralph 的课后对话（块 60，01:25:13）。
+
+\zm{结合性证明的“路径”论证是讲者口述的几何想法，未展开正则性/紧性条件；从 $\overline M_{0,4}$ 的两个点类同调到量子上杯积结合律的对应，按块 54--58 转述。本帧（t=01:20:39）黑板下方只画出结合性证明的起始示意，尚未画出两条节点曲线的对比，因此上面这段对应关系是从口述整理的，不是对着截图逐字抄录的。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004839.png}
+\caption*{\small 板书截图 [t=01:20:39]：上方左侧定理“亏格零 GW 不变量使 $H^*(M;\Lambda_0)$ 成为 operad $H_*(\overline M_{0,k+1})$ 上的代数”，右侧为态射 $\mathrm{Ass}\to H_*(\overline M_{0,k+1})$ 与推论（量子上同调代数）；下方为结合性证明的起始草图（整理者描述；左下图被讲者手臂部分遮挡〔?〕）}
+\end{figure}
+
+\noindent\textbf{这节留下的东西：}主定理把本讲前半的相容性公式兑现为 operad 代数；推论给出量子上同调的结合性；结合性证明归结为 $\overline M_{0,4}\cong\C P^1$ 中两个点类的同调性。
+
+\section{讲者留下的问题}
+\begin{itemize}
+\item \textbf{operad 中的某个概念，讲者明说不知道。}块 33（00:57:31）说“I don't know if there's a notion of no theory in operad”；`no theory` 应为 ASR 误听，具体所指不明〔?〕。
+\item \textbf{GW 不变量的技术细节被略过。}块 20（00:31:59）说，如果“这张图”能讲通，相容性“本该显然”；块 21（00:33:19）自认是在“skate over”。横截性、虚基本类、粗模空间等技术问题沿用第 2 讲，本讲未重述。
+\item \textbf{更高亏格的打包。}块 19（00:31:00）说高亏格也能写，但还要处理第二类粘合、组合更复杂；本讲只做亏格零，高亏格的显式 operad 结构未给出。
+\item \textbf{补充定理只有陈述、未写细节。}块 59（01:24:45）提到“operad 代数包含多少结构”的定理，但没有写出确切表述，也没有证明。
+\item \textbf{结尾未留明确问题。}块 60（01:25:13）因时间到结束，未说“下次再讲”，只请大家去参加 Ralph 的课后对话。
+\end{itemize}
+
+\section{术语与记号表}
+\begin{center}\small
+\begin{tabular}{@{}p{5.2cm}p{10.6cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+Gromov--Witten invariant $I_{g,k}$ & 计数 $J$-全纯曲线、对上同调类积分得到的不变量，取值于 Novikov 环 $\Lambda_0$。\\
+$\overline M_{g,k}(M,J,\beta)$ & 亏格 $g$、$k$ 个标记点、同调类 $\beta$ 的 $J$-全纯曲线模空间（允许结点）。\\
+$\overline M_{g,k}$ & 亏格 $g$、$k$ 个标记点的 Deligne--Mumford 紧化（只看定义域）。\\
+$s:\overline M_{g,k}(M,J,\beta)\to\overline M_{g,k}$ & 忘掉映射、记住定义域复结构与标记点的映射。\\
+$\mathrm{ev}_i$ & 第 $i$ 个标记点的取值映射，$\mathrm{ev}_i:\overline M_{g,k}(M,J,\beta)\to M$。\\
+Novikov 环 $\Lambda_0$ & 记录全纯曲线能量的系数环；块 47 中听众与讲者提到“$\lambda_0$ coefficients”。\\
+Poincaré duality & 把上同调积分改写成闭链相交的计数图景。\\
+$\widetilde I_k$ & 亏格零 GW 不变量的运算形式：$H_*(\overline M_{0,k+1})\otimes H^*(M)^{\otimes k}\to H^*(M)$。\\
+operad（non-unital, non-symmetric） & 非幺非对称 operad：$P(m)$ 配 $\circ_i:P(m)\otimes P(n)\to P(m+n-1)$，满足结合公理；无单位、不置换输入。\\
+$\circ_i$ & 把第二个运算的输出插入第一个运算的第 $i$ 个输入。\\
+algebra over an operad & 向量空间 $V$ 配 $\Phi_m:P(m)\to\Hom(V^{\otimes m},V)$，与 $\circ_i$ 相容。\\
+结合 operad $\mathrm{Ass}$ & $P(m)=k$（$m\ge 2$），复合为恒等映射；其上的代数是结合代数。\\
+Lie operad & 其上的代数是 Lie 代数；本讲只给例子，未展开复合。\\
+量子上同调 & 由亏格零 GW 不变量的三点运算给出的结合代数；本讲的推论。\\
+$\overline M_{0,4}\cong\C P^1$ & 结合性证明的几何核心：两种构型是两个同调的点类。\\
+点类 $[\mathrm{pt}]$ & $\mathrm{Ass}\to H_*(\overline M_{0,k+1})$ 的像，落在 $H_0$。\\
+coarse moduli space & 粗模空间；块 12--13 中听众问及，讲者确认讨论在粗模空间层面进行，未展开。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\small
+\begin{tabular}{@{}p{2.9cm}p{9.2cm}p{2.0cm}@{}}
+\toprule
+时间 & 主题 & 语料块\\
+\midrule
+00:00:16--00:03:47 & 开场：闭弦不变量与 operad & 0--1\\
+00:03:48--00:10:41 & Gromov--Witten 不变量的上同调定义 & 2--5\\
+00:10:41--00:14:30 & 模空间的递归结构与粘合映射 & 6--8\\
+00:15:00--00:22:18 & 亏格零限制与 $\widetilde I$ 运算的引入 & 9--11\\
+00:22:26--00:31:00 & $\widetilde I$ 运算的相容性公式 & 12--18\\
+00:31:01--00:36:43 & 相容性的几何理解与向 operad 过渡 & 19--22\\
+00:36:43--00:53:31 & 非对称非幺 operad 的定义 & 23--29\\
+00:53:31--00:59:00 & operad 上的代数：结合与 Lie 例子 & 30--33\\
+00:59:00--01:12:31 & 为何需要 operad：高阶运算与自由代数 & 34--48\\
+01:12:31--01:20:04 & 亏格零 GW 不变量构成 operad 代数 & 49--53\\
+01:20:14--01:24:44 & 量子上同调结合性的几何证明 & 54--58\\
+01:24:45--01:25:21 & 补充结构定理与致谢 & 59--60\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表（\texttt{fixes.tsv}）；中文为逐块对照译文；本笔记据此重述，非逐字稿。小节切分为自建大纲，共 12 节，本笔记合并为 7 个主题小节。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854$\times$480）。
+\item \textbf{质量}：B 级（未核）。未做板书公式逐符号回帧抽核、未逐句人工复核译文；ASR 仍可能听错术语/人名（如块 33 的 `no theory`、块 41 的 `associates`、块 43 的 `circle I` 均疑为误听）。公式以语料与板书为准，不静默改错；明显口误仅在“整理者按”中说明。
+\item \textbf{截图}：4 张，取自 \texttt{\_local/notes\_frames/p03/}，对应 t=00:08:30、00:19:23、00:55:05、01:20:39，原样复制到 \texttt{figures/}；图注只描述当前帧可见内容，遮挡或模糊处标〔?〕。
+\item \textbf{复核方法}：按时间锚点回看原录像；看不清处标〔?〕，不臆造；口述中按标准定义重排的 $\circ_i$ 指标与 $\widetilde I_k$ 编号需回帧确认。
+\end{itemize}
+
+\end{document}

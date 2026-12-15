@@ -1,0 +1,406 @@
+% BLK-003_p10 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{titlesec}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titlespacing*{\section}{0pt}{1.2ex plus .2ex minus .2ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus .2ex minus .2ex}{0.3ex}
+
+\newcommand{\BLKID}{BLK-003\_p10}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\QH}{\mathrm{QH}}
+\newcommand{\SH}{\mathrm{SH}}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\SN}{\mathrm{SN}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.04}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 10 讲 · 从开弦到闭弦\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=10 · 时长 01:24:43
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p10/BLK-003\_p10\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{11.4cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p10（第 10/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：从开弦到闭弦）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 10，cid 47511318\\
+时长 & 01:24:43；形式：黑板（无讲义页）\\
+语料规模 & 88 个 ASR 段 / 59 块 / 11 个主题小节 / 板书截图 4 张（整理者从 14 张候选中选出）\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲：开弦侧 Fukaya 范畴如何“看见”闭弦不变量。补 $A_\infty$ 态射与拟等价，说明 Fukaya 范畴在拟等价下确定、凝聚层侧用 DG 增强；回顾 Hochschild 上同调的 Gerstenhaber 结构与 Morita 不变性。闭-开弦映射在 $J$-全纯圆盘内加一个落在 $\alpha$ 对偶闭链上的标记点，边界退化证明它是链映射，并预期为 Gerstenhaber 代数同构，子范畴版本刻画生成性。用圆与“裤子+三叶结”演示：$\mu^3$ 使谱序列微分成为与 $z_1z_2z_3$ 的 Schouten--Nijenhuis 括号，得 $\mathrm{HH}^*(CF^*)$ 同构于 $\mathrm{SH}^*$(裤子) 同构于 $\mathrm{HT}^*(C^3,W=z_1z_2z_3)$。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 本讲目标是“从开弦得到闭弦”：先补讲 A$_\infty$ 态射、拟同构与拟等价，下一讲才讲导出范畴与同调镜像对称的简单例子。\srctime{00:00:55}
+\item A$_\infty$ 态射是一族 $F^s\colon A^{\otimes s}\to B$（$s\ge1$，$\deg F^s=1-s$），满足“把 $\mu_A$ 插入某个 $F$”与“把若干 $F$ 插入 $\mu_B$”之和相等；$F^1$ 是上同调上的链映射，$s=2$ 的方程使 $F^1$ 成为代数同态，$H^*(F^1)$ 是同构时称拟同构。\srctime{00:03:27}
+\item Fukaya 范畴是 A$_\infty$ 范畴，在 A$_\infty$ 拟等价意义下与构造选择无关；只有 $\mu^1,\mu^2$ 的 A$_\infty$ 范畴就是 DG 范畴，凝聚层一侧必须用 DG 增强，镜像对称的等价应是 A$_\infty$ 拟等价。\srctime{00:10:29}
+\item Hochschild 上同调 $\HH^*(C)=H^*(CC^*(C),[\mu,-])$ 天然是 Gerstenhaber 代数；它在拟等价下不变（Morita 不变性），但把 $C$ 换成只保留 $\mu^2$ 的上同调范畴会改变 $\HH^*$，所以必须保留 A$_\infty$ 结构。\srctime{00:14:42}
+\item 闭-开弦映射 $CO\colon \QH^*(M)\to\HH^*(\Fuk(M))$（非紧时用 $\SH^*(M)$）是 Gerstenhaber 代数同态，对“好的” $M$ 预期为同构；若对满子范畴 $C$ 的版本是同构，则 $C$ 生成 Fukaya 范畴。\srctime{00:20:25}
+\item CO 的定义是在定义 Fukaya 结构映射的 $J$-全纯圆盘内再放一个落在 $\PD(\alpha)$ 上的标记点；一维模空间紧化的两类边界退化给出 $\mu\circ CO(\alpha)$ 与 $CO(\alpha)\circ\mu$，于是 $[\mu,CO(\alpha)]=0$，即 CO 是到 Hochschild 上链复形的链映射。\srctime{00:31:25}
+\item 圆柱上的圆：$CF^*(L,L)\cong\C[\theta]/(\theta^2)$，无高阶 A$_\infty$ 运算；HKR 同构给出 $\HH^*\cong\C[[z]][\theta]$，CO 把 $z^n\mapsto e^{nz}$、$\partial/\partial z\mapsto\theta$（讲者称 $95\%$ 确定）。\srctime{00:42:25}
+\item “裤子+三叶结”：$CF^*(L,L)\cong\Lambda(\theta_1,\theta_2,\theta_3)$（向量空间），$\mu^2$ 为外积，$\mu^3(\theta_1,\theta_2,\theta_3)=1$；$\mu^3$ 给出 $\HH^*$ 的类，长度谱序列的 $E_2$ 为底代数的 $\HH^*$、$d_2$ 为与 $\mu^3$ 的括号（即与 $z_1z_2z_3$ 的 Schouten--Nijenhuis 括号），其余微分因分次消失。\srctime{01:13:46}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{A$_\infty$ 态射、拟同构与拟等价}
+\textbf{本节要回答的问题：}上次说“Fukaya 范畴在拟等价意义下与选择无关”，这里的 A$_\infty$ 态射、拟同构、拟等价到底指什么？
+
+\slq{00:00:55}{today I'm going to talk about getting closed string out of open string}
+讲者先交代课程进度：本讲从开弦得到闭弦，下一讲讲导出范畴以及同调镜像对称的一些简单例子；本学期也只剩这两次。然后回头补讲上次没有明确写出的 A$_\infty$ 代数（及范畴）之间的等价概念。
+
+设 $A,B$ 是 A$_\infty$ 代数。一个 A$_\infty$ 态射是一族映射
+\[
+F=\{F^s\colon A^{\otimes s}\to B\}_{s\ge1},\qquad \deg F^s=1-s,
+\]
+对每个 $n\ge1$ 满足（按板书与口述示意）
+\[
+\begin{aligned}
+&\sum_{r+s+t=n}(-1)^{|a_1|+\cdots+|a_r|}
+F^{r+1+t}\bigl(a_1,\dots,a_r,\mu_A^s(a_{r+1},\dots,a_{r+s}),a_{r+s+1},\dots,a_n\bigr)\\
+&=\sum_{k\ge1}\mu_B^{k}\bigl(F^{i_1}(\cdots),\dots,F^{i_k}(\cdots)\bigr).
+\end{aligned}
+\]
+其中右边对所有把若干 $F$（下标之和为 $n$）插入 $\mu_B$ 的方式求和，且“那一边没有符号”；左边则对所有把一个 $\mu_A$ 插入某个 $F$ 的方式求和并带 Koszul 符号。记号与符号的精确形式以原录像为准（待核）。
+
+\slq{00:06:10}{an A-infinity morphism is a souped-up version of an algebra homomorphism}
+取 $n=1$ 的方程得 $F^1\circ\mu_A^1=\mu_B^1\circ F^1$，所以 $[F^1]\colon H^*(A)\to H^*(B)$ 是良定义的链映射。取 $n=2$ 得
+\[
+F^1\bigl(\mu_A^2(a,b)\bigr)
+=\mu_B^2\bigl(F^1a,F^1b\bigr)\ \pm\ \mu_B^1F^2(a,b)\ \pm\ F^2(\mu_A^1a,b)\ \pm\ F^2(a,\mu_A^1b),
+\]
+在微分 $\mu^1$ 的上同调上取类后，$F^1$ 是代数同态。讲者强调这不是全部：由 $\mu^1$ 的上同调得到结合代数只是一部分数据，A$_\infty$ 态射还要追踪所有高阶结合性。A$_\infty$ 态射存在复合；若 $H^*(F^1)$ 是同构，称 $F$ 为拟同构；用完全相同的公式定义 A$_\infty$ 范畴间的 A$_\infty$ 函子，若上同调层面的函子 $F^1$ 是范畴等价，则称 $F$ 为拟等价。一个方便的性质是：A$_\infty$ 拟同构与拟等价总可以在同伦意义下取逆，因此不必像在导出范畴里那样形式地把拟同构取逆。
+
+\zm{这一节的目的是让“独立于构造选择”这句话有精确含义：独立性不是同构，而是存在 A$_\infty$ 拟等价。A$_\infty$ 态射带无穷多个分量 $F^s$，不能只记上同调上的 $F^1$；后面的闭-开弦映射目标正是带这种高阶结构的 Hochschild 上链复形。}
+
+\noindent\textbf{本节留下的东西：}A$_\infty$ 态射的定义与符号；$F^1$ 是上同调上的代数同态；A$_\infty$ 拟同构与 A$_\infty$ 拟等价；它们可在同伦意义下取逆。
+
+\subsection{Fukaya 范畴、DG 增强与 Hochschild 上同调}
+\textbf{本节要回答的问题：}在镜像对称里，开弦一侧和闭弦一侧分别应该用哪个范畴/不变量？上同调范畴为什么不够？
+
+\slq{00:14:42}{it is the cohomology of the Hochschild co-chain complex with the differential that is Gerstenhaber bracket by the structure maps mu}
+上次在若干假设下引入了辛流形 $M$ 的 Fukaya 范畴 $\mathcal F(M)$：它是 A$_\infty$ 范畴，并且至少对那些有意义的版本，在 A$_\infty$ 拟等价意义下独立于构造中的所有选择。代数几何里人们不直接用三角范畴，而用它的 DG 增强；A$_\infty$ 范畴的特例是只有 $\mu^1,\mu^2$ 的范畴，按定义这就是 DG 范畴，凝聚层范畴也有多种 DG 增强方式，并且这些 DG 范畴性质更好（下一讲再谈）。因此 Fukaya 范畴与凝聚层范畴之间的镜像等价，应理解为 A$_\infty$ 拟等价。
+
+接着回忆 A$_\infty$ 范畴 $C$ 的 Hochschild 上同调：
+\[
+\HH^*(C):=H^*\bigl(CC^*(C),\,[\mu,-]\bigr),
+\]
+即 Hochschild 上链复形对“用结构映射 $\mu$（视为 $CC^*(C)$ 的元素）作 Gerstenhaber 括号”这一微分的上同调；讲者指出，上次定义“A$_\infty$ 范畴”的方式正是 $\mu\in CC^*(C)$ 满足结合性方程（$[\mu,\mu]=0$ 的变体）。它自然地是一个 Gerstenhaber 代数。所谓 Morita 不变性定理，本讲用到的版本是：若 $C,D$ 是拟等价的 A$_\infty$ 范畴，则 $\HH^*(C)\cong\HH^*(D)$。
+
+但讲者特别警告，不能把 $C$ 换成它的上同调范畴 $H^*(C)$（即只保留 $\mu^2$ 的 A$_\infty$ 范畴）：
+\slq{00:17:43}{their Hochschild cohomologies are not the same}
+这两个范畴的上同调范畴按定义相同，但它们的 Hochschild 上同调并不相同，所以必须用 A$_\infty$ 版本。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t001084.png}
+\caption*{\small 板书截图 [t=00:18:03]：上半板写 Hochschild 上同调的定义 $\HH^*(C):=H^*(CC^*(C),[\mu,-])$；下半板写它天然是 Gerstenhaber 代数、Morita 不变性“拟等价的 A$_\infty$ 范畴有同构的 Hochschild 上同调”，以及 $Note:\ HH^*(C)\neq HH^*(H^*(C))$ 的警示（整理者描述，非讲者原文）。}
+\end{figure}
+
+\zm{这里把“DG 增强”和“A$_\infty$”放在同一条线索上：DG 范畴是 A$_\infty$ 范畴的高阶运算全为零的特例，而“上同调范畴”不是 DG 增强。Morita 不变性说明 $\HH^*$ 确实是开弦范畴的不变量，但只在 A$_\infty$ 层面成立；这也解释了为什么后面的 $\HH^*(CF^*)$ 计算必须把 $\mu^3$ 纳入。}
+
+\noindent\textbf{本节留下的东西：}Fukaya 范畴的 A$_\infty$ 拟等价意义下的独立性；DG 范畴 = 只含 $\mu^1,\mu^2$ 的 A$_\infty$ 范畴；$\HH^*(C)=H^*(CC^*(C),[\mu,-])$ 的定义；Morita 不变性；$\HH^*(C)\neq\HH^*(H^*(C))$。
+
+\subsection{闭-开弦映射：动机、预期性质与生成性}
+\textbf{本节要回答的问题：}闭弦不变量（量子上同调/辛上同调）与开弦不变量（Fukaya 范畴的 Hochschild 上同调）之间有什么关系？
+
+\slq{00:20:25}{It's expected to be an isomorphism for nice M.}
+闭弦一侧是量子上同调 $\QH^*(M)$（$M$ 非紧时换成辛上同调 $\SH^*(M)$），开弦一侧是 Fukaya 范畴的 Hochschild 上同调 $\HH^*(\mathcal F(M))$。存在一个 Gerstenhaber 代数的自然同态
+\[
+CO\colon \QH^*(M)\longrightarrow \HH^*\bigl(\mathcal F(M)\bigr)
+\]
+（非紧时 $CO\colon \SH^*(M)\to \HH^*(\mathcal F(M))$），称为闭-开弦映射。讲者先讲哲学再讲定义，列出以下预期与现状：
+
+\begin{itemize}
+\item 对“好的” $M$，预期 $CO$ 是同构。对 Weinstein 流形，从 $\SH^*(M)$ 到 wrapped Fukaya 范畴的 $\HH^*$ 的版本，如果 Bourgeois、Ekholm、Mandela、Eliashberg（人名按转写，待核）的工作被完成并纳入合适框架，则会成立。紧流形也有一些保证同构的准则，但这些准则比“是同构”更弱，细节尚未做出（[t=00:21:34]）。
+\item 反例/警示：若 $M$ 是非紧的而只取紧 Fukaya 范畴、不扩大到 wrapped，则可能失败；讲者以 Kodaira--Thurston 流形为例，那里很难找到好的拉格朗日子流形，Fukaya 范畴甚至可能是空的，他的判断是“真正的问题是 Fukaya 范畴不对——几何的拉格朗日子流形不足以看见正确的开弦理论”。物理学家设想的对象还包括 $M$ 的基本类、余各向同性膜（co-isotropic branes），以及 Sergei Gukov 报告中把基本类当作 Fukaya 范畴对象来得到纽结不变量的做法（[t=00:22:53]--[t=00:25:32]）。
+\item 它还应当尊重比 Gerstenhaber 代数更多的操作子（operadic）结构。确切结构取决于 $M$ 的类型（Calabi--Yau、Fano、非紧、Landau--Ginzburg），不同情形在 Fukaya 范畴上有不同的额外代数结构，从而在 $\HH^*$ 上有不同的操作子结构；例如量子上同调不只是 Gerstenhaber 代数，而是上同调场论。措辞上，讲者说这方面的文献他并不完全清楚（[t=00:26:53]）。
+\item 生成性判据：若 $C$ 是 Fukaya 范畴的满子范畴，并且能从 $\QH^*$ 构造到 $\HH^*(C)$ 的闭-开映射，且这个映射是同构，那么 $C$ 在适当意义下生成 Fukaya 范畴（[t=00:29:49]）。这可以看成“只看有限多个拉格朗日子流形”是否足够。讲者承认 Fukaya 范畴当然有太多对象；可能拼凑出非同构的古怪例子，但镜像对称研究中几乎总是先看有好的生成集的例子。
+\end{itemize}
+
+\zm{“生成性”把关于单个流形 $M$ 的整体不变量 $\QH^*(M)$ 压缩到有限子范畴的 $\HH^*(C)$ 上，这正是后面用裤子曲面上的一个三叶结（或有限个非紧拉格朗日子）来读出整个 wrapped Fukaya 范畴/辛上同调的动机。}
+
+\noindent\textbf{本节留下的东西：}$CO$ 的来源与目标；Gerstenhaber 代数同态；对好 $M$ 的“预期同构”；wrapped 版本与紧版本的差别；操作子结构的预期；$C$ 生成 Fukaya 范畴的判据。
+
+\subsection{闭-开映射的定义与链映射证明}
+\textbf{本节要回答的问题：}给定 $\alpha\in\QH^*(M)$，$CO(\alpha)$ 作为 Hochschild 上链具体怎么数？为什么它是链映射？
+
+\slq{00:33:56}{we put an additional marked point in the interior of the disk and constrain it to lie on a cycle Poincare dual to the cohomology class alpha}
+沿用上次对 $J$-全纯圆盘模空间的图示记号。设 $\alpha$ 是量子上同调中的一个类。定义 $CO(\alpha)$ 为一个 Hochschild 上链：取 Fukaya 范畴态射空间的生成元 $p_1,\dots,p_s$，数边界落在相应拉格朗日子流形上的 $J$-全纯圆盘，这些圆盘与定义 Fukaya 结构映射时用的完全一样，但额外要求圆盘内部有一个标记点，并把它限制在与 $\alpha$ Poincaré 对偶的闭链 $\PD(\alpha)$ 上：
+\[
+CO(\alpha)(p_1,\dots,p_s)=\sum_{\beta}\#\left\{
+\begin{array}{c}
+J\text{-holomorphic disks with boundary on the }L_i,\\
+\text{one interior marked point constrained to } \PD(\alpha)
+\end{array}\right\}_{\beta}T^{\omega(\beta)}\,p_0 .
+\]
+这里讲者用闭链代表上同调类，相当于把量子上同调的微分视为零（“不会损失多少”）；求和按圆盘同调类 $\beta$ 计面积。他的断言是：
+
+\slq{00:34:51}{this rule for defining C-O defines a chain map from quantum cohomology to our Hochschild cochain complex}
+证明看这个模空间一维分支的 Gromov 紧化的边界。为得到紧模空间要加入两类边界点（以圆盘图示）：一类产生一个冒出的圆盘，其贡献形如 $\mu\circ CO(\alpha)$（或 $CO(\alpha)\circ\mu$，取决于圆圈位置）；另一类中内部标记点留在同一分支，与边界上的 $\mu$ 结合后给出 $CO(\alpha)\circ\mu$。于是两类边界之和为零，即
+\[
+\mu\circ CO(\alpha)\ \pm\ CO(\alpha)\circ\mu=0
+\ \Longleftrightarrow\
+[\mu,CO(\alpha)]=0
+\ \Longleftrightarrow\
+\delta\,CO(\alpha)=0 ,
+\]
+所以 $CO(\alpha)$ 是 Hochschild 上链复形中的闭链。若在链层面工作（例如辛上同调），标记点也可能碰 PD($\alpha$) 闭链的边界，此时还要追踪 $D\,CO+CO\,D=0$，但这里用闭链足以说明 $CO$ 良定义到 $\HH^*$（[t=00:38:16]--[t=00:39:32]）。讲者还说，类似地考察稍加巧妙的圆盘模空间可以证明 $CO$ 同时尊重 Gerstenhaber 代数的代数结构与 Lie 结构；代数结构的证明写在他的笔记里，本讲为看显式例子而跳过（[t=00:39:32]）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002393.png}
+\caption*{\small 板书截图 [t=00:39:52]：上板为闭-开映射公式 $CO(\alpha)(p_1,\dots,p_s)=\sum \#(\text{圆盘内标记点在 }\PD(\alpha)\text{ 上})\,T^{\omega(\beta)}p_0$ 与“This defines a chain map”；下板是证明的两类边界退化示意（两个圆盘分别标 $CO(\alpha)$、$\mu$）以及 $[\mu,CO(\alpha)]=0$。右下被讲者身体遮挡处〔?〕（整理者描述）。}
+\end{figure}
+
+\zm{证明的本质是“数一维模空间的边界”：同一几何对象的两种退化方式给出两个代数组合，Stokes/紧化说它们之和为零。右板还写了 $CO$ 良定义到 $\HH^*$；由于 $\delta=[\mu,-]$，闭链条件正是 $CO(\alpha)$ 在 Hochschild 上同调中定义类。}
+
+\noindent\textbf{本节留下的东西：}$CO(\alpha)$ 的计数定义；链映射 $CO\colon(\QH^*(M),0)\to(CC^*(\mathcal F(M)),\delta)$；$[\mu,CO(\alpha)]=0$ 的边界证明；$CO$ 也保持 Gerstenhaber 的积与括号（证明略）。
+
+\subsection{圆柱与圆：无高阶结构的例子与 HKR 同构}
+\textbf{本节要回答的问题：}最简单的例子——圆柱上的一个圆——如何计算 $CO$ 与 $\HH^*$？什么时候不需要高阶 A$_\infty$ 结构？
+
+\slq{00:45:07}{for the circle there's no higher A-infinity structure involved this is actually an isomorphism as A-infinity algebras}
+取 $M$ 为圆柱（$\cong\C^*$），$L$ 为绕圆柱一圈的圆。如之前所见，
+\[
+CF^*(L,L)\cong H^*(S^1)\cong \C[\theta]/(\theta^2),
+\]
+有生成元 $\theta$，$\theta^2=0$；这里不需要 Novikov 环，因为 $M$ 是恰当辛流形、$L$ 是恰当拉格朗日子流形（$\omega=d\theta$，且原函数限制到 $L$ 上恰当），由 Stokes 定理给定模空间中所有全纯圆盘面积相同，所以可以定义在 $\C$ 上而非 Novikov 域上。这个同构保持代数结构，而且圆的上同调上没有更高阶 A$_\infty$ 结构，因而这是 A$_\infty$ 代数同构（讲者先说了句“分次原因”，随即更正为“并不是因为分次原因，但确实没有高阶结构”，[t=00:45:07]--[t=00:45:39]）。
+
+于是只需计算代数的 Hochschild 上同调。所需的是 HKR（Hochschild--Kostant--Rosenberg）同构的一个特例：对 $n$ 个反对易生成元 $\theta_1,\dots,\theta_n$，
+\[
+\HH^*\bigl(\C[\theta_1,\dots,\theta_n],0\bigr)
+\cong \C[[z_1,\dots,z_n]]\otimes_\C\Lambda(\theta_1,\dots,\theta_n)
+=\C[[z_1,\dots,z_n]][\theta_1,\dots,\theta_n],
+\]
+映射由 $\Phi\mapsto \Phi(Z,\dots,Z)$ 给出，其中 $Z=\sum_i z_i\theta_i$；$z_i$ 被当作数可交换到前面，$\theta_i$ 是代数 $\Lambda$ 中的元素，$\Phi(Z,\dots,Z)$ 需要作对称化（[t=00:46:43]--[t=00:49:26]）。
+
+讲者接着给镜照自身的例子：$\SH^*(\C^*)$ 同构于 $\C^*$ 的切向上同调（$\C^*$ 的镜像仍是 $\C^*$），而 $CO$ 把 $z^n$ 送到 $e^{nz}$、把 $\partial/\partial z$ 送到 $\theta$。他没有把计算完全写出，并在黑板上打了警告记号：“我很有信心这是正确答案，但昨天写的时候把自己搞糊涂了，所以也许该放个警告，我 $95\%$ 确定这是对的”（[t=00:51:21]--[t=00:53:43]）。
+
+\zm{这里有两处需回原录像核对：其一，讲者把外代数 $\Lambda(\theta_1,\dots,\theta_n)$ 的 HKR 像说成形式幂级数环 $\C[[z]]$；通常对有限维外代数 HKR 给出的是多项式环 $\C[z]$，此处照语料/口述记录，不擅自改动。其二，$z^n\mapsto e^{nz}$、$\partial/\partial z\mapsto\theta$ 是讲者自称 $95\%$ 确定的结果，且未完整写出，引用前必须核对。}
+
+\noindent\textbf{本节留下的东西：}圆柱/圆例子中 $CF^*\cong\C[\theta]/(\theta^2)$、无高阶结构；恰当情形下无需 Novikov 环；HKR 同构的公式与显式映射；$CO$ 的 $z^n\mapsto e^{nz}$、$\partial/\partial z\mapsto\theta$（待核）。
+
+\subsection{三叶结拉格朗日量与低阶 A$_\infty$ 结构}
+\textbf{本节要回答的问题：}下一个最简单的、真有非平凡 A$_\infty$ 结构的例子是什么？它的生成元、$\mu^1$、$\mu^2$ 和 $\mu^3$ 如何？
+
+\slq{00:54:19}{it's crucial that we take it into account to even for this closed open map to be well defined}
+取 $M$ 为裤子曲面（pair of pants），$L$ 为一条三叶结型的拉格朗日子流形。讲者称这是他最喜欢的例子，但先声明它有几个困难：$L$ 是浸入的（immersed），既有哲学困难也有技术困难，对这个例子来说尚可接受。因为 $L$ 浸入，它除了用 Hamiltonian 推离产生的交点外，本来就有自交点；每个自交点给出自同态代数的两个生成元，而不是一个。
+
+底层上同调给出生成元 $1$ 和 $\theta_1\wedge\theta_2\wedge\theta_3$；三个自交点各给出两个生成元：
+\[
+\begin{aligned}
+CF^*(L,L)&=C^*(L)\oplus\C\langle \theta_1,\theta_2\wedge\theta_3,\ \theta_2,\theta_3\wedge\theta_1,\ \theta_3,\theta_1\wedge\theta_2\rangle\\
+&\cong \Lambda(\theta_1,\theta_2,\theta_3)\qquad(\text{仅作为向量空间}).
+\end{aligned}
+\]
+之所以每个交点有两个生成元，是因为 $CF^*(L,L)$ 的动机来自 $L$ 与其小 Hamiltonian 推离 $\phi(L)$ 的 Floer 上同调：$1$ 与 $\theta_1\wedge\theta_2\wedge\theta_3$ 来自底空间（圆周）的 Morse 上同调，而每个原有自交点产生 $L$ 与 $\phi(L)$ 的两个交点，分别标为 $\theta_i$ 与相应的二次外积（[t=00:57:45]--[t=00:59:55]）。
+
+微分与乘积为
+\[
+\mu^1=\text{Morse 微分}=0,\qquad
+\mu^2(\theta_1,\theta_2)=\theta_1\wedge\theta_2,\quad
+\mu^2(\theta_2,\theta_1)=-\theta_1\wedge\theta_2,
+\]
+$\mu^1=0$ 纯粹是拓扑原因：任取两个生成元之间都不存在拓扑带状图（strip），唯一可能的 Morse 微分项是沿曲面绕行的两条长带状图，它们相消（[t=00:59:55]--[t=01:01:43]）。$\mu^2$ 由裤子曲面两侧的三角形圆盘给出，说明在 $\mu^2$ 层面自同态代数就是外代数：
+\[
+\bigl(CF^*(L,L),\mu^2\bigr)\cong\bigl(\Lambda(\theta_1,\theta_2,\theta_3),\wedge\bigr)
+\quad\text{作为代数}.
+\]
+还差高阶运算。讲者说 $\mu^3$ 同样来自看同一个三角形，只是换一种看法（一个退化顶点）：
+\[
+\mu^3(\theta_1,\theta_2,\theta_3)=1 .
+\]
+他说这个例子之所以好，是只需核对非常有限的信息（数全纯三角形与这个退化圆盘）；并且虽然这里只处理紧拉格朗日子流形，这些数据“或多或少告诉了你整个 wrapped Fukaya 范畴以及辛上同调的结构”（[t=01:06:30]--[t=01:08:01]）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004329.png}
+\caption*{\small 板书截图 [t=01:12:08]：上板左侧为裤子曲面上的三叶结 $L$ 与生成元标注，右侧为 $CF^*(L,L)=C^*(L)\oplus C\langle\theta_1,\theta_2\wedge\theta_3,\theta_2,\theta_3\wedge\theta_1,\theta_3,\theta_1\wedge\theta_2\rangle$ 及 $\mu^1=0$；下板为 $\mu^2(\theta_1,\theta_2)=\theta_1\wedge\theta_2$、$\mu^2(\theta_2,\theta_1)=-\theta_1\wedge\theta_2$，以及“We also have $\mu^3(\theta_1,\theta_2,\theta_3)=1$”（整理者描述）。}
+\end{figure}
+
+\zm{这一节是整讲的转折：前面圆的上同调没有高阶运算，$\HH^*$ 只需代数 HKR；这里 $\mu^3\neq0$ 第一次出现，而它恰好是使后面的闭-开映射有定义、并使 $\HH^*$ 计算偏离底代数 $\HH^*$ 的关键。讲者反复强调“即使只是要让 CO 有定义，考虑它也是至关重要的”。}
+
+\noindent\textbf{本节留下的东西：}裤子+三叶结的生成元与分次；$\mu^1=0$；$\mu^2$ 为外积；$\mu^3(\theta_1,\theta_2,\theta_3)=1$；$\mu^3$ 对 CO 良定义与 $\HH^*$ 计算的关键性。
+
+\subsection{$\mu^3$ 的 Hochschild 类与 $\HH^*$ 的谱序列计算}
+\textbf{本节要回答的问题：}$\mu^3$ 在 Hochschild 上同调中对应什么类？如何用它算出 A$_\infty$ 版本的 $\HH^*(CF^*(L,L))$，并与辛上同调比较？
+
+\slq{01:18:43}{the differential on the next page of the spectral sequence is going to be given by bracket with mu3}
+先在 $\HH^*$ 层面看 $\mu^3$。对底代数 $\Lambda(\theta_1,\theta_2,\theta_3)$，HKR 给出
+\[
+\HH^*\cong \C[[z_1,z_2,z_3]][\theta_1,\theta_2,\theta_3].
+\]
+$\mu^3$ 只在输入 $(\theta_1,\theta_2,\theta_3)$ 时非零（输出 $1$），用 HKR 映射 $\Phi\mapsto\Phi(Z,Z,Z)$、$Z=\sum z_i\theta_i$ 评估时，它从三个位置分别挑出 $\theta_1,\theta_2,\theta_3$ 的系数，得到类 $z_1z_2z_3$（差一个非零常数；[t=01:13:46]--[t=01:15:14]）。讲者说，$\mu^3$ 的系数正是来自 $\HH^*$ 的形变理论：用逐阶形变的论证，知道代数结构与最低非平凡 A$_\infty$ 映射后可固定 A$_\infty$ 拟同构的系数，从而把 A$_\infty$ 结构确定到拟同构为止（[t=01:15:14]）。
+
+计算 A$_\infty$ 版本的 $\HH^*$：给 Hochschild 上链复形按输入个数 $s$ 滤过（即“长度”滤过），微分按它降低长度的多少展开。于是谱序列的 $E_2$ 页就是 $A$ 作为代数的 $\HH^*$（上面已用 HKR 算出）：
+\[
+E_2=\HH^*\bigl(\Lambda(\theta_1,\theta_2,\theta_3)\bigr)
+\cong \C[[z_1,z_2,z_3]][\theta_1,\theta_2,\theta_3],
+\qquad
+d_2=\{\mu^3,-\}.
+\]
+这里 $\mu^3$ 对应的类为 $z_1z_2z_3$，而 Hochschild 上链复形上的 Gerstenhaber 括号经 HKR 对应到 Schouten--Nijenhuis 括号，所以 $d_2$ 就是与 $z_1z_2z_3$ 的 Schouten--Nijenhuis 括号；其他微分因分次原因全部消失（[t=01:20:39]--[t=01:21:39]）。最终（按板书）
+\[
+\HH^*\bigl(CF^*(L,L)\bigr)\cong
+H^*\Bigl(\C[[z_1,z_2,z_3]][\theta_1,\theta_2,\theta_3],\ \delta=[z_1z_2z_3,-]\Bigr),
+\]
+\[
+\SH^*(\text{裤子})\cong
+H^*\Bigl(\C[[z_1,z_2,z_3]][\theta_1,\theta_2,\theta_3],\ \delta=[z_1z_2z_3,-]\Bigr)
+\cong \HT^*\bigl(\C^3,\ W=z_1z_2z_3\bigr).
+\]
+讲者补充：辛上同调“是同一样东西，只是用多项式而不是形式幂级数”，那才是与裤子曲面的镜像——Landau--Ginzburg 模型 $W=z_1z_2z_3$——相配的切向上同调（[t=01:21:39]--[t=01:23:48]）。他强调，如果不加这个与 $z_1,z_2,z_3$ 的括号，那么这是完全不同的链复形；加上括号后，这个复形的生成元与裤子曲面的辛上同调生成元之间才有自然的一一对应，所以括号对得到正确答案至关重要，而它正来自高阶 A$_\infty$ 乘积 $\mu^3$（[t=01:23:48]--[t=01:24:17]）。最后他说“快五点了，大概应该停在这里”。
+
+在这之前，讲者还插入了一段关于非紧拉格朗日子流形的说明（语料小节第 10 节）：若 $L$ 是沿圆柱行走的一条线，wrapped 版本中 Hom 空间由交点生成，即使 Hamiltonian 推离 $\phi$ 在无穷远处绕无穷多圈、有无限多个生成元也可以；此时不需要 Novikov 环，因为每类全纯圆盘面积拓扑地固定；对这条非紧拉格朗日子流形得到 $\C[z,z^{-1}]$，其生成元对应向上走的 $z^n$ 与向下走的 $z^{-n}$，这是镜像对称的一个例子，其中 $O$ 是 $\C^*$ 的结构层（[t=01:09:15]--[t:11:48]）。但他没有正式引入非紧理论，本讲例子仍坚持用紧拉格朗日子流形，并说三叶结（浸入的）大概也可以用三个非紧嵌入拉格朗日子流形组装出来，因为它们生成 wrapped 范畴（[t=01:06:30]--[t=01:09:14]）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t005043.png}
+\caption*{\small 板书截图 [t=01:24:02]：结尾板书先写“Then all other differentials vanish”，再写
+$\HH^*(CF^*(L,L))\cong H^*\bigl(\C[[z_1,z_2,z_3]][\theta_1,\theta_2,\theta_3],\delta=[z_1z_2z_3,-]\bigr)$，
+下一行写 $\SH^*(\text{裤子})$ 与同一复形同构，并 $\cong \HT^*(\C^3,W=z_1z_2z_3)$；讲者手指向辛上同调一行（整理者描述）。}
+\end{figure}
+
+\zm{这里的谱序列论证是“形变理论”式的：$E_2$ 只看底代数的 $\HH^*$，$d_2$ 是 $\mu^3$ 的一阶效应，其余微分因分次消失，于是 A$_\infty$ 版本只需计算一个一阶微分。需回帧核对的是：讲者口述（[t=01:21:39]）说辛上同调一侧用“多项式而非形式幂级数”，但板书两行都写作 $\C[[z_1,z_2,z_3]]$（放大截图所见）；此外 $\HH^*$ 一侧板书可能写作 $\C[z]$ 也可能写作 $\C[[z]]$，本笔记按截图/语料记录并在正文保留这一不一致（待核）。}
+
+\noindent\textbf{本节留下的东西：}$\mu^3$ 的 HKR 类 $z_1z_2z_3$；长度滤过谱序列、$E_2$ 与 $d_2=[z_1z_2z_3,-]$；$\HH^*(CF^*(L,L))$ 的最终描述；与 $\SH^*(\text{裤子})\cong\HT^*(\C^3,W=z_1z_2z_3)$ 的镜像比较；非紧/wrapped 版本的旁注。
+
+\section{讲者留下的问题}
+\begin{itemize}
+\item \textbf{闭-开弦映射对好 $M$ 是否真是同构？} 讲者说紧流形的准则“比它是同构要弱”，细节尚未做出；Weinstein 情形也取决于 Bourgeois--Ekholm--Mandela--Eliashberg 的工作被完成并纳入框架。见 [t=00:21:34]--[t=00:22:49]。
+\item \textbf{超过 Gerstenhaber 的操作子结构到底是什么？} 取决于 $M$ 是 Calabi--Yau、Fano、非紧还是 Landau--Ginzburg；“如果这在文献里，那我就彻底搞糊涂了”。见 [t=00:26:53]--[t=00:29:49]。
+\item \textbf{是否存在使 $CO$ 非同构的 $M$？} 讲者期待这样的例子可能很古怪，但镜像对称已知的例子里很少见；没有给出反例。见 [t=00:29:49]--[t=00:31:24]。
+\item \textbf{$\C^*$ 上的具体 $CO$ 公式尚未核对。} 讲者承认前一天没写出来，$z^n\mapsto e^{nz}$、$\partial/\partial z\mapsto\theta$ 只有 $95\%$ 把握，并在黑板打了警告记号。见 [t=00:51:21]--[t=00:53:43]。
+\item \textbf{非紧/wrapped 版本未展开。} 讲者说没来得及介绍非紧拉格朗日子流形的版本；能否仅用三个非紧嵌入拉格朗日子流形表示三叶结只是“确信可以”，未在本讲证明。见 [t=01:06:30]--[t=01:09:14]。
+\item \textbf{课程安排。} 本学期只剩两次课，下一讲讲导出范畴与同调镜像对称的简单例子。见 [t=00:00:15]--[t=00:00:55]。
+\end{itemize}
+
+\section{术语与记号表}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{4.7cm}p{9.7cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+A$\infty$ algebra / category & 带运算 $\mu^1,\mu^2,\dots$ 的代数/范畴；$\mu$ 满足高阶结合性（$[\mu,\mu]=0$）。\\
+A$\infty$ morphism & 一族 $F^s\colon A^{\otimes s}\to B$（$s\ge1$，次数 $1-s$）满足高阶交换方程。\\
+quasi-isomorphism & $H^*(F^1)$ 为同构的 A$_\infty$ 态射；A$_\infty$ 范畴版本称 quasi-equivalence（拟等价）。\\
+$\mathcal F(M)$ / Fukaya category & 辛流形 $M$ 的 Fukaya 范畴；A$_\infty$ 范畴，在拟等价意义下与构造选择无关。\\
+DG category / DG enhancement & 只含 $\mu^1,\mu^2$ 的 A$_\infty$ 范畴；凝聚层范畴须带 DG 增强。\\
+$CC^*(C)$ & Hochschild 上链复形；“$\mu$ 插入上链”之类映射构成的空间。\\
+$\HH^*(C)=H^*(CC^*(C),[\mu,-])$ & Hochschild 上同调；本讲的开弦不变量。\\
+Gerstenhaber algebra & 分次交换结合积与次数 $1$ 的 Lie 括号相容的代数结构。\\
+Morita invariance & 拟等价的 A$_\infty$ 范畴有同构的 Hochschild 上同调。\\
+$\QH^*(M)$ & 量子上同调；闭弦不变量（紧 $M$）。\\
+$\SH^*(M)$ & 辛上同调；非紧时的闭弦类似物。\\
+$CO$ & 闭-开弦映射 $\QH^*(M)\to\HH^*(\mathcal F(M))$（或 $\SH^*(M)\to\HH^*$）。\\
+wrapped Fukaya category & 非紧情形下把拉格朗日子流形在无穷远处缠绕纳入的 Fukaya 范畴。\\
+generation（生成） & 若 $CO\colon \QH^*(M)\to\HH^*(C)$ 为同构，则满子范畴 $C$ 生成 Fukaya 范畴。\\
+HKR isomorphism & Hochschild--Kostant--Rosenberg 同构；本讲写出外代数的 $\HH^*\cong\C[[z]][\theta]$。\\
+Schouten--Nijenhuis bracket & 多向量场上的分次 Lie 括号；经 HKR 对应 Hochschild 的 Gerstenhaber 括号。\\
+Novikov ring & 记录全纯圆盘面积/同调类的系数环；恰当情形下本讲不需要。\\
+Landau--Ginzburg model & 裤子曲面的镜像（$\C^3,W=z_1z_2z_3$）。\\
+$\HT^*$ & 切向上同调（讲者口述）；板书记号照录。\\
+$\mu^3$ / 三叶结 & 三叶结例子中 $\mu^3(\theta_1,\theta_2,\theta_3)=1$；它给出 $\HH^*$ 中的类 $z_1z_2z_3$。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{2.55cm}p{9.0cm}p{1.9cm}@{}}
+\toprule
+时间 & 主题 & 语料块\\
+\midrule
+00:00:15--00:00:55 & 开场与课程安排 & 0--0\\
+00:00:55--00:10:29 & A$_\infty$ 态射与拟等价 & 1--6\\
+00:10:29--00:13:42 & Fukaya 范畴与 DG 增强 & 7--8\\
+00:13:42--00:20:25 & Hochschild 上同调与 Morita 不变性 & 9--13\\
+00:20:25--00:26:53 & 闭-开弦映射的动机与预期 & 14--18\\
+00:26:53--00:31:24 & 高阶结构与生成性 & 19--22\\
+00:31:25--00:42:13 & 闭-开映射的定义与性质 & 23--28\\
+00:42:25--00:53:44 & 圆柱上的闭-开映射 & 29--35\\
+00:53:46--01:06:31 & 三叶结拉格朗日量与低阶 A$_\infty$ 结构 & 36--44\\
+01:06:31--01:13:46 & 高阶积 $\mu^3$ 与非紧拉格朗日量 & 45--49\\
+01:13:46--01:24:39 & $\mu^3$ 与 Hochschild 上同调计算 & 50--58\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表（\texttt{fixes.tsv}）；中文为逐块对照译文；本笔记据此重述，非逐字稿。本讲共 88 个 ASR 段，对齐为 59 块、11 个主题小节。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854$\times$480），选自 \texttt{\_local/notes\_frames/p10/} 的 14 张候选帧中的 4 张（\texttt{t001084}、\texttt{t002393}、\texttt{t004329}、\texttt{t005043}）。
+\item \textbf{质量}：B 级（未核）。未做板书公式逐符号回帧抽核、未逐句人工复核译文；ASR 仍可能听错术语/人名（例如“Bourgeois--Ekholm--Mandela--Eliashberg”中的人名、$\HT^*$ 的写法）。
+\item \textbf{已知待核}：(i) $\mu^3$ 的 HKR 类常数因子；(ii) 讲者口述辛上同调用“多项式而非形式幂级数”与结尾板书 $\C[[z]]$ 的对应；(iii) 外代数 HKR 像写 $\C[[z]]$ 还是 $\C[z]$；(iv) A$_\infty$ 态射方程中下标与 Koszul 符号的精确形式。
+\item \textbf{复核方法}：按时间锚点回看原录像对应分钟；板书看不清的地方以〔?〕标示，不臆造。
+\end{itemize}
+
+\end{document}

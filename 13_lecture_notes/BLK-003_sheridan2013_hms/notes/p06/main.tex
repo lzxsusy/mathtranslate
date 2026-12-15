@@ -1,0 +1,429 @@
+% BLK-003_p06 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\newcommand{\BLKID}{BLK-003\_p06}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\delbar}{\bar\partial}
+\newcommand{\QH}{\mathrm{QH}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\Sing}{\operatorname{Sing}}
+
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.06}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 6 讲 · 闭弦 B 模型与镜像对称\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=06 · 时长 01:27:23
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p06/BLK-003\_p06\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{12.0cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p06（第 6/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：闭弦 B 模型与镜像对称）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 06，cid 47512904\\
+时长 & 01:27:23；形式：黑板（无讲义页）\\
+语料规模 & 101 个 ASR 段 / 71 块 / 10 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做 §5① 的公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲把闭弦镜像对称写成两个 Gerstenhaber 代数的同构：辛侧量子上同调与复侧 B 模型切向上同调，一般需经 Novikov 域的自同构（镜像映射）对齐。讲者先更正上次说法，把 Landau--Ginzburg 的 B 模型定义为层复形的超上同调，并在临界点孤立时用 Koszul 拟同构化为奇异子概形坐标环；再引入 Kodaira--Spencer 类，给出关键对应 $[\omega]\leftrightarrow\KS(T\partial/\partial T)$。随后以椭圆曲线、$\C P^1$ 热身，最后对 $\C P^{n+1}$ 中 Fano 超曲面作商构造，导出超平面类关系；三次曲面 27 条直线是应用，$a=n+1$ 时还有只影响 KS 类的修正项。整理者判断：本讲旨在把两侧同构落到可计算，而非证明镜像对称。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 闭弦 B 模型在 Landau--Ginzburg 情形应定义为层复形 $(\Lambda^\bullet T_M,[W,-])$ 的超上同调，而非先取上同调再逐点计算。\srctime{00:04:52}
+\item 当 $W$ 有孤立临界点时，局部 Koszul 型拟同构把 $\HT^\bullet(M,W)$ 化为奇异子概形的坐标环 $\bigoplus_{p}\mathcal O_p/\mathcal I_p$。\srctime{00:10:36}
+\item Kodaira--Spencer 类把基方向切向量送到纤维的 $H^1(T_{M_b})$，是短正合列长正合列中的连接同态；对 LG 族则给出 $\HT^\bullet(M_b,W_b)$ 中的类。\srctime{00:20:29}
+\item 闭弦镜像对称猜想：$\QH^\bullet(M)$ 与 $\HT^\bullet(\check M)$ 在 Novikov 域 $\Lambda$ 的某个自同构（镜像映射）下同构。\srctime{00:28:46}
+\item 两侧形变的对应是 $[\omega]\leftrightarrow\KS(T\partial/\partial T)$，其中 $T\partial/\partial T$ 在辛侧映到 $\QH^2(M)$ 中的辛形式类。\srctime{00:46:08}
+\item $\C P^1$ 的镜像是 $\check W=Tz+Tz^{-1}$，其 Jacobi 环给出 $\Lambda[z]/(z^2-1)$；同构把 $z$ 送到 $2Tz$，镜像映射把 $T$ 送到 $4T^2$。\srctime{00:52:03}
+\item 对 $\C P^{n+1}$ 中次数 $a\le n+1$ 的超曲面，镜像由 $(\widetilde M,\widetilde W)/\Gamma$ 给出；$\Gamma$-不变 Jacobi 环把 $\KS(T\partial_T)$ 化为 $\frac{n+2}{a}U$，从而约束超平面类，并可用于数三次曲面上的 27 条直线。\srctime{01:05:30}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{闭弦 B 模型：从 Gerstenhaber 代数到超上同调}
+\textbf{本节要回答的问题：}Landau--Ginzburg 情形的闭弦 B 模型应定义在什么对象上？为什么是超上同调，临界点孤立时又如何计算？
+
+\slq{00:04:52}{to be the hyper-cohomology of this complex of sheaves}
+讲者先回顾闭弦两侧已知的结构。辛侧：Gromov--Witten 不变量使 $H^\bullet(M)$ 成为 Novikov 环上的 Gerstenhaber 代数，但那里的 Lie 括号平凡，所以只剩分次交换结合代数。复侧：对全纯切丛的外代数取上同调得到切向上同调，乘积为外积、括号为 Schouten--Nijenhuis 括号；再给 $M$ 配一个正则函数（或全纯函数）$W$，就得到 Landau--Ginzburg（LG）模型。此时外代数配上微分 $[W,-]$ 成为层复形，其切向上同调、即闭弦 B 模型，定义为该复形的\textbf{超上同调}（或对复形作用右导出整体截面函子）。讲者明确更正上次的说法：先取这个带微分复形的上同调，只是计算超上同调的谱序列中的一页，并不是定义本身。
+
+解析地，当 $M$ 是 $\C$ 上的非奇异簇时，这个超上同调可由取值于全纯多向量场的光滑 $(0,q)$-形式复形计算：
+\[
+\Bigl(\bigoplus_q \Omega^{0,q}(M)\otimes\Lambda^\bullet T_M^{1,0},\ \delbar+[W,-]\Bigr),
+\qquad [W,\alpha]=\iota_{dW}\alpha,
+\]
+其中 $[W,-]=\iota_{dW}$ 来自 Schouten--Nijenhuis 括号的定义。由于 $[W,-]$ 会降低多向量场的自然分次，与微分的常规走向相反，讲者把两个分次相加，把对象看成 $\Z/2$-分次的 Gerstenhaber 代数。
+
+当 $W$ 有孤立临界点时，奇异集零维，层复形局部是 $W$ 的偏导数的 Koszul 复形，并且拟同构于只在一处有上同调的复形 $\mathcal O/\mathcal I$，其中 $\mathcal I=\operatorname{im}(dW)$：
+\[
+\mathcal O\xleftarrow{\,dW\,}T_M
+\xleftarrow{\,[W,-]_{\mathrm{SN}}\,}\Lambda^2T_M\leftarrow\cdots,
+\qquad
+\HT^\bullet(M,W)\cong H^0(\mathcal O/\mathcal I)
+=\bigoplus_{p\in\Sing(W)}\mathcal O_p/\mathcal I_p .
+\]
+也就是说，闭弦 B 模型等于 $W$ 的奇异子概形的坐标环，即各临界点局部环的直和。若 $M$ 是仿射簇，则没有高阶层上同调，复形退化为 $R$ 模复形：整体切向量（$k$-导子）与 $dW$ 的缩并。
+
+\zm{转写把 $\HT^\bullet$ 记成 “$H^*(M,W)$”、把奇异集记成 “singular set”，并多次把微分说成 “bracket with W”；本笔记按板书统一为 $\HT^\bullet(M,W)$、$\Sing(W)$ 与 $[W,-]$，数学内容未改。讲者说“上次说错了，是 Chris Brav 指出的”，指第 5 讲中的定义，不是本讲新证。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t000786.png}
+\caption*{\small 板书截图 [t=00:13:06]：右上写 “$\HT^*(M,W)$ is a $(\Z/2)$-graded Gerst. alg.”；下方为 $W$ 有孤立临界点时的复形 $\mathcal O\xleftarrow{dW}T_M\xleftarrow{[W,-]_{\mathrm{SN}}}\Lambda^2T_M\leftarrow\cdots$、拟同构到 $\mathcal O/\mathcal I$，以及 $\mathcal I=\operatorname{im}(dW)$、$\HT^*(M,W)\cong H^0(\mathcal O/\mathcal I)=\bigoplus_{p\in\Sing W}\mathcal O_p/\mathcal I$；右侧讲者的手臂与纸张遮住少量板书（整理者描述）。}
+\end{figure}
+
+\noindent\textbf{这节留下的东西：}闭弦 B 模型是超上同调 $\HT^\bullet(M,W)$；$W$ 有孤立临界点时等于奇异子概形的坐标环；仿射情形可降为 $R$ 模复形。
+
+\subsection{Kodaira--Spencer 类与一族 LG 模型}
+\textbf{本节要回答的问题：}如何从一族流形（或一族 LG 模型）得到上同调类，从而为镜像映射提供“形变方向”的刻度？
+
+\slq{00:20:29}{is a connecting homomorphism in the corresponding long exact sequence in sheaf cohomology}
+考虑解析族 $\pi\colon M\to B$，纤维 $M_b=\pi^{-1}(b)$ 为光滑复流形（之后会用代数版本）。取 $V\in T_bB$，把它提升为 $M$ 上全纯切丛的光滑截面 $\widetilde V$；$\delbar\widetilde V$ 是取值于 $T_M$ 的 $(0,1)$-形式，限制到纤维上给出 $H^1(M_b,T_{M_b})$ 中的类。这就是 Kodaira--Spencer 映射
+\[
+\kappa\colon T_bB\longrightarrow H^1(M_b,T_{M_b}),\qquad
+\kappa(V)=[\delbar\widetilde V\,|_{M_b}].
+\]
+等价地，有全纯向量丛短正合列
+\[
+0\to T_{M_b}\to T_M|_{M_b}\to \pi^*T_B\to 0,
+\qquad
+\kappa\colon H^0(T_B)\to H^1(T_{M_b}),
+\]
+而 $\kappa$ 正是层上同调长正合列中的连接同态。对一族 LG 模型，即再加一个全空间上的全纯函数、限制到每个纤维给出 $W_b$，讲者只讨论仿射情形（“这是我在文献里找到的唯一情形”）：取 $V$ 的局部全纯提升 $\widetilde V$，定义
+\[
+\kappa(V)=\bigl[\widetilde V(W_b)\bigr]\in \HT^\bullet(M_b,W_b),
+\]
+并指出此定义不依赖提升的选取。至于非仿射情形，讲者说有一个“显然的猜测”，但没有展开。
+
+\zm{转写把 $M_b$、$T_{M_b}$ 压成 “MB”“TM”“Tn”，把图上的短正合列读得残缺；上面的层论写法按右侧黑板可见的 $0\to T_{M_b}\to T_M\to\pi^*T_B\to 0$ 与标准 Kodaira--Spencer 构造整理。LG 版本中“把提升作用在 $W$ 上”可理解为沿基方向对超势求导；讲者未给出分次与良定义性的详细证明。}
+
+\noindent\textbf{这节留下的东西：}KS 类是连接同态；对 LG 族它给出 $\HT^\bullet(M_b,W_b)$ 中的类；非仿射情形在文献中仍只有猜测。
+
+\subsection{闭弦镜像对称的陈述与镜像映射}
+\textbf{本节要回答的问题：}闭弦镜像对称的精确猜想是什么？为什么要把系数从 $\Lambda_0$ 换成 $\Lambda$？镜像映射是什么样的自同构？
+
+\slq{00:28:46}{mirror symmetry predicts if m is mirror to m check}
+讲者先说明系数：A 模型与 B 模型一般在 Novikov 环 $\Lambda_0$ 上定义，但若把生成元 $T$ 逆出来、在
+\[
+\Lambda=\Lambda_0[T^{-1}]
+=\Bigl\{\sum_\lambda c_\lambda T^\lambda:\ c_\lambda\in\C,\ \lambda\in\R,\ \lambda\to+\infty\Bigr\}
+\]
+上工作，不仅更容易证明两侧等价，也更容易把定义写正确。此时 $\Lambda$ 是域，并且代数闭。于是猜想可以表述为：若辛流形 $M$ 的镜像是 $\Lambda$ 上的簇 $\check M$，则存在 $\Lambda$ 的自同构 $\varphi$（镜像映射），使
+\[
+\begin{array}{ccc}
+\QH^\bullet(M) & \xrightarrow{\ \sim\ } & \HT^\bullet(\check M)\\[2pt]
+\uparrow & & \uparrow\\
+\Lambda & \xrightarrow[\ \sim\ ]{\ \varphi\ } & \Lambda
+\end{array}
+\]
+交换；即左边的量子上同调与右边的切向上同调在“基域经 $\varphi$ 扭转”后是同构的 $\Lambda$-代数。换一种说法：把两侧看作 $\operatorname{Spec}\Lambda$ 上的族，它们只在基上作一次形式变量替换后才匹配。
+
+讲者补充了镜像映射的性质与猜想的边界：在他知道的例子里，镜像映射常来自形式幂级数环 $\C[[T]]\subset\Lambda$ 的自同构，再提升为 $\Lambda$ 的自同构，提升的选取有歧义；它只需对 $T$-进滤过连续，本质上由 $T$ 送到首项为 $T$ 的常数倍的形式幂级数决定。猜想对环面簇中的 Calabi--Yau 与 Fano 超曲面等一大批例子成立，但并非对任意簇都成立：通常要求该族在 $\Lambda_0$ 上有一条具有最大幂幺单值化的好退化纤维；“并非所有簇都有这样的退化”，只有物理文献中的一些猜想尝试越过这一限制。若 $M$ 非紧而是 Liouville 流形，则辛侧要换成辛上同调；此外镜像也可能不再是簇，而是 LG 模型。讲者说更一般的表述“希望下次讲座能看到”。
+
+\zm{转写把镜像记成 “M check”，把 $\Lambda,\Lambda_0$ 记成 lambda；本笔记统一记号。图中左右两列是同一猜想的两个方向（$M$ 与 $\check M$ 互换），讲者口头用 “transitive” 一带而过，指的应是这种对称性，而非严格传递性定理。}
+
+\noindent\textbf{这节留下的东西：}猜想的精确形式与镜像映射；适用范围的边界（最大幂幺单值退化、Liouville 情形的辛上同调、LG 镜像）；下次讲座将给更一般的表述。
+
+\subsection{镜像映射与形变：关键对应 $[\omega]\leftrightarrow\KS(T\partial/\partial T)$}
+\textbf{本节要回答的问题：}镜像映射与两侧的形变论如何对应？为什么辛形式的类对应 $T\partial/\partial T$ 的 Kodaira--Spencer 类？
+
+\slq{00:46:08}{the class of the symplectic form in quantum cohomology corresponds to the Kodaira-Spencer class of T del del T in tangential cohomology}
+讲者回到第一讲的图景：存在扩张的辛模空间与扩张的复模空间，前者与量子上同调相关，后者与切向上同调相关；它们的切空间分别由 $\operatorname{Spec}\Lambda$ 的切空间映入。黑板把这一图景写成 $M_{\mathrm{symp}}\leftrightarrow M_{\mathrm{cplx}}$ 以及 $\operatorname{Spec}\Lambda\cong\operatorname{Space}\Lambda$ 的交换图。在辛侧，由 $\operatorname{Spec}\Lambda$ 参数化的族就是固定一个辛形式 $\omega$ 再作常数倍缩放；在复侧，$\Lambda$ 上的一族簇给出从 $\operatorname{Spec}\Lambda$ 到复结构模空间的映射，其切映射正是 Kodaira--Spencer 映射的代数类比。于是，辛侧把 $T\partial/\partial T$ 送到 $[\omega]\in\QH^2(M)$，而在镜像同构下
+\[
+[\omega]\ \longleftrightarrow\ \KS\!\left(T\frac{\partial}{\partial T}\right).
+\]
+用板书的另一张图说：$\QH^\bullet(M)\cong T M^{\mathrm{ext}}_{\mathrm{symp}}$，$\HT^\bullet(\check M)\cong T M^{\mathrm{ext}}_{\mathrm{cplx}}$，二者经 $\operatorname{Spec}\Lambda$ 的镜像映射对齐。讲者强调，这一对应让我们能控制“两侧等价”究竟意味着什么，并开始写具体例子；书上的“镜像映射是 $\Lambda$ 的自同构”与这里的几何图景是同一件事的两面。
+
+\zm{这块是“第一讲图景”的简写：$M_{\mathrm{symp}}$、$M_{\mathrm{cplx}}$ 分别是辛结构与复结构的模空间，$\operatorname{Spec}\Lambda\cong\operatorname{Space}\Lambda$ 是同一形式族的代数/解析两种写法。讲者边说边改口、观众插话，转写无法逐字还原图形；以上按 $t=00:42:26$ 的板书与 $t=00:46:08$ 的口述整理，图中的箭头方向以板书为准。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002547.png}
+\caption*{\small 板书截图 [t=00:42:26]：上方括号注记 “often mirror map comes from an autom. of $\C[[T]]\subset\Lambda$”；其下 “A general feature of M.S. (of first lecture)” 之后写 $M_{\mathrm{symp}}\leftrightarrow M_{\mathrm{cplx}}$，以及 $\operatorname{Spec}\Lambda\xrightarrow{\sim}\operatorname{Space}\Lambda$ 的交换图；左下角讲者的手臂与纸张略微入镜（整理者描述）。}
+\end{figure}
+
+\noindent\textbf{这节留下的东西：}$[\omega]\leftrightarrow\KS(T\partial/\partial T)$；两侧形变方向由镜像映射对齐；镜像映射常来自 $\C[[T]]$ 自同构的提升。
+
+\subsection{热身：环面—椭圆曲线与 $\C P^1$—Landau--Ginzburg}
+\textbf{本节要回答的问题：}最简单的两个例子里，镜像两侧的代数结构是什么？为什么说闭弦不变量在这些例子里“信息不多”？
+
+先看 $M=T^2$。因为不存在非常值 $J$-全纯球面映入环面，量子杯积不被形变，等于经典杯积，所以
+\[
+\QH^\bullet(T^2)\cong \bigwedge\nolimits^\bullet_\Lambda(\Lambda^2)
+\]
+（两个生成元上的外代数）。其镜像是 $\Lambda$ 上的光滑椭圆曲线；它的切向上同调同样同构于两个生成元上的外代数：解析地图景下椭圆曲线的全纯切丛平凡，有整体截面 $\partial/\partial z$，而 $H^\bullet(\mathcal O)$ 秩为 $2$，用 Dolbeault 上同调即得生成元 $d\bar z$ 与 $\partial/\partial z$ 上的外代数。讲者评论：闭弦不变量在椭圆曲线这里相当无聊；开弦不变量与高亏格 Gromov--Witten 不变量才更有意思，但后者不在本讲范围。
+\slq{00:50:47}{as far as closed string invariants are concerned go, it's pretty boring.}
+
+再看 $M=\C P^1$。两个点类的量子杯积因那条 $J$-全纯球面而等于基本类，从而 $z^2=T\cdot 1$（而不是 $0$）：
+\[
+\QH^\bullet(\C P^1)=\Lambda[z]/(z^2-T).
+\]
+其镜像不再是簇，而是仿射 LG 模型
+\[
+\check M=\operatorname{Spec}\Lambda[z,z^{-1}],\qquad
+\check W=Tz+Tz^{-1},
+\]
+它有孤立奇点。$T$ 在 $\Lambda$ 中可逆，于是
+\[
+\operatorname{Jac}(\check W)
+=\Lambda[z]\Big/\Bigl(\frac{d\check W}{dz}\Bigr)
+=\Lambda[z]/(T-Tz^{-2})
+=\Lambda[z]/(z^2-1),
+\]
+而 Kodaira--Spencer 类为
+\[
+\KS(T\partial_T)
+=\Bigl[T\frac{\partial\check W}{\partial T}\Bigr]
+=\bigl[Tz+Tz^{-1}\bigr]
+=\bigl[2Tz\bigr],
+\]
+最后一步用到在 Jacobi 环中 $z^2=1$，故 $z^{-1}=z$。讲者给出的环同构为
+\[
+z\longmapsto 2Tz,\qquad T\longmapsto 4T^2,
+\]
+并指出可检验下图交换：$z^2=T$ 在左边映为 $(2Tz)^2=4T^2z^2=4T^2$，在右边正是 $T\mapsto 4T^2$。这里 $T\mapsto 4T^2$ 就是镜像映射；$z$ 对应辛形式的类，另一侧对应 Kodaira--Spencer 类。
+\slq{00:52:03}{So the mirror here is a Landau-Ginzburg model.}
+
+\zm{转写此处把 $d\check W$ 说成 “dwt minus tz to the minus 2”，把 $z^{-1}=z$ 说成 “z inverse equals z in this tangential cohomology”，还把 $T$ 说成可逆；按 $t=00:57:19$ 的板书，计算正是上述三行。讲者只断言同构与交换性“可以检验”，没有在本讲展开为什么系数是 $2$ 与 $4$。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t003439.png}
+\caption*{\small 板书截图 [t=00:57:19]：多块黑板。左上：“NB. Our $A_\infty$ and B models will be defined over $\Lambda_0$ in general, but it's easier to prove they're equivalent if we work over $\Lambda=\Lambda_0[T^{-1}]=\{\sum c_\lambda T^\lambda,\ c_\lambda\in\C,\ \lambda\in\R,\ \lambda\to+\infty\}$”。右上：“MS predicts, if $M\leftrightarrow\check M=$ variety$/\Lambda$ then $\QH^*(M)\cong\HT^*(\check M)$”，下标注明 “as $\Lambda$-algebras”，并有 $\Lambda\xrightarrow{\sim}\Lambda$ 的 mirror map。左下：$\Lambda[z]/z^2=T\to\Lambda[z]/z^2=1$、竖向 $\Lambda\to\Lambda$、$T\mapsto 4T^2$（左半被讲者遮住）。右下：$\QH^\bullet(M)\cong TM^{\mathrm{ext}}_{\mathrm{symp}}$、$\HT^\bullet(\check M)\cong TM^{\mathrm{ext}}_{\mathrm{cplx}}$、$T\frac{\partial}{\partial T}\mapsto[\omega]\in\QH^2(M)$，以及 $[\omega]\leftrightarrow\KS(T\frac{\partial}{\partial T})$（整理者描述）。}
+\end{figure}
+
+\noindent\textbf{这节留下的东西：}两个显式镜像对；$\C P^1$ 中 $T$ 可逆使 Jacobi 环计算可行；椭圆曲线的闭弦不变量信息量少，开弦与高亏格才有更多内容。
+
+\subsection{Fano 超曲面的镜像：商构造与 Jacobi 环}
+\textbf{本节要回答的问题：}如何把 $\C P^{n+1}$ 中的 Fano 超曲面写成带商构造的 LG 镜像？镜像一侧的 Jacobi 环与 Kodaira--Spencer 类如何计算？
+
+设 $M$ 是 $\C P^{n+1}$ 中次数为 $a$ 的光滑超曲面，取标准辛形式，并限制在单调 Fano 范围 $a\le n+1$。讲者先写“未商”的镜像：
+\[
+\widetilde M=\mathbb A^{n+2}_\Lambda
+=\operatorname{Spec}\Lambda[u_1,\dots,u_{n+2}],
+\]
+\[
+\widetilde W=-u_1\cdots u_{n+2}+T\sum_{i=1}^{n+2}u_i^a
+\qquad\bigl(-a!\,T^{n+2}\ \text{若 }a=n+1\bigr).
+\]
+这已经是一个仿射 LG 模型，但并不恰好是光滑次数 $a$ 超曲面的镜像；还须对群
+\[
+\Gamma=\ker\!\left((\Z/a)^{n+2}\xrightarrow{\ \Sigma\ }\Z/a\right)
+\]
+取商。$\Gamma$ 通过 $a$ 次单位根作用在 $\widetilde M$ 上：$(u_i)\mapsto(\zeta_i u_i)$，$\zeta_i^a=1$，$\prod_i\zeta_i=1$。$\widetilde W$ 是 $\Gamma$-不变的，因为每个 $u_i^a$ 不变，而乘积 $u_1\cdots u_{n+2}$ 被乘上 $\prod_i\zeta_i=1$；于是可定义
+\[
+\check M=\widetilde M/\Gamma,\qquad
+\check W=\widetilde W\ \text{诱导的超势}.
+\]
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004978.png}
+\caption*{\small 板书截图 [t=01:22:57]：四块板书。左上：$\C P^1$ 镜像的两环同构 $\Lambda[z]/z^2=T\to\Lambda[z]/z^2=1$、$\Lambda\to\Lambda$、$T\mapsto 4T^2$。右上：$M=\text{smooth deg-}a\text{ hypersurface}$，$\widetilde M=\mathbb A^{n+2}_\Lambda=\operatorname{Spec}(\Lambda[u_1,\dots,u_{n+2}])$，$\widetilde W=-u_1\cdots u_{n+2}+T\sum_{i=1}^{n+2}u_i^a\ (-a!\,T^{n+2}\text{ if }a=n+1)$，$\Gamma=\ker\bigl((\Z/a)^{n+2}\xrightarrow{\Sigma}(\Z/a)\bigr)$ 经 $a$ 次单位根乘坐标函数 $u_1,\dots,u_{n+2}$ 作用。左下：$\widetilde W$ 是 $\Gamma$-不变，故定义 $\check M=\widetilde M/\Gamma$、$\check W$；并写 $\HT^*(\check M,\check W)\supset\HT^*(\widetilde M,\widetilde W)^\Gamma\cong\Jac(\widetilde W)^\Gamma\cong\Lambda[u_1,\dots,u_{n+2}]^\Gamma/\langle\partial\widetilde W/\partial u_i\rangle^\Gamma$。右下：$\partial\widetilde W/\partial u_i=-u_1\cdots\widehat{u_i}\cdots u_{n+2}+aTu_i^{a-1}$，在 $\Jac$ 中 $u_1\cdots u_{n+2}=aTu_i^a$，取乘积得 $(u_1\cdots u_{n+2})^{n+1}=a^{n+2}T^{n+2}(u_1\cdots u_{n+2})^{a-1}$。最下方有少量听众头部（整理者描述）。}
+\end{figure}
+讲者说，为了做本讲的计算，不需要算 $\check M$ 上完整的切向上同调；它包含 $\Gamma$-不变部分：
+\[
+\HT^\bullet(\check M,\check W)
+\supset \HT^\bullet(\widetilde M,\widetilde W)^\Gamma
+\cong \operatorname{Jac}(\widetilde W)^\Gamma
+\cong
+\Lambda[u_1,\dots,u_{n+2}]^\Gamma
+\Big/\Bigl\langle\frac{\partial\widetilde W}{\partial u_i}\Bigr\rangle^\Gamma .
+\]
+不变量环由 $u_i^a$ 与 $U:=u_1\cdots u_{n+2}$ 生成。求导得
+\[
+\frac{\partial\widetilde W}{\partial u_i}
+=-u_1\cdots\widehat{u_i}\cdots u_{n+2}+aT u_i^{a-1}.
+\]
+在 Jacobi 环中乘以 $u_i$ 即得 $U=aT u_i^a$；对所有 $i$ 取乘积，得到$\Gamma$-不变部分的一条关系：
+\[
+U^{n+1}=a^{n+2}T^{n+2}U^{a-1}.
+\]
+由于 $T$ 可逆，$u_i^a=U/(aT)$ 都是 $U$ 的倍数，可以全部消去；故 $\Gamma$-不变 Jacobi 环是单生成元代数
+\[
+\operatorname{Jac}(\widetilde W)^\Gamma
+\cong \Lambda[U]\Big/\bigl(U^{n+1}-a^{n+2}T^{n+2}U^{a-1}\bigr).
+\]
+最后计算向量场 $T\partial/\partial T$ 的 Kodaira--Spencer 类：它等于 $T\sum_i u_i^a$ 在 Jacobi 环中的类，即
+\[
+\KS(T\partial_T)
+=\Bigl[T\sum_{i=1}^{n+2}u_i^a\Bigr]
+=\Bigl[\frac{n+2}{a}\,U\Bigr].
+\]
+\slq{01:00:00}{To do that we have to quotient it by a certain group, which we call gamma}
+
+\zm{转写把次数写成 “degree A”、把 $\widetilde M$ 写成 “M check twiddle”，本笔记按板书 $t=01:22:57$ 统一为 $a$ 与波浪号。板书右上生成元一行简写为 $\Lambda[u_1^a,\dots,u_n^a,u_1\cdots u_n]$，按上下文与口述应为 $n+2$ 个变量及其乘积。不变量环由 $u_i^a$ 与 $U$ 生成是标准事实。$\Gamma$ 的“和映射”与 $\prod\zeta_i=1$ 的对应在转写中较绕，这里按“乘以单位根后乘积不变”的原话统一。}
+
+
+\noindent\textbf{这节留下的东西：}镜像 LG 模型 $(\widetilde M,\widetilde W)/\Gamma$；$\Gamma$-不变 Jacobi 环的单生成元表示及 $\KS(T\partial_T)=\frac{n+2}{a}U$；完整 $\HT^\bullet(\check M,\check W)$ 还含其他部分，本讲只用这一拷贝。
+
+\subsection{量子上同调中的超平面类与三次曲面上的 27 条直线}
+\textbf{本节要回答的问题：}辛侧的 $\Gamma^*$-不变部分如何与镜像 Jacobi 环对应？由此得到超平面类在量子上同调中的什么关系，又怎样数三次曲面上的直线？
+
+取该超曲面的 Fermat 代表。对偶群
+\[
+\Gamma^*=(\Z/a)^{n+2}\big/\langle(1,1,\dots,1)\rangle
+\]
+同样通过乘以 $a$ 次单位根作用在 $M$ 上。由 Lefschetz 超平面定理，$M$ 的上同调在中间维数有额外生成元，但它们都不是 $\Gamma^*$-不变的；$\Gamma^*$-不变部分只剩下从环绕射影空间限制下来的类。讲者说 $\QH^\bullet(M)^{\Gamma^*}$ 由超平面类 $D$ 生成，并取辛形式
+\[
+[\omega]=(n+2)D,
+\]
+可以把它想成 $n+2$ 个坐标超平面的并的 Poincaré 对偶。镜像同构把辛形式类送到 Kodaira--Spencer 类，因此
+\[
+[\omega]\longmapsto \KS(T\partial_T),\qquad
+D\longmapsto \frac{1}{n+2}\KS(T\partial_T)=\frac{1}{a}U.
+\]
+讲者说，把上面 $\Lambda[U]/(U^{n+1}-a^{n+2}T^{n+2}U^{a-1})$ 的表示与这个对应结合，就知道 $D$ 在量子上同调中必须满足一条关系；这条关系包含该超曲面 Gromov--Witten 不变量的非平凡信息。
+\slq{01:16:34}{contains non-trivial information about Gromov-Witten invariants of this guy}
+
+讲者随后说明最高 Fano 次数 $a=n+1$ 的特殊修正：此时 $\widetilde W$ 中要多加常数项 $-a!\,T^{n+2}$。它是 $u$ 的常数项，不影响 Jacobi 环；但它对 $T\partial/\partial T$ 的导数是 $-(n+2)a!\,T^{n+2}$，会改变 Kodaira--Spencer 类：$\KS(T\partial_T)=\frac{n+2}{a}U-(n+2)a!\,T^{n+2}$，等价于在同构中把 $D$ 换成 $D+a!\,T^{n+2}$。讲者强调，若漏掉这一项，KS 类就无法与辛形式类在镜像同构下匹配，量子上同调里的关系也会错。这个修正项会在 Givental 处理 $a=n+1$ 情形的证明中自然出现，也会在开弦镜像对称的证明中自然出现。
+
+作为压轴应用，取 $M$ 为 $\C P^3$ 中的三次曲面：此时 $n=2$、$a=3=n+1$，上述关系可以算出三次曲面上的直线数是 $27$。讲者说“不是平凡地”，并说可以写出证明，但本讲没有写；又指出量子上同调是辛不变量，而所有三次曲面由 Moser 定理辛同胚，所以这个数不依赖复结构。
+
+\zm{最终那条超平面类关系式写在哪块黑板上，候选帧没有拍到，转写也只说 “this is the relation we get”，故本笔记不代写该式。可核实的链条是 $U^{n+1}=a^{n+2}T^{n+2}U^{a-1}$ 与 $D\mapsto U/a$；若形式上代入 $U=aD$ 会得到 $D^{n+1}=a^a T^{n+2}D^{a-1}$，但这是整理者反推，讲者原话未出现，标为待核。$a=n+1$ 的修正项转写为 “minus a factorial n plus two t to the n plus two”，与板书 $-a!\,T^{n+2}$ 一致；随后 “replace d by d plus a factorial t” 未转出幂次，这里按上下文理解为 $D+a!\,T^{n+2}$，亦待核。}
+\slq{01:17:53}{I can write it out, the proof. That might be nicer.}
+
+\noindent\textbf{这节留下的东西：}$\Gamma^*$-不变部分由 $D$ 生成，$[\omega]=(n+2)D$；镜像同构 $[\omega]\mapsto\KS(T\partial_T)$；$a=n+1$ 时的修正项只影响 KS 类；三次曲面 27 条直线的计算路线；Moser 定理说明这与复结构无关。
+
+\subsection{问答与结语：Givental 修正、开弦镜像与覆盖—商对应}
+\textbf{本节要回答的问题：}这些代数关系为什么会成立、又如何检验？开弦版本与闭弦版本是什么关系？
+
+由于现场提问没有被转写捕获，以下问题由讲者的回答反推。关于 $a=n+1$ 的修正项：Givental 数全纯球面时发现，恰在此情形球面有一种额外的破裂方式，给递推关系添了一项；这一项必须同样加进 KS 类，否则 KS 类与辛形式类对不上，量子上同调的关系也会错。它在闭弦与开弦镜像对称的证明中都自然出现。关于证明：镜像对称告诉你“目标是什么”，但要数学上证明，两边必须各自独立计算；它还启发了前几讲讨论的 GW 不变量代数结构，这些结构在镜像对称之前几乎未被预期，如今正是计算 GW 不变量的方式。关于开弦：若把 $M$ 对 $\Gamma^*$ 取商，得到 orbifold，它等价于不取商的 $(\widetilde M,\widetilde W)$；即“取覆盖”与“取商”互为镜像，开弦世界更明显，闭弦这边是开弦结果的去范畴化。讲者最后说时间到了，开弦版本“最好留到以后”，并致谢。
+\slq{01:23:52}{to prove it mathematically, it is an independent computation on both sides.}
+
+\zm{本节几乎全是问答，转写只保留了讲者的回答，观众的问题与部分指代（“这一点”“那个东西”）无法还原；上面的问句是整理者的重构，不是观众原话。开弦镜像的具体陈述（如为什么 $M/\Gamma^*$ 对应 $(\widetilde M,\widetilde W)$）在本讲没有证明，讲者明确说留到以后。}
+
+\noindent\textbf{这节留下的东西：}Givental 修正项的来源与必要性；证明必须两侧独立计算；镜像对称对 GW 代数结构的启发；“取覆盖 $\leftrightarrow$ 取商”与开弦—闭弦的去范畴化图景。
+
+\section{讲者留下的问题}
+\begin{itemize}
+\item \textbf{非仿射 LG 族的 Kodaira--Spencer 类（[t=00:23:48]）：}讲者只找到仿射情形的文献；非仿射情形“有一个显然的猜测”，但没有定义与证明。
+\item \textbf{更一般的闭弦镜像对称表述（[t=00:33:33]）：}讲者说本讲的表述不是最一般的，希望下次讲座给出；非紧 Liouville 情形要用辛上同调。
+\item \textbf{没有最大幂幺单值退化的簇是否有镜像（[t=00:35:09]）：}物理文献中有一些猜想，但讲者称其为“巨大的未知领域”，没有一般性的答案。
+\item \textbf{三次曲面 27 条直线的证明（[t=01:17:53]）：}讲者说“可以从这个关系算出 27，但不是平凡地；我可以把证明写出来”，本讲未写。
+\item \textbf{开弦镜像与覆盖—商对应的完整解释（[t=01:26:41]）：}讲者说可以在课后解释，但“最好留到以后”；闭弦作为开弦去范畴化的细节也未展开。
+\end{itemize}
+
+\section{术语与记号表}
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{9.4cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+Gerstenhaber algebra & 分次交换结合代数加位移一次的 Lie 括号，括号是积的导子；本讲的 $\HT^\bullet(M,W)$ 是 $\Z/2$-分次版本 \\
+Tangential cohomology & 切向上同调 $\HT^\bullet(M,W)$；闭弦 B 模型，定义为层复形 $(\Lambda^\bullet T_M,[W,-])$ 的超上同调 \\
+Schouten--Nijenhuis bracket & 多向量场上的括号；与 $W$ 作括号等于对 $dW$ 缩并：$[W,\alpha]=\iota_{dW}\alpha$ \\
+Hypercohomology & 超上同调；层复形的右导出整体截面（谱序列的一页不是它本身） \\
+Landau--Ginzburg model $(M,W)$ & 带正则/全纯函数的复流形或簇；$W$ 的临界点集记为 $\Sing(W)$ \\
+Isolated critical points & 孤立临界点；$\Sing(W)$ 零维，层复形局部为 Koszul 复形 \\
+Jacobian ring $\Jac(W)$ & 雅可比环 $\Lambda[u_1,\dots]/\langle\partial W/\partial u_i\rangle$；孤立临界点时即 $\HT^\bullet$ 的坐标环表达 \\
+Kodaira--Spencer class & 从基的切空间到 $H^1(M_b,T_{M_b})$ 的映射；短正合列长正合列的连接同态 \\
+LG Kodaira--Spencer class & 仿射族中 $\kappa(V)=[\widetilde V(W_b)]\in\HT^\bullet(M_b,W_b)$，不依赖提升 \\
+Novikov ring $\Lambda_0$ & 形式幂级数式系数环；A/B 模型的一般系数 \\
+Novikov field $\Lambda=\Lambda_0[T^{-1}]$ & 逆出 $T$ 得到的域（允许任意实次幂），本讲主要工作系数；代数闭 \\
+Quantum cohomology $\QH^\bullet(M)$ & 量子上同调；辛侧闭弦 A 模型；$\C P^1$ 时 $\Lambda[z]/(z^2-T)$ \\
+Mirror map $\varphi$ & 镜像映射；$\Lambda$ 的自同构，常来自 $\C[[T]]$ 自同构的提升，令两侧代数经扭转后同构 \\
+$[\omega]\leftrightarrow\KS(T\partial/\partial T)$ & 关键对应；$T\partial/\partial T$ 在辛侧映到 $[\omega]\in\QH^2(M)$ \\
+Fano hypersurface & $\C P^{n+1}$ 中次数 $a\le n+1$ 的光滑超曲面；本讲取单调 Fano 情形 \\
+$\widetilde M,\widetilde W,\Gamma$ & $\mathbb A^{n+2}_\Lambda$、$ -u_1\cdots u_{n+2}+T\sum u_i^a$、$\ker((\Z/a)^{n+2}\to\Z/a)$；镜像为商 $(\widetilde M,\widetilde W)/\Gamma$ \\
+$\Gamma^*$-invariant part & $\Gamma^*=(\Z/a)^{n+2}/\langle(1,\dots,1)\rangle$ 不变部分；由超平面类 $D$ 生成，$[\omega]=(n+2)D$ \\
+Maximally unipotent monodromy & 最大幂幺单值化；猜想成立所需的好退化纤维性质 \\
+Gromov--Witten invariants & GW 不变量；本讲中量子上同调与三次曲面 27 条直线的计数来源 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\small
+\begin{tabular}{@{}p{3.1cm}p{9.3cm}p{2.1cm}@{}}
+\toprule
+时间 & 主题 & 语料块\\
+\midrule
+00:00:16--00:15:12 & 闭弦 B 模型与超上同调；LG 情形、孤立临界点、奇异子概形 & 0--11\\
+00:15:12--00:25:51 & Kodaira--Spencer 类；族与连接同态；LG 版本 & 12--18\\
+00:26:09--00:36:51 & 镜像对称猜想；Novikov 域、镜像映射、适用范围 & 19--27\\
+00:36:53--00:47:31 & 镜像映射与形变；$[\omega]\leftrightarrow\KS(T\partial/\partial T)$ & 28--36\\
+00:47:31--00:52:03 & 环面与椭圆曲线；闭弦不变量信息量少 & 37--40\\
+00:52:04--00:58:21 & $\C P^1$ 的镜像 LG 模型；Jacobi 环与 $T\mapsto 4T^2$ & 41--45\\
+00:58:21--01:05:30 & Fano 超曲面；$\widetilde M,\widetilde W$、$\Gamma$ 商构造 & 46--50\\
+01:05:30--01:13:20 & $\Gamma$-不变 Jacobi 环；单生成元关系与 KS 类 & 51--56\\
+01:13:21--01:19:56 & 量子上同调；超平面类、修正项与 27 条直线 & 57--61\\
+01:19:56--01:27:18 & 问答与结语；Givental 修正、独立计算、开弦与覆盖—商 & 62--70\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表（\texttt{fixes.tsv}）；中文为逐块对照译文；本笔记据此重述，非逐字稿。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854$\times$480）。
+\item \textbf{公式与质量}：四张截图均对照本地帧检查过黑板；截图之外的公式（最终超平面类关系、$a=n+1$ 修正项的幂次）以转写与口述为据并标“待核”。整体仍为 B 级（未核）：未逐处回帧抽核所有公式，未逐句人工复核译文；ASR 对 $M_b$、$\Gamma$、$\Lambda$、$a$ 等均有转写变体。
+\item \textbf{问答限制}：第 10 节观众提问未被转写，问题措辞为整理者由讲者回答反推；按时间锚点回看原录像复核，看不清处以〔?〕标示，不臆造。
+\end{itemize}
+
+\end{document}

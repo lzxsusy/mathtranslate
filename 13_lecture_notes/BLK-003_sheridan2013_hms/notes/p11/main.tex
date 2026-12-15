@@ -1,0 +1,449 @@
+% BLK-003_p11 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newcommand{\BLKID}{BLK-003\_p11}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\QH}{\mathrm{QH}}
+\newcommand{\SH}{\mathrm{SH}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Tw}{\mathrm{Tw}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\id}{\mathrm{id}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.07}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 11 讲 · 同调镜像对称与椭圆曲线\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=11 · 时长 01:32:27
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p11/BLK-003\_p11\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}L{3.0cm}L{12.0cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p11（第 11/11 讲，最后一讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：同调镜像对称与椭圆曲线）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 11，cid 47511867\\
+时长 & 01:32:27；形式：黑板（无讲义页）\\
+语料规模 & 92 个 ASR 段 / 60 块 / 11 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲是课程的最后一讲，回到同调镜像对称（HMS）的整体图景：B 模型开弦侧取凝聚层有界导出范畴（或带势的奇点范畴）的 DG 增强，A 模型侧取 Fukaya 范畴的扭复形导出版本；HKR 同构把 B 侧闭弦的切向上同调识别为 Hochschild 上同调，从而与 A 侧闭--开弦映射对应。随后讲者用 \(\C^*\) 与椭圆曲线两个例子，把范畴等价落到局部系统、线丛截面与 theta 函数的函数方程上。整理者认为，本讲的重点不是证明新定理，而是把前面分散的代数对象放回同一张镜像图，并指出“从范畴等价提取 Gromov--Witten 不变量”仍是未完全解决的环节。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 闭弦不变量是量子上同调 \(\QH^*(M)\)、辛上同调 \(\SH^*(M)\)（Gerstenhaber/BV 代数），B 模型对应多重向量场的切向上同调 \(H^*(\Lambda^*T_M)\)，带势时加微分 \([W,-]\)；开弦侧是 Fukaya 范畴 \(\Fuk(M)\)。\srctime{00:00:18}
+\item B 模型开弦的对象是凝聚层，其上同调范畴是 \(\Db\Coh(M)\)；做 HMS 必须选一个 DG 增强 \(\widetilde{\Db}\Coh(M)\)：\(\mu_1\) 是微分、\(\mu_2\) 是复合、\(\mu_{\ge 3}=0\)。\srctime{00:16:02}
+\item 对 \(A_\infty\) 范畴取扭复形得到导出版本，其上同调范畴带三角结构；Lunts--Orlov 表明 \(\Db\Coh\) 的各种 DG 增强在拟等价意义下相同。\srctime{00:28:07}
+\item HMS 断言互为镜像的 \(M\) 与 \(M^\vee\) 之间，Fukaya 的导出版本与凝聚层的 DG 增强存在 \(A_\infty\) 拟等价，由此预期 Hochschild 上同调乃至闭弦不变量同构。\srctime{00:10:03}
+\item Fourier--Mukai 核把 \(X\times Y\) 上的凝聚层识别为 DG 函子；To\"en 定理把 \(\HH^*(\Db\Coh X)\) 化为对角层自扩张，HKR 再把它算成 \(H^*(X,\Lambda^*T_X)\)。\srctime{00:37:40}
+\item \(\C^*\) 自镜像：圆 \(L\) 对应摩天大楼层 \(\mathcal O_p\)，非紧拉格朗日 \(L'\) 对应结构层 \(\mathcal O\)，两侧自同态代数分别为 \(\C[\theta]/(\theta^2)\) 与 \(\C[z,z^{-1}]\)，高阶 \(A_\infty\) 结构消失。\srctime{00:46:58}
+\item 椭圆曲线的镜像不是复簇，而是 Novikov 域 \(\Lambda\) 上的族 \(M^\vee_r=\C^*/(z\sim rz)\)；Fukaya 范畴是 \(\Lambda\)-线性的，故 B 侧也须定义在 \(\Lambda\) 上才能比较。\srctime{00:57:42}
+\item 椭圆曲线上 \(L_0,L_1,L_p\) 分别对应 \(\mathcal O\)、\(c_1=1\) 的线丛 \(\mathcal L\) 与点层 \(\mathcal O_Q\)；\(\mu^2(S,e_p)\) 由万有覆盖上无穷多个全纯三角形求和给出，其函数方程与 \(\mathcal L\) 的截面方程一致。\srctime{01:04:38}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{回顾与今日主题：从闭弦/开弦不变量到导出范畴}
+\textbf{本节要回答的问题：}前几讲造出了哪些闭弦与开弦不变量？今天要在它们构成的图中补上哪一层？
+
+讲者先把前几讲的对象排成一张表。闭弦不变量是 Gerstenhaber 代数或 BV 代数：A 模型一侧是量子上同调 \(\QH^*(M)\) 与辛上同调 \(\SH^*(M)\)，前者示意性地计数球面，后者计数带边曲面；此外还有一行开弦不变量，即 \(M\) 的 Fukaya 范畴 \(\Fuk(M)\)，它计数带边界穿孔的圆盘（也可以画成带边曲面）。闭弦画成圈、开弦画成弦，这就是“闭弦/开弦”名称的来源。
+
+B 模型闭弦侧是切向上同调，即多向量场（多重向量层）的层上同调 \(H^*(\Lambda^*T_M)\)；若流形带势 \(W\)，则在层复形上加微分 \([W,-]\)，得到 \(H^*(\Lambda^*T_M,[W,-])\)。今天要讲的是表中开弦一行 B 模型一侧：凝聚层的有界导出范畴 \(\Db\Coh(M)\)，以及带势时 Orlov 定义的奇点范畴 \(\Db\Sing(M,W)\)。讲者把它称为“这里向下的东西”。
+
+\slq{00:03:16}{what we're going to talk about today is ... the bounded derived category of coherent sheaves and also the category of singularities which is defined by Orlov}
+
+两侧的关系由闭--开弦映射给出：A 模型有从量子上同调到 \(\HH^*(\Fuk(M))\) 的映射（当辛上同调更合适时，则从 \(\SH^*(M)\) 出发），预期它是 Gerstenhaber 或 BV 代数的同构；B 模型对应地从切向上同调出发，到开弦 \(A_\infty\) 范畴的 Hochschild 上同调。讲者特意在 B 模型范畴上加了波浪号：通常的记号指一个范畴，但要让闭--开映射真正成立，需要看它的 DG 增强，而 DG 范畴是 \(A_\infty\) 范畴的特例。Fukaya 范畴的 hom 空间记作 \(\mathcal F(L_0,L_1)\)，带有结构映射
+\[
+\mu^s:\ \mathcal F(L_{k-1},L_k)\otimes\cdots\otimes \mathcal F(L_0,L_1)
+\longrightarrow \mathcal F(L_0,L_k),
+\]
+它们满足 \(A_\infty\) 关系。
+
+\zm{这张表把“闭弦/开弦”与“A 模型/B 模型”两个方向叠在一起读：A 模型一侧的 Fukaya 范畴是个 \(A_\infty\) 范畴，B 模型一侧则可以用 DG 增强来写。后面所有论证都是在这张表的格子里做替换。}
+
+\textbf{本节留下的东西：}一张闭弦/开弦、A/B 模型的总对照表；今日的目标格是 B 模型开弦一行的 \(\Db\Coh(M)\)、\(\Db\Sing(M,W)\) 及其 DG 增强，以及 B 侧的闭--开映射。
+
+\subsection{同调镜像对称的陈述与闭弦推论}
+\textbf{本节要回答的问题：}HMS 如何在 \(A_\infty\) 范畴层面陈述？从它怎样“推出”闭弦镜像对称，又缺了什么？
+
+讲者给出的 HMS 陈述是：若 \(M\) 与 \(M^\vee\) 互为镜像簇（或带势的镜像模型），则存在 Fukaya 范畴的某个导出版本与凝聚层有界导出范畴之间的 \(A_\infty\) 拟等价，并且反方向也有一个。配合上一节波浪号的记法，可写成
+\[
+\Db\Fuk(M)\ \simeq_{\mathrm{q.e.}}\ \widetilde{\Db}\Coh(M^\vee),
+\qquad
+\Db\Fuk(M^\vee)\ \simeq_{\mathrm{q.e.}}\ \widetilde{\Db}\Coh(M).
+\]
+这一步本身只是范畴层面的事。讲者说，人们希望从它得到闭弦镜像对称：如果这些范畴拟等价，那么它们的 Hochschild 上同调同构，于是量子上同调与切向上同调同构。但讲者马上补充，这一步“目前在文献中也许还没有完全理解”，并把闭弦同构称为“预期的推论”（intended/ hoped-for corollary），而不是已经证明的定理。
+
+\slq{00:10:03}{these categories are equivalent, therefore their Hochschild cohomologies are isomorphic, and therefore these closed string invariants are isomorphic.}
+
+具体地，两边各有一半映射：\(\QH^*(M)\to\HH^*(\Fuk(M))\cong\HH^*(\widetilde{\Db}\Coh(M^\vee))\) 中的同构一半来自 HKR，一半来自闭--开弦映射；反过来也一样。由此得到
+\[
+\QH^*(M)\ \cong\ H^*(\Lambda^*T_{M^\vee})
+\]
+作为 Gerstenhaber（或 BV）代数的同构。但讲者强调，真正想要的并不只是抽象同构：还要检查这个同构保留了多少结构，才能从中提取曲线计数等 Gromov--Witten 不变量。仅有一个 Gerstenhaber 代数的抽象同构，并不会自动给出全部 Gromov--Witten 不变量；他期望一旦在范畴层面证成 HMS，其余结论可通过一般机制得到，但那需要“比 \(A_\infty\) 范畴等价稍多一点”的结构。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t000783.png}
+\caption*{\small 板书截图 [t=00:13:02]：上半板为 A/B 模型闭弦、关系、开弦三行对照表：\(\QH^*,\SH^*\) 对 \(H^*(\Lambda^*T_M)\)、\(H^*(\Lambda^*T_M,[W,-])\)；\(\HH^*(\Fuk(M))\) 对 \(\HH^*(\Db\Coh(M))\)、\(\HH^*(\Db\Sing(M,W))\)；\(\Fuk(M)\) 对 \(\Db\Coh(M)\)、\(\Db\Sing(M,W)\)。下半板左侧写 \(\Fuk(M)\) 的结构映射 \(\mu^s\) 与 \(A_\infty\) 关系，右侧写 HMS 的 \(A_\infty\) 拟等价示意图。无遮挡（整理者描述，非讲者原文）。}
+\end{figure}
+
+\zm{这里有两个不同层次的说法：HMS 本身是范畴等价，闭弦镜像对称是它“应该推出”的推论。整理者把前者视为本讲的假设/定理，把后者视为待补的一般机制；讲者用“intended corollary”而不是“theorem”正是这个意思。}
+
+\textbf{本节留下的东西：}HMS 的 \(A_\infty\) 拟等价陈述；一条从范畴等价通往 \(\QH^*(M)\cong H^*(\Lambda^*T_{M^\vee})\) 的路线，以及“还需额外观测结构才能恢复全部 Gromov--Witten 不变量”的警告。
+
+\subsection{B 模型开弦范畴、DG 增强与扭复形}
+\textbf{本节要回答的问题：}B 模型开弦一侧在链层面究竟是什么？为什么 \(\Db\Coh(M)\) 不够，要加波浪号？HMS 里的“导出版本”如何得到？
+
+先把 \(A_\infty\) 关系的低阶情形说清楚：\(\mu_1\) 是每个态射空间上的微分；\(\mu_2\) 关于 \(\mu_1\) 满足 Leibniz 法则；\(\mu_2\) 在同调层面结合；更高阶关系继续列出。因此可定义范畴的同调，它是一个真正的范畴，不再带 \(A_\infty\) 结构，这个范畴称为 Donaldson--Fukaya 范畴。B 模型的开弦对象是 \(M\) 上的凝聚层，或者更准确地说凝聚层的有界复形（例如 \(M\) 的复子流形上的全纯向量丛）；态射是凝聚层之间的 Ext 群，带分次，复合是 Ext 的复合。记
+\[
+\Hom_{\Db\Coh(M)}(E,F)=\Ext_M^*(E,F),
+\]
+其同调范畴就是 \(\Db\Coh(M)\)；它与 A 模型的 Donaldson--Fukaya 范畴对应。
+
+但 \(\Fuk(M)\) 本身是 \(A_\infty\) 范畴，因此 B 侧也需要一个“增强”，记作 \(\widetilde{\Db}\Coh(M)\)。它的对象与 \(\Db\Coh(M)\) 一样，态射则改成计算 Ext 群所用的复形：例如为每个对象固定内射分解，把 hom 空间取为这些分解之间的复形同态。此时 \(\mu_1\) 就是自然微分，\(\mu_2\) 是链层面的复合，而所有 \(\mu_{\ge 3}=0\)。
+
+\slq{00:21:47}{the morphisms now are going to be the complex underlying your calculation of your Ext groups.}
+
+这给出一种特殊的 \(A_\infty\) 范畴，称为 DG（微分分次）范畴。讲者指出 A/B 模型之间有一个“看起来有点好笑的不对称”：A 模型有全部高阶 \(\mu^s\)，B 模型这里只保留微分与复合（\(\mu_{\ge3}=0\)），但为了与 A 模型相容，仍把它当作 \(A_\infty\) 范畴；而且陈述 HMS 时并不利用“高阶为零”这一点。
+
+\zm{“高阶为零”是所选 DG 模型的性质，不是镜像对应本身的义务；换用别的增强，高阶结构仍可能出现，但拟等价类不变（见下）。}
+
+关于唯一性，讲者引用 Lunts--Orlov 的一般定理：对 \(\Db\Coh(M)\) 可以有许多种方式选取底层 DG 范畴，只要取上同调范畴得到 \(\Db\Coh(M)\)，这些选择在 DG/\(A_\infty\) 拟等价意义下都相同。也可以采用 \v{C}ech 模型计算 Ext：使用 \v{C}ech 微分以及上链 \v{C}ech 复形上的 shuffle 积。
+
+另一方面，为得到 HMS 所需的“导出版本”，有一个一般过程：取 \(A_\infty\) 范畴的扭复形（twisted complexes），记作 \(\Tw(\mathcal A)\) 或导出范畴。这个导出版本的同调范畴具有自然的三角结构；讲者说，这正好修好了三角范畴中“锥不是函子性”的毛病，也使得“找生成子范畴再取导出范畴”这种计算策略成为可能。HMS 中带波浪号的 \(\widetilde{\Db}\Coh(M^\vee)\) 结果有 \(\mu_{\ge3}=0\)，但这同样不参与陈述。
+
+\slq{00:30:00}{there's a general procedure called taking twisted complexes.}
+
+\zm{把这一节与上一节接起来：A 侧做扭复形得到 \(\Db\Fuk(M)\)，B 侧做 DG 增强得到 \(\widetilde{\Db}\Coh(M^\vee)\)；两边都是在“原始范畴不够用”的地方补链层面数据。}
+
+\textbf{本节留下的东西：}\(\widetilde{\Db}\Coh(M)\) 的显式 DG 模型（内射分解复形、\(\mu_{\ge3}=0\)）；扭复形给出的导出版本；以及“增强在拟等价意义下唯一”的 Lunts--Orlov 依据。
+
+\subsection{HKR 同构：B 模型的闭--开映射}
+\textbf{本节要回答的问题：}为什么 \(\HH^*(\Db\Coh(X))\) 等于切向上同调 \(H^*(X,\Lambda^*T_X)\)？它在镜像图里扮演什么角色？
+
+起点是 Fourier--Mukai：有 DG 函子从 \(X\times Y\) 上凝聚层的 DG 范畴，到 \(\Db\Coh(X)\) 与 \(\Db\Coh(Y)\) 之间 DG 函子的 DG 范畴，做法是把 \(X\times Y\) 上的对象看作 Fourier--Mukai 核；在这一对应下，对角线的结构层 \(\mathcal O_\Delta\) 对应恒等函子。讲者提醒所有这些都要在复形与上链层面进行。
+
+于是 \(\Db\Coh(X)\) 的 Hochschild 上同调可写成
+\[
+\HH^*(\Db\Coh(X))
+\cong \End_{\Fun_{\mathrm{DG}}(\Db\Coh(X),\Db\Coh(X))}(\id),
+\]
+即恒等函子到自身的自同态代数；按定义，这又同义反复地等于 \(\End(\mathcal O_\Delta)\)。真正需要的是 To\"en 的定理：在关于 \(X,Y\) 的温和条件下，上述 DG 函子实际上是拟等价。于是
+\[
+\HH^*(\Db\Coh(X))
+\cong \End_{\Db\Coh(X\times X)}(\mathcal O_\Delta)
+\cong \Ext^\bullet_{X\times X}(\mathcal O_\Delta,\mathcal O_\Delta).
+\]
+接下来是 Hochschild--Kostant--Rosenberg（HKR）同构：这个层同构于“只有代数微分形式、零微分”的层复形，即把 \(\Lambda^i T_X\) 放在上同调次数 \(i\)。讲者说 HKR 本质上是在仿射情形证明的，非仿射情形的层化归功于一位名字转写为 “Iacotelli” 的作者（人名待核），于是
+\[
+\HH^*(\Db\Coh(X))
+\cong H^*(X,\Lambda^*T_X)
+=\bigoplus_{i,j} H^i(X,\Lambda^j T_X).
+\]
+这正是 B 模型一侧的“闭--开弦映射”，与 A 模型上从量子上同调到 \(\HH^*(\Fuk(M))\) 的映射对应。
+
+\slq{00:43:23}{this is essentially the Hochschild-Kostant-Rosenberg isomorphism.}
+
+讲者自述“感觉有点像在行骗”，因为这些内容基本是从论文抄来、把定义展开而已；他随后在进入例子前补充：To\"en 定理的条件大约是拟射影、非奇异，但他对定理本身并不十分熟悉（见第 \ref{sec:cstar} 小节开头，原文如此，条件待核）。
+
+\zm{这一步是整讲的技术枢纽：A 侧的闭--开弦映射是几何/辛的，B 侧的同构则纯粹是代数几何的 HKR。两边一旦都识别为 Hochschild 上同调，范畴等价才能“传递”到闭弦不变量上。}
+
+\textbf{本节留下的东西：}\(\HH^*(\Db\Coh(X))\cong H^*(X,\Lambda^*T_X)\) 的完整链条（Fourier--Mukai 核 \(\to\) To\"en \(\to\) HKR）；以及 B 侧闭--开映射的具体形式。
+
+\subsection{例一：\(\C^*\) 的镜像对称}
+\label{sec:cstar}
+\textbf{本节要回答的问题：}最简单的镜像对 \(\C^*\) 上，哪些对象与代数能显式对上？高阶 \(A_\infty\) 结构在哪里消失？
+
+讲者先补述 To\"en 定理的条件（拟射影、非奇异，“我猜”），然后说最简单的镜像对称例子是 \(\C^*\) 与自己互为镜像。取 \(M=\C^*\)，其 A 模型侧有一个圆 \(L=S^1\subset\C^*\)；它的 Floer 上同调同构于一个反交换变量 \(\theta\) 的多项式，没有更高的 \(A_\infty\) 结构：
+\[
+\mathrm{CF}^*(L,L)\cong \C[\theta]/(\theta^2),\qquad |\theta|=1,\ \theta^2=0.
+\]
+镜像一侧 \(M^\vee=\C^*=\mathrm{Spec}\,S\)，其中 \(S=\C[z,z^{-1}]\)。因为这是仿射概形，层的 Ext 就是坐标环上模的 Ext；而 \(L\) 的镜像是某一点 \(p\) 的摩天大楼层 \(\mathcal O_p=S/(z-p)\)。对 \(\mathcal O_p\) 取投射分解，得到的 Ext 复形有两个一维直和项，分别位于次数 \(0\) 与 \(1\)，其间微分为零。自同态代数总有恒等元（次数 \(0\)）以及次数 \(1\) 的非恒等元 \(\theta\)。\(\theta\) 自乘应落在次数 \(2\)，但没有次数 \(2\)，故 \(\theta^2=0\)；同样没有隐藏的高阶 \(A_\infty\) 结构。于是
+\[
+\Ext_S^\bullet(\mathcal O_p,\mathcal O_p)\cong \C[\theta]/(\theta^2)
+\cong \mathrm{CF}^*(L,L).
+\]
+第二个例子利用非紧拉格朗日子流形的 wrapped Floer 上同调：取哈密顿流把拉格朗日无限次卷绕再与自身相交。讲者称该自同态代数作为代数为
+\[
+\End^{\mathrm{wrap}}(L')\cong \C[z,z^{-1}].
+\]
+它与结构层 \(\mathcal O\) 的自扩张 \(\Ext_S^\bullet(\mathcal O,\mathcal O)=S=\C[z,z^{-1}]\) 对应，同样没有高阶 \(A_\infty\) 结构。于是（在某模型下）
+\[
+L\longmapsto \mathcal O_p,\qquad L'\longmapsto \mathcal O,
+\]
+并且 \(\C^*\) 这一情形确实是定理（不只是启发式）。
+
+\slq{00:46:58}{one of our simplest examples of homological mirror symmetry ... C star is mirror to itself.}
+
+讲者强调，这些范畴里还有多得多对象，他只是展示范畴的“一小部分”如何对应；而且“需要检查的比刚才说的更多”，上述匹配并不等于给出了完整证明。
+
+\zm{\(\C^*\) 例子把波浪号的作用具体化：A 侧用 Floer 链复形，B 侧用内射/投射分解算 Ext，链层面各自有微分与复合，而不是只比较上同调代数。}
+
+\textbf{本节留下的东西：}两对显式匹配 \(L\leftrightarrow\mathcal O_p\)、\(L'\leftrightarrow\mathcal O\)；以及“高阶 \(A_\infty\) 结构在此例中为零”的代数验证。
+
+\subsection{例二：椭圆曲线、Novikov 域与镜像族}
+\textbf{本节要回答的问题：}为什么椭圆曲线的镜像不是一个复簇，而是 Novikov 域上的一族曲线？比较在哪个线性范畴层面进行？
+
+Kontsevich 在最初概述 HMS 的演讲/文章中已建议考察椭圆曲线；Polishchuk--Zaslow 的论文对此做了大量细节。讲者取辛流形为面积为 \(1\) 的二维环面
+\[
+M=\R^2/\Z^2,\qquad \omega=dx\wedge dy,
+\]
+其对偶取为一族椭圆曲线
+\[
+M^\vee_r=\C^*/(z\sim rz).
+\]
+这里 \(r\) 是 Novikov 域中的变量。讲者说这看起来不像通常的代数簇，但正确的框架其实是刚性解析几何。形式上，这一族先定义在形式幂级数上，再作基变换到 Novikov 域
+\[
+\Lambda=\Big\{\sum_i c_i r^{\lambda_i}\Big\}
+\]
+（\(\lambda_i\in\R\) 的实次幂形式和）。之所以要把镜像簇定义在 \(\Lambda\) 上，是因为 Fukaya 范畴侧无法避免在 Novikov 域上工作：它是 \(\Lambda\)-线性范畴。若对侧只是一个复簇，其凝聚层范畴是 \(\C\)-线性的，两者便不是同一种东西，无法比较。相应地，HMS 在这里是 \(\Lambda\)-线性 \(A_\infty\) 范畴的拟等价：
+\[
+\Db\Fuk(M)\ \simeq_{\mathrm{q.e.}}\ \widetilde{\Db}\Coh(M^\vee_r).
+\]
+
+\slq{01:00:00}{We want to think of this as a variety defined over the Novikov field lambda ...}
+
+讲者进一步解释，镜像对称在闭情形中本来就应当关乎“族”：若 \(H^2(M)\) 有 \(n\) 维，辛形式的模空间就是 \(n\) 维，Fukaya 范畴应生活在这个模空间之上；对侧相应取复结构模空间上的一族复流形/凝聚层。此处只用单变量 \(r\) 是技术上的简化：多参数 Fukaya 范畴的定义在技术上很复杂，他并不确定正确的绕开方式是什么（这一点留到第四节）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t003721.png}
+\caption*{\small 板书截图 [t=01:02:01]：左板“E.g.\ Elliptic curve（Kontsevich, Polishchuk--Zaslow）”，\(M=\R^2/\Z^2\)，\(\omega=dx\wedge dy\)；右板 \(M^\vee_r=\C^*/(z\sim rz)\)，注为定义在 Novikov 域 \(\Lambda=\{\sum c_i r^{\lambda_i}\}\) 上的簇，并写 \(\Db\Fuk(M)\simeq\widetilde{\Db}\Coh(M^\vee_r)\)（\(\Lambda\)-线性 \(A_\infty\) 拟等价）。右缘有讲者手臂（整理者描述，非讲者原文）。}
+\end{figure}
+
+\zm{板书的 \(M^\vee_r\) 写法是 \(\C^*/(z\sim rz)\)，即把 \(\C^*\) 的乘法周期 \(r\) 商掉；它与后文 \(q=r^a e^{ib}\) 的角色不同，不要混淆。比较发生前必须先把 B 侧基变换到 \(\Lambda\)，这也是本讲反复强调“镜像对称是族的镜像对称”的原因。}
+
+\textbf{本节留下的东西：}椭圆曲线镜像对 \((M,M^\vee_r)\)、Novikov 域 \(\Lambda\) 的引入理由、\(H^2\)/模空间视角，以及“多参数情形技术上未解决”的提示。
+
+\subsection{椭圆曲线上的对象与 \(\mu^2\) 计算}
+\textbf{本节要回答的问题：}在椭圆曲线上取哪三个拉格朗日对象？它们的镜像是什么？\(\mu^2(S,e_p)\) 的系数怎样由全纯三角形计数得到？
+
+在椭圆曲线 \(M\) 上取 \(L_0,L_1,L_p\)。这里 \(p=e^{a+ib}\)：\(a\) 是 \(L_p\) 到原点的距离（沿图示方向），\(e^{ib}\) 给出 \(L_p\) 上一个 \(U(1)\) 局部系统的单值化；\(L_0,L_1\) 取平凡局部系统。讲者回忆，给对象装局部系统后，每个边界在该拉格朗日上的圆盘都要按单值化加权。取生成元
+\[
+e_0\in \mathrm{CF}^*(L_0,L_p),\qquad
+S\in \mathrm{CF}^*(L_0,L_1),\qquad
+e_p\in \mathrm{CF}^*(L_1,L_p),
+\]
+感兴趣的是计算 \(\mu^2(S,e_p)\in\mathrm{CF}^*(L_0,L_p)\) 中 \(e_0\) 的系数。
+
+镜像对象是三个凝聚层：\(L_0\) 对应结构层 \(\mathcal O\)，\(L_1\) 对应第一陈类为 \(1\) 的线丛 \(\mathcal L\)，\(L_p\) 对应点
+\[
+Q=r^a e^{ib}
+\]
+处的摩天大楼层 \(\mathcal O_Q\)。此时 \(S\) 是线丛 \(\mathcal L\) 的一个截面，\(e_p\) 对应“在 \(Q\) 处取值”，故 \(\mu^2(S,e_p)\) 的镜像就是
+\[
+S\longmapsto S(Q),
+\]
+即截面在 \(Q\) 处的值（在选定的局部平凡化下）。
+
+\slq{01:07:33}{we're going to be interested in calculating the coefficient of E0 in mu2 of S with EP.}
+
+为计算贡献到该乘积的全纯三角形，讲者画出椭圆曲线的万有覆盖：其中有 \(S\) 的副本，以及无穷多个 \(e_0\)、\(e_p\) 的副本；浸入三角形按整数 \(k\in\Z\) 编号，边长总是 \(a+k\)。于是
+\[
+\mu^2(S,e_p)=\sum_{k\in\Z}
+R^{\frac12(a+k)^2}\,e^{i(a+k)b}\,e_0 .
+\]
+这里 \(R^{(\cdot)}\) 是按辛面积给圆盘计数加权，\(e^{i(a+k)b}\) 是局部系统沿相应边界段的单值化；讲者未讨论三角形的定向与符号，上式按口述的因子乘积记下。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004269.png}
+\caption*{\small 板书截图 [t=01:11:08]：左板椭圆曲线方形基本域与 \(L_0,L_1,L_p\)，标 \(e_0,e_p\)、距离 \(a\)、\(L_p\) 上单值化 \(e^{ib}\) 的 \(U(1)\) 局部系统及 \(p=e^{a+ib}\)；中板 \(e_0\in\mathrm{CF}^*(L_0,L_p)\)、\(S\in\mathrm{CF}^*(L_0,L_1)\)、\(e_p\in\mathrm{CF}^*(L_1,L_p)\) 与 \(\mu^2(S,e_p)=?\,e_0\)；右板结构层 \(\mathcal O\) 与 \(c_1(\mathcal L)=1\) 的线丛 \(\mathcal L\)。无遮挡（整理者描述，非讲者原文）。}
+\end{figure}
+
+\zm{求和式中的 \(k\) 取所有整数，对应万有覆盖上整套平移的三角形；\(\mu^2\) 的“系数”就是这些三角形的加权和。语料只给出 \(R^{面积}\times\) 单值化因子，未涉及符号与定向约定，故上式符号待核。}
+
+\textbf{本节留下的东西：}三对镜像对象 \(L_0,L_1,L_p\leftrightarrow \mathcal O,\mathcal L,\mathcal O_Q\)；\(\mu^2(S,e_p)\) 的三角形求和式，及其在 B 侧的截面取值解释。
+
+\subsection{theta 函数、线丛截面与一般斜率}
+\textbf{本节要回答的问题：}上一节的求和怎样变成一个 theta 函数？为什么它的函数方程与线丛的截面方程一致？一般斜率 \(k\) 又对应什么？
+
+把上一节的和按常数因子提出：令
+\[
+q=R^a e^{ib},\qquad
+f(q)=\sum_{k\in\Z} R^{\frac12 k^2} q^k,
+\]
+则
+\[
+\mu^2(S,e_p)=R^{\frac12 a^2}e^{iab}\,f(q)\,e_0.
+\]
+讲者指出 \(f\) 满足函数方程
+\[
+f(Rq)=R^{-1/2}q^{-1}f(q),
+\]
+这正是一类 theta 函数的函数方程（语料转写为 “r to the minus a half”，整理者按上述定义直接核验为 \(R^{-1/2}\)，是否与讲者板书一致待核）。
+
+\zm{若取 \(f(q)=\sum_k R^{k^2/2}q^k\)，则 \(f(Rq)=\sum_k R^{k^2/2+k}q^k=R^{-1/2}q^{-1}\sum_j R^{j^2/2}q^j=R^{-1/2}q^{-1}f(q)\)；这一步只是配方，不是额外假设。}
+
+现在把 \(|L_1\rangle\) 的镜像取为线丛 \(\mathcal L\)，其全空间为
+\[
+\mathcal L=\big(\C^*\times\C\big)/{\sim},\qquad
+(z,v)\sim\big(rz,\,r^{-1/2}z^{-1}v\big).
+\]
+在局部平凡化下，\(\mathcal L\) 的截面写成
+\[
+S(z)=\sum_{k\in\Z}a_k z^k,
+\qquad
+S(rz)=r^{-1/2}z^{-1}S(z).
+\]
+这正是上面 \(f\) 所满足的函数方程。它给出系数之间的递推：\(a_k\) 由 \(a_{k-1}\) 决定，因此差一个整体数乘恰好只有一个这样的截面；又因为线丛丰沛（ample），没有更高阶的 Ext，截面空间是一维的，与 \(\Fuk\) 一侧 \(\Hom(L_0,L_1)\) 由单个交点生成、也是一维的相符。
+
+更一般地，若 \(L_k\) 是斜率为 \(k\) 的拉格朗日，它对应线丛
+\[
+\mathcal L_k=\big(\C^*\times\C\big)/{\sim},\qquad
+(z,v)\sim\big(rz,\,r^{-k/2}z^{-k}v\big),\quad k\in\Z,
+\]
+其截面为
+\[
+S(z)=\sum_{j\in\Z}a_j z^j,\qquad
+S(rz)=r^{-k/2}z^{-k}S(z).
+\]
+函数方程给出 \(a_j\) 关于 \(a_{j-k}\) 的递推：只要指定前 \(k\) 个系数，其余全部唯一确定，故截面空间是 \(k\) 维的。另一方面，\(L_0\) 与斜率为 \(k\) 的拉格朗日有 \(k\) 个交点，\(\Hom(L_0,L_k)\) 也是 \(k\) 维的；由于线丛 ample，没有更高阶 Ext，空间就是截面空间。这些截面在代数几何中称为 theta 函数。
+
+\slq{01:30:37}{these sections are called theta functions and are well known in algebraic geometry.}
+
+最后讲者指出，可以把这边的一个 theta 函数与另一个 theta 函数相乘，得到相应空间里的 theta 函数；代数几何中有各种经典公式，而在辛几何一侧这对应按面积加权数三角形，“可以验证一切都对得上”。本讲就在此处结束（结束语见下一节末）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t005536.png}
+\caption*{\small 板书截图 [t=01:32:16]：左板一般斜率 \(k\) 的 \(L_k\) 对应线丛 \(\mathcal L_k\)，全空间 \((\C^*\times\C)/{\sim}\)，\((z,v)\sim(rz,r^{-k/2}z^{-k}v)\)，\(k\in\Z\)，并有 \(L_0,L_k\) 方形示意及 \(\mathrm{CF}^*(L_0,L_k)\cong\Lambda^{\oplus(\cdot)}\)（右端被板框遮挡，〔?〕）；右板 \(\Hom^*(\mathcal O,\mathcal L_k)=\{S(z)=\sum a_jz^j:\ S(rz)=r^{-k/2}z^{-k}S(z)\}\) 为 \(k\) 维，注“these sections are called theta functions”，下方为 \(\Hom(\mathcal O,\mathcal L_j)\otimes\Hom(\mathcal L_j,\mathcal L_{j+k})\to\Hom(\mathcal O,\mathcal L_{j+k})\)（整理者描述，非讲者原文）。}
+\end{figure}
+
+\zm{这一节的对应链条是：辛侧的无穷三角形求和 \(\to\) \(f(q)\) \(\to\) 函数方程 \(\to\) 线丛截面的变换律 \(\to\) theta 函数与截面维数 \(=k\) \(=\) 交点数。讲者把“两边真的对上了”视为非平凡的验证，但未在黑板上展开 theta 函数乘法的具体恒等式。}
+
+\textbf{本节留下的东西：}函数方程 \(f(Rq)=R^{-1/2}q^{-1}f(q)\)、线丛 \(\mathcal L_k\) 的全空间与截面变换律、\(\dim H^0(\mathcal L_k)=k\) 与 \(k\) 个交点的匹配，以及 theta 函数乘法对应三角形计数的最后提示。
+
+\section{讲者留下的问题}
+本讲是课程最后一讲，讲者没有布置“下一次再讲”的具体问题；以下是他明确承认未解决、未展开或不确定的地方（均带时间）：
+\begin{itemize}
+\item \textbf{从范畴等价到全部 Gromov--Witten 不变量}（\srctime{00:10:03}）：讲者说，如何从 \(A_\infty\) 范畴等价得到 Hochschild 上同调同构、并“精确检查这一同构保留多少结构”，从而提取曲线计数，目前在文献中也许还没有完全理解；他称之为预期的推论。
+\item \textbf{To\"en 定理的条件与适用性}（\srctime{00:46:58}）：讲者自述对 To\"en 定理不熟，只模糊记得条件约为“拟射影、非奇异”，具体条件待核。
+\item \textbf{多参数 Fukaya 范畴的技术困难}（\srctime{01:04:03}）：讲者说只用单变量 Novikov 域是技术简化；多参数版本概念上不同，他不确定绕开这一复杂性的正确方式。
+\item \textbf{\(\C^*\) 例子中未检查的部分}（\srctime{00:56:06}）：讲者说“需要检查的比刚才说的更多”，显式匹配只是范畴的一小部分，并不构成完整证明；不过该情形本身是定理。
+\item \textbf{theta 函数乘法恒等式}（\srctime{01:32:12}）：最后一句话提到 theta 函数相乘的恒等式（“I guess it's five, so I'll stop there”），未展开；这并不是一个悬而未决的公开问题，只是课程在此收尾。
+\end{itemize}
+
+\section{术语与记号表}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{5.0cm}p{9.6cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+homological mirror symmetry & 同调镜像对称：\(A_\infty\) 范畴拟等价。\\
+Gerstenhaber / BV algebra & 闭弦不变量的代数结构（交换积 + Lie 括号）。\\
+\(\QH^*(M)\) & 量子上同调，A 模型闭弦不变量。\\
+\(\SH^*(M)\) & 辛上同调，闭弦不变量。\\
+tangential cohomology & \(H^*(M,\Lambda^*T_M)\)；带势时微分为 \([W,-]\)。\\
+\(\mathcal F(L_0,L_1)\) / \(A_\infty\) & Fukaya 范畴的 hom 空间与 \(\mu^s\) 结构。\\
+\(\Db\Coh(M)\) & 凝聚层有界导出范畴，B 侧上同调范畴。\\
+\(\widetilde{\Db}\Coh(M)\) & \(\Db\Coh(M)\) 的 DG 增强（态射为 Ext 复形）。\\
+\(\Db\Sing(M,W)\) & Orlov 奇点范畴，带势模型的 B 侧类比。\\
+\(\Tw(\mathcal A)\) & 扭复形：\(A_\infty\) 范畴的导出版本。\\
+\(\HH^*(\mathcal C)\) & Hochschild 上同调，闭--开映射的靶。\\
+Fourier--Mukai kernel & 核 \(\mathcal K\)；\(\mathcal O_\Delta\leftrightarrow\id\)。\\
+HKR isomorphism & \(\HH^*(\Db\Coh X)\cong H^*(X,\Lambda^*T_X)\)。\\
+local system / monodromy & 局部系统与单值化；\(L_p\) 的为 \(e^{ib}\)。\\
+Novikov field \(\Lambda\) & Novikov 域；Fukaya 范畴为 \(\Lambda\)-线性。\\
+\(L_0,L_1,L_p\) & 椭圆曲线上三个拉格朗日；\(L_p\) 由 \(p=e^{a+ib}\) 参数化。\\
+\(\mathcal O,\mathcal L,\mathcal O_Q\) & 结构层、\(c_1=1\) 线丛、\(Q\) 处摩天大楼层。\\
+\(f(q)=\sum_k R^{k^2/2}q^k\) & 三角形求和级数；\(f(Rq)=R^{-1/2}q^{-1}f(q)\)。\\
+theta functions & \(\mathcal L_k\) 的截面；\(z\mapsto rz\) 按 \(r^{-k/2}z^{-k}\) 变换。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{1.7cm}p{10.8cm}p{2.0cm}@{}}
+\toprule
+时间 & 主题 & 语料块\\
+\midrule
+00:00:18 & 闭弦/开弦不变量与 Fukaya 范畴回顾 & 0--1\\
+00:03:16 & B 侧 \(\Db\Coh\)、奇点范畴与闭--开映射 & 2--4\\
+00:10:03 & HMS 陈述、闭弦推论与 GW 不变量问题 & 5--9\\
+00:16:02 & \(A_\infty\) 关系、Ext 与 DG 范畴 & 10--15\\
+00:28:07 & Lunts--Orlov、\v{C}ech 模型、扭复形 & 16--23\\
+00:37:40 & Fourier--Mukai 核、To\"en 定理与 HKR & 24--29\\
+00:46:58 & 例：\(\C^*\) 自镜像与 wrapped Floer & 30--35\\
+00:57:42 & 例：椭圆曲线镜像族与 Novikov 域 & 36--42\\
+01:04:38 & 椭圆曲线对象、局部系统与三角形求和 & 43--51\\
+01:20:07 & \(f(q)\) 函数方程、线丛 \(\mathcal L_k\) 与 theta 函数 & 52--58\\
+01:32:12 & 结束语（theta 函数乘法恒等式） & 59\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表；中文为逐块对照译文；本笔记据此重述，非逐字稿。
+\item \textbf{时间与截图}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854\(\times\)480），选用 t=00:13:02、01:02:01、01:11:08、01:32:16 四帧。
+\item \textbf{质量}：B 级（未核）。未做板书公式逐符号回帧抽核、未逐句复核译文；ASR 可能听错术语/人名（如 “Iacotelli”、To\"en 条件），公式符号/定向处未擅自补全，笔记中已标“待核”或〔?〕。
+\item \textbf{复核方法}：按时间锚点回看原录像对应分钟；板书看不清的地方以〔?〕标示，不臆造。
+\end{itemize}
+
+\end{document}

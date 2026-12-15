@@ -1,0 +1,352 @@
+% BLK-003_p01 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\newcommand{\BLKID}{BLK-003\_p01}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\CP}{\mathbb{C}\mathrm{P}}
+\newcommand{\Msymp}{\mathcal{M}_{\mathrm{symp}}}
+\newcommand{\Mcx}{\mathcal{M}_{\mathrm{cx}}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.07}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 1 讲 · 同调镜像对称导论：\\[3pt]
+\large B 模型、A 模型与课程路线}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=01 · 时长 00:57:42
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p01/BLK-003\_p01\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{11.4cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p01（第 1/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：同调镜像对称导论——B 模型、A 模型与课程路线）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 01，cid 47512384\\
+时长 & 00:57:42；形式：黑板（无讲义页；板书给出课程网页 \texttt{math.ias.edu/\textasciitilde nicks/HMS.html}，本次未取该页）\\
+语料规模 & 71 个 ASR 段 / 54 块 / 6 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做 §5 第 1 项的公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲是十一讲的路线图，刻意模糊、少技术。讲者先把复流形上的不变量命名为 B 模型（闭弦：Hodge 结构与全纯形式周期；开弦：凝聚层范畴），把辛流形上的不变量命名为 A 模型（闭弦：Gromov--Witten 不变量；开弦：Fukaya 范畴），再陈述镜像对称的元命题：互为镜像的空间上 A 模型与 B 模型等价，并在族上由镜像映射联系两边的模空间。闭弦版本用镜像的周期预测五次三维流形的曲线计数（CdGP 1991，1996 年前后获验证）；同调版本断言 $\Fuk(M)\simeq\Coh(M^\vee)$，预期蕴含并“范畴化”闭弦版本。整理者判断：本讲的价值在立词典、画路线，定理多止于陈述与文献定位。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 复流形 $(M,J)$ 的不变量统称 B 模型：闭弦看 Hodge 结构或全纯形式周期，开弦看凝聚层范畴。\srctime{00:02:44}
+\item 辛流形 $(M,\omega)$ 的不变量统称 A 模型：闭弦看 Gromov--Witten 不变量（按 $e^{-\omega(\beta)}$ 加权），开弦看 Fukaya 范畴。\srctime{00:08:20}
+\item 镜像对称的元陈述：存在成对空间 $M,M^\vee$，$M$ 上的 A 模型（只依赖 $\omega$、不依赖 $J$）等价于 $M^\vee$ 上的 B 模型；辛不变量与复不变量互换。\srctime{00:21:45}
+\item 结构成族：需引入 $B$ 场复化辛结构；镜像映射是辛结构模空间与复结构模空间之间的微分同胚。\srctime{00:26:56}
+\item 扩张模空间的切空间由 Hodge 上同调与切丛上同调给出；镜像映射交换二者，对 Calabi--Yau 给出 Hodge 菱形反射。\srctime{00:38:07}
+\item 闭弦镜像对称：$M$ 的 Gromov--Witten 不变量由镜像 $M^\vee$ 的周期给出；CdGP 1991 预测五次三维流形的全部 $N_d$，Givental 与 Lian--Liu--Yau 1996 年验证。\srctime{00:44:09}
+\item 同调镜像对称：断言范畴等价 $\Fuk(M)\simeq\Coh(M^\vee)$，预期蕴含闭弦镜像对称，即把后者“范畴化”。\srctime{00:48:12}
+\item 后续路线：Lagrange Floer 理论 $\to$ Fukaya 范畴 $\to$ 凝聚层范畴及变体 $\to$ 开闭弦关系（形变理论、生成元）$\to$ SYZ 猜想与热带几何。\srctime{00:54:33}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{两类几何与两类不变量：B 模型与 A 模型（原 §1，00:00:15--00:11:49）}
+\textbf{本节要回答的问题：}镜像对称要比较的是哪两类几何、哪几类不变量？
+
+\slq{00:00:15}{This first talk is going to be quite vague.}
+讲者一上来就声明本讲是整门课的“地图”：计划覆盖相当多同调镜像对称的材料，而第一讲会比后面模糊、技术性弱，目的是说明同调镜像对称在讲什么、课程会讲什么。课程笔记放在他的个人网页上（板书为 \texttt{math.ias.edu/\textasciitilde nicks/HMS.html}，见截图 [t=00:22:05]）。
+
+\textbf{复流形一侧。}取光滑流形 $M$ 与可积复结构 $J\in\End(TM)$，即 $J^2=-\mathrm{id}$ 且可积。讲者说以后会放宽，允许其他代数几何对象，甚至不必是概形。复流形 $(M,J)$ 的各种不变量统称 \textbf{B 模型}（命名追溯到 Witten 的一篇论文，本课不讲那篇）：
+\begin{itemize}
+\item \textbf{闭弦 B 模型}：Hodge 结构，或全纯微分形式的周期；
+\item \textbf{开弦 B 模型}：$M$ 上的凝聚层范畴 $\Coh(M)$。代数几何出身的人可以先想“带全纯向量丛的复子流形”，它给出凝聚层的典型例子。
+\end{itemize}
+弦论图像（闭弦看带柱状端的曲面、开弦看带边界的曲面）讲者自称完全不懂其含义（[t=00:06:28]），要到辛几何部分才看得清。
+
+\textbf{辛流形一侧。}取 $(M,\omega)$：$\omega\in\Omega^2(M)$，要求闭 $d\omega=0$，且非退化——当流形维数为 $2n$ 时 $\omega^n$ 是处处非零的体积形式。讲者说闭性条件扮演复结构可积性的角色：
+\slq{00:08:20}{you can think about this closed condition as being kind of like the integrability condition for the complex structure.}
+辛流形的不变量统称 \textbf{A 模型}（同样是 Witten 命名）：
+\begin{itemize}
+\item \textbf{闭弦 A 模型}：Gromov--Witten 不变量，即 $M$ 中全纯曲线的计数，曲线按 $e^{-\omega(\beta)}$ 加权（$\beta$ 为曲线的同调类，$\omega(\beta)$ 为辛面积）。讲者提醒：虽然“全纯曲线”听起来像复不变量，GW 不变量其实只依赖一个\textbf{殆复结构} $J$（$J^2=-\mathrm{id}$，无任何可积性条件）；真正重要的是辛结构给出的权重。任何辛流形都存在这样的殆复结构（先取 Riemann 度量再构造 $J$；结构群约化 $\mathrm{Sp}(2n)\simeq U(n)$ 给出同一事实）。对开辛流形，闭弦 A 模型还有另一个不变量：辛上同调（与 GW 不变量不同）。
+\item \textbf{开弦 A 模型}：Fukaya 范畴；讲者说这是下一讲的主题，本讲只给名字、不展开技术细节。
+\end{itemize}
+
+GW 不变量的标准例子（[t=00:13:29]）：$\CP^N$ 中过两个一般点的复直线数（$=1$）；三次曲面上的直线数（$27$；语料作 “a cubic surface $\C P^3$”，整理者理解为 $\C P^3$ 中的三次曲面）；以及本课程最关心的——$\CP^4$ 中光滑五次三维流形 $M$ 上次数为 $d$ 的曲线数 $N_d$。次数是上同调类：在 $\CP^4$ 的超曲面中，$\omega$ 的上同调类与超平面截面 Poincaré 对偶，所以次数 $d$ 的曲线辛面积为 $d$。生成函数把计数按面积打包：
+\[
+F(t)=\sum_{d\ge 1}N_d\,t^{d},
+\]
+讲者口述：面积出现在生成函数的指数上；$N_1,N_2$ 在镜像对称之前已经算出，$N_3$ 他未背下；其余 $N_d$ 在镜像对称之前不知道。板书顶部还留有 $F(t)=2875\,t+609250\,t+\cdots$ 一行（[t=00:47:15]；两个系数可辨，$t$ 的指数在截图上不可辨〔?〕）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t000686.png}
+\caption*{\small 板书截图 [t=00:11:26]：上半板为复流形 $(M,J)$ 与 B 模型（闭弦：Hodge 结构/全纯形式周期；开弦：凝聚层范畴）；下半板为辛流形 $(M,\omega)$、A 模型与闭弦 A 模型 = Gromov--Witten 不变量（全纯曲线计数，按 $e^{-\text{辛面积}}$ 加权）（整理者描述）。}
+\end{figure}
+
+\zm{这一节是“立词典”：A/B 模型指不变量，不指几何本身。名称借自物理，本讲只借用名字。注意“全纯曲线只依赖殆复结构”不等于“GW 不变量是复几何不变量”：计数还依赖辛面积权重。}
+
+\noindent\textbf{本节留下的东西：}B 模型与 A 模型的四个基本例子（闭弦/开弦，各两类）；复结构的定义与殆复结构的区别；GW 不变量按辛面积加权的约定；五次三维流形的 $N_d$ 与生成函数 $F(t)$。
+
+\subsection{开弦情形、Kähler 结构与镜像对称的元陈述（原 §2，00:11:50--00:24:40）}
+\textbf{本节要回答的问题：}A、B 两个名字对应什么更简单的对象？辛结构与复结构何时能同时出现？镜像对称作为一条“元陈述”究竟说什么？
+
+讲者先补了 A/B 模型的物理来源：它们是更复杂的对象——共形场论——的\textbf{拓扑扭曲}，而共形场论“在数学上很难真正定义”：
+\slq{00:11:50}{they're called topological twists of a more complicated object called a conformal field theory.}
+从中可“烹调”出两类更简单的对象：A 模型与辛几何有关，B 模型与复几何有关；开弦 A 模型是 Fukaya 范畴，开弦 B 模型是凝聚层范畴。
+
+两端都齐了以后，讲者说：对镜像对称最自然的情形，是辛结构与复结构能以 \textbf{Kähler 结构}同时出现：
+\[
+(M,\omega,J),\qquad J^2=-\mathrm{id}\ \text{（复结构）},\qquad \omega(J\,\cdot\,,\cdot)\ \text{为 Riemann 度量}.
+\]
+也就是把 $J$ 作用在 $\omega$ 的第一个变量上得到对称正定的二阶张量。讲者强调：大量辛流形不允许相容的复结构，大量复流形也不允许相容的辛形式；但对镜像对称来说，二者能结合的情形最自然。反之，给定辛形式可由 Riemann 度量造出殆复结构（这解释上节的存在性），结构群约化 $\mathrm{Sp}(2n)\simeq U(n)$ 是另一种说法。
+
+\slq{00:23:54}{mirror symmetry basically says that the symplectic and complex invariants get swapped between these two kinds of manifolds.}
+于是镜像对称的\textbf{元陈述}是：存在成对的空间 $M$ 与 $M^\vee$（不必是光滑流形；以后可以是更一般的代数几何对象），连同“在恰当意义下的等价”，使得
+\[
+\underbrace{\mathcal A\text{-模型}(M,\omega)}_{\text{只依赖 }\omega}
+\;\simeq\;
+\underbrace{\mathcal B\text{-模型}(M^\vee,J^\vee)}_{\text{镜像上的复不变量}},
+\]
+并且反向也成立（$M^\vee$ 的 A 模型 $\simeq$ $M$ 的 B 模型）。此时称二者互为镜像：辛不变量与复不变量互换。讲者用“meta”一词，因为这里既未指定“不变量”的具体范畴/代数结构，也未指定“等价”的含义。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t001325.png}
+\caption*{\small 板书截图 [t=00:22:05]：上半板为课程网页、复流形 $(M,J)$、B 模型与闭弦 B 模型，右侧注记“the A and B-models are topological twists of a conformal field theory”；下半板为开弦 B 模型 = 凝聚层范畴，以及辛流形 $(M,\omega)$、A 模型与闭弦 A 模型 = GW 不变量（整理者描述）。}
+\end{figure}
+
+\zm{“meta” 很重要：本讲后半段把这句话落到两个层次——取成数（闭弦，§3.4）和取成范畴（开弦，§3.5）。$\omega(J\cdot,\cdot)$ 的正定符号约定依 $\omega,J$ 而定，讲者板书照写 “$\omega(J\cdot,\cdot)$ is Riem.”，本笔记照录。}
+
+\noindent\textbf{本节留下的东西：}A/B 模型的拓扑扭曲背景；Kähler 相容条件；镜像对称的元陈述（$M$ 的 A 模型 $\simeq$ $M^\vee$ 的 B 模型）与“互为镜像”的定义。
+
+\subsection{模空间、复化辛结构与镜像映射（原 §3，00:24:46--00:43:31）}
+\textbf{本节要回答的问题：}镜像对称怎样“在族上”成立？两边模空间之间是什么关系？为什么需要 $B$ 场？
+
+辛结构与复结构都以族出现。记 $\Msymp(M)$ 为 $M$ 上辛结构在保持辛形式的微分同胚下的等价类空间，$\Mcx(M)$ 为 $M$ 上复结构的等价类空间。讲者说，期望 A、B 模型的等价在族上成立；在感兴趣的情形中，这些空间局部具有某个维数的流形结构。为此需要把辛结构复化：
+\slq{00:26:56}{we really want to look at sort of complexified symplectic structures on M.}
+所谓\textbf{复化辛结构}是一对 $(\omega,B)$：除辛形式外再选一个 2-形式 $B$（讲者说 $B$ 必须是一个上同调类；不要求非退化，比 $\omega$ 灵活得多），曲线计数改为按
+\[
+e^{-\omega(\beta)+iB(\beta)}
+\]
+加权（语料：“辛面积，再加上复项 $e^{iB(u)}$”）。$B$ 与 $\omega$ 独立；讲者说很快会暂时不管 $B$。之所以复化，是因为 $\Mcx$ 自然是复流形，而 $\Msymp$ 局部只是实流形，需补上复的部分才能匹配。
+
+若 $M$ 与 $M^\vee$ 互为镜像，讲者预期存在模空间之间的微分同胚
+\[
+\Msymp(M)\;\cong\;\Mcx(M^\vee),\qquad \Mcx(M)\;\cong\;\Msymp(M^\vee),
+\]
+并且在这些等同之下，A 模型与 B 模型的等价在族上成立：
+\slq{00:30:23}{these diffeomorphisms are called mirror maps.}
+这些微分同胚称为\textbf{镜像映射}。
+
+模空间的切空间由上同调给出。引入把通常模空间作为子流形的\textbf{扩张模空间} $\Msymp^{\mathrm{ext}},\Mcx^{\mathrm{ext}}$（截图中坐标记作 $T\mathcal M_{\mathrm{symp}}^{\mathrm{ext}}$ 等），则
+\[
+T\Msymp^{\mathrm{ext}}(M)\cong\bigoplus_{p,q}H^q(M,\Omega^p)\cong H^*(M),
+\qquad
+T\Msymp(M)\cong H^2(M)\quad(\text{Moser 定理}),
+\]
+\[
+T\Mcx^{\mathrm{ext}}(M)\cong\bigoplus_{p,q}H^q(M,\Lambda^pT M),
+\qquad
+T\Mcx(M)\cong H^1(M,TM).
+\]
+（通常部分即 Moser 定理给出的 $H^2(M)$ 与 $H^1(M,TM)$；扩张部分纳入所有阶。）镜像映射因而给出 $M$ 的 Hodge 上同调与镜像的“切向量上同调”之间的等同：
+\[
+\bigoplus_{p,q}H^q(M,\Omega^p)\;\cong\;\bigoplus_{p,q}H^q(M^\vee,\Lambda^pT M^\vee).
+\]
+讲者说，如果 $M$ 与 $M^\vee$ 都是 Calabi--Yau 流形，这会导致两边的 Hodge 菱形互为反射（这是 “mirror” 一词的来源；他说“关于一条 45 度直线的反射”，但没有给出证明细节）；模空间的维数就由这些上同调群的维数给出。
+
+\slq{00:41:08}{we will only ever be looking at some formal neighborhood of some singular point in these moduli spaces.}
+最后是严格的边界条件：本课程只看这些模空间中某个奇点附近的形式邻域；讲者说，数学家能证明 A、B 模型有定义的，就是当作形式概形、一个点的形式邻域；更一般的“哲学”尚未证明。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002405.png}
+\caption*{\small 板书截图 [t=00:40:05]：上半板为镜像映射示意图（交叉箭头连接 $\Msymp(M)\leftrightarrow\Mcx(M^\vee)$ 与 $\Mcx(M)\leftrightarrow\Msymp(M^\vee)$），下写“and equivalence of A and B-models holds in families. These diffeos are called mirror maps.”；下半板为扩张模空间的切空间：$T\mathcal M_{\mathrm{symp}}^{\mathrm{ext}}\cong\bigoplus H^q(M,\Omega^p M)\cong H^*(M)$、$T\mathcal M_{\mathrm{symp}}\cong H^2(M)$（Moser's thm）、$T\mathcal M_{\mathrm{cx}}^{\mathrm{ext}}\cong\bigoplus H^q(M,\Lambda^p TM)$、$T\mathcal M_{\mathrm{cx}}\cong H^1(M,TM)$；左端标签被讲者部分遮挡〔?〕（整理者描述）。}
+\end{figure}
+
+\zm{讲者对应“镜像映射为何导致 Hodge 菱形反射”只说 “in a way I won't say exactly how”（[t=00:39:45]）。对三维 Calabi--Yau，镜像交换的是 $h^{1,1}$ 与 $h^{2,1}$（语料 block 35）；“45 度直线”是直观说法，本笔记不当作精确坐标描述。$T\Msymp^{\mathrm{ext}}\cong H^*(M)$ 是 Kähler 情形下用 Hodge 分解的写法。}
+
+\noindent\textbf{本节留下的东西：}辛/复结构模空间的定义与“等价在族上”的要求；复化辛结构 $(\omega,B)$ 与权重 $e^{-\omega+iB}$；镜像映射；扩张模空间切空间的四条上同调公式；形式邻域的适用边界。
+
+\subsection{闭弦镜像对称：用周期计算 Gromov--Witten 不变量（原 §4，00:43:31--00:47:52）}
+\textbf{本节要回答的问题：}把闭弦 A、B 模型代入元陈述，镜像对称具体断言什么？有什么证据？
+
+闭弦 A 模型是 Gromov--Witten 不变量，闭弦 B 模型是底层复流形的周期（或 Hodge 结构）。因此闭弦镜像对称应说：要计算 $M$ 的 GW 不变量，可以用镜像 $M^\vee$ 上全纯微分形式的周期来表达它们：
+\slq{00:44:09}{we should be able to express them in terms of periods}
+这里 $M^\vee$ 上的周期取的是全纯微分形式的周期。板书用交叉箭头把两边连起来：
+\[
+\mathrm{GW}(M,\omega)\;\longleftrightarrow\;\mathrm{Periods}(M^\vee,J^\vee),
+\qquad
+\mathrm{Periods}(M,J)\;\longleftrightarrow\;\mathrm{GW}(M^\vee,\omega^\vee).
+\]
+
+讲者随即给出第一个“惊人效果”的例子：Candelas--de la Ossa--Green--Parkes（CdGP，1991）造出了五次三维流形的镜像 $M^\vee$，计算其周期，从而对所有 $d$ 预测 $N_d$：
+\slq{00:44:57}{they basically computed these periods.}
+这些预测后来被验证：
+\slq{00:45:38}{these predictions were finally verified \ldots\ by Givental and Lian--Liu--Yau by about 96.}
+验证后来推广到环面簇中的 Calabi--Yau 完全交（约 1996 年）。讲者也提到：当 $M$ 不是 Calabi--Yau 而是 Fano 时，镜像对称同样成立，但另一侧不再是复流形，而是一个 \textbf{Landau--Ginzburg 模型}；这正是下一节同调镜像对称要处理的更一般情形。截图底部板书写作 “CdOGP '91. predict $n_d\ \forall d$” 与 “Givental, L-L-Y '96. verified.”。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002836.png}
+\caption*{\small 板书截图 [t=00:47:15]：顶部残留 $F(t)=2875\,t+609250\,t+\cdots$（指数不可辨〔?〕）；下半板 “closed-string mirror symmetry” 四角为 $\mathrm{GW}(M,\omega)$、$\mathrm{GW}(M^\vee,\omega^\vee)$、$\mathrm{Periods}(M,J)$、$\mathrm{Periods}(M^\vee,J^\vee)$，交叉箭头连接 $\mathrm{GW}(M,\omega)\leftrightarrow\mathrm{Periods}(M^\vee,J^\vee)$ 与 $\mathrm{Periods}(M,J)\leftrightarrow\mathrm{GW}(M^\vee,\omega^\vee)$；下方写 “CdOGP '91. predict $n_d\ \forall d$” 与 “Givental, L-L-Y '96. verified.”（整理者描述）。}
+\end{figure}
+
+\zm{本节是“证据高地”：闭弦镜像对称变成了可计算、可证伪的预测。CdGP 的具体计算（镜像五次、Picard--Fuchs 方程、周期展开）本讲没有写；板书缩写 “CdOGP” 对应正文全名。讲者举的验证主要在亏格 0；更高亏格见下节与第 4 节。}
+
+\noindent\textbf{本节留下的东西：}闭弦镜像对称的精确形式（GW 不变量 $\leftrightarrow$ 镜像上的周期）；CdGP 1991 对五次三维流形 $N_d$ 的预测；Givental、Lian--Liu--Yau 1996 年前后的验证；Fano 情形需要 Landau--Ginzburg 模型。
+
+\subsection{同调镜像对称：Fukaya 范畴与凝聚层范畴（原 §5，00:48:12--00:54:33）}
+\textbf{本节要回答的问题：}什么是同调镜像对称？它比闭弦版本多给了什么？为什么值得学？
+
+回顾开弦 A 模型是 Fukaya 范畴，开弦 B 模型是 $M$ 上的凝聚层范畴。镜像对称应当交换这两者：
+\slq{00:48:12}{mirror symmetry should exchange the two. So we should get an equivalence of categories like this.}
+也就是 \textbf{同调镜像对称}的断言：
+\[
+\Fuk(M)\;\simeq\;\Coh(M^\vee).
+\]
+（本讲只说 “category of coherent sheaves”，未加导出范畴修饰符 $D^b$；Fukaya 范畴的构造留到下一讲。）讲者说，这条范畴等价\textbf{预期蕴含闭弦镜像对称}：
+\slq{00:49:06}{homological mirror symmetry categorifies mirror symmetry, closed string mirror symmetry.}
+这将会是他介绍完图中所有角色之后要讲的主题之一。
+
+关于高亏格推广，讲者说仍属“预料之中但还不太理解”：$\Fuk\simeq\Coh$ 是否自动推出更高亏格 GW 不变量不清楚；已提到的预测都是亏格 0，亏格 1 有 Zinger 的结果，更高亏格一般不知道；Costello 有相关的工作但讲者尚未读懂（[t=00:50:55]）。
+
+同调镜像对称还比“GW 版本的闭弦镜像对称”覆盖更广：总有一个闭弦版本，但有时需要同调镜像对称来告诉你闭弦版本应当是什么；很多情形下它在概念上更简单。有一批很基本的例子：
+\slq{00:53:30}{very meaningful statements of homological mirror symmetry you can make for a cylinder, for CP1, for a pair of pants, for a torus.}
+讲者说（并自嘲“也许因为我研究它才觉得”）这些简单情形能给出对镜像对称的大量直观。最后，Fukaya 范畴与规范理论型不变量（如 Heegaard Floer 理论）有关，凝聚层范畴与代数几何、表示论有关，两个领域之间“搬运思想”非常富有成效。
+
+\zm{本讲没有给出同调镜像对称的精确技术陈述：Fukaya 范畴、$A_\infty$ 结构、导出范畴都要后续才定义；本节只确立“开弦 A $\leftrightarrow$ 开弦 B”的目标形式。其范畴形式通常追溯到 Kontsevich 1994 年 ICM 报告（本讲未出现该归属，属整理者补充背景）。}
+
+\noindent\textbf{本节留下的东西：}同调镜像对称的范畴断言 $\Fuk(M)\simeq\Coh(M^\vee)$；“蕴含闭弦镜像对称/范畴化”的期望；高亏格推广的未知状态；圆柱、$\CP^1$、裤子曲面、环面等基本例子。
+
+\subsection{课程路线：从 Floer 理论到 SYZ 与热带几何（原 §6，00:54:33--00:57:39）}
+\textbf{本节要回答的问题：}后续十讲按什么顺序展开？
+
+\slq{00:54:33}{the next few lectures will be taken up with an introduction to Lagrangian Floer theory, then the Fukaya category.}
+讲者给出计划：接下来几讲是 Lagrange Floer 理论入门，然后是 Fukaya 范畴，再是凝聚层范畴；这些基本对象还有很多变体——wrapped Fukaya 范畴、Fukaya--Seidel 范畴，以及替代凝聚层的矩阵分解。介绍完这些基本不变量后，课程会从最简单、能看清全部构造的同调镜像对称例子讲到更复杂的情形；随后讨论闭弦与开弦不变量的关系，这牵扯到范畴的形变理论，以及如何为 Fukaya 范畴、凝聚层范畴找生成元。
+\slq{00:57:01}{finally, I'll talk about the SYZ conjecture and tropical geometry.}
+最后讲 SYZ 猜想与热带几何：Mark Gross 与 Bernd Siebert 的计划，目标是给出镜像簇的一般构造，并据此勾勒如何对这类对象证明同调镜像对称。讲者致谢，本讲结束。
+
+\zm{这是全课程的技术路线图，与后续讲次主题（闭弦 A 模型、闭弦 B 模型、Floer 理论、Fukaya 范畴、开弦到闭弦、椭圆曲线上的同调镜像对称等）大体对应；本讲不含这些内容的技术细节。}
+
+\noindent\textbf{本节留下的东西：}后续课程的五段式路线（Floer 理论 $\to$ Fukaya 范畴 $\to$ 凝聚层范畴与变体 $\to$ 例子与形变/生成元 $\to$ SYZ 与热带几何）。
+
+\section{讲者留下的问题}
+\begin{itemize}
+\item \textbf{弦论图景的含义：}闭弦/开弦的柱状端、边界条件图像，讲者明说“I've got no idea what this actually means”（[t=00:06:28]），要到辛几何部分才能看清。
+\item \textbf{严格数学定义与存在范围：}共形场论/拓扑扭曲难以严格定义；A、B 模型能严格定义的情形只到模空间中某奇点附近的形式邻域，更一般是“哲学”（[t=00:11:50]、[t=00:41:08]）。
+\item \textbf{镜像映射与 Hodge 菱形反射：}讲者说镜像映射导致 Hodge 菱形反射，但 “in a way I won't say exactly how”（[t=00:39:45]），本讲未解释机制。
+\item \textbf{$B$ 场：}讲者说很快暂时不管 $B$，直到很久以后（[t=00:26:56]）；复化辛结构上的完整理论本讲未展开。
+\item \textbf{高亏格 GW 是否由同调镜像对称推出：}预料之中但“还不太理解”；已知亏格 0 的验证、Zinger 的亏格 1 结果；Costello 的工作方向上，讲者说自己尚未读懂（[t=00:50:55]）。
+\item \textbf{Fano 情形与闭弦版本：}Fano 时镜像对象是 Landau--Ginzburg 模型；“有时需要同调镜像对称来告诉你闭弦版本的镜像对称应当是什么”（[t=00:52:45]）。
+\end{itemize}
+\noindent 另有一条明确的后续安排：下一讲起讲 Fukaya 范畴 / Lagrange Floer 理论（[t=00:18:21]、[t=00:48:12]、[t=00:54:33]），并最终讲 SYZ 与热带几何。
+
+\section{术语与记号表}
+\begin{center}\small
+\begin{tabular}{@{}p{4.7cm}p{9.3cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+homological mirror symmetry (HMS) & 同调镜像对称；开弦 A/B 模型之间的范畴等价\\
+B-model & B 模型：复流形 $(M,J)$ 的不变量（闭弦：Hodge 结构/周期；开弦：凝聚层范畴）\\
+A-model & A 模型：辛流形 $(M,\omega)$ 的不变量（闭弦：GW 不变量/辛上同调；开弦：Fukaya 范畴）\\
+closed-string B-model & 闭弦 B 模型：Hodge 结构或全纯微分形式的周期\\
+open-string B-model & 开弦 B 模型：$M$ 上的凝聚层范畴 $\Coh(M)$\\
+coherent sheaf & 凝聚层；典型例子来自带全纯向量丛的复子流形\\
+Hodge structure & 霍奇结构；$(M,J)$ 的复几何不变量\\
+period & 周期；全纯微分形式在闭链上的积分，镜像上用于计算 GW 不变量\\
+symplectic form & 辛形式 $\omega\in\Omega^2(M)$：闭且非退化（$\omega^n$ 为体积形式）\\
+Kähler structure & Kähler 结构 $(M,\omega,J)$：复结构与辛形式相容，$\omega(J\cdot,\cdot)$ 为 Riemann 度量\\
+almost complex structure & 殆复结构 $J\in\End(TM)$，$J^2=-\mathrm{id}$，不必可积；GW 不变量只依赖它\\
+Gromov--Witten invariants & GW 不变量：全纯曲线计数，按 $e^{-\omega(\beta)}$（辛面积）加权\\
+Fukaya category & Fukaya 范畴：开弦 A 模型；本讲只命名，下一讲讲\\
+symplectic cohomology & 辛上同调：开辛流形上闭弦 A 模型的不变量\\
+moduli space\newline $\Msymp(M),\Mcx(M)$ & 辛结构模空间 / 复结构模空间（分别模去保持结构的微分同胚）\\
+complexified symplectic\newline structure & 复化辛结构 $(\omega,B)$：$B$ 为上同调类 2-形式，权重 $e^{-\omega(\beta)+iB(\beta)}$\\
+B-field & $B$ 场：与 $\omega$ 独立、比 $\omega$ 灵活的上同调类；本讲后段暂不理会\\
+mirror map & 镜像映射：$\Msymp(M)\cong\Mcx(M^\vee)$ 等模空间之间的微分同胚\\
+SYZ conjecture & SYZ 猜想；与热带几何、Gross--Siebert 镜像构造一起列为后续内容\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\small
+\begin{tabular}{@{}p{1.1cm}p{3.0cm}p{6.6cm}p{1.7cm}@{}}
+\toprule
+笔记节 & 时间范围 & 对应原小节与内容 & 语料块\\
+\midrule
+§3.1 & 00:00:15--00:11:49 & 原 §1：复流形与 B 模型；辛流形与 A 模型；GW 不变量与五次三维流形 & 0--10\\
+§3.2 & 00:11:50--00:24:40 & 原 §2：拓扑扭曲；开弦 A 模型与 Kähler 结构；镜像对称的元陈述 & 11--21\\
+§3.3 & 00:24:46--00:43:31 & 原 §3：模空间；复化辛结构与 $B$ 场；镜像映射；切空间与形式邻域 & 22--35\\
+§3.4 & 00:43:31--00:47:52 & 原 §4：闭弦镜像对称；CdGP 预测与 Givental、Lian--Liu--Yau 验证；Fano/LG & 36--41\\
+§3.5 & 00:48:12--00:54:33 & 原 §5：同调镜像对称 $\Fuk\simeq\Coh$；范畴化；高亏格；基本例子 & 42--49\\
+§3.6 & 00:54:33--00:57:39 & 原 §6：课程路线（Floer、Fukaya、凝聚层、变体、SYZ 与热带几何） & 50--53\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-0.3em}
+{\footnotesize 注：时间取自 ASR 段边界；“语料块”为 \texttt{BLK-003\_p01\_alignment.jsonl} 中 \texttt{id} 的闭区间。截图时间 [t=00:11:26]、[t=00:22:05]、[t=00:40:05]、[t=00:47:15] 取自帧清单 \texttt{\_local/notes\_frames/p01/manifest.json}。}
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表（\texttt{fixes.tsv}）；中文为逐块对照译文；本笔记据此重述，非逐字稿。全讲 71 个 ASR 段、54 个语义块、原大纲 6 节。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854$\times$480）。本讲没有配套讲义页，主题小节是自建大纲。
+\item \textbf{质量}：B 级（未核）。未做板书公式逐符号回帧抽核、未逐句人工复核译文；ASR 仍可能听错术语/人名。已定位的存疑处：导数（“polymorphic differential forms”应为 holomorphic）、“M check”应为镜像 $M^\vee$、“sp2n/gl”应为 $\mathrm{Sp}(2n)/\mathrm{GL}(n,\C)$、“serguality”应为 Serre 对偶、“Fakaya/Kaya category”应为 Fukaya、块 35 的 Hodge 数记号 “H1 1/H1 2” 写法不标准；生成函数 $F(t)$ 的指数在截图上不可辨〔?〕。引文照录转写，未静默改动。
+\item \textbf{截图}：候选帧 14 张全部查看；t000735、t003392、t003455、t002971、t003075 人物遮挡关键板书，t000332、t000413、t002717 为重复/未写完状态，t002022 顶部裁切，均未选。选用 t000686、t001325、t002405、t002836 四帧，复制自 \texttt{\_local/notes\_frames/p01/}，原名未改；t002405 左下公式标签被部分遮挡（图注已标〔?〕）。
+\item \textbf{复核方法}：按时间锚点回看原录像对应分钟；板书看不清的地方以〔?〕标示，不臆造。截图注记只描述画面中真实可见的内容；整理者补充一律置于“整理者按”中。课程网页 \texttt{math.ias.edu/\textasciitilde nicks/HMS.html} 本次未访问，其内容未纳入本笔记。
+\end{itemize}
+
+\end{document}

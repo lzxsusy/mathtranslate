@@ -1,0 +1,347 @@
+% BLK-003_p02 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\newcommand{\BLKID}{BLK-003\_p02}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\delbar}{\bar\partial}
+\newcommand{\QH}{\mathrm{QH}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.06}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 2 讲 · 闭弦 A 模型与 Gromov--Witten 不变量\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=02 · 时长 01:31:25
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p02/BLK-003\_p02\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{11.4cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p02（第 2/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：闭弦 A 模型与 Gromov–Witten 不变量）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 02，cid 47448484\\
+时长 & 01:31:25；形式：黑板（无讲义页）\\
+语料规模 & 96 个 ASR 段 / 68 块 / 12 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲为后续开弦不变量（课程主课题）预先铺设闭弦一侧的语言：先声明闭弦 A 模型不变量应携带 Gerstenhaber 代数结构，但今天只处理其中的交换结合积部分；随后在辛流形 $(M,\omega)$ 上选取相容近复结构 $J$，用 $\delbar_J$ 方程定义 $J$-全纯曲线模空间 $M_{g,k}(M,J,\beta)$，说明其线性化是 Fredholm 算子、指标 $2d$ 由拓扑决定，横截时得到维数 $2d$ 的模空间；再以能量与 Gromov 紧性保证计数有限且与 $J$ 无关，借 Novikov 环 $\Lambda_0$ 把各同调类的计数打包，定义 Gromov--Witten 不变量与量子杯积，最终算出 $\QH^*(\C P^N)\cong\Lambda_0[P]/(P^{N+1}=T)$。整理者判断：本讲真正的目标不是技术细节，而是“几何计数 $\to$ 代数结构”的路线与形变视角；技术困难处讲者多次明确略过。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 闭弦不变量的代数骨架是 Gerstenhaber 代数：分次交换结合积加位移一次的 super-Lie 括号，括号是积的导子；本讲只碰结合积那一半。\srctime{00:01:41}
+\item 闭弦 A 模型取辛流形 $(M,\omega)$ 连同相容近复结构 $J$，这类 $J$ 的空间可缩，故 $J$ 只是辅助选择。\srctime{00:05:54}
+\item 给定同调类 $\beta$，考虑带 $k$ 个标记点、亏格 $g$ 的 $J$-全纯曲线模空间 $M_{g,k}(M,J,\beta)$，它是截面 $\delbar_J$ 的零点集。\srctime{00:11:14}
+\item $\delbar_J$ 的线性化是 Fredholm 算子，指标 $2d$ 由 $c_1(TM)(\beta)$、$g$、$k$ 拓扑地决定；横截时模空间是维数 $2d$ 的流形（带 orbifold 结构）。\srctime{00:23:02}
+\item 计数要有限且与辅助选择 $J$ 无关，必须知道模空间紧；讲者先列出这两条理由，再把紧性交给 Gromov 紧性。\srctime{00:27:06}
+\item 能量 $E(u)=\int_\Sigma u^*\omega=\omega(\beta)\ge0$；有界能量的 $J$-全纯曲线列收敛到稳定映射，即可能冒泡、出现 nodal 分量。\srctime{00:34:59}
+\item Gromov--Witten 不变量把求值映射拉回的 $\alpha_i$ 与遗忘映射拉回的 $\Psi$ 在紧化模空间上积分；按 $T^{\omega(\beta)}$ 求和后取值于 Novikov 环 $\Lambda_0$。\srctime{00:51:08}
+\item 三点 Gromov--Witten 不变量定义量子杯积 $\alpha*\beta$，其 $T^0$ 项是通常杯积，故为杯积的形变；对 $\C P^N$ 得 $\QH^*(\C P^N)\cong\Lambda_0[P]/(P^{N+1}=T)$。\srctime{01:13:49}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{开场：为什么先讲闭弦，以及 Gerstenhaber 代数}
+\textbf{本节要回答的问题：}课程主课题是开弦不变量，为什么第 2 讲先讲闭弦？闭弦不变量预期带什么代数结构？
+
+\slq{00:00:16}{today I'm going to start talking about what the closed string invariants are before we get on to the open string invariants}
+讲者说明开弦不变量才是课程主课题，但若完全跳过闭弦一侧，后面“会遇到它们”时会显得本末倒置，因此至少花一个半、也许两个讲座先把闭弦不变量讲掉。预期在闭弦 A 模型不变量中看到的结构之一是 Gerstenhaber 代数：一个分次向量空间（分次群可以是 $\Z$ 或 $\Z/2N$，不同版本会有别的选取），带有：
+\begin{itemize}
+\item 一个分次结合代数结构，且对分次是超交换的；
+\item 一个 super-Lie 代数结构，即一个 Lie 括号；为此需要把分次平移 $1$（写在 $V[1]$ 上），反对称性与 Jacobi 恒等式都按 Koszul 符号理解；
+\item 二者相容：与任一元素作括号是乘法结构的导子。
+\end{itemize}
+不过讲者马上限定：\emph{today we will probably only see the associative algebra part of this structure}（[t=00:05:06]），本讲只触及交换结合积部分。黑板还写了周五 Tim Perutz 的报告（1:30--2:30，S-101），那场报告会讲从开弦 A 模型得到闭弦 A 模型的合作工作。本讲的闭弦 A 模型讲解则主要跟随 Denis Auroux 的研究生课程讲义。
+
+\zm{这段是“先立靶再射箭”：先把目标代数结构说出来，后面复杂的模空间计数才知道要对准哪里。讲者只实现积、把括号与高阶结构留到以后，这是本讲范围的重要边界。}
+
+\noindent\textbf{本节留下的东西：}Gerstenhaber 代数的定义；本讲只做结合积的声明；Tim Perutz 报告与 Auroux 讲义两条线索。
+
+\subsection{闭弦 A 模型：辛流形、相容 $J$ 与 $J$-全纯曲线}
+\textbf{本节要回答的问题：}闭弦 A 模型定义在什么几何数据上？哪些选择是本质的、哪些只是辅助？
+
+\slq{00:08:20}{almost complex structures, is contractible. So somehow this choice doesn't matter very much.}
+取辛流形 $(M,\omega)$，即 $\omega$ 是闭的非退化 $2$-形式。$J$ 是 $M$ 上的近复结构：$J\in\End(TM)$，$J^2=-1$；“近”是因为它只在切丛上给复结构，未必可积，因而没有局部全纯坐标。若 $\omega(J\cdot,\cdot)$ 是 Riemann 度量，则称 $J$ 与 $\omega$ 相容。所有与 $\omega$ 相容的近复结构构成的空间是可缩的，所以 $J$ 的不同选取并不重要，只是为了定义闭弦 A 模型而作的辅助选择（与在流形上选一个可积复结构很不一样）。
+
+定义域是带 $k$ 个标记点 $z_1,\dots,z_k$ 的亏格 $g$ Riemann 曲面 $(\Sigma_g,j)$。代数几何一侧：这类对象在保持标记点的双全纯等价下的模空间记为 $M_{g,k}$，它是复 orbifold，复维数 $\dim_\C=3g-3+k$；因为有自同构才出现 orbifold。它有紧化 $\bar M_{g,k}$，即 Deligne--Mumford 紧化，允许 nodal Riemann 曲面，仍为同维数的紧复 orbifold。例如一个亏格 $2$ 曲线可以冒出一个球面并在一点粘合。
+
+然后考虑映射 $u\colon \Sigma_g\to M$：若其微分与复结构相容，即
+\[ du\circ j=J\circ du, \]
+则称 $u$ 为 $J$-全纯曲线。沿用黑板记号，给定 $\beta\in H_2(M)$，定义
+\[ M_{g,k}(M,J,\beta)=\bigl\{u\colon\Sigma_g\to M\ \text{$J$-全纯},\ [u]=\beta\bigr\}\big/\sim, \]
+其中 $\sim$ 是定义域的全纯重参数化，并保持全部标记点。更明确地说，两条映射等价当且仅当存在保持标记点的双全纯映射使相应图交换。技术实现上取 Sobolev 类 $W^{\ell+1,p}$ 的映射（黑板写 $L+1,p$；即对映射的 $L+1$ 阶以内各阶导数取 $L^p$ 范数之和，再取 Banach 空间完备化），并与 $M_{g,k}$ 所参数化的定义域复结构一起考虑。
+
+\zm{$\bar M_{g,k}$ 是“定义域本身允许退化”的紧化，而 $J$-全纯曲线模空间还要对映射取等号/模掉重参数化；$M_{g,k}$ 在此正起到“把方程里的小 $j$ 参数化”的作用。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t000784.png}
+\caption*{\small 板书截图 [t=00:13:03]：上半板为 Gerstenhaber 代数定义与相容近复结构 $(M,\omega,J)$ 的条件；下半板为 $M_{g,k}$、其 Deligne--Mumford 紧化 $\bar M_{g,k}$ 及 $J$-全纯曲线模空间 $M_{g,k}(M,T,\beta)$ 的定义（整理者描述）。}
+\end{figure}
+
+\noindent\textbf{本节留下的东西：}$(M,\omega,J)$ 的数据与相容性；$M_{g,k}$、$\bar M_{g,k}$ 的定义与维数；$J$-全纯条件与模空间 $M_{g,k}(M,J,\beta)$。
+
+\subsection{$\delbar_J$ 方程、Fredholm 指标与横截性}
+\textbf{本节要回答的问题：}为什么这个模空间是有限维的？维数由什么决定？
+
+\slq{00:23:02}{The linearization of this section up here is Fredholm, which means it has closed image and finite dimensional kernel and cokernel}
+把 $J$-全纯条件写成截面方程：考虑丛 $u^*TM\otimes \Lambda^{0,1}T^*\Sigma$ 的截面 $\delbar_J u$，它消失恰好等价于 $u$ 是 $J$-全纯的。讲者强调这里方程里出现的小 $j$ 由 $M_{g,k}$ 参数化。对 $\delbar_J$ 作线性化得到 Fredholm 算子：像闭，核与余核有限维；其指标为
+\[ \operatorname{ind} = \dim\ker-\dim\operatorname{coker}. \]
+这个指标可以拓扑地算出，记作 $2d$。语速块中讲者给出的三项分别是：切丛的第一 Chern 类在 $\beta$ 上的取值（前面带因子 $2$）、“ $N-3$ 乘 $2-2g$ ”，以及与 $k$ 有关的一项（ASR 作“and $k$”；$N$ 是复维数，实维数为 $2N$）。按标准写法整理为
+\[
+2d=2\,c_1(TM)(\beta)+(N-3)(2-2g)+2k .
+\]
+\srctime{00:24:01}\quad 其中第三项的系数与 $N$（语料作 $n$）的记号在板书右端被讲者身体遮挡，此处按语料与标准公式补全，\textbf{待回帧核对}（〔?〕）。
+
+若截面与零截面横截，则余核为零，指标就是核的维数；零点集局部是核（即该处切空间）的模型，故模空间是维数 $2d$ 的流形（考虑自同构则为 orbifold）。对一般的 $\omega$-相容 $J$，有时可保证横截；有时不能保证，如何处理是非横截情形的大事，讲者点名 Helmut 是这方面的专家。一般情形需要虚拟基本类一类的技术，本讲略过。
+
+\zm{用一个简单情形检验指标公式：$M=\C P^1$、$g=0$、$k=0$、$\beta=[\C P^1]$，则 $c_1(T\C P^1)(\beta)=2$，$N=1$，指标 $=4+(-2)(2)=0$，与“过两点的直线空间是有限个点”一致。这也解释了为何后续量子杯积用 $g=0,k=3$ 时模空间是有限维、可计数的。}
+
+\noindent\textbf{本节留下的东西：}$\delbar_J$ 作为截面；Fredholm 指标公式；横截 $\Rightarrow$ 模空间维数等于指标。
+
+\subsection{紧性与 $J$ 无关性：为什么需要 Gromov 紧性}
+\textbf{本节要回答的问题：}为什么计数前必须证明模空间紧？
+
+\slq{00:27:06}{So, to do this, we need the moduli space to be compact.}
+讲者的目标是用这些模空间（orbifold）定义辛流形的不变量：若模空间是零维的，就数它的点数，但前提是紧，否则点数可以无限。黑板列出“两条理由”：
+\begin{enumerate}
+\item 计数有限（$so\ count\ is\ finite$）；
+\item 计数与辅助选择 $J$ 无关（$so\ it's\ indep't\ of\ J$）：给定 $J_0,J_1$，在相容近复结构的空间里取路径 $J_t$，考察并集 $\bigcup_{t\in[0,1]}M(J_t,\dots)$。它是一维族，两端分别是 $J_0$ 与 $J_1$ 的模空间；带符号地数这个一维族的边界，可把两端的计数比较起来，除非族中出现“冒出气泡”一类退化。
+\end{enumerate}
+因此需要论证这一维族的两端没有额外的边界损失。关键在于，只在我们选取的 $\omega$-相容近复结构空间中讨论；若去掉这个限制，就证明不了任何形式的紧性。讨论中讲者提到，即使非横截，如果对模空间有“局部的维数概念”，也可论证维数不会太大；但这类技术细节“for the purposes of this class, we want to skate over this stuff”（[t=00:34:59]）。
+
+\zm{“紧性”在本讲同时购买两样东西：有限性（否则点数无意义）与 $J$-无关性（否则不知道在数哪个 $J$ 的曲线）。这与后面 Novikov 环中级数的良定义性是同一个技术核心。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002053.png}
+\caption*{\small 板书截图 [t=00:34:13]：紧性的两条理由——计数有限、与 $J$ 无关；给定 $J_0,J_1$ 取路径 $J_t$ 并考察 $\bigcup_{t\in[0,1]}M(J_t,\cdots)$，附曲线族示意（整理者描述）。}
+\end{figure}
+
+\noindent\textbf{本节留下的东西：}紧性的两条理由；路径 $J_t$ 的一参数族论证；$J$ 必须取 $\omega$-相容。
+
+\subsection{能量、Gromov 紧性与 Gromov 紧化}
+\textbf{本节要回答的问题：}有界能量的曲线列在极限里会怎样？为什么能量是非负的？
+
+\slq{00:40:25}{This is a sequence of J-holomorphic maps with bounded energy. Then there's a subsequence that converges in this sense.}
+对 $J$-全纯曲线定义能量为其辛面积：
+\[ E(u):=\omega(u)=\int_\Sigma u^*\omega. \]
+由 $J$-全纯方程，对切向量 $v$ 有
+\[ u^*\omega(v,jv)=\omega\bigl(J\,du(v),du(v)\bigr)=g\bigl(du(v),du(v)\bigr)\ge 0, \]
+所以 $E(u)\ge0$，且取等当且仅当 $du\equiv0$，即 $u$ 为常值映射。能量也等于 $\omega(\beta)$，其中 $\beta=[u]$。Gromov 紧性定理（板书作“Gromov”，带“with bounded energy”）说：一列有界能量的 $J$-全纯曲线（为简单先看亏格 $0$）有子列收敛到一个稳定映射 $u_\infty\colon\Sigma_\infty\to M$；定义域可带节点（nodal），由若干 $J$-全纯球面组成，节点连接它们，原有标记点也被带过去；还可以有\emph{没有标记点}的分支，它们在 Deligne--Mumford 意义下不稳定。极限形状与 $\bar M_{g,k}$ 的紧化类似，但现在多了映射的收敛。
+
+典型例子：二次曲面 $\{xy=\varepsilon z^2\}\subset\C P^2$。$\varepsilon\ne0$ 时它就是一个全纯嵌入的 $\C P^1$；$\varepsilon\to0$ 时收敛为两个 $\C P^1$ 在一点（节点）粘合。环面图像下可画成两条曲线的退化；讲者与观众讨论“去掉一点看 $\C$ 上的映射、在含原点的紧子集上收敛，再放大看气泡从哪里冒出来”。由此定义 Gromov 紧化：把所有这些极限（稳定映射）添进原模空间，得到紧空间；希望它是紧复 orbifold，但技术上有麻烦，讨论中讲者退让为“just say compact real orbifold”（[t=00:47:04]），并说它有向。
+
+\zm{Gromov 紧化与 Deligne--Mumford 紧化的区别在于“映射的冒泡”也被允许：仅加 nodal 定义域还不够，还要加定义在气泡上的映射分量。极限中无标记点的气泡正是能量逃逸的地方，也是紧性论证中最难控制的部分。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002701.png}
+\caption*{\small 板书截图 [t=00:45:01]：能量 $E(u)=\int_\Sigma u^*\omega$ 及 $u^*\omega(\xi,v)=\omega(J Du(\cdot),Du(\cdot))\ge0$；Gromov 紧性定理与气泡示意；下方为 $\{xy=\varepsilon z^2\}\subset\C P^2$ 的退化例子（整理者描述）。}
+\end{figure}
+
+\noindent\textbf{本节留下的东西：}能量定义与非负性；Gromov 紧性定理与稳定映射；冒泡的典型例子；Gromov 紧化的想法。
+
+\subsection{Gromov--Witten 不变量}
+\textbf{本节要回答的问题：}如何从模空间得到值在环里的数？需要用哪些映射？
+
+\slq{00:55:31}{what we're really counting with this invariant is the number of genus G J-holomorphic curves in M meeting these cycles at the marked points}
+先添上所有 Gromov 极限，得到紧化空间；希望它是紧复 orbifold，但如上一节所说过强，只能退为紧实 orbifold。模空间带两类映射：第 $i$ 个标记点处的求值映射 $\mathrm{ev}_i\colon M_{g,k}(M,J,\beta)\to M$；只记住定义域的映射 $S\colon M_{g,k}(M,J,\beta)\to\bar M_{g,k}$（不稳定的球面要在 $S$ 下坍缩掉）。给定 $\alpha_1,\dots,\alpha_k\in H^*(M)$ 与 $\Psi\in H^*(\bar M_{g,k})$，定义
+\[
+\mathrm{GW}_{g,k,\beta}(\alpha_1,\dots,\alpha_k;\Psi)
+=\int_{M_{g,k}(M,J,\beta)}
+\mathrm{ev}_1^*\alpha_1\cup\cdots\cup\mathrm{ev}_k^*\alpha_k\cup S^*\Psi .
+\]
+若 $\alpha_i$ 是闭链的 Poincaré 对偶，这个不变量“数”的就是：在标记点处与这些闭链相交、定义域落在 $\Psi$ 的对偶闭链所限定的子集中的亏格 $g$、同调类 $\beta$ 的 $J$-全纯曲线数。次数上它有硬约束：除非
+\[
+\sum_{i=1}^k \deg\alpha_i=2d=2c_1(TM)(\beta)+(N-3)(2-2g)+2k,
+\]
+否则不变量为零（这也是上一节指标公式的用处）。
+
+讲者两次自我限定：横截失效时一般没有这样的积分，需要 virtual fundamental class 型构造；“I'm writing things that are not true because I want to try to explain what they're meant to be.”（[t=00:53:08]）。他随后警告读者：
+
+\slq{00:54:02}{No one should go writing a paper saying that all this is true.}
+
+\zm{定义中同时用到 Gromov 紧化、求值映射和遗忘映射。严格版本要把积分换成虚拟基本类上的积分；本讲只讲“道德版本”，所以整理时保留讲者的警告，不把公式当成已证定理。}
+
+\noindent\textbf{本节留下的东西：}$\mathrm{GW}_{g,k,\beta}$ 的定义式；求值/遗忘映射；次数约束；虚拟基本类的技术保留。
+
+\subsection{Novikov 环、能量赋值与大体积极限}
+\textbf{本节要回答的问题：}怎样把不同 $\beta$ 的不变量合成一个元素？系数环为什么长这样？
+
+\slq{01:00:43}{you should think about it as being sort of like formal power series in T, except that we have to allow non-integer powers}
+把各 $\beta$ 的不变量相加并乘权 $T^{\omega(\beta)}$，所得元素落在 Novikov 环中。黑板上写的是
+\[
+\Lambda_0=\Bigl\{\textstyle\sum_j c_jT^{\lambda_j}:\ c_j\in\Q,\ \lambda_j\in\R_{\ge0},\ \lambda_j\to+\infty\Bigr\},
+\]
+旁边注“think $\Q[T]$”，并另写 $\Q[H_2(M)]$。关键是 $\lambda_j$ 允许非整数，以计入辛面积 $\omega(\beta)$（先验不必是整数）。若辛形式的上同调类是整的，则可直接用 $\Q[T]$（即只取整数幂的版本）。“非负幂”也重要：因为 $J$-全纯曲线能量非负，所以用这个“非负指数级数”而不是形式 Laurent 级数。环上有赋值：取最低非零 $T$ 幂；也可在更复杂的系数环 $\Q(H_2(M))$ 上定义、再取某种完备化，以记录曲线的同调类。
+
+Gromov 紧性强力保证这个和不发散：有界能量的曲线只有有限个，所以按能量分层的系数良定义。若真把 $T$ 代入具体数值，没有理由收敛；讲者说预期对很小的 $t$ 收敛，但“增长得多快”本身是困难问题。几何上，$T^{\omega(\beta)}=e^{(\log T)\omega(\beta)}$，可把 $T$ 看作辛结构模空间上的坐标；固定 $T$ 对应把 $\omega$ 用 $-\log T$ 缩放，即\emph{大体积极限}（large volume limit）。
+
+讲者还预告 Fukaya 范畴：届时不再数闭曲面，而是数以 Lagrange 子流形为边界的全纯圆盘，用辛面积加权；那里没有良好的同调类信息，大致只有辛面积可用。
+
+\zm{这里要注意两个环：$\Lambda_0$ 允许非负实数指数，是讲者实际用来定义量子杯积的系数环；“$\Q[T]$”只在辛形式类整时替代，不能混为一谈。$T$ 既是形式变量，又是辛面积的记录器，还是大体积参数的坐标，这三重身份在后面 CP$^N$ 的公式里合流。}
+
+\noindent\textbf{本节留下的东西：}Novikov 环 $\Lambda_0$、赋值与“只看非负幂”的理由；Gromov 紧性保证级数良定义；大体积解释；Fukaya 范畴预告。
+
+\subsection{量子杯积与 $\C P^N$ 的量子上同调}
+\textbf{本节要回答的问题：}怎样用三点 Gromov--Witten 不变量定义一个新乘法？算出来是什么？
+
+\slq{01:13:49}{this, three-point Gromov-Witten invariant defines the coefficient of gamma in the quantum cup product of alpha with beta}
+在 $H^*(M;\Q)$ 上系数取在 $\Lambda_0$ 中定义量子杯积 $\alpha*\beta$：它在基 $\{\gamma\}$ 下的系数为
+\[
+\langle \alpha*\beta,\gamma\rangle
+=\sum_{\beta\in H_2(M)} \mathrm{GW}_{0,3,\beta}(\alpha,\beta,\gamma)\,T^{\omega(\beta)};
+\]
+因为 $M_{0,3}$ 只是一点，遗忘映射拉回的 $\Psi$ 只有唯一非平凡取法（单位类），故从记号中略去。等价地，固定第一、第二个标记点分别约束在 $A,B$ 上，第三个标记点扫出闭链 $C$；按 $T^{\omega(u)}$（$u$ 为球面）加权后所得同调类的 Poincaré 对偶就是 $\alpha*\beta$。$T^0$ 分量只数能量为零的球面，即常值映射，此时第三个标记点只能落在 $A\cap B$ 上，故给出同调交积，其对偶就是通常杯积。于是：量子杯积是通常杯积在 $\Lambda_0$ 上的形变。
+
+讲者把结合性的证明留到下一次（[t=01:25:00]），本讲直接算 $\C P^1$：$H^*$ 秩为 $2$，基为单位元与点类 $P$ 的 Poincaré 对偶，$|P|=2$。单位元仍为单位元；$P*P$ 的 $T^0$ 项消失，而全纯球面只能是 $\C P^1$ 自身；取两条点类闭链，第一、第二标记点在任意给定点，第三个标记点可以走遍整个曲面（带三个标记点的球面均双全纯等价），扫出基本类；按 $T$ 的辛面积加权（把面积归一化为 $1$），得 $P*P=T$。因此
+\[
+\QH^*(\C P^1)\cong\Lambda_0[P]/(P^2=T).
+\]
+一般地，$\C P^N$ 中只有直线类的全纯球面有贡献（过任意两点有唯一一条直线）；更高次的曲线类由于次数原因会贡献到负次数，即使乘两个最高次数的类也如此（[t=01:30:34]），故
+\[
+\QH^*(\C P^N)\cong\Lambda_0[P]/(P^{N+1}=T),\qquad |P|=2.
+\]
+令 $T=0$ 就退回通常上同调 $\Lambda_0[P]/(P^{N+1})$；量子上同调是在基本关系里多加了一个 $T$ 项。
+
+\zm{“$P*P=T$”是整讲最具体的输出：形变项 $T$ 对应一次穿过 $\C P^1$ 的球面计数。这里还留下一个未证命题——结合性；讲者明确延后，属于下一讲内容，不应在笔记里当作已证。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004962.png}
+\caption*{\small 板书截图 [t=01:22:41]：三点标记全纯球：两个标记点约束在闭链 $a,b$ 上，第三点扫出闭链 $c$ 并按 $T^{\omega(v)}$ 加权；所得类的 Poincaré 对偶为 $\alpha*\beta$，$T^0$ 分量计数常值球面，给出通常杯积（整理者描述）。}
+\end{figure}
+
+\noindent\textbf{本节留下的东西：}量子杯积的三点定义与 $T^0$ 退化；$\QH^*(\C P^1)$ 与 $\QH^*(\C P^N)$ 的显式公式；结合性证明待下讲。
+
+\section{讲者留下的问题}
+\begin{itemize}
+\item \textbf{量子杯积的结合性未证：}讲者说“把证明留到下一次”（[t=01:25:00]），本讲只陈述其结合性。
+\item \textbf{Gerstenhaber 结构未讲完：}super-Lie 括号及相容性（Koszul 符号、导子公理）本讲只定义、不展开；讲者明说今天只会看到结合积部分（[t=00:05:06]）。
+\item \textbf{横截性与虚拟基本类：}一般情形下 $\delbar_J$ 未必横截，GW 不变量需要 virtual fundamental class 型构造；讲者明确“略过这些技术”（[t=00:34:59]），并提醒不要把他写的公式当成定理（[t=00:53:08]、[t=00:54:02]）。
+\item \textbf{级数收敛：}把 $T$ 代入具体数值后 $\sum \mathrm{GW}\,T^{\omega(\beta)}$ 是否收敛，讲者只说预期对小 $t$ 收敛，并指其增长速率是困难问题（[t=01:04:52]）；未给判据。
+\item \textbf{Fukaya 范畴：}只预告将数带 Lagrange 边界的全纯圆盘并按辛面积加权，未定义；这是后续课程内容（[t=01:06:15]）。
+\end{itemize}
+\noindent 另有一条不是问题的课务线索：周五 1:30--2:30 在 S-101 由 Tim Perutz 报告从开弦 A 模型得到闭弦 A 模型的合作工作（[t=00:05:06]）。
+
+\section{术语与记号表}
+\begin{center}\small
+\begin{tabular}{@{}p{4.7cm}p{9.3cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+Gerstenhaber algebra & 分次向量空间，带分次交换结合积与 $V[1]$ 上 super-Lie 括号，括号是积的导子\\
+$(M,\omega)$ symplectic & 辛流形：$\omega$ 闭且非退化 $2$-形式\\
+$J$ almost complex & 近复结构 $J\in\End(TM)$，$J^2=-1$；不必可积\\
+$J$ compatible with $\omega$ & $\omega(J\cdot,\cdot)$ 为 Riemann 度量；这类 $J$ 的空间可缩\\
+$J$-holomorphic curve & 满足 $du\circ j=J\circ du$ 的映射 $u\colon\Sigma_g\to M$\\
+$M_{g,k}$ & 带 $k$ 个标记点的亏格 $g$ Riemann 曲面模空间，复 orbifold，$\dim_\C=3g-3+k$\\
+$\bar M_{g,k}$ & Deligne--Mumford 紧化：允许 nodal 曲线\\
+$\delbar_J$ & $J$-全纯方程的截面方程；零点即 $J$-全纯映射\\
+Fredholm operator & 像闭、核与余核有限维的线性算子\\
+index $2d$ & $\dim\ker-\dim\operatorname{coker}$；$2d=2c_1(TM)(\beta)+(N-3)(2-2g)+2k$（第三项待核）\\
+transversality & 截面与零截面横截；此时余核为零，模空间维数等于指标\\
+energy $E(u)$ & $E(u)=\int_\Sigma u^*\omega=\omega(\beta)\ge0$，取等当且仅当 $u$ 常值\\
+Gromov compactness & 有界能量 $J$-全纯曲线列有子列收敛到稳定映射（可冒泡）\\
+stable map & Gromov 紧化中极限对象：nodal 定义域加 $J$-全纯映射分量\\
+evaluation maps $\mathrm{ev}_i$ & 在第 $i$ 个标记点求值的映射 $M_{g,k}(M,J,\beta)\to M$\\
+forgetful map $S$ & 忘记映射、只记定义域的映射，取值于 $\bar M_{g,k}$（坍缩不稳定分支）\\
+GW invariant & $\int \prod\mathrm{ev}_i^*\alpha_i\cup S^*\Psi$；严格版本需虚拟基本类\\
+Novikov ring $\Lambda_0$ & $\{\sum c_jT^{\lambda_j}:c_j\in\Q,\lambda_j\in\R_{\ge0},\lambda_j\to+\infty\}$\\
+quantum cup product $*$ & $\langle\alpha*\beta,\gamma\rangle=\sum_\beta\mathrm{GW}_{0,3,\beta}(\alpha,\beta,\gamma)T^{\omega(\beta)}$\\
+$\QH^*(\C P^N)$ & $\Lambda_0[P]/(P^{N+1}=T)$，$|P|=2$；$T=0$ 退化为通常上同调\\
+Fukaya category & 预告：以 Lagrange 子流形为边界数全纯圆盘、按辛面积加权\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\small
+\begin{tabular}{@{}p{1.1cm}p{2.45cm}p{7.45cm}p{1.8cm}@{}}
+\toprule
+笔记节 & 时间范围 & 对应原小节与内容 & 语料块\\
+\midrule
+§3.1 & 00:00:16--00:05:54 & 原 §1--2：开场与课程安排；Gerstenhaber 代数结构 & 0--4\\
+§3.2 & 00:05:54--00:16:44 & 原 §3--4：闭弦 A 模型与 $J$-全纯曲线模空间；Sobolev/定义域设定 & 5--13\\
+§3.3 & 00:16:44--00:26:54 & 原 §4--5：模空间的有限维性；Fredholm 指标与横截性 & 14--23\\
+§3.4 & 00:27:06--00:36:47 & 原 §6：模空间紧性、$J$ 的独立性与技术讨论 & 24--30\\
+§3.5 & 00:37:00--00:46:15 & 原 §7：能量、Gromov 紧性与冒泡例子 & 31--36\\
+§3.6 & 00:46:15--00:58:11 & 原 §8：Gromov 紧化与 Gromov--Witten 不变量 & 37--43\\
+§3.7 & 00:58:12--01:13:34 & 原 §9--10：Novikov 环与能量赋值；Fukaya 预告与大体积极限 & 44--55\\
+§3.8 & 01:13:49--01:31:21 & 原 §11--12：量子杯积的定义；$\C P^1$ 与 $\C P^N$ 的量子上同调 & 56--67\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-0.3em}
+{\footnotesize 注：时间取自 ASR 段边界；“语料块”为 \texttt{BLK-003\_p02\_alignment.jsonl} 中 \texttt{id} 的闭区间。}
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表（\texttt{fixes.tsv}）；中文为逐块对照译文；本笔记据此重述，非逐字稿。全讲 96 个 ASR 段、68 个语义块、原大纲 12 节。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854$\times$480）。
+\item \textbf{质量}：B 级（未核）。未做板书公式逐符号回帧抽核、未逐句人工复核译文；ASR 仍可能听错术语/人名。已定位的存疑处：指标公式第三项系数与 $N/n$ 记号（板书被遮挡，正文以〔?〕与“待核”标出）；“compact complex orbifold”改口为“compact real orbifold”一句 ASR 含混（严格措辞待回帧核对）；$2d$ 与 $\omega(\beta)$ 的上下标以语料为准。
+\item \textbf{截图}：候选帧共 14 张，全部查看；t003880 为空板，t000472、t001462、t003088、t005455 有人物遮挡关键板书，故未选；本笔记选用 t000784、t002053、t002701、t004962 四帧，均复制自 \texttt{\_local/notes\_frames/p02/}，原文件名未改。
+\item \textbf{复核方法}：按时间锚点回看原录像对应分钟；板书看不清的地方以〔?〕标示，不臆造。截图注记只描述画面中真实可见的内容；整理者补充一律置于“整理者按”中。
+\end{itemize}
+
+\end{document}

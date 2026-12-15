@@ -1,0 +1,356 @@
+% BLK-003_p09 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\newcommand{\BLKID}{BLK-003\_p09}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.10}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 9 讲 · Fukaya 范畴与 $A_\infty$ 范畴\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=09 · 时长 01:27:07
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p09/BLK-003\_p09\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{12.0cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p09（第 9/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：Fukaya 范畴与 $A_\infty$ 范畴）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 09，cid 47510909\\
+时长 & 01:27:07；形式：黑板（无讲义页）\\
+语料规模 & 81 个 ASR 段 / 55 块 / 9 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做 §5 第 1 条的公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲把上一讲的 Floer 上链群升级为范畴。前半段补上圆盘模空间、Maslov 指标与维数公式，说明 $\partial^2=0$ 来自一维模空间紧化的边界计数，并得到 $\mu^2$ 下降为 $HF$ 上的乘积、$\mu^3$ 保证结合律，从而给出 Donaldson--Fukaya 范畴。后半段把 $\mu^2$ 放宽为 $A_\infty$ 结构 $\mu^s$，定义 Fukaya 范畴 $F(M)$，使 $H^0(F(M))\cong DF(M)$。整理者按：关键创新在上链层的无穷运算，$A_\infty$ 语言为镜像对称的 $A_\infty$ 比较而设。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 带 $s+1$ 个边界标记点的 $J$-全纯圆盘模空间 $\mathcal M_s(\beta)$ 模去 $\mathrm{PGL}(2,\R)$，其维数为 $\operatorname{ind}(\beta)+s-2$；$s=1$ 时零维分支正好是 $\operatorname{ind}(\beta)=1$ 的条带。\srctime{00:03:48}
+\item 在 $[\omega]\cdot\pi_2(M,L_i)=0$ 等假设下，一维模空间紧化的边界点与 $\partial^2$ 的项一一对应，故 $\partial^2=0$；$HF^*(L,L)\cong H^*(L)$，更一般情形有能量滤过谱序列。\srctime{00:17:41}
+\item 三穿孔圆盘的零维计数定义 $\mu^2$，一维紧化给出 Leibniz 法则，使 $\mu^2$ 下降到 $HF$；四穿孔圆盘定义 $\mu^3$，相应一维边界关系在闭输入上化为 $\mu^2$ 的结合律。\srctime{00:25:33}
+\item Donaldson--Fukaya 范畴的对象是带 Pin 结构、分次与 $[\omega]\cdot\pi_2(M,L)=0$ 假设的拉格朗日子流形，态射空间是 $HF^*$，复合是 $[\mu^2]$，恒等元来自 $H^0(L)$。\srctime{00:40:44}
+\item $K$-线性预范畴配上 Hochschild 上链复形 $CC^*(C)$：只取长度 $2$ 的 $\mu^2$ 且 $\mu^2\circ\mu^2=0$ 给出普通范畴；允许所有长度 $s\ge1$ 的 $\mu^s$（次数 $2-s$）且 $\mu\circ\mu=0$ 给出 $A_\infty$ 范畴。\srctime{00:54:01}
+\item $A_\infty$ 范畴取上同调范畴 $H^0(C)$：$\Hom_{H^0}(X,Y)=H^*(\Hom_C(X,Y),\mu^1)$，复合为 $[\mu^2]$；$F(M)$ 是 $H^0(F(M))\cong DF(M)$ 的 $A_\infty$ 范畴，其态射空间为 $CF^*$。\srctime{01:10:42}
+\item 非横截情形逐对选取 Hamilton 扰动并修改穿孔附近的 $J$-全纯方程；所得 $A_\infty$ 范畴依赖大量选择，但在正确的 $A_\infty$ 等价意义下与选择无关。\srctime{01:23:50}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{复习与圆盘模空间：从交点走向圆盘}
+\textbf{本节要回答的问题：}怎样把“一对拉格朗日之间的 Floer 上链群”推广到“一整族拉格朗日”，并把多出的定义域自由度放进模空间？圆盘模空间的维数由什么控制？
+
+\slq{00:01:15}{what is the definition of this space? It is collection of S plus one ordered points.}
+设 $(M,\omega)$ 为辛流形，$L_0,\dots,L_s\subset M$ 为拉格朗日子流形。沿用上一讲，给定横截相交的 $L_0,L_1$，Floer 上链群是由交点生成的 $\Lambda$-向量空间
+\[
+CF^*(L_0,L_1)=\Lambda\langle L_0\cap L_1\rangle ,
+\]
+若相交不横截，可用 Hamilton 辛同胚把它们挪成横截。现在取任意 $s\ge 1$ 与交点
+$p_i\in L_{i-1}\cap L_i$（下标模 $s+1$），讲者考虑定义域为圆盘、带有 $s+1$ 个按边界顺序排列的标记点 $z_0,\dots,z_s$，以及 $J$-全纯映射
+$u:D^2\setminus\{z_i\}\to M$，使相邻标记点之间的边界弧映入对应的 $L_i$，并在趋近 $z_i$ 时渐近到 $p_i$；再把圆盘的全纯自同构群
+\[
+\mathrm{PGL}(2,\R)=\operatorname{Aut}(D^2)
+\]
+（以 Möbius 变换作用的重参数化）商掉。这一模空间记作 $\mathcal M_s(\beta)$，其中 $\beta$ 是圆盘相对于给定边界条件的同伦类。
+
+忘记映射 $u$ 得到定义域模空间 $\mathcal R_s$：圆盘边界上 $s+1$ 个有序点模去 $\mathrm{PGL}(2,\R)$。因为该群在边界三点的模板上传递且稳定子平凡，
+\[
+\dim \mathcal R_s=s-2\qquad(S=s+1\text{ 个标记点}).
+\]
+固定定义域后，遗忘映射的纤维维数由同伦类 $\beta$ 的 Maslov 指标给出，
+\[
+\dim\mathcal M_s(\beta)=\operatorname{ind}(\beta)+s-2 .
+\]
+讲者特别提醒，定义域的复结构在变，因此只有全纯自同构才真正、通过重参数化作用于模空间；这正是与上一讲“条带”情形不同的地方。
+
+\zm{全纯圆盘的边界条件与 $\beta$ 的记号在 ASR 中写作 $\beta$、$s$、$\zeta_i$；本笔记统一用 $z_i$ 表示边界标记点。讲者此时仍沿用上一讲的保守假设（辛类在任何以某个 $L_i$ 为边界的圆盘上为零），并在后面的讨论中说这一假设以后“肯定要打破”\srctime{00:39:12}。}
+
+\textbf{这节留下的东西：}圆盘模空间 $\mathcal M_s(\beta)$ 的定义；$\mathcal R_s$ 与 $\mathrm{PGL}(2,\R)$；Maslov 指标与维数公式 $\operatorname{ind}(\beta)+s-2$；$s=1$ 时维数公式把“零维”条件化为 $\operatorname{ind}(\beta)=1$。
+
+\subsection{Floer 微分、上同调与能量滤过}
+\textbf{本节要回答的问题：}如何用 $s=1$ 的圆盘重新表述上一讲的 Floer 微分？$\partial^2=0$ 的机制是什么？Floer 上同调与拉格朗日本身上同调何时一致？
+
+\slq{00:14:43}{means signed count of the zero-dimensional component of the moduli space of this one.}
+取 $s=1$，即圆盘带两个边界标记点 $z_0,z_1$，去掉它们后双全纯于一条条带；条带剩余的自同构正是沿实方向的平移。零维分支恰好是 $\operatorname{ind}(\beta)+1-2=0$，即 $\operatorname{ind}(\beta)=1$；除以平移后得到有限个点。于是 Floer 微分按带符号、带辛面积权重的计数定义为
+\[
+\partial p=\sum_{q}\sum_{\beta}\#\mathcal M_1(\beta;p,q)\,T^{\omega(\beta)}\,q ,
+\]
+其中 $\#$ 表示模空间零维分支的带符号计数，$T^{\omega(\beta)}$ 是 Novikov 域中的能量权重。
+
+\slq{00:17:41}{the boundary squares to zero because boundary points of the Gromov compactification of the one-dimensional component of this moduli space are in one-to-one correspondence with}
+在 $[\omega]\cdot\pi_2(M,L_i)=0$（$i=0,1$，以及上一讲的其他排除气泡假设）之下，一维分支的 Gromov 紧化只剩结点圆盘，其边界点与 $\partial^2(p)$ 展开式中的各项一一对应。紧致一维流形的带符号边界计数为零，于是 $\partial^2=0$。因之可令
+\[
+HF^*(L_0,L_1)=H^*(CF^*(L_0,L_1),\partial).
+\]
+在同样的假设下，$HF^*(L,L)\cong H^*(L)$。讲者补充，更一般地存在一个从 Floer 上同调到 $H^*(L)$ 的谱序列；他提到用 Novikov 域上的能量滤过，能量为零的全纯圆盘对应 Morse 流线，能量更大的圆盘给出对这些流线的修正。
+
+\zm{ASR 把 $\partial$ 记作 “del”，因此 “del squared” 即 $\partial^2$；讲者时而说 co-chain group、时而说 cohomology，但此处目的是定义 $HF$，笔记按上同调理解。谱序列的方向与滤过页在 ASR 中没有说清，此处只保留“能量零圆盘对应 Morse 流线”这一句可靠的信息，具体方向待核。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t000908.png}
+\caption*{\small 板书截图 [t=00:15:08]：黑板上写明约定 $\beta$ 是圆盘的同伦类，“$\#$”表示零维分支的带符号计数；上方公式被画面顶部裁切，左侧站有讲者，文字本身无遮挡（整理者描述，非讲者原文）。}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t001296.png}
+\caption*{\small 板书截图 [t=00:21:35]：左侧板书说明在假设（如 $[\omega]\cdot\pi_2(M,L_i)=0$）下已证 $\partial^2=0$，因为一维分支 Gromov 紧化的边界点与 $\partial^2(p)$ 方程的项一一对应，并画有圆盘粘合的示意图；右侧“we defined $HF^*(L_0,L_1)=\cdots$”被讲者遮住一部分（整理者描述）。}
+\end{figure}
+
+\textbf{这节留下的东西：}Floer 微分由 $s=1$ 的指标 $1$ 条带计数重新得到；$\partial^2=0$ 来自一维紧化的边界计数；$HF^*$ 的定义及其在保守假设下与 $H^*(L)$ 的比较。
+
+\subsection{$\mu^2$、$\mu^3$ 与结合律}
+\textbf{本节要回答的问题：}在链群上定义“两个输入”的乘积 $\mu^2$ 时，一维模空间给出什么代数恒等式？如何用 $\mu^3$ 衡量 $\mu^2$ 在上同调层面的结合性？
+
+\slq{00:30:01}{it's some sort of Leibniz equation, so it implies that this mu2 descends to cohomology.}
+定义
+\[
+\mu^2:CF^*(L_0,L_1)\otimes_\Lambda CF^*(L_1,L_2)\longrightarrow CF^*(L_0,L_2)
+\]
+为 $s=2$（三个边界标记点）的零维圆盘模空间的带符号、辛面积加权计数。对定义 $\mu^2$ 的模空间取一维分支并紧化，边界点与结点圆盘一一对应，紧致一维流形的带符号边界计数为零，给出 Leibniz 型恒等式
+\[
+\partial\mu^2(p,q)\ \pm\ \mu^2(\partial p,q)\ \pm\ \mu^2(p,\partial q)=0 .
+\]
+因此 $\mu^2$ 下降为上同调上的映射 $[\mu^2]:HF^*(L_0,L_1)\otimes HF^*(L_1,L_2)\to HF^*(L_0,L_2)$。
+
+\slq{00:35:33}{What it's saying is exactly that mu2 is associative on the level of cohomology.}
+为了检验结合性，类似地定义 $\mu^3$（四个边界标记点的零维圆盘计数），并考察相应模空间一维分支的紧化边界。其关系形如
+\[
+\mu^2(\mu^2(p,q),r)\ \pm\ \mu^2(p,\mu^2(q,r))
+\ \pm\ \mu^3(\partial p,q,r)\ \pm\ \mu^3(p,\partial q,r)\ \pm\ \mu^3(p,q,\partial r)=0 .
+\]
+当 $p,q,r$ 闭时，含 $\partial p,\partial q,\partial r$ 的 $\mu^3$ 项全部消失，剩下的正是 $\mu^2$ 的结合律；也就是说，$\mu^3$ 是结合律的“同伦”，$\mu^2$ 只在 $HF$ 上而非链层面严格结合。
+
+\zm{讲者明说正负号此刻只是暂写，“以后再精确化”（\srctime{00:29:45} 附近），因此本笔记保留 $\pm$。结合律成立在 $HF$ 层面而非 $CF$ 层面，是本节最重要的区别；这也是后面必须引入 $A_\infty$ 结构的动机。}
+
+\textbf{这节留下的东西：}$\mu^2$ 与 $\mu^3$ 的圆盘计数定义；Leibniz 恒等式使 $\mu^2$ 下降到 $HF$；一维紧化边界关系在闭输入上给出 $HF$ 中 $\mu^2$ 的结合律。
+
+\subsection{Donaldson--Fukaya 范畴}
+\textbf{本节要回答的问题：}有了上同调层面的乘法与结合律，还需要哪些数据才得到一个范畴？为什么这个范畴对镜像对称还不够？
+
+\slq{00:52:01}{There's a more refined version of it. And that is the Fukaya category.}
+在保守假设下，$HF^*(L,L)\cong H^*(L)$，讲者取其中对应 $H^0(L)$ 单位元的元素作为恒等态射；若 Morse 函数有唯一极小值，链层面恒等元的候选只有一个，但讲者说在 Fukaya 范畴里处理链层面恒等元是“有点复杂的故事”。这样得到的 Donaldson--Fukaya 范畴 $DF(M)$ 的数据为：
+\begin{itemize}
+\item \textbf{对象}：$M$ 中的拉格朗日子流形 $L$，带上 Pin 结构（讲者口语处也称 spin）、分次（$\Z$ 或 $\Z/2N$ 分次），并满足 $[\omega]\cdot\pi_2(M,L)=0$ 一类的假设；
+\item \textbf{态射空间}：$\Hom(L_0,L_1)=HF^*(L_0,L_1)$，是分次的 $\Lambda$-向量空间；
+\item \textbf{复合}：$HF^*(L_0,L_1)\otimes HF^*(L_1,L_2)\to HF^*(L_0,L_2)$ 由 $[\mu^2]$ 给出；
+\item \textbf{恒等态射}：由 $H^0(L)$ 中的单位元给出。
+\end{itemize}
+讲者特意说明，这里用的是与通常范畴复合相反的次序约定：$L_0\to L_1$ 与 $L_1\to L_2$ 的乘积仍记为从 $L_0$ 到 $L_2$，这样圆盘边界标记点的循环次序与复合公式才对得上。Pin 结构是为给模空间定向、从而让带符号计数有意义；分次则是为了让次数按他声称的方式工作，具体技术细节本讲未展开。
+
+\zm{对象列表以黑板 t=00:52:18 的板书为准写作“Pin structure”；ASR 在 $\sim$00:45:34 处听成 “spin structure”。二者在转写中不统一，引用时保留原词；数学上此处的究竟是 Pin 还是 spin 结构化约定，待核。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t003138.png}
+\caption*{\small 板书截图 [t=00:52:18]：Donaldson--Fukaya 范畴的定义。对象为带上 Pin 结构、分次与 $[\omega]\cdot\pi_2(M,L)=0$ 的拉格朗日子流形 $L\subset M$；态射空间是分次的 $\Lambda$-向量空间 $HF^*(L_0,L_1)$；复合映射为 $[\mu^2]$；右侧“Identity morphisms are”一条的后续内容在画面边缘被裁切（整理者描述）。}
+\end{figure}
+
+讲者指出，$DF(M)$ 是一个定义得很好、研究和应用都很有趣的范畴，但对研究镜像对称“没有足够的信息”；更精细的版本就是 Fukaya 范畴。他还提到，据他所知 Donaldson 引入了这个乘积并观察到结合性，而 Fukaya 的观察是：这只是一个更精细结构的一部分；在 Atiyah--Floer 猜想一类问题中也需要这些 $A_\infty$ 结构。
+
+\textbf{这节留下的东西：}Donaldson--Fukaya 范畴 $DF(M)$ 的完整数据；反向复合约定；Pin 结构、分次与面积假设的作用；以及“$DF(M)$ 信息不足、需要 $A_\infty$ 提升”的动机。
+
+\subsection{$A_\infty$ 范畴与 Hochschild 上链复形}
+\textbf{本节要回答的问题：}怎样用代数语言把“只要求 $\mu^2$ 结合”放宽为“允许任意长度的 $\mu^s$”？由此得到的上同调范畴是什么？
+
+\slq{01:10:42}{composition given by mu2, which by the second of the A-infinity relations descends to cohomology, and by the third of the A-infinity relations is associative.}
+先定义 $K$-线性预范畴：一组对象，对每一对对象 $X,Y$ 给一个（可能分次的）$K$-向量空间。为省去重复书写，记
+\[
+C(X_0,\dots,X_s)=\Hom_C(X_0,X_1)\otimes_K\cdots\otimes_K\Hom_C(X_{s-1},X_s).
+\]
+然后在预范畴上做与 Hochschild 上链复形类似的构造：
+\[
+CC^*(C)=\prod_{s\ge0}CC^s(C),\qquad
+CC^s(C)=\prod_{X_0,\dots,X_s}\Hom_K\bigl(C(X_0,\dots,X_s),\,C(X_0,X_s)\bigr)
+\]
+（具体分次移位从略）。用与代数情形相同的公式定义 Gerstenhaber 乘积 $\circ$（带符号地枚举把 $\psi$ 插入 $\phi$ 的方式）与 Gerstenhaber 括号（关于 $\circ$ 的交换子）。讲者以“长度”指输入的个数：
+\begin{itemize}
+\item 普通 $K$-线性范畴：取 $\mu^2\in CC^2(C)$（长度 $2$，只有两个输入），要求 $\mu^2\circ\mu^2=0$，这正等价于结合律；
+\item $K$-线性 $A_\infty$ 范畴：取 $\mu\in CC^*(C)$，允许所有长度 $s$ 的分量 $\mu^s$，但要求长度至少为 $1$（排除带曲率的 $A_\infty$ 范畴，曲率即 $\mu^0$），并满足 $\mu\circ\mu=0$。
+\end{itemize}
+各分量的次数为
+\[
+\deg\mu^1=1,\qquad \deg\mu^2=0,\qquad \deg\mu^s=2-s .
+\]
+这些分量满足 $A_\infty$ 关系（即 $\mu\circ\mu=0$ 的展开）。第一个观察是：$A_\infty$ 范畴 $C$ 有一个上同调范畴 $H^0(C)$，对象与 $C$ 相同，
+\[
+\Hom_{H^0(C)}(X,Y)=H^*\bigl(\Hom_C(X,Y),\mu^1\bigr),
+\]
+复合由 $[\mu^2]$ 给出。由 $A_\infty$ 关系的第一条 $\mu^1$ 是微分，第二条保证 $[\mu^2]$ 下降，第三条保证其结合。于是 Fukaya 范畴可定义为“其上同调范畴是 Donaldson--Fukaya 范畴”的 $A_\infty$ 范畴。
+
+\zm{讲者的编号中“第二条/第三条”指的是 $\mu\circ\mu=0$ 展开后按输入数目分组的各项；本笔记不猜测其具体符号。Hochschild 复形的上标是否就是“长度”在 ASR 中一致（他把 $\mu^2$ 称为 length 2），但标准文献常按含单位/移位后的次数记，故这里只写到“长度”层面。}
+
+\textbf{这节留下的东西：}预范畴与 $C(X_0,\dots,X_s)$；$CC^*(C)$；Gerstenhaber 乘积/括号；普通范畴与 $A_\infty$ 范畴在“允许长度”上的差别；$\mu^s$ 的次数；上同调范畴 $H^0(C)$ 的构造。
+
+\subsection{Fukaya 范畴：对象、态射与 $\mu^s$}
+\textbf{本节要回答的问题：}如果态射空间从 $HF^*$ 退回链层面 $CF^*$，如何定义所有 $\mu^s$？为什么它们满足 $A_\infty$ 关系？
+
+\slq{01:17:53}{hom spaces in the Fukaya category are now Floer co-chain groups, not the cohomology groups as they were in the Donaldson-Furkaya category.}
+Fukaya 范畴 $F(M)$ 与 $DF(M)$ 有相同的对象（带同样装饰的拉格朗日子流形），但
+\[
+\Hom_{F(M)}^*(L_0,L_1)=CF^*(L_0,L_1),
+\]
+即回到 Floer 上链群而非其上同调。结构映射 $\mu^s$ 通过计数带 $s+1$ 个边界标记点、边界落在相应拉格朗日上的 $J$-全纯圆盘来定义；和前面一样按圆盘的辛面积加权：
+\[
+\mu^s(p_1,\dots,p_s)=\sum_{p_0,\beta}\#\mathcal M_s(\beta;\,p_0,p_1,\dots,p_s)\,T^{\omega(\beta)}\,p_0 ,
+\]
+其中 $p_0$ 是输出端点。讲者强调，$\mu^s$ 满足 $A_\infty$ 关系是因为 $\mu\circ\mu$ 展开式中取 $s$ 个输入的项，与结点圆盘（$p_0$ 在下，$p_1,\dots,p_s$ 沿边界排列）一一对应；这些结点圆盘正是相应模空间一维分支 Gromov 紧化的边界点。具体地说，要让模空间紧化，必须允许一部分边界标记点互相靠近并“冒泡”出新的圆盘，这正对应某一串态射先用 $\mu$ 复合、再作为输入代入另一个 $\mu$。
+
+\slq{01:22:00}{the Donaldson-Fukaya category is the cohomological category of the Fukaya category of M.}
+于是
+\[
+H^0(F(M))\cong DF(M).
+\]
+到这一步，本讲的主构造完成：$F(M)$ 是链层面的 $A_\infty$ 范畴，取上同调才得到上一节的普通范畴。
+
+\zm{$\mu^s$ 公式中的求和指标与符号在 ASR 中未逐字念出；这里按上下文（block 49--50）重排，$\beta$ 跑遍同伦类、$\#$ 为带符号计数、$T^{\omega(\beta)}$ 为能量权重。$\mu^s$ 的输出究竟是 $p_0$ 还是相应的上链生成元，以录像为准。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004798.png}
+\caption*{\small 板书截图 [t=01:19:58]：上板可见 $\mu^1(\mu^2(a,b))\pm\mu^2(\mu^1(a),b)\pm\mu^2(a,\mu^1(b))=0$（其上方一行被画面顶部裁切〔?〕），以及由 $K$-线性 $A_\infty$ 范畴构造上同调范畴 $H^0(C)$ 的公式（$\Hom_{H^0(C)}^*=H^*(\Hom_C,\mu^1)$，复合为 $[\mu^2]$）；下板为 Fukaya 范畴定义（对象与 $DF(M)$ 相同，态射空间为 $CF^*$）与 $\mu^s(p_1,\dots,p_s)=\sum_{p_0,\beta}\#(\cdots)T^{\omega(\beta)}p_0$ 的圆盘计数公式，右侧个别下标被画面边缘裁切〔?〕（整理者描述）。}
+\end{figure}
+
+\textbf{这节留下的东西：}$F(M)$ 的定义；$\Hom_{F(M)}=CF^*$；$\mu^s$ 的圆盘计数；$A_\infty$ 关系来自一维模空间的紧化边界；$H^0(F(M))=DF(M)$。
+
+\subsection{横截性扰动与选择无关性}
+\textbf{本节要回答的问题：}在定义 $\mu^s$ 时 $L_0,L_1$ 未必横截，怎样修正？“修改 $J$-全纯方程”依赖大量选择，最终范畴为何与选择无关？
+
+\slq{01:26:07}{you can show that the final category you end up with is independent of all those choices up to the correct notion of equivalence of A-infinity categories.}
+讲者说，在定义中 $L_0,L_1$ 不总彼此横截；一种处理方法是：对每一对对象 $L_0,L_1$ 选取 Hamilton 量，使其流把它们变成横截，这样 $\mu^1$ 完全可定义。到 $\mu^2$ 时，渐近条件不再是 $L_0$ 与 $L_1$ 的横截交点，而是 $L_0$ 与 $L_1$ 的 Hamilton 流之间的流线；因此必须在这些穿孔附近修改所考察的 $J$-全纯曲线方程，使其自然的渐近条件正是这些 Hamilton 流线，然后在内部把这些修改插值起来，并延拓到所有标记点的邻域。修改方式要与模空间应有的退化方式相容。这样得到某个完全良定义的 $A_\infty$ 范畴，虽然它依赖非常大量的选择；但可以证明，最终范畴在正确的 $A_\infty$ 范畴等价意义下与所有这些选择无关。
+
+\slq{01:26:38}{we want to end up comparing this with a B model, well, the derived category of coherent sheaves, and we want that comparison to be an A-infinity comparison, not just a comparison of categories.}
+\zm{“正确的 $A_\infty$ 等价概念”在本讲中并未定义；讲者明确说这是他“还没有告诉你们、但肯定会讲”的内容（\srctime{01:26:38}）。因此这里只能记下结论性的“选择无关性”，不能据此补写等价的具体定义。}
+
+\textbf{这节留下的东西：}逐对 Hamilton 扰动 + 修改 $J$-全纯方程的标准修补方案；所得 $A_\infty$ 范畴良定义但选择很多；选择无关性只在 $A_\infty$ 等价意义下成立。
+
+\section{讲者留下的问题}
+\begin{itemize}
+\item \textbf{$A_\infty$ 等价与与 $B$ 模型的比较}：讲者说正确的 $A_\infty$ 等价概念他还没有讲，但“肯定以后会讲”；最终要把 $F(M)$ 与凝聚层的导出范畴 $\Db(\Coh)$ 作 $A_\infty$ 比较，而不仅是普通范畴比较。\srctime{01:26:38}
+\item \textbf{去掉 $[\omega]\cdot\pi_2(M,L)=0$ 假设}：讲者说这一保守假设“we will certainly want to break this”，即在更一般情形下让定义继续成立。\srctime{00:39:12}
+\item \textbf{一般辛流形上的 Fukaya 范畴}：恰当（exact）与单调（monotone）情形之外，讲者说任意辛流形上甚至还没有完整定义，他无法评论。\srctime{00:50:30}
+\item \textbf{拉格朗日族的 Floer 上同调}：对“由某个参数空间参数化的拉格朗日族能否定义 Floer 上同调”的提问，讲者认为应有某种 family version，但它该是什么样子“pretty wide open”。\srctime{01:17:53}
+\end{itemize}
+
+\section{术语与记号表}
+\begin{center}\small
+\begin{tabular}{@{}p{5.0cm}p{9.6cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+$CF^*(L_0,L_1)$ & Floer 上链群，由 $L_0\cap L_1$ 的横截交点生成的 $\Lambda$-向量空间\\
+$HF^*(L_0,L_1)$ & Floer 上同调，$(CF^*,\partial)$ 的上同调\\
+$J$-holomorphic disk & $J$-全纯圆盘（边界落在拉格朗日子流形上，带边界标记点）\\
+$\mathcal M_s(\beta)$ & $s+1$ 个边界标记点的 $J$-全纯圆盘模空间，模去 $\mathrm{PGL}(2,\R)$\\
+$\mathcal R_s$ & 忘记映射后的定义域模空间，$\dim\mathcal R_s=s-2$\\
+$\operatorname{ind}(\beta)$ & Maslov 指标；$\dim\mathcal M_s(\beta)=\operatorname{ind}(\beta)+s-2$\\
+$\Lambda$ & Novikov 域，系数为能量变量 $T$ 的 Novikov 级数\\
+$\mathrm{PGL}(2,\R)$ & 圆盘的全纯自同构群，通过 Möbius 变换重参数化\\
+$\mu^s$ & $A_\infty$ 运算；$\deg\mu^s=2-s$，$\mu^1=\partial$\\
+$[\mu^s]$ & $\mu^s$ 下降到上同调后的运算\\
+Gerstenhaber 乘积 $\circ$ & Hochschild 上链上的 Gerstenhaber 乘积（带符号插入求和）\\
+Gerstenhaber 括号 & 关于 $\circ$ 的交换子\\
+$CC^*(C)$ & 范畴 $C$ 的 Hochschild 上链复形，$\prod_s CC^s(C)$\\
+$A_\infty$ category & $K$-线性预范畴 + $\mu=\sum_{s\ge1}\mu^s$，满足 $\mu\circ\mu=0$\\
+curved $A_\infty$ category & 允许长度 $0$ 分量（曲率）的版本；本讲排除\\
+$H^0(C)$ & $C$ 的上同调范畴：$\Hom=H^*(\Hom_C,\mu^1)$，复合为 $[\mu^2]$\\
+$DF(M)$ & Donaldson--Fukaya 范畴，$\Hom=HF^*$，对象带 Pin、分次与面积条件\\
+$F(M)$ & Fukaya 范畴（$A_\infty$），$\Hom=CF^*$，$H^0(F(M))\cong DF(M)$\\
+Pin structure & Pin 结构（用于给模空间定向；讲者口语处也说 spin）\\
+grading & 分次（$\Z$ 或 $\Z/2N$ 分次）\\
+$A_\infty$ equivalence & $A_\infty$ 范畴的等价概念；本讲只提及，未定义\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{10.2cm}p{2.4cm}@{}}
+\toprule
+时间 & 主题 & 语料块\\
+\midrule
+00:00:16--00:03:38 & §1 复习：Floer 上链群与多拉格朗日模空间 & 0--1\\
+00:03:48--00:13:19 & §2 圆盘模空间的定义与维数 & 2--6\\
+00:13:19--00:25:32 & §3 Floer 微分与上同调回顾 & 7--13\\
+00:25:33--00:40:43 & §4 $\mu^2$ 乘积与结合律 & 14--20\\
+00:40:44--00:54:00 & §5 Donaldson--Fukaya 范畴 & 21--32\\
+00:54:01--01:13:12 & §6 $A_\infty$ 范畴与 Hochschild 复形 & 33--43\\
+01:13:16--01:19:38 & §7 Fukaya 范畴的对象与态射 & 44--48\\
+01:19:38--01:23:50 & §8 $A_\infty$ 运算及其关系 & 49--50\\
+01:23:50--01:27:01 & §9 横截性扰动与选择无关性 & 51--54\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small 截图时间：00:15:08（图 1）、00:21:35（图 2）、00:52:18（图 3）、01:19:58（图 4）。}
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表（\texttt{fixes.tsv}）；中文为逐块对照译文；本笔记据此重述，非逐字稿。全讲 81 个 ASR 段、55 块、9 个主题小节。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854$\times$480），本讲从 14 张候选帧中选用 4 张。
+\item \textbf{质量}：B 级（未核）。未做板书公式逐符号回帧抽核、未逐句人工复核译文；ASR 仍可能听错术语/人名（例如 “Furkaya”“Fokaya” 应为 Fukaya）。公式中的 $\pm$ 号按讲者口述保留，未擅自确定。
+\item \textbf{截图}：图注只描述画面中可见的文字与图形；被讲者或画面边缘遮挡的内容已在图注中标明，不清楚处写〔?〕，不臆造。
+\item \textbf{复核方法}：按时间锚点回看原录像对应分钟；术语“Pin/spin”、谱序列方向、$A_\infty$ 关系的具体符号约定均需回帧核对。
+\end{itemize}
+
+\end{document}

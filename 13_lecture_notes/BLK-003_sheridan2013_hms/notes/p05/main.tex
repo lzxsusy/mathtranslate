@@ -1,0 +1,449 @@
+% BLK-003_p05 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newcommand{\BLKID}{BLK-003\_p05}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\QH}{\mathrm{QH}}
+\newcommand{\SN}{\mathrm{SN}}
+\newcommand{\Mbar}{\overline{\mathcal{M}}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\dd}{\mathrm{d}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 5 讲 · Gerstenhaber 代数与 B 型模型\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=05 · 时长 01:28:59
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p05/BLK-003\_p05\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}L{3.0cm}L{12.0cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p05（第 5/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：Gerstenhaber 代数与 B 型模型）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 5，cid 47448627\\
+时长 & 01:28:59；形式：黑板（无讲义页）\\
+语料规模 & 78 个 ASR 段 / 57 块 / 12 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做规范 §5 第 1 条的公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲从构形空间的同调 operad 出发，说明闭弦 A 模型的结构不止 Gromov--Witten 不变量一种：还带结合积与次数 $-1$ 的李括号，满足 Poisson 型恒等式，所得代数即 Gerstenhaber 代数。讲者用构形空间中的 $3$-链证明 Jacobi 恒等式，再把该 operad 映入 Gromov--Witten 操作子，指出后者只保留结合积；在 B 型一侧给出多向量场上的 Schouten--Nijenhuis 括号与 Landau--Ginzburg 模型的 $W$-括号微分，用全纯体积形式、Dolbeault 解消与 Tian--Todorov 引理说明紧 Kähler 情形下括号自动消失，与量子上同调的平凡括号呼应。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 平面构形空间 $\Conf(\C,k)$ 的同调 $\mathcal P(k)=H_*(\Conf(\C,k);\C)$ 构成 operad，复合是把一个构形插入另一个构形的第 $i$ 个点，点数从 $k+n$ 变为 $k+n-1$。\srctime{00:01:00}
+\item $H_0$ 与 $H_1$ 各是一维的，分别给出结合积与李括号，二者生成 $\mathcal P$；其完整关系组描述的正是 Gerstenhaber 代数。\srctime{00:10:56}
+\item Jacobi 恒等式等价于 $\Conf(\C,3)$ 中三个 $2$-闭链之和是一个 $3$-链的边界，因此括号自动满足 Jacobi。\srctime{00:14:56}
+\item 分次情形下乘积分次交换、括号在平移后为 $0$ 次分次李括号，并满足 Poisson 型恒等式；这些关系完备。\srctime{00:27:11}
+\item 把 $\C$ 看作 $\PP^1\setminus\{\infty\}$ 给出 operad 映射 $\mathcal P(k)\to H_*(\Mbar_{0,k+1})$；因 $H_1(\Mbar_{0,k+1})=0$，Gromov--Witten 一侧只保留小量子上杯积。\srctime{00:41:18}
+\item B 型模型的切向上同调 $H^*(M,\Lambda^*T_M)$ 带有楔积与 Schouten--Nijenhuis 括号，构成 Gerstenhaber 代数。\srctime{00:44:01}
+\item 对 Landau--Ginzburg 模型 $(M,W)$，以 $[W,-]_{\mathrm{SN}}$ 作微分得到 $\HT^*(M,W)$，它仍是 Gerstenhaber 代数；仿射空间上该复形是 Koszul 复形。\srctime{00:57:06}
+\item 镜像对称预言小量子上同调与切向上同调作为代数同构；若 $M$ 紧 Kähler 且有全纯体积形式，Tian--Todorov 引理与 Frölicher 退化迫使该括号为零。\srctime{01:27:23}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{平面构形空间操作子：一个新 operad}
+\textbf{本节要回答的问题：}前几讲把 Gromov--Witten 不变量组织成某个 operad 上的代数；
+还有哪些 operad 会以同样的方式出现在闭弦 A 模型中？它的复合映射如何定义？
+
+\slq{00:01:00}{we define an operad, which is the homology of this space, homology of the space with K points, K ordered points.}
+讲者取复平面中 $k$ 个有序的不同点：$\Conf(\C,k)=\{(z_1,\dots,z_k)\in\C^k:\ z_i\neq z_j\}$，
+并把 $\mathcal P(k)$ 定义为其同调。系数域依语境而定：Gromov--Witten 不变量场合要用 Novikov 域，
+这里只取 $\C$（讲者说辛上同调的例子甚至可在整数上定义）。
+\[
+\Conf(\C,k)=\{(z_1,\dots,z_k)\in\C^k\mid z_i\ne z_j\ (i\ne j)\},\qquad
+\mathcal P(k)=H_*(\Conf(\C,k);\C),\quad k\ge 2 .
+\]
+复合来自“把一个构形插进另一个构形的第 $i$ 个点”：取出 $k$ 点构形，把第 $i$ 点挖掉，
+把 $n$ 点构形缩到该点的一个不含其他点的小邻域中粘进去，再重新标号，得到 $k+n-1$ 个点：
+\[
+\circ_i:\ \mathcal P(k)\otimes\mathcal P(n)\longrightarrow \mathcal P(k+n-1),
+\qquad 1\le i\le k .
+\]
+讲者强调这一复合只在同调层面定义，因为空间层面的“缩进粘合”依赖额外选择；同调上不同选择给出同伦的映射，
+所以没有问题。也可以把构形空间定义“加料”（紧化），得到拓扑空间范畴中的 operad，同调不变；
+他选择较简单的同调版本。需验证的公理本质上是结合的：三个构形依次相互插入时，插入顺序不影响结果。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t000220.png}
+\caption*{\small 板书截图 [t=00:03:39]：黑板左上方标题为“Gerstenhaber and BV algebras”；左侧写出 $\Conf(\C,k)$ 与 $\mathcal P(k)=H_*(\Conf(\C,k),\C)$（$k\ge 2$）的定义。讲者站在画面右侧，遮住右半板面；左板字迹可读（整理者描述，非讲者原文）。}
+\end{figure}
+\zm{讲者两次强调“同调层次”正是为了绕开空间层面收缩比例的选取；后来的复合公理检查也只在同调上进行。}
+\textbf{本节留下的东西：}一个由平面构形空间同调给出的 operad $\mathcal P$；它的 $H_0$ 与 $H_1$
+各一维，是后面全部代数结构的来源。
+
+\subsection{$H_0$ 与 $H_1$：结合积与李括号}
+\textbf{本节要回答的问题：}$\mathcal P$ 的最低两阶同调给出什么运算？为什么说得到的代数
+“不只是结合代数”？
+
+\slq{00:10:56}{These two operations generate the operad P.}
+对两个点，$\Conf(\C,2)\simeq S^1$，于是 $H_0$ 与 $H_1$ 都是一维的：
+\[
+H_0(\Conf(\C,2);\C)\cong\C,\qquad H_1(\Conf(\C,2);\C)\cong\C .
+\]
+$H_1$ 的生成元可显式取为两个点相对绕转的闭链
+\[
+Z_1=0,\qquad Z_2=e^{i\theta},\qquad \theta\in[0,2\pi].
+\]
+$H_0$ 中的恒等类诱导一个二元运算；讲者说“论证与之前一样”，它给出结合积——事实上结合操作子
+（各次数上一维、复合为恒等映射）同构地映到这些构形空间的零次同调。$H_1$ 的绕转闭链
+则给出另一个二元运算，它对应一个 Lie 括号。
+\[
+\mu:V\otimes V\to V,\qquad
+\{\cdot,\cdot\}:V\otimes V\to V .
+\]
+因此一个 $\mathcal P$-代数同时有结合积与括号，不止是结合代数。讲者明确说这两个运算生成
+整个 operad。
+\zm{$H_1$ 生成元依赖两个输入点的有序标号；交换两个点会把 $\theta$ 反向，这正是后面 $S_k$-等变性
+给出括号分次反对称性的几何来源——这一句是整理者的串联，讲者是在第 4 小节把它归入置换等变性。}
+\textbf{本节留下的东西：}同一个向量空格上由构形空间同调自然生出的两个运算；剩下的工作是
+证明它们满足哪些关系，以及这些关系是否已经足够。
+
+\subsection{Jacobi 恒等式的链构造}
+\textbf{本节要回答的问题：}为什么 $\mathcal P$-代数中的括号自动满足 Jacobi 恒等式，而不是
+一条额外公理？
+
+\slq{00:25:05}{that bracket automatically satisfies the Jacobi identity just coming from the structure of the homology of these spaces.}
+讲者在三个点的构形空间 $\Conf(\C,3)$ 中把 Jacobi 恒等式翻译成同调关系。先让第一、二个点
+互相绕转，再把这个小团整体绕第三个点转，得到 $H_2(\Conf(\C,3))$ 中的 $2$-闭链 $C_1$；
+它对应先对 $A,B$ 作括号再与 $C$ 作括号。把指标循环移位，得到另外两个 $2$-闭链 $C_2,C_3$。
+Jacobi 恒等式就是
+\[
+C_1+C_2+C_3=\partial(\text{某个 }3\text{-链})
+\quad\text{于 }H_2(\Conf(\C,3))\text{ 中}.
+\]
+讲者写出 $C_1$ 的显式参数化并固定 $z_3=0$（$\varepsilon$ 远小于 $1$）：
+\[
+C_1:\quad z_3=0,\qquad z_1=e^{i\theta_1},\qquad
+z_2=e^{i\theta_1}+\varepsilon e^{i\theta_2},\qquad \theta_1,\theta_2\in[0,2\pi].
+\]
+随后在 $T\in[0,1]$ 上光滑改变半径：$T=0$ 时正好是 $C_1$；$T=1$ 时
+\[
+z_3=0,\qquad z_1=\varepsilon e^{i\theta_1},\qquad
+z_2=\varepsilon e^{i\theta_1}+e^{i\theta_2},
+\]
+此时 $z_1$ 绕 $z_3$ 转小圈、$z_2$ 在外圈转大圈，$T=1$ 的边界同调于 $C_3$。中间某个时刻
+$z_1$ 与 $z_3$ 会重合（两个辅助函数 $f,g$ 交叉）；把这些点的一个邻域去掉，其边界同调于 $C_2$。
+于是这条 $3$-链的边界正是 $C_1+C_2+C_3$。讲者补充：$A,B,C$ 应想象成“空白”，证明的是
+括号这个运算本身的性质，不依赖任何具体的代数。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t001095.png}
+\caption*{\small 板书截图 [t=00:18:14]：上方黑板可见标为 $C_1,C_2,C_3$ 的三个闭链示意，上沿被画面裁切；下方黑板写出“Explicitly, $C_1=\{z_3=0,\ z_1=e^{i\theta_1},\ \dots\}$”的开头，右侧讲者的手遮住部分公式（整理者描述，非讲者原文）。}
+\end{figure}
+\zm{讲者没有在板书上把 $3$-链的中间插值公式完整写出，转写也只记录了 $T=0$ 与 $T=1$ 两端；
+上式是对两端点的照录。$C_1+C_2+C_3$ 的定向与符号转写未逐项记录，按讲者口述的“和”保留（待核）。}
+\textbf{本节留下的东西：}Jacobi 恒等式不是一个形式公理，而是 $\Conf(\C,3)$ 中一条 $2$-闭链
+成为边界的几何事实；这解释了为什么 $\mathcal P$-代数自动是“李代数式”的。
+
+\subsection{Gerstenhaber 代数：分次、Poisson 恒等式与完备关系}
+\textbf{本节要回答的问题：}在分次情形下，乘积与括号各自是什么类型的运算？它们之间还有什么
+相容性？这些关系是否给出了 $\mathcal P$-代数的完整刻画？
+
+\slq{00:38:33}{Algebras over this operad are called Gerstenhaber algebras.}
+若 $V$ 带分次、且结构映射 $P(k)\to\Hom(V^{\otimes k},V)$ 是分次映射，那么来自 $H_0$ 的乘积
+是保次数的分次交换积；来自 $H_1$ 的括号在原分次下次数为 $-1$，等价地说它使平移
+$V[1]$ 成为一个 $0$ 次分次李括号。讲者说至少是 $\Z/2N$ 分次；也可以取 $\Z/2$ 系数，
+这时符号无关紧要。二者之间还有 Poisson 型恒等式（对 $a$ 齐次）：
+\[
+[a,bc]=[a,b]\,c+(-1)^{(|a|-1)|b|}\,b\,[a,c].
+\]
+讲者随即给出命题：结合性、乘积分次交换、括号的分次反对称性与分次 Jacobi、以及这条 Poisson
+型恒等式，构成这个 operad 的一组完整生成元与关系；换言之，给出一个 $\mathcal P$-代数等价于给出
+满足这些关系的乘积与括号。这些对称性都来自结构映射对输入置换的等变性。
+\zm{转写没有逐字记录 Poisson 恒等式中指数的具体写法（只记到“齐次元”“$A$ 的次数”之类的问答）；
+上式按括号次数 $-1$ 的标准分次约定补写，指数部分待回录像核对。讲者说“至少 $\Z/2N$ 分次”、
+以及“用 $\Z/2$ 系数就不必担心符号”，这两点转写较破碎，但意思可辨。}
+\textbf{本节留下的东西：}“Gerstenhaber 代数”的完整定义：分次交换结合积 $+$ 次数 $-1$ 的分次李括号
+$+$ Poisson 恒等式；而 $\mathcal P$-代数恰好就是它们。
+
+\subsection{到 Gromov--Witten 操作子的映射}
+\textbf{本节要回答的问题：}前几讲的 Gromov--Witten 不变量所在的操作子与 $\mathcal P$ 是什么关系？
+新出现的李括号在那一侧是否看得见？
+
+\slq{00:41:18}{this map is defined by regarding C as CP1 minus infinity.}
+把 $\C$ 看成 $\PP^1\setminus\{\infty\}$：$\C$ 上 $k$ 个标记点在 $\PP^1$ 上给出 $k+1$ 个标记点
+（再加上 $\infty$），于是得到避开所有边界除子的曲线，从而有 operad 映射
+\[
+\mathcal P(k)=H_*(\Conf(\C,k))\longrightarrow H_*(\Mbar_{0,k+1}).
+\]
+但讲者说这“不怎么有意思”：构形空间的一阶同调在这个映射下落到 $\Mbar_{0,k+1}$ 的一阶同调，
+而后者是平凡的；因此由这一构造在流形上同调上得到的李括号恒为零，只剩下结合积，
+也就是小量子上杯积。
+\zm{讲者把“$\Mbar_{0,k+1}$ 的一阶同调平凡”当作已知事实使用，讲中没有证明；对 $k\ge2$，
+$\Mbar_{0,k+1}$ 是单连通的，这是标准事实（整理者补充）。}
+\textbf{本节留下的东西：}Gromov--Witten 不变量确实给出 Gerstenhaber 代数，但其李括号来自
+平凡的 $H_1$，因此在这个语境里只有小量子上同调的代数结构是可见的。讲者宣布下一讲将给出
+李括号非平凡的闭弦 A 模型例子——辛上同调（见第 4 节）。
+
+\subsection{B 型模型：多向量场与 Schouten--Nijenhuis 括号}
+\textbf{本节要回答的问题：}镜像对称另一侧的闭弦 B 型模型自然带有什么代数结构？
+
+\slq{00:48:13}{the bracket of two vector fields under the Schouten-Nijenhuis bracket is the same as their Lie bracket}
+设 $M$ 是复流形（也可以是代数簇）。B 型模型的一部分是“切向上同调”：全纯切向量场层的外代数
+（即多向量场层 $\Lambda^*T_M$）的层上同调：
+\[
+\HT^*(M):=H^*(M,\Lambda^*T_M).
+\]
+$\Lambda^*T_M$ 自然地是一个 Gerstenhaber 代数层：乘积就是外积／楔积，括号是
+Schouten--Nijenhuis 括号。它在低次上由两条规则确定：两个向量场的括号就是通常的 Lie 括号；
+一个全纯函数与一个向量场的括号就是向量场作用在函数上，
+\[
+[V,W]_{\mathrm{SN}}=[V,W]_{\mathrm{Lie}},\qquad
+[f,V]_{\mathrm{SN}}=V(f).
+\]
+由 Poisson 恒等式，这两条规则唯一决定任意多向量场上的括号。若把向量场写成楔积，讲者给出的
+显式公式为
+\[
+[V_1\wedge\cdots\wedge V_m,\ W_1\wedge\cdots\wedge W_n]_{\mathrm{SN}}
+=\sum_{i,j}(-1)^{i+j}[V_i,W_j]\,
+V_1\wedge\cdots\wedge\widehat{V_i}\wedge\cdots\wedge V_m
+\wedge W_1\wedge\cdots\wedge\widehat{W_j}\wedge\cdots\wedge W_n .
+\]
+由此这个层是 Gerstenhaber 代数层；再取层上同调，$\HT^*(M)$ 也是 Gerstenhaber 代数。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t002979.png}
+\caption*{\small 板书截图 [t=00:49:39]：黑板上写“$\Lambda^*TM$ is naturally a sheaf of Gerstenhaber algebras”；两条分别是“product is exterior product”“the bracket is the Schouten-Nijenhuis bracket”，并列出 $[V,W]_{\mathrm{SN}}=[V,W]_{\mathrm{Lie\ bracket}}$ 与 $[f,V]_{\mathrm{SN}}=V(f)$（整理者描述，非讲者原文）。}
+\end{figure}
+\zm{从“层的 Gerstenhaber 结构”推出“层上同调也是 Gerstenhaber 代数”，讲者只是断言，
+没有展开证明，并在答问中说自己没在文献里见过解释（见第 4 节）。显式公式中的符号讲者在口述时
+说“我想那是正确的符号”（t=00:52:55），后来又承认唯一验证方式就是代进公式，故符号待核。}
+\textbf{本节留下的东西：}$\HT^*(M)$ 上有一套自然的 Gerstenhaber 结构；括号是
+Schouten--Nijenhuis 括号，来自多向量场的楔积与李括号，而非辅助构造。
+
+\subsection{Landau--Ginzburg 模型、$W$-括号微分与仿射 Koszul 情形}
+\textbf{本节要回答的问题：}若 B 型模型不是普通复流形而是 Landau--Ginzburg 模型，多向量场
+复形要怎样修改？微分是什么，为什么它真的是微分？
+
+\slq{01:00:05}{because of this fact that functions when bracketed together with the Schouten-Nijenhuis bracket give zero, bracket with W is a differential}
+Landau--Ginzburg 模型是一对 $(M,W)$：$M$ 是代数簇（讲者说在他知道的情形里都是光滑的），
+$W$ 是 $M$ 上的全纯函数，称为超势（superpotential）。讲者强调，Landau--Ginzburg 模型上的
+B 型模型“本意是关于 $W$ 的奇点”：在闭弦与开弦中都有大致这样的定理——无论取哪个版本的
+B 型模型，它只依赖于奇点的形式邻域。相应的多向量场复形定义为
+\[
+\HT^*(M,W):=H^*\bigl(H^*(M,\Lambda^*T_M),\,[W,-]_{\mathrm{SN}}\bigr).
+\]
+为什么 $[W,-]$ 是微分？因为两个函数作 Schouten--Nijenhuis 括号为零，$[W,W]=0$，再由 Jacobi：
+\[
+[W,[W,V]]=\pm 2\,[V,[W,W]]=0 .
+\]
+讲者承认自己没把带符号的 Jacobi 恒等式写出来，并说应该事先准备好这个。就分次而言，$W$
+在 Lie 括号意义下是奇次的（括号平移了一位）。此外 Poisson 恒等式说明
+$[W,-]$ 是结合积的导子，
+\[
+[W,U\wedge V]=[W,U]\wedge V+(-1)^{|U|-1}U\wedge[W,V],
+\]
+所以乘积与括号都下降到 $\HT^*(M,W)$ 的上同调上，那里仍然得到 Gerstenhaber 代数。
+在特别好的情形 $M=\mathbb A^n$、$W$ 为多项式时，这个复形可写成 $n$ 个交换变量与 $n$ 个反交换
+变量的多项式环，而 $[W,-]$ 等同于与 $\dd W$ 作缩并：
+\[
+HT^*(M,W)=H^*\!\left(k[x_1,\dots,x_n]\otimes\textstyle\bigwedge\nolimits^*(\xi_1,\dots,\xi_n),\
+\iota_{\dd W}\right),
+\]
+这正是对偏导数 $\partial W/\partial x_i$ 的 Koszul 复形。讲者补充：若 $W$ 有奇点，上同调会
+非平凡。
+\zm{Leibniz 公式中的符号讲者在口述中只说“又是一个符号”，没有写出指数；上式按次数 $-1$ 导子的
+标准约定补写（待核）。讲者在本节还顺带回答了一个关于仿射情形定义的问题，说“我不知道为什么
+应该是这个而不是那个”，详见第 4 节。}
+\textbf{本节留下的东西：}Landau--Ginzburg 版本的切向上同调 $\HT^*(M,W)$ 仍是 Gerstenhaber
+代数；其微分就是与超势作 Schouten--Nijenhuis 括号，在仿射空间上退化为 Koszul 复形。
+
+\subsection{镜像对称预言、全纯体积形式与 BV 代数}
+\textbf{本节要回答的问题：}镜像对称把这个 B 型代数与 A 型的小量子上同调对应起来时预见了什么？
+为什么 Schouten--Nijenhuis 括号有时会自动消失？
+
+\slq{01:23:35}{an operator delta like this, which satisfies this relation relating the product and the bracket, and furthermore, delta squared equals zero.}
+镜像对称的预言是：若辛流形 $M$ 的镜像 $M^\vee$ 是代数簇，或 $(M^\vee,W^\vee)$ 是
+Landau--Ginzburg 模型，则小量子上同调作为代数同构于相应的切向上同调：
+\[
+\QH^*(M)\ \cong\ \HT^*(M^\vee)\quad\text{或}\quad \QH^*(M)\ \cong\ \HT^*(M^\vee,W^\vee).
+\]
+但上一小节已经看到，量子上同调一侧由 Gromov--Witten 构造得到的 Lie 括号是平凡的；因此当 A 型
+一侧是量子上同调时，作为 Gerstenhaber 代数的镜像对称会预言 B 型一侧的 Schouten--Nijenhuis
+括号也平凡——在这个语境里“相关的只有代数结构”。
+
+为什么这个括号会平凡？若 $M$ 有非零全纯体积形式 $\Omega\in\Omega^{n,0}(M)$，用 $\Omega$ 作缩并
+给出多向量场与全纯微分形式之间的同构
+\[
+\iota_{(-)}\Omega:\ \HT^*(M)\xrightarrow{\ \cong\ }H^*(M,\Omega^\bullet),
+\qquad \alpha\longmapsto\iota_\alpha\Omega .
+\]
+取全纯微分形式的 Dolbeault 解消 $(\Omega^{p,q}(M),\bar\partial)$ 可计算右端；把它与
+$\HT^*(M)$ 等同后，把 $\partial$ 拉回到 $\HT^*(M)$ 上的算子记为
+\[
+\Delta:\ \HT^*(M)\longrightarrow \HT^{*+1}(M).
+\]
+Tian--Todorov 引理说：括号、乘积与 $\Delta$ 满足（板书上符号写作 $\pm$）
+\[
+[\sigma_1,\sigma_2]_{\mathrm{SN}}
+=\pm\Delta(\sigma_1\cdot\sigma_2)\pm(\Delta\sigma_1)\cdot\sigma_2
+\pm\sigma_1\cdot\Delta\sigma_2,
+\qquad \Delta^2=0 .
+\]
+这把 $\HT^*(M)$ 的 Gerstenhaber 结构升级为 BV 代数结构：括号可由乘积与 $\Delta$ 表示，
+而该恒等式可局部证明。若 $M$ 是紧 Kähler 流形，Hodge--de Rham（Frölicher）谱序列在
+$E_1$ 页退化，也就是说 $E_1$ 页上的微分（全纯微分）为零，从而 $\Delta=0$；由上面的
+Tian--Todorov 恒等式，Schouten--Nijenhuis 括号也为零。于是：紧 Kähler 且带全纯体积形式
+的复流形，其切向上同调上的 Lie 括号自动消失，这正是量子上同调一侧平凡括号的镜像。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t005100.png}
+\caption*{\small 板书截图 [t=01:25:00]：左上为 Landau--Ginzburg 模型 $(M,W)$ 与超势的定义；右上为 $\HT^*(M,W):=H^*(H^*(M,\Lambda^*TM),[W,-]_{\mathrm{SN}})$，并注明 $[W,-]$ 是微分（因 $[W,W]=0$ 与 Jacobi，$[W,[W,V]]=\pm2[V,[W,W]]=0$）；左下以“Why would $[,]_{\mathrm{SN}}$ be trivial?”引出全纯体积形式引理（部分被讲者遮挡）；右下为 $\Delta$ 的定义、Tian--Todorov 引理及 $\Delta^2=0$（整理者描述，非讲者原文）。}
+\end{figure}
+\zm{板书把 Tian--Todorov 恒等式中的符号写成 $\pm$，讲者没有指定具体符号，这里照录。讲者还
+回答听众说，“这次没时间讲那个了”（t=01:23:35 前后，指某个与 BV 结构有关的问题），
+故 BV 结构的更多性质未在本讲展开。}
+\textbf{本节留下的东西：}镜像对称把 B 型一侧的 Gerstenhaber 结构（作为代数，有时甚至作为
+Gerstenhaber 代数）与 A 型一侧对上；而当 $M$ 紧 Kähler 且有全纯体积形式时，
+Tian--Todorov 引理 $+$ Frölicher 退化证明 B 型括号自动为零。讲者在此结束本讲。
+
+\section{讲者留下的问题}
+\begin{itemize}
+\item \textbf{辛上同调的例子留到下一讲。}讲者说计划在下一讲给出闭弦 A 模型中李括号非平凡的
+例子，那将是辛上同调，与 Gromov--Witten 不变量不同。\srctime{00:43:19}
+\item \textbf{为何层上同调也是 Gerstenhaber 代数？}有听众问及，讲者答自己从未在文献中见过
+“那样的解释”，虽希望有。转写在这里较破碎，问题原文不能完整复原（待核）。\srctime{00:55:16}
+\item \textbf{仿射情形下 $\HT^*(M,W)$ 的定义是不是“正确”的那一个？}讲者说他知道的所有例子中
+$M$ 都是仿射的，并提到可能存在以某个谱序列 $E_2$ 页为出发点的说法；随后说
+“I don't know why it should be this rather than that.”，并再次表示
+“I'm not sure of the answer to the question”。\srctime{01:07:48}
+\item \textbf{带符号的 Jacobi 恒等式没写。}讲者在定义 $W$-括号微分时承认：
+“I really should have written out the Jacobi identity with its signs in my notes, but sorry I didn't.”
+因此该处符号体系未在板书上完整给出。\srctime{01:05:17}
+\item \textbf{BV 结构的进一步内容。}在 Tian--Todorov 引理处，讲者对某听众问题回答
+“I won't have time to say that this time.”，该问题转写不完整，细节留待后续（待核）。
+\srctime{01:23:35}
+\end{itemize}
+
+\section{术语与记号表}
+\begin{center}\small
+\begin{tabular}{@{}L{5.0cm}L{9.6cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+operad & 操作子；本讲用平面构形空间的同调来定义\\
+$\Conf(\C,k)$ & 复平面中 $k$ 个有序、互异点的构形空间\\
+$\mathcal P(k)=H_*(\Conf(\C,k);\C)$ & 本讲的构形空间操作子，$k\ge2$\\
+Gerstenhaber algebra & 带分次交换结合积、次数 $-1$ 分次李括号及 Poisson 恒等式的代数\\
+Poisson-type identity & $[a,bc]=[a,b]c+(-1)^{(|a|-1)|b|}b[a,c]$（符号约定见正文待核说明）\\
+$\Mbar_{0,k+1}$ & $k+1$ 个标记点的稳定亏格 $0$ 曲线模空间\\
+small quantum cohomology $\QH^*(M)$ & 小量子上同调；本讲中其由 Gromov--Witten 构造给出的括号平凡\\
+tangential cohomology $\HT^*(M)$ & 切向上同调：$H^*(M,\Lambda^*T_M)$\\
+polyvector fields / $\Lambda^*T_M$ & 多向量场层：全纯切向量场层的外代数\\
+Schouten--Nijenhuis bracket & 多向量场层的分次李括号，限制在向量场上即通常 Lie 括号\\
+Landau--Ginzburg model $(M,W)$ & 代数簇 $M$ 连同全纯函数 $W$\\
+superpotential & 超势；Landau--Ginzburg 模型中的全纯函数 $W$\\
+$\HT^*(M,W)$ & $(H^*(M,\Lambda^*T_M),[W,-]_{\mathrm{SN}})$ 的上同调\\
+Koszul complex & 仿射空间上由偏导数 $\partial W/\partial x_i$ 给出的复形\\
+holomorphic volume form & 非零全纯 $n$-形式 $\Omega\in\Omega^{n,0}(M)$\\
+Dolbeault resolution & 用 $(\Omega^{p,q}(M),\bar\partial)$ 计算全纯微分形式上同调的预解\\
+BV algebra & 在 Gerstenhaber 结构上再加满足 $\Delta^2=0$ 的算子 $\Delta$\\
+Tian--Todorov lemma & 用乘积与 $\Delta$ 表示括号的恒等式\\
+Frölicher spectral sequence & Hodge--de Rham 谱序列；紧 Kähler 时在 $E_1$ 页退化\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\small
+\begin{tabular}{@{}L{2.9cm}L{9.1cm}L{2.4cm}@{}}
+\toprule
+时间 & 主题 & 语料块\\
+\midrule
+00:00:17--00:09:42 & 配置空间运算子与复合映射 & 0--8\\
+00:09:44--00:14:56 & $H_0$ 与 $H_1$ 生成元：乘积与李括号 & 9--11\\
+00:14:56--00:27:07 & Jacobi 恒等式的链构造 & 12--20\\
+00:27:11--00:41:15 & 分次、Poisson 恒等式与 Gerstenhaber 代数 & 21--28\\
+00:41:18--00:44:01 & 到 Gromov--Witten 运算子的映射 & 29--30\\
+00:44:01--00:56:52 & B 型模型的切向上同调与 Schouten--Nijenhuis 括号 & 31--37\\
+00:57:06--01:05:18 & Landau--Ginzburg 模型与超势 & 38--42\\
+01:05:18--01:16:14 & $W$ 括号微分、Leibniz 法则与仿射情形 & 43--48\\
+01:16:14--01:21:10 & 镜像对称预言与全纯体积形式 & 49--51\\
+01:21:10--01:27:23 & Dolbeault 分解、Tian--Todorov 引理与 BV 代数 & 52--54\\
+01:27:23--01:28:39 & 紧 Kähler 流形上李括号的消失 & 55\\
+01:28:39--01:28:45 & 结束与提问 & 56\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表（\texttt{fixes.tsv}）；
+中文为逐块对照译文；本笔记据此重述，非逐字稿。本讲共 78 个 ASR 段、57 个语料块、12 个主题小节。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取
+（854$\times$480）。所选 4 张帧及其时间见 \texttt{figures.json}。
+\item \textbf{质量}：B 级（未核）。未做板书公式逐符号回帧抽核、未逐句人工复核译文；ASR 仍可能听错
+术语/人名（例如把 $\Conf$ 说成 “configuration”、把 $W$ 的奇点叙述压缩成口语）。
+\item \textbf{已知不确定处}：Poisson 恒等式与 Leibniz 公式的指数、Schouten--Nijenhuis 显式公式
+的符号、Tian--Todorov 恒等式中的 $\pm$、Jacobi 恒等式的符号，均按板书或口述照录并在正文标出
+“待核”；若干听众提问的转写不完整，已在第 4 节注明。
+\item \textbf{复核方法}：按时间锚点回看原录像对应分钟；板书看不清的地方以〔?〕或“待核”标示，不臆造。
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,361 @@
+% BLK-003_p07 听课笔记（中文重述；讲义/录像版权归讲者与 IAS）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md §6 / §1.1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\newcommand{\BLKID}{BLK-003\_p07}
+\newcommand{\srctime}[1]{\mbox{\textcolor{gray}{\small[t=#1]}}}
+% 讲者原话引用（英文短句 + 时间锚点；中文重述放正文）
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedleft\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+% 整理者按（整理者补的衔接/判断，不是讲者原话）
+\long\def\zm#1{\par\smallskip\noindent{\color{black!62}整理者按：#1}\par\smallskip}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Db}{D^b}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\Perf}{\mathrm{Perf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\FConf}{\operatorname{FConf}}
+\newcommand{\SH}{\mathrm{SH}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\SC}{\mathrm{SC}}
+\newcommand{\Mbar}{\overline{\mathcal{M}}}
+\newcommand{\tM}{\widehat{M}}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.03}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \BLKID{} · Nick Sheridan, \emph{Homological Mirror Symmetry}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries 第 7 讲 · 辛上同调与 BV 代数\\[3pt]
+\large Nick Sheridan · IAS 2013 · 听课笔记}
+\author{数译 · 视频语料工程（BLK-003）}
+\date{v1 · 2026-12-15 · B 级（未做公式逐条抽核）}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+\begin{center}\small\color{black!60}
+Lectures on Homological Mirror Symmetry · Bilibili \texttt{BV1ss411P7Tx} p=07 · 时长 01:32:58
+\end{center}
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!45,title=本文件的边界]
+这不是逐字稿。讲者原话与黑板内容归 Nick Sheridan / IAS；本文件是整理者依据
+\texttt{source/p07/BLK-003\_p07\_alignment.jsonl} 的中文重述与判断，公式用 \LaTeX{} 重排，
+\texttt{[t=hh:mm:ss]} 可回原录像核对；黑板截图只在项目负责人授权的本课程笔记中使用。
+笔记中的“整理者按”明确标出整理者补充，不是讲者原话。
+\end{tcolorbox}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{12.0cm}@{}}
+\toprule
+编号 & \texttt{BLK-003} · p07（第 7/11 讲）\\
+讲者/机构 & Nick Sheridan / Institute for Advanced Study（Princeton University）\\
+题名 & Lectures on Homological Mirror Symmetry（本讲：辛上同调与 BV 代数）\\
+来源 & Bilibili \texttt{BV1ss411P7Tx}，分 P 7，cid 47510522\\
+时长 & 01:32:58；形式：黑板（无讲义页）\\
+语料规模 & 95 个 ASR 段 / 66 块 / 11 个主题小节 / 板书截图 4 张\\
+语言 & 音轨 en；本笔记 zh（英文原话以短引文出现）\\
+提取 & faster-whisper large-v3 + 纠错表 + 主题小节对齐 + 子代理翻译；本笔记在英中对照语料上整理\\
+质量 & B（未核）：未做 §5 第 1 条的公式/板书逐处回帧核对；引用前请回录像核对\\
+权利 & 讲者原话、板书内容与录像权利归 Nick Sheridan / IAS；中文叙述与整理为整理者自产\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲从闭弦不变量的操作子描述出发，回顾 Gerstenhaber 代数与紧 Calabi--Yau 流形上的 BV 结构；指出此时 BV 算子与李括号恒为零，而非紧流形（如 $\C^*$）上可以非零，因而需要辛侧的新不变量。讲者引入带标架构形空间，陈述 Getzler 定理（其同调代数恰为 BV 代数），定义 Liouville 流形与辛上同调，说明它由内部 Morse 上链及每个 Reeb 周期轨道的两个生成元生成、自然为 BV 代数；给出 $\C^*$ 自镜像与裤子对应 $(\C^3,xyz)$ 的例子，最后用环路空间上的作用量泛函解释生成元与 BV 结构的来源。
+
+\section{论证线（不读正文也能看全局）}
+\begin{enumerate}[label=\arabic*.]
+\item 闭弦不变量的操作子分成层级（Deligne--Mumford 同调 $\to$ Gerstenhaber $\to$ BV）；但从配置空间到曲线模空间的映射杀掉李括号，故 A 侧量子上同调的李括号总平凡 \srctime{00:09:43}。
+\item BV 代数比 Gerstenhaber 代数多一个次数 $-1$、平方为零的算子 $\Delta$，它通过关系 $(\ast)$ 决定李括号；有全纯体积形式 $\Omega$ 时 $\Delta=\iota_\Omega^{-1}\partial\iota_\Omega$，对应的关系正是 Tian--Todorov 引理 \srctime{00:18:57}。
+\item 紧 Calabi--Yau 流形上 Hodge--de Rham 谱序列退化使 $\partial$ 在上同调为零，故 $\Delta=0$、李括号为 $0$；非紧情形（如 $\C^*$）$\Delta$ 可以非零，于是需要新的辛侧不变量 \srctime{00:21:21}。
+\item 带标架构形空间 $\FConf$ 的约化同调给出第四种操作子；Getzler 定理说其上的代数等价于 BV 代数：单点构形空间中的生成圆对应 $\Delta$，两点构形空间中的三条边对应 BV 关系 \srctime{00:36:27}。
+\item 对 Liouville 流形 $\tM$，辛上同调 $\SH^*(\tM)=H^*(\SC^*(\tM),d)$ 由内部 Morse 上链以及每个 Reeb 周期轨道的两个生成元 $\hat\gamma,\check\gamma$ 生成，并自然带 BV 结构 \srctime{00:58:04}。
+\item 计算给出 $\SH^*(\C^*)\cong \C[z,z^{-1}][\partial_z]\cong \HT^*(\C^*)$（作为 BV 代数），故 $\C^*$ 是自身镜像；裤子则对应 Landau--Ginzburg 模型 $(\C^3,xyz)$ \srctime{01:13:31}。
+\item 环路空间图像解释生成元与 BV 结构：$A_H$ 的临界点是 $X_H$ 的 1-周期轨道，参数化环路自带标记点（标架），且只有“大环路”才使 BV 算子非零 \srctime{01:27:39}。
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{从闭弦不变量到 BV 代数：本讲的出发点}
+\textbf{本节要回答的问题：} 前几讲用操作子语言描述了哪些闭弦不变量？为什么最后要引入 BV 代数？
+
+\textbf{讲者口述/板书：} 讲者先画出黑板表（下图），列出操作子、其上代数的名称、A 模型与 B 模型的例子；随后指出配置空间到曲线模空间的映射会杀掉李括号。
+\slq{00:09:43}{This map from here, from configuration space to compactified moduli space of curves kills the Lie bracket.}
+
+中文重述：第一行是零亏格带标记点曲线模空间的 Deligne--Mumford 紧化 $\Mbar_{0,k+1}$ 的同调，其上的代数叫上同调场论；A 侧例子是 Gromov--Witten 不变量与大量子上同调 $QH^*(M)$，B 侧如何由代数几何构造讲者没有讲（见 Barannikov--Kontsevich）。第二行是复平面中 $k$ 点配置空间的同调 $H_*(\Conf_k(\C))$，其上的代数叫 Gerstenhaber 代数；因为
+\[
+\Conf_k(\C)=\Conf_k\bigl(\mathbb P^1\setminus\{\infty\}\bigr)\hookrightarrow \Mbar_{0,k+1},
+\]
+存在操作子映射，小量子杯积使 $QH^*(M)$ 自动成为 Gerstenhaber 代数。但两点绕转给出的 $H_1(\Conf_2(\C))$ 类在该映射下被杀死，所以 A 侧量子上同调的李括号总是平凡的。B 侧切向上同调 $\HT^*(M)=H^*(M,\bigwedge^*TM)$ 带楔积与 Schouten--Nijenhuis 括号，Landau--Ginzburg 模型也可构造同样的结构；这个括号一般并不平凡。讲者于是发问：流形上是什么结构使这个括号变得平凡？答案是 BV 代数。
+
+\zm{板书把第一行写成 $H_*(\Mbar_{0,k+1})$，讲者口头补充是带 $k+1$ 个标记点的零亏格曲线模空间；ASR 把 “operad” 误听成 “operand”，已在纠错表中改正。“小量子杯积”对应第三行代数操作，讲者此处说“忘掉大量子杯积”。第三行 BV 行在上表截取时还空着，稍后（约 t=00:29:18）他在 A 模型格补写了 “symplectic cohomology $\SH^*(M)$”。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t000403.png}
+\caption*{\small 板书截图 [t=00:06:43]：讲者列出的操作子—代数—A/B 模型对照表。可辨三行中的 “$H_*(\Mbar_{0,k+1})$ / Coh.\ Field Theory / GW invariants, (big quantum coh.) $QH^*(M)$”、“$H_*(\Conf_k(\C))$ / Gerstenhaber alg.\ / $QH^*(M)$”，BV 行当时尚空；B 侧可见 “Didn't see (cf.\ Barannikov--Kontsevich)” 与 “$\HT^*(M)$”。（整理者描述）}
+\end{figure}
+
+\textbf{本节留下的东西：} 三层操作子与对应代数；BV 代数是本讲要讲的最后一类。紧 Calabi--Yau 情形解释了 B 侧李括号为何消失，但非紧情形留下问题。
+
+\subsection{BV 代数、全纯体积形式与 Calabi--Yau 情形}
+\textbf{本节要回答的问题：} BV 代数比 Gerstenhaber 代数多了什么？全纯体积形式如何给出 BV 算子，为什么紧 Calabi--Yau 时它为零？
+
+\textbf{讲者口述/板书：} 讲者先给定义，并回忆上次讲到的全纯体积形式构造。
+\slq{00:14:11}{a BV algebra is a Gerstenhaber algebra with one extra bit of structure called the BV operator}
+
+中文重述：Gerstenhaber 代数有一个结合积 $\cdot$ 与一个李括号 $[\,,\,]$，相容性是说与任意元素取括号是积的导子：
+\[
+[a,b\cdot c]=[a,b]\cdot c+(-1)^{|a||b|}b\cdot[a,c].
+\]
+BV 代数在此基础上再加一个一元算子 $\Delta$（通常记作 $\delta$），次数为 $-1$，满足 $\Delta^2=0$，并把李括号与结合积通过一个方程（讲者记作 $(\ast)$）联系起来：
+\[
+[a,b]=\pm\Bigl(\Delta(ab)-\Delta(a)b-(-1)^{|a|}a\Delta(b)\Bigr). \tag{$\ast$}
+\]
+若 $M$ 上有处处非零的全纯 $n$-形式 $\Omega$（全纯体积形式），则与 $\Omega$ 缩并给出
+\[
+\iota_\Omega:\ \Omega^{0,p}\bigl(M,\textstyle\bigwedge^q TM\bigr)\longrightarrow \Omega^{n-q,p}(M),
+\qquad
+\Delta:=\iota_\Omega^{-1}\circ\partial\circ\iota_\Omega,
+\]
+其中 $\partial$ 是全纯 de Rham 微分；$\Delta^2=0$ 来自 $\partial^2=0$。在切向上同调 $\HT^*(M)$ 上，这个 $\Delta$ 满足 $(\ast)$，讲者指出该计算就是该情形下的 Tian--Todorov 引理（可在局部坐标中直接验证）。若 $M$ 还紧致，则由 Hodge 理论、Hodge--de Rham 谱序列退化，$\partial$ 在微分形式上同调中为零，于是 $\Delta=0$，再由 $(\ast)$ 得李括号为 $0$。这解释了 B 侧量子上同调括号平凡；这里 “Calabi--Yau” 指带有全纯体积形式。
+
+\zm{ASR 将 $n$-形式转成 “N0 form”、将 $\partial$ 与 $\bar\partial$ 转成 “del / del bar”，均已按上下文和黑板校正；缩并的上标约定按讲者口述（$p$ 形式取值于 $q$ 个多向量场，送到取值于 $n-q$ 个形式）整理。方程 $(\ast)$ 本身在语料中没有被逐字念出（讲者只说 “via this equation”，后文 Getzler 定理处也说该式当时已被擦掉），上面的写法是标准 BV 关系，符号约定与板书写法待回帧核对；Tian--Todorov 引理的具体形式亦待核。}
+
+\textbf{本节留下的东西：} BV 代数的定义与几何实现 $\Delta=\iota_\Omega^{-1}\partial\iota_\Omega$；紧 Calabi--Yau 时 $\Delta=0$、李括号 $=0$。非紧流形上 $\Delta$ 可以非零，成为下一节的动机。
+
+\subsection{$\C^*$ 上的 BV 结构：镜像需要新对象}
+\textbf{本节要回答的问题：} 若 BV 算子非零（例如非紧簇），代数几何一侧的 BV 代数在辛几何一侧对应什么？
+
+\textbf{讲者口述/板书：} 讲者取最简单例子 $\C^*$ 并算出非零的 BV 算子与李括号，然后指出旧的量子上同调不够用。
+\slq{00:26:38}{So if we're going to have a mirror to C star, then we really can't have something like quantum cohomology, we need something new here.}
+
+中文重述：取 $M=\C^*$，$\Omega=z^{-1}dz$。正则函数环为 $\C[z,z^{-1}]$，多向量场只需再加一个反对易变量 $\partial_z=\partial/\partial z$：
+\[
+\HT^*(M)\cong \C[z,z^{-1}][\partial_z],\qquad \partial_z\partial_z'=-\partial_z'\partial_z .
+\]
+（这里只有一个变量，反对易是说 $\partial_z$ 为奇元。）与 $\Omega$ 缩并、作 $\partial$、再拉回，得到
+\[
+\Delta(z^k)=0,\qquad \Delta(z^k\partial_z)=(k-1)z^{k-1},\qquad [\partial_z,z]=1.
+\]
+具体的计算链是（板书下方箭头小图）：$\iota_\Omega(z^k\partial_z)=z^{k-1}$，$\partial(z^{k-1})=(k-1)z^{k-2}dz$，再经 $\iota_\Omega^{-1}$ 得 $(k-1)z^{k-1}$。于是 $\Delta\neq0$，李括号也不为零。若 $\C^*$ 要有镜像，辛侧就必须有带非平凡 BV 算子的结构，不能用量子上同调；讲者随即引出今天的主题——辛上同调。
+
+\zm{ASR 在 t=00:26:38 处把 $\Delta(z^k\partial_z)$ 念得残缺（“等于 $z^{k-1}$，$k-1$ 乘以那个”），上面的公式以黑板 t=00:29:18 帧为准；$[\partial_z,z]=1$ 的板书亦清楚。讲者所说的 “quantum cohomology” 指 A 侧小量子上同调，它的李括号总平凡，不可能与 $\C^*$ 的 $\HT^*$ 匹配。}
+
+\textbf{本节留下的东西：} $\C^*$ 例子给出 $\Delta\neq0$、李括号 $\neq0$；提出“辛侧的镜像是什么”的问题，答案为辛上同调。
+
+\subsection{带标架构形空间与 Getzler 定理}
+\textbf{本节要回答的问题：} BV 操作子的几何（拓扑/组合）描述是什么？为什么 BV 关系对应一个环面上的边？
+
+\textbf{讲者口述/板书：} 讲者比较 B 侧“按需构造操作”与 A 侧 Gromov--Witten 不变量自然来自曲线模空间，指出对 BV 操作子也存在一个模空间式的描述：带标架构形空间的约化同调。\slq{00:36:27}{Algebras over this operad, are equivalent to BV algebras.}
+
+中文重述：带标架构形空间是纤维化
+\[
+\FConf_k(\C)\longrightarrow \Conf_k(\C),
+\]
+其纤维是在 $k$ 个点处各选一个单位切向量（标架）的空间，即 $(S^1)^k$。操作子的复合是把一个构形插入另一个构形的第 $i$ 个位置，并按该位置的标架旋转；在空间层面需用边界带标记点的圆盘来理解，但在同调层面这给出良定义的运算。Getzler 定理说：这个操作子上的代数等价于 BV 代数。讲者补充说度数上要小心，需要对一个输入取约化同调、其余取普通同调（ASR 处用词不清，见整理者按）。证明的想法是：
+\[
+\FConf_1(\C)\cong S^1,\qquad \FConf_2(\C)\cong (S^1)^3 .
+\]
+单点带标架构形空间就是单位切向量，模掉平移、缩放后是 $S^1$；让单点把标架转一圈给出的 $H_1$ 类对应 BV 算子 $\Delta$。两点情形中，两点（模平移、缩放）绕彼此旋转贡献一个 $S^1$，两点各自标架再贡献两个 $S^1$，合起来是 $(S^1)^3$——可画成对边粘合的立方体。立方体中“斜着走”的 1-闭链对应李括号；而 $(\ast)$ 中的三项
+\[
+\Delta(ab),\qquad \Delta(a)b,\qquad a\Delta(b)
+\]
+分别对应“把整个构形旋转 $360^\circ$”“对第一个输入转标架再相乘”“对第二个输入转标架再相乘”，即该立方体/环面的三条边。讲义说证明中真正困难的部分是：证明 $\Delta$、括号、积生成一切，并且 Gerstenhaber 关系与 BV 关系生成它们之间的全部关系。
+
+\zm{ASR 在定理处把 “homological degrees” 模糊地转成了 “flow degrees”，并说 “对一个输入取约化同调，其余取普通同调”；原文具体措辞与约化同调加在哪个输入、度数的具体偏移，均待回看录像/查 Getzler 原文核对。ASR 另将两点构形空间说成 “a torus”，随后又说明有三个 $S^1$ 因子，黑板写的是 $\FConf_2(\C)\cong(S^1)^3$；此处“torus”应理解为三维环面（立方体对边粘合），不是二维环面。讲者没有给出 Getzler 定理的文献出处，整理者按：通常归于 Getzler（1994 年前后）关于 BV 代数与操作子的工作，具体篇目待核。}
+
+\textbf{本节留下的东西：} 第四个操作子 $\FConf$；Getzler 定理把 BV 代数实现为操作子代数；$\Delta$ 的单点旋转图像与 BV 关系的两点构形图像。
+
+\subsection{Liouville 流形与辛上同调的定义}
+\textbf{本节要回答的问题：} 什么是 Liouville 流形？辛上同调的生成元是什么？它为什么自然带 BV 结构？
+
+\textbf{讲者口述/板书：} 讲者先定义 Liouville 区域与它的完备化，再用 Reeb 轨道列举辛上同调链复形的生成元，最后陈述 BV 定理。
+\slq{01:05:06}{So theorem is that this symplectic cohomology is naturally a BV algebra.}
+
+中文重述：Liouville 区域是带边界 $\partial M$ 的辛流形 $(M,\omega)$，配一个 Liouville 1-形式 $\theta$ 及由缩并定义的 Liouville 向量场 $Z$：
+\[
+d\theta=\omega,\qquad \iota_Z\omega=\theta,\qquad Z\ \text{points outward along}\ \partial M,
+\]
+于是 $(\partial M,\theta|_{\partial M})$ 是接触流形。把边界完备化，粘上 $[0,\infty)\times\partial M$，配辛形式 $d(e^r\theta)$（$r$ 为 $[0,\infty)$ 上的参数），得到非紧辛流形 $\tM$，称为 Liouville 流形；本讲只考虑这种来自区域的完备化。光滑复仿射簇、光滑紧流形的余切丛都有典范 Liouville 结构；仿射簇可通过带正曲率度量的丰沛线丛、$\rho=-\log|\sigma|$、$\theta=d^c\rho$ 构造，且完备化与选择无关（差 Liouville 同构）。Mark McLean 的“无限型 Liouville 流形”是更一般的对象，本讲不展开。辛上同调只依赖完备化，不依赖区域。
+
+Reeb 向量场 $R$ 由
+\[
+\iota_R d\theta=0,\qquad \theta(R)=1
+\]
+定义。对 $\tM$，取以 $M$ 为完备化的 Liouville 区域，定义
+\[
+\SH^*(\tM):=H^*\bigl(\SC^*(\tM),d\bigr),
+\]
+其中链复形 $\SC^*(\tM)$ 由下列生成元生成：
+\begin{itemize}
+\item $C^*(M)$：内部 $M$ 的 Morse 上链；
+\item 对 $R$ 的每个周期轨道 $\gamma$，两个生成元 $\hat\gamma,\check\gamma$；同一轨道的多重覆盖视为不同生成元（假定 $R$ 的轨道孤立且非退化，这是接触形式的一般性条件）。
+\end{itemize}
+讲者随后说：辛上同调自然是一个 BV 代数。他坦言没有时间详细解释为何这样定义、微分 $d$ 如何定义，但指出用 Morse 上链来写链复形最方便；每条 Reeb 轨道有 $S^1$ 族（参数化），需要破缺对称性，而这正是 BV 结构来源的圈。
+
+\zm{黑板 t=01:04:11 与 t=01:08:44 两帧给出 $\SH^*(\tM):=H^*(\SC^*(\tM),d)$、“$SC^*$ 由 $C^*(M)$（Morse cochains on $M$）与每个周期轨道两个生成元 $\hat\gamma,\check\gamma$ 生成，假设 R 的轨道非退化（generic）”。ASR 把内部生成元说成 “cohomology of the interior”，黑板写的是 Morse 上链 $C^*(M)$；两者在取同调后相应，但链层面的准确写法应以讲者后续笔记为准。本讲没有写出 $d$ 的公式，也没有解释为何每条轨道给两个生成元；这些均属待核。ASR 在 t=00:28:06 提到辛上同调 “invented by Helmut among others”，只录到名字，整理者推测指 Helmut Hofer（待核）。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t003078.png}
+\caption*{\small 板书截图 [t=00:51:18]：上半板为紧 Calabi--Yau 情形推论（$\partial=0$ 因 Hodge--de Rham 谱序列退化，故 $\Delta=0$、$[\,,\,]=0$）与 $\C^*$ 例子（$\HT^*(M)\cong\C[z,z^{-1}][\partial_z]$，$\Delta(z^k)=0$，$\Delta(z^k\partial_z)=(k-1)z^{k-1}$，$[\partial_z,z]=1$）；下半板为 Liouville 区域定义（$d\theta=\omega$，$\iota_Z\omega=\theta$，$Z$ 沿 $\partial M$ 向外）与完备化（粘 $[0,\infty)\times\partial M$，辛形式 $d(e^r\theta)$，得到 Liouville 流形 $\tM$）。讲者位于右侧，遮住少量字迹。（整理者描述）}
+\end{figure}
+
+\textbf{本节留下的东西：} Liouville 区域/流形、Reeb 场与 $\SH^*$ 的生成元清单；定理：$\SH^*$ 自然为 BV 代数。接下来用例子检验。
+
+\subsection{生成元、BV 结构与 $\C^*$/裤子的镜像}
+\textbf{本节要回答的问题：} $\SH^*$ 在 $\C^*$ 与裤子上算出什么？它如何实现镜像对称？
+
+\textbf{讲者口述/板书：} 讲者先快速给出 $\C^*$ 的例子，再指出一个“有趣的练习”是裤子曲面。
+\slq{01:13:31}{isomorphic to tangential cohomology of C-star as BV algebras. So we say C-star is mirror to itself}
+
+中文重述：取完备化为 $\C^*$ 的 Liouville 区域（紧版本，带边界；边界有两个连通分支〔?〕）。此时微分为零，链复形的生成元来自两部分：内部上同调，以及绕两个边界旋转的 Reeb 轨道及其多重覆盖。讲者在黑板上把生成元与 $\HT^*(\C^*)$ 的单项式逐一对应（ASR 断句较乱，见整理者按）：内部的两个生成元对应 $z\partial_z$ 与 $1$，而 Reeb 轨道的成对生成元 $\hat\gamma_k,\check\gamma_k$ 对应 $z^k\partial_z$ 与 $z^{k-1}$ 型元素，例如 $z^2\partial_z$ 与 $z$、$z^3\partial_z$ 与 $z^2$、$z^{-1}\partial_z$ 与 $z^{-2}$，等等。于是
+\[
+\SH^*(\widehat{\C^*})\cong \C[z,z^{-1}][\partial_z]\cong \HT^*(\C^*)
+\]
+（作为 BV 代数）。因此讲者说 $\C^*$ 是自己的镜像：这里一侧是 $\C^*$ 上的 A 模型（辛上同调 $\SH^*$），另一侧是 $\C^*$ 上的 B 模型（切向上同调 $\HT^*$）。通常镜像对称会交换两侧的 A/B 模型，这个例子只是恰好两侧相同。讲者还提醒：目前 BV 结构的构造都在同调层面，预期链层面（同伦 BV 代数）的陈述也成立，但构造更难；$\C^*$ 的例子本身是作为练习题给出的。
+
+裤子情形：讲者给出
+\[
+\SH^*(\Sigma_{0,3})\cong \HT^*(\C^3,W=xyz)\cong \operatorname{Jac}(W)
+\]
+（板书；见整理者按）。其中右边是 $\C^3$ 上带函数 $W=xyz$ 的 Landau--Ginzburg 模型的切向上同调，也就是以 $[W,-]$（Schouten--Nijenhuis 括号）为微分的多向量场上同调。讲者马上纠正说，严格说不该叫“Jacobian 环”；若 $W$ 只有孤立临界点，它确实会像 Jacobian 环那样捕捉奇点信息。但这里 $W=xyz$ 的临界点并不孤立：临界集是三条坐标轴的并，即三条复直线交于一点；这解释了它与裤子（三个边界/三个穿孔的球面）的关系。讲者说以后还会再来看这个例子。
+
+\zm{ASR 的 t=01:11:36--01:13:31 段对生成元对应的念法断句很乱，上面“内部 $\leftrightarrow z\partial_z,1$；轨道成对 $\leftrightarrow z^k\partial_z,z^{k-1}$”的配对是按列举顺序与后文 $\Delta(z^k\partial_z)=(k-1)z^{k-1}$ 推断的，具体哪个轨道对应哪个 $k$、是否有指标偏移均待回帧核对；可以确定的是讲者明确说“内部生成元对应 $z\partial_z$ 和 identity”，并按 $z^2\partial_z\leftrightarrow z$、$z^3\partial_z\leftrightarrow z^2$、$z^{-1}\partial_z\leftrightarrow z^{-2}$ 的方式列举。板书的 Jac(W) 字样在 t=01:16:22 帧被讲者部分遮挡，讲者口头承认“不该叫 Jacobian”，故此处的 $\cong\operatorname{Jac}(W)$ 仅作示意。关于“边界有两个连通分支”：ASR 原话是 “it has two components”，上下文应指 $\partial M$ 的两个分支，但字面也可读成区域本身，已标〔?〕。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004437.png}
+\caption*{\small 板书截图 [t=01:13:56]：可辨 “One can check that $\SH^*(\C^*)\cong\C[z,z^{-1}][\partial_z]\cong\HT^*(\C^*)$”、“as BV algebras; $\C^*$ is mirror”，以及左侧讲者正在板书的内容。（整理者描述）}
+\end{figure}
+
+\textbf{本节留下的东西：} $\C^*$ 的完整计算与自镜像结论；裤子对应 $(\C^3,xyz)$，临界集非孤立。链层面同伦 BV 结构是预期但未构造的。
+
+\subsection{环路空间图像、作用量泛函与 BV 结构的起源}
+\textbf{本节要回答的问题：} 为什么 $\SC^*$ 的生成元是内部 Morse 上链加 Reeb 轨道？BV 结构为何与“参数化环路”有关？
+
+\textbf{讲者口述/板书：} 讲者用环路空间上的作用量泛函把生成元图像串起来。
+\slq{01:27:39}{the fact that we're now looking at parameterized loops as generators is the reason why we need these framings and why we get this BV structure}
+
+中文重述：在“道德”层面，考察 $\tM$ 的环路空间
+\[
+\Omega\tM:=C^\infty(S^1,\tM),\qquad
+A_H(\sigma)=\int_\sigma\theta+\int_{S^1}H\bigl(t,\sigma(t)\bigr)\,dt,
+\]
+其中 $H:S^1\times\tM\to\R$，且要求在无穷端 $[0,\infty)\times\partial M$ 上 $H(t,r,p)=h(r)$，满足
+\[
+h'(0)\ \text{小},\qquad h''(r)>0,\qquad h'(r)\to+\infty\quad(r\to+\infty).
+\]
+$A_H$ 的临界点是相应的 Hamilton 向量场 $X_H$ 的 1-周期轨道（$H$ 带额外 $S^1$ 参数，所以写作 $t$）。由 $H$ 在无穷远处的形状，$X_H$ 是 Reeb 向量场的倍数；若 Reeb 轨道周期为 $T$，则它出现在使 $h'(r)=T$ 的高度上，而 $h'\to+\infty$ 保证拾取所有周期（含多重覆盖）。在内部，$H$ 几乎取为 Morse 函数，环路对应其临界点，于是得到内部 Morse 上同调。相比 Gromov--Witten 理论中“带标记点、标记点落在闭链上”的曲线，现在的链复形由参数化环路生成；每个环路自带一个标记点（基点），它对应 BV 操作子模空间中的标架，因此需要标架、并得到 BV 结构。最后，讲者强调：BV 算子非零只因为存在这些“大环路”；来自内部上同调的小环路上它像紧流形一样消失。
+
+\zm{黑板 t=01:22:39 写明 $A_H(\sigma)=\int_\sigma\theta+H(t,\sigma(t))dt$（$(d\theta=\omega)$），以及 “Morally $\Omega\tM=C^\infty(S^1,\tM)$”；条件 $h'(0)$ 小、$h''>0$、$h'\to\infty$ 在 t=01:31:00 之后的右板可见，与 ASR t=01:23:01 的口述一致。ASR 在 t=01:24:15 把“周期 $T$ 的轨道出现在 $h'(r)=T$ 的高度”念成 “period 7 ... $H$ prime of $R$ equals 7”，数字 $7$ 应是字母 $T$ 的误听；此处按上下文改写，待核。$A_H$ 中 $H$ 的积分是否带额外归一化、$X_H$ 的符号约定，语料未明确，待核。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/t004960.png}
+\caption*{\small 板书截图 [t=01:22:39]：上半板为 Liouville 区域定义与完备化（“M can be completed to $\tM$ by attaching a copy of $[0,\infty)\times\partial M$ along $\partial M$, with symp form $d(e^r\theta)$”）；下半板为 “Morally $\Omega\tM=C^\infty(S^1,\tM)$”、作用量泛函 $A_H(\sigma)=\int_\sigma\theta+H(t,\sigma(t))dt$ 及右侧关于 $H$ 的条件。讲者位于中右，遮住部分公式。（整理者描述）}
+\end{figure}
+
+\textbf{本节留下的东西：} 环路空间/作用量泛函给出 $\SC^*$ 生成元的几何来源，也解释标架与 BV 结构，以及“大环路使 $\Delta\neq0$”的直觉。讲者随后进入问答并结束本讲。
+
+\section{讲者留下的问题}
+\begin{itemize}
+\item \textbf{B 模型的上同调场论构造}：如何从代数几何构造出该操作子结构，讲者没有讲，并说 “I seriously doubt we will get time to see that”，建议看 Barannikov--Kontsevich \srctime{00:03:42}。
+\item \textbf{辛上同调的定义与动机}：讲者说大概没时间详细解释为什么定义如此、如何 motivation，只给出生成元清单与 BV 定理 \srctime{01:03:51}；微分 $d$、两个生成元 $\hat\gamma,\check\gamma$ 的含义均未展开。
+\item \textbf{链层面的同伦 BV 结构}：预期同调层面的 BV 构造可提升为链层面的 homotopy BV 代数陈述，但“构造那类结构更难” \srctime{01:14:17}。
+\item \textbf{裤子与 $(\C^3,xyz)$ 的例子}：“we'll see more about this example in the future” \srctime{01:17:19}。
+\item \textbf{更一般的 Liouville 流形}：Mark McLean 的无限型 Liouville 流形（由 Liouville 区域的滤过，不必然终止）及有趣例子，本讲未展开 \srctime{00:53:56}。
+\item \textbf{辛上同调与开弦的联系}：问答中讲者说，对辛流形中的紧拉格朗日对象，其范畴的 Hochschild 上同调对应辛上同调，并告诉你紧对象的形变；但未证明也未展开 \srctime{01:30:31}。
+\item \textbf{物理文献中的对应构造}：观众问这些是否在物理中出现，讲者说自己没见过物理学文献谈论这些 \srctime{01:29:49}。
+\item \textbf{课程进度}：讲者说不会在下次回到辛上同调，已经讲了七讲还没有讲到范畴，而范畴才是同调镜像对称的主旨；笔记与参考文献会放到网上 \srctime{01:18:09}、\srctime{01:32:41}。
+\end{itemize}
+
+\section{术语与记号表}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
+\toprule
+英文 / 记号 & 中文 / 说明\\
+\midrule
+operad & 操作子：描述一族多输入运算及其复合相容性的代数结构。\\
+cohomological field theory (CohFT) & 上同调场论：Deligne--Mumford 模空间同调操作子上的代数。\\
+Gerstenhaber algebra & Gerstenhaber 代数：结合积 + 李括号，括号对积为分次导子。\\
+Batalin--Vilkovisky (BV) algebra & BV 代数：Gerstenhaber 代数 + 次数 $-1$、平方为零的算子 $\Delta$，由 $(\ast)$ 决定括号。\\
+BV operator $\Delta$ & BV 算子：次数 $-1$、$\Delta^2=0$ 的一元算子；几何上来自 $\iota_\Omega^{-1}\partial\iota_\Omega$。\\
+holomorphic volume form $\Omega$ & 全纯体积形式：处处非零的全纯 $n$-形式；Calabi--Yau 即带此形式。\\
+tangential cohomology $\HT^*(M)$ & 切向上同调：$H^*(M,\bigwedge^*TM)$，取值于切向量场外代数的层上同调。\\
+Schouten--Nijenhuis bracket & 多向量场上的分次李括号，与楔积组成 Gerstenhaber 代数。\\
+Tian--Todorov lemma & CY 情形下 $\Delta=\iota_\Omega^{-1}\partial\iota_\Omega$ 满足 BV 关系（$\partial^2=0$ 给出 $\Delta^2=0$）。\\
+framed configuration space $\FConf_k(\C)$ & 带标架构形空间：$\Conf_k(\C)$ 上的纤维化，纤维为单位切向量的选择 $(S^1)^k$。\\
+Getzler theorem & 该操作子上的代数（一个输入取约化同调，其余普通同调）等价于 BV 代数。\\
+Liouville 1-form $\theta$ & Liouville 1-形式：$d\theta=\omega$ 的原形式。\\
+Liouville vector field $Z$ & Liouville 向量场：$\iota_Z\omega=\theta$，在边界 $\partial M$ 处向外。\\
+Liouville domain & Liouville 区域：带边界 $\partial M$、带 $\theta$ 与 $Z$ 的辛流形；$(\partial M,\theta|_{\partial M})$ 为接触流形。\\
+Liouville manifold $\tM$ & Liouville 流形：区域在边界粘 $[0,\infty)\times\partial M$、辛形式 $d(e^r\theta)$ 的完备化。\\
+Reeb vector field $R$ & Reeb 向量场：$\iota_Rd\theta=0$，$\theta(R)=1$。\\
+symplectic cohomology $\SH^*(\tM)$ & 辛上同调：$H^*(\SC^*(\tM),d)$，是某些非紧辛流形（Liouville 流形）的不变量，自然为 BV 代数。\\
+$\SC^*(\tM)$, generators $\hat\gamma,\check\gamma$ & 辛上同调链复形：由内部 Morse 上链 $C^*(M)$ 及每个 Reeb 周期轨道的两个生成元生成；本讲未写 $d$。\\
+loop space $\Omega\tM$, action $A_H$ & 环路空间 $C^\infty(S^1,\tM)$ 与作用量泛函 $A_H(\sigma)=\int_\sigma\theta+\int_{S^1}H(t,\sigma(t))dt$。\\
+Landau--Ginzburg model, $\operatorname{Jac}(W)$ & LG 模型：簇带正则函数 $W$；本讲裤子对应 $(\C^3,W=xyz)$，其临界集非孤立，$\operatorname{Jac}(W)$ 只是示意写法。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{9.0cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+时间 & 主题 & 语料块\\
+\midrule
+00:00:16--00:11:40 & 闭弦不变量与操作子回顾：CohFT、Gerstenhaber、BV，李括号被杀 & 0--8\\
+00:11:42--00:22:57 & BV 代数定义；全纯体积形式、Tian--Todorov 引理；紧 CY 时 $\Delta=0$ & 9--13\\
+00:22:57--00:28:06 & $\C^*$ 上的 BV 结构；非零 $\Delta$ 引出辛上同调 & 14--17\\
+00:28:06--00:36:26 & 带标架构形空间 $\FConf$ 与操作子复合 & 18--24\\
+00:36:28--00:43:53 & Getzler 定理：$\FConf$ 代数 $\simeq$ BV 代数；证明想法 & 25--29\\
+00:43:53--00:58:05 & Liouville 区域/流形、完备化、例子；Mark McLean 的无限型 & 30--39\\
+00:58:05--01:09:04 & 辛上同调定义：生成元清单；定理 $\SH^*$ 为 BV 代数 & 40--44\\
+01:09:23--01:16:00 & $\C^*$ 例子：生成元对应、自镜像；链层面展望 & 45--50\\
+01:16:03--01:18:09 & 裤子与 LG 模型 $(\C^3,xyz)$ 对应 & 51--52\\
+01:18:09--01:28:45 & 环路空间、作用量泛函、周期轨道、标架与 BV 结构 & 53--60\\
+01:28:46--01:32:50 & 结语与问答：$\Delta$ 与大环路、Hochschild 上同调、文献 & 61--65\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{语料}：英文为 faster-whisper \texttt{large-v3} 转写加纠错表（\texttt{fixes.tsv}）；中文为逐块对照译文；本笔记据此重述，非逐字稿。总共 66 块，落在 11 个主题小节。
+\item \textbf{时间锚点}：\texttt{[t=hh:mm:ss]} 取自 ASR 段边界；板书截图按该时间从本地录像帧提取（854$\times$480），本讲选了 4 张（t=00:06:43、00:51:18、01:13:56、01:22:39）。
+\item \textbf{质量}：B 级（未核）。未做板书公式逐符号回帧抽核、未逐句人工复核译文；ASR 仍可能听错术语/人名（本讲有 “operand”“flow degrees”“DC”“row”“period 7” 等明显误听，已在整理者按中标注）。
+\item \textbf{证据边界}：第 2 节方程 $(\ast)$ 的符号、Liouville 例子与链复形生成元的精确表述，部分依赖标准约定而非本讲话语录；均在正文以“待核”标明。黑板看不清或被讲者遮挡处用〔?〕标示。
+\item \textbf{复核方法}：按时间锚点回看原录像对应分钟；看不清的地方以〔?〕标示，不臆造。
+\end{itemize}
+
+\end{document}
