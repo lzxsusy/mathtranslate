@@ -73,7 +73,7 @@ def det_bareiss(M):
         piv = M[k][k]
         for i in range(k + 1, n):
             for j in range(k + 1, n):
-                M[i][j] = (M[i][j] * piv - M[i][k] * M[k][j]) / prev
+                M[i][j] = (M[i][j] * piv - M[i][k] * M[k][j]) // prev
         prev = piv
     return sign * M[n - 1][n - 1]
 
@@ -117,7 +117,7 @@ def dgraph_frac(y, xs):
 
 def root_order(p, q):
     """Multiplicative order of omega^(q+1), omega a primitive p-th root."""
-    return p / gcd(p, q + 1)
+    return p // gcd(p, q + 1)
 
 
 def trivial_fibre(p, q):
@@ -389,9 +389,9 @@ print("\n[5]  V5/V6:  counts, trivial-fibre orbifolds, 7A_N7 family\n")
 print("  alpha labels = %d, beta labels = %d, gamma labels = %d"
       % (len(ALPHA), len(BETA), len(GAMMA)))
 ordered = len(ALPHA) * len(BETA)
-physical = ordered / 2 + len(ALPHA) / 2  # unordered pairs with repetition
+physical = ordered // 2 + len(ALPHA) // 2  # unordered pairs with repetition
 # careful: alpha and beta are reverses of each other; physical = C(6+1,2)=21
-physical = len(ALPHA) * (len(ALPHA) + 1) / 2
+physical = len(ALPHA) * (len(ALPHA) + 1) // 2
 print("  ordered (alpha,beta) pairs = %d ; physical (mirror-identified) = %d"
       % (ordered, physical))
 assert ordered == 36 and physical == 21

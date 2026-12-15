@@ -6,7 +6,7 @@
 
 ## 1. 输入与记号
 
-**输入数据（题面给的，不是本题推导）**：亏格 `g=1` 的圆环有 `4/3/1` 个自旋结构且 `\mathrm{MP}_2(\mathbb Z)` 置换三个偶结构、固定奇结构；`\mathrm{Pic}(\mathbb H/\mathrm{MP}_2(\mathbb Z))\cong\mathbb Z/24` 由 `\mathrm{Pf}` 与 `\eta` 生成；`\chi` 是 24 阶反常乘法特征且 `\tau\mapsto\tau+1` 的像为 `1\bmod 24`；标准事实（Kuiper 酉群可缩、ABSH 分类、Atiyah–Singer 指标定理、Bott 周期性、Dedekind `\eta` 的乘积与乘子、`E_4` 的 q-展开、Clifford 分类、自旋结构二次型计数）允许使用但必须点名并在 (d) 复核。数值参数：`g=2,3`；`(n,r)=(7,3),(8,5)`；`n=7,8,18`（阶与权）；`n=2,4,6`（Clifford）；`n=8,f=E_4`。
+**输入数据（题面给的，不是本题推导）**：亏格 `g=1` 的圆环有 `4/3/1` 个自旋结构且 `\mathrm{MP}_2(\mathbb Z)` 置换三个偶结构、固定奇结构；`\mathrm{Pic}(\mathbb H//\mathrm{MP}_2(\mathbb Z))\cong\mathbb Z/24` 由 `\mathrm{Pf}` 与 `\eta` 生成；`\chi` 是 24 阶反常乘法特征且 `\tau\mapsto\tau+1` 的像为 `1\bmod 24`；标准事实（Kuiper 酉群可缩、ABSH 分类、Atiyah–Singer 指标定理、Bott 周期性、Dedekind `\eta` 的乘积与乘子、`E_4` 的 q-展开、Clifford 分类、自旋结构二次型计数）允许使用但必须点名并在 (d) 复核。数值参数：`g=2,3`；`(n,r)=(7,3),(8,5)`；`n=7,8,18`（阶与权）；`n=2,4,6`（Clifford）；`n=8,f=E_4`。
 
 **记号与度数约定（全卷一致）**：
 - `n` 是 twist 的 degree，`m=\dim M`，`d|\delta` 是欧氏超维数；三者不混。
@@ -38,7 +38,7 @@
 
 - **QM 系统**：数据为可分复 Hilbert 空间 `\mathcal H` 与一族强连续、自伴、迹类半群 `T_t=e^{-tH}`（`t>0`），即 `H=H^*\ge0` 且 `e^{-tH}` 迹类；等价关系是存在酉 `U:\mathcal H\to\mathcal H'` 使 `H'=UHU^{-1}`（等价地 `T'_t=UT_tU^{-1}` 对所有 `t>0`）。`H=\mathcal H` 的固定空间上所有 Hamiltonian 记为 `\mathrm{Ham}`；`\mathrm{U}(\mathcal H)` 共轭作用，中心 `\mathrm U(1)` 平凡作用，故量子力学堆栈
   \[
-  \mathrm{QM}=\mathrm{Ham}/\mathrm{PU}(\mathcal H).
+  \mathrm{QM}=\mathrm{Ham}//\mathrm{PU}(\mathcal H).
   \]
 - **反射正定条件**：对任意 `t_i>0,x_i\in\mathbb R` 与向量 `v_i\in\mathcal H`，Gram 矩阵
   \[
@@ -59,7 +59,7 @@
   \pi_2(\mathrm{PU}(\mathcal H))\cong\mathbb Z,\qquad \pi_k(\mathrm{PU}(\mathcal H))=0\ (k\ne2),
   \qquad \mathrm{PU}(\mathcal H)\simeq K(\mathbb Z,2)\simeq\mathbb{CP}^\infty.
   \]
-- 对 Borel 商（同伦商）：`\mathrm{Ham}` 可缩，`\mathrm{Ham}/\mathrm{PU}\simeq B\mathrm{PU}`。故
+- 对 Borel 商（同伦商）：`\mathrm{Ham}` 可缩，`\mathrm{Ham}//\mathrm{PU}\simeq B\mathrm{PU}`。故
   \[
   \mathrm{QM}\simeq B\mathrm{PU}(\mathcal H)\simeq K(\mathbb Z,3),\qquad
   \pi_3(\mathrm{QM})=\mathbb Z,\quad \pi_i(\mathrm{QM})=0\ (i\ne3).
@@ -85,7 +85,7 @@
   直接相乘：`\rho(t,\theta)\rho(s,\eta)=e^{-(t+s)H}(1-(\theta+\eta)Q-\theta\eta H)=\rho(t+s+\theta\eta,\theta+\eta)`，与群律相容且在 `\theta,\eta` 的一次项上正确。
 - **degree `n`**：取 `\mathbb Z/2`-分次 `Cl_n`-模 `\mathcal H_n`，`Q` 为奇、自伴、`Cl_n`-线性，`H=Q^2`；`\mathrm{sHam}_n` 是这种生成元/ Hamiltonian 的空间；`\mathrm{PU}^\pm(\mathcal H_n)` 保持或反转分次并与 `Cl_n` 对易；堆栈
   \[
-  \mathrm{SQM}_n=\mathrm{sHam}_n/\mathrm{PU}^\pm(\mathcal H_n).
+  \mathrm{SQM}_n=\mathrm{sHam}_n//\mathrm{PU}^\pm(\mathcal H_n).
   \]
   对 `Q` 的非零本征空间 `\ker Q` 分解为偶/奇 Cl_n-模；`Q` 把非零偶谱与奇谱成对，故
   \[
@@ -127,7 +127,7 @@
 
 ### (c) 中间结果与最终量
 
-- `\mathcal H`、迹类半群与 `H` 的等价关系；`\mathrm{QM}=\mathrm{Ham}/\mathrm{PU}`。
+- `\mathcal H`、迹类半群与 `H` 的等价关系；`\mathrm{QM}=\mathrm{Ham}//\mathrm{PU}`。
 - `\mathrm U(\mathcal H)` 可缩 → `\mathrm{PU}\simeq K(\mathbb Z,2)` → `\mathrm{QM}\simeq B\mathrm{PU}\simeq K(\mathbb Z,3)`。
 - `\mathbb R^{1|1}` 群律、`Q^2=H`、`\rho(t,\theta)=e^{-tH}(1-\theta Q)`。
 - `\mathrm{sHam}_n`、`\mathrm{SQM}_n`；`K_n(pt)` 偶/奇模式 `\mathbb Z,0,\mathbb Z,0,\mathbb Z,0`。
@@ -235,7 +235,7 @@
   \[
   o_n=\frac{24}{\gcd(n,24)}.
   \]
-- **`\mathrm{Pf}` 与 `\eta`**：奇自旋结构自旋椭圆曲线模堆栈 `\mathbb H/\mathrm{MP}_2(\mathbb Z)` 的 `\mathrm{Pic}\cong\mathbb Z/24`；Pfaffian 线丛 `\mathrm{Pf}` 是生成元，`\eta` 的 24 次乘子/其实现的线丛给出同一循环群的生成元（互为幂，按本卷约定 `[\mathrm{Pf}]` 与 `[\eta\text{-line}]` 相差一个生成元符号；按 `\eta` 的归一化取 `\mathrm{Pf}` 的异常特征为 `\chi`）。degree `n` 理论耦合到 `\mathrm{Pf}^{\otimes n}`，异常特征为 `\chi^n`。若 `Z` 自身权为 `w_Z`、乘子为 `\mu`，则
+- **`\mathrm{Pf}` 与 `\eta`**：奇自旋结构自旋椭圆曲线模堆栈 `\mathbb H//\mathrm{MP}_2(\mathbb Z)` 的 `\mathrm{Pic}\cong\mathbb Z/24`；Pfaffian 线丛 `\mathrm{Pf}` 是生成元，`\eta` 的 24 次乘子/其实现的线丛给出同一循环群的生成元（互为幂，按本卷约定 `[\mathrm{Pf}]` 与 `[\eta\text{-line}]` 相差一个生成元符号；按 `\eta` 的归一化取 `\mathrm{Pf}` 的异常特征为 `\chi`）。degree `n` 理论耦合到 `\mathrm{Pf}^{\otimes n}`，异常特征为 `\chi^n`。若 `Z` 自身权为 `w_Z`、乘子为 `\mu`，则
   \[
   \eta^n Z:\quad \text{权}=w_Z+\frac n2,\ \text{乘子}=\mu\chi^n;\qquad
   \frac{Z}{\eta^n}:\quad \text{权}=w_Z-\frac n2,\ \text{乘子}=\mu\chi^{-n}.
@@ -431,7 +431,7 @@
   | R 圆 `S^R_r` | `Cl(L_r\mathbb R^n)` 的 R 周期表示（整数模，含 `Cl_n` 零模） |
   | 环面 `T^2` | Clifford 超迹 `\operatorname{sTr}` 与 `\mathrm{Pf}^{\otimes n}` 的 Pfaffian 因子；模参数 `\tau` 下按 `\eta^n`/`\chi^n` 变换 |
   | 超环面 | 加入 `Q` 的超迹与奇坐标积分/超共形变换 |
-- **Pfaffian 与 Fourier 模式**：`\mathrm{Pf}` 作为 `\mathbb H/\mathrm{MP}_2(\mathbb Z)` 的生成线丛，其张量幂 `\mathrm{Pf}^{\otimes n}` 的异常为 `\chi^n`；自由圈模式分解的每个 `\mathrm{Cl}_{n,n}` 因子 Morita 平凡，故大块模式只贡献稠密/有限秩部分，真正保留的拓扑/异常由零模 `Cl_n` 与 `\mathrm{Pf}^{\otimes n}` 捕获。
+- **Pfaffian 与 Fourier 模式**：`\mathrm{Pf}` 作为 `\mathbb H//\mathrm{MP}_2(\mathbb Z)` 的生成线丛，其张量幂 `\mathrm{Pf}^{\otimes n}` 的异常为 `\chi^n`；自由圈模式分解的每个 `\mathrm{Cl}_{n,n}` 因子 Morita 平凡，故大块模式只贡献稠密/有限秩部分，真正保留的拓扑/异常由零模 `Cl_n` 与 `\mathrm{Pf}^{\otimes n}` 捕获。
 
 #### (b3) 限制映射、Morita 与手征模性
 
@@ -471,7 +471,7 @@
 
 ### (a) 出发点
 
-1. 主猜想（Stolz–Teichner）：对每个整数 `n` 与光滑流形/堆积 `X`，存在交换三角形把 string 流形的 bordism 经拓扑指标映到 `\mathrm{TMF}^{-n}(X)`，把 `-n` 次 fully extended 二维超对称场论经 quantize/cocycle 映到同一目标；负 `n` 时空流形唯一，内容为 cocycle 映射的存在性。等变版本：紧 Lie 群 `G`、level `[\ell]\in H^4(BG;\mathbb Z)`，取值于 `\ell`-twisted `G`-等变 TMF，`X/^\nabla G` 实现等变结构。
+1. 主猜想（Stolz–Teichner）：对每个整数 `n` 与光滑流形/堆积 `X`，存在交换三角形把 string 流形的 bordism 经拓扑指标映到 `\mathrm{TMF}^{-n}(X)`，把 `-n` 次 fully extended 二维超对称场论经 quantize/cocycle 映到同一目标；负 `n` 时空流形唯一，内容为 cocycle 映射的存在性。等变版本：紧 Lie 群 `G`、level `[\ell]\in H^4(BG;\mathbb Z)`，取值于 `\ell`-twisted `G`-等变 TMF，`X//^\nabla G` 实现等变结构。
 2. **标准结果 (R)**：`\mathrm{TMF}` 的经典周期性（`\Delta^{24}` 可逆给出 576 周期；有理/模形式侧 `\Delta` 权 12、度 24 给出 24 周期）；TMF 与 `\mathrm{MF}^{\mathbb Z}` 的边同态（q-展开）；`\mathrm{TMF}^{-n}` 与 elliptic cohomology 的低层关系；`KO((q))`、`\mathrm{KR}`；2-等变结构的比较（来自 `\mathbb Z/2` 的 `\mathrm{MP}_2` 作用）。
 3. 二维解析范畴的模权与实现（M3/M4）、bordism twist（M5）、1\|1/2\|1 的 K-理论（M1/M2）作为输入到 M6 的组件；需要检查度数/符号一致性。
 
@@ -487,7 +487,7 @@
   \mathrm{QFT}^{-n}_{2|1}(X) & & 
   \end{array}
   \]
-  （等价地写三角形把 quantize + cocycle 与拓扑指标等同）。等变版本把 `E` 换成 `G`-等变/带 level `\ell` 的对象，目标为 `\mathrm{TMF}^{\ell}_G(X)`，背景场为 `X/^\nabla G`。
+  （等价地写三角形把 quantize + cocycle 与拓扑指标等同）。等变版本把 `E` 换成 `G`-等变/带 level `\ell` 的对象，目标为 `\mathrm{TMF}^{\ell}_G(X)`，背景场为 `X//^\nabla G`。
 - **TMF 指标定理**：拓扑指标（string orientation）与解析指标（Dirac/loop Dirac 的指标）在 `\mathrm{TMF}^{-n}(X)` 中相等；对 `X=pt` 给出 Witten 属 `\varphi_W(M)` 与解析配分函数的等同；family/equivariant 版本给出族指标定理的 TMF 提升。
 - **2-等变结构**：`\mathrm{MP}_2(\mathbb Z)` 的双覆盖与 `\mathbb Z/2` 的角色（自旋结构置换、`\eta` 乘子）在比较映射中体现为 2-等变/level 结构；它保证 `\chi^n` 与 `\eta^n` 的 24 次相位一致，并是 `\mathrm{TMF}` 对比 `KO((q))`/`\mathrm{MF}^{\mathbb Z}` 的关键。
 - **`\pi_*\mathrm{TMF}` 的经典周期性**：有理（模形式）侧 `\pi_{2k}\mathrm{TMF}\otimes\mathbb Q\cong\mathrm{MF}_k`，`\Delta` 权 12 给出度 24 的周期；整系数/2-primary torsion 侧 `\Delta^{24}`（度 `24\cdot24=576`）是单位，`\mathrm{TMF}` 为 576-周期。对手征场论：`\mathrm{G}^{24}`/`\Delta^{24}` 的可逆性给出 TMF-指标的分次周期，模 24 的异常相位与模 576 的完整周期性对应，说明为什么只看 `q`-展开（周期 24 的权）会丢失 torsion 信息。

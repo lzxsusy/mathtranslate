@@ -139,7 +139,7 @@ def build_series(N=NT):
         new = [Fr(0)]*(N+1)
         for i in range(N+1):
             if prod[i]:
-                for k in range(0, min(24, (N-i)/n)+1):
+                for k in range(0, min(24, (N-i)//n)+1):
                     new[i+k*n] += prod[i]*binom[k]
         prod = new
     eta = [Fr(0)] + [prod[i-1] for i in range(1, N+1)]

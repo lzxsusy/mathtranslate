@@ -98,7 +98,7 @@ def det_bareiss(M):
         pivot = A[k][k]
         for i in range(k + 1, n):
             for j in range(k + 1, n):
-                A[i][j] = (A[i][j] * pivot - A[i][k] * A[k][j]) / prev
+                A[i][j] = (A[i][j] * pivot - A[i][k] * A[k][j]) // prev
         prev = pivot
     return sign * A[n - 1][n - 1]
 
@@ -123,7 +123,7 @@ def d_graph_matrix(y, chain):
 
 def ord_omega_q_plus_1(p, q):
     """ord(omega^(q+1)) for omega a primitive p-th root = p/gcd(p,q+1)."""
-    return p / gcd(p, q + 1)
+    return p // gcd(p, q + 1)
 
 
 ALLOWED_TORUS_ORDERS = {1, 2, 3, 4, 6}

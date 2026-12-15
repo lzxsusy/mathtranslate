@@ -170,3 +170,64 @@
 - 考生答案给的是 `-9.1248372564`（N=40），**判对、D4 给 2 分**——是量规错了，不是考生错。
 
 **教训**：期望值必须用**足够高的截断阶**算，并写明截断阶；否则"数值对"也可能把对的判错。
+
+---
+
+## INC-0010 · 2026-12-15 · `witten1510_topo`：作者侧量规/verify 的 Haldane NNN 符号与题面实空间约定相反
+
+**级别**：S2（量规期望值错，会误伤正确答卷；lead 在阅卷前修正）
+
+**现象**：题面 §1.4 的实空间 Haldane 项规定 A 子晶格沿 `+\mathbf b_\iota` 的次近邻相位为 `e^{+i\varphi}`、B 为 `e^{-i\varphi}`。
+直接 Fourier 得 `h_z=M+2t_2\sin\varphi\sum_\iota\sin(k\cdot b_\iota)`；作者 verify 脚本与量规误写成
+`h_z=M-2t_2\sin\varphi\sum\sin(k\cdot b)`（少了一个符号），于是把题面模型下 `M=1` 的
+`C=-1`、`Hall_spin=-2` 写成期望值（正确应为 `C(M=1)=+1`、`Hall_spin=+2`；`M_c=3`、带隙集合 `{4,8}` 不变，
+仅 `K/K'` 坐标标签可互换）。
+
+**验证**：
+- lead 从题面实空间跃迁直接 Fourier + 独立 FHS 数值积分（正确倒格子原胞），得 `C(M=1)=+1`、`C(M=4)=0`；
+- 盲考考生独立推出 `C=+1`、`Hall=+2`，暴露冲突；
+- 阅卷人（grader-witten）不依赖 verify/考生脚本独立复算，确认 `h_z=M+2t_2\sin\varphi\sum\sin(k\cdot b)`、`C=+1`、`Hall=+2`。
+
+**处理**：
+- 修正 `grading/witten1510_topo_RUBRIC.md` §0.2/评分细则、`grading/_ref/witten1510_topo_author_verify.py`、`notes/witten1510_topo_READING.md` 的符号与期望值；
+- 量规 §0.2 增补说明：题面未规定 `K/K'` 标签，二者互换（带隙 `{4,8}` 互换标签）均接受；
+- 题面 `PROMPT.md` **不改**（保持与考生所见版本逐字节一致，54682 B）；
+- 考生不因作者错误扣分；修正后 verify exit 0，32 个期望点与考生 `numbers.json` 全部一致。
+
+**教训**：模型输入含实空间跃迁时，作者脚本必须从实空间定义重新推导 Bloch 分量并与题面逐符号对齐；`h_z` 的因子/符号最易在 `A/B` 相位约定上写反。阅卷前用独立代码复算 V2，不以作者脚本为唯一权威。
+
+---
+
+## INC-0011 · 2026-12-15 · `witten1510_topo`：CS 在 `S^2×S^1` 上直接代入 `A_0 F_{12}` 会漏掉 Dirac string 的一半
+
+**级别**：S3（阅卷提醒；非量规错误）
+
+**现象**：阅卷发现盲考考生把 `CS(A)` 在 `S^2×S^1`（单位磁通、`A_0=\theta/\beta`）直接算成
+`(1/4π)\int A_0F_{12}=\theta/2`，进而得 `\Delta CS=\pi`、纯玻色 level 须为偶数，再用“自旋结构半 level”补成整数。
+原文 (2.9) 明确为 `CS=s=\theta`（脚注 15 专门指出直接算有 Dirac string 的陷阱），正确变分给出 `\Delta CS=2π`、`k\in\mathbb Z`。
+
+**处理**：考生在 A3/B3/C1/C3/A6 按锚点 (2.9)(2.12) 扣分（总分 96/100），不修改量规；
+建议后续量规在 C1 锚点旁保留此提醒：直接代入 `A_0F_{12}` 会差一半，正确以变分/Dirac string 处理为准。
+
+**教训**：对“经典结果”也不能只看最终结论（整数 level 对），必须核对归一化与中间因子；`\theta/2` 型错误会被“自旋结构”话术掩盖。
+
+---
+
+## INC-0012 · 2026-12-15 · 导出器 `sanitize_paths` 的 `replace("//","/")` 破坏 Python 整除运算符
+
+**级别**：S2（发布链缺陷；已修复并重导出全量）
+
+**现象**：`build_entry.py` 的 `sanitize_paths()` 在所有 `.md/.json/.py/.txt` 上做全局 `s.replace("//", "/")`，
+本意是清掉路径替换残留的双斜杠。但 `witten1510_topo` 的 `compute.py` 里用了 Python 整除 `r // gcd(...)`，
+导出后被改成浮点除法 `r / gcd(...)`，导致 staging 中重跑 `compute.py` 生成的 `numbers.json`
+与提交件不一致（`dim_s2_s1/s2` 从 `4/2` 变 `4.0/2.0`、`SC5.pass` 从 `true` 变 `false`）。
+
+**验证**：在 staging 目录重跑 `compute.py` 后 `diff` 直接暴露；去掉全局 `//` 替换并重导后，
+staged `compute.py` 重跑 exit 0，`numbers.json` 逐字节一致（sha256 `df4df84c…`），`verify.py` exit 0。
+
+**处理**：
+- 删除 `_export/build_entry.py` 的全局 `s.replace("//", "/")`；
+- 增加 `/c/Users/admin/Desktop/...` 形式的 Unix 路径清洗（本轮 `tool_log` 中出现）；
+- 重导全部 9 条已发布沙盒并重组 staging；staging 新条目无本机绝对路径，二进制扫描干净。
+
+**教训**：发布链必须对导出件**重跑一次 `compute.py` 并逐字节比对**（不能只测源目录）；全局字符串清洗不能作用于代码。

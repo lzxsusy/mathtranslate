@@ -174,7 +174,7 @@ def cheb2_eval(n, x):
 def Nc(kappa, m, ne, c):
     num = kappa - (ne - 2 * m * c)
     assert num % 2 == 0, "N_c must be integral: n_e = kappa mod 2 is required"
-    return num / 2
+    return num // 2
 
 
 def in_window(kappa, m, ne, c):

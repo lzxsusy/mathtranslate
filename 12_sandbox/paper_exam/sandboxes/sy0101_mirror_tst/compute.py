@@ -314,7 +314,7 @@ def mobius(n):
         if m % p == 0:
             cnt = 0
             while m % p == 0:
-                m /= p
+                m //= p
                 cnt += 1
             if cnt > 1:
                 return 0
@@ -331,7 +331,7 @@ def gv_invariants(kappa_m, dmax):
         s = F(0)
         for k in range(1, d + 1):
             if d % k == 0:
-                s += mobius(k) * kappa_m[d / k]
+                s += mobius(k) * kappa_m[d // k]
         val = s / (d ** 3)
         assert val.denominator == 1, (d, val)
         ns.append(val.numerator)

@@ -185,7 +185,7 @@
 ### A. 推导链（30 分）
 
 **A1（3）1 维 QM 与反射正定：**
-- (a) 写出 1 维量子力学系统的数据（状态空间、自伴 trace-class 半群）、等价关系、`\mathrm{Ham}`、`\mathrm{QM}=\mathrm{Ham}/\mathrm{PU}(\mathcal H)` → 1 分；
+- (a) 写出 1 维量子力学系统的数据（状态空间、自伴 trace-class 半群）、等价关系、`\mathrm{Ham}`、`\mathrm{QM}=\mathrm{Ham}//\mathrm{PU}(\mathcal H)` → 1 分；
 - (b) 写出反射正定（定向反转 + 复共轭、hermitian pairing 正定）、1 维场论数据（`E(I^\pm_t)`、`E(S_t)` 等）→ 1 分；
 - (c) 陈述 1 维场论 → `\mathrm{QM}` 的 epimorphism、证明草图（提取半群表示、生成元关系、HST10 引理）、为什么不是等价（拓扑内积空间的完备化）→ 1 分。
 - **0 分情形**：只说「1 维 QM 是 Hilbert 空间 + Hamiltonian」而不提 trace class/反射正定；把对应说成等价而不给理由。
@@ -200,7 +200,7 @@
 **A3（3）`N=1` 超对称与 degree `n`：**
 - (a) (23) 的 `Q^2=H`、`[Q_i,Q_j]=0`（`i≠j`）、`[(-1)^F,Q]=0`，以及 (24) 的 `N=2` 例子 → 1 分；
 - (b) (25) 的 `\mathbb R^{1|1}` 乘法与 (26) 的超半群表示 → 1 分；
-- (c) degree `n`：`\mathcal H_n=Cl_n\otimes\mathcal H`、`Q` 为奇、`Cl_n`-线性、自伴；`\mathrm{sHam}_n`、`\mathrm{SQM}_n=\mathrm{sHam}_n/\mathrm{PU}^\pm(\mathcal H_n)` → 1 分。
+- (c) degree `n`：`\mathcal H_n=Cl_n\otimes\mathcal H`、`Q` 为奇、`Cl_n`-线性、自伴；`\mathrm{sHam}_n`、`\mathrm{SQM}_n=\mathrm{sHam}_n//\mathrm{PU}^\pm(\mathcal H_n)` → 1 分。
 - **0 分情形**：漏 `Cl_n`-线性或把 `\mathrm{SQM}_n` 的分级群写错；把超半群写成普通半群。
 
 **A4（3）ABS/Clifford 模与 K-理论：**
@@ -387,7 +387,7 @@
 
 一份 100 分的答卷应当：
 
-- 在 M1 中把 1 维量子力学系统、反射正定、`\mathrm{QM}=\mathrm{Ham}/\mathrm{PU}(\mathcal H)`、`|QM|≃K(Z,3)` 的证明（可缩性 + 纤维列）写全；写出 `N=1` 关系、`\mathbb R^{1|1}` 群律、degree `n` 的 `Cl_n`-线性生成元、`\mathrm{sHam}_n`/`\mathrm{SQM}_n`、ABS 分类与指标定理；不把 Hypothesis 当定理。
+- 在 M1 中把 1 维量子力学系统、反射正定、`\mathrm{QM}=\mathrm{Ham}//\mathrm{PU}(\mathcal H)`、`|QM|≃K(Z,3)` 的证明（可缩性 + 纤维列）写全；写出 `N=1` 关系、`\mathbb R^{1|1}` 群律、degree `n` 的 `Cl_n`-线性生成元、`\mathrm{sHam}_n`/`\mathrm{SQM}_n`、ABS 分类与指标定理；不把 Hypothesis 当定理。
 - 在 M2 中写出 K-理论版猜想三条箭头、1\|1 degree twist (37) 的完整取值与 Morita 乘法性、`\mathrm{QFT}^n_{1|1}\to\mathrm{SQM}_n` 的草图与 Remark 3.21 的非等价性、KO/KR/超联络/Thom 类的完成与未完成部分。
 - 在 M3 中写出 (39)(40)(41)、`\chi^n`、Pfaffian、`η` 的同构、Witten 属 (47)(48) 与 `p_1=0` 的模权；明确指出 `H_\pm` 关系以 (40) 为准、论文 (50) 的笔误；说明 Witten 属的 degree 符号。
 - 在 M4 中写出 `\mathrm{qft}^n`/`\mathrm{sqft}^n` 的定义、`rP` 谱、`H(k)`、同伦型、`K^n((q))`、Thm 4.10/4.11 的证明与 `\eta^{-n}Z\in\mathbb Z((q))`、Cor 4.13 的构造 (51) 以及 `a_3<0` 的重数问题；指出边同态非满射与「Definition 4.9 下主猜想不成立」的准确含义。

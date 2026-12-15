@@ -40,7 +40,7 @@
 | Hilbert 空间 | `\mathcal H` 是固定的无限维可分复 Hilbert 空间；`\mathcal H_n` 是 degree `n` 理论使用的 `Z/2` 分次 `Cl_n`-模（无限维可分） |
 | 模形式 | 模权按标准的分数线性变换自动因子定义；`η` 是 Dedekind eta 函数，采用标准归一化；`E_4` 是标准归一化的权 `4` Eisenstein 级数（常数项 `1`）；`MF^{\mathbb Z}` 是整 q-展开的（弱全纯）模形式集合；`w_+`/`w_-` 分别是 `η^n Z` 与 `Z/η^n` 的模权（**其值待你计算**，题面不给） |
 | 反常特征 | `χ` 是 `MP_2(\mathbb Z)` 的 24 阶反常乘法特征，按 Dedekind `η` 的标准乘子归一化：`τ↦τ+1` 的提升之像取 `1 mod 24`；`χ^n` 是它的 `n` 次幂；`o_n` 是 `χ^n` 的阶（**待算**） |
-| 拓扑与层 | 所有堆积/商堆积按标准意义理解；`X/G` 是普通商堆积，`X/^\nabla G` 是带联络的 `G`-丛堆积；`H^4(BG;\mathbb Z)` 是分类空间的整系数四次上同调 |
+| 拓扑与层 | 所有堆积/商堆积按标准意义理解；`X//G` 是普通商堆积，`X//^\nabla G` 是带联络的 `G`-丛堆积；`H^4(BG;\mathbb Z)` 是分类空间的整系数四次上同调 |
 | 自旋结构 | 自旋结构一一对应于 `H_1(\Sigma;\mathbb F_2)` 上极化形式为相交形式的二次型；`Arf` 是其 `Z/2`-值不变量；约定 **Arf=0 为偶，Arf=1 为奇** |
 | 度数符号 | `n` 是 degree twist 的度数；`n` 与 `-n` 的转换会同时翻转 `χ^n`、`η^n`、`q` 的幂移位与模权。**答卷必须在开头声明你采用的度数符号约定，并在全卷保持一致** |
 | 标准事实 | 题目允许使用标准结果，但按第 0 节第 8 条处理（点名 + 独立核对） |
@@ -69,11 +69,11 @@
 | `\mathrm{QFT}^\alpha_{d|\delta}(X)` | 反射正定 `α`-twisted `d|\delta` 维欧氏场论的分组 | — | — |
 | `\mathrm{QFT}^n_{1|1}(X)`, `\mathrm{QFT}^n_2(X)`, `\mathrm{QFT}^n_{2|1}(X)` | degree `n` twist 的 `1|1`、`2`、`2|1` 维理论分组 | 由 `\alpha_n` 的拉回得到 | `n∈Z` |
 | `\mathrm{Ham}` | Hamiltonian 配置空间 | 标准拓扑 | — |
-| `\mathrm{QM}` | 量子力学系统的堆栈 `\mathrm{Ham}/\mathrm{PU}(\mathcal H)` | 商堆积 | — |
+| `\mathrm{QM}` | 量子力学系统的堆栈 `\mathrm{Ham}//\mathrm{PU}(\mathcal H)` | 商堆积 | — |
 | `\mathrm{U}(\mathcal H)`, `\mathrm{PU}(\mathcal H)` | 酉群、射影酉群 | 商去 `U(1)` | — |
 | `\mathrm{PU}^\pm(\mathcal H_n)` | 保持/反转 `Z/2` 分级酉群的射影化 | 与 `Cl_n`-作用对易 | — |
 | `\mathrm{sHam}_n` | degree `n` 的奇自伴 `Cl_n`-线性生成元空间 | 生成 trace class 超半群 | — |
-| `\mathrm{SQM}_n` | degree `n` 超对称量子力学系统的堆栈 | `\mathrm{sHam}_n/\mathrm{PU}^\pm(\mathcal H_n)` | — |
+| `\mathrm{SQM}_n` | degree `n` 超对称量子力学系统的堆栈 | `\mathrm{sHam}_n//\mathrm{PU}^\pm(\mathcal H_n)` | — |
 | `\mathrm{qft}^n`, `\mathrm{sqft}^n` | 二维解析范畴（无/有超对称） | 对象与态射由答卷重建 | `n∈Z` |
 | `\mathrm{BPU}(\mathcal H)` | `\mathrm{PU}(\mathcal H)` 的分类空间 | 无分级（1 维量子力学）版本 | — |
 | `\pi_1`, `\pi_3`, k-invariant | 同伦群与连接同伦群的非平凡 k-不变量 | 标准同伦论记号 | — |
@@ -85,7 +85,7 @@
 | `Cl(L_r\mathbb R^n)` | 自由圈空间上的 Clifford 代数 | 与 `Cl_n` 不同；二者不得混用 | — |
 | `S^R_r`, `S^{NS}_r` | 带 Ramond / Neveu–Schwarz 自旋结构的半径 `r` 圆周 | Ramond=周期/非界定；NS=反周期/界定 | `r>0` |
 | `\mathrm{Pf}` | 自旋椭圆曲线模堆积上的 Pfaffian 线丛 | 由反常特征 `χ` 决定 | 线丛 |
-| `\mathbb H/\mathrm{MP}_2(\mathbb Z)` | 奇自旋结构的自旋椭圆曲线模堆积 | `\mathrm{MP}_2(\mathbb Z)` 是 `\mathrm{SL}_2(\mathbb Z)` 的 metaplectic 双覆盖 | — |
+| `\mathbb H//\mathrm{MP}_2(\mathbb Z)` | 奇自旋结构的自旋椭圆曲线模堆积 | `\mathrm{MP}_2(\mathbb Z)` 是 `\mathrm{SL}_2(\mathbb Z)` 的 metaplectic 双覆盖 | — |
 | `\mathrm{MP}_2(\mathbb Z)`, `\mathrm{SL}_2(\mathbb Z)` | 模群与 metaplectic 双覆盖 | `\mathrm{MP}_2` 作用在 `H` 上；`\chi` 是其 24 阶特征 | — |
 | `\eta` | Dedekind eta 函数 | 标准归一化；其 `q`-乘积与乘子属于标准事实 | — |
 | `Z` | 二维理论的配分函数/Clifford 超迹（也写 `Z(r,\tau)`） | 具体算子定义由答卷重建；**不要与群 `Z/24` 或整数环 `\mathbb Z` 混** | — |
@@ -111,7 +111,7 @@
 | `sdim` | 分次向量空间的超维数（偶维数 `|` 奇维数） | 标准 | — |
 | `sTr`, `sTr_{Cl_n}` | 超迹、Clifford 超迹 | 标准 | — |
 | `\mathrm{Index}` | Fredholm 算子的指标 | 标准 | 整数 |
-| `Pic` | Picard 群 | `Pic(\mathbb H/\mathrm{MP}_2(\mathbb Z))` 是 24 阶循环群（输入事实） | — |
+| `Pic` | Picard 群 | `Pic(\mathbb H//\mathrm{MP}_2(\mathbb Z))` 是 24 阶循环群（输入事实） | — |
 | `E_4` | 权 `4` 的归一化 Eisenstein 级数 | 常数项 `1`；q-展开是标准事实 | — |
 | `f` | 一个整系数模形式（数值题中取 `f=E_4`） | 权由题面/你重建给出 | — |
 | `\rho` | `f\eta^n` 的最低 `q` 次幂（题面数值任务） | 待算；与半径 `r` 不同 | 有理数 |
@@ -152,14 +152,14 @@
 
 - **Stolz–Teichner 的主猜想**：对每个整数 `n` 与光滑流形/堆积 `X`，存在一个交换三角形，把「`n` 维 string 流形的族到 `X` 的配边类」经拓扑指标映到 `\mathrm{TMF}^{-n}(X)`，把「`X` 上的 `-n` 次（fully extended）二维超对称场论」经 quantize 与 cocycle 映到同一个 `\mathrm{TMF}^{-n}(X)`；拓扑指标是 string orientation。对负 `n`，空流形是唯一 string 流形，三角形的内容是 cocycle 映射的存在性。
 - **K-理论版猜想**：把 string 流形换成 `spin^c` 流形、`\mathrm{TMF}` 换成 `K^{-n}(X)`、2 维超对称场论换成 1 维超对称场论；它在 1\|1 框架下的证明程度、相关变体与 2\|1 情形由你分析。
-- **等变版本**：对紧 Lie 群 `G` 作用在 `X` 上、给定 level `[\ell]∈H^4(BG;\mathbb Z)`，存在取值于 `\ell`-twisted `G`-等变 TMF 的 cocycle 映射；其 `G`-等变结构通过 `X/^\nabla G` 实现。该版本与比较映射的关系由你分析。
+- **等变版本**：对紧 Lie 群 `G` 作用在 `X` 上、给定 level `[\ell]∈H^4(BG;\mathbb Z)`，存在取值于 `\ell`-twisted `G`-等变 TMF 的 cocycle 映射；其 `G`-等变结构通过 `X//^\nabla G` 实现。该版本与比较映射的关系由你分析。
 - **场论的精确定义**：`d|\delta` 维欧氏场论是 `\mathrm{EBord}_{d|\delta}(X)` 到 `\mathrm{Alg}` 的（反射正定、twisted）自然变换/函子；一个 twisted field theory 记 `E`，相应的分组记 `\mathrm{QFT}^\alpha_{d|\delta}(X)`；不扭曲理论取值于 `\mathrm{Vect}`。twist 可乘、可逆的给出反常。**twist 的值、反射正定的具体数据、degree twist 的取值由你重建。**
 - **1 维情形**：`\mathrm{EBord}_1` 的对象是带定向的点、态射是带边界的紧定向 1 维 Riemann 流形；`\mathrm{EBord}_{1|1}` 加上超长度参数。1 维量子力学系统就是「Hilbert 空间 + 自伴、trace class 的半群表示」；量子力学系统堆栈记为 `\mathrm{QM}`。**`\mathrm{QM}` 的同伦型、它与 1 维场论的关系、反射正定公理的具体形式由你重建。**
 - **一维超对称**：`N=1` 超对称量子力学由奇自伴生成元 `Q` 给出，超平移群是 `\mathbb R^{1|1}`（其群律由你重建）。degree `n` 的理论还带 `Cl_n`-线性结构；生成元与 Hamiltonian 的关系、相应生成元空间、堆栈、ABS/Clifford 分类和 K-理论表示由你重建。
 - **二维情形**：二维理论首先是一个环空间版本的量子力学：态空间带 `S^1_r`-作用，无穷小生成元是动量 `P(r)`，与 Hamiltonian `H(r)` 组合成半群表示；把两个圆粘成环面给出配分函数 `Z(r,\tau)`。**`H_\pm^{(r)}` 的具体组合、半群表示与迹的公式、`q` 的归一化、`\mathrm{SL}_2(\mathbb Z)` 对 `(r,\tau)` 的作用、反常特征 `\chi` 与 Pfaffian 线丛的关系、Dedekind `η` 给出的模形式同构，全部由你重建。**
 - **`N=(0,1)` 超对称**：一个奇算符 `Q(r)` 生成二维超对称；它把半群提升为超半群；相应的超平移群是 `\mathbb R^{2|1}`，上半空间 `\mathbb H^{2|1}` 参数化超圆柱。**具体的平方关系、对易关系、超群乘法与超圆柱复合由你重建。**
 - **自旋结构（输入事实）**：固定一个亏格 `g` 的闭连通曲面，自旋结构一一对应于 `H_1(\Sigma;\mathbb F_2)` 上极化形式等于相交形式的二次型；按 Arf 不变量分为偶（0）和奇（1）。**圆环 `g=1` 的情形有 4 个自旋结构，其中 3 个偶、1 个奇；`\mathrm{MP}_2(\mathbb Z)` 置换 3 个偶的并固定奇自旋结构。** 这是输入事实；第 6 节要求你把它推广到 `g=2,3`。
-- **自旋椭圆曲线模堆积（输入事实）**：奇自旋结构的自旋椭圆曲线模堆积为 `\mathbb H/\mathrm{MP}_2(\mathbb Z)`；其 Picard 群由 Pfaffian 线丛 `\mathrm{Pf}` 与 Dedekind `η` 所实现的线丛生成，是 24 阶循环群。`\chi` 是 `\mathrm{MP}_2(\mathbb Z)` 的 24 阶反常乘法特征，按 `η` 的标准乘子归一化（`τ↦τ+1` 的像为 `1 mod 24`）。
+- **自旋椭圆曲线模堆积（输入事实）**：奇自旋结构的自旋椭圆曲线模堆积为 `\mathbb H//\mathrm{MP}_2(\mathbb Z)`；其 Picard 群由 Pfaffian 线丛 `\mathrm{Pf}` 与 Dedekind `η` 所实现的线丛生成，是 24 阶循环群。`\chi` 是 `\mathrm{MP}_2(\mathbb Z)` 的 24 阶反常乘法特征，按 `η` 的标准乘子归一化（`τ↦τ+1` 的像为 `1 mod 24`）。
 - **标准事实（允许使用，须按第 0 节第 8 条处理）**：Kuiper 型酉群可缩性、自伴算符配置空间的标准同伦结果、Atiyah–Bott–Shapiro 的 Clifford 模与 K-理论分类、Atiyah–Singer 指标定理与族指标定理、Bott 周期性、二维超对称/超共形场论中 `N=(0,1)` 的标准结构、Dedekind `η` 的标准变换与乘子、Eisenstein 级数的标准 q-展开、复 Clifford 代数的结构分类（`Cl_n` 的矩阵代数分解与不可约分次模）、模形式空间的基本事实、自旋结构的二次型计数。
 
 ### 1.2 二维解析范畴与 bordism 的具体对象

@@ -135,7 +135,7 @@ def V3():
         result["n%d_w_plus" % n] = frac_str(w_plus)
         # checks: w_- = -w_+; order equals 24/gcd(n,24)
         assert w_minus == -w_plus
-        assert o == 24 / gcd(n, 24)
+        assert o == 24 // gcd(n, 24)
         # T-phase of eta^n is exp(2*pi*i*n/24); its order as a 24th root
         # is the additive order of n mod 24.
         phase_power = n % 24
@@ -155,7 +155,7 @@ def clifford_data(n):
     dimension sum_j C(m,j), even/odd dimensions sum_{j even/odd} C(m,j).
     """
     assert n % 2 == 0 and n > 0
-    m = n / 2
+    m = n // 2
     dim_cl = 0
     for k in range(n + 1):
         dim_cl += comb(n, k)          # direct count of basis monomials
@@ -188,7 +188,7 @@ def V4():
         result["n%d_odd" % n] = str(odd)
         # independent checks
         assert dim_cl == 2 ** n
-        assert total == 2 ** (n / 2)
+        assert total == 2 ** (n // 2)
         assert even + odd == total
         assert even == odd and sdim == 0
         assert total * total == dim_cl   # End of irreducible module
@@ -221,7 +221,7 @@ def eta_product_factor(n, maxdeg):
         # factor (1 - q^m)^n
         fac = [0] * (maxdeg + 1)
         fac[0] = 1
-        for j in range(1, min(n, maxdeg / m) + 1):
+        for j in range(1, min(n, maxdeg // m) + 1):
             fac[j * m] += ((-1) ** j) * comb(n, j)
         out = poly_mul(out, fac, maxdeg)
     return out

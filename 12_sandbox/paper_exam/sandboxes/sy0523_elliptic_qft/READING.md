@@ -22,8 +22,8 @@
 **核心结论（展开成八条）**：
 
 1. **主猜想（Conjecture 1.1，行 29–65）**：对每个 `n∈Z` 与光滑流形 `X`，存在交换三角形，把 `n` 维 string 流形的族经拓扑指标映到 `TMF^{-n}(X)`，把 `X` 上的 `-n` 次 fully extended 2 维超对称场论经 quantize 与 cocycle 映到同一个群；对负 `n`，空流形是唯一 string 流形。
-2. **等变加强（Conjecture 1.11，行 279–288）**：对紧 Lie 群 `G`、level `[\ell]∈H^4(BG;\mathbb Z)`，把场论与 `\ell`-twisted `G`-等变 TMF `TMF^\ell_G(X)` 相连；通过 `X/^\nabla G` 实现。
-3. **1 维量子力学（§2，行 357–877）**：`QM=\mathrm{Ham}/PU(\mathcal H)`，`|QM|≃K(Z,3)`（Prop 2.7）；1 维反射正定场论到 QM 的 epimorphism（Hyp 2.14），不是等价（Remark 2.15）；拓扑理论对应 Atiyah 1 维 TQFT（Cor 2.16）。
+2. **等变加强（Conjecture 1.11，行 279–288）**：对紧 Lie 群 `G`、level `[\ell]∈H^4(BG;\mathbb Z)`，把场论与 `\ell`-twisted `G`-等变 TMF `TMF^\ell_G(X)` 相连；通过 `X//^\nabla G` 实现。
+3. **1 维量子力学（§2，行 357–877）**：`QM=\mathrm{Ham}//PU(\mathcal H)`，`|QM|≃K(Z,3)`（Prop 2.7）；1 维反射正定场论到 QM 的 epimorphism（Hyp 2.14），不是等价（Remark 2.15）；拓扑理论对应 Atiyah 1 维 TQFT（Cor 2.16）。
 4. **超对称量子力学与 K-理论（§3，行 878–1374）**：`N=1` 超对称 `Q^2=H`、`\mathbb R^{1|1}`；degree `n` 用 `Cl_n`；`\mathrm{sHam}_n` 表示 `K_n(-)`（Thm 3.10）；`\{\mathrm{SQM}_n\}` 表示 twisted K-理论（Prop 3.12）；`spin^c` Dirac 的族指标给出 K-理论版猜想的证明（Cond 3.1/§3.4）；1\|1 bordism 的 degree twist 由 `Cl_n` 给出（Def 3.18），`QFT^n_{1|1}→SQM_n` 为 Hyp 3.20。
 5. **二维解析数据（§4.1，行 1388–1591）**：`S^1_r`-作用、`P(r)`、`H_\pm^{(r)}`、`τ,q`、半群/迹；`SL_2(\mathbb Z)` 对 `(r,\tau)` 的作用；反常特征 `\chi^n: MP_2(\mathbb Z)→C^\times`（(41)(45)）；Pfaffian 线丛 `Pf`；`η` 给出 `Γ(Pf^{⊗n})≅MF_{n/2}` 的同构（Remark 4.1）；Witten 属（Example 4.3）：`Z=q^{-n/24}\sum q^k\widehat A(M,W_k(TM))`，`p_1(TM)=0` 时 `η^n q^{-n/24}\sum...` 为权 `n/2` 模形式（(47)(48)）。
 6. **二维解析范畴（§4.2，行 1648–1893）**：`qft^n`/`sqft^n` 的对象/态射（Def 4.6/4.9）；`rP` 谱 `Z+n/24`、分解 (50)；`|qft^n|≃BPU^\pm(\mathcal H_n)`，`\pi_1=Z/2`、`\pi_3=Z`（Prop 4.7、Remark 4.8）；`sqft^n→K^n((q))`（Thm 4.10）；`Z/η^n` 为权 `-n/2` 整模形式（Thm 4.11）；每个整模形式由 (51) 的构造实现（Cor 4.13）；边同态 `\pi_*TMF→MF^{\mathbb Z}` 非满射，所以用 Def 4.9 时 Conjecture 1.1 不成立（Remark 4.14）。

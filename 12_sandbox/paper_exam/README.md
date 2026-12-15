@@ -64,7 +64,7 @@ paper_exam/
 
 ## 已有沙盒
 
-八条，分四批：
+九条（v0.5.0）：
 
 | id | 论文 | 难度 | 盲考得分 |
 |---|---|---|---:|
@@ -76,10 +76,12 @@ paper_exam/
 | `sy0516_moduli_rs` | Giacchetto–Lewański, *Les Houches lecture notes on moduli spaces of Riemann surfaces*（arXiv:2410.13273） | 中高 | **76** |
 | `sy0523_elliptic_qft` | Berwick-Evans, *Elliptic cohomology and quantum field theory*（arXiv:2408.07693） | 中高 | **83.05** |
 | `sy0101_mirror_tst` | Alim, *Lectures on Mirror Symmetry and Topological String Theory*（arXiv:1207.0496） | 中高 | **72.3** |
+| `witten1510_topo` | Witten, *Three Lectures On Topological Phases of Matter*（arXiv:1510.07698v2） | 中 | **96** |
 
-前四条是较早的批次（其中 `06_martone_sw` / `sw_9407087` 早于三阶段流水线，**题面缺 §0.5 记号约定**，
-已在 2026-12-14 补写，见 `INCIDENTS.md` INC-0008）；后两条来自仓库 `08_source_code` 存量工程的分诊
-（`TRIAGE_QUEUE.md` A 类）。
+前六条是较早的批次（其中 `06_martone_sw` / `sw_9407087` 早于三阶段流水线，**题面缺 §0.5 记号约定**，
+已在 2026-12-14 补写，见 `INCIDENTS.md` INC-0008）；`sy0523` / `sy0101` 来自仓库 `08_source_code` 存量工程的分诊
+（`TRIAGE_QUEUE.md` A 类）。`witten1510_topo`（2026-12-15，v0.5.0）是新增的凝聚态/拓扑物相主题，
+含 QWZ、Haldane、Weyl 晶格、六味 Dirac 畴壁与分数量子霍尔五组可独立重算的数值检查。
 
 **后两条是本目录的前身**（2026-12-12 的单篇实验，早于 author→solver→grader 三阶段流水线），
 它们也是整套方法论的来源：`sw_9407087` 那次"给不给评分标准，分数从 100 掉到 69，掉的 31 分全在推导"
