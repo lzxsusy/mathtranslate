@@ -1,0 +1,456 @@
+\documentclass[11pt]{amsart}
+
+% fontspec 默认的「math setup」会把 ASCII 的 mathcode 重映射到一个 TU 字体族，
+% 该族在 amsart 的 \Small/\footnotesize 下不设 \textfont，导致摘要与脚注内的
+% 公式报「\textfont N is undefined」。no-math 关闭此重映射：数学字符回到
+% Latin Modern/CM 数学字体渲染（与底本 pdflatex 的数学字形一致）。
+\PassOptionsToPackage{no-math}{fontspec}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{upgreek}
+\usepackage{slashed}
+\usepackage{bbm}
+\usepackage[UTF8,fontset=fandol,scheme=chinese]{ctex}
+\usepackage[margin=2.6cm,marginparwidth=1.5cm,marginparsep=0.25cm]{geometry}
+
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{6em}
+\tolerance=5000
+\raggedbottom
+\renewcommand{\proofname}{证明}
+
+% ---- 中文页面要素 ----
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\uppercasenonmath}[1]{}%
+  \renewcommand{\contentsname}{目录}%
+  \renewcommand{\abstractname}{摘要}%
+  \renewcommand{\refname}{参考文献}%
+}
+\makeatother
+
+% ---- 译注与原文页码 ----
+\newcommand{\zhnote}[1]{\footnote{\textcolor{blue!50!black}{【译注】#1}}}
+\newcommand{\ysrc}[1]{\marginpar{\raggedright\tiny\color{gray}原文 p.~#1}}
+
+% ---- 节标题改为加粗居中（原文 jheppub 用无衬线左对齐，中文排版取仓库体例） ----
+\makeatletter
+\def\section{\@startsection{section}{1}%
+  \z@{.7\linespacing\@plus\linespacing}{.5\linespacing}%
+  {\normalfont\bfseries\centering}}
+\def\subsection{\@startsection{subsection}{2}%
+  \z@{.5\linespacing\@plus.7\linespacing}{.3\linespacing}%
+  {\normalfont\bfseries}}
+\makeatother
+
+% ---- 定理环境（原文未设编号定理环境，保留供引述） ----
+\theoremstyle{plain}
+\newtheorem{thm}{定理}[section]
+\newtheorem{prop}[thm]{命题}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{定义}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{注}
+
+% ---- 双角括号：底本用 MnSymbol 字体定界符，此处以紧缩的 \langle\langle 等价替代 ----
+\newcommand{\llangle}{\langle\!\langle}
+\newcommand{\rrangle}{\rangle\!\rangle}
+
+% ---- 旧式字体命令兼容：AMS 文档类禁用了 \rm/\bf/\cal 等，而底本公式大量使用，
+%      为保证公式逐字照抄可编译，在此恢复 LaTeX 内核的经典定义 ----
+\makeatletter
+\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
+\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
+\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
+\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
+\DeclareRobustCommand{\cal}{\@fontswitch\relax\mathcal}
+\DeclareRobustCommand{\mit}{\@fontswitch\relax\mathnormal}
+\makeatother
+
+% ---- 底本宏（自动摘自 arXiv 源 WCDv3.tex 的宏区，公式可逐字复用；
+%      已剔除：MnSymbol 字体声明、批注/练习宏、单字母重定义 \a\b\t 等危险项） ----
+\def\be{ \begin{equation} }
+\def\ee{ \end{equation}}
+\def\cok{{\rm cok}}
+\def\cot{{\rm cot}}
+\def\det{{\rm det}}
+\def\dim{{\rm dim}}
+\def\exp{{\rm exp}}
+\def\Ext{{\rm Ext}}
+\def\GeV{{\rm GeV}}
+\def\Hom{{\rm Hom}}
+\def\I{{\rm i}}
+\def\im{\mbox{Im }}
+\renewcommand{\Im}{{\rm Im }}
+\def\ker{{\rm ker}}
+\def\Lie{{\rm Lie}}
+\def\log{{\rm log}}
+\def\mod{{\rm mod}}
+\def\re{\mbox{Re }}
+\renewcommand{\Re}{{\rm Re }}
+\def\sdet{{\rm sdet}}
+\def\sgn{{\rm sgn\,}}
+\def\STr{{\rm STr}}
+\def\TeV{{\rm TeV}}
+\def\tr{{\rm tr\,}}
+\def\Tr{{\rm Tr}}
+\def\vol{{\rm vol\,}}
+\def\la{\langle}
+\def\ra{\rangle}
+\def\half{\frac{1}{2}}
+\def\p{\partial}
+\def\prl{\parallel}
+\def\pbar{\bar{\p}}
+\def\tM{\tilde{M}}
+\def\tOmega{\tilde{\Omega}}
+\def\tp{\tilde \phi}
+\def\one{{\hbox{ 1\kern-.8mm l}}}
+\def\un{\underline{0}}
+\def\sx{{\bf x}}
+\def\sy{{\bf y}}
+\def\vx{{\vec{x}}}
+\def\vy{{\vec{y}}}
+\def\ba{\bar{a}}
+\def\bb{\bar{b}}
+\def\bc{\bar{c}}
+\def\bd{\bar{d}}
+\def\bz{\bar{z}}
+\def\bZ{\bar{Z}}
+\def\bW{\bar{W}}
+\def\bD{\bar{D}}
+\def\bA{\bar{A}}
+\def\bB{\bar{B}}
+\def\bR{\bar{R}}
+\def\bS{\bar{S}}
+\def\bT{\bar{T}}
+\def\bU{\bar{U}}
+\def\bPi{\bar{\Pi}}
+\def\bOmega{\bar{\Omega}}
+\def\bpartial{\bar{\partial}}
+\def\bj{{\bar{j}}}
+\def\bi{{\bar{i}}}
+\def\bk{{\bar{k}}}
+\def\bl{{\bar{l}}}
+\def\bm{{\bar{m}}}
+\def\btheta{\bar{\theta}}
+\def\bpsi{\bar{\psi}}
+\def\bF{\bar{F}}
+\def\bs{\bar{s}}
+\def\bt{\bar{t}}
+\def\bv{\bar{v}}
+\def\bx{\bar{x}}
+\def\by{\bar{y}}
+\def\bz{\bar{z}}
+\def\btau{\bar{\tau}}
+\def\bA{\bar{A}}
+\def\bB{\bar{B}}
+\def\bC{\bar{C}}
+\def\bX{\bar{X}}
+\def\bY{\bar{Y}}
+\def\bZ{\bar{Z}}
+\def\bnabla{{\bar \nabla}}
+\def\ti{\tilde{i}}
+\def\tj{\tilde{j}}
+\def\tk{\tilde{k}}
+\def\CA{{\cal A}}
+\def\CB{{\cal B}}
+\def\CC {{\cal C}}
+\def\CD {{\cal D}}
+\def\CE {{\cal E}}
+\def\CF {{\cal F}}
+\def\CG {{\cal G}}
+\def\CH {{\cal H}}
+\def\CI {{\cal I}}
+\def\CJ {{\cal J}}
+\def\CK {{\cal K}}
+\def\CL {{\cal L}}
+\def\CM {{\cal M}}
+\def\CN {{\cal N}}
+\def\CO {{\cal O}}
+\def\CP {{\cal P}}
+\def\CR {{\cal R}}
+\def\CV {{\cal V}}
+\def\CW {{\cal W}}
+\def\CX {{\cal X}}
+\def\CO {{\cal O}}
+\def\CZ {{\cal Z}}
+\def\CE {{\cal E}}
+\def\CG {{\cal G}}
+\def\CH {{\cal H}}
+\def\CI {{{\cal I}}}
+\def\CB {{\cal B}}
+\def\CQ {{\cal Q}}
+\def\CS {{\cal S}}
+\def\CT {{\cal T}}
+\def\CU {{\cal U}}
+\def\CX {{\cal X}}
+\def\CY {{\cal Y}}
+\def\CZ{{\cal Z}}
+\def\IA{\mathbb{A}}
+\def\IB{\mathbb{B}}
+\def\IC{\mathbb{C}}
+\def\ID{\mathbb{D}}
+\def\IE{\mathbb{E}}
+\def\IF{\mathbb{F}}
+\def\IG{\mathbb{G}}
+\def\IH{\mathbb{H}}
+\def\IJ{\mathbb{J}}
+\def\IK{\mathbb{K}}
+\def\IL{\mathbb{L}}
+\def\IM{\mathbb{M}}
+\def\IN{\mathbb{N}}
+\def\IO{\mathbb{O}}
+\def\IP{\mathbb{P}}
+\def\IQ{\mathbb{Q}}
+\def\IR{{\mathbb{R}}}
+\def\IS{{\mathbb{S}}}
+\def\IT{{\mathbb{T}}}
+\def\IV{{\mathbb{V}}}
+\def\IZ{{\mathbb{Z}}}
+\def\fa{\mathfrak{a}}
+\def\fb{\mathfrak{b}}
+\def\fc{\mathfrak{c}}
+\def\fd{\mathfrak{d}}
+\def\fe{\mathfrak{e}}
+\def\ff{\mathfrak{f}}
+\def\lieg{\mathfrak{g}}
+\def\fg{\mathfrak{g}}
+\def\lieh{\mathfrak{h}}
+\def\fh{\mathfrak{h}}
+\def\fj{\mathfrak{j}}
+\def\fk{\mathfrak{k}}
+\def\fl{\mathfrak{l}}
+\def\fm{\mathfrak{m}}
+\def\fn{\mathfrak{n}}
+\def\fo{\mathfrak{o}}
+\def\fp{\mathfrak{p}}
+\def\fq{\mathfrak{q}}
+\def\fr{\mathfrak{r}}
+\def\fs{\mathfrak{s}}
+\def\ft{\mathfrak{t}}
+\def\liet{\mathfrak{t}}
+\def\fp{\mathfrak{p}}
+\def\fq{\mathfrak{q}}
+\def\fr{\mathfrak{r}}
+\def\fs{\mathfrak{s}}
+\def\ft{\mathfrak{t}}
+\def\fu{\mathfrak{u}}
+\def\fv{\mathfrak{v}}
+\def\fw{\mathfrak{w}}
+\def\fx{\mathfrak{x}}
+\def\fy{\mathfrak{y}}
+\def\fz{\mathfrak{z}}
+\def\fA{\mathfrak{A}}
+\def\fC{\mathfrak{C}}
+\def\fL{\mathfrak{L}}
+\def\fM{\mathfrak{M}}
+\def\fS{\mathfrak{S}}
+\def\fP{\mathfrak{P}}
+\def\fQ{\mathfrak{Q}}
+\def\fV{\mathfrak{V}}
+\def\fX{\mathfrak{X}}
+\def\fY{\mathfrak{Y}}
+\def\rmG{{\mathrm{G}}}
+\def\defn#1{\bigskip\noindent{\bf Definition #1} }
+\def\thm#1{\bigskip\noindent{\bf Theorem #1} }
+\def\lem#1{\bigskip\noindent{\bf Lemma #1} }
+\def\prop#1{\bigskip\noindent{\bf Proposition #1} }
+\def\expl#1{\bigskip\noindent{\bf Example #1} }
+\def\rmk#1{\bigskip\noindent{\bf Remark:} }
+\def\bS{\mathbb{S}}
+\def\wnet {{\cal W}}
+\def\af{$A_{\infty}$}
+\def\afty{{$A_{\infty}$}}
+\def\fHom{{ \mathfrak{H}\mathfrak{o}\mathfrak{m}}}
+\newcommand{\gpd}{/\!/\,}
+\def\qmnc{ {\rm QM}^{\rm NC} }
+\newcommand\fro{{\overline{\underline{\Omega}}}}
+\def\hk{hyperk\"ahler}
+\def\froM{ \overline{\underline{\CM}} }
+\def\fMM{\overline{\underline{\mathcal{M}}}}
+\def\Dsl{\slashed{D}}
+\DeclareMathAlphabet{\mathpzc}{OT1}{pzc}{m}{it}
+\def\cs{\mathpzc{s}}
+\def\cp{\mathpzc{p}}
+\def\cy{\mathpzc{y}}
+\def\cn{\mathpzc{n}}
+\def\kn{\mathpzc{k}}
+\def\fMM{\underline{\overline{\mathcal{M}}}}
+\def\Span{\mathrm{Span}}
+\def\Lie{\pounds}
+\def\ed{\, \textrm{d}}
+\def\bt{\textrm{bt}}
+\def\ie{{\it i.e.}}
+\def\eg{{\it e.g.}}
+\def\cf{{\it c.f.}}
+\def\etal{{\it et.al.}}
+\def\etc{{\it etc}}
+\def\tr{ \, \textrm{tr} \, }
+\def\vol{ \, \textrm{vol}}
+\def\Tr{ \, \textrm{Tr} \, }
+\def\sgn{ \, \textrm{sgn} }
+\def\csch{ \, \textrm{csch} \, }
+\def\sech{\, \textrm{sech} \, }
+\def\Ei{ \, \textrm{Ei} \, }
+\def\id{ \, \textrm{id}  }
+\def\Ad{ \, \textrm{Ad} }
+\def\ad{ \, \textrm{ad} }
+\def\dt{ \frac{d}{dt} \displaystyle\bigg|_{t=0} }
+\def\im{ \, \textrm{im} \, }
+\def\rnk{ \, \textrm{rnk} }
+\def\diag{ \, \textrm{diag}}
+\def\uM{\underline{M}}
+\def\uN{\underline{N}}
+\def\uP{\underline{P}}
+\def\uQ{\underline{Q}}
+\def\ui{\underline{i}}
+\def\uj{\underline{j}}
+\def\uk{\underline{k}}
+\def\ua{\underline{a}}
+\def\ub{\underline{b}}
+\def\uc{\underline{c}}
+\def\bJ{\mathbbm{J}}
+\def\tbJ{\tilde{\mathbbm{J}}}
+\def\Arg{\mathrm{Arg}}
+\def\gm{\gamma_{\rm m}}
+\def\Conn{\mathrm{Conn}}
+\def\eD{\mathrm{D}}
+\def\gmone{\gamma_{{\rm m},1}}
+\def\gmtwo{\gamma_{{\rm m},2}}
+\def\rM{\mathbf{M}}
+\def\rG{\mathrm{G}}
+\def\rmag{\mathrm{m}}
+\def\rele{\mathrm{e}}
+\def\hi{\hat{i}}
+\def\hj{\hat{j}}
+\def\hk{\hat{k}}
+\def\hl{\hat{l}}
+\def\ha{\hat{a}}
+\def\hb{\hat{b}}
+\def\hc{\hat{c}}
+\def\hp{\hat{p}}
+\def\hq{\hat{q}}
+\def\hr{\hat{r}}
+\def\hs{\hat{s}}
+\def\bi{\mathbf{i}}
+\def\bj{\mathbf{j}}
+\def\bk{\mathbf{k}}
+\def\bl{\mathbf{l}}
+\def\tC{\widetilde{C}}
+\def\ti{\tilde{i}}
+\def\tj{\tilde{j}}
+\def\tk{\tilde{k}}
+\def\tl{\tilde{l}}
+\def\tm{\tilde{m}}
+\def\tn{\tilde{n}}
+\def\tp{\tilde{p}}
+\def\um{\underline{m}}
+\def\un{\underline{n}}
+\def\up{\underline{p}}
+\def\uq{\underline{q}}
+\def\ur{\underline{r}}
+\def\utm{\underline{\tilde{m}}}
+\def\utn{\underline{\tilde{n}}}
+\def\utp{\underline{\tilde{p}}}
+\def\ualpha{\underline{\alpha}}
+\def\ubeta{\underline{\beta}}
+\def\ugamma{\underline{\gamma}}
+\def\uone{\underline{1}}
+\def\utwo{\underline{2}}
+\def\uthree{\underline{3}}
+\def\uA{\underline{A}}
+\def\uB{\underline{B}}
+\def\uC{\underline{C}}
+\def\uD{\underline{D}}
+\def\uI{\underline{I}}
+\def\uJ{\underline{J}}
+\def\uK{\underline{K}}
+\def\wtC{\widetilde{C}}
+\def\wtTheta{\widetilde{\Theta}}
+\def\wtbC{\widetilde{{\bf C}}}
+\def\wtW{\widetilde{W}}
+\def\Im{ \, \mathrm{Im} \, }
+\def\Re{ \, \mathrm{Re} \, }
+\def\NN{\mathcal{N}}
+\def\del{\partial}
+\def\half{\frac{1}{2}}
+\def\AA{\mathcal{A}}
+\def\BB{\mathcal{B}}
+\def\CC{\mathcal{C}}
+\def\FF{\mathcal{F}}
+\def\OO{\mathcal{O}}
+\def\RR{\mathcal{R}}
+\def\TT{\mathcal{T}}
+\def\LL{\mathcal{L}}
+\def\WW{\mathcal{W}}
+\def\ZZ{\mathcal{Z}}
+\def\HH{\mathcal{H}}
+\def\MM{\mathcal{M}}
+\def\PP{\mathcal{P}}
+\def\DD{\mathcal{D}}
+\def\SS{\mathcal{S}}
+\def\II{\mathcal{I}}
+\def\GG{\mathcal{G}}
+\def\JJ{\mathcal{J}}
+\def\XX{\mathcal{X}}
+\def\UU{\mathcal{U}}
+\def\YY{\mathcal{Y}}
+\def\pd{\partial}
+\def\uk{\underline{k}}
+\def\vx{\vec{x}}
+\def\vy{\vec{y}}
+
+\begin{document}
+
+\frenchspacing
+
+\title{来自 Dirac 零模的墙穿越}
+
+\author{T. Daniel Brennan}
+\author{Gregory W. Moore}
+\author{Andrew B. Royston}
+\address{NHETC 暨物理与天文学系，罗格斯大学，Frelinghuysen 路 126 号，Piscataway，新泽西 08855，美国}
+\address{George P.\ \& Cynthia Woods Mitchell 基础物理与天文学研究所，德州农工大学，College Station，得克萨斯 77843，美国}
+\email{tdanielbrennan@physics.rutgers.edu}
+\email{gmoore@physics.rutgers.edu}
+\email{aroyston@physics.tamu.edu}
+
+\begin{abstract}
+我们用半经典分析研究 BPS 态的两体衰变物理，构造显式解，以展示原味 BPS 态与带框 BPS 态穿墙的主要特征。特别地，我们通过对磁单极子模空间上某些 Dirac 型算子的渐近分析，恢复了本原穿墙公式。途中我们给出了奇异单极子模空间的一个渐近度量，类似于光滑单极子模空间的 Gibbons--Manton 度量与 Lee--Weinberg--Yi 度量；并为稳定非 BPS 束缚态的存在找到了证据。我们的讨论适用于具有一般规范群与一般 't Hooft 缺陷的四维 $\NN=2$ 超 Yang--Mills 理论。
+\end{abstract}
+
+\maketitle
+
+\input{front/导读}
+
+\setcounter{tocdepth}{1}
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{chunks/ch01}
+\input{chunks/ch02}
+\input{chunks/ch03}
+\input{chunks/ch04}
+\input{chunks/ch05}
+\input{chunks/ch06}
+\input{chunks/ch07}
+\input{chunks/ch08}
+\input{chunks/ch09}
+
+\begingroup\raggedright\sloppy
+\input{refs}
+\par\endgroup
+
+\end{document}
