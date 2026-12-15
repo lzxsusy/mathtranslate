@@ -69,6 +69,11 @@ def main():
         usable = usable_of(rows, set(goals))
         if not usable:
             return
+        # 每个目标的依赖必须全部可满足（在 usable 或 goals 中）
+        for g in goals:
+            for d in rows[g].get("deps", []):
+                if d not in usable and d not in goals:
+                    return
         used.add(key)
         tasks.append({
             "task_id": f"T-{len(tasks)+1:04d}",

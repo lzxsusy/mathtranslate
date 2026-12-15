@@ -77,11 +77,11 @@
 - `DAG01:ch04:lem6.3.2`（引理 6.3.2，原书 p.238，成品 p.195）：存在唯一确定的函子
   $\boxtimes:\IndCoh(X_1)\otimes\IndCoh(X_2)\to\IndCoh(X_1\times X_2)$，保持紧性且使方块交换。
 
-**提交**（对应 `tasks/T-0004.json`）：
+**提交**（对应 `tasks/T-0003.json`，参考提交在 `tasks/ref/T-0003.json`）：
 
 ```json
 {
-  "task_id": "T-0004",
+  "task_id": "T-0003",
   "goal": "DAG01:ch04:prop6.3.7",
   "steps": [
     {"use": "DAG01:ch04:lem6.3.2"},
