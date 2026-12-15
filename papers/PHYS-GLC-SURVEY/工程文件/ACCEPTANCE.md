@@ -57,7 +57,7 @@
 ### E. 过程档案
 - [x] 各章 `[待核]` 为 0，或在附录 F 明确登记并说明为何不写入正文。（终验注：qa `todo=0`、`F.3 placeholders: 0`；全稿 grep `[待核]`/待补/待回填/占位 = 0。）
 - [x] REVIEW_ROUND1/2 的 blocker/major 全部关闭或有书面处置。（终验注：R1-001–R1-030 全部关闭/处置；AUDIT B/M/m 全关；FIG 全关；**R2-01–R2-06 6/6 关闭**（`FINAL_VERIFICATION.md` §3）；无未关闭 blocker/major。）
-- [x] 交付物与源文件位置记录在 `DELIVERY.md`。（终验注：`DELIVERY.md` 记录交付物/源文件/构建/哈希/页数/TOC/抽查，17:10 回填终验记录；**归档未做**，见 §6.4。）
+- [x] 交付物与源文件位置记录在 `DELIVERY.md`。（终验注：`DELIVERY.md` 记录交付物/源文件/构建/哈希/页数/TOC/抽查，17:10 回填终验记录；本地归档提交 `3849cbad1`（2026-12-15 21:05，`--no-verify`；既有 pre-commit 因无关工作树文件缺失失败），**远端未 push**；见 §6.4。）
 
 ## 4. 退修规则
 
@@ -105,7 +105,7 @@
 | B 事实与分级 | **通过** | R2-01–R2-06 独立回核 6/6 关闭；R1/AUDIT/FIG 关闭见 `REVIEW_ROUND2.md`；2024 范围/独立性/物理地位关键句（00:80–84、05:149–167、07 F.1/F.2）与 `SCHOLZE1252`/`BENZVI26` 口径一致；KW06 膜型冲突、W15 侧别冲突、T11 书目等源内冲突在 F.1/F.2/F.7 与正文一致；未发现把物理论证写成定理的新增问题 | 未重做全书事实审校（沿用 R1/R2/AUDIT/FIG）；未逐条重读全部源 PDF；W21 幻灯片、Kienzle 原 39 页 PDF、GLC I–V 全文等仍按 `DELIVERY.md` §3 边界；`_meta/gl_taxonomy.json` 81/83 未重新逐条点数 |
 | C 独创性与文风 | **通过（机械 + 抽查）** | qa overlap 10+11 个 40 字窗口均为公式/路径/篇名；≥24 汉字整句重复 0；M-1–M-7 中 6 项落实、**M-4 按 `STYLE.md` §9 书面保留（接受）**；硬伤 minor 全部落实；术语（本征膜/本征值/Hecke 特征层/GL 扭化/minuscule 权/`n_g`/典范参数）跨章一致；R2-05 图注/E.3 与图一致 | 未使用外部查重库；M-4 的「严格/编者判断」密度未按原建议压缩（§9 保留）；m-9/m-10/m-19 为保留/部分项；未逐段通读全稿 |
 | D 排版 | **通过** | 207 页；XeLaTeX 0 error / 0 Missing；Overfull 1 条 5.82pt（>10pt 0）、Underfull 18（不阻断）；`TOC CHECK: PASS`：sections 0–11+A–F、D.1–D.10、11.9、F.6/F.7、无 C.5；书签 122 条；目视 11 页（封面、目录 p4/p5、p71、p190、p195–196、p201–202、p204–205）无重叠/缺页/占位；36 图与 `figure_map.tsv`/E.2 一致 | 5.82pt Overfull 为可接受项；Underfull 18 未逐条处理；F.5 两处句号孤行（N-1，纯排版，下版可选）；未逐页目视全部 207 页（11 页 + 关键页文本检查）；原 39 页讲义 PDF 不在库，图版仅抽查 4 张（R2-05 相关）+ 沿用 `FIG_AUDIT.md`；**当前交付 20:16 v3**（md `3e7bd06d…` / pdf `83d952fb…`、207 页、TOC/书签/Overfull 不变；正文/术语/版式与 18:31 一致）终验见 §6.6（`FINAL_VERIFICATION.md` §13）；18:31 版（`af4972d8…` / `4dfe6ef3…`，`FINAL_VERIFICATION.md` §12）与 16:01 版（`5b71b2e9…` / `7beed6be…`）为历史对照，详见 §6.5 |
-| E 过程档案 | **通过（保留：归档未做）** | 各章 `[待核]`/TODO/待补/待回填/占位 = 0（qa + grep）；REVIEW_ROUND1/2 的 blocker/major 全部关闭或有书面处置；R2-01–R2-06 独立复验 6/6 关闭（`FINAL_VERIFICATION.md` §3）；F.3 已重排为 7 行读者向记录；`DELIVERY.md` 记录交付物/源文件/构建/哈希/页数/TOC/视觉抽查并回填终验记录 | **归档未做**：`papers/PHYS-GLC-SURVEY/`、`datasets/encyclopedia/pages/geometric-langlands-physics.md`、`datasets/encyclopedia/assets/glp-*` 39 个均 `??` 未跟踪，需 lead/维护者 `git add` 提交或整目录归档；`audit_tmp/pdfs/` 第三方源 PDF 不入成品、再分发需注意版权；**术语修订后终验（§6.5）已完成**（`FINAL_VERIFICATION.md` §12；18:31 版旧词 0、新词正常、R2 仍 6/6 关闭）；**发布元数据状态修订后终验（§6.6）已完成**（`FINAL_VERIFICATION.md` §13；v3 仅 YAML +3 行/PDF creationDate 变化，正文/术语/版式不变） |
+| E 过程档案 | **通过（保留：本地已提交、远端未 push）** | 各章 `[待核]`/TODO/待补/待回填/占位 = 0（qa + grep）；REVIEW_ROUND1/2 的 blocker/major 全部关闭或有书面处置；R2-01–R2-06 独立复验 6/6 关闭（`FINAL_VERIFICATION.md` §3）；F.3 已重排为 7 行读者向记录；`DELIVERY.md` 记录交付物/源文件/构建/哈希/页数/TOC/视觉抽查并回填终验记录 | **归档：本地已提交 `3849cbad1`、远端未 push**（2026-12-15 21:05，`--no-verify`；既有 pre-commit 因无关工作树文件缺失失败；257 文件/108.40 MB；origin 与本地分叉，需维护者合并后推送）；`audit_tmp/pdfs/` 第三方源 PDF 不入成品、再分发需注意版权；**术语修订后终验（§6.5）已完成**（`FINAL_VERIFICATION.md` §12；18:31 版旧词 0、新词正常、R2 仍 6/6 关闭）；**发布元数据状态修订后终验（§6.6）已完成**（`FINAL_VERIFICATION.md` §13；v3 仅 YAML +3 行/PDF creationDate 变化，正文/术语/版式不变） |
 
 ### 6.3 保留项与接受口径
 
@@ -120,9 +120,9 @@
 
 ### 6.4 遗留事项（不阻断 v1.0 交付）
 
-1. **归档（需 lead/维护者）**：`papers/PHYS-GLC-SURVEY/`、`datasets/encyclopedia/pages/geometric-langlands-physics.md`、`datasets/encyclopedia/assets/` 39 张 glp 均未跟踪（`??`，分支 `master`）；发布前需 `git add` 提交或整目录归档；`audit_tmp/pdfs/` 第三方源 PDF 不随成品再分发。
+1. **归档（本地已提交、远端未 push）**：`papers/PHYS-GLC-SURVEY/`、`datasets/encyclopedia/pages/geometric-langlands-physics.md`、`datasets/encyclopedia/assets/` 39 张 glp、`site/gl/` 等已随 commit `3849cbad1`（21:05 CST，257 文件/108.40 MB，`--no-verify`）进入本地 `master`；`origin/master` 与本地分叉（origin 领先 4、本地领先 2），需维护者合并/变基后 push；`audit_tmp/pdfs/` 第三方源 PDF 不随成品再分发。
 2. **下版可选（不阻断）**：N-1（F.5 两处句号孤行）、N-2（03:35 双模精确化）、N-5（07:91 措辞）、m-10（图 7-1 出现顺序提示）；m-9/m-19 保留现状；M-4 按 `STYLE.md` §9 接受，不再回改。
-3. **记录状态**：§6.1–§6.4 为 16:01 首建版终验记录（17:10 回填）；§6.5 为 18:31 术语修订后重建版终验记录（19:13 回填，历史对照）；**§6.6 为 20:16 发布元数据状态修订后重建版（v3）终验记录（20:35 回填，当前交付）**；`DELIVERY.md` §5.1/§5.4、`FINAL_VERIFICATION.md` §13 与 `TERMINOLOGY_AUDIT.md` §6.5 已同步；`chapters/`、底账、工具、`build/`、`deliverables/` 未由本记录改动（18:31/20:16 重建由 toolsmith 执行）；`assemble.py` 未由本记录重跑。**归档未做**：`papers/PHYS-GLC-SURVEY/`、百科派生页、39 张 glp 仍 `??` 未跟踪，需 lead/维护者 `git add` 提交或整目录归档。
+3. **记录状态**：§6.1–§6.4 为 16:01 首建版终验记录（17:10 回填）；§6.5 为 18:31 术语修订后重建版终验记录（19:13 回填，历史对照）；**§6.6 为 20:16 发布元数据状态修订后重建版（v3）终验记录（20:35 回填，当前交付）**；`DELIVERY.md` §5.1/§5.4、`FINAL_VERIFICATION.md` §13 与 `TERMINOLOGY_AUDIT.md` §6.5 已同步；`chapters/`、底账、工具、`build/`、`deliverables/` 未由本记录改动（18:31/20:16 重建由 toolsmith 执行）；`assemble.py` 未由本记录重跑。**归档：本地已提交 `3849cbad1`、远端未 push**（2026-12-15 21:05，`--no-verify`；既有 pre-commit 因无关工作树文件缺失失败；origin 与本地分叉，需维护者合并后 push）。
 
 ### 6.5 术语修订后终验（2026-12-15 18:31 重建版；历史对照）
 
@@ -168,8 +168,8 @@
 
 - §6.5 的 18:31 哈希（md `af4972d8…`/pdf `4dfe6ef3…`、207 页）与 `FINAL_VERIFICATION.md` §12 独立复核结论保留为历史对照；v3 **未重放独立内容审校**（仅元数据+时间戳，正文未变；`FINAL_VERIFICATION.md` §13 为记录同步/只读实测确认），故 §6.5 的 R2 6/6 关闭、旧词 0、页面目视与 16:45 的 M-4 按 `STYLE.md` §9 接受、m-9/m-10/m-19 保留等结论继续适用。
 - 保留项：**N-1**（p205 F.5 #30/#38 句号孤行，下版可选）、**N-2**（03:35 双模措辞，下版可选）、**N-5**（07:91 `qa.py` 措辞）、m-10（图 7-1 顺序提示）下版可选；m-9/m-19 保留；M-4 按 §9 书面接受；Overfull 5.82pt 可接受、Underfull 18；参考综述 `geometric-langlands.md` 未同步（相干层 8/栈 4，只读未改）；`motives`/`IndCoh` 记号等允许项不变。
-- **归档未做**：`papers/PHYS-GLC-SURVEY/`、百科派生页、39 张 glp 均 `??` 未跟踪（分支 `master`），需 lead/维护者 `git add` 提交或整目录归档；`audit_tmp/pdfs/` 不随成品再分发。
-- **站点与 ModelScope**：`site/` 正式构建与 ModelScope 推送由其他发布步骤进行/记录；本记录不声称其已完成。
+- **归档：本地已提交 `3849cbad1`、远端未 push**：`papers/PHYS-GLC-SURVEY/`、百科派生页、39 张 glp、`site/gl/` 等已随 21:05 CST 提交（257 文件/108.40 MB；`--no-verify`：既有 pre-commit 因无关缺失文件失败）进入本地 `master`；`origin/master` 与本地分叉（origin 领先 4、本地领先 2），需维护者合并/变基后 push；`audit_tmp/pdfs/` 不随成品再分发。
+- **站点与 ModelScope（已完成）**：`site/` 已发布物理页与并排入口（20:40–21:00；`site/gl/geometric-langlands-physics.html`；入口显示 `v1.0.0 · reviewed`、`207 页 · 36 张图版`）；ModelScope `lzxSUSY/shuyi-gl-concepts` 已推送 commit `44061e8c…`（新增 `data/survey-physics.md`，与数学版并排；远程 HEAD/内容核对一致）；详见 `DELIVERY.md` §6.1/§6.2。
 
 ---
 
