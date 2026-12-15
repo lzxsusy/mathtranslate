@@ -276,7 +276,7 @@ def poly_roots_integer(p):
     from math import gcd
     den = 1
     for x in p:
-        den = den * x.denominator / gcd(den, x.denominator)
+        den = den * x.denominator // gcd(den, x.denominator)
     ip = [int(x * den) for x in p]
     while len(ip) > 1 and ip[-1] == 0:
         ip.pop()

@@ -95,7 +95,7 @@ def momentum_levels(n, r, count=3):
 def weight_data(n):
     """chi^n has order 24/gcd(n,24).  eta^n Z (resp. Z/eta^n) has weight +n/2
     (resp. -n/2), because eta has weight 1/2."""
-    order = 24 / gcd(abs(n), 24)
+    order = 24 // gcd(abs(n), 24)
     w_plus = frac(n, 2)
     w_minus = frac(-n, 2)
     return order, w_minus, w_plus
@@ -110,7 +110,7 @@ def clifford_module_data(n):
     Lambda^*(C^m), with even/odd dimensions 2^{m-1}|2^{m-1} and total 2^m."""
     if n % 2 != 0:
         raise ValueError("this table is for even n")
-    m = n / 2
+    m = n // 2
     total = 2 ** m
     even = sum(comb(m, j) for j in range(m + 1) if j % 2 == 0)
     odd = sum(comb(m, j) for j in range(m + 1) if j % 2 == 1)
@@ -128,7 +128,7 @@ def eta_power_product_series(power, N):
     P[0] = 1
     for k in range(1, N + 1):
         new = [0] * (N + 1)
-        for j in range(0, min(power, N / k) + 1):
+        for j in range(0, min(power, N // k) + 1):
             c = comb(power, j) * ((-1) ** j)
             for i in range(0, N + 1 - j * k):
                 new[i + j * k] += P[i] * c
@@ -225,7 +225,7 @@ def main():
         print(f"    n={n:>2d}: order(chi^n)={order:<2d}  w_-={show(w_minus):>5s}"
               f"  w_+={show(w_plus):>5s}")
         assert w_minus + w_plus == 0
-        assert order == 24 / gcd(n, 24)
+        assert order == 24 // gcd(n, 24)
         if n == 7:
             rows += [("V3a", "n=7 order", order),
                      ("V3b", "n=7 w_-", w_minus),
@@ -316,7 +316,7 @@ def main():
     # chi^n(T)=exp(2*pi*i*n/24), which has order 24/gcd(n,24).
     for n in (7, 8, 18):
         print(f"    eta^{n}(tau+1)/eta^{n}(tau) = exp(2*pi*i*{n}/24);"
-              f" order {24 / gcd(n, 24)}")
+              f" order {24 // gcd(n, 24)}")
     # torus check
     t, e, o = spin_structure_counts(1)
     print(f"    torus spin structures: {t} total, {e} even, {o} odd"

@@ -7,7 +7,7 @@
 ## 读取 / 命令记录（按时间顺序）
 
 1. `stat -c '%s' "C:/.../PROMPT.md" && mkdir -p "C:/.../runs/sy0363_scft_orbifold" && pwd`
-   - 输出题面字节数 **41426**；工作目录确认 `/c/Users/admin/Desktop/sandbox_batch/runs/sy0363_scft_orbifold`；exit 0。
+   - 输出题面字节数 **41426**；工作目录确认 `runs/sy0363_scft_orbifold`；exit 0。
 2. `ops_inspect_local_file PROMPT.md offset=1 limit=2000`
    - 读取题面第 1–525 行（显示 525 项，截断；注明总 602 行，省略 77 行）。
 3. `ops_inspect_local_file PROMPT.md offset=526 limit=200`

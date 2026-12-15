@@ -223,9 +223,9 @@ inner.upload_folder(repo_id='lzxSUSY/shuyi-paper-sandboxes', repo_type='dataset'
 
 ---
 
-## 8. 已发布状态（2026-12-14 深夜）
+## 8. 已发布状态（2026-12-15）
 
-**v0.4.0 · 8 条沙盒**（AtomGit `12_sandbox/paper_exam/` @ `492732b7b`；魔搭 `ac0790604`；112 文件）
+**v0.5.0 · 9 条沙盒**（2026-12-15；新增 `witten1510_topo` 96 分；发布哈希见 git log / 魔搭镜像）
 
 | id | 论文 | arXiv | 分数（旧阅卷人） |
 |---|---|---|---:|

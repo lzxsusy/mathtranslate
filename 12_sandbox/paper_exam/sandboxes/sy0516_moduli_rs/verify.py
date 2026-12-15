@@ -47,14 +47,14 @@ def dfact(n):
 def C(n, k):
     if k < 0 or n < 0 or k > n:
         return 0
-    return factorial(n) / (factorial(k) * factorial(n - k))
+    return factorial(n) // (factorial(k) * factorial(n - k))
 
 def multinom(total, parts):
     if any(p < 0 for p in parts) or sum(parts) != total:
         return 0
     r = factorial(total)
     for p in parts:
-        r /= factorial(p)
+        r //= factorial(p)
     return r
 
 def F(x, y=None):

@@ -261,7 +261,7 @@ A 型 `det=p`；D 型 `det=4p`；`xA_Ny` 公式；V1/V2/V4 数值见 §8。
 - `neg_cf(labels)`：负连分数 → `p,q`。用于 V1/V2/V4/V5/V6 全部 `p,q`。
 - `chain_matrix`, `det_bareiss`：交矩阵与精确整数行列式。用于 V1/V2/V5/V6 的 `det` 及 SC1/SC3。
 - `d_graph_matrix`, `V4_GRAPHS`：V4 的 `D(2|…)` 图矩阵与 `det`。
-- `chain_data(labels)`：封装 `p,q,det,ord,trivial`；`ord_omega_q_plus_1(p,q)=p/gcd(p,q+1)`。
+- `chain_data(labels)`：封装 `p,q,det,ord,trivial`；`ord_omega_q_plus_1(p,q)=p//gcd(p,q+1)`。
 - `minimal_resolution(endpoint)`：基于 `block_info`、`compat_end`（`EMBED` 表）、`consistent`、`blowup_neighbors` 的层序 BFS；输出 V3 的 `resolution` 与 `algebras`。
 - V5：`ALPHA`, `BETA`, `GAMMA`, `OUTLIERS`, `MULTI_NHC`；轨道数用集合镜像映射；平凡筛选用 `chain_data`。
 - V6：`ISOLATED_LABELS`, `V6_SEVEN_A_N`；`7A` 公式由 `N=0,1,2` 的有限差分自动拟合，`N=3,7` 用同一链算法重算。

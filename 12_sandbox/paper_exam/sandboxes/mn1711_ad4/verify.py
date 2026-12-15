@@ -342,7 +342,7 @@ say("=" * 78)
 
 
 def topo(chi, sig):
-    b2p = (chi + sig - 2) / 2
+    b2p = (chi + sig - 2) // 2
     chi_h = Fr(chi + sig, 4)
     c1sq = 2 * chi + 3 * sig
     B = chi_h - c1sq
@@ -391,8 +391,8 @@ say("=" * 78)
 
 def usols(B):
     out = []
-    for r2 in range(0, B / 2 + 1):
-        for l in range(0, B / 6 + 1):
+    for r2 in range(0, B // 2 + 1):
+        for l in range(0, B // 6 + 1):
             r1 = B - 2 * r2 - 6 * l
             if r1 >= 0:
                 out.append((r1, r2, l))

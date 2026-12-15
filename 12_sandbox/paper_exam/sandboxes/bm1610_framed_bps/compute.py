@@ -117,8 +117,8 @@ def _pq(kappa, mag, c, n_e):
         return None
     if (N - s0) % 2 != 0:
         return None
-    p = (N + s0) / 2
-    q = (N - s0) / 2
+    p = (N + s0) // 2
+    q = (N - s0) // 2
     if p < 0 or q < 0:
         return None
     return p, q
@@ -138,14 +138,14 @@ def omega_triple(kappa, mag, c, n_e):
        sum_l (-1)^l C(kappa-l,l) C(kappa-2l,m) C(kappa-2l-m,p) ."""
     s0 = n_e - mag * (2 * c + 1)
     tot = 0
-    for l in range(0, kappa / 2 + 1):
+    for l in range(0, kappa // 2 + 1):
         N = kappa - 2 * l
         if N < mag:
             continue
         if (N - mag - s0) % 2 != 0:
             continue
-        p = (N - mag + s0) / 2
-        q = (N - mag - s0) / 2
+        p = (N - mag + s0) // 2
+        q = (N - mag - s0) // 2
         if p < 0 or q < 0:
             continue
         tot += (-1) ** l * binom(kappa - l, l) * binom(N, mag) * binom(N - mag, p)
@@ -183,7 +183,7 @@ def omega_sign(kappa, mag, c, n_e):
 def U(kappa, x):
     """Chebyshev U_kappa(x/2) as an integer polynomial in x (x=2t)."""
     tot = 0
-    for l in range(0, kappa / 2 + 1):
+    for l in range(0, kappa // 2 + 1):
         tot += (-1) ** l * binom(kappa - l, l) * x ** (kappa - 2 * l)
     return tot
 
@@ -342,7 +342,7 @@ def self_checks():
                     ok5 = False
                     bad5.append((ka, m, c, n, Nc_integral, cong))
                 if Nc_integral:
-                    Nc = n_c2 / 2
+                    Nc = n_c2 // 2
                     inwin = (0 <= Nc <= N)
                     if inwin != (abs(s0) <= N):
                         ok5 = False
