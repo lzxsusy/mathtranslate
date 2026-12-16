@@ -5,7 +5,7 @@
 > - **性质**：本栏是**测试项目**，产物只服务于「录像 → 英中对照语料」实验，不是正式语料。
 > - **隔离**：与正常语料完全隔离——`08_source_code/`、`01_corpus_zh/`、`datasets/` 中没有任何文件引用本栏；本栏只读取 `datasets/` 的资料卡做核对，产物（含视频锚点索引）全部落在本栏 `cards/`。
 > - **整栏撤除**：`git rm -r 13_lecture_notes`（或把整个目录移出仓）后，只需回滚 `00_README.md` 目录表里本栏那一行，以及 `04_playbook/24`、`04_playbook/32` 中提到本栏的段落，其余不受影响。
-> - **现有条目**：VLN-001—VLN-009、BLK-001—BLK-007（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
+> - **现有条目**：VLN-001—VLN-011、BLK-001—BLK-007（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
 
 本专栏收**视频形式**的数学讲义（会议报告、系列课、暑期学校），把「只有录像」的知识变成
 可检索、可引用、可训练的文本：**逐页幻灯片转写 + 讲者原话摘录 + 时间轴**。
@@ -60,6 +60,8 @@
 | [VLN-007](VLN-007_gan2025_classicalgroups/) | Wee Teck Gan（NUS） | The Langlands program for Classical Groups · 第 1 讲 | 01:00:04 | 106 个变化点（幻灯片） | — | B | [PDF](VLN-007_gan2025_classicalgroups/notes/VLN-007_讲义导读_v1.pdf) |
 | [VLN-008](VLN-008_gan2025_classicalgroups/) | Wee Teck Gan（NUS） | The Langlands program for Classical Groups · 第 2 讲 | 01:08:25 | 35 个变化点（幻灯片） | — | B | [PDF](VLN-008_gan2025_classicalgroups/notes/VLN-008_讲义导读_v1.pdf) |
 | [VLN-009](VLN-009_simpson2024_twistor/) | Carlos Simpson（Côte d'Azur） | Twistor families of connections… · 第 1 讲（陈省身讲座 2024） | 01:07:11 | 211 个变化点（电子手写板书） | — | B | [PDF](VLN-009_simpson2024_twistor/notes/VLN-009_讲义导读_v1.pdf) |
+| [VLN-010](VLN-010_simpson2024_twistor_p2/) | Carlos Simpson（Côte d'Azur） | Twistor families of connections… · 第 2 讲（陈省身讲座 2024） | 01:15:19 | 156 个变化点（投影幻灯片） | — | B | [PDF](VLN-010_simpson2024_twistor_p2/notes/VLN-010_讲义导读_v1.pdf) |
+| [VLN-011](VLN-011_simpson2024_nonabelianhodge/) | Carlos Simpson（Côte d'Azur） | Current topics in nonabelian Hodge theory（YMSC 线上报告） | 01:00:16 | 150 个变化点（投影幻灯片 59 页） | — | B | [PDF](VLN-011_simpson2024_nonabelianhodge/notes/VLN-011_讲义导读_v1.pdf) |
 | [BLK-001](BLK-001_raskin2025_glpc/) | Sam Raskin（Columbia） | Geometric Langlands for projective curves · 第五讲 | 01:24:08 | —（黑板） | 89 | B | [英中对照](BLK-001_raskin2025_glpc/source/BLK-001_corpus_en_zh.md) |
 | [BLK-002](BLK-002_raskin2026_hadamard/) | Sam Raskin（Columbia） | Hadamard 讲座：几何 Langlands 的若干方面 · 6 讲 | 12:22:44（p1 02:01:44） | —（黑板） | 115（p1） | B | [p1 英中对照](BLK-002_raskin2026_hadamard/source/p1/BLK-002_p1_corpus_en_zh.md) |
 | [BLK-003](BLK-003_sheridan2013_hms/) | Nick Sheridan（IAS） | Lectures on Homological Mirror Symmetry · 11 讲 | 15:44:25（p01 00:57:42） | —（黑板） | 671（全 11 讲） | B | [听课笔记索引](BLK-003_sheridan2013_hms/notes/README.md) · [合订本 PDF](BLK-003_sheridan2013_hms/notes/BLK-003_听课笔记_合订本_v1.pdf) · [英中对照](BLK-003_sheridan2013_hms/source/BLK-003_all_en_zh.jsonl) |

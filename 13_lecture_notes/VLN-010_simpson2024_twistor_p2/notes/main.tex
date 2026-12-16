@@ -1,0 +1,422 @@
+% !TEX program = xelatex
+% VLN-010 讲义导读：Twistor families of connections…（第 2 讲）
+% 由 13_lecture_notes/VLN-010_simpson2024_twistor_p2 的语料整理；规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{cd,arrows.meta,positioning,decorations.pathreplacing,calc}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.5em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者原话引用：[t=hh:mm:ss]
+\newcommand{\slq}[2]{%
+  \begin{quote}\small\itshape #2\par
+  \raggedright\normalfont\footnotesize\textcolor{gray}{[t=#1]}\end{quote}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!55}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\C}{{\mathbb{C}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\PP}{{\mathbb{P}}}
+\newcommand{\Aone}{{\mathbb{A}^1}}
+\newcommand{\Gm}{{\mathbb{G}_m}}
+\newcommand{\Mb}{M_{\mathrm{B}}}
+\newcommand{\MdR}{M_{\mathrm{dR}}}
+\newcommand{\Mh}{M_{\mathrm{H}}}
+\newcommand{\MHod}{M_{\mathrm{Hod}}}
+\newcommand{\MDH}{M_{\mathrm{DH}}}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\Prym}{\operatorname{Prym}}
+\newcommand{\Xbar}{\bar X}
+\newcommand{\Ybar}{\bar Y}
+\newcommand{\Dvert}{D^{\mathrm{vert}}}
+\newcommand{\Dhor}{D^{\mathrm{horiz}}}
+\newcommand{\DolL}{DOL_{L^2}}
+\newcommand{\cpar}{c^{\mathrm{par}}}
+\newcommand{\Ooh}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\zero}{\operatorname{Zero}}
+
+\title{\bfseries 视频讲义导读\\[2pt]
+\large Twistor families of connections, Higgs bundle calculations and\\
+applications to spectral varieties in the geometric Langlands correspondence\\[2pt]
+\normalsize Carlos Simpson（Université Côte d'Azur）\quad 陈省身冠名讲座\ 第 2 讲}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}lp{12.3cm}@{}}
+\toprule
+编号 & VLN-010（视频语料队列 V12，seq 18）\\
+题名 & Twistor families of connections, Higgs bundle calculations and applications to spectral varieties in the geometric Langlands correspondence\\
+讲者/机构 & Carlos Simpson / CNRS, Universit\'e C\^ote d'Azur\\
+场合 & 陈省身冠名讲座（Chern Lectures II），YMSC, Tsinghua University；两讲之二\\
+日期 & 2024-05-30（第 1 讲 2024-05-28，见 VLN-009）\\
+来源 & PACM \texttt{archive.ymsc.tsinghua.edu.cn/ftp/talk/}\\
+\multicolumn{2}{@{}l}{\texttt{\ Twistor\_families\_of\_connections\_Higgs\_bundle\_\dots/2024.5.30.mp4}}\\
+时长 & \textbf{01:15:19}（实测 4{,}519.5 s；排队表原估 71 min）\\
+讲义规模 & 投影幻灯片（PDF 放映，156 个换页/变化点，5 s 步长帧差）；\\
+\multicolumn{2}{@{}l}{官方讲义 PDF（YMSC 站，四节 15 页）§3--§4 即本讲内容；导读抽核 18 处幻灯片}\\
+语言 & 幻灯片 en；音轨 en；本导读中文\\
+形式 & 投影幻灯片（1920×1080，左放映右教室机位），非电子手写\\
+工具链 & curl 直链下载 / PyAV 19.0.2 抽帧 / faster-whisper large-v3\\
+\multicolumn{2}{@{}l}{（CTranslate2, float16, CUDA, RTX 3060）1{,}136 段 / 10{,}881 词}\\
+质量等级 & B（全片转写 + 18 处幻灯片抽核 + 官方讲义 §3--§4 逐式互校；未逐句回听）\\
+权利 & 讲者观点与幻灯片内容归讲者；本导读自撰（CC BY 4.0）。录像、音频、\\
+\multicolumn{2}{@{}l}{抽帧、官方讲义 PDF 一律只进本机 \texttt{\_local/}，不入仓；不发布逐字稿}\\
+复核 & 2026-12-16，抽核 18 处幻灯片（含计算设置、DPS 定理、Hitchin 纤维、\\
+\multicolumn{2}{@{}l}{wobbly 除子、Kummer 166 构形、抛物权重 1/2 与 1/4、3/4）与讲义逐式比对}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读：这一讲要解决什么，结论是什么}
+这是 Simpson 在清华陈省身冠名讲座两讲中的第二讲。第一讲（VLN-009）把非 Abel Hodge
+模空间放进 Deligne--Hitchin twistor 空间，并指出拟射影情形多出的实自由度即抛物权。
+本讲转入「计算」：在拟射影族 $f:X\to Y$（$\dim X=2$，$Y$ 曲线、$D=\Dvert+\Dhor$）上，
+他用 \textbf{相对 $L^2$ 全纯 Dolbeault 复形}算出高阶直接像 Higgs 丛的每个抛物层
+$F_b=R^1f_*\DolL(X/Y,E)_b$（DPS 2016，定理 3.2）；当相对 Higgs 场的零点孤立时复形退化为
+支撑在 $\zero(\varphi^{X/Y})$ 上的商层，该零点集就是谱簇。
+第二半把这一计算用于几何 Langlands 的谱数据：Donagi--Pantev 计划用 Hitchin 纤维（爆破后的
+Prym 簇 $Y$）作谱覆盖，由电--磁对偶给出谱线丛。讲者与 Donagi、Pantev 在亏格 2 的秩 2
+情形给出显式抛物权：奇次情形沿分歧取 $\alpha=1/2$，偶次 tacnode 处取 $1/2$ 及 $1/4$ 或 $3/4$，
+算得 $\cpar_1=\cpar_2=0$。遗留的是高秩、更高亏格与 wobbly 除子的坏奇点。
+
+\section{论证线（八条，每条一句）}
+\begin{enumerate}[label=\arabic*.]
+\item 调和丛 $(E,\partial,\bar\partial,\varphi,\varphi^*,h)$ 给平坦联络
+$D=\partial+\bar\partial+\varphi+\varphi^*$ 与 Higgs 丛 $(E,\bar\partial,\varphi)$；
+$D$ 的 $\bar\partial$ 是 $\bar\partial+\varphi^*$，不是 Higgs 丛的 $\bar\partial$
+[t=00:02:42]。
+\item 拟射影情形取正规交叉紧化 $X\subset\Xbar\supset D$，假设 tame 且
+$\varphi$ 留数特征值为零；全纯丛有到抛物丛的典范扩张，$\mathrm{gr}_{a_i}$ 上由留数
+幂零部分给 Deligne 权滤链 [t=00:06:04]。
+\item Mochizuki 定理 3.1：tame、totally imaginary、多稳定抛物对数 Higgs 丛若
+$\cpar_1=0$，则 $\cpar_2\ge0$，取等时来自调和丛 [t=00:13:00]。
+\item Sabbah--Mochizuki 的 twistor D-模理论给六函子形式；一般态的
+高阶直接像仍是 twistor D-模，$\lambda=0$ 纤维是对应 Higgs 丛 [t=00:14:00]。
+\item DPS 2016 定理 3.2：$F_b=R^1f_*\DolL(X/Y,E)_b$，
+\[
+\DolL(X/Y,E)_b:=\Bigl(W_0E_{b,\mathrm{vert}}
+ \xrightarrow{\;\varphi^{X/Y}\;} W_{-2}E_{b,\mathrm{vert}}\otimes
+ \Omega^1_{X/Y}(\log D)\Bigr).
+\]
+若 $\varphi^{X/Y}$ 零点孤立则复形拟同构于商层
+$\mathcal{G}=\operatorname{coker}$，支撑在 $Z:=\zero(\varphi^{X/Y})$
+上，$Z$ 即谱簇 [t=00:16:55, 00:27:25]。
+\item 几何 Langlands 的 wobbly 除子 $W$ 是 $D$-模奇异轨迹；补集是 Laumon 的 very stable
+丛。Donagi--Pantev 猜想抛物对数 Higgs 丛的谱数据可由 Hitchin 纤维（爆破后的 Prym）
+与对偶线丛给出 [t=00:33:20, 00:36:20]。
+\item 亏格 2 的 Hilbert 级：$X(0)=\PP^3$、严格多稳定轨迹为 Kummer 四次曲面 $K$，
+$X(1)$ 拉回到 $16:1$ étale 覆盖后成积（$\PP^5$ 中两个二次超曲面的完全交）；
+wobbly 除子由 16 个 trope 平面与 16 个节点构成 166 构形 [t=00:52:05]。
+\item 显式抛物权：奇次 $X(1)$ 取 $\alpha=1/2$，借 $6d$ 次完全分歧覆盖 $Z\to X$
+算 $\cpar_2$；偶次 $X(0)$ 不放权，tacnode 解消后加 $1/2$ 与 $1/4$ 或 $3/4$；
+所得 $\cpar_1=\cpar_2=0$ 即得调和丛 [t=00:56:00, 01:00:30]。
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{从调和丛到抛物对数 Higgs 丛}
+本节要回答的问题：拟射影情形下，Higgs 丛一侧还缺什么数据才能做非 Abel Hodge 对应。
+
+$X$ 光滑射影时，Hitchin 方程的高维形式是 Hermitian--Yang--Mills--Higgs 方程，
+Bogomolov--Gieseker 不等式取等给出调和丛
+\[
+(E,\partial,\bar\partial,\varphi,\varphi^*,h),\qquad
+D=\partial+\bar\partial+\varphi+\varphi^*,\qquad
+\text{Higgs 丛 }(E,\bar\partial,\varphi).
+\]
+讲者强调两点：$D$ 的 $\bar\partial$ 是 $\bar\partial+\varphi^*$（除非 $\varphi=0$）；
+$\varphi$ 引入非酉方向，才把 Narasimhan--Seshadri 的酉情形推广到全部局部系统。
+\zm{讲稿把 $\varphi$ 写成 Hodge 型 $(1,0)$、$\varphi^*$ 写成 $(0,1)$；依赖度量的
+伴随关系按 $h$ 取。}
+
+拟射影时取正规交叉紧化 $X\subset\Xbar\supset D$。harmonic bundle 局部定义不变，
+但 $D$ 附近原则上可为 wild（$\varphi$ 有高阶极点，Biquard--Boalch）。全讲只做
+\textbf{tame} 情形：谱簇落在对数余切丛内，粗略说 $\varphi$ 只有一阶极点。
+再假设 $\varphi$ 留数特征值为零；放宽为实部为零（totally imaginary）时，
+对应 Betti 侧滤波局部系统但滤波平凡。全纯丛 $E=(E,\bar\partial)$ 有到
+$(\Xbar,D)$ 上抛物丛的典范扩张：对 $D$ 的分支 $D_i$ 与局部坐标 $z_i$，
+$E_{a_1,\dots,a_k}$ 是生长界
+\[
+|s|\lesssim |z_i|^{-a_i-\epsilon}
+\]
+的截面层。Mochizuki 证明这些扩张有良好性质，类比
+Cattani--Kaplan--Schmid--Kashiwara--Kawai 的 VHS 理论：在 $\mathrm{gr}_{a_i}(E)$
+上有由留数 $\varphi$ 的幂零部分给出的 Deligne 权滤链；对 $\lambda$-连接
+\[
+\bigl((E,\bar\partial+\lambda\bar\varphi),\ \nabla_\lambda=\lambda\partial+\varphi\bigr)
+\]
+也有类似性质，随 $\lambda$ 的变化正归入第一讲的 weight 2 twistor 性质。
+定理 3.1（Mochizuki）：tame、totally imaginary、多稳定抛物对数 Higgs 丛若
+$\cpar_1=0$，则 $\cpar_2\ge0$，取等时来自调和丛；由此得到半单局部系统与
+抛物对数 Higgs 丛的对应。这一节留下的东西：Higgs 侧要算的是「抛物层 + 抛物 Chern 类」。
+
+\subsection{Twistor D-模与高阶直接像的一般理论}
+本节要回答的问题：不做 Deligne 黏合、只在 $\Aone$ 图表上，如何得到高阶直接像。
+
+Sabbah 提出 twistor D-模理论，Mochizuki 用解析输入推进。基本想法：把微分算子层
+$\cD$ 按算子阶滤过做 \textbf{Rees 构造}，得到 $\Xbar\times\Aone$ 上的算子层 $\cR$；
+Sabbah 用 \textbf{Mellin 变换}替代 Deligne 黏合（同时结合极化），从而只在
+$\Aone$（$\lambda$-参数）上工作。结果是对 Saito 混合 Hodge 模理论的推广，含完整
+\textbf{六函子形式}：tame 纯虚调和丛 $\cE$ 给出 twistor D-模（$\Xbar\times\Aone$
+上的 $\cR$-模）；任意态射 $f$ 有高阶直接像 $Ri f_*\cE$，其 Betti 对象是局部系统
+的（交叉上同调）高阶直接像，$\lambda=0$ 纤维即对应高阶直接像局部系统的 Higgs 丛。
+
+难题在于：Sabbah--Mochizuki 理论不显式讨论抛物滤过，虽它们以典范 $V$-滤过隐含其中；
+要在严格的 $\lambda=0$ Higgs 世界读抛物结构，必须用完整 $\cR$-模（抛物权重可看作
+$\lambda$ 的一阶项，离开 $\lambda=0$ 才能读出）。这正是 Simpson--Donagi--Pantev
+要做 Higgs 丛侧计算的原因。这一节留下的东西：六函子给存在性，$\lambda=0$ 纤维给对象，
+但抛物层仍需另算。
+
+\subsection{相对 $L^2$ Dolbeault 复形：DPS 2016}
+本节要回答的问题：如何用 Higgs 丛语言写出高阶直接像的每一抛物层。
+
+设 $\dim X=2$、$f:X\to Y$ 到拟射影曲线 $Y$，完备化为 $\bar f:\Xbar\to\Ybar$，且
+\[
+D=\Dvert+\Dhor,\qquad \Dvert=\bar f^{-1}(\Ybar-Y),\quad
+\Dhor\ \text{在 }\Ybar\text{ 上 étale},
+\]
+（一般情形需半稳定约化，讲者称为真正难点之一）。记 $\Ybar-Y=\{t_1,\dots,t_k\}$。
+对抛物权重 $b=(b_1,\dots,b_k)$，在 $D$ 的竖直分支上放 $b_i$、水平分支上放 $0$，
+得丛 $E_{b,\mathrm{vert}}$；记 $W_i$ 为沿 $\Dhor$ 的权滤链第 $i$ 层。定义
+\[
+\DolL(X/Y,E)_b :=
+\Bigl(W_0E_{b,\mathrm{vert}}
+ \xrightarrow{\ \varphi^{X/Y}\ }
+ W_{-2}E_{b,\mathrm{vert}}\otimes\Omega^1_{X/Y}(\log D)\Bigr).
+\]
+定理 3.2（DPS 2016）：高阶直接像 Higgs 丛 $\cF$ 的第 $b$ 抛物层为
+\[
+F_b=R^1f_*\DolL(X/Y,E)_b,
+\]
+这些层在 $\Ybar$ 局部自由并拼成抛物丛，上方的总 Higgs 场诱导 $F_\bullet$ 上的
+Higgs 场。这与 Zucker 对 VHS 上同调的定理相同；如 Zucker，可把 $W_0,W_{-2}$ 换成
+$W_1,W_{-1}$。
+\begin{center}\small
+\begin{tikzpicture}[baseline=(current bounding box.center),node distance=12mm]
+\node (A) [draw,rounded corners,inner sep=4pt,font=\scriptsize]
+  {$W_0E_{b,\mathrm{vert}}$};
+\node (B) [draw,rounded corners,inner sep=4pt,font=\scriptsize,below=12mm of A]
+  {$W_{-2}E_{b,\mathrm{vert}}\otimes\Omega^1_{X/Y}(\log D)$};
+\draw[->,>=stealth] (A) -- node[right,font=\scriptsize]{$\varphi^{X/Y}$} (B);
+\node (C) [draw,rounded corners,align=center,inner sep=4pt,font=\scriptsize,below=12mm of B]
+  {$Z:=\zero(\varphi^{X/Y})$\\ 谱簇};
+\draw[->,>=stealth,dashed] (B) -- node[right,font=\scriptsize]{$\mathcal{G}=\operatorname{coker}$}
+  (C);
+\end{tikzpicture}
+\end{center}
+\noindent\hspace*{\fill}{\footnotesize 图 1（自绘，参照 00:20:55 与 00:25:40 幻灯片）}
+
+当 $\varphi^{X/Y}$ 只有孤立零点时映射单射，复形拟同构于商层
+\[
+\mathcal{G}:=\operatorname{coker}\Bigl(
+W_0E_{b,\mathrm{vert}}
+ \xrightarrow{\ \varphi^{X/Y}\ }
+ W_{-2}E_{b,\mathrm{vert}}\otimes\Omega^1_{X/Y}(\log D)\Bigr),
+\]
+它支撑在 $Z=\zero(\varphi^{X/Y})$ 上，$Z$ 成为高阶直接像 Higgs 丛的谱簇。
+讲者称这是 Higgs 计算的优势：特征零的 de Rham 世界没有谱簇，算子不是 $\Ooh_X$-线性的，
+不能取 coker。这一节留下的东西：$F_\bullet$ 的全部抛物层 + 谱簇可由相对 Higgs 场零点读出。
+
+\subsection{谱数据与 wobbly 轨迹：Donagi--Pantev 计划}
+本节要回答的问题：几何 Langlands 给出的局部系统，其谱数据应怎样用 Hitchin 纤维辨认。
+
+几何 Langlands 历史：Drinfeld（$GL_2$）→ Laumon → Frenkel--Gaitsgory--Vilonen--Arinkin
+等（$GL_n$）→ Gaitsgory 等近期系列预印本给出一般情形证明（讲者称之后「也许不该再叫猜想」，
+[t=00:30:45]）。对应在基本层面说：输入局部系统 $\Lambda$，得 $GL$ 对偶群主丛模叠
+$\mathbf{Bun}$ 上的 perverse sheaf / $D$-模，它以 $\Lambda$ 为 Hecke 算子族的特征值；
+该 $D$-模的奇异轨迹是 \textbf{wobbly locus}，补集是 Laumon 的 \textbf{very stable}
+丛（不容非零幂零 Higgs 场）。在粗模空间 $X$（多稳定丛）内，wobbly 轨迹 $W$ 通常是
+幂零锥其它不可约分支与 $X$（零 Higgs 场截面）相交处。
+
+Donagi--Pantev 计划：几何 Langlands 予言沿 $W$ 有奇异的 $D$-模，对应 $X-W$ 上局部系统，
+进而对应 $(X,W)$（爆破成正规交叉后）上抛物对数 Higgs 丛；计划给这些对象的典范描述，
+尤其谱数据。已有：$P^1-\{5\text{ 点}\}$、秩 2（arXiv:1910.02357，带权限制）；
+与 Simpson 合作的新情形是亏格 2 紧曲线、秩 2（arXiv:2403.17045）。这一节留下的东西：
+要把「W 上的抛物结构」落实为谱覆盖的几何。
+\begin{center}\small
+\begin{tikzpicture}[baseline=(current bounding box.center),node distance=8mm]
+\node (B) at (0,0) [draw,rounded corners,inner sep=3pt,font=\scriptsize]
+  {Hitchin 基 $\mathbf{B}$};
+\node (b) at (0,-0.8) [font=\scriptsize] {$b\in\mathbf{B}$};
+\node (P) at (-2.6,-1.8) [draw,rounded corners,inner sep=3pt,font=\scriptsize]
+  {$\Prym=\Mh|_b$};
+\node (Y) at (2.0,-1.8) [draw,rounded corners,inner sep=3pt,font=\scriptsize]
+  {$Y=\mathrm{Bl}_Z\Prym$};
+\node (X) at (2.0,-2.9) [draw,rounded corners,inner sep=3pt,font=\scriptsize]
+  {$X$（丛模空间）};
+\node (L) at (-2.6,-2.9) [draw,rounded corners,inner sep=3pt,font=\scriptsize,align=center]
+  {$\Lambda\in M_H({}^LG)$\\ $\leftrightarrow$ 线丛 $L$};
+\draw[->,>=stealth] (B) -- (b);
+\draw[->,>=stealth] (b) -- (P);
+\draw[->,>=stealth] (P) -- node[above,font=\scriptsize,pos=0.45]{爆破} (Y);
+\draw[->,>=stealth] (Y) -- node[right,font=\scriptsize]{$\pi$} (X);
+\draw[->,>=stealth] (L) -- node[left,font=\scriptsize]{对偶} (P);
+\end{tikzpicture}
+\end{center}
+\noindent\hspace*{\fill}{\footnotesize 图 2（自绘，参照 00:37:35--00:47:50 幻灯片）}
+
+\subsection{Hitchin 纤维作为谱覆盖：爆破与 SYZ 对偶}
+本节要回答的问题：为什么谱覆盖应取 Hitchin 纤维，以及哪一条纤维。
+
+由 Serre 对偶，Higgs 丛模叠是 $\mathbf{Bun}$ 的余切叠；模空间层面
+$T^*X\simeq \Mh$（双有理），$X\subset\Mh$ 为零截面。找 $X$ 的谱覆盖，
+自然找 $\Mh$ 中有限覆盖 $X$ 的子簇。Hitchin 纤维化的一般纤维正好如此：它交
+$X$ 的原像于有限多个点。Laumon 与 Hitchin 在 Duke Math. J.\ 同一卷（同一期）的文章
+给出同一数字——有限覆盖次数等于几何 Langlands 局部系统的一般秩；亏格 2 时
+\[
+\deg = 2^{3g-3}=8.
+\]
+讲者回忆 Ron Donagi 当年就注意到这数字一致，「otherwise, why would the numbers be the
+same?」[t=00:41:04]。但忘掉 Higgs 场的映射只双有理，底丛不稳时 $C^*$ 流落到高不动点
+分支；须沿「高不动点分支向上流与 Hitchin 纤维的交」爆破。记 Hitchin 基 $\mathbf{B}$、
+$b\in\mathbf{B}$、$\Prym=f^{-1}(b)$，得
+$Y\to\Prym$ 使 $\pi:Y\to X$ 良定义；$X-W$（very stable）上
+$Y\supset\pi^{-1}(X-W)\hookrightarrow T^*(X-W)$，由 $\Prym$ 上典范一形式拉回给出，
+沿 $W$ 的 $X$-余维 1 部分延拓为 $Y\hookrightarrow T^*(X,\log W)$。
+难点在 $W$ 的 $X$-余维 2 奇点（不在 $X$ 的余维 2 都已有定义）。
+
+电--磁对偶（Kapustin--Witten；Hausel、Thaddeus、Hitchin、Donagi、Pantev 等）：
+Langlands 对偶群 $G,{}^LG$ 的 Hitchin 纤维化共享基 $\mathbf{B}$，一般纤维互为对偶
+SYZ 型环面。输入 ${}^LG$-局部系统 $\Lambda$ 对应 $\Mh({}^LG)$ 的点 $E$；
+其所属纤维的对偶 $L$ 是 $\Prym$ 上的线丛。爆破 $Y\to\Prym$ 后还可用例外除子倍数修正 $L$，
+再补抛物线结构，即猜想 4.1 的内容。已有结果：
+Donagi--Pantev 2019（$P^1-5$ 点，秩 2，带权限制）；Donagi--Pantev--Simpson 2024
+对亏格 2 紧曲线秩 2 给显式抛物结构（定理 4.3）；同一文对任意亏格用 Drinfeld
+Radon 变换证谱簇性质（定理 4.4，但无显式抛物结构）。
+这一节留下的东西：谱覆盖 $Y$ 与线丛 $L$ 已定；剩下的是抛物权与 Chern 类。
+
+\subsection{亏格 2 的显式计算：奇次与偶次}
+本节要回答的问题：在 $g=2,\ \mathrm{rank}=2$ 时，wobbly 除子长什么样、抛物权怎么定。
+
+Narasimhan--Ramanan（也由 Tjurin、Newstead 同期得到）给出模空间描述：
+$X(0)$（$\det=\Ooh_C$ 的多稳定秩 2 丛）$=\PP^3$，严格多稳定轨迹是 Kummer 四次曲面
+$K\subset\PP^3$（16 个节点）；$X(1)$ 是 $\det=\Ooh_C(p)$ 的稳定丛族，拉回到
+$16:1$ 有限 étale 覆盖 $\bar C\to C$ 后成积，每根纤维 $X_p(1)$ 是 $\PP^5$ 中两个
+二次超曲面的完全交；Hecke 变换在 $X(0)$ 与 $X_p(1)$ 之间。
+wobbly 除子：
+\[
+W(0)=K\cup T_1\cup\cdots\cup T_{16}\subset\PP^3,
+\]
+$T_i$ 为 16 个 trope 平面（与 $K$ 交成双二次曲线），构成 Kummer 166 构形（每平面过 6 点、
+每点在 6 平面上）；$W_p(1)$ 是 $C\times\PP^1\to X_p(1)$ 的像（下降法丛射影平凡），
+一般浸入但 $X$-余维 2 处有尖点与节点。
+
+\textbf{奇次 $X(1)$}：要爆破 $C$ 的双覆盖 $\hat C\subset\Prym$，例外除子映到 $W$，
+分歧贡献覆盖次数 8 中的 4。在分歧上取抛物权 $\alpha=1/2$；尖点处的 Bogomolov--Gieseker
+局部贡献原本需 Taher 的三重点理论，但 $\alpha=1/2$ 时可用技巧绕开：拉回到
+$6d$ 次、沿 $W$ 完全分歧 2 阶的光滑覆盖 $Z\to X$，拉回抛物丛权变平凡，延为通常丛算
+$c_2$，调整谱线丛后得 $\cpar_1=\cpar_2=0$（harmonic bundle）。
+
+\textbf{偶次 $X(0)$}：需爆破 $\Prym$ 中 16 个点，得例外除子中 16 个平面映到 trope 平面；
+不动分歧还含 Kummer 曲面上的分歧。$X(0)$ 上原不放权，但 Kummer 曲面与 trope 平面相切
+产生 \textbf{tacnode}：反射扩张后 Higgs 场非对数。须在横截片中显式解消（两次爆破），
+修改丛使其 Higgs 场对数；无抛物结构时 $c_2>0$，再搜抛物权——发现取 $1/2$ 与
+$1/4$ 或 $3/4$ 可得 $\cpar_2=0$（讲者说这是用「非常糟糕的计算机程序」搜出来的）。
+Hecke 特征层性质（拉回 Hecke 空间再推下应得 $E\boxtimes\Lambda$）依赖高阶直接像计算，
+涉及 Donagi--Pantev 的 abelianized Hecke 空间。这一节留下的东西：两个情形的调和丛都已造出；
+具体抛物权重是显式但带猜测成分的输入。
+
+\subsection{挑战与问答}
+本节要回答的问题：这套构造往高秩、亏格、其他群推广时卡在哪。
+
+讲者列出的挑战：理解 wobbly 除子的几何与奇点；理解使 $Y\to X$ 良定义的
+$Y\to\Prym$ 双有理变换；理解 $Y/X$ 沿 wobbly 分支的分歧（它大概指示抛物滤过如何定）；
+猜出好的抛物权；在 $W$ 的 $X$-余维 2 奇点算抛物 Chern 类；把 [DPS 2016] 的高阶直接像
+计算推广到 Hecke 对应的任意相对维数。
+问答要点（详见会话记录与时间轴）：覆盖次数等于 Hitchin 纤维到 $X$ 的映射次数，也等于
+D-模特征圈中零截面的重数，即几何 Langlands 的一般秩（$g=2$ 得 8；$P^1-5$ 点约 4；
+公式带 $2,3$ 的幂，讲者记不清）；第二讲相对于第一讲，是把 twistor 上的理论 specialise
+到 $\lambda=0$ 纤维；抛物权重的分母或许与爆破映射的分歧次数相关（纯猜测）；
+wobbly 奇点是否由 Higgs 场幂零阶控制——讲者不确定，可能与幂零锥高不动点集的 VHS 有关；
+三重点等坏奇点的局部贡献取所有可能滤过/权重下抛物 $c_2$ 的最小值，此最小值存在，
+否则与 Bogomolov--Gieseker 不等式矛盾。
+
+\section{讲者留下的问题}
+\begin{enumerate}[label=\arabic*.)]
+\item rank 2 的抛物权重目前靠猜（奇次 $1/2$、偶次 $1/2,1/4,3/4$）；高秩/更高亏格的规律未知，
+讲者猜测与分歧次数有关但无证明 [t=01:07:23]。
+\item wobbly 除子的奇点几何与幂零锥高不动点集（参数化 VHS）的关系未明 [t=01:10:06]。
+\item $X$-余维 2 奇点处「对数 Higgs 场」与「抛物结构」的恰当定义、以及一般局部贡献理论
+（Taher 只做了三重点）仍需工作 [t=01:11:07]。
+\item 高秩、其他群、任意亏格推广的六项挑战（见上）目前「没有好想法」
+[t=01:02:49]。
+\item 几何 P=W / 抛物 C* 流与 twistor 图景的结合仍有隐性问题（问答提到 weight 2 在此讲
+只隐藏出现）[t=01:05:27]。
+\end{enumerate}
+
+\section{术语与记号表}
+完整 44 条见 \texttt{source/terms.tsv}（库内已有 4 条沿用，新登记 40 条）。核心摘录：
+
+\begin{center}\small
+\begin{tabular}{@{}llp{7.6cm}@{}}
+\toprule
+记号 & 词条 & 含义（本讲用法）\\
+\midrule
+$(E,\partial,\bar\partial,\varphi,\varphi^*,h)$ & 调和丛 & Hitchin 方程解；平坦联络 $D=\partial+\bar\partial+\varphi+\varphi^*$\\
+$E_{a_1,\dots,a_k}$ & 抛物丛 & 生长界 $|z_i|^{-a_i-\epsilon}$ 的截面层\\
+$\cpar_1,\cpar_2$ & 抛物 Chern 类 & 抛物稳定条件；取零对应调和丛\\
+$\cR$ & twistor D-模 & $\Xbar\times\Aone$ 上由 Rees 构造的算子层\\
+$\Dvert,\Dhor$ & —— & $D$ 分竖直（$f^{-1}$ 点）与水平（$\Ybar$ étale）两部分\\
+$\DolL(X/Y,E)_b$ & 相对 $L^2$ 复形 & $W_0E_{b,\mathrm{vert}}\to W_{-2}E_{b,\mathrm{vert}}\otimes\Omega^1(\log D)$\\
+$Z=\zero(\varphi^{X/Y})$ & 谱簇 & $\varphi^{X/Y}$ 零点集；商层 $\mathcal{G}$ 的支撑\\
+$W$ & wobbly 除子 & $D$-模奇异轨迹；$X-W$ 为 very stable 开集\\
+$\Prym$、$Y$ & Prym 簇、爆破 & Hitchin 纤维；爆破后给 $Y\to X$\\
+$W(0)=K\cup\bigcup T_i$ & Kummer 166 构形 & $g=2$ 偶次 wobbly 除子\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{时间轴}
+22 条章节级时间轴见 \texttt{source/timeline.jsonl}（首尾相接覆盖 00:00:00--01:15:19，
+每条带 t0/t1、中文小标题、要点与讲义/SY 映射）。骨架：
+00:00 开场（台风）；00:02:42 回顾调和丛；00:06:04 tame/抛物扩张；00:13:00 Mochizuki
+定理 3.1；00:14:00 twistor D-模；00:16:59 直接像设定；00:20:52 相对 $L^2$ 复形与
+DPS 定理；00:27:25 孤立零点/谱簇；00:29:25 几何 Langlands 与 wobbly 除子；
+00:33:20 幂零锥；00:36:20 Donagi--Pantev 计划；00:37:35 Hitchin 纤维谱覆盖；
+00:42:20 爆破 Prym；00:44:55 电--磁对偶；00:47:50 D--P 猜想；00:50:10 技术路线；
+00:52:05 $g=2$ 模空间；00:56:00 奇次 $\alpha=1/2$；01:00:30 偶次权重；
+01:03:18--01:15:19 问答三则与致谢。
+
+\section{方法与可信度}
+\begin{itemize}
+\item \textbf{取流}：PACM 直链 \texttt{curl -C -}（1{,}166{,}629{,}335 B，
+\texttt{Content-Length} 核对一致）。
+\item \textbf{转写}：faster-whisper large-v3（float16/CUDA，RTX 3060），1800 s 分块 +
+断点续跑，1{,}136 段 / 10{,}881 词，墙钟约 5 分钟；转写只落 \texttt{\_local/}，不发布。
+\item \textbf{换页定位}：5 s 步长帧差（裁幻灯片区 10,35,1340,1035），156 个变化点；
+稳定段用作章节边界。
+\item \textbf{双锚点}：官方讲义 PDF（YMSC 站，同系列 15 页）§3--§4 全文逐段对照；
+抽核 18 处幻灯片（标题、NAH、tame、Mochizuki、直接像一般理论、Setup、$L^2$ 复形、
+DPS 定理、谱簇、wobbly、Hitchin 纤维、电--磁对偶、D--P、$g=2$ 模空间、奇次 $
+\alpha=1/2$、偶次权重、Hecke、挑战、结语）。
+\item \textbf{可能错在哪}：ASR 专名已按讲义与通行拼写校订（Cattani--Kaplan--Schmid、
+Kashiwara--Kawai、Narasimhan--Ramanan、Tjurin、Newstead、Kummer、trope、tacnode、
+Mochizuki--Sabbah、Donagi--Pantev、Drinfeld、Laumon、Gaitsgory、Arinkin、
+Grothendieck--Riemann--Roch）；个别口语（如把 Tjurin 说成 Turan）按书面名记录；
+公式以幻灯片/讲义为准，口述中的口误已在正文用「原文如此」式说明或省略。
+\item \textbf{如何自行复核}：按 \texttt{tools/README.md} 重跑取流/抽帧/转写；
+幻灯片帧存 \texttt{\_local/frames/}，对照官方讲义 PDF 可逐式验证。
+\end{itemize}
+
+\end{document}
