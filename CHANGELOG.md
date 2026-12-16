@@ -3,6 +3,13 @@
 > **历史快照**（2026-11-21）：日志按日期如实保留，其中统计数字（工程数、段数、页数、体积）为当日口径，不再回改；引用请以 `_meta/stats.json` + `_meta/口径.md` 为准。
 
 
+## 2026-12-16 · SY02-51《规范场论与 Langlands 对偶》二校 v1.1（交换图修复 + 资料卡五件套）
+
+- 二校：对照 arXiv:0906.2747v1 的 `bourbaki.tex` 源码与 PDF 重校。修复 (5.3) 三角的箭头/标签错误、(3.1) 竖排误排、(2.4)/(5.2) 方框缺失；§6.1 两幅奇异纤维图裁去英文标签、加中文标签并等高排版；校正 $\overline{\mathbb Q}_\ell$、$H_{\check\omega_1,x}$、$\mathcal E$/$\mathcal F_{\mathcal E}$、分支 $\mathbf F_i$ 等记号；补回作者资助脚注、代数丛脚注、Weil 群/函子性脚注锚点；统一 D-模、摩天层、Galois、阿代尔、仿射 Grassmann 形等术语。
+- 译注与导读：新增 18 条译注；配套 `成品/…_导读笔记.md`（18 条批注）与 `成品/…_二校报告.md`。成品 v1.1 30 页，`xelatex` 两遍 0 error / 0 Overfull / 0 Missing character。
+- 资料卡五件套：`资料卡/` 下 `00-速览.md`、`01-概念.tsv`（34 条）、`02-命题.tsv`（27 条）、`03-条款索引.md`（14 节）、`04-术语文献勘误.md`（52 条术语）。
+- 登记：`RELEASE_REGISTER.csv` 的 SY02-51 行改为 v1.1、成品随仓；`03_translations_meta/SY02-51/投稿信息.md` 同步。
+
 ## 2026-12-13 · SY02-146 Gaitsgory《几何朗兰兹理论的近期进展》中译注本 v1
 
 - 新增工程 `08_source_code/SY02-146_几何朗兰兹理论的近期进展（Gaitsgory）/`。底本：Dennis Gaitsgory,
