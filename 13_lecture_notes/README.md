@@ -5,7 +5,7 @@
 > - **性质**：本栏是**测试项目**，产物只服务于「录像 → 英中对照语料」实验，不是正式语料。
 > - **隔离**：与正常语料完全隔离——`08_source_code/`、`01_corpus_zh/`、`datasets/` 中没有任何文件引用本栏；本栏只读取 `datasets/` 的资料卡做核对，产物（含视频锚点索引）全部落在本栏 `cards/`。
 > - **整栏撤除**：`git rm -r 13_lecture_notes`（或把整个目录移出仓）后，只需回滚 `00_README.md` 目录表里本栏那一行，以及 `04_playbook/24`、`04_playbook/32` 中提到本栏的段落，其余不受影响。
-> - **现有条目**：VLN-001—VLN-009、BLK-001—BLK-005（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
+> - **现有条目**：VLN-001—VLN-009、BLK-001—BLK-005、BLK-007（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
 
 本专栏收**视频形式**的数学讲义（会议报告、系列课、暑期学校），把「只有录像」的知识变成
 可检索、可引用、可训练的文本：**逐页幻灯片转写 + 讲者原话摘录 + 时间轴**。
@@ -65,6 +65,7 @@
 | [BLK-003](BLK-003_sheridan2013_hms/) | Nick Sheridan（IAS） | Lectures on Homological Mirror Symmetry · 11 讲 | 15:44:25（p01 00:57:42） | —（黑板） | 671（全 11 讲） | B | [听课笔记索引](BLK-003_sheridan2013_hms/notes/README.md) · [合订本 PDF](BLK-003_sheridan2013_hms/notes/BLK-003_听课笔记_合订本_v1.pdf) · [英中对照](BLK-003_sheridan2013_hms/source/BLK-003_all_en_zh.jsonl) |
 | [BLK-004](BLK-004_nekrasov2026_gauge_origami/) | Nikita Nekrasov | Supersymmetric Gauge Theories, Localization, and Gauge Origami · 5 讲 | 08:32:40（p01 01:41:27） | —（黑板） | 595（全 5 讲） | B | [系列总览](BLK-004_nekrasov2026_gauge_origami/notes/BLK-004_系列总览.md) · [p01 英中对照](BLK-004_nekrasov2026_gauge_origami/source/p01/BLK-004_p01_corpus_en_zh.md) · [合并 JSONL](BLK-004_nekrasov2026_gauge_origami/source/BLK-004_all_en_zh.jsonl) |
 | [BLK-005](BLK-005_nekrasov2024_bimsa_integrable/) | Nikita Nekrasov | Integrable Many-Body Systems and Gauge Theories（BIMSA 2024 北京雁栖湖）· 5 讲 | 08:09:22（p01 01:40:02） | —（黑板） | 571（全 5 讲） | B | [系列总览](BLK-005_nekrasov2024_bimsa_integrable/notes/BLK-005_系列总览.md) · [p01 英中对照](BLK-005_nekrasov2024_bimsa_integrable/source/p01/BLK-005_p01_corpus_en_zh.md) · [合并 JSONL](BLK-005_nekrasov2024_bimsa_integrable/source/BLK-005_all_en_zh.jsonl) |
+| [BLK-007](BLK-007_benzvi2022_emduality/) | David Ben-Zvi（UT Austin） | The Langlands Program as Electric-Magnetic Duality · 4 讲（INI Cambridge NC2W01，2022-08） | 04:32:34（p01 01:03:29） | —（黑板） | 510（全 4 讲） | B | [系列总览](BLK-007_benzvi2022_emduality/notes/BLK-007_系列总览.md) · [p01 英中对照](BLK-007_benzvi2022_emduality/source/p01/BLK-007_p01_corpus_en_zh.md) · [合并 JSONL](BLK-007_benzvi2022_emduality/source/BLK-007_all_en_zh.jsonl) |
 
 「页数」是录像里 deck 的实际页数；"块数"是按讲者翻页与逐步显示（build）折叠后的内容块数。
 两者不等是正常的：讲者常在同一页停很久，也会一口气翻过去。黑板类（`BLK-`）没有讲义页，
@@ -73,7 +74,7 @@
 ## 排队与每日节拍
 
 手上的视频不止这三条，队列账本在 [`视频语料排队_2026-11.md`](视频语料排队_2026-11.md) 与
-[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 **153 条**：原有 60 条（Gaitsgory 2021、Gan 2025、Simpson 2024、Lin Chen 2023 前七讲、Sheridan 2013 HMS 十一讲、Nekrasov 2026 Gauge Origami 五讲、Nekrasov 其他讲座 18 个候选，见 `queue/Nekrasov视频清单_2026-12.md`）＋ **2026-12-16 新批 93 条**：Nakajima Coulomb branches 3、Yale Geometric Langlands 6、SIMIS 2025 北上暑校 28、Costello 2020 合集 17、Gaiotto 1、Witten 2018 1、Ben-Zvi 2007 Oxford 10、Buzzard MSRI 20、Lafforgue 1、Philsang Yoo 1、Balodis 2、Witten 2021 Knots 1、ICBS 2025 1、Langlands 简介 1；明细见 `queue/新批视频清单_2026-12-16.md`）。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
+[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 **157 条**：原有 60 条（Gaitsgory 2021、Gan 2025、Simpson 2024、Lin Chen 2023 前七讲、Sheridan 2013 HMS 十一讲、Nekrasov 2026 Gauge Origami 五讲、Nekrasov 其他讲座 18 个候选，见 `queue/Nekrasov视频清单_2026-12.md`）＋ **2026-12-16 新批 93 条**：Nakajima Coulomb branches 3、Yale Geometric Langlands 6、SIMIS 2025 北上暑校 28、Costello 2020 合集 17、Gaiotto 1、Witten 2018 1、Ben-Zvi 2007 Oxford 10、Buzzard MSRI 20、Lafforgue 1、Philsang Yoo 1、Balodis 2、Witten 2021 Knots 1、ICBS 2025 1、Langlands 简介 1；明细见 `queue/新批视频清单_2026-12-16.md`）＋ **2026-12-16 补入 4 条**：Ben-Zvi INI 2022 四讲（BLK-007，已完成）。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
 不追进度。PACM 来源的录像**只做中文导读**（页面明写不得转载），不做逐字稿；只有可自由引用的
 公开讲座才走 `BLK-`/逐页转写的全量路线。
 
