@@ -9,7 +9,7 @@
 | `contact.py` | 每 N 秒抽一帧并拼成带时间戳的联络表 `_local/ictp/frames/pNN/contact.png` | 只作定位与读板书，不入仓 |
 | `frame_at.py` | 在指定秒数抽一帧（读板书公式用） | `BLK_PART=p01 python tools/frame_at.py 1234` |
 | `asr.py` | faster-whisper large-v3 转写（1800 s 分块、断点续跑、术语 initial_prompt） | `BLK_PART=p01 python tools/asr.py _local/ictp/audio/p01.m4s source/p01/BLK-006_p01_asr 1800` |
-| `fix_asr.py` | 按 `source/pNN/BLK-006_pNN_fixes.tsv`（真实 TAB）纠错，不改原始转写 | `BLK_PART=p01 python tools/fix_asr.py source/p01/BLK-006_p01_asr.jsonl source/p01/BLK-006_p01_asr_fixed.json` |
+| `fix_asr.py` | 按 `source/pNN/BLK-006_pNN_fixes.tsv`（真实 TAB）纠错，不改原始转写；若有 `BLK-006_pNN_overrides.json` 则按段覆写 | `BLK_PART=p01 python tools/fix_asr.py source/p01/BLK-006_p01_asr.jsonl source/p01/BLK-006_p01_asr_fixed.json` |
 | `make_blocks.py` | 按长度 + 静音间隙切块（黑板类不按标点硬切） | 产出 `blocks.jsonl` |
 | `align.py` | 按 `sections.json` 的 `from_seg/to_seg` 给每块标 `section/kind/confidence` | `anchor/page` 留空（无讲义页） |
 | `translate_batches.py` | 生成翻译批次 `batch_NN.json` 与 `PROTOCOL.md`（冻结术语表取 `source/BLK-006_glossary.tsv`） | `BLK_PART=p01 python tools/translate_batches.py --per 11` |

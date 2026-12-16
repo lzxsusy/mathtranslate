@@ -287,7 +287,7 @@ F 和 G 的，然后取交换子，那么在 H-bar 等于零时，这就成为�
 
 **[00:40:14–00:41:11]** §6 新构造：仿射 Grassmannian、R 空间、卷积代数与主定理 · 定理
 
-> the equation, so our approach, so we use, we replace S^2 by Ravioli, maybe I, so here in Italy I should, I must remember what is the right correct word, so this is a singular version of Ravioli, so you, right, we are in this way, so this is the union of, so these are formal disks.
+> the equation, so our approach, so we use, we replace S^2 by R, maybe I, so here in Italy I should, I must remember what is the right correct word, so this is a singular version of R, so you, right, we are in this way, so this is the union of, so these are formal disks.
 
 这个方程，那么我们的做法，那么我们用，我们把 S^2 换成 Ravioli，也许我，那么在这里，在意大利我应该，我必须记住正确的词是什么，那么这是 Ravioli 的单数形式，那么你，对，我们是这样，那么这是并集，那么这些是形式圆盘。
 

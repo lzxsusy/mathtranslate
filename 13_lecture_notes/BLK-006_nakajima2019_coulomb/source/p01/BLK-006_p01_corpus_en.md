@@ -201,7 +201,7 @@ So somehow it means that you must really work on the singularities on the moduli
 
 **[00:40:14–00:41:11]** §6 新构造：仿射 Grassmannian、R 空间、卷积代数与主定理 · 定理
 
-the equation, so our approach, so we use, we replace S^2 by Ravioli, maybe I, so here in Italy I should, I must remember what is the right correct word, so this is a singular version of Ravioli, so you, right, we are in this way, so this is the union of, so these are formal disks.
+the equation, so our approach, so we use, we replace S^2 by R, maybe I, so here in Italy I should, I must remember what is the right correct word, so this is a singular version of R, so you, right, we are in this way, so this is the union of, so these are formal disks.
 
 **[00:41:15–00:41:41]** §6 新构造：仿射 Grassmannian、R 空间、卷积代数与主定理 · 定理
 
