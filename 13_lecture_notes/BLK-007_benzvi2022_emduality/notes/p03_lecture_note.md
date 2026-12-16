@@ -10,7 +10,7 @@
 | 录像 | Bilibili BV1DY4y1F7Zu（cid 798820950）；YouTube e1tOtjtcPZM |
 | 活动 | Isaac Newton Institute（Cambridge）工作坊 NC2W01 *Making the bridge: Exploring new connections between number theory and physics*（2022-08-01 至 08-05） |
 | 地点 | Isaac Newton Institute，Cambridge |
-| 整理依据 | faster-whisper large-v3 原始 ASR 140 段（末段止于 4206.97 s；开头 0–8 s 仅有室内声音）；每 60 秒一帧的联络表与定点抽帧；`source/BLK-007_p03_fixes.tsv`（63 条）；讲者提到的 Ben-Zvi–Van Dyke 课程笔记（仅作术语核对） |
+| 整理依据 | faster-whisper large-v3 原始 ASR 140 段（末段止于 4206.97 s；开头 0–8 s 仅有室内声音）；每 60 秒一帧的联络表与定点抽帧；`source/BLK-007_p03_fixes.tsv`（74 条）；讲者提到的 Ben-Zvi–Van Dyke 课程笔记（仅作术语核对） |
 
 ## 导读
 
@@ -436,12 +436,12 @@ $$
 
 - **材料**：原始 ASR 共 140 段（下标 0–139，末段结束于 4206.97 s；整段录像 4208 s），已完整通读；每 60 秒一帧的联络表通看，并对关键板书定点抽取 4 帧核对（[t=00:04:00] 的双群表、[t=00:21:20] 的几何 Langlands、[t=00:48:00] 的线缺陷、[t=01:00:00] 的局部–整体粘合）。没有逐条回放原始音视频。
 - **可信度：B 级。** ASR + 联络表 + 定点黑板帧交叉核对，并参考讲者提到的 Ben-Zvi–Van Dyke 课程笔记核对术语（不作为本讲逐字稿或页面锚点）。讲者口述的年份、人名与公式偶有口误或听误，正文已标注。
-- **ASR 与纠错**：转写用 faster-whisper large-v3。`BLK-007_p03_fixes.tsv` 共 **63 条**，其中 **62 条实际命中**，合计 **95 处替换**；未改原始 ASR，另存 fixed 版本。主要纠错包括：Montonen–Olive、't Hooft 圈、Fargues–Scholze、Arinkin–Gaitsgory、Grassmannian、Beilinson、U(1)、$Q_p$、$SL_2$、Chern 类相关词，以及把 idyllic/adellic 改为 adelic、把 Conger（误听）等。讲者说 Kapustin–Witten 论文在 2008 年；按课程参考文献，该文为 arXiv:hep-th/0604151（2006）、2007 年发表，正文保留讲者口述年份。
-- **未修正的残误**：英文转写中仍有 `periodic points`（[t=00:23:18] 前后，疑为 $F$-points）、`sheave`（[t=00:20:20] 附近）、`U-1`（[t=00:41:20] 附近）、`Conger and Subgroup`（[t=00:56:33]）、`Fb`（[t=00:05:54]）、`finally many`（[t=00:29:33]）、`sum manifold`（[t=00:57:44]）、`conformal filter`（[t=01:02:33]）、`non-ebellion`（[t=00:42:00]）、`churn class`（[t=00:41:00]）、`rig of`（[t=00:37:10]）等。译者按上下文译出，凡无法确定处以 `〔?〕` 保留（见下）。
-- **〔?〕与未确认**：中文译文中 id 41 的“模群〔?〕”、id 74 的“〔?〕”（对应英文 `where DC is`）；id 46 的“周期点”按英文原样译出，疑为 $F$-点。人名修正中，`Steve Kugler`→Steve Kudla、`Bacchus`→Bachas、`Danielson`→Beilinson 属于依据上下文的合理推断，尚未逐帧/逐条核实。`Corvallis 2 or 3` 的所指（会议/版本）讲者未解释。
+- **ASR 与纠错**：转写用 faster-whisper large-v3。`BLK-007_p03_fixes.tsv` 共 **74 条**，其中 **73 条实际命中**，合计 **109 处替换**；未改原始 ASR，另存 fixed 版本。主要纠错包括：Montonen–Olive、't Hooft 圈、Fargues–Scholze、Arinkin–Gaitsgory、Grassmannian、Beilinson、U(1)、$Q_p$、$SL_2$、Chern 类相关词，以及 idyllic/adellic→adelic、Conger and Subgroup→congruence subgroup、sum manifold→submanifold 等。对若干残误另作 20–30 秒短窗重转写：`p-adic points`、`submanifold`、`conformal field theory`、`non-abelian`、`F_v` 得到支持；`model group` 与 `where DC is` 重听后仍无法判定。讲者说 Kapustin–Witten 论文在 2008 年；按课程参考文献，该文为 arXiv:hep-th/0604151（2006）、2007 年发表，正文保留讲者口述年份。
+- **仍未改的残误**：`model group`（[t=00:20:42] 附近，译文件保留“模群〔?〕”）与 `where DC is`（[t=00:37:40] 附近，译文件保留“〔?〕”）重听后仍未判定。`Corvallis 2 or 3` 的所指讲者未解释。
+- **〔?〕与未确认**：中文译文中 id 41 的“模群〔?〕”、id 74 的“〔?〕”保留。人名修正中，`Steve Kugler`→Steve Kudla、`Bacchus`→Bachas、`Danielson`→Beilinson 属于依据上下文的合理推断，尚未逐帧/逐条核实。
 - **笔记插入的 4 张图**（均由 `tools/notes_fig.py` 从录像抽取，存 `notes/figures/`，每讲 2–4 张，不单独成集）：
   - `p03_fig1.jpg`：[t=00:04:00]，完整画面，双群表 $GL_n/SL_n/SO_{2n+1}$ 与 $GL_n/PGL_n/Sp_{2n}$。
   - `p03_fig2.jpg`：[t=00:21:20]，上黑板，$A_G(C)=Shv(Bun_G C)$ 与 de Rham/Betti/restricted 三分，右侧“局部常值向量丛族”。
   - `p03_fig3.jpg`：[t=00:48:00]，下黑板，线缺陷：Hecke operators $\leftrightarrow$ 't Hooft loops，trace functions of reps $\leftrightarrow$ Wilson loops。
   - `p03_fig4.jpg`：[t=01:00:00]，下黑板，带穿孔曲面与红点，$Z(\Sigma)=\bigotimes Z(S^1)$ 及“局部域”标注。
-- **完成度**：ASR 段 140；fixes 63 条（命中 62、替换 95 处）；blocks 134；sections 8；翻译 13 批（`--per 11`，最后一批 2 块），翻译条目 134/134，缺失 0；本笔记共 **7995** 个汉字。
+- **完成度**：ASR 段 140；fixes 74 条（命中 73、替换 109 处）；blocks 134；sections 8；翻译 13 批（`--per 11`，最后一批 2 块），翻译条目 134/134，缺失 0；本笔记共 **7984** 个汉字。

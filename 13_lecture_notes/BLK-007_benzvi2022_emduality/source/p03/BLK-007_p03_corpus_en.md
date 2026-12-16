@@ -54,7 +54,7 @@ Now, another example was if I have algebraic curve, so C is a smooth projective 
 
 **[00:05:55–00:06:18]** §1 从 Maxwell 方程到 Langlands 纲领：电磁对偶与算术拓扑的开场 · 引子
 
-But another, sorry, maybe I'll put this over here, curve over the algebraic closure of a finite field behaves like a two-manifold, but now we have other kind of two-manifolds, which are very important, and again appeared in Sol's talks, which are local fields. So if I have something like a finite extension of Q_p, so the completion, maybe I should call it Fb, I don't know.
+But another, sorry, maybe I'll put this over here, curve over the algebraic closure of a finite field behaves like a two-manifold, but now we have other kind of two-manifolds, which are very important, and again appeared in Sol's talks, which are local fields. So if I have something like a finite extension of Q_p, so the completion, maybe I should call it F_v, I don't know.
 
 **[00:06:18–00:06:40]** §1 从 Maxwell 方程到 Langlands 纲领：电磁对偶与算术拓扑的开场 · 引子
 
@@ -172,7 +172,7 @@ This is going to be, let me write some letters and then we can try to parse them
 
 **[00:19:47–00:20:15]** §3 几何 Langlands 即镜像对称：Hitchin 模空间上的 A 模型与 B 模型 · 构造
 
-So the thing you should have in mind for a sheave is like a local system of coefficients, a locally constant coefficient system or a flat connection. So I'm doing some kind of topological coefficient system here. And there's lots of ways of parsing this word in different settings. In fact, there's three different versions. There's something called the de Rham version and the Betti version. And now there's something called the restricted version. There's three versions of them, but roughly you should think of these as constructible sheaves or D-modules.
+So the thing you should have in mind for a sheaf is like a local system of coefficients, a locally constant coefficient system or a flat connection. So I'm doing some kind of topological coefficient system here. And there's lots of ways of parsing this word in different settings. In fact, there's three different versions. There's something called the de Rham version and the Betti version. And now there's something called the restricted version. There's three versions of them, but roughly you should think of these as constructible sheaves or D-modules.
 
 **[00:20:15–00:20:42]** §3 几何 Langlands 即镜像对称：Hitchin 模空间上的 A 模型与 B 模型 · 构造
 
@@ -203,7 +203,7 @@ So here I have F, say, let's say I have a number field, finite extension of Q_p.
 
 **[00:23:18–00:23:49]** §4 局部 Langlands 的范畴形式与阿代尔语言 · 定理
 
-And again, this appeared in Sol's talks. I take G and I look at the periodic points of G. So look at G of my field F. By the way, I guess I'm being unfair to the Archimedean fields. So really, I should also have a slot here for somewhere. There's yet another two manifolds, which is something like R. Archimedean local fields sit in here too. But let me just continue to be unfair to them. So what the local Langlands correspondence is about is about representation theory of
+And again, this appeared in Sol's talks. I take G and I look at the p-adic points of G. So look at G of my field F. By the way, I guess I'm being unfair to the Archimedean fields. So really, I should also have a slot here for somewhere. There's yet another two manifolds, which is something like R. Archimedean local fields sit in here too. But let me just continue to be unfair to them. So what the local Langlands correspondence is about is about representation theory of
 
 **[00:23:49–00:24:19]** §4 局部 Langlands 的范畴形式与阿代尔语言 · 定理
 
@@ -255,7 +255,7 @@ I don't fix which primes I'm doing something interesting yet, I'm allowing them 
 
 **[00:30:01–00:30:25]** §4 局部 Langlands 的范畴形式与阿代尔语言 · 定理
 
-Secretly, you could think at all other points I'm putting the vacuum, putting the identity operator. So you might think I'm doing something at every single point, but at only finally many points am I doing something interesting. And that's what correlation functions are about. So the basic things one does in quantum field theory already have an adelic flavor if you choose to say them that way. The adelic just means I'm not going to tell you which finally many points, can basically take the union over all of them.
+Secretly, you could think at all other points I'm putting the vacuum, putting the identity operator. So you might think I'm doing something at every single point, but at only finitely many points am I doing something interesting. And that's what correlation functions are about. So the basic things one does in quantum field theory already have an adelic flavor if you choose to say them that way. The adelic just means I'm not going to tell you which finitely many points, can basically take the union over all of them.
 
 **[00:30:26–00:31:11]** §4 局部 Langlands 的范畴形式与阿代尔语言 · 定理
 
@@ -314,7 +314,7 @@ And this is exactly related to what's known as the Arthur nilpotent. This is par
 
 **[00:37:09–00:37:37]** §5 零维缺陷：局部算子、Coulomb 分支与 Arthur–Venkatesh 结构 · 构造
 
-Venkatesh conjectures having to do with kind of derived structure, derived structures in the Langlands correspondence, and he found some exterior algebra that acted on these cohomology of locally symmetric spaces. He found some interesting exterior algebra, and that exterior algebra is part of this rig of local operators.
+Venkatesh conjectures having to do with kind of derived structure, derived structures in the Langlands correspondence, and he found some exterior algebra that acted on these cohomology of locally symmetric spaces. He found some interesting exterior algebra, and that exterior algebra is part of this ring of local operators.
 
 **[00:37:37–00:38:02]** §5 零维缺陷：局部算子、Coulomb 分支与 Arthur–Venkatesh 结构 · 构造
 
@@ -349,15 +349,15 @@ So you can imagine this is an example of a defect is having a magnetic monopole.
 
 **[00:41:00–00:41:29]** §6 一维缺陷：Hecke 算子、't Hooft 圈与 Wilson 圈 · 构造
 
-Along the world line of a monopole, my U-1 connection kind of becomes singular. So my U-1 bundle is only defined on the complement of this loop, and the way I can detect that there's something going on there is by Gauss's law. I can kind of take this magnetic monopole and take a little two-sphere around it, and I'm in four dimensions, so the link of a line is a two-sphere, and you integrate your F on this two-sphere, and that tells you how many monopoles are inside of there.
+Along the world line of a monopole, my U(1) connection kind of becomes singular. So my U(1) bundle is only defined on the complement of this loop, and the way I can detect that there's something going on there is by Gauss's law. I can kind of take this magnetic monopole and take a little two-sphere around it, and I'm in four dimensions, so the link of a line is a two-sphere, and you integrate your F on this two-sphere, and that tells you how many monopoles are inside of there.
 
 **[00:41:30–00:42:00]** §6 一维缺陷：Hecke 算子、't Hooft 圈与 Wilson 圈 · 构造
 
-That's a magnetic flux through there. So, you, um, the, the, the, a 't Hooft loop is the non-abelian version of creating a monopole. And, um, so, how are you, how does this look like an operator? Okay, no, sorry, maybe I should, before I go too often. So, so the idea is that I'm going to introduce singularities in my fields, that's this defect, I'm going to measure them by some integral, like a churn class thing, by an unlinking sphere.
+That's a magnetic flux through there. So, you, um, the, the, the, a 't Hooft loop is the non-abelian version of creating a monopole. And, um, so, how are you, how does this look like an operator? Okay, no, sorry, maybe I should, before I go too often. So, so the idea is that I'm going to introduce singularities in my fields, that's this defect, I'm going to measure them by some integral, like a Chern class thing, by an unlinking sphere.
 
 **[00:42:00–00:42:32]** §6 一维缺陷：Hecke 算子、't Hooft 圈与 Wilson 圈 · 构造
 
-So that's the monopole number. In the non-ebellion case, the analog of monopole number, this analog of the monopole number ends up being given, labeled by an irreducible representation of the Langlands dual group. I mean, you can really think about it as really given by some conjugacy class in your, in your, okay, maybe let me not spell this out, but you just see what the label, this has to do with solving Yang-Mills equations on this sphere.
+So that's the monopole number. In the non-abelian case, the analog of monopole number, this analog of the monopole number ends up being given, labeled by an irreducible representation of the Langlands dual group. I mean, you can really think about it as really given by some conjugacy class in your, in your, okay, maybe let me not spell this out, but you just see what the label, this has to do with solving Yang-Mills equations on this sphere.
 
 **[00:42:32–00:43:00]** §6 一维缺陷：Hecke 算子、't Hooft 圈与 Wilson 圈 · 构造
 
@@ -460,7 +460,7 @@ So the point is that what surface defects, what these co-dimension two operators
 
 **[00:55:34–00:56:36]** §7 二维缺陷：水平结构、链接与局部–整体相容性 · 构造
 
-Study like things like Γ_0(N) for some N. And this is how one inserts this, is exactly by studying, allowing some defects in the theory. OK. So on the Galois side, I might study. So on the automorphic side, I study automorphic forms for some Conger and Subgroup, I put some level condition. On the Galois side, this corresponds to looking at, you look at local systems, local systems on the complement of your link. Or you look at Galois representations, representations that are allowed to be ramified, allowed to have singularities at some collection of primes.
+Study like things like Γ_0(N) for some N. And this is how one inserts this, is exactly by studying, allowing some defects in the theory. OK. So on the Galois side, I might study. So on the automorphic side, I study automorphic forms for some congruence subgroup, I put some level condition. On the Galois side, this corresponds to looking at, you look at local systems, local systems on the complement of your link. Or you look at Galois representations, representations that are allowed to be ramified, allowed to have singularities at some collection of primes.
 
 **[00:56:38–00:57:06]** §7 二维缺陷：水平结构、链接与局部–整体相容性 · 构造
 
@@ -468,7 +468,7 @@ And so you just modify your theory by adding, you're now allowed to add all thes
 
 **[00:57:08–00:57:38]** §7 二维缺陷：水平结构、链接与局部–整体相容性 · 构造
 
-So I can understand what, if I want to know what I'm allowed to put along a sum manifold, I can think of what are the kind of states on the kind of link of that sum manifold. So let me just, let's draw a picture here. Let me just drop a dimension so it's easier to draw. So if I want to understand, so here I'm drawing my three manifold, but now maybe I'm drawing it as if it's a two manifold. Here's my
+So I can understand what, if I want to know what I'm allowed to put along a submanifold, I can think of what are the kind of states on the kind of link of that submanifold. So let me just, let's draw a picture here. Let me just drop a dimension so it's easier to draw. So if I want to understand, so here I'm drawing my three manifold, but now maybe I'm drawing it as if it's a two manifold. Here's my
 
 **[00:57:38–00:58:03]** §7 二维缺陷：水平结构、链接与局部–整体相容性 · 构造
 
@@ -515,7 +515,7 @@ Should look like a geometric Langlands conjecture, which is, you know, what this
 
 **[01:02:34–01:02:59]** §8 问答：相对 Langlands、Fargues–Scholze 与学科难度 · qa
 
-This factorization structure, which is an idea that's really coming directly out of OPE in physics. So in the Fargues–Scholze, even though there's no mention of physics, this idea of OPE in two-dimensional conformal filter is really there. So these ideas really do propagate, and it filters through the work of Beilinson and Drinfeld, and the physics gets removed, and by the time Scholze's doing it, it's not mentioned anymore.
+This factorization structure, which is an idea that's really coming directly out of OPE in physics. So in the Fargues–Scholze, even though there's no mention of physics, this idea of OPE in two-dimensional conformal field theory is really there. So these ideas really do propagate, and it filters through the work of Beilinson and Drinfeld, and the physics gets removed, and by the time Scholze's doing it, it's not mentioned anymore.
 
 **[01:02:59–01:03:29]** §8 问答：相对 Langlands、Fargues–Scholze 与学科难度 · qa
 

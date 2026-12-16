@@ -74,9 +74,9 @@ Fourier 变换的推广，或者 Fourier 变换的应用——这一点在 Sol �
 
 **[00:05:55–00:06:18]** §1 从 Maxwell 方程到 Langlands 纲领：电磁对偶与算术拓扑的开场 · 引子
 
-> But another, sorry, maybe I'll put this over here, curve over the algebraic closure of a finite field behaves like a two-manifold, but now we have other kind of two-manifolds, which are very important, and again appeared in Sol's talks, which are local fields. So if I have something like a finite extension of Q_p, so the completion, maybe I should call it Fb, I don't know.
+> But another, sorry, maybe I'll put this over here, curve over the algebraic closure of a finite field behaves like a two-manifold, but now we have other kind of two-manifolds, which are very important, and again appeared in Sol's talks, which are local fields. So if I have something like a finite extension of Q_p, so the completion, maybe I should call it F_v, I don't know.
 
-但另一个，抱歉，也许我把这个放在这边：有限域的代数闭包上的曲线表现得像一个二维流形；但现在还有另一类二维流形，它们非常重要，而且同样出现在 Sol 的报告里，那就是局部域。所以如果我有类似 Q_p 的有限扩张，也就是完备化，也许我该叫它 Fb，我不知道。
+但另一个，抱歉，也许我把这个放在这边：有限域的代数闭包上的曲线表现得像一个二维流形；但现在还有另一类二维流形，它们非常重要，而且同样出现在 Sol 的报告里，那就是局部域。所以如果我有类似 Q_p 的有限扩张，也就是完备化，也许我该叫它 F_v，我不知道。
 
 **[00:06:18–00:06:40]** §1 从 Maxwell 方程到 Langlands 纲领：电磁对偶与算术拓扑的开场 · 引子
 
@@ -248,7 +248,7 @@ Fourier 变换的推广，或者 Fourier 变换的应用——这一点在 Sol �
 
 **[00:19:47–00:20:15]** §3 几何 Langlands 即镜像对称：Hitchin 模空间上的 A 模型与 B 模型 · 构造
 
-> So the thing you should have in mind for a sheave is like a local system of coefficients, a locally constant coefficient system or a flat connection. So I'm doing some kind of topological coefficient system here. And there's lots of ways of parsing this word in different settings. In fact, there's three different versions. There's something called the de Rham version and the Betti version. And now there's something called the restricted version. There's three versions of them, but roughly you should think of these as constructible sheaves or D-modules.
+> So the thing you should have in mind for a sheaf is like a local system of coefficients, a locally constant coefficient system or a flat connection. So I'm doing some kind of topological coefficient system here. And there's lots of ways of parsing this word in different settings. In fact, there's three different versions. There's something called the de Rham version and the Betti version. And now there's something called the restricted version. There's three versions of them, but roughly you should think of these as constructible sheaves or D-modules.
 
 所以对层，你心里该想的是像局部系数系统、局部常值系数系统或平坦联络。所以我在这里做某种拓扑的系数系统。而在不同设定里解析这个词有很多方式。实际上有三种不同的版本。有一种叫 de Rham 版本，还有 Betti 版本。现在还有一种叫 restricted 版本。它们有三个版本，但大致你应该把这些想成可构造层或 D-模。
 
@@ -293,9 +293,9 @@ Fourier 变换的推广，或者 Fourier 变换的应用——这一点在 Sol �
 
 **[00:23:18–00:23:49]** §4 局部 Langlands 的范畴形式与阿代尔语言 · 定理
 
-> And again, this appeared in Sol's talks. I take G and I look at the periodic points of G. So look at G of my field F. By the way, I guess I'm being unfair to the Archimedean fields. So really, I should also have a slot here for somewhere. There's yet another two manifolds, which is something like R. Archimedean local fields sit in here too. But let me just continue to be unfair to them. So what the local Langlands correspondence is about is about representation theory of
+> And again, this appeared in Sol's talks. I take G and I look at the p-adic points of G. So look at G of my field F. By the way, I guess I'm being unfair to the Archimedean fields. So really, I should also have a slot here for somewhere. There's yet another two manifolds, which is something like R. Archimedean local fields sit in here too. But let me just continue to be unfair to them. So what the local Langlands correspondence is about is about representation theory of
 
-而且这同样出现在 Sol 的报告里。我取 G，然后看 G 的周期点。也就是看我的域 F 上的 G。顺便说一句，我想我对 Archimedes 域不公平了。所以实际上，我这里也应该为某个东西留一个格子。还有另一类二维流形，大概是 R 之类的。Archimedes 局部域也坐在这里。但让我继续对它们不公平吧。那么局部 Langlands 对应所关于的，是关于……的表示论
+而且这同样出现在 Sol 的报告里。我取 G，然后看 G 的p-进点。也就是看我的域 F 上的 G。顺便说一句，我想我对 Archimedes 域不公平了。所以实际上，我这里也应该为某个东西留一个格子。还有另一类二维流形，大概是 R 之类的。Archimedes 局部域也坐在这里。但让我继续对它们不公平吧。那么局部 Langlands 对应所关于的，是关于……的表示论
 
 **[00:23:49–00:24:19]** §4 局部 Langlands 的范畴形式与阿代尔语言 · 定理
 
@@ -371,7 +371,7 @@ R 的表示，也许是自伴算子，你知道，在 R 的对偶上作谱分解
 
 **[00:30:01–00:30:25]** §4 局部 Langlands 的范畴形式与阿代尔语言 · 定理
 
-> Secretly, you could think at all other points I'm putting the vacuum, putting the identity operator. So you might think I'm doing something at every single point, but at only finally many points am I doing something interesting. And that's what correlation functions are about. So the basic things one does in quantum field theory already have an adelic flavor if you choose to say them that way. The adelic just means I'm not going to tell you which finally many points, can basically take the union over all of them.
+> Secretly, you could think at all other points I'm putting the vacuum, putting the identity operator. So you might think I'm doing something at every single point, but at only finitely many points am I doing something interesting. And that's what correlation functions are about. So the basic things one does in quantum field theory already have an adelic flavor if you choose to say them that way. The adelic just means I'm not going to tell you which finitely many points, can basically take the union over all of them.
 
 暗地里，你可以想成在所有其他点我都放着真空，放着恒等算子。所以你可能会想我在每一个点都做了些什么，但我只在有限多个点上做有趣的事。这就是关联函数所关于的。所以量子场论里做的基本事情，如果你选择那样说，已经带有阿代尔的味道。阿代尔只是说我不会告诉你哪些有限多个点，基本上可以取遍所有有限集合的并。
 
@@ -458,7 +458,7 @@ R 的表示，也许是自伴算子，你知道，在 R 的对偶上作谱分解
 
 **[00:37:09–00:37:37]** §5 零维缺陷：局部算子、Coulomb 分支与 Arthur–Venkatesh 结构 · 构造
 
-> Venkatesh conjectures having to do with kind of derived structure, derived structures in the Langlands correspondence, and he found some exterior algebra that acted on these cohomology of locally symmetric spaces. He found some interesting exterior algebra, and that exterior algebra is part of this rig of local operators.
+> Venkatesh conjectures having to do with kind of derived structure, derived structures in the Langlands correspondence, and he found some exterior algebra that acted on these cohomology of locally symmetric spaces. He found some interesting exterior algebra, and that exterior algebra is part of this ring of local operators.
 
 Venkatesh 猜想涉及 Langlands 对应中的导出结构，而他找到了某个作用在这些局部对称空间的上同调上的外代数。他找到了一些有趣的外代数，而那个外代数是这个局部算子环的一部分。
 
@@ -509,19 +509,19 @@ Venkatesh 猜想涉及 Langlands 对应中的导出结构，而他找到了某�
 
 **[00:41:00–00:41:29]** §6 一维缺陷：Hecke 算子、't Hooft 圈与 Wilson 圈 · 构造
 
-> Along the world line of a monopole, my U-1 connection kind of becomes singular. So my U-1 bundle is only defined on the complement of this loop, and the way I can detect that there's something going on there is by Gauss's law. I can kind of take this magnetic monopole and take a little two-sphere around it, and I'm in four dimensions, so the link of a line is a two-sphere, and you integrate your F on this two-sphere, and that tells you how many monopoles are inside of there.
+> Along the world line of a monopole, my U(1) connection kind of becomes singular. So my U(1) bundle is only defined on the complement of this loop, and the way I can detect that there's something going on there is by Gauss's law. I can kind of take this magnetic monopole and take a little two-sphere around it, and I'm in four dimensions, so the link of a line is a two-sphere, and you integrate your F on this two-sphere, and that tells you how many monopoles are inside of there.
 
 沿着单极子的世界线，我的 U(1) 联络变得奇异。所以我的 U(1) 丛只在这个圈的补集上有定义，而我能探测到那里有事情发生的方式是 Gauss 定律。我可以把这个磁单极子拿来，在它周围取一个小二维球面，而我在四维里，所以一条线的链环是一个二维球面，你在这个二维球面上积分你的 F，那会告诉你里面有多少个单极子。
 
 **[00:41:30–00:42:00]** §6 一维缺陷：Hecke 算子、't Hooft 圈与 Wilson 圈 · 构造
 
-> That's a magnetic flux through there. So, you, um, the, the, the, a 't Hooft loop is the non-abelian version of creating a monopole. And, um, so, how are you, how does this look like an operator? Okay, no, sorry, maybe I should, before I go too often. So, so the idea is that I'm going to introduce singularities in my fields, that's this defect, I'm going to measure them by some integral, like a churn class thing, by an unlinking sphere.
+> That's a magnetic flux through there. So, you, um, the, the, the, a 't Hooft loop is the non-abelian version of creating a monopole. And, um, so, how are you, how does this look like an operator? Okay, no, sorry, maybe I should, before I go too often. So, so the idea is that I'm going to introduce singularities in my fields, that's this defect, I'm going to measure them by some integral, like a Chern class thing, by an unlinking sphere.
 
 那是穿过那里的磁通量。所以，呃，这个，'t Hooft 圈是制造单极子的非阿贝尔版本。那么，它看起来怎么像一个算子？好，不，抱歉，也许我应该，在我走得太频繁之前。所以，想法是：我要在我的场里引入奇点，这就是这个缺陷，我要用某个积分来测量它们，像是 Chern 类的东西，用环绕球面来测。
 
 **[00:42:00–00:42:32]** §6 一维缺陷：Hecke 算子、't Hooft 圈与 Wilson 圈 · 构造
 
-> So that's the monopole number. In the non-ebellion case, the analog of monopole number, this analog of the monopole number ends up being given, labeled by an irreducible representation of the Langlands dual group. I mean, you can really think about it as really given by some conjugacy class in your, in your, okay, maybe let me not spell this out, but you just see what the label, this has to do with solving Yang-Mills equations on this sphere.
+> So that's the monopole number. In the non-abelian case, the analog of monopole number, this analog of the monopole number ends up being given, labeled by an irreducible representation of the Langlands dual group. I mean, you can really think about it as really given by some conjugacy class in your, in your, okay, maybe let me not spell this out, but you just see what the label, this has to do with solving Yang-Mills equations on this sphere.
 
 所以那就是单极子数。在非阿贝尔情形，单极子数的类比，这个单极子数的类比最终是由 Langlands 对偶群的一个不可约表示来标记的。我是说，你真的可以把它想成由你的某个共轭类给出的，在你的——好，也许让我不要把这讲清楚，但你只看到这个标记是什么，这与在这个球面上解 Yang–Mills 方程有关。
 
@@ -674,7 +674,7 @@ Venkatesh 猜想涉及 Langlands 对应中的导出结构，而他找到了某�
 
 **[00:55:34–00:56:36]** §7 二维缺陷：水平结构、链接与局部–整体相容性 · 构造
 
-> Study like things like Γ_0(N) for some N. And this is how one inserts this, is exactly by studying, allowing some defects in the theory. OK. So on the Galois side, I might study. So on the automorphic side, I study automorphic forms for some Conger and Subgroup, I put some level condition. On the Galois side, this corresponds to looking at, you look at local systems, local systems on the complement of your link. Or you look at Galois representations, representations that are allowed to be ramified, allowed to have singularities at some collection of primes.
+> Study like things like Γ_0(N) for some N. And this is how one inserts this, is exactly by studying, allowing some defects in the theory. OK. So on the Galois side, I might study. So on the automorphic side, I study automorphic forms for some congruence subgroup, I put some level condition. On the Galois side, this corresponds to looking at, you look at local systems, local systems on the complement of your link. Or you look at Galois representations, representations that are allowed to be ramified, allowed to have singularities at some collection of primes.
 
 研究像对某个 N 的 Γ_0(N) 这样的东西。而这就是插入它的方式，恰恰是通过研究、允许理论中的一些缺陷。好。那么在 Galois 侧，我也许研究。所以在自守侧，我为某个同余子群研究自守形式，我加上某个水平条件。在 Galois 侧，这对应于看，你看局部系统，你的链接的补集上的局部系统。或者你看 Galois 表示，允许分歧的表示，允许在某些素数集合上有奇点的表示。
 
@@ -686,9 +686,9 @@ Venkatesh 猜想涉及 Langlands 对应中的导出结构，而他找到了某�
 
 **[00:57:08–00:57:38]** §7 二维缺陷：水平结构、链接与局部–整体相容性 · 构造
 
-> So I can understand what, if I want to know what I'm allowed to put along a sum manifold, I can think of what are the kind of states on the kind of link of that sum manifold. So let me just, let's draw a picture here. Let me just drop a dimension so it's easier to draw. So if I want to understand, so here I'm drawing my three manifold, but now maybe I'm drawing it as if it's a two manifold. Here's my
+> So I can understand what, if I want to know what I'm allowed to put along a submanifold, I can think of what are the kind of states on the kind of link of that submanifold. So let me just, let's draw a picture here. Let me just drop a dimension so it's easier to draw. So if I want to understand, so here I'm drawing my three manifold, but now maybe I'm drawing it as if it's a two manifold. Here's my
 
-所以我能理解，如果我想知道我可以在一个三维流形上放什么，我可以想那个三维流形的链接上有什么样的态。那么让我——我们在这里画幅图。让我降一维，这样好画一些。所以如果我想理解，这里我画我的三维流形，但现在也许我把它画得像一个二维流形。这是我的
+所以我能理解，如果我想知道我可以在一个子流形上放什么，我可以想那个子流形的链接上有什么样的态。那么让我——我们在这里画幅图。让我降一维，这样好画一些。所以如果我想理解，这里我画我的子流形，但现在也许我把它画得像一个二维流形。这是我的
 
 **[00:57:38–00:58:03]** §7 二维缺陷：水平结构、链接与局部–整体相容性 · 构造
 
@@ -755,7 +755,7 @@ Venkatesh 猜想涉及 Langlands 对应中的导出结构，而他找到了某�
 
 **[01:02:34–01:02:59]** §8 问答：相对 Langlands、Fargues–Scholze 与学科难度 · qa
 
-> This factorization structure, which is an idea that's really coming directly out of OPE in physics. So in the Fargues–Scholze, even though there's no mention of physics, this idea of OPE in two-dimensional conformal filter is really there. So these ideas really do propagate, and it filters through the work of Beilinson and Drinfeld, and the physics gets removed, and by the time Scholze's doing it, it's not mentioned anymore.
+> This factorization structure, which is an idea that's really coming directly out of OPE in physics. So in the Fargues–Scholze, even though there's no mention of physics, this idea of OPE in two-dimensional conformal field theory is really there. So these ideas really do propagate, and it filters through the work of Beilinson and Drinfeld, and the physics gets removed, and by the time Scholze's doing it, it's not mentioned anymore.
 
 这个因子化结构，这个想法是直接从物理学中的 OPE 来的。所以在 Fargues–Scholze 里，尽管没有提到物理学，二维共形场论中 OPE 的这个想法确实在那里。所以这些想法确实在传播，它渗透过 Beilinson 和 Drinfeld 的工作，物理学被去掉了，到 Scholze 做它的时候，已经不再提了。
 
