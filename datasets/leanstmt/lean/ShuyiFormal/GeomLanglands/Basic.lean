@@ -5,8 +5,8 @@
 不声称任何几何 Langlands 定理的证明）。四个对象对应 adic 空间/perfectoid
 这一层最靠前的类型：
 
-* `HuberPair`：交换环 + 拓扑 + 开子环（Huber 对的第一层骨架，
-  adic 性与完备性留作后续谓词）；
+* `HuberPair`：拓扑环 + 开子环，且 `A⁺` 的诱导拓扑是某个有限生成理想的
+  adic 拓扑（Huber 对的 adic 条件）；完备性仍留作后续谓词；
 * `Spa`：Huber 对的 adic 谱的赋值层——所有 `A⁺` 上有界、且对 `A` 的拓扑连续、
   取值集合序连通的赋值，模 Wedhorn 的等价关系 `IsEquiv`；
 * `Perfectoid`：显式 `p` 的 perfectoid 环，Frobenius 满射作为字段；
@@ -20,8 +20,11 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.CharP.Pi
 import Mathlib.Algebra.CharP.Subring
 import Mathlib.Algebra.Ring.Subring.Basic
+import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Topology.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.Topology.Order.Basic
 import Mathlib.Topology.Order.MonotoneContinuity
 
@@ -31,18 +34,21 @@ universe u
 
 namespace ShuyiFormal.GeomLanglands
 
-/-- Huber 对的第一层骨架：一个交换环 `A`，带拓扑与开子环 `A⁺`。
+/-- Huber 对：`A` 是拓扑交换环，`A⁺` 是开子环，且 `A⁺` 的诱导拓扑是某个
+有限生成理想 `I`（ideal of definition）的 `I`-adic 拓扑。
 
-`A⁺` 由 `A⁺⁺` 的某个理想 of definition 给出的 adic 性、以及完备性
-尚未接入，留作后续谓词；本结构不写任何空 `Prop` 字段。 -/
+adic 条件用 mathlib 的 `Ideal.adicTopology` / `Ideal.FG` 陈述，不引入自造占位；
+完备性尚未接入，留作后续谓词。本结构不写任何空 `Prop` 字段。 -/
 structure HuberPair where
   A : Type u
   [commRing : CommRing A]
   [topology : TopologicalSpace A]
+  [isTopologicalRing : IsTopologicalRing A]
   Aplus : Subring A
   isOpen : IsOpen (Aplus : Set A)
+  isAdic : ∃ I : Ideal Aplus, I.FG ∧ IsAdic I
 
-attribute [instance] HuberPair.commRing HuberPair.topology
+attribute [instance] HuberPair.commRing HuberPair.topology HuberPair.isTopologicalRing
 
 /-- adic 谱的赋值点：值群 `Γ` 上、在 `A⁺` 上取值 `≤ 1`、且对 `A` 的拓扑连续的赋值。
 
