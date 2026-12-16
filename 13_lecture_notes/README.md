@@ -75,8 +75,8 @@
 ## 排队与每日节拍
 
 手上的视频不止这三条，队列账本在 [`视频语料排队_2026-11.md`](视频语料排队_2026-11.md) 与
-[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 **157 条**：原有 60 条（Gaitsgory 2021、Gan 2025、Simpson 2024、Lin Chen 2023 前七讲、Sheridan 2013 HMS 十一讲、Nekrasov 2026 Gauge Origami 五讲、Nekrasov 其他讲座 18 个候选，见 `queue/Nekrasov视频清单_2026-12.md`）＋ **2026-12-16 新批 93 条**：Nakajima Coulomb branches 3、Yale Geometric Langlands 6、SIMIS 2025 北上暑校 28、Costello 2020 合集 17、Gaiotto 1、Witten 2018 1、Ben-Zvi 2007 Oxford 10、Buzzard MSRI 20、Lafforgue 1、Philsang Yoo 1、Balodis 2、Witten 2021 Knots 1、ICBS 2025 1、Langlands 简介 1；明细见 `queue/新批视频清单_2026-12-16.md`）＋ **2026-12-16 补入 4 条**：Ben-Zvi INI 2022 四讲（BLK-007，已完成）。每天 **22:30 只做一个单元、≤100 分钟视频**，跑不完次日照原单元续做，
-不追进度。PACM 来源的录像**只做中文导读**（页面明写不得转载），不做逐字稿；只有可自由引用的
+[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 **157 条**：原有 60 条（Gaitsgory 2021、Gan 2025、Simpson 2024、Lin Chen 2023 前七讲、Sheridan 2013 HMS 十一讲、Nekrasov 2026 Gauge Origami 五讲、Nekrasov 其他讲座 18 个候选，见 `queue/Nekrasov视频清单_2026-12.md`）＋ **2026-12-16 新批 93 条**：Nakajima Coulomb branches 3、Yale Geometric Langlands 6、SIMIS 2025 北上暑校 28、Costello 2020 合集 17、Gaiotto 1、Witten 2018 1、Ben-Zvi 2007 Oxford 10、Buzzard MSRI 20、Lafforgue 1、Philsang Yoo 1、Balodis 2、Witten 2021 Knots 1、ICBS 2025 1、Langlands 简介 1；明细见 `queue/新批视频清单_2026-12-16.md`）＋ **2026-12-16 补入 4 条**：Ben-Zvi INI 2022 四讲（BLK-007，已完成）。每天 **22:30 起做两个单元、总时长 ≤180 分钟**（先完整做完第一个单元；单讲 >100 分钟仍按 90 分钟切段），跑不完次日照原单元续做，
+不追进度。以后主人给的链接批次**一律全部入队**：去重后按整系列 / 多 P 展开，先进队列，再挑一讲开工。PACM 来源的录像**只做中文导读**（页面明写不得转载），不做逐字稿；只有可自由引用的
 公开讲座才走 `BLK-`/逐页转写的全量路线。
 
 ## 准入标准
