@@ -1,0 +1,1350 @@
+% =====================================================================
+%  ch01.tex -- 二次微分、DT 不变量与穿墙公式（Andrew Neitzke, IHES 报告）
+%  逐页中英对照：19 张幻灯，分 3 节
+%     §1 幻灯 1--6   特殊轨迹、S-壁与 DT 不变量
+%     §2 幻灯 7--12  穿墙公式的证明：路径提升与 Fock--Goncharov 坐标
+%     §3 幻灯 13--19 由穿墙引出的发展：高秩、WKB 与超凯勒度量
+%  幻灯编号 = 底本页脚印的页码（底本每页即一张幻灯）
+%  底本无标题页，第 1 页即 Preface；底本亦无任何插图
+% =====================================================================
+
+\setlength{\emergencystretch}{3em}
+
+% 剩余版面不足时先换页，避免小节标题落在页脚（只在本卷内定义，不改 preamble）
+\newdimen\chremain
+\newcommand{\nsp}[1]{%
+  \par
+  \ifdim\pagegoal=\maxdimen
+  \else
+    \chremain=\pagegoal \advance\chremain by -\pagetotal
+    \ifdim\chremain<#1\newpage \fi
+  \fi}
+
+\section{特殊轨迹、S-壁与 DT 不变量}
+\label{sec:special}
+
+\subsection{前言：特殊轨迹的计数即广义 DT 不变量}
+\slideno{1}
+
+\begin{src}
+1\quad Preface
+
+Counts of ``special trajectories'' of quadratic differentials (saddle points
+and closed trajectories) are a well-studied subject. Recently it has become
+clear that they are also examples of ``generalized Donaldson-Thomas
+invariants.''
+
+That's interesting in itself: a nice computable example in that theory. But
+embedding them into this context has also led to several ``external''
+developments:
+
+\begin{itemize}
+\item They obey a \emph{wall-crossing formula} written down by Kontsevich and
+  Soibelman, which governs how the special trajectories appear and disappear
+  as the quadratic differential is varied;
+\item They are important ingredients in a systematic scheme for analyzing the
+  asymptotics of differential equations (WKB);
+\item They are also key ingredients in a new construction of hyperkähler
+  (Ricci-flat) metrics;
+\item Maybe most interesting, they admit a natural \emph{generalization} to
+  ``higher-rank'' invariants --- attached to any Lie algebra of type ADE
+  (quadratic differentials are the $A_1$ case);
+\item They are part of the physics of $\mathcal{N}=2$ supersymmetric quantum
+  field theory.
+\end{itemize}
+
+In these talks I'll try to describe all of this stuff from a sort of unified
+perspective. This perspective is work in progress with Davide Gaiotto and Greg
+Moore --- an improvement of the approach we have described before. Some details
+can therefore be wrong but the basic picture is by now quite clear.
+\end{src}
+
+二次微分“特殊轨迹”（鞍点与闭轨迹）的计数是一个研究得相当成熟的题目。
+近来人们看清，它们同时也是“广义 Donaldson--Thomas 不变量”的实例。
+
+这件事本身就很有意思：不变量理论由此得到一个漂亮而可算的例子。
+但把特殊轨迹放进这一框架，还引出了若干“外部”发展：
+
+\begin{itemize}
+\item 它们服从 Kontsevich 与 Soibelman 写下的\emph{穿墙公式}；
+  该公式支配特殊轨迹随二次微分变动而出现与消失的方式；
+\item 它们是分析微分方程渐近性（WKB）的一套系统方案中的重要构件；
+\item 它们也是超凯勒（Ricci 平坦）度量的一种新构造中的关键构件；
+\item 也许最有趣的是，它们容许\emph{推广}为“高秩”不变量——可以挂到任何 ADE
+  型李代数上（二次微分是 $A_1$ 的情形）；
+\item 它们属于 $\mathcal{N}=2$ 超对称量子场论的物理。
+\end{itemize}
+
+在本次系列报告中，我试图从一种统一的视角描述上述全部内容。
+这一视角是与 Davide Gaiotto、Greg Moore 合作中正在成形的想法，
+也是对我们先前描述过的进路的一次改进。
+因此某些细节可能有错，但基本图像如今已经相当清楚。
+
+译者按：底本自带 1--16 的小节编号与英文小标题（各页首行），这些编号同时是公式编号
+如 (5.1)、(15.6) 的出处。它们照录在灰色原文区块内，与本卷的三节编号无关。
+
+\subsection{S-壁与特殊轨迹}
+\slideno{2}
+
+\begin{src}
+2\quad S-walls
+
+Fix a compact complex curve $C$. We are going to do a construction involving
+quadratic differentials on $C$:
+\[
+\phi_2(z)=f(z)\,dz^2 .
+\]
+
+Any $\phi_2$ determines a 1-parameter family of (singular) foliations
+$\mathcal{F}(\phi_2,\vartheta)$ of $C$. Leaves of
+$\mathcal{F}(\phi_2,\vartheta)$, or ``trajectories'', are paths along which
+$e^{-i\vartheta}\sqrt{\phi_2}$ is a \emph{real} 1-form. (In local coordinates:
+write $\phi_2=dw^2$, then the leaves are straight lines of inclination
+$\vartheta$ in the $w$-coordinate.)
+
+$\mathcal{F}(\phi_2,\vartheta)$ has singularities at the zeroes of $\phi_2$.
+At \emph{simple} zeroes, the singularity is 3-pronged. (Picture.) Assume for
+now that $\phi_2$ has \emph{only} simple zeroes. In essentially everything
+that follows, we will focus on the trajectories emerging from the zeroes. Call
+them ``separating trajectories'' or ``$\mathcal{S}$-walls.''
+
+It may happen that an $\mathcal{S}$-wall has \emph{both} ends on a zero. In
+that case we call it a ``special trajectory.'' These can come in two flavors:
+either \emph{saddle connections} or \emph{closed trajectories}. (Picture.)
+
+Our interest is in the question: how many special trajectories occur in
+$\mathcal{F}(\vartheta,\phi_2)$?
+
+First observation: special trajectories can occur at most at countably many
+$\vartheta$.
+
+Why? $\phi_2$ determines a double cover of $C$,
+\[
+\Sigma(\phi_2)=\{\lambda^2-\phi_2=0\}\subset T^*C .
+\]
+Each special trajectory of $\phi_2$ can be lifted in a canonical way to a
+1-cycle on $\Sigma(\phi_2)$; let $\gamma\in\Gamma=H_1(\Sigma,\mathbb{Z})$
+denote its homology class. Call $\gamma$ the ``charge'' of the trajectory.
+\end{src}
+
+固定一条紧复曲线 $C$。我们要在 $C$ 上做一件涉及二次微分的构造：
+\[
+\phi_2(z)=f(z)\,dz^2 .
+\]
+
+任一 $\phi_2$ 决定 $C$ 的一族单参数（奇异）叶状结构
+$\mathcal{F}(\phi_2,\vartheta)$。$\mathcal{F}(\phi_2,\vartheta)$ 的叶，
+或称“轨迹”，是沿着 $e^{-i\vartheta}\sqrt{\phi_2}$ 为\emph{实} $1$-形式的路径。
+（在局部坐标里：写 $\phi_2=dw^2$，则叶就是 $w$ 坐标中倾角为 $\vartheta$ 的直线。）
+
+$\mathcal{F}(\phi_2,\vartheta)$ 在 $\phi_2$ 的零点处有奇点。
+在\emph{单}零点处，奇点呈三叉形。（图。）暂设 $\phi_2$ 只有单零点。
+下文几乎所有内容都聚焦于自零点发出的轨迹，称它们为“分离轨迹”或“$\mathcal{S}$-壁”。
+
+可能发生这样的情况：一条 $\mathcal{S}$-壁的\emph{两端}都落在零点上。
+这时称它为“特殊轨迹”。它有两种类型：鞍连接，或者闭轨迹。（图。）
+
+我们关心的问题是：$\mathcal{F}(\vartheta,\phi_2)$ 中出现多少条特殊轨迹？
+
+第一个观察：特殊轨迹至多出现在可数个 $\vartheta$ 上。
+
+为什么？$\phi_2$ 决定 $C$ 的一个双覆盖
+\[
+\Sigma(\phi_2)=\{\lambda^2-\phi_2=0\}\subset T^*C .
+\]
+$\phi_2$ 的每条特殊轨迹都可以典范地提升为 $\Sigma(\phi_2)$ 上的一个 $1$-闭链；
+记它的同调类为 $\gamma\in\Gamma=H_1(\Sigma,\mathbb{Z})$。
+称 $\gamma$ 为该轨迹的“电荷”。
+
+\subsection{电荷与周期，穿刺点与二次微分空间}
+\slideno{3}
+
+\begin{src}
+Now, for \emph{any} $\gamma\in\Gamma$ we can define
+\[
+Z_\gamma=\oint_\gamma\lambda
+\]
+with $\lambda$ the tautological 1-form on $T^*C$. If $\gamma$ is the lift of a
+special trajectory, then we must have $Z_\gamma\in e^{i\vartheta}\mathbb{R}_-$.
+But there are only countably many $\gamma\in\Gamma$, so this equation can be
+satisfied only for countably many $\vartheta$. Moreover, once we fix $\gamma$,
+$\vartheta$ is determined.
+
+3\quad Punctures
+
+To reduce potential analytic hazards, fix $n>0$ marked points $z_1,\dots,z_n$
+on $C$ (``punctures''). Let $\mathcal{B}$ be the space of meromorphic
+quadratic differentials $\phi_2$ on $C$, with double poles at all of the
+$z_i$. (I believe all of my main statements will be true even without these
+punctures, but at some moments I will rely on them to simplify the arguments;
+also, the simplest explicit examples are cases with punctures.) Let
+$\mathcal{B}'\subset\mathcal{B}$ consist of $\phi_2$ with only \emph{simple}
+zeroes.
+
+In case with punctures, $\Sigma$ also has punctures: it is a double cover of
+$C\setminus\{z_1,\dots,z_n\}$.
+
+4\quad DT invariants
+
+Now assume we are in the ``generic'' situation: all $Z_\gamma$ are linearly
+independent over $\mathbb{R}$. (This is a condition on $\phi_2$.) In that case,
+the possible phenomena are relatively limited. Either isolated saddle
+connections, or pairs of closed trajectories, bounding an annulus
+\end{src}
+
+现在，对\emph{任一} $\gamma\in\Gamma$ 都可以定义
+\[
+Z_\gamma=\oint_\gamma\lambda ,
+\]
+其中 $\lambda$ 是 $T^*C$ 上的重言 $1$-形式。
+若 $\gamma$ 是某条特殊轨迹的提升，则必须有
+$Z_\gamma\in e^{i\vartheta}\mathbb{R}_-$。
+但 $\Gamma$ 中只有可数个 $\gamma$，故这个方程只能在可数个 $\vartheta$ 上成立。
+而且一旦固定 $\gamma$，$\vartheta$ 就确定了。
+
+\slidehead{3\quad 穿刺点}
+
+为减少解析上的隐患，在 $C$ 上固定 $n>0$ 个标记点 $z_1,\dots,z_n$（“穿刺点”）。
+设 $\mathcal{B}$ 是 $C$ 上在所有 $z_i$ 处都有二阶极点的亚纯二次微分 $\phi_2$ 构成的空间。
+（我相信即使没有这些穿刺点，我的主要论断也都成立；但有些地方我要靠它们简化论证；
+此外，最简单的显式例子恰是带穿刺点的情形。）设 $\mathcal{B}'\subset\mathcal{B}$
+由只有\emph{单}零点的 $\phi_2$ 组成。
+
+带穿刺点时，$\Sigma$ 也有穿刺点：它是 $C\setminus\{z_1,\dots,z_n\}$ 的双覆盖。
+
+\slidehead{4\quad DT 不变量}
+
+现在设我们处在“一般”情形：所有 $Z_\gamma$ 在 $\mathbb{R}$ 上线性无关。
+（这是对 $\phi_2$ 的一个条件。）此时可能出现的现象相对有限：
+要么是孤立的鞍连接，要么是一对闭轨迹，二者围出一个环带（下接次页）
+
+\nsp{9\baselineskip}
+\subsection{DT 不变量的定义}
+\slideno{4}
+
+\begin{src}
+[Strebel]. We define
+\[
+\Omega(\gamma;\phi_2)=
+\begin{cases}
+1  & \text{if } \mathcal{F}(\phi_2,\vartheta=\arg-Z_\gamma)
+     \text{ contains a saddle connection,}\\
+-2 & \text{if } \mathcal{F}(\phi_2,\vartheta=\arg-Z_\gamma)
+     \text{ contains a closed trajectory,}\\
+0  & \text{otherwise.}
+\end{cases}
+\]
+
+So the $\Omega(\gamma;\phi_2)$ are ``counting'' the special trajectories, while
+keeping track of their topological types.
+
+5\quad Wall-crossing
+
+As we vary the quadratic differential $\phi_2$, the integers
+$\Omega(\gamma;\phi_2)$ may change: special trajectories can
+appear/disappear. The changes occur at codimension-1 loci in the space
+$\mathcal{B}'$ of quadratic differentials --- call these ``walls.''
+(Pictures: examples of 2-3 and 2-$\infty$ wallcrossing.)
+
+The problem of ``wall-crossing'' is: given the $\Omega(\gamma;\phi_2)$ for one
+$\phi_2\in\mathcal{B}'$, to determine them at some other
+$\phi_2\in\mathcal{B}'$.
+
+Kontsevich-Soibelman wrote a remarkable formula, in an \emph{a priori}
+different context, which turns out to give a complete solution to this problem.
+The formula involves some surprising-looking ingredients. Let $A$ be the field
+of fractions of the group ring $\mathbb{Z}[\Gamma]$. For any $\gamma\in\Gamma$,
+define a formal automorphism $\mathcal{K}_\gamma$ of $A$ by
+\[
+\mathcal{K}_\gamma(\gamma')=\gamma'(1-\sigma(\gamma)\gamma)^{\langle\gamma,\gamma'\rangle}.
+\]
+Here we had to throw in the annoying object
+\[
+\sigma:H_1(\Sigma,\mathbb{Z})\to\{\pm1\}.
+\]
+A quadratic refinement of the mod 2 pairing. I will not define it
+\end{src}
+
+（承上页）
+
+[Strebel]。我们定义
+\[
+\Omega(\gamma;\phi_2)=
+\begin{cases}
+1  & \text{若 } \mathcal{F}(\phi_2,\vartheta=\arg-Z_\gamma)
+     \text{ 含一条鞍连接,}\\
+-2 & \text{若 } \mathcal{F}(\phi_2,\vartheta=\arg-Z_\gamma)
+     \text{ 含一条闭轨迹,}\\
+0  & \text{其他情形.}
+\end{cases}
+\]
+于是 $\Omega(\gamma;\phi_2)$ 在“计数”特殊轨迹，同时记录它们的拓扑类型。
+
+\slidehead{5\quad 穿墙}
+
+变动二次微分 $\phi_2$ 时，整数 $\Omega(\gamma;\phi_2)$ 可能改变：特殊轨迹会出现或消失。
+改变发生在二次微分空间 $\mathcal{B}'$ 中的余维 $1$ 轨迹上——称之为“墙”。
+（图：$2$-$3$ 与 $2$-$\infty$ 穿墙的例子。）
+
+“穿墙”问题即：给定一个 $\phi_2\in\mathcal{B}'$ 处的 $\Omega(\gamma;\phi_2)$，
+定出另一个 $\phi_2\in\mathcal{B}'$ 处的值。
+
+Kontsevich--Soibelman 在一个\emph{先验}不同的背景中写下一个非凡的公式，
+它恰好给出该问题的完整解答。公式用到一些看起来很意外的构件。
+设 $A$ 是群环 $\mathbb{Z}[\Gamma]$ 的分式域。
+对任一 $\gamma\in\Gamma$，定义 $A$ 的形式自同构 $\mathcal{K}_\gamma$ 为
+\[
+\mathcal{K}_\gamma(\gamma')=\gamma'(1-\sigma(\gamma)\gamma)^{\langle\gamma,\gamma'\rangle}.
+\]
+这里我们不得不塞进一个麻烦的对象
+\[
+\sigma:H_1(\Sigma,\mathbb{Z})\to\{\pm1\},
+\]
+即模 $2$ 配对的二次细化。除非有人问，我不去定义它（下接次页）
+
+\subsection{\texorpdfstring%
+  {穿墙公式：$\mathcal{K}_\gamma$ 与 KSWCF}%
+  {穿墙公式：K 算子与 KSWCF}}
+\slideno{5}
+
+\begin{src}
+unless someone asks; all we will use of it in what follows is
+\[
+\sigma(\gamma)=
+\begin{cases}
+-1 & \text{if there is a saddle conn. with charge } \gamma,\\
++1 & \text{if there is a closed loop with charge } \gamma.
+\end{cases}
+\]
+Now, we draw a picture: vertical axis $\vartheta$, horizontal axis any path in
+$\mathcal{B}'$. On the picture, put a curve $\ell_\gamma$ for each special
+trajectory, i.e.\ for each $\gamma$ with $\Omega(\gamma)\neq0$:
+$\ell_\gamma=\{e^{-i\vartheta}Z_\gamma\in\mathbb{R}_-\}$. Now, consider any
+small ``rectangular'' paths from $(\vartheta,u)$ to $(\vartheta',u')$ on this
+picture. Define
+\begin{equation}
+S(u)=\prod_{\gamma:\ \vartheta<\arg Z_\gamma<\vartheta'}
+\mathcal{K}_\gamma^{\Omega(\gamma;u)}. \tag{5.1}
+\end{equation}
+The KSWCF says
+\begin{equation}
+S(u)=S(u'). \tag{5.2}
+\end{equation}
+This equation is strong enough to determine all $\Omega(\gamma;u')$ given all
+$\Omega(\gamma;u)$!
+
+Examples:
+
+1. If $\langle\gamma_1,\gamma_2\rangle=1$ then
+\[
+\mathcal{K}_{\gamma_1}\mathcal{K}_{\gamma_2}
+=\mathcal{K}_{\gamma_2}\mathcal{K}_{\gamma_1+\gamma_2}\mathcal{K}_{\gamma_1}
+\]
+This one governs a situation where two saddle connections join into a third.
+
+2. If $\langle\gamma_1,\gamma_2\rangle=2$ then
+\[
+\mathcal{K}_{\gamma_1}\mathcal{K}_{\gamma_2}
+=\Bigl(\prod_{n=1}^{\infty}\mathcal{K}_{(n+1)\gamma_2+n\gamma_1}\Bigr)
+\mathcal{K}_{\gamma_1+\gamma_2}^{-2}
+\Bigl(\prod_{n=\infty}^{1}\mathcal{K}_{(n+1)\gamma_1+n\gamma_2}\Bigr).
+\]
+This one governs a pair of saddle connections joining into a closed loop plus
+an infinite tower of other saddle connections.
+
+KSWCF as stated also has an evident interpretation in terms of going around
+\emph{closed} loops in $(\vartheta,u)$ parameter space.
+\end{src}
+
+（承上页）
+
+……除非有人问。下文只用到
+\[
+\sigma(\gamma)=
+\begin{cases}
+-1 & \text{若存在电荷为 } \gamma \text{ 的鞍连接,}\\
++1 & \text{若存在电荷为 } \gamma \text{ 的闭环.}
+\end{cases}
+\]
+
+现在画一幅图：纵轴为 $\vartheta$，横轴为 $\mathcal{B}'$ 中的任一条路径。
+在图上为每条特殊轨迹画一条曲线 $\ell_\gamma$，即对每个满足
+$\Omega(\gamma)\neq0$ 的 $\gamma$ 取
+$\ell_\gamma=\{e^{-i\vartheta}Z_\gamma\in\mathbb{R}_-\}$。
+再考虑图上从 $(\vartheta,u)$ 到 $(\vartheta',u')$ 的任意小“矩形”路径。定义
+\begin{equation}
+S(u)=\prod_{\gamma:\ \vartheta<\arg Z_\gamma<\vartheta'}
+\mathcal{K}_\gamma^{\Omega(\gamma;u)}. \tag{5.1}
+\end{equation}
+KSWCF 断言
+\begin{equation}
+S(u)=S(u'). \tag{5.2}
+\end{equation}
+这个方程强到足以由全部 $\Omega(\gamma;u)$ 定出全部 $\Omega(\gamma;u')$！
+
+例子：
+
+1. 若 $\langle\gamma_1,\gamma_2\rangle=1$，则
+\[
+\mathcal{K}_{\gamma_1}\mathcal{K}_{\gamma_2}
+=\mathcal{K}_{\gamma_2}\mathcal{K}_{\gamma_1+\gamma_2}\mathcal{K}_{\gamma_1}
+\]
+这一条支配两条鞍连接并成第三条的情形。
+
+2. 若 $\langle\gamma_1,\gamma_2\rangle=2$，则
+\[
+\mathcal{K}_{\gamma_1}\mathcal{K}_{\gamma_2}
+=\Bigl(\prod_{n=1}^{\infty}\mathcal{K}_{(n+1)\gamma_2+n\gamma_1}\Bigr)
+\mathcal{K}_{\gamma_1+\gamma_2}^{-2}
+\Bigl(\prod_{n=\infty}^{1}\mathcal{K}_{(n+1)\gamma_1+n\gamma_2}\Bigr).
+\]
+这一条支配一对鞍连接并成一条闭环、再加无穷多其他鞍连接构成的塔的情形。
+
+如上陈述的 KSWCF，在 $(\vartheta,u)$ 参数空间中绕\emph{闭}回路走一圈时还有一个显然的解释。
+
+\subsection{路径提升：避开 S-壁时的两个提升}
+\slideno{6}
+
+\begin{src}
+6\quad Path lifting
+
+Now, let's try to explain \emph{why} KSWCF is true.
+
+We begin by introducing a strange-looking construction: a new ``thing you can do
+with a quadratic differential.''
+
+Fix a pair $(\phi_2,\vartheta)$. Recall the double cover $\Sigma\to C$, and the
+$\mathcal{S}$-walls on $C$.
+
+To every open path $\mathcal{P}$ on $C$, we'll attach $L(\mathcal{P})$, a formal
+$\mathbb{Z}$-linear combination of open paths on $\Sigma$, in a way which is
+``compatible with concatenation'', ``twisted homotopy invariant.''
+
+First, suppose $\mathcal{P}$ does not cross any $\mathcal{S}$-walls. In this
+case, $F(\mathcal{P})$ is the formal sum of the 2 lifts of $\mathcal{P}$ to
+$\Sigma$:
+\[
+L(\mathcal{P})=\mathcal{P}^1+\mathcal{P}^2 .
+\]
+
+Next, suppose $\mathcal{P}$ crosses exactly one $\mathcal{S}$-wall, at an
+intersection point $z$. In this case, $F(\mathcal{P})$ will involve \emph{three}
+terms. Two are the naive lifts as before. The third is a path which ``takes a
+detour''. The \emph{lift} of the $\mathcal{S}$-wall to $\Sigma$ is an open path
+$S(z)$ running from say $z^1$ to $z^2$. We have
+\[
+L(\mathcal{P})=\mathcal{P}^1+\mathcal{P}^2+\mathcal{P}^1_+S(z)\mathcal{P}^2_-
+\]
+where the product means concatenation.
+
+Finally, suppose $\mathcal{P}$ is a general path which misses the branch
+points: then $L(\mathcal{P})$ is constructed by breaking $\mathcal{P}$ into
+pieces and requiring $L(\mathcal{P}\mathcal{P}')=L(\mathcal{P})L(\mathcal{P}')$
+(where we define the product of non-composable paths to be zero).
+\end{src}
+
+现在试着解释 KSWCF \emph{为什么}成立。
+
+我们先引入一个看起来很怪的构造：一件新的“可以用二次微分来做的事”。
+
+固定一对 $(\phi_2,\vartheta)$。回想双覆盖 $\Sigma\to C$ 与 $C$ 上的 $\mathcal{S}$-壁。
+
+对 $C$ 上的每条开路径 $\mathcal{P}$，我们给它配上 $L(\mathcal{P})$，
+即 $\Sigma$ 上开路径的一个形式 $\mathbb{Z}$-线性组合；
+配法“与拼接相容”，并且“扭化同伦不变”。
+
+首先设 $\mathcal{P}$ 不穿过任何 $\mathcal{S}$-壁。此时 $F(\mathcal{P})$ 就是
+$\mathcal{P}$ 的两个提升到 $\Sigma$ 的形式和：
+\[
+L(\mathcal{P})=\mathcal{P}^1+\mathcal{P}^2 .
+\]
+
+其次设 $\mathcal{P}$ 恰穿过一条 $\mathcal{S}$-壁，交点为 $z$。
+此时 $F(\mathcal{P})$ 会含\emph{三}项。两项是如前那样的朴素提升；
+第三项是“绕了个弯”的路径。
+$\mathcal{S}$-壁到 $\Sigma$ 的\emph{提升}是一条开路径 $S(z)$，设它从 $z^1$ 跑到 $z^2$。于是
+\[
+L(\mathcal{P})=\mathcal{P}^1+\mathcal{P}^2+\mathcal{P}^1_+S(z)\mathcal{P}^2_-,
+\]
+其中乘法表示拼接。
+
+最后设 $\mathcal{P}$ 是一条避开了分支点的一般路径：此时 $L(\mathcal{P})$
+由把 $\mathcal{P}$ 切成小段并逐段拼接而得，要求
+$L(\mathcal{P}\mathcal{P}')=L(\mathcal{P})L(\mathcal{P}')$
+（不可拼接的路径之积定义为零）。
+
+\section{穿墙公式的证明：路径提升与 Fock--Goncharov 坐标}
+\label{sec:proof}
+
+\subsection{扭化同伦不变性与闭路径的提升}
+\slideno{7}
+
+\begin{src}
+7\quad Homotopy invariance
+
+We'd like to ask this to factor through homotopy, but that won't quite work.
+You can see that just by considering a closed loop $\mathcal{P}$ around a
+branch point.
+
+Instead, pass to \emph{twisted homotopy}: replace smooth paths by their lifts
+to the unit tangent bundles $\tilde{C}$, $\tilde{\Sigma}$. Identify any path
+which winds once around the fiber with $-1$. Then, claim: our construction
+factors through this ``twisted homotopy.'' (Also, it can be extended to
+arbitrary paths on $\tilde{C}$, not just ones which arise as lifts of smooth
+paths on $C$.)
+
+To check this homotopy property, two illustrative computations:
+
+1. a path which crosses an $\mathcal{S}$-wall twice in opposite directions;
+
+2. a loop around a branch point.
+
+Show one part of the branch point computation: 2 terms cancelling.
+(NB, it wouldn't have worked without these detours.)
+
+8\quad Lifting closed paths
+
+In particular, we can consider $L(\mathcal{P})$ for $\mathcal{P}$ a path
+beginning and ending at the same $z$. $L(\mathcal{P})$ is a sum of paths
+beginning and ending at preimages $z^i$, some open, some closed. Define
+$T(\mathcal{P})\in A$ as ``trace'' of $L(\mathcal{P})$: drop open paths, and
+replace simple closed curves by their homology classes.
+\end{src}
+
+我们想问这个构造是否穿过同伦，但事情并不完全行得通。
+只要考虑绕分支点的一条闭路径 $\mathcal{P}$，就能看出这一点。
+
+改为过渡到\emph{扭化同伦}：把光滑路径换成它们在单位切丛
+$\tilde{C}$、$\tilde{\Sigma}$ 中的提升。把绕纤维一圈的路径等同于 $-1$。
+于是断言：我们的构造穿过这个“扭化同伦”。
+（此外，它还能扩充到 $\tilde{C}$ 上的任意路径，而不只是 $C$ 上光滑路径的提升。）
+
+为验证这条同伦性质，做两个说明性的计算：
+
+1. 一条以相反方向两次穿过同一条 $\mathcal{S}$-壁的路径；
+
+2. 绕分支点的一条回路。
+
+给出分支点计算的一部分：两项相消。
+（注意：没有这些绕弯，计算根本不会成立。）
+
+\slidehead{8\quad 闭路径的提升}
+
+特别地，可以考虑起点与终点同为 $z$ 的路径 $\mathcal{P}$ 所对应的
+$L(\mathcal{P})$。$L(\mathcal{P})$ 是起讫于原像 $z^i$ 的一族路径之和，
+其中有开路径也有闭路径。把 $L(\mathcal{P})$ 的“迹”定义为
+$T(\mathcal{P})\in A$：丢掉开路径，并把简单闭曲线换成它们的同调类。
+
+\subsection{\texorpdfstring%
+  {态射：$T(\mathcal{P})$ 的跳变与 $\mathcal{K}_\gamma$ 的来历}%
+  {态射：T(P) 的跳变与 K 算子的来历}}
+\slideno{8}
+
+\begin{src}
+9\quad Morphisms
+
+We've defined a rule which assigns to each closed path $\mathcal{P}$ an element
+$T(\mathcal{P})\in A$, a formal linear combination of classes in
+$H_1(\Sigma,\mathbb{Z})$.
+
+Now, we may ask: how does $T(\mathcal{P})$ change as we vary
+$(\phi_2,\vartheta)$?
+
+For ``small'' variations which don't change the topology of the
+$\mathcal{S}$-walls, $T(\mathcal{P})$ does not change (or better, varies
+continuously, as $\Sigma$ varies). But when the $\mathcal{S}$-walls do change
+topology, $T(\mathcal{P})$ jumps.
+
+Simplest example: two $\mathcal{S}$-walls crossing. At the moment when they
+cross we have a saddle connection, which lifts to some loop $S$. Compare any
+$L(\mathcal{P})$ before and after the crossing: they differ by a universal
+transformation, which can be described as an action directly on the paths on
+$\Sigma$. A path $a$ which crosses $S$ exactly once is split into two pieces
+$a_1$ and $a_2$ by $S$; after the crossing it is transformed by
+\[
+a=a_1a_2\mapsto a_1(1+S)^{\langle a,s\rangle}a_2 .
+\]
+All $L(\mathcal{P})$ are simply modified by this transformation.
+
+After tracing, this implies that $T(\mathcal{P})$ jumps by
+\[
+\gamma\mapsto\gamma(1+\gamma_S)^{\langle\gamma,\gamma_S\rangle} .
+\]
+This is exactly the transformation we previously called
+$\mathcal{K}_{\gamma_S}$.
+
+More interesting example: a tower of windings collapsing. At the moment of
+collapse we have a closed trajectory, which again lifts to some loop $S$.
+Compare any $L(\mathcal{P})$ before and after the crossing: they differ by a
+universal transformation, which can be described as an action directly on the
+paths on $\Sigma$. Namely: any path $a$ which crosses $S$ is split into two
+pieces $a_1$ and $a_2$ by $S$; after the crossing it is transformed by
+\[
+a=a_1a_2\mapsto a_1(1-S)^{-\langle a,s\rangle}a_2 .
+\]
+\end{src}
+
+我们已经定出一条规则：给每条闭路径 $\mathcal{P}$ 配一个元素
+$T(\mathcal{P})\in A$，即 $H_1(\Sigma,\mathbb{Z})$ 中诸类的一个形式线性组合。
+
+现在可以问：变动 $(\phi_2,\vartheta)$ 时 $T(\mathcal{P})$ 如何变化？
+
+对不改变 $\mathcal{S}$-壁拓扑的“小”变动，$T(\mathcal{P})$ 不变
+（更确切地说，随 $\Sigma$ 连续变化）。
+但 $\mathcal{S}$-壁的拓扑一旦改变，$T(\mathcal{P})$ 就发生跳变。
+
+最简单的例子：两条 $\mathcal{S}$-壁相交。
+在它们相交的那一刻有一条鞍连接，它提升为某条回路 $S$。
+比较相交前后的任意 $L(\mathcal{P})$：两者相差一个普适变换，
+它可以描述为直接作用在 $\Sigma$ 上的路径上的一个作用。
+恰穿过 $S$ 一次的路径 $a$ 被 $S$ 切成两段 $a_1$ 与 $a_2$；相交之后它变为
+\[
+a=a_1a_2\mapsto a_1(1+S)^{\langle a,s\rangle}a_2 .
+\]
+所有 $L(\mathcal{P})$ 都只是被这个变换改动。
+
+取迹之后，这意味着 $T(\mathcal{P})$ 的跳变为
+\[
+\gamma\mapsto\gamma(1+\gamma_S)^{\langle\gamma,\gamma_S\rangle} .
+\]
+这恰是我们先前称为 $\mathcal{K}_{\gamma_S}$ 的变换。
+
+更有趣的例子：一列缠绕塌缩。在塌缩的那一刻有一条闭轨迹，
+它同样提升为某条回路 $S$。
+比较相交前后的任意 $L(\mathcal{P})$：两者相差一个普适变换，
+它可以直接描述为作用在 $\Sigma$ 上路径上的一个作用。即：
+任何穿过 $S$ 的路径 $a$ 被 $S$ 切成两段 $a_1$ 与 $a_2$；相交之后它变为
+\[
+a=a_1a_2\mapsto a_1(1-S)^{-\langle a,s\rangle}a_2 .
+\]
+
+\subsection{穿墙公式的证明与热带化}
+\slideno{9}
+
+\begin{src}
+Moreover, these closed loops come in \emph{pairs}. After tracing, this implies
+that $T(\mathcal{P})$ jumps by
+\[
+\gamma\mapsto\gamma(1-\gamma_S)^{-2\langle\gamma,\gamma_S\rangle}
+\]
+This is exactly the transformation we previously called
+$\mathcal{K}_{\gamma_S}^{-2}$.
+
+10\quad Proving the WCF
+
+So far we have produced $T(\mathcal{P})\in A$ for each path $\mathcal{P}$ on
+$C$, and shown that as we vary $(\phi_2,\vartheta)$ along some path in
+$\mathcal{B}'\times S^1$, all $T(\mathcal{P})$ get transformed by the
+appropriate product of $\mathcal{K}_\gamma^{\Omega(\gamma)}$. If we vary along
+a \emph{closed} path then the $T(\mathcal{P})$ must return to themselves. This
+would prove the desired KSWCF for the $\Omega(\gamma)$, \emph{if} the
+$T(\mathcal{P})$ generate the whole $A$.
+
+Indeed the $T(\mathcal{P})$ do generate $A$. (Essentially due to
+Fock-Goncharov). One way to understand this: ``tropicalization'' --- let the
+``leading term'' $M(\mathcal{P})$ be the $\gamma$ appearing in $T(\mathcal{P})$
+with greatest $\operatorname{Re}(e^{i\vartheta}Z_\gamma)$. Then show that for
+any $\gamma\in\Gamma$ there exists a path $\mathcal{P}$ with
+$M(\mathcal{P})=\gamma$.
+
+11\quad Flat connections and Fock-Goncharov coordinates
+
+In trying to understand the WCF we were led to the ``path lifting''
+construction. This construction has other uses: as we will now see it gives a
+way of relating abelian ($GL(1)$) connections on $\Sigma$ and non-abelian
+($GL(2)$) connections on $C\setminus\{z_1,\dots,z_n\}$.
+
+First, recall a ``naive'' way of trying to relate the two. Suppose given a
+complex line bundle $\mathcal{L}$ with flat connection on $\Sigma$. The
+push-forward $E=\pi_*\mathcal{L}$ is a rank 2 bundle on $\Sigma$. Does it
+acquire a flat
+\end{src}
+
+而且这些闭回路成\emph{对}出现。取迹之后，这意味着 $T(\mathcal{P})$ 的跳变为
+\[
+\gamma\mapsto\gamma(1-\gamma_S)^{-2\langle\gamma,\gamma_S\rangle},
+\]
+这恰是我们先前称为 $\mathcal{K}_{\gamma_S}^{-2}$ 的变换。
+
+\slidehead{10\quad 证明 WCF}
+
+至此我们已对 $C$ 上的每条路径 $\mathcal{P}$ 造出 $T(\mathcal{P})\in A$，
+并说明：当 $(\phi_2,\vartheta)$ 沿 $\mathcal{B}'\times S^1$ 中某条路径变动时，
+所有 $T(\mathcal{P})$ 都按 $\mathcal{K}_\gamma^{\Omega(\gamma)}$ 的相应乘积被变换。
+若沿一条\emph{闭}路径变动，则 $T(\mathcal{P})$ 必须回到自身。
+只要 $T(\mathcal{P})$ 生成整个 $A$，这就证明了关于 $\Omega(\gamma)$ 的 KSWCF。
+
+$T(\mathcal{P})$ 确实生成 $A$。（本质上是 Fock--Goncharov 的结果。）
+理解这一点的一种办法是“热带化”：令“首项” $M(\mathcal{P})$ 为
+$T(\mathcal{P})$ 中使 $\operatorname{Re}(e^{i\vartheta}Z_\gamma)$ 最大的
+$\gamma$。然后证明：对任一 $\gamma\in\Gamma$ 都存在路径 $\mathcal{P}$ 使
+$M(\mathcal{P})=\gamma$。
+
+\slidehead{11\quad 平坦联络与 Fock--Goncharov 坐标}
+
+为理解 WCF，我们被引向“路径提升”构造。这个构造另有他用：
+下面将看到，它给出一种把 $\Sigma$ 上的阿贝尔（$GL(1)$）联络与
+$C\setminus\{z_1,\dots,z_n\}$ 上的非阿贝尔（$GL(2)$）联络联系起来的办法。
+
+先回想一种“朴素”的联系办法。设 $\Sigma$ 上给了一个带平坦联络的复线丛
+$\mathcal{L}$。前推 $E=\pi_*\mathcal{L}$ 是 $\Sigma$ 上的秩 $2$ 丛。
+它是否获得一个平坦（下接次页）
+
+\subsection{非阿贝尔化：改进的平行移动}
+\slideno{10}
+
+\begin{src}
+connection? Locally, \emph{away from branch points}, $E$ is just the direct sum
+of 2 line bundles $\mathcal{L}_1$ and $\mathcal{L}_2$, each with a flat
+connection, so $E$ gets one too: the parallel transport along a path
+$\mathcal{P}$ is just the sum of the parallel transports along the lifts of
+$\mathcal{P}$.
+
+But this flat connection in $E$ cannot possibly extend over the branch points:
+it has \emph{monodromy} (permutation matrix).
+
+Now, our ``improved'' method. We'll construct the corrected bundle by building
+its \emph{sheaf of flat sections}. By definition, a flat section of the improved
+bundle will be a section of $E$ which is invariant under the improved parallel
+transport: i.e.\ under the \emph{abelian} parallel transport along the paths
+given by $F(\mathcal{P})$. (So it's discontinuous as a section of $E$, but it
+will be continuous as a section of the new glued bundle.)
+
+Our homotopy invariance property means this is indeed a (twisted) \emph{flat}
+connection. (Could get rid of the twisting by choosing spin-structures on $C$
+and $\Sigma$, but let's not.) So we get a ``non-abelianization'' map
+$\nabla^{ab}\mapsto\nabla$, from the moduli space of flat $GL(1)$-connections
+over $\Sigma$ to the moduli space $\mathcal{M}$ of flat $GL(2)$-connections
+over $C$. (More precisely, flat $GL(2)$-connections over $C$ with the extra
+data of a flag at each puncture.)
+
+In this picture $T(\mathcal{P})$ has a particularly concrete meaning: it is
+giving the trace of the holonomy of $\nabla$ around $\mathcal{P}$, as a function
+of the holonomies $\mathcal{X}_\gamma$ of $\nabla^{ab}$ around loops $\gamma$ in
+$\Sigma$.
+
+Do we get all $GL(2)$-connections $\nabla$ this way? Almost: this
+``non-abelianization'' map is actually an isomorphism onto an open dense patch
+of $\mathcal{M}$. This is basically a result of Fock-Goncharov: strictly
+speaking they studied $SL(2)$-connections, but the overall $GL(1)$ part goes
+through trivially (I hope; could be some $\mathbb{Z}_2$ subtleties here to
+\end{src}
+
+（承上页）
+
+……联络？在局部，\emph{远离分支点}处 $E$ 就是两个线丛
+$\mathcal{L}_1$ 与 $\mathcal{L}_2$ 的直和，各自带平坦联络，故 $E$ 也得到一个：
+沿路径 $\mathcal{P}$ 的平行移动，就是沿 $\mathcal{P}$ 的各个提升的平行移动之和。
+
+但 $E$ 中这个平坦联络绝不可能越过分支点延拓：它有\emph{单值性}（置换矩阵）。
+
+现在看我们“改进”的办法。我们通过构造校正丛的\emph{平坦截面层}来造它。
+按定义，改进丛的平坦截面是 $E$ 的一个截面，
+它在改进的平行移动下不变，即在由 $F(\mathcal{P})$ 给出的路径上的\emph{阿贝尔}平行移动下不变。
+（所以它作为 $E$ 的截面并不连续，但作为新的粘合丛的截面将连续。）
+
+我们的同伦不变性说明这确实是一个（扭化的）\emph{平坦}联络。
+（可以靠在 $C$ 与 $\Sigma$ 上取自旋结构去掉这个扭化，但不必了。）
+于是得到“非阿贝尔化”映射 $\nabla^{ab}\mapsto\nabla$，
+从 $\Sigma$ 上平坦 $GL(1)$ 联络的模空间，
+到 $C$ 上平坦 $GL(2)$ 联络的模空间 $\mathcal{M}$。
+（更确切地说，是 $C$ 上平坦 $GL(2)$ 联络，再加每个穿刺点处一个旗的数据。）
+
+在这幅图像里 $T(\mathcal{P})$ 有一个格外具体的含义：
+它给出 $\nabla$ 绕 $\mathcal{P}$ 的和乐之迹，作为 $\nabla^{ab}$ 绕 $\Sigma$ 中回路
+$\gamma$ 的和乐 $\mathcal{X}_\gamma$ 的函数。
+
+这样能否得到全部 $GL(2)$ 联络 $\nabla$？差不多：
+这个“非阿贝尔化”映射其实是到 $\mathcal{M}$ 的一个开稠子集上的同构。
+这基本上是 Fock--Goncharov 的结果：严格说来他们研究的是 $SL(2)$ 联络，
+但整体上的 $GL(1)$ 部分可以平凡地通过（我希望如此；这里可能有些
+$\mathbb{Z}_2$ 的（下接次页）
+
+\subsection{阿贝尔化与高秩推广的开端}
+\slideno{11}
+
+\begin{src}
+fuss with).
+
+Their proof goes by constructing the explicit inverse of our map:
+``abelianization.'' Since a $GL(1)$-connection is specified by its
+$\mathbb{C}^\times$-valued holonomies, concretely this amounts to specifying an
+open dense coordinate patch on the space of flat $GL(2)$-connections. The
+$SL(2)$ part is the interesting part. Fock-Goncharov build these coordinates by
+taking cross-ratios of flat sections. (Picture.)
+
+More precisely, this is one coordinate system for every $\mathcal{S}$-wall
+network; when the $\mathcal{S}$-wall network changes topology, the coordinate
+system jumps. The different coordinate systems are related by ``cluster
+transformations'': a concrete instantiation of the $\mathcal{K}_\gamma$ we
+wrote before, now acting on actual \emph{functions} rather than formal
+variables. Quite interesting structure, for reasons I'm not fully competent to
+explain.
+
+12\quad Higher rank
+
+The story seems to have a natural \emph{generalization} to ``higher rank.''
+
+Starting point: replace the quadratic differential $\phi_2$ by a tuple
+$(\phi_2,\dots,\phi_K)$ where $\phi_i$ is a section of $K^i$.
+
+The special trajectories we studied before could be understood as loci where
+the $\mathcal{S}$-wall network jumped. So: what is the appropriate
+generalization of the $\mathcal{S}$-walls here?
+
+As before, we can define a \emph{spectral curve} by
+\begin{equation}
+\Sigma=\Bigl\{\lambda^K+\sum_{n=2}^{K}\phi_n\lambda^{K-n}=0\Bigr\}\subset T^*C .
+\tag{12.1}
+\end{equation}
+A $K$-fold cover of $\Sigma$.
+\end{src}
+
+（承上页）
+
+……微妙之处要处理。）
+
+他们的证明是构造我们映射的显式逆映射：“阿贝尔化”。
+由于 $GL(1)$ 联络由它取 $\mathbb{C}^\times$ 值的和乐决定，
+具体说来这就等于在平坦 $GL(2)$ 联络的空间上给出一片开稠坐标卡。
+$SL(2)$ 部分才是有意思的部分。Fock--Goncharov 通过取平坦截面的交比来造这些坐标。（图。）
+
+更确切地说，对每个 $\mathcal{S}$-壁网络各有一个坐标系；
+当 $\mathcal{S}$-壁网络的拓扑改变时，坐标系发生跳变。
+不同坐标系之间由“丛变换”相联系：
+这正是我们前面写下的 $\mathcal{K}_\gamma$ 的一个具体实例，
+此时它作用在实际的\emph{函数}上，而不是形式变量上。
+这是相当有趣的结构，其中缘由我并不能完全胜任解释。
+
+\slidehead{12\quad 高秩}
+
+整个故事似乎有一个自然的“高秩”\emph{推广}。
+
+出发点：把二次微分 $\phi_2$ 换成一个多元组 $(\phi_2,\dots,\phi_K)$，
+其中 $\phi_i$ 是 $K^i$ 的截面。
+
+我们先前研究的特殊轨迹，可以理解为 $\mathcal{S}$-壁网络发生跳变的轨迹。
+于是问：这里 $\mathcal{S}$-壁的合适推广是什么？
+
+和以前一样，可以定义\emph{谱曲线}
+\begin{equation}
+\Sigma=\Bigl\{\lambda^K+\sum_{n=2}^{K}\phi_n\lambda^{K-n}=0\Bigr\}\subset T^*C .
+\tag{12.1}
+\end{equation}
+它是 $\Sigma$ 的一个 $K$ 重覆盖。
+
+\subsection{高秩推广：ij 轨迹与 S-壁网络的碰撞}
+\slideno{12}
+
+\begin{src}
+For any choice of a labeling of sheets of $\Sigma$ (locally defined), we thus
+have $K$ 1-forms on $C$, $\lambda_1,\dots,\lambda_K$. We define an
+$ij$-trajectory to be one along which the 1-form $\lambda_i-\lambda_j$ is real
+(and positive). Our $\mathcal{S}$-wall network will be built out of these
+$ij$-trajectories.
+
+Moreover, using our $\mathcal{S}$-wall network we want to be able to build a
+path-lifting rule, with the same kind of twisted homotopy invariance as we had
+in the $K=2$ case.
+
+Branch points are labeled by transpositions $(ij)$. To get the homotopy
+invariance around each $(ij)$ branch point, we will need to have 3
+$\mathcal{S}$-walls emerging. (Draw the picture.) But now we have a new problem:
+the $\mathcal{S}$-walls might \emph{collide}. Suppose an $(ij)$ and a $(jk)$
+$\mathcal{S}$-wall collide. In this case we will have failure of homotopy
+invariance (a loop around the collision point is not equivalent to a trivial
+one). The way to fix it is to add a \emph{new} $(ik)$ $\mathcal{S}$-wall
+emerging from the branch point. This new $\mathcal{S}$-wall then evolves along
+with the rest. We build up a rather complicated, but controlled, structure.
+(NB, it is also possible for $\mathcal{S}$-walls to die.) If there are
+punctures, with each $\phi_i$ having a pole of order $i$, then all
+$\mathcal{S}$-walls eventually wind up at the punctures.
+
+Using this new $\mathcal{S}$-wall network we can define a path-lifting rule
+$\mathcal{P}\mapsto L(\mathcal{P})$, the straightforward generalization of what
+we did in the $K=2$ case; take traces to get $T(\mathcal{P})$. As before, the
+crucial question is: when does $T(\mathcal{P})$ jump discontinuously? Answer:
+whenever two $\mathcal{S}$-walls collide head-to-head.
+
+The most obvious way for this to happen is to have a saddle connection, like
+before. But there are also more interesting possibilities. (Show examples.)
+Whenever the $\mathcal{S}$-walls collide, there is a corresponding \emph{finite
+subnetwork}. Its lift to $\Sigma$ defines a charge
+\end{src}
+
+对 $\Sigma$ 的叶作任一（局部定义的）标号，我们便得到 $C$ 上的 $K$ 个
+$1$-形式 $\lambda_1,\dots,\lambda_K$。所谓 $ij$-轨迹，指沿着它
+$1$-形式 $\lambda_i-\lambda_j$ 为实（且为正）的轨迹。
+我们的 $\mathcal{S}$-壁网络将由这些 $ij$-轨迹搭成。
+
+此外，我们希望用这个 $\mathcal{S}$-壁网络搭出一套路径提升规则，
+并具有 $K=2$ 情形那种扭化同伦不变性。
+
+分支点以对换 $(ij)$ 标记。为了在每个 $(ij)$ 型分支点周围得到同伦不变性，
+需要有 $3$ 条 $\mathcal{S}$-壁发出。（画图。）
+但现在有新问题：$\mathcal{S}$-壁可能\emph{相撞}。
+设一条 $(ij)$ 壁与一条 $(jk)$ 壁相撞。
+此时同伦不变性会失效（绕碰撞点一圈的回路不再与平凡回路等价）。
+修补的办法是补上一条自该分支点发出的\emph{新} $(ik)$ 壁。
+这条新壁随后与其余各壁一起演化。我们由此搭出一个相当复杂但受控的结构。
+（注意：$\mathcal{S}$-壁也可能死亡。）
+若有穿刺点，且每个 $\phi_i$ 有 $i$ 阶极点，则所有 $\mathcal{S}$-壁最终都卷到穿刺点处。
+
+用这个新的 $\mathcal{S}$-壁网络，可以定义路径提升规则
+$\mathcal{P}\mapsto L(\mathcal{P})$，即 $K=2$ 情形做法的直接推广；
+再取迹得到 $T(\mathcal{P})$。和以前一样，关键问题是：
+$T(\mathcal{P})$ 何时发生不连续跳变？答案：每当两条 $\mathcal{S}$-壁迎头相撞。
+
+最显然的成因像以前一样，是有一条鞍连接。
+但还有更有趣的可能性。（举几个例子。）
+每当 $\mathcal{S}$-壁相撞，就有一个相应的\emph{有限子网络}。
+它到 $\Sigma$ 的提升定出一个电荷（下接次页）
+
+\section{由穿墙引出的发展：高秩、WKB 与超凯勒度量}
+\label{sec:dev}
+
+\subsection{高秩不变量、有限子网络与 WKB 的开端}
+\slideno{13}
+
+\begin{src}
+$\gamma\in\Gamma=H_1(\Sigma,\mathbb{Z})$.
+
+The analysis of $T(\mathcal{P})$ at the special loci $e^{-i\vartheta}Z_\gamma
+\in\mathbb{R}_-$ goes much like before: they jump by an automorphism
+$\mathcal{K}_\gamma^{c}$ where $c$ depends on the topology of the subnetwork.
+Simple examples: three-pronged network gives $c=+1$, loop with attached edge
+gives $-1$. Conjecture: every network gives $\pm1$. At any rate, it's in
+principle straightforward to determine the contribution from any particular
+network. So we will obtain invariants $\Omega(\gamma)$ like before; and the same
+argument we used would be expected to prove KSWCF in this setting too (if there
+are ``enough'' $T(\mathcal{P})$.)
+
+All the usual questions about special trajectories of quadratic differentials
+should be interesting for these finite subnetworks, too. (e.g.\ how many of them
+with length $\le L$?)
+
+Our path-lifting construction leads to ``non-abelianization'' map relating
+$GL(1)$-connections on $\Sigma$ to $GL(K)$-connections on $C$. Conjecture: as
+before, this map is onto an open dense subset of the moduli space
+$\mathcal{M}$ of such connections. So each $\mathcal{S}$-wall network would give
+a set of ``Fock-Goncharov-like'' coordinates on $\mathcal{M}$. If we take
+$\phi_3,\dots,\phi_K$ to be very small and arranged in a particular way, we can
+actually identify them with the honest Fock-Goncharov coordinates for higher
+rank. (Show picture of spin-lift and the higher-rank flip.)
+
+13\quad WKB
+
+There is another well-known approach to ``abelianizing'' a connection, or more
+precisely a \emph{family} of connections: WKB. Suppose given a family of
+$GL(K)$-connections of the form
+\begin{equation}
+\nabla=\phi/\zeta+D(\zeta) \tag{13.1}
+\end{equation}
+\end{src}
+
+（承上页）
+
+$\gamma\in\Gamma=H_1(\Sigma,\mathbb{Z})$。
+
+在特殊位置 $e^{-i\vartheta}Z_\gamma\in\mathbb{R}_-$ 处对 $T(\mathcal{P})$
+的分析与以前大体相同：它们按自同构 $\mathcal{K}_\gamma^{c}$ 跳变，
+其中 $c$ 依赖于子网络的拓扑。
+简单的例子：三叉形网络给出 $c=+1$，带一条附着边的回路给出 $-1$。
+猜想：每个网络都给出 $\pm1$。
+无论如何，原则上确定任一具体网络的贡献是直截了当的。
+于是我们会像以前那样得到不变量 $\Omega(\gamma)$；
+而我们用过的同一论证有望在这一情形下也证明 KSWCF（只要 $T(\mathcal{P})$ 足够“多”）。
+
+关于二次微分特殊轨迹的一切惯常问题，对这类有限子网络也应当有意思。
+（例如：长度 $\le L$ 的有限子网络有多少个？）
+
+我们的路径提升构造给出把 $\Sigma$ 上的 $GL(1)$ 联络与 $C$ 上的 $GL(K)$ 联络
+相联系的“非阿贝尔化”映射。猜想：与以前一样，该映射到这类联络的模空间
+$\mathcal{M}$ 的一个开稠子集上。于是每个 $\mathcal{S}$-壁网络都会给出
+$\mathcal{M}$ 上的一组“类 Fock--Goncharov”坐标。
+若取 $\phi_3,\dots,\phi_K$ 非常小并按特定方式排布，
+就能把它们与高秩情形真正的 Fock--Goncharov 坐标等同起来。
+（展示自旋提升与高秩翻转的图。）
+
+\slidehead{13\quad WKB}
+
+还有另一种众所周知的办法来“阿贝尔化”一个联络，更确切地说是一\emph{族}联络：
+WKB。设给出一族形式为
+\begin{equation}
+\nabla=\phi/\zeta+D(\zeta) \tag{13.1}
+\end{equation}
+的 $GL(K)$ 联络（下接次页）
+
+\subsection{WKB 形式解与收敛性的失效}
+\slideno{14}
+
+\begin{src}
+where $\phi$ is a $gl(K)$-valued matrix and $D$ a connection, regular at
+$\zeta=0$. One often wants (e.g.\ in quantum mechanics) to study the flat
+sections ($\nabla\psi=0$) in the limit $\zeta\to0$. WKB approximation says:
+just \emph{diagonalize} $\phi$,
+\begin{equation}
+\phi=\mathit{diag}(\lambda_i) \tag{13.2}
+\end{equation}
+and then construct formal solutions in the form
+\begin{equation}
+\psi_i^{WKB}=\exp\Bigl[\int\lambda_i/\zeta\Bigr]e_i(\zeta) \tag{13.3}
+\end{equation}
+where $e_i(\zeta)$ is a power series in $\zeta$, determined by iteratively
+plugging into the flatness equation. The $\psi_i^{WKB}(\zeta)$ then look like
+they define an \emph{abelian} connection over $\Sigma$ of the form
+\begin{equation}
+\nabla^{ab,WKB}=\lambda/\zeta+D^{ab,WKB}(\zeta) \tag{13.4}
+\end{equation}
+whose pushforward would be $\nabla$.
+
+But as we know, you can't really construct $\nabla$ this way (if you could,
+$\nabla$ would have monodromy around branch points). So what goes wrong? The
+point is that the series defining $\psi_i^{WKB}$ typically is not a
+\emph{convergent} series: it only allows us to abelianize the connection in a
+\emph{formal neighborhood} of $\zeta=0$.
+
+14\quad Comparing our story with WKB
+
+We constructed a ``de-abelianization'' map, using the additional datum of a pair
+$(\vartheta,\allowbreak\phi_2,\allowbreak\dots,\allowbreak\phi_K)$. Conjecture (true for $K=2$): it's invertible,
+so gives ``abelianization'' map (defined on dense open subset).
+\end{src}
+
+（承上页）
+
+……其中 $\phi$ 是取 $gl(K)$ 值的矩阵，$D$ 是一个在 $\zeta=0$ 处正则的联络。
+人们常常（例如在量子力学中）要在极限 $\zeta\to0$ 下研究平坦截面
+（$\nabla\psi=0$）。WKB 近似说：只需把 $\phi$ \emph{对角化}，
+\begin{equation}
+\phi=\mathit{diag}(\lambda_i) \tag{13.2}
+\end{equation}
+然后按下面的形式构造形式解
+\begin{equation}
+\psi_i^{WKB}=\exp\Bigl[\int\lambda_i/\zeta\Bigr]e_i(\zeta), \tag{13.3}
+\end{equation}
+其中 $e_i(\zeta)$ 是 $\zeta$ 的幂级数，由反复代入平坦性方程确定。
+于是 $\psi_i^{WKB}(\zeta)$ 看起来定义了 $\Sigma$ 上一个形式为
+\begin{equation}
+\nabla^{ab,WKB}=\lambda/\zeta+D^{ab,WKB}(\zeta) \tag{13.4}
+\end{equation}
+的\emph{阿贝尔}联络，其前推本应是 $\nabla$。
+
+但如我们所知，并不能真按这个办法造出 $\nabla$（若能，$\nabla$ 就会在分支点
+周围有单值性）。那么问题出在哪里？关键在于定义 $\psi_i^{WKB}$ 的级数通常
+\emph{不收敛}：它只能让我们在 $\zeta=0$ 的\emph{形式邻域}里把联络阿贝尔化。
+
+\slidehead{14\quad 与 WKB 的比较}
+
+我们构造了一个“反阿贝尔化”映射，用到的额外数据是一对
+$(\vartheta,\phi_2,\dots,\phi_K)$。
+猜想（对 $K=2$ 成立）：它可逆，于是给出“阿贝尔化”映射（定义在稠开子集上）。
+
+\subsection{真正的平坦截面与 WKB 的相容性}
+\slideno{15}
+
+\begin{src}
+Now suppose as above that $\nabla=\phi/\zeta+D(\zeta)$, and take $\phi_i$ to be
+the coefficients of the characteristic polynomial of $\phi$. Apply the
+abelianization map.
+
+This in particular provides \emph{actual} flat sections $\psi_i$ on the
+complement of the $\mathcal{S}$-walls. (Concretely, for $K=2$, the
+exponentially-smaller monodromy eigensections at the ``nearest'' puncture.)
+These $\psi_i$ \emph{jump} at the $\mathcal{S}$-walls.
+
+Conjecture (true for $K=2$): this construction is \emph{compatible} with the WKB
+method, in the sense that the actual flat sections $\psi_i$ have asymptotic
+expansion given by $\psi_i^{WKB}$, as $\zeta\to0$. (Although they are not
+continuous!)
+
+This WKB property is vital for some applications. It wouldn't have worked if we
+chose a ``random'' network; depends on using the network that's really defined
+by $(\phi_2,\dots,\phi_K)$.
+
+The jumps of $\psi_i^{WKB}$ are related to ``WKB connection formula.'' So this
+is a re-telling of a somehow familiar story (Ecalle, Voros etc.) The part
+involving closed geodesics may be new, also the higher rank story.
+
+15\quad Hyperkahler metrics
+
+One application of this WKB analysis is a new way of thinking about the Hitchin
+system.
+
+An amazing fact [Hitchin, Simpson, Corlette, Donaldson]. Consider the space
+$\mathcal{M}$ of flat $GL(K,\mathbb{C})$-connections. Given any $\nabla$ (subject
+to some ``stability'' condition, automatically satisfied in our case with
+generic punctures) you can find a decomposition
+\begin{equation}
+\nabla=\phi+D+\bar{\phi}, \tag{15.1}
+\end{equation}
+\end{src}
+
+现在如上设 $\nabla=\phi/\zeta+D(\zeta)$，并取 $\phi_i$ 为 $\phi$ 的特征多项式的系数。
+施加阿贝尔化映射。
+
+这尤其给出 $\mathcal{S}$-壁补集上的\emph{真正的}平坦截面 $\psi_i$。
+（具体地说，对 $K=2$，就是“最近”穿刺点处指数上更小的单值性本征截面。）
+这些 $\psi_i$ 在 $\mathcal{S}$-壁处\emph{跳变}。
+
+猜想（对 $K=2$ 成立）：这一构造与 WKB 方法\emph{相容}，
+即真正的平坦截面 $\psi_i$ 的渐近展开由 $\psi_i^{WKB}$ 给出，当 $\zeta\to0$。
+（尽管它们并不连续！）
+
+这条 WKB 性质对某些应用至关重要。
+若选一个“随便的”网络就不成立；
+必须用真正由 $(\phi_2,\dots,\phi_K)$ 定义的那个网络。
+
+$\psi_i^{WKB}$ 的跳变与“WKB 连接公式”有关。
+所以这是对一个多少有些熟悉的故事（Ecalle、Voros 等）的重新讲述。
+涉及闭测地线的部分可能是新的，高秩的故事也是。
+
+\slidehead{15\quad 超凯勒度量}
+
+这一 WKB 分析的一个应用，是看待 Hitchin 系统的一种新方式。
+
+一个惊人的事实 [Hitchin, Simpson, Corlette, Donaldson]。
+考虑平坦 $GL(K,\mathbb{C})$ 联络的空间 $\mathcal{M}$。
+任给 $\nabla$（满足某种“稳定性”条件；在我们带一般穿刺点的情形自动满足），
+都能找到分解
+\begin{equation}
+\nabla=\phi+D+\bar{\phi}, \tag{15.1}
+\end{equation}
+
+\subsection{\texorpdfstring%
+  {超凯勒度量：从 $(\phi,D,\bar\phi)$ 到一族平坦联络}%
+  {超凯勒度量：从平坦联络的三项分解到一族平坦联络}}
+\slideno{16}
+
+\begin{src}
+where $D$ is unitary and $\bar{\phi}$ is adjoint of $\phi$ (with respect to some
+metric), and we have
+\begin{align}
+F_D+[\phi,\bar{\phi}]&=0, \tag{15.2}\\
+\bar{D}\phi&=0. \tag{15.3}
+\end{align}
+
+So, now, let's try starting from the pair $(D,\phi)$. We can build $\nabla$ from
+them, but in fact we can build a 1-parameter \emph{family} of flat connections:
+\begin{equation}
+\nabla^{(\zeta)}=\phi/\zeta+D+\bar{\phi}\zeta. \tag{15.4}
+\end{equation}
+So $\mathcal{M}$ is identified with the complex manifold of flat
+$GL(K,\mathbb{C})$-connections in many different ways. i.e.\ $\mathcal{M}$ has
+many different complex structures $J^{(\zeta)}$, $\zeta\in\mathbb{C}^\times$. In
+particular, if you fix $J_1=J^{(\zeta=1)}$, $J_2=J^{(\zeta=i)}$,
+$J_3=J^{(\zeta=0)}$, then $J_1J_2=J_3$ and cyclic permutations: quaternion
+algebra.
+
+$\mathcal{M}$ also has a holomorphic symplectic form: defined in terms of
+symplectic quotient starting from
+\begin{equation}
+\varpi^{(\zeta)}=\int_C\operatorname{Tr}\delta\nabla^{(\zeta)}
+\wedge\delta\nabla^{(\zeta)}. \tag{15.5}
+\end{equation}
+
+Expands explicitly as
+\begin{equation}
+\varpi^{(\zeta)}=\frac{\omega_1+i\omega_2}{\zeta}+\omega_3+
+(\omega_1-i\omega_2)\zeta \tag{15.6}
+\end{equation}
+where $\omega_1$, $\omega_2$, $\omega_3$ are three \emph{real} symplectic forms.
+In fact, they are Kähler forms with respect to the three complex structures
+$J_1$, $J_2$, $J_3$, determining a \emph{single} Riemannian metric $g$. $g$ is
+thus called a hyperkähler metric. In particular it's Ricci-flat.
+
+Now, suppose we want to actually \emph{construct} this metric in some concrete
+terms. It's enough to construct $\varpi^{(\zeta)}$. But, the symplectic
+\end{src}
+
+（承上页）
+
+……其中 $D$ 是酉的，$\bar{\phi}$ 是 $\phi$ 的伴随（关于某个度量），并且
+\begin{align}
+F_D+[\phi,\bar{\phi}]&=0, \tag{15.2}\\
+\bar{D}\phi&=0. \tag{15.3}
+\end{align}
+
+那么现在，试着从这对 $(D,\phi)$ 出发。我们可以由它们造出 $\nabla$，
+但实际上还能造出一\emph{族}单参数的平坦联络：
+\begin{equation}
+\nabla^{(\zeta)}=\phi/\zeta+D+\bar{\phi}\zeta. \tag{15.4}
+\end{equation}
+于是 $\mathcal{M}$ 以许多不同的方式等同于平坦 $GL(K,\mathbb{C})$ 联络的复流形。
+也就是说，$\mathcal{M}$ 有许多不同的复结构 $J^{(\zeta)}$，$\zeta\in\mathbb{C}^\times$。
+特别地，若固定 $J_1=J^{(\zeta=1)}$、$J_2=J^{(\zeta=i)}$、$J_3=J^{(\zeta=0)}$，
+则 $J_1J_2=J_3$，且循环置换亦然：四元数代数。
+
+$\mathcal{M}$ 还有一个全纯辛形式：它以辛商的方式定义，出发点是
+\begin{equation}
+\varpi^{(\zeta)}=\int_C\operatorname{Tr}\delta\nabla^{(\zeta)}
+\wedge\delta\nabla^{(\zeta)}. \tag{15.5}
+\end{equation}
+
+它显式展开为
+\begin{equation}
+\varpi^{(\zeta)}=\frac{\omega_1+i\omega_2}{\zeta}+\omega_3+
+(\omega_1-i\omega_2)\zeta, \tag{15.6}
+\end{equation}
+其中 $\omega_1$、$\omega_2$、$\omega_3$ 是三个\emph{实}辛形式。
+事实上，它们关于三个复结构 $J_1$、$J_2$、$J_3$ 都是 Kähler 形式，
+并确定\emph{单一}的一个 Riemann 度量 $g$。
+于是 $g$ 称为超凯勒度量。特别地，它是 Ricci 平坦的。
+
+现在设我们想用某种具体办法真正\emph{造出}这个度量。
+造出 $\varpi^{(\zeta)}$ 就够了。但辛（下接次页）
+
+\subsection{超凯勒度量：辛同构与 Riemann--Hilbert 问题}
+\slideno{17}
+
+\begin{src}
+structure looks rather complicated. Good news: the abelianization map we have
+discussed is actually also a symplectomorphism! And the symplectic structure on
+the space of $GL(1)$-connections is very simple: just
+$\langle d\log\mathcal{X},d\log\mathcal{X}\rangle$.
+
+Why does this help? After all, $\mathcal{X}$ is still a complicated function on
+the original $\mathcal{M}$. But, we know a lot about it. WKB determines its
+leading asymptotic as $\zeta\to0,\infty$ as
+$\mathcal{X}\sim\exp[Z_\gamma/\zeta]$, $\mathcal{X}\sim\exp[\bar{Z}_\gamma\zeta]$
+respectively. And we know where its discontinuities are. Thus we have a
+\emph{Riemann-Hilbert problem} which can be solved by an explicit integral
+equation.
+
+That gives a recipe for constructing the actual $\varpi$ and hence the
+hyperkähler metric $g$.
+
+16\quad Some physics
+
+Now, what is the meaning of all this for physicists?
+
+In many (all?) cases, DT invariants can be understood in terms of 4-dimensional
+supersymmetric quantum field theory (QFT). I won't say what a QFT is: suffice to
+say that it is supposed to have a Hilbert space $\mathcal{H}$, with subspace
+$\mathcal{H}^1$ (space of ``1-particle states'') which forms a unitary
+representation of a super extension of the Poincare group $ISO(3,1)$.
+
+$ISO(3,1)$ has a Casimir operator ``$M^2$'' which, acting on $\mathcal{H}_1$,
+tells us the mass-squared of the particles. Our extension also has a second
+Casimir operator $Z$, complex-valued even in unitary representations. All
+unitary representations have $M\ge|Z|$. Moreover the representations with
+$M=|Z|$ are special (``short''). States in these representations are called
+``BPS states.'' There is an index $\Omega$ which
+\end{src}
+
+（承上页）
+
+……结构看起来相当复杂。好消息：我们讨论过的阿贝尔化映射其实也是一个
+辛同构！而 $GL(1)$ 联络空间上的辛结构非常简单：就是
+$\langle d\log\mathcal{X},d\log\mathcal{X}\rangle$。
+
+这为什么有用？毕竟 $\mathcal{X}$ 仍是原来 $\mathcal{M}$ 上的复杂函数。
+但我们知道它的许多东西。WKB 定出它在 $\zeta\to0,\infty$ 时的首项渐近，
+分别为 $\mathcal{X}\sim\exp[Z_\gamma/\zeta]$ 与
+$\mathcal{X}\sim\exp[\bar{Z}_\gamma\zeta]$。
+而且我们知道它的不连续点在哪里。
+于是我们有一个\emph{Riemann--Hilbert 问题}，可以用显式的积分方程求解。
+
+这就给出造出真正的 $\varpi$、从而造出超凯勒度量 $g$ 的配方。
+
+\slidehead{16\quad 一些物理}
+
+那么，这一切对物理学家意味着什么？
+
+在许多（全部？）情形下，DT 不变量都可以用四维超对称量子场论（QFT）来理解。
+我不打算解释 QFT 是什么：只需说它应该有一个 Hilbert 空间 $\mathcal{H}$，
+其子空间 $\mathcal{H}^1$（“单粒子态”空间）构成 Poincaré 群 $ISO(3,1)$
+的某个超扩充的酉表示。
+
+$ISO(3,1)$ 有一个 Casimir 算子“$M^2$”，它作用在 $\mathcal{H}_1$ 上，
+给出粒子的质量平方。我们的扩充还有第二个 Casimir 算子 $Z$，
+即使在酉表示中也取复值。所有酉表示都满足 $M\ge|Z|$。
+而 $M=|Z|$ 的表示是特殊的（“短”表示）。
+这些表示中的态称为“BPS 态”。有一个指标 $\Omega$，它（下接次页）
+
+\subsection{物理意义：电荷格、BPS 态与穿墙}
+\slideno{18}
+
+\begin{src}
+counts the multiplicity of such representations, which cannot change under
+continuous deformations of the representation $\mathcal{H}^1$ (designed so that
+it vanishes for ``long'' representations).
+
+The theories we consider are actually (in the IR) \emph{abelian gauge theories}.
+Like electromagnetism. In such a theory, $\mathcal{H}$ has a decomposition into
+``charge sectors'' labeled by a lattice $\Gamma$ of electromagnetic charges,
+\[
+\mathcal{H}=\bigoplus_\gamma\mathcal{H}_\gamma .
+\]
+Moreover the Casimir operator $Z$ acts as a scalar $Z_\gamma$ in each sector.
+
+We can compute the index $\Omega$ in each $\mathcal{H}_\gamma$ separately: get
+$\Omega(\gamma)\in\mathbb{Z}$. Now, we may ask, what happens when we vary the
+parameters of the theory? For small variation, just get some small variation of
+each $\mathcal{H}^1_\gamma$, so $\Omega(\gamma)$ is invariant. But exactly when
+different $Z_\gamma$ become aligned, $\mathcal{H}^1_\gamma$ actually ``mixes with
+the continuum'' and $\Omega(\gamma)$ becomes ill-defined. Thus we have the
+possibility of wall-crossing. Indeed, there is a nice semiclassical picture of
+a ``bound state'' which decays [Denef].
+
+How to get such an $\mathcal{N}=2$ supersymmetric QFT? One attractive option:
+string theory on Calabi-Yau threefold. IIB: BPS states come from D3-branes
+wrapped around special Lagrangian 3-cycles. But there is also a second way of
+getting an $\mathcal{N}=2$ supersymmetric QFT. Namely, there is a somewhat
+mysterious 6-dimensional QFT (``theory $\mathcal{X}$''), or more precisely one
+$\mathcal{X}_\mathfrak{g}$ for each ADE algebra $\mathfrak{g}$ (plus more
+trivial abelian ones). Formulating this theory where we take spacetime to be
+$C\times\mathbb{R}^{3,1}$ we get the theory we have been (implicitly)
+discussing.
+
+The two pictures are not unrelated: one way of realizing theory
+\end{src}
+
+（承上页）
+
+……计数这类表示的重数；该指标在表示 $\mathcal{H}^1$ 的连续形变下不能改变
+（其设计使它在“长”表示上为零）。
+
+我们考虑的理论在红外实际上是\emph{阿贝尔规范理论}。像电磁学那样。
+在这样的理论中，$\mathcal{H}$ 分解为“电荷扇区”，以电磁电荷格 $\Gamma$ 标记，
+\[
+\mathcal{H}=\bigoplus_\gamma\mathcal{H}_\gamma .
+\]
+此外 Casimir 算子 $Z$ 在每个扇区上作为标量 $Z_\gamma$ 作用。
+
+我们可以分别在每个 $\mathcal{H}_\gamma$ 中计算指标 $\Omega$：
+得到 $\Omega(\gamma)\in\mathbb{Z}$。
+现在可以问：变动理论参数时会发生什么？
+对小的变动，每个 $\mathcal{H}^1_\gamma$ 只发生小的变动，故 $\Omega(\gamma)$ 不变。
+但恰在不同 $Z_\gamma$ 变得对齐时，$\mathcal{H}^1_\gamma$ 实际上“与连续谱混合”，
+$\Omega(\gamma)$ 变得没有定义。于是就有了穿墙的可能。
+确实，对一个衰变的“束缚态”有一个很好的半经典图像 [Denef]。
+
+怎样得到这样的 $\mathcal{N}=2$ 超对称 QFT？
+一个诱人的选项：Calabi--Yau 三维体上的弦论。
+IIB 型：BPS 态来自缠绕特殊拉格朗日 3-闭链的 D3-膜。
+但还有第二种得到 $\mathcal{N}=2$ 超对称 QFT 的方式。
+即存在一个多少有些神秘的六维 QFT（“理论 $\mathcal{X}$”），
+更确切地说，对每个 ADE 代数 $\mathfrak{g}$ 各有一个
+$\mathcal{X}_\mathfrak{g}$（再加一些更平凡的阿贝尔版本）。
+把时空取为 $C\times\mathbb{R}^{3,1}$ 来表述这个理论，
+就得到我们一直在（隐含地）讨论的理论。
+
+两幅图像并非无关：实现理论（下接次页）
+
+\subsection{\texorpdfstring%
+  {物理意义：六维理论 $\mathcal{X}$ 与 ADE 奇点}%
+  {物理意义：六维理论与 ADE 奇点}}
+\slideno{19}
+
+\begin{src}
+$\mathcal{X}$ is as the Type IIB string theory near an ADE singularity. Then by
+wrapping D3-branes around the collapsing 2-cycles of the ADE singularity, we get
+effective ``strings.''
+\end{src}
+
+（承上页）
+
+……$\mathcal{X}$ 的一种方式，
+是在 ADE 奇点附近取 IIB 型弦论。
+再把 D3-膜缠绕 ADE 奇点的塌缩 $2$-闭链，就得到有效的“弦”。
