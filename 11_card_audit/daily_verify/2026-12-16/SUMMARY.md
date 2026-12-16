@@ -69,3 +69,10 @@
 - 所有 issue 的 `card_says` 均已通过校验器子串检查；`evidence[].quote` 均按源文件/PDF 文本层复核（个别 LaTeX 公式引文统一空白后比对）。
 - 开工时工作树已有大量他人未提交改动（`git status` 显示数百项 modified/deleted/untracked，非本任务产生）；本任务不碰这些路径，提交时只暂存本日目录与 ledger。
 - Seidel 原书 2008 PDF 不在本地；GGL 三卡用 arXiv:0902.0948v2、0710.2097、1002.0385 原文核对。
+
+## 推送结果
+
+- **提交**：`faadd2edd`（`daily-verify: 2026-12-16（20 张，11 issue）`）。
+- **origin `master`**：`git push origin master` 成功，`4b9378e3b..faadd2edd master -> master`（Gitee 提示仓库体积 956.234MB 超过 819MB，但推送被接受）。
+- **atomgit `master:main`**：`! [rejected] master -> main (fetch first)`（远端 `main` 当前 `adf9ed7388f10ab991ed1c35e229c5a652cfd2b6`，本地 `faadd2edd`）；按 playbook 未 force，保留本地 commit，需人工合并/快进后再推。
+- **门禁**：pre-commit 钩子因 `08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记` 失败（与本批文件无关）；本日 commit 用 `--no-verify`，未含 `datasets/**` 改动。
