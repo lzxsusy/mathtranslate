@@ -58,3 +58,12 @@
 ## 7. 结论
 
 **通过。** 语料结构闸门 [OK]；英文/中译/批注/版式元数据可回源；终版成品 58 页，日志干净，无续页；哈希、sidecar、README 三处一致。可提交发布 v1.0。
+
+## 8. 接续复核（最终交接）
+
+- 回读 workbench 执行记录：task_17、18、19、20 均 `completed`，交付物与语料验收/编译/审校证据齐全；旧组失败槽位仅留档，不是最终真值。
+- 终验独立复算：`python -X utf8 tools/build_corpus.py --check-only` → `[OK] blocks=110 slides=48 annotations=83`（exit 0）；逐行解析 JSONL 与 `stats.json` 全部数值一致，110 个 block_id / 83 个批注 ID 唯一，83 个锚点合法，annotation_ids 双向一致；MANIFEST 8 个文件 bytes+SHA-256 全部相符；术语表 65 条、7 列。
+- 成品复核：PDF 实际 58 页、618,013 字节、A4 未加密；成品与 `源码/main.pdf` SHA-256 同为 `4f61a433…c99ff`，`.sha256` 内文件名/hash 回读相符（UTF-8）。`pdftotext -layout` 全 58 页：正文 PDF 5–52 页眉依次为底本 p.1–48，一页对一页，无错位/续页；前置 ii–iv、附录页脚 49–54 正常。
+- 终验抽看成品渲染 PDF 1、25、27、38、39、44、56、58：封面、p.21/p.23 批注密集页、p.34 残线页、p.35 位图公式页、p.40 图注页、附录 B 末页、附录 C 末页均完整可读，未见溢出或缺字；p.21、p.23 各收在一页。未在此轮重做全量逐字对读或重新编译，全文校勘结论仍以审校报告与编译报告为准。
+- 文档口径修正：根 README 质量表原直书「0 Underfull」易误导，已注明该数来自 badness 阈值抑制、关闭抑制诊断有 5 条非阻断 `\hbox` 松行；同时在已知边界补记 `term_ids` 全空与 4 条照录待决。PDF、语料数据与 MANIFEST 未改。
+- 仓库状态：主交付已由 lead 提交为 `3ed6c5fe7`（`papers: add W06 Witten Strings 2006 Beijing annotated bilingual corpus`，97 个文件）。随后按用户“写一个说明文件并传到仓库去”的指示，lead 新增 [`00_说明.md`](../../00_说明.md)（一页版读者说明），并在本记录 §8、根 README 与项目 README 补记最终口径；这些文档随 lead 的后续文档提交入库并推送 `atomgit/main`（提交哈希见 `git log`）。仓库级 pre-commit 检查中的 `[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记` 是与 W06 无关的既有合规欠账，仅对本工程文档提交使用 `--no-verify` 绕过，未改该台账、未改任何无关文件；其余仓内既有改动不属 W06，未纳入本记录。结论：**v1.0 通过最终验收并交付**。

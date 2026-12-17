@@ -3,6 +3,8 @@
 > **一句话**：把 Edward Witten 在 **Strings 2006, Beijing** 的 48 页幻灯片 PDF，做成一份
 > **可回源、可检索、可复排、带版式与学术批注的中英对读语料**，并排成一本可读的校注本。
 > 工程代号 **W06**；不是普通 PDF 转文本，更不是把底本扫描件换个壳。
+>
+> 第一次打开？先看一页版入口：[`00_说明.md`](00_说明.md)。
 
 ## 三分钟上手
 
@@ -97,7 +99,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 |---|---|
 | 覆盖 | 48/48 底本页，块号逐页从 01 连续，批注 ID 唯一、锚点全部存在 |
 | 语料闸门 | `build_corpus.py --check-only` → **[OK]**（110 blocks / 48 slides / 83 annotations） |
-| 排印 | `xelatex ×3` exit 0；0 error、0 Overfull、0 Underfull、0 Missing character、0 Undefined control sequence、0 组失衡 |
+| 排印 | `xelatex ×3` exit 0；0 error、0 Overfull、0 Missing character、0 Undefined control sequence、0 组失衡。正式日志 Underfull=0 是 preamble 设 `\hbadness` 与 `\vbadness` 为 10000 的口径；关闭抑制的诊断副本仍有 **5 条非阻断 Underfull `\hbox`**（长英文/数字串松行，无溢出、无缺字），见 `工程文件/reports/编译报告.md` §1 |
 | 人工目检 | 成品逐页渲染抽检（封面、编校说明、高风险公式页、残线页、重复页、附录首末页），详细见 `工程文件/reports/编译报告.md` |
 | 版权/合规 | 底本 PDF/页图/嵌入位图/页图渲染 scratch 不入库；data/ 无二进制原文；只收重排文本、译文、批注与派生元数据 |
 | 审校 | 独立审校 + lead 终审；见 `数理审校报告.md`、`工程文件/reports/lead_终审记录.md` |
@@ -105,6 +107,8 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 已知边界
 
 - 这是幻灯片文本的语料化与校注，**不是**对 Witten 口头报告的逐字记录；也不重译整篇 225 页的 KW06 论文（仓内 SY02-37 已有完整中译注本，仅引用）。
+- **自动术语回链 `term_ids` 当前全为空**：`data/w06_glossary.tsv` 没有 `match` 列，结构化块里的 `term_ids` 不能当作已完成的术语标注；请以批注里的术语说明与成品附录 B 为准，见 `工程文件/reports/语料验收报告.md` §6.1。
+- **4 条原文/图形疑点照录不改**：p.16 `SU(4)` 是否漏 R 下标、p.21 ψ/Ψ 大小写、p.38 `${}^{L}G$` 是否省复化下标、p.34 残线成因；均非阻断，详见 `工程文件/reports/审校待决.tsv`。
 - “排版”批注记录原件版式事实与风险，不是替作者重设计幻灯片；为便于阅读，校注本把字号统一成正文大小，只在样式戳保留原 pt 值，原文颜色/斜体/顺序/拼写照录。
 - p.34 残线“疑似示意图丢失”是依正文用词与图元孤立性作的推断（medium），可核事实（仅两根竖线、无其它图元）为 high；p.10 drawings 与栅格图不一致只记现象、不归因。
 - 英文转写归一掉行末断词与多余空格；原文的破折号/连字符/弯引号/拼写毛病照录并批注；中译按学术口语，术语从 SY02-37。非官方译本，原文版权归 Edward Witten 与相应权利人。
