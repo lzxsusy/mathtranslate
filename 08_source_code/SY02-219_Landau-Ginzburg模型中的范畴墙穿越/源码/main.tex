@@ -1,0 +1,186 @@
+% SY02-219 主文件：Khan–Moore, Categorical Wall-Crossing in Landau–Ginzburg Models
+% 底本：arXiv:2010.11837v1（80 页）。版式以 SY02-216 的 main.tex 为样板。
+\documentclass[11pt]{amsart}
+
+% fontspec 默认的「math setup」会把 ASCII 的 mathcode 重映射到一个 TU 字体族，
+% 该族在 amsart 的 \Small/\footnotesize 下不设 \textfont，导致摘要与脚注内的
+% 公式报「\textfont N is undefined」。no-math 关闭此重映射，数学字符回到
+% Latin Modern/CM 数学字体渲染（与底本 pdflatex 的数学字形一致）。
+\PassOptionsToPackage{no-math}{fontspec}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{amscd}          % 底本用 CD 交换图
+\usepackage[all]{xy}        % 底本用 \xymatrix 交换图
+\usepackage{mathrsfs}       % 底本用 \mathscr
+\usepackage{float}          % 图 18 的 [H] 浮动选项
+\usepackage[UTF8,fontset=fandol,scheme=chinese]{ctex}
+\usepackage[margin=2.6cm,marginparwidth=1.5cm,marginparsep=0.25cm]{geometry}
+
+% 极小排版容差：ch08 定理环境转换后有一页仅高出约 1pt，给正文区增加 2pt 余量。
+\addtolength{\textheight}{2pt}
+
+% 译文图件目录；图件名与源 tex 的 \includegraphics 参数一致。
+\graphicspath{{figures/}}
+
+% 底本的公式为全局连续编号 (1)–(424)；不可用 \numberwithin{equation}{section}，
+% 否则编号会变成 (1.1)、(2.1) 之类，与底本不符。
+% （SY02-216 的底本按节编号，故该工程使用了 \numberwithin；本工程不同。）
+
+\setlength{\emergencystretch}{6em}
+\tolerance=5000
+\raggedbottom
+\renewcommand{\proofname}{证明}
+
+% ---- 中文页面要素 ----
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\uppercasenonmath}[1]{}%
+  \renewcommand{\contentsname}{目录}%
+  \renewcommand{\abstractname}{摘要}%
+  \renewcommand{\refname}{参考文献}%
+}
+\makeatother
+
+% ---- 译注与原文页码 ----
+\newcommand{\zhnote}[1]{\footnote{\textcolor{blue!50!black}{【译注】#1}}}
+\newcommand{\ysrc}[1]{\marginpar{\raggedright\tiny\color{gray}原文 p.~#1}}
+
+% ---- 节标题改为加粗居中（原文 jheppub 用无衬线左对齐，中文排版取仓库体例） ----
+\makeatletter
+\def\section{\@startsection{section}{1}%
+  \z@{.7\linespacing\@plus\linespacing}{.5\linespacing}%
+  {\normalfont\bfseries\centering}}
+\def\subsection{\@startsection{subsection}{2}%
+  \z@{.5\linespacing\@plus.7\linespacing}{.3\linespacing}%
+  {\normalfont\bfseries}}
+
+% amsart 把 \paragraph 也按 subsubsection 级写入目录；源文的段落小标题不进目录，
+% 故把 level 设到 \@m 之上以抑制目录条目，同时保留原有的 run-in 段落样式。
+\def\paragraph{\@startsection{paragraph}{1001}%
+  \z@\z@{-\fontdimen2\font}%
+  \normalfont}
+\makeatother
+
+% ---- 定理类环境：底本的 Claim/Theorem/Proposition/Remark/Definition/Notation
+%      都是不编号的段落标题，故一律用无编号环境，以免凭空产生编号。
+%      译文对应：Claim→claim，Theorem→thm，Proposition→prop，Remark→rem，
+%      Definition→defn，Notation→notn。Main Statement/Triangularity Lemma
+%      仍用 \paragraph（或自行选定的无编号环境），不编号。----
+\theoremstyle{plain}
+\newtheorem*{thm}{定理}
+\newtheorem*{claim}{断言}
+\newtheorem*{prop}{命题}
+\newtheorem*{lem}{引理}
+\newtheorem*{cor}{推论}
+\theoremstyle{definition}
+\newtheorem*{defn}{定义}
+\newtheorem*{notn}{记号}
+\theoremstyle{remark}
+\newtheorem*{rem}{注记}
+
+% ---- 旧式字体命令兼容：AMS 文档类禁用了 \rm/\bf/\cal/\tt 等，而底本公式大量使用，
+%      为保证公式逐字照抄可编译，在此恢复 LaTeX 内核的经典定义 ----
+\makeatletter
+\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
+\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
+\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
+\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
+\DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
+\DeclareRobustCommand{\cal}{\@fontswitch\relax\mathcal}
+\DeclareRobustCommand{\mit}{\@fontswitch\relax\mathnormal}
+\makeatother
+
+% ---- 底本宏（摘自 arXiv 源 Aspects_of_Categorical_Wall-Crossing.tex 的宏区；
+%      保留公式逐字复用所需的全部宏。已剔除：源文件的 article 字体/宏包声明、
+%      authblk、enumerate、hyperref、showkeys、\be 等未用宏；未使用 eqnarray。） ----
+\newcommand{\del}{\partial}
+\newcommand{\ov}{\overline}
+% \bea/\eea 的适配：源文件用 \bea ... \eea 包裹 eqnarray（含多行 & 对齐）。
+% amsmath 的 align 不能通过 \newcommand{\bea}{\begin{align}} 别名（\eea 被
+% 展开后 align 的结束标记不被识别）；这里用定界参数把每一对 \bea...\eea
+% 在读取时原样转换成字面的 \begin{align}...\end{align}，逐行编号语义不变。
+% 因此译文可直接保留源文件里的 \bea/\eea，也可手写等价的 align 环境。
+\long\def\bea#1\eea{\begin{align}#1\end{align}}
+\def\eea{\end{align}}% 仅作兼容/报错提示；正常使用时 \eea 已被 \bea 的定界参数吞掉
+\newcommand{\sL}{\mathcal{L}}
+\newcommand{\mR}{\mathbb{R}}
+\newcommand{\mC}{\mathbb{C}}
+\newcommand{\mZ}{\mathbb{Z}}
+\newcommand{\hm}{\text{Hom}}
+\newcommand{\hp}{\text{Hop}}
+\newcommand{\mft}{\mathfrak{T}}
+\newcommand{\mfg}{\mathfrak{g}}
+\newcommand{\mfw}{\mathfrak{w}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\mN}{\mathcal{N}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\mfu}{\mathfrak{u}}
+\newcommand{\wR}{\widehat{R}}
+\newcommand{\bphi}{\boldsymbol\phi}
+\newcommand{\cwarrow}{\text{\Large$\curvearrowright$}}
+
+\begin{document}
+
+\frenchspacing
+
+\title{Landau–Ginzburg 模型中的范畴墙穿越}
+
+% 邮箱用 amsart 的 \thanks 单独给出（amsart 不允许把 \thanks 放进 \author 内）；
+% 这样邮箱仍是标题页脚注，且不占用正文脚注编号（源文正文脚注从 1 开始）。
+\author{Ahsan Z. Khan}
+\thanks{\texttt{ahsan.z.khan@rutgers.edu}}
+\author{Gregory W. Moore}
+\thanks{\texttt{gmoore@physics.rutgers.edu}}
+\address{罗格斯大学新高能理论中心（NHETC）暨物理系，Piscataway，新泽西 08854，美国}
+\date{2020 年 10 月 23 日}
+
+\begin{abstract}
+\input{front/摘要}
+\end{abstract}
+
+\maketitle
+
+\input{front/导读}
+
+\setcounter{tocdepth}{3}
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{chunks/ch01}
+\input{chunks/ch02}
+\input{chunks/ch03}
+\input{chunks/ch04}
+\input{chunks/ch05}
+\input{chunks/ch06}
+\input{chunks/ch07}
+\input{chunks/ch08}
+\input{chunks/ch09}
+\input{chunks/ch10}
+\input{chunks/ch11}
+
+% 源 tex 用 \begin{appendix}...\end{appendix} 包裹附录（article 类无该环境），
+% 且没有 \appendix 命令；此处统一开启字母编号。译文的 ch11 不写 \begin{appendix}，
+% ch14 不写 \end{appendix}，ch14.tex 只含附录 C，参考文献另由 refs.tex 承担。
+\appendix
+\input{chunks/ch12}
+\input{chunks/ch13}
+\input{chunks/ch14}
+
+% 原书目录不列参考文献（也不把 thebibliography 的 \section* 当附录条目印出）；
+% 只隐藏目录条目，正文中的「参考文献」标题仍然保留。
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
+
+\begingroup\raggedright\sloppy
+\input{refs}
+\par\endgroup
+
+\end{document}
