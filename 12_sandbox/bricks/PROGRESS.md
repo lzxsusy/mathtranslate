@@ -160,6 +160,20 @@
 4. 说明书玩具例子任务号同步为 `T-0003`（prop6.3.7 ← lem6.3.2）。
 5. 积木库不变：3,821 条，`validate.py` 0 error。
 
+## 2026-12-17（D7：GLC II 陈述首批入库）
+
+1. **新增 `data/sy02-76.bricks.jsonl` 42 条**：SY02-76《几何 Langlands 猜想 II》ch01–ch06 的定理类环境
+   （theorem 10 / lemma 11 / proposition 8 / corollary 12 / exercise 1），全部 status=raw，三锚齐全。
+2. **页锚规则**（SY02-76 的 chunks 没有 \\ysrc）：
+   - `orig_page`：把英文底本 `work/source_sections` 同 label 的正文分词，取 5/4 词前缀窗口＋滑动窗口，
+     在 `work/pdftext/pNNN.txt` 里投票定位原书页；
+   - `product_pdf_page`：中文陈述的最长汉字串前 10 字在 `源码/main.pdf` 全页文本里回找；
+   - `translation_anchor`：`chunks/chNN.tex::行号`。
+3. 46 条环境记录中 4 条无法同时拿到 orig+product 页锚（2 条纯公式/过短），本次只发布 42 条三锚齐全的，
+   其余待人工；42/42 已回查成品页确实含该陈述片段。
+4. 新增工具 `tools/extract_glc2.py`（剥 \\zhnote、去 label、解析 thm/lem/prop/cor/defn/quest/thmconstr）。
+5. 累计 **3,863 条**；status：raw 2,512 / reviewed 962 / 已核 286 / published 57 / draft 46；`validate.py` **0 error**。
+
 ## 已知问题（下一批修）
 
 1. **类型靠关键词猜**：`definition` 里混有「本章定义…」的叙述段落；人审时必须逐条改。
@@ -179,6 +193,7 @@
 - D4（已完成）：说明书 v0 写在 `manual/manual_v0.md`。
 - D5（已完成）：`tools/taskgen.py` + 10 个任务包。
 - D6（已完成）：`tools/judge_l0.py` + 10 个任务参考提交 + 自测通过。
-- D7：定 SY02-76 页锚规则（synctex 或 `工作/pages` 映射），抽 GLC II 前 3 章 30–50 条陈述。
-- D8：写 `judge_l1.py`（双模型裁判）并把任务扩到 30 个（含 L3 链）。
+- D7（已完成）：SY02-76 页锚规则 + GLC II 前 6 章 42 条陈述入库。
+- D8：给 SY02-76 的 42 条连依赖边（\\thmref / \\ref），并把其余 4 条缺锚记录人工/公式回查后补入。
+- D9：写 `judge_l1.py`（双模型裁判）并把任务扩到 30 个（含 L3 链）。
 - 每晚 18:00 由定时任务继续（`schedule-81f1133e-02be-47b2-8204-db91f0e4f0a7`）。

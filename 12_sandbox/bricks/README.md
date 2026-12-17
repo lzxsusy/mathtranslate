@@ -15,6 +15,8 @@
 | `data/dag02.bricks.jsonl` | 1,560 | raw | 《导出代数几何 第二卷》LaTeX 源 |
 | `data/sy02-33.bricks.jsonl` | 54 | raw | 《几何 Langlands 理论导论（陈麟）》`chapters/*.tex` |
 | `data/glc.cards.jsonl` | 141 | reviewed | `datasets/glc/cards` 概念卡（自带三锚，`related` → `concept:` 依赖） |
+| `data/glc2.cards.jsonl` | 17 | reviewed | GLC II 精读加注本概念卡（三锚，`related` → `concept:` 依赖） |
+| `data/sy02-76.bricks.jsonl` | 42 | raw | GLC II《几何 Langlands 猜想 II》ch01–ch06 定理类环境（原书页/成品页自动回找） |
 
 字段（schema.json v0）：
 
