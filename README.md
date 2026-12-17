@@ -252,6 +252,7 @@ Bourbaki 报告、Astérisque 专辑、arXiv 预印本、论文集（proceedings
 | `06_sessions_raw/` | 原始对话事件流（已脱敏、zstd 压缩）；145 MB 分片已移到 Release `v1.0.1` 附件，仓库只留抽取脚本与分片说明 |
 | `papers/WIT-1989-JONES/` | **威腾 1989 CS/Jones 论文研讨班**（第二轮解经试点）：六场研讨记录、claims/questions 数据、教材核查；交付两版讲义——**49 页连续叙事讲义**（`deliverables/lecture/`，可作课程主文本）与 **97 页逐句注疏版**（`deliverables/reading_note/`），均含 LaTeX 源码、一键构建工程、协作流程记录，并有打包下载 `WIT-1989-JONES-v1.0.zip` |
 | `papers/WIT-2021-ATIYAH-LANG/` | **Witten 2021 INI 演讲《对偶、Langlands 对应与 Michael Atiyah 的影响》中文译注本**（讲义型）：把 54 张 beamer 幻灯片按演讲的叙事顺序重排为 **39 页连续叙事**，逐张标注原页码，译注（术语/译法）与批注（技术/史实）分两套编号；前置出版说明与导读「一条走了四十七年的暗线」，后置附录 A 术语表、B 人物小传、C 参考文献、D 技术路线图（从本演讲到 Kapustin–Witten 2006）。LaTeX 源码在 `源码/`，成品 PDF 在 `deliverables/lecture/`，底本对应表、通读笔记、疑点清单、术语表 tsv 在 `工程文件/` |
+| `papers/WIT-2006-BEIJING-LANGLANDS/` | **Witten Strings 2006（北京）报告《Gauge Theory and Geometric Langlands》版式标注·中英对读语料（W06）**：48 页 PowerPoint 幻灯片 PDF → 48 页一页对一 slide 的中英对读校注本（58 页；底本扉页与元数据均证 2006 年，非 2009）；英语原文按原色排印、中译逐块对照，原文字色 hex/字号/斜体/边框/位图公式以样式戳标出；**110 个语义块、83 条批注**（排版 40、数学 13、术语 11、物理 9、关联 4、原文 3、史实 3）、65 条术语；语料在 `data/`，底本测绘/审校/编译报告在 `工程文件/`，XeLaTeX 源码在 `源码/`，成品在 `deliverables/`。 |
 | `08_source_code/` | **每部译本的完整工程**：`工程文件/`（BRIEF、构建脚本、交付清单、术语表、校对记录、逐章报告）+ `源码/`（LaTeX 源与插图） |
 | `07_refs_nlab/` | **nLab 参考资料库**（几何 Langlands 线专用）：120 条 nLab 条目摘要（含 `last_revised`，可直接写进译注来源行）+ 37 份替代来源卡（nLab 只有存根时改引 A 级教材 / MathWorld / Stacks）+ 110 条来源真实性抽查记录 |
 | `10_gmn_series/` | **GMN 系列研究与译注层**：Gaiotto–Moore–Neitzke 五篇（穿墙公式、BPS 态、超凯勒几何、红外代数）的资料卡、阅读报告、术语与索引；译文源码在 `08_source_code/` |

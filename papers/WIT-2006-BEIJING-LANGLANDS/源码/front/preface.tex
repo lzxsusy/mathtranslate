@@ -1,0 +1,109 @@
+% W06 编校说明（手写静态页；统计以 data/stats.json 与附录为准）
+\section*{编校说明}
+\addcontentsline{toc}{section}{编校说明}
+\setcounter{sourcepage}{0}
+
+\begin{tcolorbox}[enhanced,boxrule=0pt,leftrule=2pt,colframe=w06accent,colback=w06tint,sharp corners,left=4mm,right=4mm,top=2.6mm,bottom=2.6mm]
+这份册子把 Edward Witten 在 \textbf{Strings 2006, Beijing} 的报告幻灯片
+\emph{Gauge Theory and Geometric Langlands} 做成一份\textbf{可回源、可检索、带版式标注的中英对读语料}：
+原文不是从 PDF “复制”的文本，而是按页图与版式 run 表重新校读的转录；每一块下面紧跟中译，
+再以原色、字号、字形和样式标签把“原 PDF 长什么样”显式记下来；页末是编号批注。所谓“对读”，
+既是英中对照，也是\textbf{原始版式与可检校的排印源码}的对照。
+\end{tcolorbox}
+
+\subsection*{一、底本与年份辨正}
+底本是一份 48 页、842\,$\times$\,595\,pt（4:3）的 PDF，扉页写
+\textbf{GAUGE THEORY AND GEOMETRIC LANGLANDS}、\emph{Edward Witten}、\emph{Strings 2006, Beijing}。
+PDF 信息字典为：标题 \texttt{witten.ppt}，作者 \texttt{Yuji}，生成器 \texttt{PowerPoint}，
+生产者 \texttt{Mac OS X 10.4.6 Quartz PDFContext}，创建/修改时间 \texttt{2006-06-26 21:11:12 +09:00}。
+底本 SHA-256 为：
+
+{\small\texttt{ef6c6d89b6c8fcdb01c41bb33473c6d3744fb4cce176fb3f575301cf03bba915}}
+
+口头交代中曾说“零九年”；但底本扉页、元数据以及 Kapustin–Witten 论文的时间线都指向
+\textbf{2006 年}，本工程一律以底本自证的 \textbf{Strings 2006} 为准。该 PDF 是从 PowerPoint
+导出的幻灯片副本，不含讲稿、录音或讲者逐字口语；因此这里的“原文”指\textbf{幻灯片上的可见文字}，
+不从别的文献替讲者补话。底本 PDF 与页图按仓库 L4 规则不入库，只记录哈希、页锚与派生的版式元数据。
+
+\subsection*{二、三重版本：原 PDF、语料、排印本}
+原 PDF 的文本层并不可靠：全页共 511 个非空文字 run，但多处数学对象（如 \texttt{L} 上标、
+$\vec{x}$、分式、$\otimes$、$\Psi=\infty$）是位图或小字号上标 run，通用抽取器会漏字、错序，甚至把 $\infty$ 抽成 1。
+原排版还大量用颜色、斜体、字号与边框承担语义，这些在纯文本里全部丢失。W06 用四层产物解决：
+
+\begin{enumerate}[leftmargin=2.1em,labelsep=0.5em,itemsep=1.4pt]
+\item \textbf{底本层}（不入库）：源 PDF、120\,dpi 页图；只读证据。
+\item \textbf{版式原始层}（\texttt{工程文件/work/layout/}）：由 PyMuPDF 逐 run 抽取
+      \texttt{layout\_runs.jsonl}（坐标、字体、字号、颜色、斜体/粗体标志）与每页图元统计。
+\item \textbf{对读语料层}（\texttt{data/w06\_blocks.jsonl}、\texttt{data/w06\_annotations.jsonl}）：
+      48 页的语义块、英文归一化转写、中译、样式、批注及双向锚点；这是唯一人工维护的真值。
+\item \textbf{排印与发布层}（本册、\texttt{data/}、附录）：由脚本从语料层重建，不另起炉灶。
+\end{enumerate}
+
+\subsection*{三、本册怎么读：块、颜色与样式戳}
+每一页左上角的两位数字是\textbf{底本 PDF 页码}（1--48，不是本册页码）。每页按语义分成若干块，
+块号如 \texttt{W06-S29-B02} 表示“底本第 29 页第 2 块”。每块上方的小字是样式戳，例如
+\begin{center}\small
+\texttt{W06-S05-B01\,\textperiodcentered\,\#d71f00\,\textperiodcentered\,32\,pt\,\textperiodcentered\,斜体\,\textperiodcentered\,对齐:左}
+\end{center}
+其中颜色是原 PDF 文字色的十六进制值，字号是原 PDF 的磅值，斜体/粗体与对齐来自字符样式与位置；
+\texttt{boxed}、\texttt{image-math}、\texttt{duplicate}、\texttt{mixed-font}、\texttt{small-caption} 等
+是版式标记。原文按原色排印，中译统一用墨色，以便一眼区分“Witten 的字”与“译者的字”。
+原文中的强调也用 \verb|\emph| 保留；局部斜体不会藏在纯文本背后。
+
+\subsection*{四、批注体例与七种类别}
+批注编号 \texttt{W06-Nxxx}，挂在页/块上；同一页的全部批注排在该页末尾。每条给类别、标题、正文、
+\textbf{依据}与置信度。依据可回查到底本页图、\texttt{layout\_runs.jsonl} 的 run 号，或仓内先行译本的具体文件/行号。
+颜色只作导航，判断以文字为准：
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+类别 & 颜色 & 写什么 \\
+\midrule
+\textcolor{nlayout}{\textbf{排版}} & 紫 & 原 PDF 的布局/字体/颜色/边框/图元等可观察事实，及其抽取或阅读后果 \\
+\textcolor{nsource}{\textbf{原文}} & 红 & 可能的笔误、拼写不统一、记号混用；照录原文，只加注 \\
+\textcolor{nterm}{\textbf{术语}} & 青 & 译名选择、首现原文、与 SY02-37 术语表的关系 \\
+\textcolor{nphysics}{\textbf{物理}} & 蓝 & 物理图像、约定、公式中隐含的归一化 \\
+\textcolor{nmath}{\textbf{数学}} & 绿 & 数学构造、定义、群论与几何事实 \\
+\textcolor{nhistory}{\textbf{史实}} & 褐 & 人物、论文、年份、版本与会议背景 \\
+\textcolor{nlink}{\textbf{关联}} & 灰 & 与仓内译本、资料卡或其他页的互见 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{“排版”批注不是美化意见}：它们记录原件的版式事实与风险。例如，某些公式是嵌在正文行里的位图，
+与 Arial 正文基线、斜体形态不一致；第 34 页正文说“实线是膜、虚线是线算子”，画面右侧却只剩一实一虚两根竖线，
+疑为示意图丢失/错位的残片；第 40 页图上标签是位图/小字，说明文字仅 18\,pt，不到正文 32\,pt 的六成；
+首尾两页题名页重复。所有这类现象都在原页批注，不为“好看”而悄悄抹平原件特征。
+
+\subsection*{五、一条五幕的阅读路线}
+报告的主线可用 Witten 自己的“六点提纲”（底本 p.13--15）串起来：
+\begin{center}\small
+\begin{tabular}{@{}p{8mm}p{34mm}p{20mm}p{91mm}@{}}
+\toprule
+要点 & 关键词 & 底本页 & 一句话 \\
+\midrule
+(1) & 拓扑扭化 & p.16--21 & $\mathcal N=4$ 超对称杨–米尔斯理论的一族拓扑扭化，由 $\mathbb{CP}^1$ 参数化；$S$-对偶作用于其上。\\
+(2) & 紧化到 $C$ & p.22--24 & 在黎曼面 $C$ 上紧化得靶为 Hitchin 模空间 $M_H$ 的 $\sigma$ 模型；$S$-对偶约化为镜像对称。\\
+(3) & 线算子作用于膜 & p.25--31 & Wilson/'t Hooft 线算子作用在膜上；“特征膜”被一对电/磁带到自身。\\
+(4) & 电特征膜 & p.32--38 & 电特征膜是零膜，对应基本群到 ${}^{L}G$ 的表示——几何 Langlands 的左侧。\\
+(5) & Hecke 修正 & p.39--42 & 穿过 't Hooft 算子时全纯 $G$-丛跳变，对应 Hecke 算子；磁特征膜即 Hecke 特征层。\\
+(6) & 余各向同性 A-膜 & p.43--47 & 典范余各向同性 A-膜 $\beta$ 的弦给出微分算子代数；$\beta$--$\alpha$ 弦给出 D-模。\\
+\bottomrule
+\end{tabular}
+\end{center}
+第 16--21 页展开 (1)，22--24 页展开 (2)，25--31 页是 (3) 与通向 (4) 的线算子准备，32--38 页完成 (4)，
+39--42 页讲 (5)，43--47 页讲 (6) 并收束。凡遇到整段斜体的复述，都是后文对六点提纲中某一点的\textbf{回指}；
+批注会指出它与提纲的对应。
+
+\clearpage
+\subsection*{六、译名、版权与可复现}
+术语以仓内 \texttt{SY02-37}（Kapustin–Witten 同文的完整中译注本）的 \texttt{GLOSSARY.tsv} 为主：
+例如 geometric Langlands = 几何 Langlands，eigenbrane = 特征膜，zerobrane = 零膜，
+coisotropic = 余各向同性，twisting = 扭化，Hecke modification = Hecke 修正，D-module = D-模。
+Witten 幻灯片里写 \emph{Hecke transformation}；正文按原文可读作“Hecke 变换（Hecke 修正）”，批注说明其与
+数学文献 Hecke modification 的关系。原文的拼写（\emph{hyper-Kahler}、\emph{zerobrane}、p.16 的 \emph{SU(4)}）
+一律照录，只在批注指出差异。余下的术语表、逐条批注索引与底本页目见附录。
+
+原文版权归 Edward Witten 及相应权利人；本册与语料是学术研读用的演绎作品与版式标注，不是官方译本或会议录，
+不能替代原报告。仓内只保存重排文本、译文、批注与抽取的版式元数据，不保存原 PDF、页图或嵌入位图。
+源码见于工程 \texttt{papers/WIT-2006-BEIJING-LANGLANDS/}；改语料请改 \texttt{data/} 的单一真值后重跑
+\texttt{tools/build\_tex.py} 并 \texttt{xelatex}，不要手改生成的 \texttt{源码/blocks/}。
