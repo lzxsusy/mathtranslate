@@ -2,7 +2,7 @@
 
 ## 1. 底本
 
-- Edward Witten, *Mirror Symmetry, Hitchin's Equations, and Langlands Duality*, arXiv:0802.0999v1 [math.RT], 7 Feb 2008；正文 15 页、6 节、5 条作者脚注、22 条参考文献。
+- Edward Witten, *Mirror Symmetry, Hitchin's Equations, and Langlands Duality*, arXiv:0802.0999v1 [math.RT], 7 Feb 2008；正文 15 页、6 节、6 条作者脚注、25 条参考文献。
 - 原文日期行作 "February, 2007"；文末地址行为 IAS 与 `dgaiotto@gmail.com, witten@ias.edu` 并列，按预印本原样保留（译注中点出）。
 
 ## 2. 翻译判据
