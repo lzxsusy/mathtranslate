@@ -29,7 +29,7 @@
 |---|---|---|
 | p.5 | `kp08/concept/hitchin-moduli-mh` Hitchin 模空间 M_H(G,C) | concept |
 | p.5 | `kp08/deriv/reduction-to-hitchin` 从四维 GL-扭化理论约化到 Hitchin 模空间上的 A-模型 | derivation |
-| p.6 | `kp08/concept/hyperkahler-structures` 超 Kähler 结构 I、J、K | concept |
+| p.6 | `kp08/concept/hyperkahler-structures` 超凯勒 结构 I、J、K | concept |
 
 ## §4 From A-branes to noncommutative B-branes（pp.6–9）
 

@@ -1,4 +1,6 @@
-# kp08 · 《量子几何朗兰兹对偶、规范理论与平坦联络模空间的量子化》资料卡集
+# kp08 · 《量子几何朗兰兹对偶、规范理论与平坦联络模空间的量子化》资料卡集（v1.1）
+
+> **v1.1（2026-12-17 复校）**：随译注本 v1.1 据 arXiv e-print 逐段复校，同步修正 13 张卡及生成的索引/页码地图：统一「超凯勒」「特征标格/余特征标格」「$\partial$-闭/$\partial$-联络」；改正 d.c. 膜「极大维数」、$\Re\tau=n$ 情形、$K^{1/2}$ 修正理据与 $t=0$ 时 Wilson/'t Hooft/下降算子的表述。卡数仍 30（23 概念 + 7 推导），schema 仍 v1.0；`--strict`、quote/anchor、index/MAP 校验全部通过，详见 `NOTES.md` 文末。
 
 底本：A. Kapustin, *A Note on Quantum Geometric Langlands Duality, Gauge Theory, and Quantization of the Moduli Space of Flat Connections*, arXiv:0811.3264v1 [hep-th], 2008-11-20，**18 PDF 页**，印刷页 0–17（第 1 页是印刷页 0 的标题+摘要）。
 

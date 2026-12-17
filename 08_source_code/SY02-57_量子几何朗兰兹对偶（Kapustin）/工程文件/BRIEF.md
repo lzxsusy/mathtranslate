@@ -24,12 +24,14 @@ Kapustin–Witten 2006 大文把几何 Langlands 对偶解释为四维 N=4 规�
 
 ## 三、本版做了什么
 
+> **v1.1（2026-12-17 复校）**：从 arXiv 重新取得 0811.3264v1 e-print（gzip 单文件 `mflat.tex`，1021 行，SHA-256 `cbdad098…`）与 PDF（18 页），逐段复校。修订见新增的 `校对记录_v1.1.md`：删 ch-a2 开头重句；脚注改 `\on`/`\tn` 两类并消除“译者注：原注/译者注：译者注”双前缀；改正 $n_g$ 取值、余特征标格、极大维数、$\partial/\bar\partial$、$\mathsf A/A$、${}^L\mathfrak t/{}^L t$ 等误译误注；同步修订 `datasets/kp08` 13 张卡。最终 XeLaTeX 三遍：20 页，0 error、0 Overfull/Underfull、0 Missing character、0 undefined、0 Warning。
+
 1. 全文中文译注，保留原文 §1–§6.3 的节号、公式编号 (1)–(8)、参考文献 18 条（英文原题照录）。
 2. 页锚 `\ysrc{印刷页}`，印刷页 = PDF 页 − 1（封面为 0），供 `datasets/kp08` 的 `anchor` 机械定位。
-3. 脚注 18 条：原文 5 条以「原注：」起首，译者补注 13 条以「译者注：」起首。
+3. 脚注 18 条：原文 5 条由 `\on` 排为以「原注：」起首，译者补注 13 条由 `\tn` 排为以「译者注：」起首；前缀只由宏加一次，共用连续编号。
 4. 导读 `front/preface.tex`（为什么需要这篇、五步主线、读法建议、与 ggl19 的关系）与译者说明 `front/translator.tex`（底本、页锚约定、术语、公式、未解决疑点索引）。
-5. 工程文件：本 BRIEF、`STATUS.md`、`build.bat`、`lint.py`、`work/术语表.tsv`（60 条）、`reports/`。
-6. 同批资料卡 `datasets/kp08/`（30 张，v1.0 规范）。
+5. 工程文件：本 BRIEF、`STATUS.md`、`build.bat`、`lint.py`、`work/术语表.tsv`（**61 条**；v1.0 文档误计为 60，v1.1 按实际数据行更正）、`reports/`、`校对记录_v1.1.md`。
+6. 同批资料卡 `datasets/kp08/`（30 张，schema v1.0；内容随译注本 v1.1 复校为 v1.1）。
 
 ## 四、目录结构
 
@@ -43,7 +45,8 @@ SY02-57_量子几何朗兰兹对偶（Kapustin）/
 ├── 工程文件/
 │   ├── BRIEF.md / STATUS.md / build.bat / lint.py
 │   ├── work/术语表.tsv
-│   └── reports/lint.md, 编译报告.md
+│   ├── reports/lint.md, 编译报告.md
+│   └── 校对记录_v1.1.md
 └── deliverable/SY02-57_量子几何朗兰兹对偶_译注本.pdf
 ```
 
