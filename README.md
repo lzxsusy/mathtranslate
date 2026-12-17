@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 译文 | 底本译成中文译注本，公式逐符号核对原文页面 | <!--stats:projects.total-->308<!--/stats--> 部译注工程（<!--stats:projects.with_tex-->293<!--/stats--> 部带 LaTeX 源码） | 主体完成，仍在补 |
 | 资料卡 | 一部译本拆成可单独拿起的卡（概念/定理/例子），带页码与前提 | <!--stats:datasets.cards_total-->3,487<!--/stats--> 张卡 / <!--stats:datasets.sets-->105<!--/stats--> 个数据集 | 已成形，正在扩 |
-| 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 <!--stats:norm.terms-->2,778<!--/stats--> 条、冲突 <!--stats:norm.conflicts-->160<!--/stats--> 组、宏 <!--stats:norm.macros-->1,326<!--/stats--> 个 | v1.0 首次成文 |
+| 数语规范 | 术语、记号、语体三层统一，每条带来源等级 | `01_corpus_zh/数语规范/`：术语 <!--stats:norm.terms-->2,776<!--/stats--> 条、冲突 <!--stats:norm.conflicts-->159<!--/stats--> 组、宏 <!--stats:norm.macros-->1,236<!--/stats--> 个 | v1.0 首次成文 |
 | 对齐卡 | 一条中文陈述 ↔ 一条 Lean 4 命题，由编译器判定 | `datasets/leanstmt/` 47 条（21 certified + 26 gap） | 试点，2026-Q1 目标 100 条 certified |
 
 为什么把后两层当重心：**术语不统一，形式化就无法映射；陈述不成卡，中文数学就只能被阅读，
@@ -53,7 +53,7 @@
 | <!--stats:projects.total-->308<!--/stats--> 部工程总表（可按主题搜） | [`site/p/index.html`](site/p/index.html) |
 | <!--stats:datasets.cards_total-->3,487<!--/stats--> 张资料卡统一入口（按系列/类型/状态筛） | [`site/cards/index.html`](site/cards/index.html) |
 | <!--stats:corpus.paragraphs-->51,650<!--/stats--> 段语料里的 400 段抽样 | [`site/corpus.html`](site/corpus.html) |
-| <!--stats:termbase.total-->2,401<!--/stats--> 条术语基（可搜索） | [`site/terms.html`](site/terms.html) |
+| <!--stats:termbase.total-->2,400<!--/stats--> 条术语基（可搜索） | [`site/terms.html`](site/terms.html) |
 | 三层许可与五条合规红线 | [`site/compliance.html`](site/compliance.html) |
 | **几何 Langlands 专题导航**（综述、已译文献 + 源码、阅读路线） | [`site/gl/index.html`](site/gl/index.html) |
 | **综述多版本浏览**（当前版 v2.0.7 与历史版本） | [`site/gl/geometric-langlands.html`](site/gl/geometric-langlands.html) |
@@ -102,7 +102,7 @@
 | number field | en | 数域 | confirmed | B/nLab | nLab `function field` |
 | function field | en | 函数域 | confirmed | B | nLab `function field` |
 
-全表 **<!--stats:termbase.total-->2,401<!--/stats--> 条**（confirmed 564 / candidate 1,836；en 1,847 / ja 325 / other 228），可在 [`site/terms.html`](site/terms.html) 里搜；另有 `01_corpus_zh/数语规范/TERMS.tsv` **<!--stats:norm.terms-->2,778<!--/stats--> 条**术语规范表（含 <!--stats:norm.conflicts-->160<!--/stats--> 组冲突待裁决），两套口径的差别见 `_meta/口径.md`。
+全表 **<!--stats:termbase.total-->2,400<!--/stats--> 条**（confirmed 564 / candidate 1,836；en 1,847 / ja 325 / other 228），可在 [`site/terms.html`](site/terms.html) 里搜；另有 `01_corpus_zh/数语规范/TERMS.tsv` **<!--stats:norm.terms-->2,776<!--/stats--> 条**术语规范表（含 <!--stats:norm.conflicts-->159<!--/stats--> 组冲突待裁决），两套口径的差别见 `_meta/口径.md`。
 
 <details>
 <summary><b>开工前必读：本仓内部作业规程（只想看内容的读者可跳过）</b></summary>
@@ -136,14 +136,14 @@ AI 辅助翻译的过程轨迹、以及威腾文章研讨班的组织资料整�
 | 指标 | 数值 |
 |---|---|
 | 译注工程 | **308** 部（其中 **293** 部带完整 LaTeX 源码） |
-| 仓库文件（git 跟踪） | 33,089 个 / **1090.5 MB** |
-| LaTeX 源文件 / 插图 | 6,321 个 `.tex` / 3,293 张图 |
+| 仓库文件（git 跟踪） | 33,177 个 / **1093.2 MB** |
+| LaTeX 源文件 / 插图 | 6,321 个 `.tex` / 3,295 张图 |
 | 成品 PDF（预印本类） | 41 部 / **50.8 MB**（Release 附件） |
 | 中文段落语料 | **51,650** 段（唯一 50,084），其中 **44,489** 段含公式（86%）；汉字 4,223,225 字 |
 | 语料覆盖 | **86** 个工程有段落入库 |
 | 近重复标注 | 1,418 段（保留，标 `near_dup_of`） |
 | 原书页码锚点 | 4,510 段（`page_orig`） |
-| 术语基 | 2,401 条 |
+| 术语基 | 2,400 条 |
 | 资料卡 | 3,487 张（105 个数据集） |
 | 形式化陈述对齐 | 47 条（21 certified + 26 gap；12 个 `.lean`，36 处 `sorry` / 26 条声明） |
 | 精选轨迹 | 402 条 |
@@ -426,10 +426,10 @@ Lean 定义；一个宏名若在两个导言区里展开不同，把陈述搬进
 
 | 产物 | 规模（2026-11-25） | 用途 |
 |---|---|---|
-| `TERMS.tsv` | **<!--stats:norm.terms-->2,778<!--/stats--> 条**术语（A 460 / B 236 / I 238 / D 1,753） | 写作时查译名；`术语ID` 是对齐卡与资料卡的外键 |
+| `TERMS.tsv` | **<!--stats:norm.terms-->2,776<!--/stats--> 条**术语（A 460 / B 236 / I 238 / D 1,753） | 写作时查译名；`术语ID` 是对齐卡与资料卡的外键 |
 | `SYMBOLS.tsv` | **76 条**记号（仅 1 部工程，覆盖是已知缺陷） | 排版与形式化时查读法、含义、出处 |
-| `CONFLICTS.tsv` | **<!--stats:norm.conflicts-->160<!--/stats--> 组**冲突（一外多中 17、一中多外 40、等级不一致 69、空格/连字符 12、命名不合规 2） | 裁定清单；高严重度组待仓主裁决 |
-| `MACROS.tsv` | **<!--stats:norm.macros-->1,326<!--/stats--> 个**跨工程同名不同义的宏（396 个出现在 ≥5 工程） | 形式化前先看这张表，`\R` 一个名字有 6 种定义 |
+| `CONFLICTS.tsv` | **<!--stats:norm.conflicts-->159<!--/stats--> 组**冲突（一外多中 17、一中多外 40、等级不一致 69、空格/连字符 12、命名不合规 2） | 裁定清单；高严重度组待仓主裁决 |
+| `MACROS.tsv` | **<!--stats:norm.macros-->1,236<!--/stats--> 个**跨工程同名不同义的宏（396 个出现在 ≥5 工程） | 形式化前先看这张表，`\R` 一个名字有 6 种定义 |
 
 三份规范：[`README.md`](01_corpus_zh/数语规范/README.md)（分级 A/B/I/D、命名、记号、四表口径）、
 [`STYLE_NL.md`](01_corpus_zh/数语规范/STYLE_NL.md)（中文数学语体：句子层、术语层、公式、译注、交付、质量闸门）、
