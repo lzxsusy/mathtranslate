@@ -1,0 +1,781 @@
+% !TEX program = xelatex
+% VLN-014 · Andrew Neitzke, IHES, 2013-11-07
+% 中文译讲本 v1.0。以录像为准；作者公开的 2011 年旧讲义仅作公式与术语交叉核验。
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.22em,topsep=0.3em,leftmargin=1.65em}
+\linespread{1.16}
+\setlength{\parskip}{0.22em}
+\setlength{\emergencystretch}{3em}
+
+% 时间锚点一律指向 B 站转载录像 BV18Ka1eEEcN 的播放位置。
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small\textbf{整理者按：}#1}\par\smallskip}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Val}{\mathrm{Val}}
+
+\title{\bfseries 穿墙现象导论\\[3pt]
+\large 物理与微分方程中的 BPS 不变量\\[8pt]
+\normalsize 视频讲记·中文译述本}
+\author{Andrew Neitzke（University of Texas at Austin）\\[2pt]
+\small 根据 2013 年 11 月 7 日 IHES 报告录像译述整理}
+\date{2026-12-18 \quad 版本 v1.0}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{12.3cm}@{}}
+\toprule
+编号 & VLN-014（\texttt{13\_lecture\_notes}，独立测试栏目）\\
+原题 & \emph{Introduction to wall-crossing, in physics and differential equations}\\
+讲者 & Andrew Neitzke，University of Texas at Austin\\
+场合 & 3e Séminaire Itzykson：\emph{Wall-crossing in Hitchin integrable systems}\\
+地点/日期 & IHES，2013-11-07（星期四）；档案页出版日 2013-11-20\\
+录像 & Bilibili 转载 \texttt{BV18Ka1eEEcN}（p1，2024-08-07），实测 02:07:37.08\\
+原始档案 & TIB AV-Portal，DOI \href{https://doi.org/10.5446/17056}{10.5446/17056}；\\
+ & 档案页明示许可 CC Attribution 3.0 Unported (CC BY 3.0)\\
+形式 & 固定机位报告厅录像：左侧投影幻灯片，右侧黑板；含约 10 分钟问答\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\zm{这是一份按录像时间顺序写成的中文译述，不是逐字稿的机械翻译。正文把讲者的论证、例子和公式重新组织为可顺读的中文；带 \tv{hh:mm:ss} 的句子可在对应录像位置回听。方括号中的“整理者按”是译者补的背景或约定，不属于讲者原话。逐段英中对照另存于 \texttt{source/}。本报告没有公开的完整幻灯片 PDF；作者网站上的 \href{https://neitzke.github.io/website/talks/ihes-wallcrossing.pdf}{2011 年 IHES 旧讲义}只有 19 页，是较早的文字稿，本译述仅用它与画面中的公式互校。}
+
+\section{导读：一场报告要解决什么}
+
+1990 年代初以来，超对称量子场论中的一个基本观察是：某些粒子的\textbf{稳定性}会随理论参数变化。参数空间里有一些余维为 1 的临界曲面，越过它，一个粒子从稳定变成不稳定，或者反过来。物理学家把这些曲面叫作\textbf{墙}（walls）；不变量或粒子谱在墙两侧发生跳变的现象，就叫\textbf{穿墙}（wall-crossing）。
+
+标题听起来像在说一个讨厌的技术细节：你原以为在数某个不随参数改变的整数，仔细一算却发现它只是分段常数，在若干临界时刻会突然跳一下。Neitzke 的核心信息恰好相反：\textbf{跳变的方式并不杂乱，而是由一个普适的代数公式严格支配；这个公式又可以从一族线性微分方程的渐近分析中自然读出。}报告只讲最简单、与 \textbf{Hitchin 系统}有关的情形，却已同时触及超对称场论、二次微分、谱网络、精确 WKB、Hodge 理论与高秩推广。
+
+贯穿全报告的两条线是：
+\begin{enumerate}[label=(\arabic*)]
+\item 几何侧：在紧 Riemann 面上取带固定奇点的二次微分 \(\varphi_2\)。它的零点发出若干条“特殊轨线”；轨线的拓扑在参数变化时发生跳变，跳变由整数不变量 \(\Omega(\gamma)\) 计数。
+\item 微分方程侧：同一个二次微分（更准确地说是其上的 Higgs 丛）给出一族带小参数 \(\zeta\) 的平坦联络 \(\nabla(\zeta)\)。当 \(\zeta\to0\) 时，WKB 形式的局部解不能整体拼接，只能沿一张“谱网络”跳跃；用一个谱曲线上的阿贝尔联络来重写原联络，正是这种\textbf{阿贝尔化}（abelianization）把 Kontsevich--Soibelman 穿墙公式的每一个变换 \(\K_\gamma\) 变成可以计算的跳跃。绕参数空间一圈，原联络连续地回到自身，于是所有跳跃的乘积只能是恒等——这就是穿墙公式。
+\end{enumerate}
+
+\section{从物理出发：稳定粒子、BPS 态与整数不变量}
+
+\subsection{“墙”是什么：一个稳定的粒子为何会衰变}
+
+设想从远处看一个复合的物理系统，比如一个原子核。远看它只是一个粒子，近看却由更基本的组分构成。关于它最基本的问题是：它稳定吗？会永远存在，还是会最终衰变成更基本的粒子？答案可能依赖系统的参数：可以把粒子放进装有其他粒子的盒子，改变环境密度；更理论化一些，也可以改变基本常数、夸克质量或相互作用的耦合强度。\tv{00:03:31}
+
+随着参数连续变化，在某些临界位置，这个粒子从稳定变为不稳定，或从不稳定变为稳定。这些临界位置在实参数空间里是余维 1 的曲面，即“墙”。\tv{00:04:35}
+
+“绝对稳定”确实存在。例如电子：若它带给定电荷，而同电荷的粒子中电子最轻，那么即使等无限久，电子也不能衰变成更重的同电荷粒子。这是一个好例子：如果我们调节参数，使某个带相同电荷的粒子变得比电子更轻，电子就获得了衰变通道。\tv{00:04:51}
+
+一个系统里可以有很多粒子种类，于是参数空间里同时存在许多墙：穿过这一面，这种粒子衰变；穿过另一面，那种粒子衰变。我们想同时知道两件事：墙在哪里？以及，若墙一侧的稳定粒子谱已知，墙另一侧的稳定粒子谱是什么？\tv{00:06:58}
+
+\zm{这里要区分两种“穿墙”。报告指的是超对称场论中的 \textbf{BPS 穿墙}；讲者明确说这不是 Donaldson 理论里同名的墙穿越现象，至少他不知道二者之间有何联系，所以不列入讨论。\tv{00:02:28}}
+
+\subsection{为什么是超对称理论：从“是/否”到带指标的计数}
+
+对多数真实系统，精确问出上述稳定谱太难。幸运的是，一类特殊的“玩具模型”可解：其底层规律具有\textbf{超对称}（supersymmetry）。表面上，超对称把每个旧粒子配上一个新伙伴，似乎更复杂；实际上它使系统的行为好得多。讲者用了很贴切的类比：从实分析走到复分析时，你把每个数都变成复数，对象看起来“加倍”了，但理论反而更简单、更刚性。\tv{00:08:29}
+
+在超对称理论中，有一类受保护的、绝对稳定的粒子，称为 \textbf{BPS 粒子}或 \textbf{BPS 态}。把注意力限制在它们身上，问题才变得可解。
+
+更具体地，考虑一个量子场论的 Hilbert 空间，并只看其中的\textbf{单粒子子空间}。它按整体电荷格 \(\Gamma\) 分解：
+\[
+\mathcal H_1=\bigoplus_{\gamma\in\Gamma}\mathcal H_\gamma .
+\tag{2.1}
+\]
+在电磁规范理论里，\(\Gamma\cong\ZZ^2\)，两个分量就是粒子的电荷与磁荷。对普通物理系统，每个 \(\mathcal H_\gamma\) 是 Poincaré 群的表示；在超对称理论里，它是超 Poincaré 代数的表示。把 \(\mathcal H_\gamma\) 按这个超代数分解，数一数其中出现了多少次某种“短”表示，就得到整数
+\[
+\Omega(\gamma)\in\ZZ .
+\tag{2.2}
+\]
+它可粗略看作“带超指标维数”的推广：不是普通维数，而是带正负号的表示重数。坐在这些短表示里的粒子自动绝对稳定。物理问题于是变成：\emph{改变超对称系统的参数时，这组整数 \(\Omega(\gamma)\) 怎样跳变？}\tv{00:09:42}
+
+\subsection{从二维到四维：历史线索}
+
+最早完全解出的情形在二维时空。1990 年代初，Cecotti 与 Vafa 给出一个公式：知道墙一侧的全部粒子，就能算出墙另一侧。\tv{00:11:56}
+
+四维物理上更相关，也难得多。1995 年 Seiberg 与 Witten 解出纯 \(N=2\) 超 Yang--Mills 的一个特例。它有复一维的模空间，中间有一面墙：墙的一侧恰好有两个不同的稳定粒子，另一侧却有一整族无穷多个。\tv{00:12:05}
+
+之后虽有零星进展，一般情形看似无望。转机来自数学：Kontsevich、Soibelman 以及 Joyce、Song 等发展出\textbf{广义 Donaldson--Thomas 不变量}的几何理论，并写下一个普遍适用的穿墙公式。在许多物理系统里，这些几何定义的整数恰好就是物理中的 \(\Omega(\gamma)\)。于是“数稳定粒子”转化为一个完全几何的计数问题。\tv{00:13:20}
+
+\zm{这段历史在报告中只作口语概述。精确归属是：二维的早期结果见 Cecotti--Vafa；四维纯 \(N=2\) 超 Yang--Mills 的谱结果见 Seiberg--Witten；普适穿墙公式见 Kontsevich--Soibelman（Kontsevich 的讲义）及 Joyce--Song。下面的报告正文不再依赖这些历史细节。}
+
+\section{几何化身：二次微分、特殊轨线与 BPS 不变量}
+
+\subsection{四维理论给出的参数空间}
+
+现在固定一个 ADE 型 Lie 代数 \(\mathfrak g\)，再固定一条带若干标记点的紧 Riemann 面 \(C\)。在四维 \(N=2\) 的构造里，每一对 \((\mathfrak g,C,\{z_i\})\) 对应一个四维量子场论；报告只取 \(\mathfrak g=\mathfrak a_1\)（即 \(\mathfrak{sl}_2\) / \(\mathfrak{su}_2\)），并假设曲线带标记点。\tv{00:14:18}
+
+此时参数空间就是\textbf{亚纯二次微分}的空间。局部上，一个二次微分写成
+\[
+\varphi_2=f(z)\,\mathrm dz^2 ,
+\tag{3.1}
+\]
+其中 \(f(z)\) 是亚纯函数。要求奇点只出现在标记点 \(z_1,\dots,z_n\)，并固定每个奇点的阶数，所得空间是有限维仿射空间，记作 \(\mathcal B\)（下文也写 \(u\in\mathcal B\)）。\tv{00:15:15}
+
+报告为了减少解析上的麻烦，经常进一步要求：每个标记点是 \(\varphi_2\) 的\textbf{二重极点}（或阶数更高的极点），所有零点是单零点。最简单的例子如 \(\varphi_2=z^2-1\)，它在 \(\infty\) 有奇点，在 \(z=\pm1\) 有两个单零点。记为 \(\mathcal B^0\) 的子集由只有单零点的二次微分组成。
+
+\subsection{二次微分的叶子：轨线}
+
+给定 \((\varphi_2,\vartheta)\)，其中 \(\vartheta\in\RR/2\pi\ZZ\) 是相位，二次微分在 \(C\) 上决定一个（带奇点的）叶状结构 \(\mathcal F(\varphi_2,\vartheta)\)。它的叶子叫作\textbf{轨线}（trajectories），也可看成沿着满足
+\[
+e^{-i\vartheta}\varphi_2
+\quad\text{为实的一形式}
+\tag{3.2}
+\]
+的方向走的路径。\tv{00:16:09}
+
+局部描述最直观。在 \(\varphi_2\) 非零处，可取局部坐标
+\[
+w=\int^z\sqrt{f(z')}\,\mathrm dz',\qquad
+\varphi_2=\mathrm dw^2 .
+\tag{3.3}
+\]
+于是轨线在 \(w\) 坐标里就是一族固定倾角的直线，倾角由 \(\vartheta\) 控制。这里 \(w\to-w\) 会改变平方根分支而不改变 \(\varphi_2\)，所以严格说倾角约定有一个无害的二分一歧义；报告的几何结论不依赖它。\tv{00:17:17}
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{在极点附近。} 二重极点 \(z_i\) 附近的局部模型形如 \(-\frac{m^2}{4}(z-z_i)^{-2}\,\mathrm dz^2\)（\(m\) 为留数参数）；轨道按与 \(m,\vartheta\) 有关的螺旋方式盘旋进入奇点。讲者所需的 Strebel 定理是：只要至少有一个二阶或更高阶极点，并且 \(\vartheta\) 是泛型值，\emph{每条轨线至少有一端落在极点上}，因而不会在曲面上无限游荡。\tv{00:18:27}
+\item \textbf{在单零点附近。} \(n\) 阶零点处有 \(n+2\) 条特殊方向。单零点像一个小十字，恰有三条轨线直接进入它，局部是\textbf{三叉}奇点。\tv{00:20:19}
+\end{itemize}
+
+\subsection{谱网络与特殊轨线}
+
+只取所有单零点发出的这三条轨线，把它们并起来，得到报告的主角：
+\[
+W(\varphi_2,\vartheta)
+=\bigcup_{\text{单零点 }p}\{\text{从 }p\text{ 发出的三条轨线}\}.
+\tag{3.4}
+\]
+它叫 \textbf{谱网络}（spectral network），在二次微分文献里也叫 \textbf{临界图}（critical graph）。\tv{00:20:50}
+
+泛型相位下，谱网络的每条边最终流进某个极点，整个网络把曲面切成若干胞腔。把 \((\varphi_2,\vartheta)\) 稍作连续变形，网络只作同痕变形，组合拓扑不变。但走到特殊参数时，网络拓扑会突然改变。变化只发生在一种情形：某条轨线的\emph{两端都落在零点上}。这样的轨线称为\textbf{特殊轨线}（special trajectory）；有两种基本形态：
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{鞍连接}（saddle connection）：一条轨线从零点 \(p\) 出发，另一端落到另一个零点 \(q\)；
+\item \textbf{闭轨}（closed trajectory）：从零点 \(p\) 出发，绕曲面一周回到同一个零点 \(p\)。在泛型情况下它不孤立出现，而是相邻轨线逐层扫出一个\textbf{环带}（annulus）；环带边界那对闭合轨线一起计为一个“闭轨对”。
+\end{enumerate}
+\tv{00:24:13}
+
+最简单的拓扑跳变是取 \(C=\mathbb{CP}^1\)，\(\varphi_2=z^2-1\)。固定 \(\varphi_2\)，令相位 \(\vartheta\) 变化。绝大部分时刻网络只是连续变形；在唯一临界相位，一条鞍连接恰好从一个零点直通另一个零点，随后网络突然改接，原来两条出边被另外两条替代。\tv{00:22:03}
+
+\subsection{为什么临界相位是离散的：谱曲线与周期}
+
+要定量计数，先给每条特殊轨线一个“电荷”。二次微分有一个典范的二重覆叠：
+\[
+\Sigma(\varphi_2)=\{\lambda^2-\varphi_2=0\}\subset T^*C .
+\tag{3.5}
+\]
+它由 \(\varphi_2\) 的两个平方根 \(\lambda=\pm\sqrt{\varphi_2}\) 构成，是 \(C\) 的二重覆盖，在 \(\varphi_2\) 的零点处分歧；去掉极点后，\(\Sigma\to C\) 是到 \(C\setminus\{z_i\}\) 的二重覆叠。记
+\[
+\Gamma:=H_1(\Sigma,\ZZ),
+\tag{3.6}
+\]
+这就是物理里电荷格的具体实现。\tv{00:26:21}
+
+特殊轨线可典范地提升为 \(\Sigma\) 上的闭路：对鞍连接，沿零点间轨线的两个平方根分支走一圈，并适当定向，所得闭合回路的同调类 \(\gamma\in\Gamma\) 称为轨线的\textbf{电荷}；闭轨也有相应的提升。\tv{00:27:37}
+
+余切丛 \(T^*C\) 上有典范的重言（Liouville）$1$-形式 \(\lambda_{\rm taut}\)。在谱曲线上，它的值就是 \(\lambda=\sqrt{\varphi_2}\)。定义周期
+\[
+Z_\gamma=\oint_\gamma\lambda
+=\oint_\gamma\sqrt{\varphi_2}\qquad(\gamma\in\Gamma).
+\tag{3.7}
+\]
+若 \(\gamma\) 是特殊轨线的电荷，沿这条实一维轨线提升积分，虚部为零，故周期落在一条射线上：
+\[
+e^{-i\vartheta}Z_\gamma\in\RR_{<0}
+\quad\Longleftrightarrow\quad
+\vartheta=\arg(-Z_\gamma).
+\tag{3.8}
+\]
+由于 \(\Gamma\) 可数，给定 \(\gamma\) 后临界相位也唯一确定，所以特殊轨线只能出现在可数个相位。这回答了两个问题：相位是离散的，而且知道要找哪一种拓扑，就知道该盯住哪个相位。\tv{00:28:40}
+
+映射 \(\gamma\mapsto Z_\gamma\in\CC\) 是复线性的。它将在后面控制穿墙时各因子的先后次序：若 \(Z_{\gamma_1}\) 与 \(Z_{\gamma_2}\) 同相，则 \(Z_{\gamma_1+\gamma_2}=Z_{\gamma_1}+Z_{\gamma_2}\) 的方向夹在二者之间。
+
+\subsection{\(\Omega(\gamma;\varphi_2)\)：带符号的轨线计数}
+
+先假设处在泛型位置：所有 \(Z_\gamma\)（\(\gamma\ne0\)）在 \(\RR\) 上线性无关。此时临界事件比较简单：要么一条孤立的鞍连接，要么一对闭轨所围的环带。定义
+\[
+\boxed{\;
+\Omega(\gamma;\varphi_2)=
+\#\{\text{电荷为 }\gamma\text{ 的鞍连接}\}
+-2\,\#\{\text{电荷为 }\gamma\text{ 的闭轨环带}\}.
+\;}
+\tag{3.9}
+\]
+更具体地，取临界相位 \(\vartheta=\arg(-Z_\gamma)\)：若此时叶状结构含该电荷的鞍连接，计 \(+1\)；若含该电荷的一对闭轨，计 \(-2\)；其余情形计 \(0\)。若极特殊的情形下同时出现两条同调类的鞍连接，就实际计数（可为 2）；不过在报告展示的一切例子里，数目都是 0 或 1。\tv{00:30:28}
+
+\zm{系数 \(1\) 与 \(-2\) 不是随手选择。\(+1\) 对应一条鞍连接；一个闭轨从来成环带出现，环带边界的两条闭轨贡献合计为 \(-2\)。下面看到的穿墙恒等式只有带着这组系数才成立。这个定义在现代文献里也常称为二次微分的（广义）Donaldson--Thomas 不变量或 BPS 不变量。}
+
+\section{三个实验：轨线谱怎样跳变}
+
+\subsection{两面墙之间：从两条鞍连接到三条}
+
+先看 \(C=\mathbb{CP}^1\)，\(\varphi_2=z^3-z=z(z-1)(z+1)\)。它在 \(z=-1,0,1\) 有三个单零点。令相位从 \(0\) 扫到 \(\pi\)，会先后看到两条鞍连接：一条连接最左边的两个零点，另一条随后出现。把相应提升的同调类记作 \(\gamma_1,\gamma_2\)，则在这一参数点的非零不变量是
+\[
+\Omega(\gamma_1)=\Omega(\gamma_2)=1,\qquad
+\Omega(-\gamma_1)=\Omega(-\gamma_2)=1,
+\tag{4.1}
+\]
+其余为零。负电荷来自相位再转半圈时轨线方向反转。\tv{00:33:41}
+
+现在把参数稍作移动：令 \(\varphi_2=z^3-1\)。零点转到单位根处，谱曲线也随参数移动成一族，因而要用 Gauss--Manin 联络（同调类的连续移动）来比较两个纤维里的闭路。原先的两条鞍连接仍在，但中间多出第三条。它的同调类是 \(\gamma_1+\gamma_2\)。所以在墙另一侧
+\[
+\Omega(\gamma_1)=\Omega(\gamma_2)=1,\qquad
+\Omega(\gamma_1+\gamma_2)=1,
+\tag{4.2}
+\]
+其余为零。穿墙时唯一跳变的整数是
+\[
+\boxed{\ \Omega(\gamma_1+\gamma_2):\quad 0\longrightarrow 1.\ }
+\tag{4.3}
+\]
+这是整个报告里最基本的穿墙实例：两条鞍连接遭遇临界，一条新的鞍连接诞生。\tv{00:35:51}
+
+\subsection{圆柱上的无穷塔：从两条到无穷多条}
+
+再把参数空间变大一些。仍取 \(C=\mathbb{CP}^1\)，但在 \(0\) 与 \(\infty\) 都放高阶奇点（报告取三次奇点）。把 \(0\) 与 \(\infty\) 部分粘起来，曲面可画成一个圆柱，左右两端代表两个穿孔。\tv{00:37:21}
+
+先取未扰动的二次微分。相位从 \(0\) 扫到 \(\pi\)，仅有两类鞍连接：它们分别从两个零点出发，绕圆柱的两个方向各走一圈回到另一零点。相应非零不变量仍只有两个：
+\[
+\Omega(\gamma_1)=\Omega(\gamma_2)=1,
+\quad\text{其余}\ \Omega=0 .
+\tag{4.4}
+\]
+
+接着在参数空间里只加一个常数项，作很小的形变。组合图像完全变了：相位从 \(0\) 扫到 \(\pi\) 时，现在出现\emph{无穷多条}鞍连接，它们绕圆柱的圈数越来越多，形成一座无穷塔；在正中间还有临界时刻，一条轨线从零点出发绕圆柱一周又回到\emph{同一个}零点，于是出现闭轨环带。计数结果：
+\[
+\Omega(\gamma_1)=\Omega(\gamma_2)=1,\qquad
+\Omega\bigl(n\gamma_1+(n+1)\gamma_2\bigr)
+=\Omega\bigl((n+1)\gamma_1+n\gamma_2\bigr)=1
+\quad(n\ge1),
+\tag{4.5}
+\]
+（再加上所有相反电荷的值），而
+\[
+\boxed{\ \Omega(\gamma_1+\gamma_2)=-2\ }
+\tag{4.6}
+\]
+对应中间那个闭轨环带；其余（除相反电荷外）为零。\tv{00:38:37}
+
+一边只有两个非零不变量，另一边却有无穷多个，其中一个是 \(-2\)。若这些整数是任意的，简直无法从一侧推另一侧。报告的主定理说：完全可以，而且只用\textbf{一个}普适公式。
+
+\section{Kontsevich--Soibelman 穿墙公式}
+
+\subsection{辅助环面与每个电荷的初等变换}
+
+令 \(\Gamma=H_1(\Sigma,\ZZ)\) 仍是有限秩格，带有相交配对 \(\langle\ ,\ \rangle\)。引入复代数环面
+\[
+T=\Hom(\Gamma,\CC^\times)\cong(\CC^\times)^{2g+n-2}.
+\tag{5.1}
+\]
+对每个 \(\gamma\in\Gamma\)，有一个典范坐标函数（Fourier 模）
+\begin{equation*}
+X_\gamma:T\longrightarrow\CC^\times,\qquad
+\chi\longmapsto X_\gamma(\chi):=\chi(\gamma).
+\tag{5.2}
+\end{equation*}
+它满足 \(X_{\gamma+\gamma'}=X_\gamma X_{\gamma'}\)。\tv{00:41:12}
+
+现在对每个 \(\gamma\) 定义一个变换。它\emph{不是}环面的群自同构，而是一个双有理映射（birationally，比多项式自同构更一般）：
+\[
+\boxed{\;
+\K_\gamma:\quad
+X_{\gamma'}\longmapsto X_{\gamma'}\bigl(1-\sigma(\gamma)X_\gamma\bigr)^{\langle\gamma,\gamma'\rangle}.
+\;}
+\tag{5.3}
+\]
+这里 \(\langle\gamma,\gamma'\rangle\in\ZZ\) 是相交数，\(\sigma:\Gamma\to\{\pm1\}\) 是相交配对模 2 的一个\textbf{二次加细}（quadratic refinement），满足相应的双线性关系，不是群同态。报告说可以先把它当作“讨厌的符号”略去；在二次微分情形里，作者旧讲义取
+\[
+\sigma(\gamma)=
+\begin{cases}
+-1,&\text{有电荷 }\gamma\text{ 的鞍连接},\\
++1,&\text{有电荷 }\gamma\text{ 的闭轨}.
+\end{cases}
+\]
+不同的二次加细约定只会整体改号，公式结构不变。\tv{00:42:11}
+
+\zm{为了看清 \(\K_\gamma\) 确实可逆，只需注意它是一个上三角型“剪切”变换：对与 \(\gamma\) 相交的坐标作线性三角换元，对不交的坐标不动；在形式幂级数意义下可逆。它们保持环面上的全纯辛形式，但其乘法次序一般不可交换。}
+
+\subsection{把轨线画在参数空间里}
+
+取横轴为二次微分参数 \(u\in\mathcal B\)（或局部一小块 \(\mathcal B^0\)），纵轴为相位 \(\vartheta\)。对一个固定的点 \(u\)，只要 \(\Omega(\gamma;u)\ne0\)，就在所有使 \(e^{-i\vartheta}Z_\gamma(u)\in\RR_{<0}\) 的位置画一条曲线 \(\ell_\gamma\)。等价地，随 \(u\) 变化，轨线出现的那些相位 \(\arg(-Z_\gamma)\) 连成曲线。\tv{00:43:32}
+
+当两条这样的曲线相交时，三个中心荷的相位对齐：若 \(Z_{\gamma_1},Z_{\gamma_2}\) 同向，则 \(Z_{\gamma_1+\gamma_2}\) 也同向。这正是出现墙、轨线谱可能跳变的位置；从图上看，曲线在此分叉，原来的一条分支变成两条，对应一个新电荷的轨线诞生。\tv{00:44:40}
+
+现在沿这张图走任意一条\textbf{可缩的闭路}，并且绕开临界交点。每跨过一条标记为 \(\gamma\) 的曲线，就乘上因子
+\[
+\K_\gamma^{\,\pm\Omega(\gamma;u)},
+\qquad
+\begin{cases}
++&\text{向上穿过},\\
+-&\text{向下穿过}.
+\end{cases}
+\tag{5.4}
+\]
+因为变换不交换，乘积必须按规定顺序读取：每遇到一条曲线依次乘入。\tv{00:45:14}
+
+\subsection{公式的两种等价说法}
+
+\textbf{回路形式。} 沿任意可缩闭路走一圈，依次乘入的环面变换总乘积为恒等：
+\[
+\mathcal P_{\exp}\oint_{\text{可缩闭路}}K\,d\log\chi=\mathrm{id}
+\qquad\text{（形式记号）}.
+\tag{5.5}
+\]
+\textbf{两侧比较形式。} 取一个小矩形路径：从 \((u,\vartheta)\) 到 \((u',\vartheta')\)，只在 \(\vartheta\to\vartheta'\) 处跨过一边的曲线；回程在另一边跨过反向曲线。沿闭路乘积为恒等等价于
+\[
+\underbrace{\prod_{\vartheta<\arg Z_\gamma(u)<\vartheta'}^{\longrightarrow}
+\K_\gamma^{\Omega(\gamma;u)}}_{=:S(u)}
+=
+\underbrace{\prod_{\vartheta<\arg Z_\gamma(u')<\vartheta'}^{\longrightarrow}
+\K_\gamma^{\Omega(\gamma;u')}}_{=:S(u')}.
+\tag{5.6}
+\]
+两个乘积都按相位递增的次序相乘（报告用由下而上的约定）。\tv{00:48:49}
+
+这就是 \textbf{Kontsevich--Soibelman 穿墙公式}（KS 公式），其核心断言为：
+\begin{quote}
+\emph{只要知道 \(u\) 一侧的全部 \(\Omega(\gamma;u)\)，把它按中心荷相位的次序组成乘积 \(S(u)\)，再用同一公式在 \(u'\) 处作分解，\(S(u')=S(u)\) 就唯一决定另一侧的全部 \(\Omega(\gamma;u')\)。}
+\end{quote}
+
+为什么这不会只推出“两边相等”？因为跨越墙时，各电荷曲线在 \(\vartheta\) 方向的先后顺序改变了；变换不交换，所以乘积相等是非平凡约束。它不是把同一组整数重新排列，而是强迫在中间插入新的 \(\K_\eta\)，其指数正是新诞生的 \(\Omega(\eta)\)。
+
+\zm{若问这一公式为何是“自动”的：在本报告后半段，\(\K_\gamma\) 将不再是抽象的环面变换，而是同一个 \(\mathrm{SL}_2(\CC)\) 平坦联络的两套阿贝尔化坐标之间的具体跳跃。原联络连续、坐标在回路上单值，所以乘积必为恒等。报告也提到：在参数 \((u,\vartheta)\) 空间上，这可以形式地看成以环面变换群为结构群的平坦联络的零曲率条件；但这不是 \(C\) 上的联络。}
+
+\subsection{第一例：相交数 \(1\) 与五边形恒等式}
+
+若只有两个电荷 \(\gamma_1,\gamma_2\)，其相交数
+\[
+\langle\gamma_1,\gamma_2\rangle=1,
+\]
+且墙一侧 \(\Omega(\gamma_1)=\Omega(\gamma_2)=1\)，那么一侧的乘积是 \(\K_{\gamma_1}\K_{\gamma_2}\)。墙的另一侧，中心荷的方向交换，会先遇到 \(\K_{\gamma_2}\)，最后遇到 \(\K_{\gamma_1}\)。直接把定义代入可验：
+\[
+\boxed{\;
+\K_{\gamma_1}\K_{\gamma_2}
+=\K_{\gamma_2}\,\K_{\gamma_1+\gamma_2}\,\K_{\gamma_1}.
+\;}
+\tag{5.7}
+\]
+这是五边形恒等式（也像 Lie 代数正根排序的交换关系）。它精确描述第一组动画：墙一侧有电荷 \(\gamma_1,\gamma_2\) 两条鞍连接；墙另一侧同样有这两条，再多一条 \(\gamma_1+\gamma_2\) 的鞍连接，故 \(\Omega(\gamma_1+\gamma_2)\) 从 0 跳到 1。\tv{00:52:15}
+
+顺序为什么是 \(\gamma_1+\gamma_2\) 夹在中间？因为 \(Z\) 对 \(\gamma\) 是线性的：若 \(Z_{\gamma_1},Z_{\gamma_2}\) 的辐角分别为 \(\alpha<\beta\) 且相差小于 \(\pi\)，则 \(Z_{\gamma_1+\gamma_2}=Z_{\gamma_1}+Z_{\gamma_2}\) 的辐角必在 \((\alpha,\beta)\) 内。相位一旦越过临界角，乘积中因子的顺序就由 \(\K_1\K_2\) 变成 \(\K_2(\cdots)\K_1\)，为补偿不交换性，中间必须出现新因子。\tv{00:53:31}
+
+\subsection{第二例：相交数 \(2\) 与无穷乘积}
+
+再看圆柱例子。墙一侧仍只有 \(\Omega(\gamma_1)=\Omega(\gamma_2)=1\)，但这次
+\[
+\langle\gamma_1,\gamma_2\rangle=2.
+\]
+把 \(\K_{\gamma_1}\K_{\gamma_2}\) 改写成相反次序的乘积，不再只需插入一个因子，而是两个无穷乘积夹一个 \(-2\) 次幂。录像中讲者先放映了含小笔误的投影稿，随即口头更正；正确的恒等式是
+\[
+\boxed{\;
+\K_{\gamma_1}\K_{\gamma_2}
+=
+\left(\prod_{n=0}^{\infty}
+\K_{\gamma_2+n(\gamma_1+\gamma_2)}\right)
+\K_{\gamma_1+\gamma_2}^{-2}
+\left(\prod_{n=\infty}^{0}
+\K_{\gamma_1+n(\gamma_1+\gamma_2)}\right).
+\;}
+\tag{5.8}
+\]
+第一个乘积按 \(n=0,1,2,\dots\) 乘；最右的乘积按书写顺序从 \(n=\infty\) 一路乘到 \(n=0\)。\tv{00:55:16}
+
+对照式 (4.5)--(4.6)，右边每个 \(\K\) 的指数就是墙另一侧的 \(\Omega\)：无穷塔上每个电荷 \(+1\)，中间 \(\gamma_1+\gamma_2\) 处为 \(-2\)。因此不是先猜出无穷多个整数再硬凑恒等式，而是\emph{恒等式本身唯一强迫出了整个无穷谱}。“两个鞍连接变成无穷多条鞍连接再加一个闭轨环带”这一惊人跳变，完全被一条纯代数的无穷乘积编码。
+
+\zm{作者公开的 2011 年讲义第 5 页第二个例子里，两个乘积的下限印作 \(n=1\)；录像中讲者发现问题并说应为 \(n=0\)。本书采用口头更正值。若从 \(n=1\) 起，右端最外层的两个原始因子 \(\K_{\gamma_2},\K_{\gamma_1}\) 都消失，恒等式不成立；从 \(n=0\) 起才含它们。这是报告里一处可核的“投影稿笔误、讲者当场更正”。}
+
+\section{为什么是这条公式：Higgs 丛、WKB 与阿贝尔化}
+
+到这里，\(T,\K_\gamma,\Omega\) 都还是形式代数对象。一个纯代数的环面变换游戏，凭什么支配二次微分的轨线？讲者说，理解方式已有好几种；他选的是看起来绕得最远、却最能说明公式来源的一条：把二次微分看成线性微分方程族的渐近数据。\tv{01:00:55}
+
+\subsection{Higgs 丛：给二次微分加上特征子空间}
+
+只用二次微分还不够，要把它“升级”为 Higgs 丛。仍固定曲线 \(C\)，取秩 2 的全纯向量丛 \(E\)（可取带体积形式者，结构群为 \(\mathrm{SL}_2\)），再取一个亚纯截面
+\[
+\phi\in H^0\bigl(C,\operatorname{End}(E)\otimes K_C\bigr),\qquad \Tr\phi=0.
+\tag{6.1}
+\]
+有奇点时可取亚纯 Higgs 场，在局部平凡化下它是一个无迹 \(2\times2\) 的 $1$-形式矩阵：
+\[
+\phi(z)=
+\begin{pmatrix}a(z)&b(z)\\c(z)&-a(z)\end{pmatrix}\mathrm dz .
+\]
+二元组 \((E,\phi)\) 称为 \textbf{Higgs 丛}。\tv{01:02:17}
+
+由它可典范地恢复二次微分：
+\[
+\varphi_2=\Tr(\phi^2).
+\tag{6.2}
+\]
+若 \(\phi\) 的两个特征值是 \(\pm\lambda\)，则 \(\Tr(\phi^2)=2\lambda^2\)（差一个常数倍无关紧要），于是以前由平方根定义的谱曲线，现在可写成
+\[
+\Sigma(\varphi_2)=\{\lambda\mid
+\det(\lambda-\phi(z))=0\}
+=\{\lambda^2-\varphi_2(z)=0\}\subset T^*C .
+\tag{6.3}
+\]
+换句话说：\emph{谱曲线的点就是 Higgs 场的特征值。}二次微分只记得特征值；Higgs 场还给出特征空间。特征空间沿谱曲线组成一个线丛。把 \((E,\phi)\mapsto\varphi_2\) 忘掉这些线丛，所得映射是到二次微分空间上的一个可积系统——\textbf{Hitchin 纤维化}，一般纤维是谱曲线的 Jacobian 环面。报告只关心底空间上发生的跳变，因此不关心自己站在纤维的哪一点。\tv{01:03:59}
+
+\subsection{非阿贝尔 Hodge 对应：一族平坦联络}
+
+另一方面，在 \(C\) 上有全纯平坦联络 \(\nabla\)。局部平凡化下，它形如
+\[
+\nabla=\mathrm d+A,\qquad
+A=A_z\,\mathrm dz+A_{\bar z}\,\mathrm d\bar z,
+\quad \Tr A_z=\Tr A_{\bar z}=0,
+\]
+平坦条件 \(F_\nabla=\mathrm dA+A\wedge A=0\) 等价于方程 \(\nabla s=0\) 有局部全纯解空间。把局部解沿闭路平行移动，得到壁单值性表示
+\[
+\rho:\pi_1(C\setminus\{z_i\})\longrightarrow \mathrm{SL}_2(\CC),
+\]
+在共轭（规范等价）意义下与平坦联络互相决定。\tv{01:05:37}
+
+若奇点更严重（不是正则奇点而是不规则奇点），单值表示不足以编码联络，还要补上不规则 Stokes 数据。讲者不在这里展开那套 Stokes 现象；他要讲的是另一套同名现象：当参数 \(\zeta\to0\) 时，联络族本身的渐近分析也会出现 Stokes 跳变。
+
+关键定理来自 Hitchin、Donaldson、Corlette、Simpson、Biquard--Boalch 等：给定稳定的（带指定极点的）Higgs 丛 \((E,\phi)\)，存在一族以 \(\zeta\in\CC^\times\) 为参数、\emph{对每个 \(\zeta\) 都平坦}的联络
+\[
+\boxed{\ \nabla(\zeta)=\frac{\phi}{\zeta}+D+\phi^\dagger\zeta\ },
+\tag{6.4}
+\]
+其中 \(D\) 是相对于某个 Hermite 度量的规范联络，\(\phi^\dagger\) 是 \(\phi\) 的伴随。这些对象由 Hitchin 方程（非线性椭圆偏微分方程组）解出；存在性定理是硬分析，但讲者只需其结论。\(\zeta=1\) 给回通常的平坦联络，\(\zeta\) 在 \(\CC^\times\) 上全纯变化。\tv{01:08:40}
+
+\zm{“给定 Higgs 丛就有整族平坦联络”不是线性代数：要求式 (6.4) 对\emph{所有} \(\zeta\ne0\) 都平坦，会迫使 \((D,\phi)\) 满足 Hitchin 方程。带高阶极点时对应的存在性结果属于 Biquard--Boalch 等人的非紧情形。报告末尾的讨论会强调：正是这个族具有 \(\zeta\leftrightarrow\zeta^{-1}\) 的额外对称性，证明中某些步骤用到它。}
+
+\subsection{朴素的 WKB：为什么形式解必然发散}
+
+研究 \(\zeta\to0\) 时平坦截面的行为。\(\nabla(\zeta)=\phi/\zeta+D+\phi^\dagger\zeta\) 中第一项最奇异。若暂时忽略 \(D\) 与求导次序，最自然的做法是局部把 \(\phi\) 对角化：
+\[
+\phi e^{(i)}=\lambda^{(i)}e^{(i)},\qquad i=1,2.
+\]
+一阶方程 \(\partial s=\lambda s/\zeta\) 的解是指数，于是寻找形如
+\[
+s^{(i)}(\zeta,z)\sim
+\exp\!\left(\zeta^{-1}\int_{z_0}^z\lambda^{(i)}
+\cdots\right)
+\tag{6.5}
+\]
+的解，并把修正项铺成 \(\zeta\) 的形式幂级数。逐阶代回 \(\nabla(\zeta)s=0\)，可以递归地唯一确定所有系数。这就是 \textbf{WKB 近似}；投影幻灯片把 \(e^{(i)}\)、\(\lambda^{(i)}\) 及修正系数逐项展开成了级数。\tv{01:14:14}
+
+如果这些形式解真是 \(C\) 上（除奇点外）的实际解，那么单值性将平凡得难以置信：只需对角化 \(\phi\)，积分特征值，再把这些局部解在交叠处拼起来。所有平行移动只由 \(\int\lambda\) 控制。可是这在拓扑上不可能。
+
+把基点绕谱曲线的分歧点走一圈，即在 \(C\) 上绕 \(\varphi_2\) 的一个零点走。两个特征值满足
+\[
+\lambda^{(1)}=\sqrt{\varphi_2}\ \longleftrightarrow\
+\lambda^{(2)}=-\sqrt{\varphi_2},
+\]
+绕过零点后二者互换；而高阶 WKB 系数由首项代数地决定，也一同互换。因此沿这条小回路平行移动会在两个形式解之间置换。回路本身在去掉分歧点的曲线上可缩，真正平坦联络绕它应有恒等单值，绝不能是交换矩阵。矛盾表明：\emph{不存在具有该形式解的全局实际解。}\tv{01:17:40}
+
+唯一出错的环节正是级数的收敛性：该形式级数在 \(\zeta=0\) 的收敛半径为零。它不是任何解析解的 Taylor 级数，只能作为渐近展开理解。
+
+\subsection{半平面中的真解与 Stokes 跳变}
+
+渐近展开通常也不能在整个 \(\zeta\) 平面一致成立。但若只要求在某个半平面内成立，情况正好：固定角度 \(\vartheta\)，令
+\[
+H_\vartheta=\{\zeta\in\CC^\times:\operatorname{Re}(e^{-i\vartheta}\zeta)>0\}
+\]
+（方向约定差一个无关紧要的旋转）。Neitzke、Gaiotto 与 Moore 的联合工作断言：在曲线的一般位置，对每个特征值分支 \(i\)，存在\emph{真正的}解析解，使式 (6.5) 的渐近展开当 \(\zeta\to0\)、\(\zeta\in H_\vartheta\) 时成立。\tv{01:21:37}
+
+但半平面限制没有消除整体拼接的障碍：这些局部真解在曲面上不能处处连续延拓，而是在一些余维 1 的曲线上发生跳跃，称为 \(\zeta\to0\) 渐近的 \textbf{Stokes 线}。每个交点处，左右两边的解由某个跳跃矩阵联系，称为 \textbf{Stokes 因子}。\tv{01:22:18}
+
+报告的几何核心是：
+\begin{quote}
+\emph{对 Higgs 场的特征值问题，\(\zeta\to0\) 的 Stokes 线恰好就是二次微分 \(\varphi_2=\Tr(\phi^2)\) 的谱网络 \(W(\varphi_2,\vartheta)\) 的边；跨越每条边的跳跃因子是一个幂幺矩阵。}
+\end{quote}
+所以先前只用零点与相位定义的谱网络，现在有了分析意义：它是精确 WKB 解不能连续拼接的墙。二次微分的相位 \(\vartheta\) 也正好控制半平面 \(H_\vartheta\) 的方向。\tv{01:23:00}
+
+\subsection{迹的精确展开与阿贝尔化}
+
+固定 \(C\) 上一条闭路 \(\rho\)，考察联络族 \(\nabla(\zeta)\) 绕它的和乐。对每个 \(\zeta\)，绕 \(\rho\) 平行移动给出矩阵 \(R_{\nabla(\zeta)}(\rho)\in\mathrm{SL}_2(\CC)\)。把局部 WKB 解沿路径拼接，并在跨越谱网络时插入幂幺跳跃，计算给出如下展开：
+\[
+\boxed{\;
+\Tr R_{\nabla(\zeta)}(\rho)
+=\sum_{\gamma\in\Gamma}
+\widetilde\Omega(\rho,\gamma)\,\X_\gamma(\zeta).
+\;}
+\tag{6.6}
+\]
+其中
+\begin{itemize}[leftmargin=1.4em]
+\item 系数 \(\widetilde\Omega(\rho,\gamma)\in\ZZ\) 是由路径 \(\rho\) 与谱网络 \(W(\varphi_2,\vartheta)\) 的相交方式决定的整数；
+\item \(\X_\gamma(\zeta)\in\CC^\times\) 是谱曲线 \(\Sigma\) 上一个平坦 \(\CC^\times\)-联络 \(\nabla^{\rm ab}(\zeta)\) 沿闭路 \(\gamma\) 的和乐；
+\item 在 \(\zeta\to0,\ \zeta\in H_\vartheta\) 时，
+\[
+\X_\gamma(\zeta)\sim\exp(\zeta^{-1}Z_\gamma),\qquad Z_\gamma=\oint_\gamma\lambda .
+\tag{6.7}
+\]
+\end{itemize}
+\tv{01:24:53}
+
+这不是说迹只等于一项或两项 WKB 指数；它等于按谱曲线同调类标号的、可能有无穷多项的和。每个 \(\X_\gamma\) 有自己的 WKB 型渐近，而组合系数由原路径如何穿过谱网络刻画。取 \(\zeta\to0\)，指数中实部最大的一项主导渐近；其余项可看成对这一主导项的非微扰修正。式 (6.6) 本身是精确恒等式（对固定参数与路径），不是把发散级数截断。
+
+式 (6.6) 的几何翻译是：把谱曲线上覆盖的 \(\CC^\times\)-平坦联络沿 \(\pi:\Sigma\to C\) 推下，会得到一个秩 2 联络；但它不能按通常方式跨过分歧点。正确做法是\textbf{沿谱网络切开再粘合}（cutting and gluing）：每穿过一条墙，就乘一个幂幺的跳跃矩阵；其余平行移动都是对角的阿贝尔和乐。这样
+\[
+\nabla\quad\longleftrightarrow\quad
+\pi_*\nabla^{\rm ab}\ \text{沿 }W(\varphi_2,\vartheta)\text{ 切开粘合}
+\tag{6.8}
+\]
+给出 \(\mathrm{SL}_2\) 非阿贝尔平坦联络与 \(\Sigma\) 上阿贝尔 \(\CC^\times\)-联络之间的对应，称为\textbf{阿贝尔化}（把非阿贝尔联络化为阿贝尔数据）以及其逆\textbf{非阿贝尔化}。在秩 2 的情形，这个对应在平坦联络模空间的稠密开集上是同构；讲者说原则上 inverse 也可由 Fock--Goncharov 的簇坐标构造。这里由 WKB 自然出现的，正是模空间上已知的 \textbf{cluster coordinates}（簇坐标，实情形中称复化剪切坐标）。\tv{01:27:23}
+
+\zm{严格说，\(\Sigma\setminus\{\text{分歧点}\}\) 上最典范的对象带一个绕各分支点的附加和乐 \(-1\)，即在分支点处有 twist；普通意义下的平坦 \(\CC^\times\)-联络则是它的一个扭化。想要消去这个 \(-1\)，代价正是让 \(\sigma(\gamma)\) 的符号出现在 \(\K_\gamma\) 中。报告问答末尾专门澄清了这一点。\tv{02:01:43}}
+
+\subsection{绕一圈什么也没变：穿墙公式的来源}
+
+终于可以解释公式 (5.5)--(5.6)。固定\textbf{同一条} \(\mathrm{SL}_2(\CC)\) 平坦联络 \(\nabla\)，让 Higgs 参数 \(\varphi_2\) 与相位 \(\vartheta\) 在底空间里连续变化；这等价于用不同的谱网络去阿贝尔化同一个 \(\nabla\)。\tv{01:30:47}
+
+在拓扑没有变的区域里，谱网络只作同痕变形，式 (6.6) 的组合系数 \(\widetilde\Omega\) 与阿贝尔化数据只连续变化，不发生跳变。越过临界相位时，网络中出现一条鞍连接，其电荷记为 \(\gamma_0\)。鞍连接两侧的切割粘合不同，于是一侧得到的阿贝尔坐标 \(\X_\gamma\) 与另一侧的 \(\X'_\gamma\) 由下式联系：
+\[
+\X'_{\gamma}
+=\X_\gamma\,
+\bigl(1-\sigma(\gamma_0)\X_{\gamma_0}\bigr)
+^{\langle\gamma,\gamma_0\rangle}
+\qquad(\text{约定符号下}),
+\tag{6.9}
+\]
+也就是对整个坐标系统施加一个只依赖 \(\gamma_0\) 的双有理变换 \(\K_{\gamma_0}\)。若临界事件是闭轨环带，同样的一步两面切开—粘合计算给出 \(\K_{\gamma_0}^{-2}\)。这正是定义 (5.3) 与计数系数 \(+1,-2\) 的来源。\tv{01:33:31}
+
+现在让 \((u,\vartheta)\) 沿可缩闭路走一整圈回到原参数。原联络 \(\nabla\) 从不跳变（它只连续变化并回到自身），所以其单值矩阵也连续地回到自身。但每跨过一面墙，它的一套阿贝尔化坐标就按 \(\K_\gamma^{\pm\Omega(\gamma)}\) 重写一次。回到起点时，坐标系统必须与原坐标一致，于是所有这些变换的有序乘积只能为恒等。把闭路取成上下两条边的矩形，就得到
+\[
+\K_{\gamma_1}^{\Omega(\gamma_1;u)}\K_{\gamma_2}^{\Omega(\gamma_2;u)}\cdots
+\K_{\gamma_1}^{\Omega(\gamma_1;u')}\K_{\gamma_2}^{\Omega(\gamma_2;u')}\cdots
+\quad\text{在重新排序后相等}.
+\]
+这就是式 (5.6)，也就是 Kontsevich--Soibelman 穿墙公式。\tv{01:36:02}
+
+\zm{一句话概括这段证明的逻辑：\textbf{不是一个形式变换奇迹般地等于另一个，而是同一个几何对象的两种坐标描述在绕圈后必须一致。}原联络是连续的单值对象，阿贝尔坐标却分段跳变；跳变的乘积受单值性约束，恰好给出 \(\K_\gamma\) 的有序乘积恒等式。作者 2011 年旧讲义还给出另一条“路径提升”证明：对 \(C\) 上任一开路径，在谱曲线上递归定义形式路径和 \(L(P)\)，其绕迹给出 \(T(P)\)，再证明拓扑跳变时 \(T(P)\) 恰受 \(\K_{\gamma}\) 作用；这不是本录像主讲的路线，但可作独立交叉参照。}
+
+\section{高秩：谱网络的碰撞与诞生规则}
+
+\subsection{从秩 2 到秩 \(K\)}
+
+报告最后约二十分钟讲正在进行的高秩推广。前面的 \(\varphi_2\) 是 \(A_1\) 情形；一般地，取秩 \(K\) 的 Higgs 丛，\(\phi\in\operatorname{End}(E)\otimes K_C\)，结构群 \(\mathrm{SL}_K\)。谱曲线仍由特征值方程定义：
+\[
+\Sigma=\left\{\lambda\ \middle|\
+\lambda^K+\sum_{n=2}^{K}\phi_n(z)\lambda^{K-n}=0
+\right\}\subset T^*C,
+\tag{7.1}
+\]
+其中 \(\phi_n\) 是二次、三次、……、\(K\) 次微分的截面。它是 \(C\) 的 \(K\) 重覆叠，只在简单分歧点处有两个分支相撞。局部上，\(\phi\) 的特征值给出 \(K\) 个多值全纯 $1$-形式 \(\lambda_1,\dots,\lambda_K$。\tv{01:39:27}
+
+\subsection{\(ij\)-轨线与三叉散射}
+
+秩 2 时，\(H_1(\Sigma)\) 自然带有覆盖对合，S-轨线可用平方根的具体几何描述。秩 \(K\) 时没有全局叶状结构；需要把轨线按“哪两个分支”来标记。任选两支 \(i,j\)，在使 \(\lambda_i-\lambda_j\ne0\) 的局部区域，定义 \textbf{\(ij\)-轨线}：沿它切向量 \(v\) 满足
+\[
+e^{-i\vartheta}(\lambda_i-\lambda_j)(v)\in\RR_{>0}.
+\tag{7.2}
+\]
+这是一个局部一阶常微分方程，决定一张叶状结构；但不同 \((ij)\) 的叶状结构彼此不同，绕分歧点走一圈标签还会交换，不能拼成一个全局叶状结构。\tv{01:40:56}
+
+在谱覆叠的一个简单分歧点，两个分支相撞，设标签为 \((ij)\)。该点处 \(ij\)-轨线局部仍为三叉，恰好有三条特殊轨线发出；沿分歧割线绕行时标签交替为
+\[
+ij,\quad ji,\quad ij .
+\tag{7.3}
+\]
+每个分歧点都这样放出三条 Stokes 线。\tv{01:42:52}
+
+接下来是秩 \(K>2\) 独有的新现象：这些线\emph{不是}同一全局叶状结构的叶子，所以它们可以横穿、相撞。规则是：
+\begin{quote}
+\textbf{诞生规则（散射规则）.} 若一条 \(ij\)-轨线与一条 \(jk\)-轨线在某点相撞，就必须在该点同时长出一条新的 \(ik\)-轨线。以后所有轨线继续按各自的方程演化，新轨线也一样。  
+\end{quote}
+即
+\[
+\boxed{\ (ij)+(jk)\longrightarrow(ik).\ }
+\tag{7.4}
+\]
+用秩 2 二次微分的语言，这就是旧式“两墙变三墙”在曲面上的局部回声；它正是阿贝尔化的切粘规则强迫出来的。\tv{01:43:35}
+
+由所有分歧点发出的三条线，按式 (7.4) 不断碰撞生新线，所得整体称为（高秩）\textbf{谱网络}。在好的情形，它仍像二次微分的临界图：最终所有 Stokes 线都被吸引到极点，把曲面分成受控的网。坏的情形可能发生无限次碰撞、无限代诞生，甚至生成稠密网络；至少已有大量参数开集表现良好，报告还展示了一个具体可控例子。\tv{01:46:05}
+
+\zm{讲者展示的 SL\(_3\) 例子：\(C=\mathbb{CP}^1\)，带三个标记点，每点放结构群 \(\mathrm{SL}_3\) 的泛型正则奇点（一阶极点、泛型特征值）。谱曲线在这些点也不规则；在所取参数下有三蓝色奇点、六个分支点。动画中轨线从六个叉发出，彼此碰撞生新线，最后全部流向三个蓝色奇点。报告坦言当时没有一般定理保证每个轨线终止于极点；他们一度认为无限碰撞不会发生，后来发现在某些区域确实可以。}
+
+\subsection{同一个穿墙公式，更复杂的计数对象}
+
+高秩的 WKB 与精确阿贝尔化形式完全平行：\(C\) 上 \(\mathrm{SL}_K\) 平坦联络的单值迹，仍可用谱曲线上 \(\CC^\times\) 平坦联络和乐的整数线性组合精确表示；控制 \(\zeta\to0\) 渐近的仍是这张高秩谱网络。当网络拓扑跳变时，阿贝尔化坐标的变换仍由同一个环面变换 \(\K_\gamma\) 给出。原因是 \(\K_\gamma\) 只是格 \(\Gamma=H_1(\Sigma,\ZZ)\) 上的形式双有理变换；从二重覆叠换成 \(K\) 重覆叠，只是环面维数变大，公式一字不改。\tv{01:48:30}
+
+变的是 \(\Omega(\gamma)\) 所计数的\emph{有限退化子网络}。秩 2 时只有鞍连接与闭轨环带两种，因此系数只能为 \(+1,-2\)。更高秩时，临界时刻可以有各种有限图：
+\begin{itemize}[leftmargin=1.4em]
+\item 三个分支点分别标 \((12),(23),(31)\)，各发一条相应轨线；某一时刻三条线在同一节点会合，形成一个三叉树。它是最简单的新对象，贡献 \(\Omega=+1\)，地位像一条鞍连接。\tv{01:51:44}
+\item 更一般地，可以有五顶点树、树上接环、任意复杂的有限图。其拓扑似乎是被 WKB/阿贝尔化的自洽性\emph{强迫}出现的，而不是人为添加。
+\end{itemize}
+
+最引人注目的是圆柱上 \(\mathrm{SL}_3\) 的一个“头对头相撞”退化：把交叉处全部提升到谱曲线，得到某同调类 \(\gamma\)，但它不只贡献一个 \(\Omega(\gamma)\)，而会迫使一整列倍数 \(n\gamma\) 的不变量非零并快速增长。投影幻灯片给出的一列精确整数是
+\[
+\{\Omega(n\gamma)\}
+=3,\ -6,\ 18,\ -84,\ 465,\ -2808,\ \dots
+\tag{7.5}
+\]
+整列数可以由 KS 穿墙公式在相交数 \(\langle\gamma_1,\gamma_2\rangle=3\) 时的有序乘积展开中读出。\tv{01:55:22}
+
+\zm{报告展示的式 (7.5) 是秩 \(K=3\) 的新现象；在秩 2（二次微分）里，相交数为 2 时只会出现式 (5.8) 那种所有 \(+1\) 与中间 \(-2\) 的塔，不会有 \(3,-6,18,\dots\) 这样正负交替、迅速增长的系数。它们正是高秩下更复杂有限子网络的 Donaldson--Thomas 计数。这里只照录幻灯片上能辨认的数列与条件；其精确生成式是当时进行中的工作，不宜替讲者补写。}
+
+\section{总结、问答与未解决的问题}
+
+\subsection{讲者的收束}
+
+报告的证据链可以压缩成四步：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},leftmargin=2.1em]
+\item 物理中 BPS 粒子稳定谱随参数分段常数，墙是余维 1 的临界集；\(\Omega(\gamma)\) 是带符号的整数计数。
+\item 对 \(A_1\) 的 Hitchin 系统，参数化为二次微分，\(\Omega(\gamma)\) 计数特殊轨线；参数空间中穿墙由带电曲线排列的变更描述，并由 KS 乘积恒等式严格约束。
+\item 同一二次微分经 Higgs 丛与非阿贝尔 Hodge 对应给出一族 \(\zeta\)-平坦联络；WKB/精确阿贝尔化把穿墙公式的抽象变换 \(\K_\gamma\) 物化为切粘跳跃。
+\item 同一个框架推广到 \(A_{K-1}\)/SL\(_K\)：轨线升级为带标签、碰触发新线的谱网络，计数对象更复杂，但 KS 公式与解释框架仍在。
+\end{enumerate}
+\tv{01:56:42}
+
+讲者最后不无兴奋地说：二次微分的特殊轨线本身是 Teichmüller 理论里研究很久的经典对象，但把它们与 Donaldson--Thomas 不变量、穿墙公式联系起来还是较新的视角；至于高秩谱网络，几乎什么都还不知道，他希望把这个正在生长的问题介绍给听众。
+
+\subsection{问答选译}
+
+录像最后约九分钟是提问。以下按主题摘译，不把每位提问者的原话都当作讲者立场；无法听清或多声道串话处只保留能由上下文确认的内容。
+
+\paragraph{高秩是否已有人研究？} 一位听众指出日本“精确 WKB”学派已大量研究高阶 \(K\) 的方程。Neitzke 说他知道有丰富文献，但尚未完全弄懂他们的结果；把两边联系起会很有收获。\tv{01:58:26}
+
+\paragraph{这些 \(\Omega\) 与 Hitchin 系统的量子化有何关系？} 讲者答：目前不知道直接关系；但既然这里已在“几乎量子化”Hitchin 系统，这些计数想必会在量子化中扮演某种角色，只是当时说不清。\tv{01:59:12}
+
+\paragraph{一般 WKB 没有 \(\zeta\leftrightarrow\zeta^{-1}\) 对称性，你们的证明用了吗？} 用了。物理中出现的族是特殊形式 \(\phi/\zeta+D+\phi^\dagger\zeta\)，具有 \(0\leftrightarrow\infty\) 对称性。局部真解存在性的论证用到它；阿贝尔化/切粘作为形式构造对更一般的谱网络也可表述，但精确 WKB 公式是否对\emph{每个}一参数族成立，讲者不知道。可能结果只对 Hitchin 来源的族成立。\tv{01:59:41}
+
+\paragraph{\(\K_\gamma\) 里的 \(\sigma(\gamma)\) 究竟是什么？} 最典范的阿贝尔化对象不是普通平坦 \(\CC^\times\)-联络，而是绕每个分支点和乐为 \(-1\) 的扭曲平坦联络。若坚持用普通平坦联络，就可把这个 \(-1\) 记到别处，代价是公式里出现 \(\sigma(\gamma)\) 的符号。二者只是记号/扭化选择；在很多例子里可以取到符号被吸收的表示。\tv{02:01:43}
+
+\paragraph{二阶方程已有更直接的方法避开这些，是否说明谱网络对 WKB 并非必要？} 讲者同意二阶数量方程的 WKB 可绕过这套一般机器；但他们研究这些结构部分为 WKB、部分不是。若最终对 WKB 不必要也没关系；框架的若干其他用途仍独立成立。\tv{02:03:00}
+
+\paragraph{一个穿孔环面上的 SL\(_2\) 与四穿孔球面是否相关？} 讲者说确实有已知关系。固定局部单值特征值时，四穿孔球面上的 SL\(_2(\CC)\) 平坦联络模空间是仿射三次曲面；一个穿孔环面的相应模空间在特殊参数下也是仿射三次曲面。因此至少模空间同构，物理上对应 \(N=2^*\) 与带四味的 \(N=2\) 理论。他还没细想两边的阿贝尔化是否也逐字相同，但猜测是。\tv{02:04:00}
+
+\paragraph{能否用非微扰修正精化 WKB？式 (6.6) 不正是这样吗？} 讲者很认同：谱网络/Stokes 墙正是所需的非微扰数据。式 (6.6) 已是迹的精确展开；其中指数实部最大的项可看作微扰领头项，其余谱曲线闭路项就是非微扰修正。但注意：\(\X_\gamma(\zeta)\) 本身在 \(\zeta=0\) 的级数仍发散，是渐近而非收敛。他说“这是历史的不幸：WKB 从发散级数起家，听起来像近似理论；实际上我们写的是精确公式。”\tv{02:05:22}
+
+\subsection{哪些是已证明的，哪些是进行中的}
+
+为免把综述口吻误当定理，按讲者本人的措辞归纳：
+\begin{itemize}[leftmargin=1.4em]
+\item 秩 2 的 KS 穿墙恒等式及特殊轨线的 \(\Omega\) 计数有严格定义与可信证明；本报告用精确 WKB/阿贝尔化的解释中，部分陈述（尤其存在性和公式）来自作者与 Gaiotto--Moore 的系列工作，讲者也提到另有路径提升证明。
+\item 高秩的谱网络规则 (7.4) 是精确定义，但全局分析理论初生。每个轨线是否终到极点、是否总有“足够多”的有限退化子网络来生成所有必要的不变量等问题，报告当时没有一般定理，只有例子、形式论证和实验。
+\item 讲者明确说高秩的许多结果“几乎什么都还不知道”，并以猜测/进行中工作口吻陈述；本译述用“似乎”“猜测”“实验上”等词标出。
+\item 式 (7.5) 的系数是由 KS 恒等式在特定相交数下可计算的预测，也是高秩退化给出的证据；不是对所有参数都已知的封闭公式。
+\end{itemize}
+
+\section{术语与记号表}
+
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\toprule
+英文／记号 & 本书译名 & 说明与出处\\
+\midrule
+\endhead
+wall-crossing & 穿墙 & 仓内术语库 T2148 候选作“穿墙”；早期笔记亦见“墙穿越”。\\
+BPS state & BPS 态 & 短超对称表示中的稳定粒子；T0204。\\
+central charge \(Z_\gamma\) & 中心荷 & 电荷扇区上的复标量；T0253。\\
+generalized Donaldson--Thomas invariant & 广义 Donaldson--Thomas 不变量 & 本报告中的整数 \(\Omega(\gamma)\)。\\
+quadratic differential \(\varphi_2\) & 二次微分 & \(f(z)\mathrm dz^2\)；T1553。\\
+spectral curve \(\Sigma\) & 谱曲线 & \(\lambda^2=\varphi_2\) 或 Higgs 特征值曲线；T1826。\\
+spectral network \(W(\varphi_2,\vartheta)\) & 谱网络 & 从零点发出的轨线之并；二次微分情形亦称临界图。\\
+trajectory / leaf & 轨线／叶 & 局部使 \(e^{-i\vartheta}\varphi_2\) 为实的一形式的方向。\\
+saddle connection & 鞍连接 & 两端分别在两个零点的特殊轨线。\\
+closed trajectory & 闭轨 & 从零点出发回到同一零点的特殊轨线；贡献系数 \(-2\)。\\
+simple zero & 单零点 & 附近三叉奇点。\\
+double pole & 二重极点 & 典型极点；轨线盘旋进入。\\
+homology class / charge \(\gamma\) & 同调类／电荷 & \(\Gamma=H_1(\Sigma,\ZZ)\)；特殊轨线的提升。\\
+intersection pairing \(\langle\gamma,\gamma'\rangle\) & 相交配对 & \(\K_\gamma\) 指数中的整数，控制无穷塔。\\
+tautological one-form \(\lambda\) & 重言 $1$-形式 & \(\lambda|_{T^*C}\)；在 \(\Sigma\) 上 \(\lambda^2=\varphi_2\)。\\
+quadratic refinement \(\sigma\) & 二次加细 & \(\sigma:\Gamma\to\{\pm1\}\)，不是群同态；可吸收到扭化约定。\\
+Hitchin system / base & Hitchin 系统／底空间 & T0935／T0929；底空间为二次微分。\\
+Higgs bundle \((E,\phi)\) & Higgs 丛 & T0914；\(\varphi_2=\Tr(\phi^2)\)。\\
+flat connection & 平坦联络 & T0684；模空间是单值表示的模空间。\\
+nonabelian Hodge correspondence & 非阿贝尔 Hodge 对应 & Higgs 丛给出平坦联络族 \(\nabla(\zeta)\)。\\
+monodromy & 单值性 & T1278；沿闭路解析延拓的结果。\\
+holonomy & 和乐 & T0952；沿闭路的平行移动。本书有时写“阿贝尔和乐”。\\
+abelianization & 阿贝尔化 & 把 \(\mathrm{SL}_K\)／\(\mathrm{SL}_2\) 联络化为 \(\Sigma\) 上 \(\CC^\times\) 和乐数据。\\
+WKB approximation & WKB 近似 & 大参数／半经典渐近；本讲义中 \(\zeta\to0\)。\\
+Stokes line / Stokes factor & Stokes 线／Stokes 因子 & 局部 WKB 解的跳跃曲线与跳跃矩阵。\\
+asymptotic / formal series & 渐近级数／形式级数 & 这里系数级数收敛半径为 0，不等于实际解析解。\\
+cluster coordinates & 簇坐标 & T0289；Fock--Goncharov 坐标，秩 2 为复化剪切坐标。\\
+\(T=\Hom(\Gamma,\CC^\times)\) & 复代数环面 & 坐标 \(X_\gamma\)，即 \(\gamma\) 处取值的 Fourier 模。\\
+\(\K_\gamma\) & 初等双有理变换 & \(X_{\gamma'}\mapsto X_{\gamma'}(1-\sigma(\gamma)X_\gamma)^{\langle\gamma,\gamma'\rangle}\)。\\
+\(\Omega(\gamma;u)\) & 穿墙指标／BPS 计数 & 鞍连接数减二倍闭轨环带数。\\
+\(\X_\gamma(\zeta)\) & 谱曲线上的阿贝尔和乐 & \(\sim e^{Z_\gamma/\zeta}\)；\(\X_\gamma\in\CC^\times\)。\\
+\(\widetilde\Omega(\rho,\gamma)\) & 迹展开的整数系数 & 由 \(\rho\) 与谱网络的交决定。\\
+\(ij\)-trajectory & \(ij\)-轨线 & 高秩：使 \(e^{-i\vartheta}(\lambda_i-\lambda_j)\) 沿切向为正的曲线。\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{时间轴：两小时怎样走过}
+
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
+\toprule
+录像时间 & 主题 & 内容\\
+\midrule
+\endhead
+00:00:16 & 开场与动机 & 穿墙不是应被忽略的麻烦；跳变中的普适结构。\\
+00:03:31 & 稳定粒子与墙 & 粒子稳定与否随参数变化；墙余维 1；电子例。\\
+00:08:29 & 超对称与指标 & 超对称使问题可解；BPS 粒子；Hilbert 空间按 \(\Gamma\) 分次。\\
+00:11:56 & 历史 & 二维 Cecotti--Vafa；四维 Seiberg--Witten；广义 DT。\\
+00:14:18 & 几何设置 & ADE 与带标记点曲线；取 \(A_1\)；参数空间为二次微分。\\
+00:16:09 & 二次微分与叶状结构 & 局部坐标 \(w=\int\sqrt{\varphi_2}\)；轨线为直线族。\\
+00:18:27 & 极点与零点 & 二重极点吸引轨线；Strebel 事实；单零点三叉。\\
+00:20:50 & 谱网络 & 取零点发出的三条轨线；临界图；小变形同痕。\\
+00:22:03 & 第一个跳变 & \(\varphi_2=z^2-1\)；鞍连接出现时网络突然改接。\\
+00:24:13 & 特殊轨线两型 & 鞍连接与闭轨；环带；临界相位。\\
+00:25:20 & 为何离散 & 谱曲线二重覆叠；电荷；周期 \(Z_\gamma\)。\\
+00:30:28 & 定义 \(\Omega(\gamma)\) & 鞍连接 +1，闭轨环带 \(-2\)；同调类计数。\\
+00:33:41 & 例：三条鞍连接 & \(z^3-z\) 两条；变为 \(z^3-1\) 后三条；\(\Omega(\gamma_1+\gamma_2)\) 从 0 到 1。\\
+00:37:21 & 例：圆柱 & 未形变两条；加常数后无穷塔加闭轨。\\
+00:41:12 & 环面与 \(\K_\gamma\) & \(T=\Hom(\Gamma,\CC^\times)\)；\(X_\gamma\)；双有理变换；\(\sigma\)。\\
+00:43:32 & 参数空间图 & 横轴 \(\varphi_2\)，纵轴相位；每条曲线是一个特殊轨线。\\
+00:45:14 & 穿墙公式 & 可缩回路有序乘积为恒等；矩形两侧乘积相等。\\
+00:52:15 & 相交数 1 & \(\K_1\K_2=\K_2\K_{1+2}\K_1\)；对应三鞍连接。\\
+00:55:16 & 相交数 2 & 两个无穷乘积夹 \(\K_{1+2}^{-2}\)；讲者 01:00:37 更正下限为 \(n=0\)。\\
+01:00:55 & 转折：为何成立 & 暂离纯代数；选择精确 WKB 与 Higgs 丛的路线。\\
+01:02:17 & Higgs 丛 & \(\phi\in H^0(\operatorname{End} E\otimes K)\)；\(\Tr\phi^2=\varphi_2\)；谱曲线是特征值。\\
+01:05:37 & 平坦联络 & 局部无迹矩阵；平坦 \(\Leftrightarrow\) 相容线性方程组；单值表示。\\
+01:08:40 & 非阿贝尔 Hodge & \(\nabla(\zeta)=\phi/\zeta+D+\phi^\dagger\zeta\)；Hitchin 方程。\\
+01:12:52 & 渐近问题 & 理解 \(\zeta\to0,\infty\) 即理解全族；先对角化 \(\phi\)。\\
+01:17:40 & WKB 的拓扑障碍 & 绕分支点交换两形式解，与平坦性矛盾；级数零收敛半径。\\
+01:21:37 & 半平面真解 & 固定 \(\vartheta\)，在 \(H_\vartheta\) 中有真正解具有 WKB 渐近。\\
+01:23:00 & Stokes 线＝谱网络 & 真解沿谱网络跳跃；跳跃矩阵幂幺。\\
+01:24:53 & 迹的精确展开 & \(\Tr R=\sum_\gamma\widetilde\Omega(\rho,\gamma)\X_\gamma\)；\(\X_\gamma\sim e^{Z_\gamma/\zeta}\)。\\
+01:27:23 & 切开粘合与簇坐标 & 阿贝尔化/非阿贝尔化；Fock--Goncharov 坐标。\\
+01:30:47 & 解释 KS 公式 & 越过鞍连接跳跃 \(\K_{\gamma_0}\)；闭轨环带为 \(\K_{\gamma_0}^{-2}\)。\\
+01:38:14 & 转入高秩 & \(K>2\) 的谱曲线；\(K\) 个局部特征 $1$-形式；Stokes 线更复杂。\\
+01:40:56 & \(ij\)-轨线 & \(e^{-i\vartheta}(\lambda_i-\lambda_j)\) 正实；绕分支点标签交替。\\
+01:43:35 & 诞生规则 & \((ij)+(jk)\to(ik)\)；高秩谱网络。\\
+01:44:44 & SL\(_3\) 示例 & \(\mathbb{CP}^1\) 三正则奇点；六个分支点；可控例子。\\
+01:48:30 & 高秩阿贝尔化 & 同形公式；同一 \(\K_\gamma\)；\(\Omega\) 计有限退化子网络。\\
+01:51:44 & 新拓扑与数列 & 三叉树贡献 +1；更复杂树/环；\(3,-6,18,-84,465,-2808,\dots\)。\\
+01:56:42 & 总结 & 物理→二次微分→WKB 阿贝尔化→高秩；WCF 为自洽性。\\
+01:58:26 & 问答开始 & 高秩的日本学派；量子化；一般 WKB；\(\sigma\) 与扭化等。\\
+02:03:00 & 问答后段 & 二阶情形可绕开；一孔环面与四孔球面；非微扰修正；精确与发散级数。\\
+02:07:21 & 结束 & 渐近展开仍发散；但公式本身精确。\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{方法与可信度}
+
+\paragraph{底本与时间。} 用户给出短链 \url{https://b23.tv/0x5Dq4J}，解析到 Bilibili \texttt{BV18Ka1eEEcN}（p1，cid 500001640831386，2024-08-07 转载）。视频为 1920$\times$1080 H.264、25 fps，独立 AAC 44.1 kHz 音轨；PyAV 实测时长 7657.08 s（02:07:37.08），页面圆整为 02:07:38。TIB AV-Portal DOI \href{https://doi.org/10.5446/17056}{10.5446/17056} 与 CARMIN 原始页给出题名、讲者、摘要、2013-11-07 录影、2013-11-20 出版及 CC BY 3.0；开场总标题帧也印有“Jeudi 7 novembre 2013 à l'IHÉS”和 University of Texas at Austin。\tv{00:00:16}
+
+\paragraph{转写。} 音频以 faster-whisper large-v3（CTranslate2，float16，CUDA）转写，5 段各 1800 s，英文提示词只含报告主题的专名与术语，不改写输出；原始带时间戳结果仅在 \texttt{\_local/asr/}。另外下载 TIB 档案页公开的自动字幕（medium.en，仅内部互校）作第二听写。两者一致的段落直接进入整理；不一致处查原始音频上下文、幻灯片帧、作者 2011 讲义。原录像含现场听众提问，无说话人分离，因此问答以主题摘译而不逐字模拟多人对话。\tv{00:41:12}
+
+\paragraph{公式与幻灯片。} 报告厅固定机位拍摄投影，非屏幕录制；部分时刻讲者遮挡幻灯片下方。我们用两秒间隔的投影区指纹扫描定位换页，并对关键帧逐幅人工阅读：除开场总标题外，正文核读了环面变换 \(\K_\gamma\)、相交数 2 的公式、\(\Tr(\phi^2)=\varphi_2\)、\(\nabla(\zeta)\)、WKB 展开、迹展开、阿贝尔化和高秩总结等画面。作者网站公开的 IHES 讲义 PDF（2011-11-12 生成，19 页）是旧版文字摘要，并非录像 deck；它帮助我们辨认人名、公式与路径提升的另一证明，但凡与本录像口述不一致处均以视频为准，并在正文加注（例如式 (5.8) 的 \(n=0\)）。
+
+\paragraph{可信度与边界。} 本书是 \textbf{B 级（可用待校）}：全文转写、逐段英中对照，关键公式回帧，术语与仓内规范对齐；但未逐句回放核听，也没有达到 A 级所需的 30 处系统公式抽查。高秩部分讲者自己称进行中，若干陈述没有已发表定理；译文用“猜测/似乎/实验上”等保留其不确定性，不把综述语气升级成证明。若只读一段，推荐先读第 1、4、5 节导读；要核对论断，使用时间戳回看原始录像与逐段双语文件。原始音视频、关键帧、作者 PDF 和未清洗 ASR 全在 \texttt{\_local/}，依仓库红线不入库。
+
+\paragraph{权利。} 原始档案标 CC BY 3.0 Unported，署名 Andrew Neitzke／IHES。本讲义中的中文叙述、术语表、时间轴与脚本为自产，可按仓库 A 类口径发布；引用的公式、短句与节标题权利仍归讲者，均附出处。若权利人要求调整，按仓库 \texttt{04\_playbook/24} 的撤下条款处理。
+
+\vfill
+\begin{center}\small\color{black!55}
+VLN-014 · 穿墙现象导论 · 视频讲记中译整理本 v1.0 · 2026-12-18
+\end{center}
+
+\end{document}
