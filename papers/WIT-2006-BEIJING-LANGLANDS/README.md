@@ -1,21 +1,37 @@
-# W06 · Witten Strings 2006 北京报告《Gauge Theory and Geometric Langlands》版式标注·中英对读语料
+# W06 · Witten Strings 2006 北京报告《Gauge Theory and Geometric Langlands》数学精读本 v1.1 ＋ 版式标注中英对读语料 v1.0
 
 > **一句话**：把 Edward Witten 在 **Strings 2006, Beijing** 的 48 页幻灯片 PDF，做成一份
-> **可回源、可检索、可复排、带版式与学术批注的中英对读语料**，并排成一本可读的校注本。
+> **可回源、可检索、可复排、带版式与学术批注的中英对读语料**，并排成可读的数学读本。
 > 工程代号 **W06**；不是普通 PDF 转文本，更不是把底本扫描件换个壳。
 >
-> 第一次打开？先看一页版入口：[`00_说明.md`](00_说明.md)。
+> **v1.1 数学精读本（推荐先读）**：回应“v1.0 太像翻译专刊、应突出数学”的意见重整。新增 5 页数学导读、
+> 48 页逐页「数学焦点」、原文去掉样式戳、译文退为小字灰、正文只留数学/物理注记，版式校勘全部退到附录与数据档案。
+> v1.0 仍保留为完整的版式标注·中英对读语料档案与可复现基线。
+>
+> 第一次打开？先看一页版入口：[`00_说明.md`](00_说明.md)；数学优先读本见 [`数学精读本/README.md`](数学精读本/README.md)。
 
 ## 三分钟上手
 
 | 想要 | 打开 |
 |---|---|
-| 直接读 / 看版式成品 | [`deliverables/WIT-2006-BEIJING-LANGLANDS_中英对读校注本_v1.0.pdf`](deliverables/WIT-2006-BEIJING-LANGLANDS_中英对读校注本_v1.0.pdf)（58 页，618,013 字节） |
+| **读数学（v1.1，首选）** | [`deliverables/WIT-2006-BEIJING-LANGLANDS_数学精读本_v1.1.pdf`](deliverables/WIT-2006-BEIJING-LANGLANDS_数学精读本_v1.1.pdf)（**60 页**：5 页数学导读 + 48 页逐页数学焦点 + 6 页附录；575,434 字节，SHA-256 `a4e9b455e570211bc0eb9367e22f2e35cc79bae07175e94586bfe0e9cfa8a3a8`） |
+| 看版式 / 语料档案（v1.0） | [`deliverables/WIT-2006-BEIJING-LANGLANDS_中英对读校注本_v1.0.pdf`](deliverables/WIT-2006-BEIJING-LANGLANDS_中英对读校注本_v1.0.pdf)（58 页，618,013 字节；保留作档案） |
+| v1.1 的数学提要源稿 | [`数学精读本/math_core.tsv`](数学精读本/math_core.tsv)（48 行，编者按层）＋ [`数学精读本/math_core.jsonl`](数学精读本/math_core.jsonl) |
 | 取结构化语料 | [`data/w06_blocks.jsonl`](data/w06_blocks.jsonl)（110 块）＋ [`data/w06_annotations.jsonl`](data/w06_annotations.jsonl)（83 条批注），schema 见 [`data/README.md`](data/README.md) |
 | 查术语 | [`data/w06_glossary.tsv`](data/w06_glossary.tsv)（65 条） |
 | 看底本版式测绘 | [`工程文件/底本说明.md`](工程文件/底本说明.md)、[`工程文件/reports/底本测绘与版式观察.md`](工程文件/reports/底本测绘与版式观察.md)（12 个版式专题） |
-| 审校与验收记录 | [`工程文件/reports/数理审校报告.md`](工程文件/reports/数理审校报告.md)、[`工程文件/reports/编译报告.md`](工程文件/reports/编译报告.md)、[`工程文件/reports/语料验收报告.md`](工程文件/reports/语料验收报告.md) |
-| 复现 | 见下文「复现」；唯一人工真值在 `工程文件/work/{blocks,annotations}/*.tsv` |
+| 审校与验收记录 | [`工程文件/reports/数理审校报告.md`](工程文件/reports/数理审校报告.md)、[`工程文件/reports/编译报告.md`](工程文件/reports/编译报告.md)、[`工程文件/reports/语料验收报告.md`](工程文件/reports/语料验收报告.md)、[`工程文件/reports/数学精读本_v1.1_重编报告.md`](工程文件/reports/数学精读本_v1.1_重编报告.md) |
+| 复现 | 见下文「复现」；v1.0 唯一人工真值在 `工程文件/work/{blocks,annotations}/*.tsv`；v1.1 数学提要在 `数学精读本/math_core.tsv` |
+
+### v1.1 为什么重编、怎么改
+
+v1.0 的语料与逐页对读是扎实的，但正文把字号、颜色 hex、锚点和 40 条版式校勘放到了与数学同等甚至更抢眼的位置，读起来像“翻译专刊”。v1.1 只改编辑与排印层次，不动底本、不动 110 块/83 条批注真值：
+
+- **先数学**：新增 5 页《数学导读》与每页顶部青绿色「数学焦点」（48 条编者按，41 页带公式/断言）；把六点提纲拆成“舞台→紧化→膜/线算子→Hecke→D-模”的连续数学叙事。
+- **原文为主、译文退后**：威腾原文仍按原色排，但去掉所有 `#hex · pt · 斜体/对齐/flags` 样式戳；参考译文改为小块灰字置于原文下。
+- **批注分流**：正文只显示数学 13 条＋物理 9 条＝22 条数学/物理注记；术语、史实、原文疑点、版式等 61 条退至数据与 v1.0；附录只留 40 条排版题目索引。
+- **附录改数学工具**：A 48 页数学主题索引；B 关键公式与断言速查（超出幻灯片的公式标 $\dagger$）；C 版式校勘档案索引（不占正文）。
+- 详细体例、文件与验证见 [`数学精读本/README.md`](数学精读本/README.md) 与 [`工程文件/reports/数学精读本_v1.1_重编报告.md`](工程文件/reports/数学精读本_v1.1_重编报告.md)。
 
 ## 先辨正：这是 **2006** 年，不是 2009 年
 
