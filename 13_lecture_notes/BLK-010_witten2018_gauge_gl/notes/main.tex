@@ -1,0 +1,401 @@
+% !TEX program = xelatex
+% BLK-010 · Edward Witten, PIRSA:18030085, 2018-03-22
+% 中文译讲记 v1.0。讲者观点以全程录像转写为准；黑板字句以 PIRSA 官方快照核读。
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.20em,topsep=0.28em,leftmargin=1.65em}
+\linespread{1.15}
+\setlength{\parskip}{0.20em}
+\setlength{\emergencystretch}{3.2em}
+\sloppy
+
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small\textbf{整理者按：}#1}\par\smallskip}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\gv}{\mathfrak g^\vee}
+
+\title{\bfseries 规范理论、几何 Langlands，以及这一切\\[4pt]
+\large Gauge Theory, Geometric Langlands, and All That\\[8pt]
+\normalsize 视频讲记·中文译述本}
+\author{Edward Witten（Institute for Advanced Study）\\[2pt]
+\small 根据 2018 年 3 月 22 日 Perimeter Institute 报告录像译述整理}
+\date{2026-12-18 \quad 版本 v1.0 \quad 质量等级 B（可用待校）}
+
+\begin{document}
+\maketitle
+\vspace{-2.4em}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{12.55cm}@{}}
+\toprule
+编号 & BLK-010（\texttt{13\_lecture\_notes} 视频栏，黑板类）\\
+原题 & \emph{Gauge Theory, Geometric Langlands, and All That}\\
+讲者 & Edward Witten，Institute for Advanced Study（IAS）\\
+场合 & Gauge Theory, Geometric Langlands and Vertex Operator Algebras\\
+地点/日期 & Perimeter Institute for Theoretical Physics，2018-03-22\\
+官方档案 & PIRSA:18030085，DOI \href{https://doi.org/10.48660/18030085}{10.48660/18030085}\\
+录像定位 & Bilibili 转载 \texttt{BV1iG41137Sq}（公开短链定位；音频与官方档案核对）\\
+实测时长 & 3916.368 s，约 01:05:16（B 站页面圆整 01:05:17）\\
+形式 & 纯黑板报告；官方 PDF 含 82 张嵌入的 1920×1080 黑板快照\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\zm{这是按报告思路重写的中文译述，不是逐字稿的机械拼接。带 \texttt{[t=hh:mm:ss]} 的句子可在相应录像位置回听；讲者的推测、转折与问答用自然中文保留。凡标“整理者按”的是译者补的记号说明，不属于讲者原话。全程英中对照按 110 个语义块另存于 \texttt{source/}。官方录像只有 640×360 报告厅广角画面，黑板字句主要靠官方 PIRSA PDF 的内嵌快照核读；快照只存本地，不入仓。本讲没有公开论文讲义，以下不冒充讲者签发的文字稿。}
+
+\section{导读：为什么从六维讲起}
+
+Witten 开场先说明，这不是十年前那场系统讲义的重复，而是一份面向程度悬殊听众的概述。\tv{00:00:00} 他给出的主线出人意料：理解四维规范场论中的电磁对偶，以及由它生出的几何 Langlands，最自然的起点不是四维，而是一个本身尚带强烈量子色彩的六维超共形场论。四维里看似不同的两条简化道路——沿库仑分支阿贝尔化，或者把理论在一个圆周上紧化——在六维源头竟来自同一个对象；它们所显现的两种经典结构却彼此不相容：一边是极大环面的二形式联络（gerbe），另一边是半单非阿贝尔群 $G$ 的一形式规范场。
+
+报告的两大技术支柱由此展开。第一，把六维理论先在一个圆上约化，再在第二个圆上约化；第一次约化是量子的，给出纤维体积的倒数 $1/R$，第二次是经典的，给出正比于 $S$ 的因子。两条圆周交换的微观对称性因而翻译成四维的强弱耦合互换，即 $SL(2,\ZZ)$ 型对偶。第二，再把四维理论紧化在一条 Riemann 面 $C$ 上，得到二维有效理论；几何 Langlands 被表述为二维边界条件范畴之间的关系，而六维理论的二维缺陷与余维二缺陷分别给出 Wilson 线、't Hooft 线以及分歧、Nahm 极点和三维超共形理论 $T[G]$。
+
+报告的末尾，Witten 没有给出新的证明，而是交代一个当时尚在成形的观点：四维理论带角（corner）的边界条件可以产生二维手征代数，把几何 Langlands、量子群、Jones 多项式与 Khovanov 同调放进同一图景。整篇的基调是“为什么这些结构必须连在一起”，而非严格定理清单。
+
+\section{论证线：六条一句话线索}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.1em]
+\item \textbf{六维源头。} 对每个 ADE 型 Dynkin 图，存在一个六维 $(2,0)$ 超共形场论；它既能在阿贝尔化时给出极大环面的二形式联络，又能在圆周约化时给出非阿贝尔规范场。\tv{00:00:27}
+\item \textbf{两个圆周。} 第一次约化的 $1/R$ 由六维共形不变性决定；第二次经典约化给 $S$。交换 $S,R$ 与翻转四维耦合等价，这就是 $S$-对偶的几何来源。\tv{00:07:21}
+\item \textbf{模几何。} 两个圆拼成复环面，其模参数 $\tau$ 把强、弱耦合与 $\theta$ 角统一；环面映射类群 $SL(2,\ZZ)$ 的变换就是 $\tau\mapsto(a\tau+b)/(c\tau+d)$，非单链情形须加入外自同构扭曲。\tv{00:21:48}
+\item \textbf{四维几乎拓扑族。} 六维到五维只有一个可用的拓扑扭曲；到四维因 $Spin(4)=SU(2)\times SU(2)$ 的例外同构而出现三条道路，并与 Kapustin–Witten 的复参数 $\Psi\in\mathbb{CP}^1$ 族相接。\tv{00:16:40}
+\item \textbf{从范畴到边界条件。} 紧化在 $C$ 上后，考察二维边界条件形成的范畴；电磁对偶把 Wilson 线给出的函子送到 't Hooft 线给出的函子，后者是几何 Langlands 更微妙的一半。\tv{00:27:22}
+\item \textbf{普适边界与 $T[G]$。} 圆周纤维在“雪茄”尖端收缩，尖端放余维二缺陷，就得到不依赖 $C$ 的普适边界条件；它们按主嵌入／Nahm 极点分类，最底端出现带 $G\times G^\vee$ 整体对称性的 $T[G]$。\tv{00:42:10}
+\end{enumerate}
+
+\section{六维起点与两种经典上不相容的性质}
+
+\subsection{超共形群与三元性}
+
+六维理论由 ADE 型的 Dynkin 图标记，而不是先指定一个李群。\tv{00:00:27} 它的超共形对称群包含共形群 $SO(2,6)$，并可写成一种正交辛超群 $OSp(2,6|4)$；Witten 为强调三元性，把它记作带波浪号的 $SO(2,6)$。作为复李群，这是 $SO(8)$ 的一种形式，但对应另一种实形式。关键点是 $SO(8)$ 具有三元性：在物理实现中可以作三元性变换，使原本的生成元变成 $SO(8)$ 的旋量。\tv{00:01:48}
+
+Witten 说，他提三元性，是为了让人看到六维已是超共形场论的“终点”：这里用到了李群最后一个例外同构。\tv{00:02:38} 也正因为六维如此特殊，它同时是理解规范理论与几何 Langlands 的起点。
+
+\subsection{阿贝尔化给二形式联络，圆周约化给非阿贝尔规范场}
+
+这个六维理论有两个在经典上本应互不相容的性质。\tv{00:03:15}
+\begin{itemize}
+\item \textbf{阿贝尔化}（物理上沿库仑分支移动；几何 Langlands 中类比于考虑在正则半单元素处的支撑）后，得到的不是通常的规范场，而是极大环面的 \emph{gerbe}，也就是二形式联络。\tv{00:04:10}
+\item \textbf{在圆上约化}后，得到的却是 $A,D,E$ 型单李群 $G$ 的普通非阿贝尔规范场，其基本场是联络一形式。\tv{00:04:59}
+\end{itemize}
+
+从经典观点看，这像是说未简化的理论一开始必须含有“非阿贝尔的二形式规范场”；可是这样的经典 Yang–Mills 型理论并不存在。\tv{00:06:10} Witten 给了一个上同调的类比：$H^1$ 有与向量丛相关的非阿贝尔版本，$H^2$ 却没有同样现成的非阿贝尔版本。\tv{00:06:35} 六维超共形场论是量子对象，它的奥秘恰在于：经典上不存在的东西，可以在五次元中经量子对偶凝结为具体的非阿贝尔规范理论。
+
+\subsection{第一次约化：为什么是 \texorpdfstring{$1/R$}{1/R} 而不是 \texorpdfstring{$R$}{R}}
+
+取六维流形为 $M_5\times S^1_R$，第二因子是周长 $2\pi R$ 的圆。\tv{00:07:21} 五维有效作用量的形状仍与 Yang--Mills 理论相同：
+\begin{equation}
+  I_{\mathrm{eff}}^{M_5}=\frac{1}{R}\int_{M_5}d^5x\,\Tr F^2 .
+  \label{eq:five-eff}
+\end{equation}
+反常之处在系数：若只是经典地把作用量沿纤维积分，应当得到一个正的纤维体积因子 $R$；这里却得到它的倒数 $1/R$。\tv{00:08:14}
+
+这个倒数完全由六维共形不变性决定。同时缩放六维中所有长度，$R$ 与五维坐标都按同一比例缩放；$d^5x$ 贡献长度五次方，而联络作为一阶导数、场强 $F$ 作为二阶导数，$\Tr F^2$ 贡献长度负四次方，两者相乘净得一次长度。\tv{00:08:37} 因而作用量必须按长度的倒数缩放。这正说明第一步不是经典积分掉一个紧致纤维，而是某种从六维到五维的量子对偶。
+
+\subsection{绕圆扭曲：非单链群从哪里来}
+
+为得到非单链群，可用第二步的变体：绕圆紧化时同时按外自同构 $\star$ 扭曲。\tv{00:09:55} 非单链群与来自单链群及某个外自同构的配对有关。例如 $G_2$ 可由 $Spin(8)$ 的三元性得到：取满足 $\star^3=1$ 的三阶自同构，$Spin(8)$ 在该自同构下的不动点集就是 $G_2$。\tv{00:10:29}
+
+此时六维理论本身也有相应自同构，沿圆作扭曲紧化后，五维出现的并不是经典上与该配对相联系的群，而是其 Langlands 对偶群。\tv{00:11:50} 例如 $G_2$ 自对偶：要得到五维 $G_2$ 规范理论，就从六维 $D_4$ 出发，在圆上按这个三阶自同构作扭曲约化。\tv{00:12:05}
+
+\section{第二个圆周、强弱对偶与模群}
+
+\subsection{第二次约化与 \texorpdfstring{$S$}{S}-对偶}
+
+现在再紧化一个圆。为简单，先把六维理论放在两个正交圆的乘积 $T^2=S^1_S\times S^1_R$ 上，周长为 $2\pi S$ 与 $2\pi R$，六维降到四维。\tv{00:18:52} 第一步已经给出 $1/R$，第二次因为已有经典的四维作用量，可以按经典方式沿第二个纤维积分，得到分子上的 $S$：
+\begin{equation}
+  I_{\mathrm{eff}}^{M_4}=\frac{S}{R}\int_{M_4}d^4x\,\Tr F^2 .
+  \label{eq:four-eff}
+\end{equation}
+按通常写 $1/e^2$ 的约定，四维规范耦合满足
+\begin{equation}
+  \frac{1}{e^2}\sim\frac{S}{R},
+  \qquad e^2\sim\frac{R}{S}.
+  \label{eq:coupling}
+\end{equation}
+关键在于：微观上两步合起来对 $S,R$ 完全对称，而宏观上交换 $S\leftrightarrow R$ 恰好把 $e^2$ 送到 $1/e^2$。\tv{00:20:24} 所以小 $e$ 的半经典区与强耦合的“龙出没之地”被同一个理论联系起来；这就是 $S$-对偶。其本质困难就在于第一次约化不能经典理解，而这正是理解几何 Langlands 的困难。\tv{00:21:04}
+
+\subsection{从矩形到复环面：\texorpdfstring{$\tau$}{τ} 与 \texorpdfstring{$SL(2,\ZZ)$}{SL(2,Z)}}
+
+更一般地，可在任意亏格一平坦 Riemann 面上紧化，即复平面中的平行四边形。\tv{00:21:15} 取顶点 $0,1,\tau,1+\tau$，其中 $\tau$ 在上半平面；环面是 $\CC/(\ZZ+\ZZ\tau)$。\tv{00:21:50} 交换两个圆对应
+\begin{equation}
+  S:\quad \tau\longmapsto-\frac1\tau .
+  \label{eq:stau}
+\end{equation}
+同一格点可选另一组基；基变换令 $\tau\mapsto(a\tau+b)/(c\tau+d)$，矩阵 $(a\ b;c\ d)\in SL(2,\ZZ)$。\tv{00:22:20} 四维规范理论除耦合 $e$ 外还有乘在作用量第二项的 $\theta$ 角；更精确地，复耦合可写为
+\begin{equation}
+  \tau=\frac{\theta}{2\pi}+\frac{4\pi i}{e^2}.
+  \label{eq:tau}
+\end{equation}
+于是 $SL(2,\ZZ)$ 在 $\tau$ 上的分式线性变换就是规范理论的对偶群作用。\tv{00:22:50} Witten 强调：这是\emph{整个物理理论}的对称性，不只是某个扭曲的几乎拓扑场论的对称性。\tv{00:24:43}
+
+对于非单链群，因第一步用了二阶或三阶外自同构扭曲，这里出现的不是普通环面，而是带一个阶为 $2$ 或 $3$ 的平坦丛的环面。\tv{00:23:35} $SL(2,\ZZ)$ 会置换不同平坦丛；若只固定某一个构造，则取其保持该平坦丛的子群，即满足同余条件的子群。\tv{00:24:07} 以 $G_2$ 为例，外自同构阶为三。\tv{00:24:07}
+
+\subsection{\texorpdfstring{$\Psi$}{Ψ} 族：经典与量子几何 Langlands}
+
+Witten 接着解释为什么四维会有不止一个特殊理论。六维超共形代数有一个 $R$ 对称群；这里可用的部分同构于 $Spin(5)$。\tv{00:14:32} 构造“几乎拓扑场论”相当于选择同态 $Spin(n)\to Spin(5)$。六维时没有有意义的同态；五维时从 $Spin(5)$ 到自身的恒等同态可用；四维时有 $Spin(4)\cong SU(2)\times SU(2)$，除了把 $Spin(4)$ 按 $5=4+1$ 嵌入 $Spin(5)$，例外同构还容许另外的选择。结果共有三种几乎拓扑的道路。\tv{00:15:18}
+
+它们在四维分别联系于：\emph{几何 Langlands}；\emph{Vafa--Witten 理论}；以及带伴随型多重态的 \emph{Seiberg--Witten 理论}，通常称为 $\mathcal N=2^*$ 理论。\tv{00:16:40} 这些理论之所以只是“几乎”拓扑，是因为缺少紧致性：在关键阶段非紧性会造成困难，它们并不满足拓扑场论的全部公理。\tv{00:13:30}
+
+与几何 Langlands 有关的这一支还有额外自由度。Kapustin 与 Witten 把它组织成一复参数族，参数记作 $\Psi\in\mathbb{CP}^1$。\tv{00:17:16} 它像 $\tau$ 一样在 $S$-对偶下变换，因此把 $\infty$ 与 $0$ 互换。\tv{00:25:34} 术语上：
+\begin{itemize}
+\item \textbf{经典几何 Langlands} 对应 $\Psi=\infty$ 或 $\Psi=0$ 这两个特殊极限；\tv{00:25:34}
+\item \textbf{量子几何 Langlands} 对应一般的 $\Psi$（原文 generic $\Psi$）。\tv{00:26:16}
+\end{itemize}
+六维到五维只有一个可用扭曲；五维到四维时，五维的那个理论下降到 $\Psi=\infty$ 这一端。\tv{00:28:53} 例如在 $\Psi=\infty$ 处，相应范畴是某种凝聚层范畴；Kapustin 与 Saulina 曾讨论复辛流形上把这一类范畴提升为 $\mathbb Z_2$ 分次的二范畴，这被看作五维提升的候选。\tv{00:30:02} Witten 同时坦言，很难用一句话概括这一技术陈述，因此点到为止。
+
+\section{从四维到二维：边界条件就是范畴}
+
+几何 Langlands 通常在更低维出现。取四维流形为
+\begin{equation}
+  M_4=M_2\times C,
+\end{equation}
+其中 $C$ 是一条紧 Riemann 面。如果把 $C$ 看作已固定，就得到一个定义在 $M_2$ 上的二维有效理论。\tv{00:26:50} 在二维拓扑场论中，最基本的研究对象正是\emph{边界条件}；固定 $C$ 与参数 $\Psi$ 后，二维边界条件形成一个\emph{范畴}。\tv{00:27:30}
+
+几何 Langlands 因而被表述为：比较固定 $C$ 时 $\Psi=\infty$ 与 $\Psi=0$ 两个边界条件范畴；更一般地，研究一般 $\Psi$ 的量子版本。\tv{00:27:30} 有些边界条件可以完全不依赖 $C$ 定义，称为\emph{普适边界条件}。Gaiotto 与 Witten 十年前左右已研究过这类对象。\tv{00:28:25} 报告后半要说明，它们如何由六维缺陷构造，并如何给出对偶理论中的 Nahm 极点与 $T[G]$。
+
+\section{六维缺陷：线、面与两种角色}
+
+\subsection{什么是缺陷}
+
+在六维理论中，沿某个子流形可以把理论作有意思的修改；允许的修改取决于该子流形的余维以及其上的离散数据，这样的对象叫\emph{缺陷}。\tv{00:31:00} 本讲有两个重要类别：\tv{00:31:53}
+\begin{itemize}
+\item \textbf{二维缺陷}，由 $G$ 的表示标记；
+\item \textbf{余维二缺陷}，粗略说由幂零共轭类标记。\tv{00:32:27}
+\end{itemize}
+两者都在几何 Langlands 中起作用；时间有限，Witten 先讲二维缺陷，再借余维二缺陷构造普适边界条件。
+
+\subsection{二维缺陷的两个角色：Wilson 线与 't Hooft 线}
+
+最初六维流形是 $T^2\times M_4$。要放一个二维缺陷，须在六维中选一条二维子流形。一个自然选择是取环面中的圆与 $M_4$ 中的一条线段 $M_1$ 之积。\tv{00:33:14} 圆在二维环面中的嵌入方式不止一种：在最初的正交矩形情形，最明显的是竖直圆与水平圆，它们分别对应规范理论中的 \emph{Wilson 线}与 \emph{'t Hooft 线}；基本的电磁对偶交换环面的两个方向，因而交换这两类线算子。\tv{00:33:54} 更一般的 $SL(2,\ZZ)$ 变换会把这两个基本选择送到其他嵌入方式。\tv{00:34:18}
+
+取 $M_4=M_2\times C$ 后，可把 $M_1$ 放在 $M_2$ 中、$C$ 中取一点 $p$。由于几何 Langlands 关心边界条件范畴，令 $M_2$ 为带边界的 Riemann 面，且只局部关心边界附近。\tv{00:34:58} 取 $M_1$ 平行于边界，从拓扑上可以把它推到边界上；带一条平行 Wilson 线或 't Hooft 线的边界，仍是某个复合边界条件。\tv{00:35:10} 因而在这个setup里得到的是：线算子作用在\emph{边界条件范畴}上的\emph{函子}。\tv{00:35:10}
+
+电磁对偶把 Wilson 线给出的函子送到 't Hooft 线给出的函子。\tv{00:36:01} Witten 称这与\emph{几何 Hecke 算子}有关：Wilson 算子可以在经典层面理解；'t Hooft 算子的量子定义更微妙，是几何 Langlands 中更精细的一半。\tv{00:36:00} Wilson 线被映为 't Hooft 线，是几何 Langlands 对应的主要陈述之一。
+
+\subsection{余维二缺陷与分歧}
+
+还有另一种嵌入：在 $T^2$ 中取一点，在 $M_4$ 中取二维曲面 $\Sigma$（讲者特意不叫它 $M_2$）。\tv{00:36:43} 在几何 Langlands 情形 $M_4=M_2\times C$，可取 $\Sigma=M_2\times\{p\}$。把这个余维二缺陷放在点 $p\in C$ 上，按 Gukov 与 Witten 的探索，会导向几何 Langlands 中绕 $p$ 的\emph{分歧}（ramification）。\tv{00:37:32} 二维缺陷的讨论到此为止，下面转向余维二缺陷的第二种用途。
+
+\section{雪茄管、Nahm 极点与 \texorpdfstring{$T[G]$}{T[G]}}
+
+\subsection{普适边界条件：让圆在尖端收缩}
+
+怎样在完全不知道六维理论细节时构造一个边界条件？先在 $M_5\times S^1$ 上尝试。\tv{00:38:52} 若五维一侧有形如 $M_4\times\RR_+$ 的半无限区域，单凭 $M_4\times\RR_+$ 只能得到带边界的流形，而直线本身不能光滑终结。但如果先前约化的圆并未被看见，那么远离边界处其实是“区间乘圆”的柱面；柱面的圆可以在端点光滑收缩为零，这正是复平面上的“雪茄”几何。\tv{00:41:45}
+
+雪茄的尖端是余维二的子流形。远端渐近为圆周；在尖端，纤维圆缩为点。把六维理论放在（雪茄曲面）$\times M_4$ 上，一方面这是光滑六维流形，不需要额外信息就能定义理论；另一方面，从降维后的五维观点看，它自动给出一个边界条件。\tv{00:40:45} 因此任何在圆上约化得到的理论，都有一个由几何普适构造的边界条件。\tv{00:41:45}
+
+还可把六维理论的余维二缺陷放在雪茄尖端，而不破坏问题的对称性；缺陷改变尖端数据，从而给出更多五维普适边界条件。\tv{00:42:36} 不过这套纯圆周图像在五维那个扭曲的几乎拓扑理论中不一定有意义：扭曲所需的 $Spin(5)$ 结构来自圆周分解，而雪茄中圆周并不整体分解。\tv{00:43:00} 可以再约化第二个圆，来到更接近几何 Langlands 的 $M_4\times T^2$ 图景。\tv{00:43:33}
+
+\subsection{从六维缺陷到几何 Langlands 的对象}
+
+在四维，让第一个圆成为雪茄的边界圆，并在尖端放一个与可能扭曲相容的缺陷，就得到四维普适边界条件。\tv{00:44:18} 若圆上有外自同构扭曲，则必须放与扭曲匹配的一族缺陷之一；非单链李群正是这样进入。\tv{00:44:38} 由于四维有更多扭曲的几乎拓扑场论，这幅图像与 $\Psi=\infty$ 端的几何 Langlands 相容，前提是选对从六维下降时用的那个圆。\tv{00:45:12}
+
+每个缺陷因此给出几何 Langlands 中一个不依赖 $C$ 的普适对象。\tv{00:45:17} 要问它们在几何 Langlands 中是什么。Witten 先用几句话描述数论侧：粗略说，几何 Langlands 与从基本群 $\pi_1(C)$ 到对偶群的同态有关；但在 Arthur 纲领中还要加入一个 $\mathrm{SL}_2$ 因子，考察形如
+\begin{equation}
+  \rho:\quad \pi_1(C)\times SL_2^{\mathrm{Arthur}}\longrightarrow G^\vee
+  \label{eq:arthur}
+\end{equation}
+的同态（这里按黑板记号；Witten 自谦对数论侧只讲一两句以对应物理陈述）。\tv{00:45:44} “普适”意味着构造不依赖 $C$，因此 $\pi_1(C)$ 部分只能取平凡；剩下的恰是从 Arthur 的 $SL_2$ 到对偶群的同态。\tv{00:46:29}
+
+这些同态由幂零轨道／嵌入 $\rho$ 标记。\tv{00:46:53} 不放假点缺陷时只有一个普适边界条件，对应\emph{主嵌入}；若不知术语，可以先记：当 $G=SL_N$ 时，主嵌入指 $SL_2$ 在 $N$ 维基本表示中的像不可约。\tv{00:47:12} 一个极端是主嵌入，另一个极端是 $\rho=0$，中间还可有各种嵌入。\tv{00:47:45}
+
+\subsection{Dirichlet、Nahm 极点与 Neumann 的对偶}
+
+在规范理论一侧，$\rho=0$ 对应规范场的 Dirichlet 边界条件。\tv{00:47:48} 按 Witten 与 Gaiotto 等人的分析（Witten 说这承接了一长串物理文献），其他轨道对应：把 Dirichlet 条件用一个 \emph{Nahm 极点}修改——某些标量场在边界发散。\tv{00:48:00} 主嵌入对应不放假点缺陷的情形，此时 Nahm 极点到最大，称为\emph{正则 Nahm 极点}。\tv{00:48:38} Dirichlet 是极点为零的极端；正则 Nahm 极点则是极点最大、最一般的极端。\tv{00:49:28}
+
+在电磁对偶的另一端，可把构造中第二个圆取为雪茄边界。此时正则 Nahm 极点对偶于规范理论中普通的 \emph{Neumann 边界条件}。\tv{00:49:28} Neumann 指边界上的规范场本身不受约束、可以任意取值，受约束的是法向导数；其余场由超对称决定相应条件。\tv{00:50:15}
+
+这两个极端形成鲜明对照：Neumann 与 Dirichlet 本是最经典、最容易理解的边界条件，但在这里，最经典的 Neumann 却对偶于离经典最远的正则 Nahm 极点。\tv{00:50:39} 更一般地，若规范场满足 Neumann 条件，就可在边界上耦合任何具有 $G$ 对称性的三维量子场论；\tv{00:51:00} 自然而然地，为了保留大量超对称，人们取强超对称的三维超共形场论（SCFT）。于是：
+
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+Nahm 极点侧（$\Psi=0$ 一侧） & 对偶侧（Neumann） & 说明\\
+\midrule
+正则 Nahm 极点（最大、最一般） & 纯 Neumann & 无额外三维物质\\
+较小的 Nahm 极点 & Neumann $+$ 带 $G$ 对称性的 SCFT & SCFT 逐渐变大\\
+Dirichlet（Nahm $=0$） & Neumann $+$ $T[G]$ & 最底端的普适理论\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+这里说的是 $\Psi=0$ 这一侧的物理对称性，所以耦合到 Neumann 的物质的整体对称群是 $G$，不是 $G^\vee$。\tv{00:51:34} Witten 说，Gaiotto 与他在当时已能说出的内容有限，因为这些 SCFT 具有并不显然的对称性，很难研究。\tv{00:52:14} Gaiotto 与后来合作者发展的新方法，正是为了更具体地分析它们；本报告时间不够，只能说明为何它们对几何 Langlands 重要。
+
+\subsection{\texorpdfstring{$T[G]$}{T[G]}：带 \texorpdfstring{$G\times G^\vee$}{G×G∨} 对称性的普适理论}
+
+最底端出现的是 Gaiotto 与 Witten 命名的三维超共形理论 $T[G]$：它满足 Neumann 边界一侧所需、带 $G$ 对称性；同时又对偶于 $G^\vee$ 规范理论的 Dirichlet 边界，而后者带有 $G^\vee$ 整体对称性。因此 $T[G]$ 实际上具有
+\begin{equation}
+  G\times G^\vee
+\end{equation}
+整体对称性。\tv{00:55:09} 至少在简单 $A$ 型情形，它还有一个交换这两个因子的自同构。\tv{00:55:45} 这个自同构交换的是 $T[G]$ 的 Higgs 分支与 Coulomb 分支。\tv{00:55:58}
+
+直观图景如下（详见黑板快照 p.72–78）。\tv{00:55:09}
+\begin{itemize}
+\item $G$ 规范理论的 Dirichlet 边界条件带有 $G$ 整体对称性。把四维理论进一步紧化在 $C$ 上时，绕不可缩环路可用整体对称性的元素作扭曲；于是可以在局部仍为 Dirichlet，但整体上被一个平坦 $G$-丛／自同构扭曲。这个“整体化的 Dirichlet”就是所谓普适核（universal kernel）的一侧。
+\item 对偶地，$G^\vee$ 规范理论的 Dirichlet 边界条件带 $G^\vee$ 整体对称性，可被 $G^\vee$ 平坦丛整体扭曲。
+\item 把 Neumann 边界与带 $G$ 对称性的物质耦合，为的是让规范场可自由耦合；若它与上述 Dirichlet 对偶，则对应物质必须同时带 $G$ 与 $G^\vee$ 对称性，这正由 $T[G]$ 实现。
+\end{itemize}
+
+因此，若完全理解了 $T[G]$，就可以用如下配方得到任意 $G^\vee$ 局部系统的对偶：在 Neumann 边界上耦合 $T[G]$，再用该 $G^\vee$ 平坦丛（局部系统）扭曲。\tv{00:56:00} 这是一个很抽象的回答；真正的困难在于 $T[G]$ 的 $G\times G^\vee$ 对称性虽然原则上存在，却不易显式看见。\tv{00:56:25}
+
+Gaiotto 与 Witten 当时的论文只显式看到了
+\begin{equation}
+  G\times T^\vee\ \subset\ G\times G^\vee
+  \label{eq:manifest}
+\end{equation}
+其中 $T^\vee\subset G^\vee$ 是极大环面；由对称性也本可看到 $T\times G^\vee$，但总之那时的显式描述只够处理对偶群中结构群为阿贝尔的局部系统。\tv{00:56:51} 要对非阿贝尔 $G^\vee$ 局部系统做对偶，需要更好的方法；Gaiotto 后来的工作至少朝这个方向迈了几步。\tv{00:57:10}
+
+\subsection{例子：\texorpdfstring{$T[SU(2)]$}{T[SU(2)]} 与对称性增强}
+
+问答中 Witten 用 $T[SU(2)]$ 作具体例子。\tv{00:57:38} 取 $U(1)$ 规范理论，带两个电荷为 $1$ 的超多重态。两个超多重态的 Higgs 分支具有一个可交换它们的 $SU(2)$ 整体对称性；由于规范群是 $U(1)$，Coulomb 分支有 $U(1)$ 对称性，于是经典上可见
+\begin{equation}
+  U(1)\times SU(2).
+\end{equation}
+但在 Coulomb 分支原点有一个 $A_1$ 型奇点；$A_1$ 奇点本身具有 $SU(2)$ 对称性。\tv{00:58:40} 因而在红外，隐藏的 $U(1)$ 与这个奇点带来的对称性合并／增强，整体对称性变为
+\begin{equation}
+  SU(2)^\vee\times SU(2).
+\end{equation}
+这至少是理解 $T[SU(2)]$ 具有 $G\times G^\vee$ 型对称性的一个具体窗口。\tv{00:59:00}
+
+\section{角上的手征代数：报告留下的开放方向}
+
+正题结束后，Witten 简短谈到一个他长期未完全理解的问题。\tv{01:02:33} 在他与 Anton Kapustin、Sergei Gukov 等人约十年前研究几何 Langlands 时，数学工作中出现了一个重要现象：某些东西必须用二维手征代数描述。这在他们当时的论文里并不清楚；与 Davide Gaiotto 合作时开始露出端倪，而 Gaiotto 后来理解得深得多。\tv{01:02:52}
+
+为何二维手征代数会出现？前面讲的是四维理论上的普适边界条件；可以把边界分成若干片，在不同片放不同边界条件，于是产生界面与\emph{角}。在四维流形的二维角上，常常存在一个二维手征代数。\tv{01:04:04} 这是手征代数进入这套物理图景的一条自然途径。Witten 谨慎地说，他不能保证这解释了所有事情，但至少比此前理解的多。\tv{01:04:25}
+
+如果时间更多，他还想讲 Jones 多项式、Khovanov 同调与量子群如何走到同一个故事里，以及为何这些联系最终要求手征代数住在角上。\tv{01:04:26} 但他没有展开，笑称要有纪律，不耽误听众茶点，最后致谢。\tv{01:05:02}
+
+\zm{最后一段的口述 ASR 把 “Khovanov homology” 误写成音近的无关词；这里据并列的 Jones 多项式、Khovanov 同调、量子群这一标准主题组恢复，但原有音轨未经逐词人工复核，属本讲记的 B 级待校点。$T[G]$ 的“universal kernel”及式~\eqref{eq:manifest} 的 $T^\vee$ 记号也以官方快照为准；对偶群的泛指与极大环面须分清大小写，原文口语只用 “G dual” 与 “maximal torus”。}
+
+\section{关键术语与记号}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.45cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.35cm}@{}}
+\toprule
+英文／记号 & 本文译名 & 说明\\
+\midrule
+\endfirsthead
+\toprule
+英文／记号 & 本文译名 & 说明\\
+\midrule
+\endhead
+six-dimensional superconformal field theory & 六维超共形场论 & ADE 型；起点，不是普通经典场论。\\
+ADE, Dynkin diagram & ADE、Dynkin 图 & 指定单链群类型；不指定整体实形式。\\
+triality / $Spin(8)$ & 三元性、$Spin(8)$ & $G_2$ 为三阶外自同构的不动点；$D_4$ 的扭曲约化给出 $G_2$ 规范理论。\\
+orthosymplectic supergroup & 正交辛超群 & $OSp(2,6|4)$，超共形群。\\
+gerbe / two-form connection & gerbe、二形式联络 & 阿贝尔化后的对象；非阿贝尔经典对应不存在。\\
+Coulomb branch & 库仑分支 & 阿贝尔化的物理说法。\\
+maximal torus & 极大环面 & 阿贝尔化后留下的规范群；对偶侧记 $T^\vee$。\\
+regular semisimple element & 正则半单元素 & 几何 Langlands 中与库仑分支对应的支撑。\\
+twisted reduction & 扭曲约化 & 搭配外自同构的圆周约化；产生非单链群。\\
+Langlands dual group & Langlands 对偶群 & 本文记 $G^\vee$；不能与任意“另一侧群”混同。\\
+$S$-duality & $S$-对偶 & 交换两个半径 $S\leftrightarrow R$，也交换强弱耦合。\\
+$\tau$, $SL(2,\ZZ)$ & 模参数、模群 & 环面的复结构与四维复耦合；$\tau\mapsto-1/\tau$ 及分式线性变换。\\
+almost topological field theory & 几乎拓扑场论 & 缺紧致性，故加引号；不是严格 TQFT。\\
+Vafa--Witten, $\mathcal N=2^*$ & Vafa--Witten、$\mathcal N=2^*$ 理论 & 四维三条路线中另两条；本讲不展开。\\
+$\Psi\in\mathbb{CP}^1$ & Kapustin--Witten 参数 & 与 $\tau$ 同型变换；$\infty,0$ 为经典极限，一般值为量子。\\
+category of boundary conditions & 边界条件范畴 & 紧化在 $C$ 上后的二维有效理论；边界条件是对象，线算子给函子。\\
+Wilson line / 't Hooft line & Wilson 线、't Hooft 线 & 水平／竖直二维缺陷；对偶互换，对应几何 Hecke 算子。\\
+surface operator & 面算子 & 余维二缺陷；放于 $p\in C$ 导致分歧。\\
+Nahm pole & Nahm 极点 & 边界附近标量场发散；正则 Nahm 极点最大，对偶于 Neumann。\\
+Dirichlet / Neumann boundary condition & Dirichlet／Neumann 边界条件 & 前者规范场固定（这里为零），后者边界规范场任意。\\
+$T[G]$ & 理论 $T[G]$ & 三维 SCFT，整体对称性 $G\times G^\vee$；$T[SU(2)]$ 例子见正文。\\
+chiral algebra at a corner & 角上的手征代数 & 四维边界／界面在二维角上的产物；报告末的开放方向。\\
+\bottomrule
+\end{longtable}
+
+\section{板书快照选读：二十张高清底稿}
+
+官方录像的广角画面只有 640×360，不能单靠它读黑板；PIRSA PDF 内嵌的 82 张 1920×1080 快照才是可读底稿。以下 20 张是本次逐张打开、用于正文校核的清单；页码为 PDF 页序，它们不是幻灯片页，也不是说整场只有 20 次板书。粉笔字不够确定之处只记能确认的关键词与公式，不补写缺失笔画。
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{8.55cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+PDF 页 & 画面读到的关键内容 & 在正文中的用途\\
+\midrule
+\endfirsthead
+\toprule
+PDF 页 & 画面读到的关键内容 & 在正文中的用途\\
+\midrule
+\endhead
+p.6 & “STORY STARTS IN $D=6$”；对 A--D--E 有六维超共形场论；旁边写 $SO(2,6)$、正交辛型 $OSp(2,6|4)$。 & 六维起点与超群；对应 \S3.1。\\
+p.8 & “1) ABELIANIZE … GET GERBES (2-FORM CONNECTIONS) OF MAXIMAL TORUS”；“2) REDUCE ON A CIRCLE … GAUGE FIELDS OF G A-D-E”。 & 两种不相容性质；\S3.2 的直接板书。\\
+p.10 & $M_6=M_5\times S^1_R$，标出圆周 $2\pi R$；$I_{\mathrm{eff}}^{M_5}=\frac1R\int d^5x\,\Tr F^2$。 & 第一次约化的 $1/R$；式 \eqref{eq:five-eff}。\\
+p.12 & $F=dA$；“$2')$ TWISTED REDUCTION ON A CIRCLE”；旁边有 twisted、非单链群相关注记。 & 扭曲约化的入口；\S3.4。\\
+p.14 & “TWISTED REDUCTION ON A CIRCLE”；$G_2$；“$Spin(8)$”；“TRIALITY $(*)^3=1$”；画一个带 twist 的圆。 & $G_2$ 由 $D_4$ 三阶外自同构得到；\S3.4。\\
+p.18 & “TOPOLOGICAL FIELD THEORIES / TQFT”；六维写 NONE；五维为 $Spin(5)\to Spin(5)$ 的恒等嵌入。 & 几乎拓扑扭曲只从五、四维开始；\S4.3。\\
+p.20 & “IN DIM 4”：$Spin(4)\to Spin(5)$，$Spin(4)=SU(2)\times SU(2)$，写“3 TQFT's”；下列 Geometric Langlands、VW、SW 加软超对称破缺（$N=2^*$）。 & 四维三条道路；\S4.3。\\
+p.28 & “Underlying SYM $S\leftrightarrow R$”；$e^2=R/S$，$e^2\leftrightarrow1/e^2$；$\tau=\theta/2\pi+4\pi i/e^2$；两个环面格点图。 & 强弱对偶的几何来源；式 \eqref{eq:coupling}、\eqref{eq:tau}。\\
+p.32 & 矩形环面顶点 $0,1,\tau,1+\tau$；$\tau\to-1/\tau$；$\tau\to(a\tau+b)/(c\tau+d)$，$SL(2,\ZZ)$。 & 模参数与 $S$-变换；\S4.2。\\
+p.34 & $T^2=S^1_S\times S^1_R$；“$T^2=S^1_S\times S^1_R$”；$\tau=\theta/2\pi+4\pi i/e^2$；矩阵 $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)\in SL(2,\ZZ)$。 & 两圆周的复几何与 $SL(2,\ZZ)$。\\
+p.40 & “Classical Geom Langlands”；$\Psi=\infty$ 或 $0$；右上 $\Psi\to(a\Psi+b)/(c\Psi+d)$；“5 dim one theory / 4 dim family param by $\Psi$”；$M_4=M_2\times C$；“2d effective theory on $M_2$”“boundary conditions in 2d ‘category’”。 & 参数族、经典极限与边界条件范畴；\S4.3、\S5。\\
+p.64 & “No defect: $SL_2^{\mathrm{Arthur}}\to G^\vee$ principal”；画 $SL_2^{\mathrm{Arthur}}\to G^\vee$ 的映射；底部 $=0$；旁有“regular Nahm pole”注记。 & Arthur $SL_2$、主嵌入与零轨道；\S8.2。\\
+p.66 & 管状曲面 $\times\,0$ 下方写“Nahm pole”；下方另写“DIRICHLET (Nahm $=0$)”；还有“functor on the cat.\ of boundary cond.”。 & Nahm 极点与 Dirichlet；\S8.3。\\
+p.68 & 同一管状图在“Nahm pole”前补上“(Regular)”，并以双向箭头连到“NEUMANN (b.c.) IN GAUGE THEORY”；底部有“Neumann $+$ any 3d QFT w/ $G$ symmetry”。 & 正则 Nahm 极点对偶于 Neumann；\S8.3。\\
+p.70 & “NEUMANN (b.c.) IN GAUGE THEORY”下写出“Neumann $\times$ SCFT w/ $G$ sym”与“Neumann $\times T[G]$”。 & 按 Nahm 极点大小排出的对偶层级；\S8.3。\\
+p.72 & 左列保留对偶层级；中列写“$T[G]=$ universal kernel of geom L.”；右列写“DIRICHLET OF $G^\vee$ HAS $G^\vee$ AS GRP OF GLOBAL SYM”。 & $T[G]$ 的普适核地位与 $G^\vee$ 整体对称性；\S8.4。\\
+p.76 & “$T[G]$”“$G\times G^\vee$ global sym”；右下列“We saw $G\times T^\vee\subset G\times G^\vee$”及对称的 $T\times G^\vee$。 & 显式可见的阿贝尔子群与困难；式 \eqref{eq:manifest}。\\
+p.78 & “$T[SU(2)]$”；“$U(1)\times$ 2 hyper of charge 1”；“$A_1$”；上方 $U(1)\times SU(2)$ 的可见对称性。 & $T[SU(2)]$ 的经典对称性与 $A_1$ 奇点；\S8.5。\\
+p.80 & 左侧“DIRICHLET OF $G^\vee$ HAS $G^\vee$ AS GRP OF GLOBAL SYM”；“$T[G]=$ universal kernel of geom L.”；右半保留 $M_4\times S^1\times S^1$、管状图、$p:SL_2^{\mathrm{Arthur}}\to G^\vee$ 与“No defect / principal / $=0$”。 & 整体对称性、$T[G]$ 与 Arthur 参数的总览；\S8。\\
+\bottomrule
+\end{longtable}
+}
+
+\section{时间轴与回看索引}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}p{7.55cm}@{}}
+\toprule
+起点 & 时长 & 主题 & 内容提要（时间取整到秒）\\
+\midrule
+\endfirsthead
+\toprule
+起点 & 时长 & 主题 & 内容提要\\
+\midrule
+\endhead
+00:00:00 & 00:27 & 开场与方法 & 不是十年前系统讲义的重复；从六维进入。\\
+00:00:27 & 02:49 & 六维起点 & ADE $(2,0)$ 理论；$OSp(2,6|4)$ 与三元性。\\
+00:03:15 & 04:06 & 两种不相容性质 & 阿贝尔化得 gerbe／二形式联络，圆约化得非阿贝尔规范场；经典不存在非阿贝尔二形式理论。\\
+00:07:21 & 02:44 & 第一圆周与 $1/R$ & 共形不变性迫使有效作用量按逆长度缩放；这是量子对偶而非经典纤维积分。\\
+00:10:05 & 02:35 & 扭曲约化与非单链群 & 三阶外自同构给出 $G_2$ 等；扭曲紧化得到 Langlands 对偶群；五维角色小结。\\
+00:12:40 & 05:21 & 几乎拓扑场论 & 缺紧致性；$Spin(n)\to Spin(5)$ 的同态；四维三种路线；复参数 $\Psi$ 族。\\
+00:18:01 & 03:47 & 第二圆周与 $S$-对偶 & 第一步给 $1/R$，第二步经典给 $S$；四维 $e^2=R/S$；交换两半径即强弱互换。\\
+00:21:48 & 03:45 & 环面模群 & 平行四边形与 $\tau$；$SL(2,\ZZ)$ 变换；非单链的扭曲平坦丛与同余子群；全物理理论的对称性。\\
+00:25:34 & 03:13 & 经典／量子与边界条件范畴 & $\Psi=\infty,0$ 为经典极限，generic $\Psi$ 为量子；再紧化在 $C$ 上；$M_4=M_2\times C$；边界条件成范畴。\\
+00:28:46 & 02:10 & $\Psi=\infty$ 的五维提升 & 五维只有一个理论，四维有 $\Psi$ 族；$\Psi=\infty$ 可提升；Kapustin–Saulina 的 $\mathbb Z_2$ 分次二范畴。\\
+00:30:56 & 05:47 & 六维缺陷与线算子 & 二维缺陷由 $G$ 的表示标记、余维二缺陷由幂零类标记；二维缺陷嵌入为 Wilson／'t Hooft 线；电磁对偶互换，得到几何 Hecke 函子。\\
+00:36:43 & 03:00 & 面算子与分歧 & 余维二缺陷取 $T^2$ 中一点乘 $M_4$ 中曲面；$M_4=M_2\times C$ 时得绕 $p\in C$ 的分歧；转入普适边界条件。\\
+00:39:43 & 06:01 & 雪茄几何与普适边界条件 & 圆纤维在尖端收缩为余维二；尖端放缺陷构造普适边界；扭曲对应非单链群；$\Psi=\infty$；每个缺陷给出与 $C$ 无关的对象。\\
+00:45:44 & 04:55 & Arthur $SL_2$、主嵌入与 Nahm 极点 & 几何 Langlands 同态侧；普适对象对应 $SL_2^{\mathrm{Arthur}}\to G^\vee$；主嵌入、$\rho=0$ 与 Dirichlet；其他为 Nahm 极点；正则 Nahm 极点对偶于 Neumann。\\
+00:50:39 & 06:59 & Neumann、三维 SCFT 与 $T[G]$ & Neumann 与最大 Nahm 极点对偶；可耦合带 $G$ 对称性的三维 SCFT；最底端为 $T[G]$；其 $G\times G^\vee$ 对称性、交换因子的自同构与显式困难。\\
+00:57:38 & 04:54 & $T[SU(2)]$、对偶函子与问答 & $U(1)$ 规范理论带两个电荷 $1$ 超多重态；$A_1$ 奇点增强整体对称性；$T[G]$ 耦合两侧给出边界条件范畴间两个方向的函子；问答。\\
+01:02:32 & 02:43 & 角上的手征代数与致谢 & 四维边界／界面在二维角产生手征代数；Jones 多项式、Khovanov 同调、量子群；克制不展开，致谢并结束。\\
+\bottomrule
+\end{longtable}
+}
+
+\section{方法、校订与可信度边界}
+
+\paragraph{底本。} 官方档案 PIRSA:18030085 给出 640×360、H.264、29.97 fps、约 3916.368 s 的完整录像；B 站 \texttt{BV1iG41137Sq} 是同一报告的公开转载，只作定位。官方 PDF 的 83 页中，第 1 页是题录，第 2–83 页是 82 张嵌入的 1920×1080 JPEG 黑板快照。快照并非逐帧录屏，不保证每个公式都出现在某一张；本讲记引用快照号时按 PDF 页序，例如“p.34”是实体快照第 33 张。
+
+\paragraph{转写与中译。} 对官方音轨用 faster-whisper large-v3（CUDA float16，四段可断点续跑，$1200+1200+1200+317$ s）取得 1083 段原始 ASR，约 7585 英文词，最后一句在 3908.62 s。原始 JSON/SRT 只在 \texttt{\_local/asr/}。之后将连续小句按语义与停顿归并为 110 个块；每块先据术语、句法和板书校订英文（去掉纯口头填充，不删命题、限定语与问答），再译成中文。公开层 \texttt{en} 是校订英文，不是伪称逐字听录；\texttt{zh} 是完整口述中译，不是摘要。仓内 \texttt{source/terms.tsv} 记录统一术语。
+
+\paragraph{已做核验。} 全程听过的是模型而非人耳：校长只做了文本层逐段校读与术语替换，并用 18 张官方高清快照核对报告主线、主要公式和图示。具体见 \texttt{source/review\_notes.md}，其中列出：六维 $SO(2,6)$／三元性；阿贝尔化与 gerbe／二形式联络；$M_6=T^2\times M_4$／模参数；$e^2=R/S$、$\tau$ 与 $SL(2,\ZZ)$；$Spin(n)\to Spin(5)$ 的三条路线；边界条件成范畴；$T^2$ 中的水平／竖直缺陷；雪茄尖端的普适构造；Nahm 极点与 Neumann 的对偶；以及 $T[G]$ 的 $G\times G^\vee$ 对称性。
+
+\paragraph{已知边界（为何是 B 而不是 A）。} 第一，没有逐句回听音轨核对 ASR；数学家的名字、少数口语插入语与最后问答中的模糊句子可能有误，校订稿把不确定处放入逐段笔记而不是编造。第二，快照是自动抽取的，并非讲者签发的正式讲义；粉笔字或擦除残影不能辨处只记录清楚的公式与词语，不把推测写成定理。第三，最后一段“Khovanov 同调”等词的恢复依据上下文而非独立听辨。第四，讲者多处说的是“is supposed to”“it turns out”“I don't know”等当时图景，本文保留其认识论地位，不把这些报告性陈述冒充已证定理。第五，$T[G]$ 显式整体对称性的范围、非阿贝尔局部系统的对偶以及角上的手征代数，在报告当时都是进行中的方向，不是本讲给出的完成结果。
+
+\paragraph{权利与归引。} 原始录像、截图、未校 ASR 不入库，仓内只有自写中译、整理、术语、时间轴和脚本。引用请署：Edward Witten, \emph{Gauge Theory, Geometric Langlands, and All That}, Perimeter Institute, 2018-03-22, PIRSA:18030085, DOI 10.48660/18030085；中文整理：数译仓库 BLK-010 v1.0（2026-12-18，B 级）。若权利人提出调整，按仓内视频栏规则处理。
+
+\end{document}
