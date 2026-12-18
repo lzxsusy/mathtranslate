@@ -174,6 +174,18 @@
 4. 新增工具 `tools/extract_glc2.py`（剥 \\zhnote、去 label、解析 thm/lem/prop/cor/defn/quest/thmconstr）。
 5. 累计 **3,863 条**；status：raw 2,512 / reviewed 962 / 已核 286 / published 57 / draft 46；`validate.py` **0 error**。
 
+## 2026-12-18（D8：GLC II 依赖边核查 + L1 双裁判脚手架）
+
+1. **SY02-76 依赖边核查**：42 条陈述共 24 个不同 \\ref 目标，全部是公式标签（e:…）或节标签（sss:…），
+   没有指向可入盒陈述的引用 → deps 仍为空。\\thmref 等只出现在环境之外的正文与证明里，未计入。
+2. **4 条未收记录定案**：ch05 的 `l:cosimpl plus part`、`c:cosimpl plus part` 在 chunks 中被整段注释掉
+   （% 开头）→ 不进盒；ch03 `l:DS on KL exact`、ch06 `l:coaction functor term KL n` 为短公式型陈述，缺 orig 页 → 留人工。
+3. **新增 `tools/judge_l1.py`**：取证包（逐步列出步型、所引卡片陈述/依赖/目标）→ J1 严格逻辑、J2 译文忠实两份 prompt →
+   `--aggregate` 汇总（逐步 0/1/2，merge=min，双裁判一致率与 Cohen κ）。已为 10 个任务生成 `l1_packets/`（30 个文件）。
+4. **环境问题**：DSH 自带 python 的 PyMuPDF（fitz）已不可用（`ModuleNotFoundError`），
+   `review.py / map_pages.py / fix_altanchors.py` 暂时无法重跑，需重装 pymupdf 或换解释器。
+5. 累计 **3,863 条**；status 不变（raw 2,512 / reviewed 962 / 已核 286 / published 57 / draft 46）；`validate.py` **0 error**。
+
 ## 已知问题（下一批修）
 
 1. **类型靠关键词猜**：`definition` 里混有「本章定义…」的叙述段落；人审时必须逐条改。
@@ -194,6 +206,7 @@
 - D5（已完成）：`tools/taskgen.py` + 10 个任务包。
 - D6（已完成）：`tools/judge_l0.py` + 10 个任务参考提交 + 自测通过。
 - D7（已完成）：SY02-76 页锚规则 + GLC II 前 6 章 42 条陈述入库。
-- D8：给 SY02-76 的 42 条连依赖边（\\thmref / \\ref），并把其余 4 条缺锚记录人工/公式回查后补入。
-- D9：写 `judge_l1.py`（双模型裁判）并把任务扩到 30 个（含 L3 链）。
+- D8（已完成）：SY02-76 依赖边核查（0 条陈述引用）+ judge_l1 脚手架 + l1_packets。
+- D9：用两份独立裁判跑通 judge_l1（T-0001 起），汇总 κ；任务扩到 30 个（含 L3 链）。
+- D10：装回 pymupdf，重跑 review/map_pages 相关校验。
 - 每晚 18:00 由定时任务继续（`schedule-81f1133e-02be-47b2-8204-db91f0e4f0a7`）。
