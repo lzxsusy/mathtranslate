@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{top=2.3cm,bottom=2.4cm,left=2.3cm,right=2.3cm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{hidelinks}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\sloppy
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}\allowbreak}
+\newcommand{\zm}{\textbf{整理者按：}}
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\aP}{\check{\mathfrak a}_P}
+\newcommand{\aPC}{\check{\mathfrak a}_{P,\mathbb C}}
+\newcommand{\aPzero}{\check{\mathfrak a}_{P_0}}
+\newcommand{\gC}{\mathfrak g_{\mathbb C}}
+\newcommand{\kC}{\mathfrak k_{\mathbb C}}
+\newcommand{\rG}{r_G}
+
+\title{\bfseries 同余群的低次上同调\\[0.35em]
+\large Low degree cohomologies of congruence groups\\[0.5em]
+\normalsize 中译讲记（B 级候选稿）}
+\author{讲者：Binyong Sun（中国科学院数学与系统科学研究院）\\
+合作者：Jian-Shu Li\\[0.3em]
+整理：数译仓库视频语料项目}
+\date{2026-12-18 \quad v1 \quad 质量等级 B（可用待校）}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section{元数据摘要}
+
+\begin{center}
+\begin{tabular}{@{}p{0.205\linewidth}p{0.74\linewidth}@{}}
+\toprule
+条目 ID & VLN-016（目录 \texttt{VLN-016\_sun2019\_congruence}）\\
+讲者/机构 & Binyong Sun，中国科学院数学与系统科学研究院（Academy of Mathematics and Systems Science, Chinese Academy of Sciences）；合作者 Jian-Shu Li\\
+原题 & Low degree cohomologies of congruence groups（同余群的低次上同调）\\
+场合 & Mini Courses On the Langlands Program: Endoscopy and Beyond，IMS--NUS，2018-12-17 至 2019-01-04，IMS Auditorium\\
+报告日期 & 2019-01-02（周三）09:00--10:00（IMS--NUS 活动存档周表 \texttt{wk1.html}）\\
+来源 & Bilibili \texttt{BV1Dv411y76y}，p=3，cid 232519164；B 站上传日 2020-09-05（上传日不是报告日）\\
+时长 & 00:50:16（页面 3016\,s，实测 3015.853\,s）\\
+形态 & VLN 投影幻灯片：画面左侧 4:3 幻灯片，右侧白板/讲者机位；幻灯片为音轨讲解的主要依据\\
+讲义规模 & 官方同题讲义 \texttt{sun.pdf} 共 34 页，仅作整理者核对；录像每秒扫描得 91 个幻灯片变化候选，变化候选数不等于页数；不进仓页图\\
+语言 & 英语报告；中文讲记为据英文 ASR 轻校后的逐块中译\\
+提取日期 & 2026-12-18\\
+工具链 & PyAV 解码/抽帧与每秒幻灯片变化扫描；faster-whisper large-v3（batched，三个 1200\,s 分块）原始转写；人工/AI 据上下文与官方 PDF 轻校英文并全译；XeLaTeX + ctexart 三遍编译\\
+质量等级 & \textbf{B（可用待校，未达 A）}\\
+权利/边界 & 整理文字、语料与脚本自产，可按 CC BY 4.0 登记；报告原文、官方 PDF、视频与截图权利归权利人，页图/帧/音轨不入仓。仅作线索，引用前回原录像或官方讲义\\
+复核 & 未逐句回听、未系统抽核 30 处以上公式；公式仅对照官方 PDF 指定页（详见 \texttt{source/review\_notes.md}）；扫描核实见 \texttt{source/verification.txt}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+
+本报告问：对实约化群 $G$ 的格 $\Gamma$（整体定理中取同余子群），低次群上同调 $H^i(\Gamma;F)$ 是否由 $G$ 的连续上同调与 $F$ 的 $\Gamma$-不变向量决定？讲者先写出从 $F^\Gamma\otimes H_{\mathrm{ct}}^i(G;\mathbb C)$ 到 $H^i(\Gamma;F)$ 的典范映射，再陈述 Li--Sun（2018 预印本）整体定理：$i<r_G$ 时它是同构，其中 $r_G$ 是无限维不可约酉表示出现非零连续上同调的最小次数。主线分三层：用强内射分解回顾连续与光滑上同调；陈述支配抛物诱导的局部消失定理；借 Franke 定理与 Franke 滤过，把上同调依次约到几乎平方可积部分与平方可积部分，最后识别为 $\Gamma$-不变量与 $G$ 的连续上同调之张量积。结尾问答讨论同余假设与余紧情形。
+
+\section{论证线}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=0.15em]
+\item 设定实约化群 $G$、极大紧子群 $K$ 与格 $\Gamma$，把 $H^i(\Gamma;F)$ 解释为算术商 $\Gamma\backslash G/K$ 上局部常值函数的层上同调，并引出从 $F^\Gamma\otimes H_{\mathrm{ct}}^i(G;\mathbb C)$ 出发的典范映射。\tv{00:02:06}
+\item 问题是这一典范映射何时为同构：一般不是，但对紧商已有 Matsushima、Borel、Franke 等的前人结果；报告给出同余子群下的新范围。\tv{00:04:50}
+\item 整体定理（Li--Sun, 2018, preprint）：在定义于 $\mathbb Q$ 的连通约化线性代数群及其同余子群设定下，典范映射在 $i<r_G$ 时为同构，其中 $r_G$ 由无限维不可约酉表示的非零连续上同调刻画。\tv{00:06:46}
+\item $r_G$ 在个别群上可算且常为最优界：对 $SU(m,n)$ 有 $r_G=\min\{m,n\}$，对 $SL_n(\mathbb R)$ 有 $r_G=n-1$；新定理的系数与次数界分别优于 Matsushima 与 Borel 的经典结果。\tv{00:08:34}
+\item 为讲清定理，先回顾局部紧 Hausdorff 拓扑群的连续上同调，再对李群定义光滑上同调；强内射分解给出统一框架，Hochschild--Mostow 与 Blanc 的结果把它同相对 Lie 代数上同调联系起来。\tv{00:11:59}
+\item 关键局部定理：对 $L=P/N$ 的不可约可酉化 Casselman--Wallach 表示 $\sigma$ 与支配正特征标 $\nu$，连续上同调 $H_{\mathrm{ct}}^i(G;F\otimes\operatorname{Ind}_P^G(\nu\otimes\sigma))$ 在 $i<r_G$ 时为零；讲者用 Kostant 定理与根系逐情形分析证明。\tv{00:19:10}
+\item Franke 定理把 $C^\infty(\Gamma\backslash G)\otimes F$ 的光滑上同调换成自守形式空间的光滑上同调；Franke 滤过按常数项指数与基本余权的配对刻画增长，其分次商是各标准抛物对应的几乎平方可积诱导表示之直和。\tv{00:27:45}
+\item 整体定理的证明：局部定理逐级消去 $t>0$ 的部分，再用 Eisenstein 级数处理几乎平方可积部分，低次只剩平方可积自守形式，最终识别为 $F^\Gamma\otimes H_{\mathrm{ct}}^i(G;\mathbb C)$；问答补充讨论同余假设与余紧情形。\tv{00:40:29}
+\end{enumerate}
+
+\section{主题小节}
+
+以下八小节按报告主线整理。每节开头点明该节要回答的问题，结尾交代这一节留下的东西。引文均为录音 ASR 轻校后的中译，不是回听逐字稿；公式则逐处对照官方同题讲义，并附对应录音时间锚点。整理者补注一律以“整理者按：”开头。
+
+\subsection{问题、整体定理与两个例子}
+
+本节要回答的问题是：算术流形 $\Gamma\backslash G/K$ 的低次上同调，能否由局部对称空间 $G/K$ 的连续上同调算出？
+
+设 $G$ 为实约化群，$K\subset G$ 为极大紧子群，$\Gamma\subset G$ 为格，即 $\Gamma$ 是离散子群且商空间具有有限总测度。基本问题是
+\[
+H^i(\Gamma;\mathbb C)=H^i(\Gamma\backslash G/K;\mathbb C)=?
+\]
+这里右边是层上同调：层 $\underline{\mathbb C}$ 的截面
+\[
+\underline{\mathbb C}(U):=\{\Gamma\text{-不变局部常值函数 }f:\widetilde U\to\mathbb C\},
+\]
+其中 $\widetilde U$ 是 $U$ 沿映射 $G/K\to\Gamma\backslash G/K$ 的原像\tv{00:02:06}。讲者提醒：当 $\Gamma$ 无挠时，这不过是拓扑流形的通常上同调；一般情形太难。更一般地取 $G$ 的不可约有限维表示 $F$，考虑 $H^i(\Gamma;F)$，它是局部常值层的上同调，截面取 $\Gamma$-等变函数 $f:\widetilde U\to F$；讲者说这在拓扑上很有趣、在算术上很重要\tv{00:03:00}。存在典范线性映射，其第一段是
+\[
+F^\Gamma\otimes H_{\mathrm{ct}}^i(G;\mathbb C)
+=H_{\mathrm{ct}}^i(G;F^\Gamma)
+\longrightarrow H_{\mathrm{ct}}^i(\Gamma;F^\Gamma)
+\longrightarrow H^i(\Gamma;F),
+\]
+其中把 $F^\Gamma$ 看作 $G$ 的平凡表示；底页还注明
+\[
+H_{\mathrm{ct}}^i(G;\mathbb C)=\operatorname{Hom}_K\bigl(\wedge^i(\gC/\kC),\mathbb C\bigr)
+\]
+\tv{00:03:54}。第一步限制范畴、再改变系数，便得到最终要问的映射\tv{00:04:50}。
+
+\begin{quote}
+“当然，一般说来它不是同构；但在某些情形下，它是同构。”\tv{00:04:50}（录音轻校中译）
+\end{quote}
+
+早先结果：$\Gamma\backslash G$ 紧时有 Matsushima、Raghunathan、Venkataramana、Millson--Raghunathan 等；非紧时有 Borel、Franke、Yang 等\tv{00:05:57}。讲者坦承对历史了解不多，只列出工作过的人名；ASR 把 Yang 之前多听出一个 Zheng，语料保留为〔?Zheng〕Yang，不能据此确认其名。
+
+整体设定如下：$\mathbf G$ 是定义于 $\mathbb Q$ 的连通约化线性代数群，$\Gamma\subset\mathbf G(\mathbb Q)$ 是同余子群，并令
+\[
+G=\bigcap_{\chi:\,\mathbf G\to GL(1)/\mathbb Q}
+\ker\bigl(|\chi|:\mathbf G(\mathbb R)\to\mathbb R^\times_+\bigr).
+\]
+讲者指出这样 $\Gamma$ 才是 $G$ 中的格\tv{00:06:46}。\textbf{整体定理}（Li--Sun，2018，预印本）：上述典范线性映射当 $i<r_G$ 时为同构。这里 $r_G$ 是满足下列条件的最小整数，如果它存在的话：
+\[
+H_{\mathrm{ct}}^i(G;F\otimes\pi)\neq\{0\}
+\]
+对某些 $G$ 的有限维不可约表示 $F$ 和某些 $G$ 的无限维不可约酉表示 $\pi$ 成立；若不存在则约定 $r_G=\infty$。换言之，$r_G$ 是无限维不可约酉表示可能出现非零连续上同调的最低次数\tv{00:07:40}；若 $G$ 紧，则没有这样的表示，$r_G=\infty$。\zm 此处 ASR 原始稿把“非零”错记成“zero”；底页第 7 页、录像 t=420\,s 前后的投影都作 $\neq\{0\}$，语料已据此轻校，切不可只读原始 ASR 而把定义读反。ASR 同页还漏掉“not my own result”的 not（见 b010），这也是据上下文与底页归属校正的。
+
+底页列出 $r_G$ 已在所有情形被算出，归功于 Enright、Kumaresan、Vogan--Zuckerman、Li--Schwermer\tv{00:08:34}。讲者说在许多情形 $r_G$ 是最优界：取 $i=r_G$，典范映射就不再是同构；他并补充若干例子：$G=SL_n(\mathbb R)$ 时 $r_G=n-1$（ASR 作 “If G is gel in R ... A minus one”，据例 2 与上下文轻校）。
+
+\textbf{例 1}：$G=SU(m,n)$。Matsushima 的结果：若 $\Gamma\backslash G$ 紧且 $i<\frac{\min\{m,n\}}{2}$，则
+\[
+H^i(\Gamma;\mathbb C)\cong H_{\mathrm{ct}}^i(G;\mathbb C).
+\]
+本报告定理：若 $\Gamma$ 为同余子群且 $i<\min\{m,n\}$，则
+\[
+H^i(\Gamma;F)\cong F^\Gamma\otimes H_{\mathrm{ct}}^i(G;\mathbb C).
+\]
+讲者说此时 $r_G=\min\{m,n\}$，并称这个界比 Matsushima 的结果更好\tv{00:09:38}。\textbf{例 2}：$G=SL_n(\mathbb R)$。Borel 的结果：若 $\Gamma$ 同余、$n\ge4$ 且 $i\le\frac{n+2}{4}$，则 $H^i(\Gamma;\mathbb C)\cong H_{\mathrm{ct}}^i(G;\mathbb C)$。本报告定理：若 $\Gamma$ 同余且 $i\le n-2$，则同样的公式对任意不可约有限维系数 $F$ 成立\tv{00:10:40}。\zm 例 2 中 $r_G=n-1$ 是讲者口头补充，不是底页第 10 页的印刷行；它与 $i<r_G$ 给出的 $i\le n-2$ 一致。
+
+这一节留下的东西是：一个明确的低次同构问题、临界次数 $r_G$ 的定义与两个显示新界优于经典界的例子；至于为何在低次成立，钥匙是下一节要定义的连续上同调及之后的局部消失定理。
+
+\subsection{连续上同调与光滑上同调：换一个范畴来做分解}
+
+本节要回答的问题是：拓扑群或李群的表示上，连续上同调与光滑上同调分别如何定义，它们与通常的相对 Lie 代数上同调又如何比较？
+
+从本节起 $G$ 是局部紧 Hausdorff 拓扑群。$G$ 的一个表示是 $\mathbb C$ 上的拟完备 Hausdorff 局部凸拓扑向量空间 $V$，带连续线性作用 $G\times V\to V$；所有表示构成范畴 $\Rep_G$。连续上同调 $H_{\mathrm{ct}}^i(G;V)$ 由 Hochschild 与 Mostow 在 1960 年代引入\tv{00:10:40}。其定义走相对内射分解：\emph{强同态} $\varphi:V_1\to V_2$ 指作为拓扑向量空间 $\ker\varphi\subset V_1$ 与 $\operatorname{Im}\varphi\subset V_2$ 都是直和项。表示 $V$ 称为\emph{相对内射}，若对任意单射强同态 $V_1\hookrightarrow V_2$，每个 $\operatorname{Hom}_G(V_1,V)$ 中的同态都延拓到 $\operatorname{Hom}_G(V_2,V)$\tv{00:11:59}。\emph{强内射分解}是 $\Rep_G$ 中正合列
+\[
+0\longrightarrow V\longrightarrow J^0\longrightarrow J^1\longrightarrow J^2\longrightarrow\cdots
+\]
+使各 $J^j$ 相对内射、各箭头强同态；定义 $H_{\mathrm{ct}}^i(G;V):=H^i(J^\bullet)$\tv{00:13:26}。它是局部凸拓扑向量空间，未必 Hausdorff，且与分解的选取无关。
+
+对李群 $G$ 可平行定义光滑版本。表示 $V$ 光滑，指对每个 $X\in\mathfrak g$，由
+\[
+X\cdot v:=\left.\frac{d}{dt}\right|_{t=0}\exp(tX)\cdot v
+\]
+给出的映射 $V\to V$ 良定义且连续\tv{00:14:16}。光滑表示构成范畴 $\Rep_G^\infty$，并自然地成为复化李代数 $\mathfrak g_{\mathbb C}$ 的表示。把“直和项”“相对内射”“强内射分解”原样搬过来，便得 $H_{\mathrm{sm}}^i(G;V)$\tv{00:15:18}。
+
+三条基本事实\tv{00:16:26}：(1)（Hochschild--Mostow）若 $V\in\Rep_G^\infty$，则 $H_{\mathrm{ct}}^i(G;V)=H_{\mathrm{sm}}^i(G;V)$；(2)（Hochschild--Mostow）若 $G$ 只有有限多个连通分支，则对光滑 $V$ 有 $H_{\mathrm{sm}}^i(G;V)=H^i(\gC,K;V)$，这里 $K$ 是极大紧子群；(3)（Blanc）对任意表示 $V$ 有 $H_{\mathrm{ct}}^i(G;V)=H_{\mathrm{sm}}^i(G;V^\infty)$，至少在 $V$ 为 Fréchet 时成立。右边的相对 Lie 代数上同调由复形 $\operatorname{Hom}_K(\wedge^\bullet(\gC/\kC),V)$ 计算；而平滑化 $V^\infty$ 是下面笛卡尔图中的纤维积：
+\[
+\begin{array}{ccc}
+V^\infty&\longrightarrow&C^\infty(G;V)\\
+\big\downarrow&&\big\downarrow\subset\\
+V&\longrightarrow&C(G;V),\qquad v\longmapsto(g\mapsto g\cdot v).
+\end{array}
+\]
+右平移给出 $G$ 的表示，图中箭头都是表示同态，故 $V^\infty$ 是光滑表示\tv{00:18:00}。\zm ASR 把第三条事实的归属听成“Franke proved this when V is stress-based”；底页第 19 页明列 (Blanc) 且条件为 Fréchet，笔记从底页。这不排除讲者另外提到 Franke 的其他工作，但此处归属应以投影为准并回听复核。
+
+这一节留下的东西是：两套上同调的定义、把它们与相对 Lie 代数上同调相连的三条事实，以及计算相对 Lie 代数上同调的上链复形。它们正是下一节局部定理中消失断言的语言。
+
+\subsection{关键局部定理与支配特征标}
+
+本节要回答的问题是：什么样的抛物诱导表示，在哪些次数以下没有连续上同调？
+
+设 $G$ 为实约化群，$F$ 为 $G$ 的不可约有限维表示；$P\subset G$ 是\emph{真}抛物子群（$P\neq G$），$N$ 是 $P$ 的幂幺根，令 $L_P:=P/N$，讲者简记为 $L$。$\sigma$ 取 $L$ 的不可约可酉化 Casselman--Wallach 表示。讲者口头给出后者的刻画：光滑、中等增长，且底层 $(\mathfrak g,K)$-模有限生成且容许；又说 Casselman--Wallach 证明了这类表示的范畴与 Harish--Chandra 模（即有限生成容许 $(\mathfrak g,K)$-模）的范畴等价\tv{00:20:01}。\zm 这段定义是口述补充，官方底页第 21--22 页未列其定义；术语据通行用法校为 Casselman--Wallach、Harish--Chandra 与 $(\mathfrak g,K)$-模。原始 ASR 有多种误听，未回听，若需引用该等价陈述请查相关文献。
+
+\textbf{局部定理}（Li--Sun，2018，预印本）\tv{00:19:10}：对每个 $L$ 的不可约可酉化 Casselman--Wallach 表示 $\sigma$ 及每个支配正特征标 $\nu:L\to\mathbb R^\times_+$，
+\[
+H_{\mathrm{ct}}^i\!\left(G;\,F\otimes\operatorname{Ind}_P^G(\nu\otimes\sigma)\right)=\{0\}
+\qquad\text{对所有 }i<r_G.
+\]
+这里 $\operatorname{Ind}_P^G$ 按讲者的口头说明取正规化光滑抛物诱导\tv{00:20:01}。
+
+支配性定义如下。取 $P\to L$ 的分裂，写 $P=LN$；取 $\mathfrak l$ 的极大分裂 Cartan 子代数 $\mathfrak h\subset\mathfrak l$。正特征标 $\nu:L\to\mathbb R^\times_+$ 称为\emph{支配}，若
+\[
+\bigl\langle\nu|_{\mathfrak h_{\mathbb C}},\,\alpha^\vee\bigr\rangle\ge0
+\qquad\text{对所有 }\alpha\in\Delta(\mathfrak h_{\mathbb C},\mathfrak n_{\mathbb C}),
+\]
+这里把 $\nu:L\to\mathbb R^\times_+$ 的复化微分仍记为 $\nu:\mathfrak l_{\mathbb C}\to\mathbb C$\tv{00:21:44}。$\nu$ 是实特征标，故这些配对总是实的；定义与分裂及 $\mathfrak h$ 的选取无关，容易验证。在 Langlands 分类中总用严格支配正特征标：例如 $\sigma$ 缓增而所选特征标严格支配时，得到的是 Langlands 诱导\tv{00:22:41}。\zm ASR 两次把定义中的 nonnegative（$\ge0$）吞成 negative；底页第 22 页的符号与右端不等式清楚，此处从底页校正。
+
+\begin{quote}
+“这个上同调……当 $i$ 小于 $r_G$ 时它总是消失。所以这意味着，对支配抛物诱导，上同调在低次消失。这是一个重要条件：支配。”\tv{00:20:01}（录音轻校中译）
+\end{quote}
+
+证明方面，底页只列一句“Proof: Case by case analysis of the root systems.”\tv{00:23:44}。讲者口头补充：一个主要部分是用 Kostant 关于幂零李代数上同调的结果，再做根系逐情形分析；$F$ 不是那么重要，$F$ 为平凡表示时给出的最小非消失次数即临界情形。接着他尝试用 Shapiro 引理与正规化诱导下的移位来勾勒计算，但 ASR 在此段（b024，约 00:24:53 起）严重破碎，连续输出大量无意义音节，只能辨出“Shapiro 引理、抛物子群 $P$、$F$ 张量 $\nu$ 张量 $\sigma$、某个移位、Kostant 定理、$n$-次上同调”等骨架。\zm 整理者不据此补写证明步骤；该块在语料中标记为 low confidence 并列明听写不清。随后讲者说这个界来自 Kostant 的结果，初等但繁琐\tv{00:26:29}。
+
+这一节留下的东西是：局部消失定理的精确陈述与两个不可省的假设（$\sigma$ 不可约可酉化 Casselman--Wallach，$\nu$ 支配正）；它是整体定理在低次消去非平方可积部分的唯一引擎。证明细节的完整可靠转写受 b024 限制，这是 B 级边界的主要一处。
+
+\subsection{从 Shapiro 引理到 Franke 定理：自守形式上场}
+
+本节要回答的问题是：群上同调 $H^i(\Gamma;F)$ 怎样换成 $G$ 的表示论上同调，从而能对自守形式做调和分析？
+
+回到一般设定：$G$ 实约化群，$K$ 极大紧子群，$\Gamma$ 格，$F$ 不可约有限维表示。Shapiro 引理给出
+\[
+H^i(\Gamma;F)=H_{\mathrm{sm}}^i(G;\operatorname{Ind}_\Gamma^G F)
+=H_{\mathrm{sm}}^i\bigl(G;C^\infty(\Gamma\backslash G)\otimes F\bigr)
+\]
+\tv{00:26:29}。讲者口头说诱导表示等于 $F$ 与光滑函数空间的张量积，这在一般情形成立。现在回到同余设定：$\mathbf G$ 定义于 $\mathbb Q$，$\Gamma$ 同余，$G$ 仍为所有 $|\chi|$ 的核之交。记 $\Acal(\Gamma\backslash G)$ 为光滑自守形式空间，则按中心理想截断
+\[
+\Acal(\Gamma\backslash G)=\varinjlim_{\substack{I\ \text{为}\ Z(\mathfrak g_{\mathbb C})\\
+\text{的有限余维理想}}}\Acal(\Gamma\backslash G)^I,
+\qquad
+\Acal(\Gamma\backslash G)^I:=\{f\in\Acal(\Gamma\backslash G):I f=0\}.
+\]
+每个 $\Acal(\Gamma\backslash G)^I$ 在右平移下是 $G$ 的 Casselman--Wallach 表示\tv{00:27:45}。讲者指出：Harish-Chandra 证明了这类空间是容许表示，再结合 Casselman--Wallach 的全局化定理，上述直极限（在局部凸拓扑向量空间范畴中取）是 $G$ 的光滑表示\tv{00:29:17}。因此可以谈它的光滑上同调；而且 $\Acal(\Gamma\backslash G)\subset C^\infty(\Gamma\backslash G)$ 给出从右到左的自然映射。
+
+\begin{quote}
+“这是一个深刻的定理，并不那么显然。是一些深刻的调和分析。”\tv{00:30:18}（录音轻校中译）
+\end{quote}
+
+\textbf{Franke 定理}\tv{00:30:18}：
+\[
+H_{\mathrm{sm}}^i\bigl(G;C^\infty(\Gamma\backslash G)\otimes F\bigr)
+=H_{\mathrm{sm}}^i\bigl(G;\Acal(\Gamma\backslash G)\otimes F\bigr).
+\]
+底页还注明：把 $F$ 延拓为 $\mathbf G(\mathbb R)$ 的表示，则
+\[
+H_{\mathrm{sm}}^i(G;\Acal(\Gamma\backslash G)\otimes F)
+=H_{\mathrm{sm}}^i\bigl(\mathbf G(\mathbb R);\Acal(\Gamma\backslash\mathbf G(\mathbb R))\otimes F\bigr).
+\]
+讲者解释：$\mathbf G(\mathbb R)$ 与 $G$ 只差一个向量群 $A_G$（即 $\mathbf G(\mathbb R)=G\cdot A_G$ 型的分裂分量），二者没有大差别；把 $F$ 任意延拓到 $\mathbf G(\mathbb R)$，等价于固定 $A_G$ 的一个任意特征标\tv{00:30:18}。\zm 讲者用粗体与普通字体的区别在语音中不可辨，严格区分据底页第 7、25、26 页；$A_G$ 的记号由 ASR 的“AG”与分裂分量结构读出，未经投影逐字验证。
+
+这一节留下的东西是：Shapiro 引理把整体群上同调实现为自守形式空间光滑上同调；Franke 定理说明用整个 $C^\infty(\Gamma\backslash G)$ 与用自守形式子空间算出的上同调相同。剩下的任务是对 $\Acal(\Gamma\backslash G)$ 做可控的分解，这正是 Franke 滤过的作用。
+
+\subsection{Franke 滤过：增长条件、广义特征空间与分级公式}
+
+本节要回答的问题是：怎样按自守形式的增长给 $\Acal(\Gamma\backslash G)$ 造滤过，使每个分次商都落在局部定理适用的支配抛物诱导范围内？
+
+记 $P_0$ 为 $\mathbf G$ 的极小抛物子群，$A_0$ 为 $P_0$ 的极大分裂环面，$P=L_PN_P$ 为标准抛物子群（即 $P\supset P_0$，$L_P\supset A_0$，$N_P$ 为幂幺根），再令 $A_P$ 为 $L_P$ 中最大分裂中心环面\tv{00:31:21}。记 $\mathfrak a_P$ 为 $A_P(\mathbb R)$ 的李代数，$\mathfrak a_{P,\mathbb C}$ 为其复化，$\check{\mathfrak a}_{P,\mathbb C}$ 为对偶空间。用 $\Acal_P(\mathbf G)$ 记商空间 $(\mathbf L_P(\mathbb Q)\mathbf N_P(\mathbb A))\backslash\mathbf G(\mathbb A)$ 上的光滑自守形式空间：它是 $\mathbf G(\mathbb A)$ 的表示，作为 $\mathbf G(\mathbb R)$ 的表示光滑，并且讲者说它也是有限阿代尔点群的光滑表示；简记 $\Acal(\mathbf G):=\Acal_{\mathbf G}(\mathbf G)$\tv{00:32:29}。
+
+$\Acal_P(\mathbf G)$ 上有 $\mathbf A_P(\mathbb R)$ 的右平移型作用
+\[
+(a\cdot\varphi)(x):=a^{-\rho_P}\varphi(ax),
+\]
+其中 $\rho_P\in\check{\mathfrak a}_P$ 是 $N_P$ 所对应各权（计重数）的半和。微分后得 $\mathfrak a_{P,\mathbb C}$ 的作用，并给出广义特征空间分解
+\begin{equation}\label{eq:eigen}
+\Acal_P(\mathbf G)=\bigoplus_{\lambda\in\check{\mathfrak a}_{P,\mathbb C}}\Acal_P(\mathbf G)_\lambda .
+\end{equation}
+该作用与 $\mathbf G$ 在空间上的作用交换，故这是表示的分解\tv{00:33:33}。\zm ASR 中“这个作用实际上是 localized light”听写不清，可能是“局部有限的”或其他技术词；笔记只写底页式 \eqref{eq:eigen} 的广义特征空间分解，不替他断言该作用的具体代性质。
+
+为定义滤过，讲者引用 Langlands 的一个结果：对偶实向量空间 $\check{\mathfrak a}_{P_0}$ 被各个标准抛物对应的部分覆盖，支配部分合起来成为支配锥，由此得到“取支配部分”的映射 $(\cdot)_+$。讲者直观地说支配锥像是由正根张成的锥；这个映射对研究自守形式的增长很重要\tv{00:34:39}。\zm 底页第 29 页的 Langlands 分解式带并集与上横线，字形较密；我们只核到 $(\cdot)_+$ 的名称与作用，不在笔记中硬排其完整集合式，以免把 OCR 的并集细节误当原文。
+
+\textbf{Franke 滤过}\tv{00:35:38}：对每个 $t\ge0$，定义
+\[
+\Acal(\mathbf G)[\le t]
+:=\Bigl\{\phi\in\Acal(\mathbf G):\ \phi_P\in
+\bigoplus_{\substack{\lambda\in\check{\mathfrak a}_{P,\mathbb C}\\
+\langle(\operatorname{Re}\lambda)^+,\rho_0^\vee\rangle\le t}}
+\Acal_P(\mathbf G)_\lambda,\ \text{对所有 }P\Bigr\},
+\]
+其中 $\phi_P\in\Acal_P(\mathbf G)$ 是 $\phi$ 沿 $P$ 的常数项，而 $\rho_0^\vee\in\check{\mathfrak a}_{P_0}$ 是基本余权之和。讲者补充：它也可说成不计重数的正根半和，但“如果这样说，就不应该计重数”\tv{00:36:38}。\zm 后一说法是讲者的口头补充，底页只写 $\rho_0^\vee$ 为基本余权之和；两者是否在所用约定下逐字等同未另核，按原话保留。
+
+当 $t=0$ 时，这个空间是几乎平方可积自守形式 $\Acal^{\bar2}(\mathbf G)$：其定义要求 $\phi(\cdot g)\in L^{2+\epsilon}(\mathbf G(\mathbb Q)\backslash\mathbf G^1(\mathbb A))$ 对所有 $g$ 成立，其中 $G^1(\mathbb A)$ 是讲者口头说明的所有 $|\chi|$ 的核之交\tv{00:36:38}。类似地把条件改为配对严格小于 $t$ 得 $\Acal(\mathbf G)[<t]$；$t=0$ 时它只有零\tv{00:37:42}。定义分次商
+\[
+\Acal(\mathbf G)_{[t]}:=\frac{\Acal(\mathbf G)[\le t]}{\Acal(\mathbf G)[<t]}.
+\]
+\textbf{Franke 的分级公式}\tv{00:39:35}：
+\[
+\Acal(\mathbf G)_{[t]}
+=\bigoplus_{\mathbf P}\ \bigoplus_{\substack{\lambda\in\check{\mathfrak a}_{P,\mathbb C},\ \operatorname{Re}(\lambda)\in\check{\mathfrak a}_P^+\\
+\langle\operatorname{Re}(\lambda),\,\rho_0^\vee\rangle=t}}
+\Acal_P^{\bar2}(\mathbf G)_\lambda,
+\]
+其中
+\[
+\Acal_P^{\bar2}(\mathbf G)
+:=\bigl\{\phi\in\Acal_P(\mathbf G):\ \phi(\cdot g)\in L^{2+\epsilon}(\mathbf L_P(\mathbb Q)\backslash\mathbf L_P^1(\mathbb A))\ \text{对所有 }g\bigr\}
+=\operatorname{Ind}_{P(\mathbb A)}^{\mathbf G(\mathbb A)}\Acal^{\bar2}(\mathbf L_P).
+\]
+这里 $\Acal_P^{\bar2}(\mathbf G)_\lambda$ 是相应的广义特征空间\tv{00:39:35}。讲者强调：公式中的 $\lambda$ 实部已在支配锥中，所以每个分次块都是\emph{支配}诱导表示——正是局部定理能处理的对象。
+
+这一节留下的东西是：一个按增长分层的滤过，以及 Franke 给出的分次商公式；每个 $t>0$ 的分次块由支配诱导表示组成，而 $t=0$ 的块是几乎平方可积自守形式。下一步就可以让局部定理在低次把这些块逐个消去。
+
+\subsection{整体定理的证明主线}
+
+本节要回答的问题是：怎样把上一节的滤过与局部定理拼起来，从 Franke 定理走到整体定理？
+
+底页第 33 页给出四步等式链（以下均为 $i<r_G$）。第一步，“Franke 定理 + 局部定理”推出
+\[
+H_{\mathrm{sm}}^i\bigl(\mathbf G(\mathbb R);\Acal(\mathbf G)\otimes F\bigr)
+=H_{\mathrm{sm}}^i\bigl(\mathbf G(\mathbb R);\Acal^{\bar2}(\mathbf G)\otimes F\bigr)
+\qquad(i<r_G).
+\]
+讲者的解释是：滤过的各分次块中，$t>0$ 的部分是支配诱导表示，局部定理说明它们的上同调在低次消失；只有 $t=0$ 的几乎平方可积部分留下\tv{00:40:29}。
+
+\begin{quote}
+“所以这个表示的上同调在低次消失。这就是要点。”\tv{00:40:29}（录音轻校中译）
+\end{quote}
+
+第二步，“Eisenstein 级数的理论 + 局部定理”推出
+\[
+H_{\mathrm{sm}}^i\bigl(\mathbf G(\mathbb R);\Acal^{\bar2}(\mathbf G)\otimes F\bigr)
+=H_{\mathrm{sm}}^i\bigl(\mathbf G(\mathbb R);\Acal^2(\mathbf G)\otimes F\bigr)
+\qquad(i<r_G).
+\]
+讲者口头勾勒：由 Eisenstein 级数，几乎平方可积自守形式空间可看成平方可积自守形式与某些诱导表示的直和，再取某个有限群作用的不变量；这个有限群作用来自缠绕算子。诱导表示部分是支配诱导，局部定理使其余项的低次上同调消失\tv{00:42:12}。\zm 这段直和分解只在口述中出现，官方底页只列最终等式，未给中间分解的公式；语料把相应口述块标为 medium，有限群与诱导群的细节未补写。按通常理解为 Langlands 谱分解/Eisenstein 级数理论的一部分，但整理者未用外部文献替讲者补公式。
+
+第三步，由阿代尔设定下的结果转到经典语言（$G$ 实约化群），得
+\[
+H_{\mathrm{sm}}^i\bigl(G;\Acal(\Gamma\backslash G)\otimes F\bigr)
+=H_{\mathrm{sm}}^i\bigl(G;\Acal^2(\Gamma\backslash G)\otimes F\bigr)
+\qquad(i<r_G).
+\]
+第四步是最后的识别：
+\[
+H_{\mathrm{sm}}^i\bigl(G;\Acal^2(\Gamma\backslash G)\otimes F\bigr)
+=F^\Gamma\otimes H_{\mathrm{sm}}^i(G;\mathbb C).
+\]
+讲者的口头解释：在低次只需考虑有限维表示的作用，于是更容易看出左边的上同调等于取 $\Gamma$-不变向量再与平凡表示的光滑上同调作张量积\tv{00:43:51}。\zm ASR 最后一句 “Just if common vector tends to this...” 听写严重失真；上面的识别依据底页第 33 页末式，ASR 中的“Γ-不变向量、与平凡表示的光滑上同调作张量”是与之吻合的读法，仍属整理者据公式的理解，不是逐字回听。又因 $H_{\mathrm{sm}}^i(G;\mathbb C)=H_{\mathrm{ct}}^i(G;\mathbb C)$（Hochschild--Mostow），第四步正是典范映射的右端。
+
+把 Shapiro 引理、Franke 定理与上述四步串联起来：
+\[
+H^i(\Gamma;F)
+=H_{\mathrm{sm}}^i(G;C^\infty(\Gamma\backslash G)\otimes F)
+=H_{\mathrm{sm}}^i(G;\Acal(\Gamma\backslash G)\otimes F)
+=F^\Gamma\otimes H_{\mathrm{ct}}^i(G;\mathbb C),
+\]
+在 $i<r_G$ 时成立，且与典范映射一致，故典范映射是同构，整体定理得证。这一节留下的东西是：一条以局部消失定理为引擎、以 Franke 滤过与 Eisenstein 级数为两级减速器的证明路线；它解释了为什么整体结论只在低次、且只在同余情形由讲者这样写出。
+
+\subsection{问答一：为何假设同余？Enright 与酉表示}
+
+本节要回答的问题是：报告结束后，讲者被问到哪些前提与背景，他作何回答？
+
+在 00:45:29 左右，正文以“Rough idea of the proof. Thank you.”收尾，随后进入问答。第一个被追问的是：前面为什么要求 $\Gamma$ 是同余子群？讲者先复述问题，然后回答主要原因是 Franke 定理本身在阿代尔设定下证明，所以必须这样假设；他又说 Eisenstein 级数那一步同样是在阿代尔框架下展开的，也许也需要同余性，但“我不确定”；他又说那可能是更早的步骤，并准备写下一些东西。原话轻校中译如下：
+
+\begin{quote}
+“这个 Franke 定理是在——阿代尔设定下证明的。所以我们必须假设这一点。这是主要原因。……在艾森斯坦级数里，我们也是在阿代尔设定下展开的。所以也许在这一步，我们也需要用到同余性。我不确定，但那是更早的。对，我想是更早的。”\tv{00:45:29}（录音轻校中译）
+\end{quote}
+
+接着（约 00:47:16 起），讲者一边回翻幻灯片上的名字一边谈 $r_G$ 的背景：他说 Enright 等人研究具有非零上同调的酉表示，因此考虑上同调可能出现的最小次数\tv{00:47:16}。\zm 此段 ASR 的 Englert 按录像约 00:47:16 投影的 Remark 页（Enright, Kumaresan, Vogan--Zuckerman, Li--Schwermer）轻校为 Enright；“punitive repetition”按上下文读作“unitary representations（酉表示）”；“From my research”听写可疑，语料保留为〔?〕。提问者的话几乎没有进入 ASR，不能重建完整问题；问答中的多次“yes”说话人不明。
+
+这一节留下的东西是：讲者对“同余”假设给出的主要理由（Franke 定理的阿代尔证明）以及他对 Eisenstein 级数步骤是否需要同余的明确不确定；同时点出 Enright 等人的名字与酉表示非零上同调这一背景，但未给文献细节。
+
+\subsection{问答二：余紧情形、任意格与临界次数估计}
+
+本节要回答的问题是：若商空间 $\Gamma\backslash G$ 紧，上述论证中哪些可以省掉？同余假设还需要吗？
+
+讲者回答：余紧情形不需要 Franke 滤过；此时不需要假设 $\Gamma$ 同余，任意格都可以；只需要估计 $r_G$。他并提到早年 $r_G$ 尚未被算出，所以当时的结果较弱；还说余紧情形不需要用到这里的所有论证。为说明旧时的做法，他举了“〔?Yier〕的论文”，说该文用微分几何证明：因为商紧，可以只靠具有非零上同调的酉表示；但早年这一理论发展得不够好，所以只得到较弱的结果\tv{00:48:05}。最后他自嘲展示得不好并道谢\tv{00:49:21}。\zm “Yier”的姓氏在官方讲义与投影中都无可核对的字样，可能是 Yang 或其他以 Y 开头的姓氏，语料一律保留〔?Yier〕，不擅自改成人名；“this cell is not developed well”按语义读作“this theory is not developed well”。这一问答只有讲者零散答话被转写，不能据此还原所有提问。
+
+这一节留下的东西是：余紧情形的证明路线更短——不需要 Franke 滤过与同余假设，只需酉表示非零上同调的次数估计；这也从反面说明同余假设在非紧情形中是为阿代尔调和分析工具付出的代价，而讲者并未声称这是唯一可能的假设。
+
+\section{讲者留下的问题}
+
+本次录音范围内，讲者没有明确宣布新的未解决数学猜想；报告的主体是 Li--Sun（2018，预印本）的结果介绍。明确留下的不确定与展望性话语如下。
+
+\begin{itemize}[leftmargin=2em,itemsep=0.25em]
+\item \textbf{同余假设的必要范围}：问答中被问为何假设 $\Gamma$ 同余，讲者说主要原因是 Franke 定理在阿代尔设定下证明；至于 Eisenstein 级数那一步是否也需要同余，他明说“I'm not sure”\tv{00:45:29}。这是一个讲者亲自标为不确定的点：非紧情形能否弱化同余假设，录音没有给出断言。
+\item \textbf{$r_G$ 的历史与估计}：讲者说早年 $r_G$ 还未算出，因此余紧情形的旧结果较弱；现在（据其报告）$r_G$ 已在所有情形由 Enright、Kumaresan、Vogan--Zuckerman、Li--Schwermer 算出\tv{00:08:34}。这是已完成工作的历史回顾，不是开放问题。
+\item \textbf{局部定理证明的省略}：讲者只用口头勾勒 Kostant 定理与根系逐情形分析，且该段记录严重破碎\tv{00:23:44}、\tv{00:24:53}；哪些情形归约为哪些根系计算、移位的确切公式，录音未可靠保留，属于本语料的缺项，不等同于讲者留下了公开问题。
+\item \textbf{问答的信息缺口}：00:45:29 之后的提问者语音未被 ASR 转写，讲者的回答也只有零散句\tv{00:48:05}；因此不能声称问答中只问了以上两点，也可能有未被捕捉的问题。
+\end{itemize}
+
+\section{术语与记号}
+
+下表术语与 \texttt{source/terms.tsv} 一致；标注“库内”者在仓库 \texttt{TERMS.tsv} 中有对应词条，其余为“本条目新增”。未核定的人名译名一律保留拉丁字母，不音译。表内数学记号均用数学模式排出。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.265\linewidth}p{0.235\linewidth}p{0.435\linewidth}@{}}
+\toprule
+英文（术语/记号） & 中文 & 短注\\
+\midrule
+\endfirsthead
+\toprule
+英文（术语/记号） & 中文 & 短注\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+cohomology & 上同调 & 库内 T0327；群、连续、光滑与相对 Lie 代数上同调的统称\\
+congruence subgroup & 同余子群 & 库内 T0370；整体定理与例子中的 $\Gamma$\\
+congruence group & 同余群 & 本条目新增；题名中的称呼，与同余子群同义\\
+lattice & 格 & 库内 T1119；离散且商具有限总测度的子群\\
+arithmetic manifold / arithmetic quotient & 算术流形／算术商 & 本条目新增；$\Gamma\backslash G/K$ 的称呼\\
+maximal compact subgroup & 极大紧子群 & 库内 T1232；紧子群 $K$\\
+real reductive group & 实约化群 & 本条目新增；$G$\\
+trivial representation & 平凡表示 & 库内 T2053；$H^i(\Gamma;\mathbb C)$ 的系数，$F^\Gamma$ 亦视为 $G$ 的平凡表示\\
+continuous cohomology & 连续上同调 & 本条目新增；$H_{\ct}^i(G;V)$，Hochschild--Mostow 上同调\\
+smooth cohomology & 光滑上同调 & 本条目新增；$H_{\sm}^i(G;V)$\\
+strong homomorphism & 强同态 & 本条目新增；核与像均为拓扑直和项的态射\\
+relatively injective & 相对内射 & 本条目新增；对单射强同态有延拓性质的表示\\
+strong injective resolution & 强内射分解 & 本条目新增；所有 $J^j$ 相对内射、所有箭头强同态的正合列\\
+locally convex topological vector space & 局部凸拓扑向量空间 & 本条目新增；表示空间所在的范畴对象\\
+Fréchet space & Fréchet 空间 & 本条目新增；Blanc 比较定理中平滑化的充分条件\\
+smoothing & 平滑化 & 本条目新增；$V\mapsto V^\infty$ 的纤维积构造\\
+relative Lie algebra cohomology & 相对 Lie 代数上同调 & 本条目新增；$H^i(\gC,K;V)$，由 $\operatorname{Hom}_K(\wedge^\bullet(\gC/\kC),V)$ 计算\\
+Casselman--Wallach representation & Casselman--Wallach 表示 & 本条目新增；光滑、中等增长、底层 $(\mathfrak g,K)$-模有限生成容许\\
+Harish-Chandra module & Harish-Chandra 模 & 库内 T0876；有限生成容许的 $(\mathfrak g,K)$-模\\
+parabolic subgroup & 抛物子群 & 库内 T1413；局部定理中 $P$ 为真抛物子群\\
+parabolic induction & 抛物诱导 & 库内 T1411；$\operatorname{Ind}_P^G(\nu\otimes\sigma)$\\
+unipotent radical & 幂幺根 & 库内 T2092；$N$，而 $L:=P/N$\\
+Levi subgroup & Levi 子群 & 库内 T1140；本讲记作 $L=P/N$\\
+dominant positive character & 支配正特征标 & 本条目新增；$\nu:L\to\mathbb R^\times_+$，配对 $\langle\nu|_{\mathfrak h_{\mathbb C}},\alpha^\vee\rangle\ge0$\\
+unitarizable & 可酉化的 & 本条目新增；局部定理对不可约可酉化表示陈述\\
+tempered representation & 缓增表示 & 库内 T1999；ASR 作 temperate\\
+unitary representation & 酉表示 & 库内 T2098；定义 $r_G$ 时取无限维不可约酉表示 $\pi$\\
+automorphic form & 自守形式 & 库内 T0143；$\Acal(\Gamma\backslash G)$ 为光滑自守形式空间\\
+almost square integrable & 几乎平方可积 & 本条目新增；$\Acal^{\bar2}(\mathbf G)$，$t=0$ 的滤过项\\
+square-integrable automorphic forms & 平方可积自守形式 & 本条目新增；$\Acal^2(\Gamma\backslash G)$，最终留下的一项\\
+Eisenstein series & 艾森斯坦级数 & 库内 T0581；处理几乎平方可积部分所用理论\\
+filtration & 滤过 & 库内 T0670；Franke 滤过 $\Acal(\mathbf G)[\le t]$ 与分次商\\
+constant term & 常数项 & 本条目新增；$\phi_P$，沿 $P$ 的常数项\\
+fundamental coweights & 基本余权 & 本条目新增；$\rho_0^\vee$ 为基本余权之和\\
+dominant part & 支配部分 & 本条目新增；映射 $(\cdot)_+$，取值于支配锥\\
+generalized eigenspace decomposition & 广义特征空间分解 & 本条目新增；式 \eqref{eq:eigen}\\
+Kostant's theorem & Kostant 定理 & 本条目新增；证明局部定理所用的幂零李代数上同调定理，ASR 作 Constant theorem\\
+intertwining operator & 缠绕算子 & 本条目新增；讲者说有限群作用来自它，未展开公式\\
+adelic setting & 阿代尔设定 & 本条目新增；Franke 定理与 Eisenstein 级数推理的框架\\
+cocompact & 余紧的 & 本条目新增；$\Gamma\backslash G$ 紧的情形，任意格均可\\
+\end{longtable}
+\endgroup
+
+主要记号：$F^\Gamma$ 表示 $F$ 的 $\Gamma$-不变向量空间；$H_{\ct}^i(G;V)$、$H_{\sm}^i(G;V)$ 分别表示连续、光滑上同调；$\operatorname{Hom}_K(\wedge^\bullet(\gC/\kC),V)$ 是计算相对 Lie 代数上同调的上链复形；$\mathfrak a_P$ 是分裂中心环面 $A_P(\mathbb R)$ 的李代数，$\check{\mathfrak a}_{P,\mathbb C}$ 为其对偶；$\rho_P$ 是权的半和，$\rho_0^\vee$ 是基本余权之和；$\Acal(\mathbf G)[\le t]$、$\Acal(\mathbf G)[<t]$、$\Acal(\mathbf G)_{[t]}$ 是 Franke 滤过的三层对象；$\Acal^{\bar2}$、$\Acal^2$ 分别是几乎平方可积与平方可积自守形式。
+
+\section{时间轴}
+
+下表与 \texttt{source/timeline.jsonl} 的 16 个主题一一对应；时间从 00:00:00 连续覆盖到 00:50:16。标题与要点是整理者据录音概括，不含逐字引文。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.052\linewidth}p{0.145\linewidth}p{0.225\linewidth}p{0.486\linewidth}@{}}
+\toprule
+序号 & 时间段 & 主题 & 一句话要点\\
+\midrule
+\endfirsthead
+\toprule
+序号 & 时间段 & 主题 & 一句话要点\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 00:00:00--00:02:06 & 开场与七部分提纲 & 致谢并说明与导师 Jian-Shu Li 的合作，预告七部分内容，以实约化群、极大紧子群与格引出群上同调问题。\\
+2 & 00:02:06--00:04:50 & 算术流形的上同调与典范映射 & 把群上同调解释为算术商空间上局部常值函数的层上同调，推广到系数 F，并写出由 F 的 Γ-不变向量与连续上同调出发的典范线性映射。\\
+3 & 00:04:50--00:07:40 & 同构问题、前人结果与临界次数 & 问上述映射何时为同构，回顾紧与非紧情形的前人结果，在定义于 Q 的连通约化代数群与同余子群设定下陈述 Li--Sun 整体定理并定义临界次数。\\
+4 & 00:07:40--00:10:40 & 临界次数的计算与两个例子 & 说明临界次数是最小非消失次数、许多情形最优且已被 Enright 等人算出；对 SU(m,n) 与 SL(n,R) 分别与 Matsushima、Borel 的经典界比较。\\
+5 & 00:10:40--00:14:16 & 连续上同调的定义 & 在局部紧 Hausdorff 拓扑群的拟完备局部凸表示范畴中，用强同态、相对内射对象与强内射分解定义 Hochschild--Mostow 连续上同调。\\
+6 & 00:14:16--00:19:10 & 光滑上同调与基本事实 & 对李群定义光滑表示与光滑上同调，回顾连续、光滑与相对 Lie 代数上同调的关系，并说明用连续函数与轨道映射构造平滑化表示。\\
+7 & 00:19:10--00:23:44 & 关键局部定理与支配特征标 & 陈述 Li--Sun 局部定理：支配正特征标的抛物诱导与有限维系数张量之连续上同调在低于临界次数时消失；解释 Casselman--Wallach 表示与支配条件。\\
+8 & 00:23:44--00:26:29 & 局部定理的证明思路 & 证明依靠幂零李代数上同调的 Kostant 定理与根系逐情形分析；讲者以 Shapiro 引理和正规化诱导下的移位勾勒计算，但此段听写严重破碎，多处只能存疑。\\
+9 & 00:26:29--00:30:18 & 从局部到整体：Shapiro 引理与自守形式 & 用 Shapiro 引理把整体上同调化为诱导表示的光滑上同调，将光滑自守形式写为有限余维中心理想截断的直极限，并给出 Franke 的连续上同调与自守形式空间上同调相等定理。\\
+10 & 00:30:18--00:33:33 & Franke 定理、系数扩张与滤过准备 & 强调 Franke 定理是深刻调和分析，把有限维系数延拓到实点群以处理向量群部分，并引入极小抛物、标准抛物、Levi 因子与分裂中心环面等滤过记号。\\
+11 & 00:33:33--00:35:38 & 实李代数作用、广义特征空间与支配部分 & 光滑自守形式在中心李代数的微分下给出广义特征空间分解；讲者借 Langlands 的结果取支配部分，解释该映射为何能刻画自守形式的增长并引出 Franke 滤过。\\
+12 & 00:35:38--00:39:35 & Franke 滤过的增长条件与分级 & 对每个非负实数 t 定义由常数项指数实部的支配部分与基本余权配对控制的滤过，说明 t=0 对应几乎平方可积自守形式，并定义严格小于 t 的空间与分次商。\\
+13 & 00:39:35--00:42:12 & Franke 的分级公式与第一步消去 & 写出 Franke 关于分次商由各标准抛物线上的几乎平方可积诱导表示直和给出的公式；因参数支配，局部定理使低次上同调只留下 t=0 的部分。\\
+14 & 00:42:12--00:45:29 & 平方可积部分、Eisenstein 级数与最终识别 & 借艾森斯坦级数把几乎平方可积部分分解为平方可积形式与诱导表示及有限群不变量，再次用局部定理消去后者；在低次把结论转回经典语言并识别为不变量张量平凡系数上同调。\\
+15 & 00:45:29--00:48:05 & 问答：为何假设同余；Enright 与酉表示 & 报告结束后，讲者回答为何假设同余子群：Franke 定理在阿代尔设定下证明；又提到 Enright 等人研究具有非零上同调的酉表示并考虑其最小次数。\\
+16 & 00:48:05--00:50:16 & 问答：余紧情形、任意格与临界次数估计 & 讲者说余紧情形不需要 Franke 滤过，任意格即可，只需估计临界次数；早年该次数尚未算出，所以旧结果较弱。问答只有讲者零散答话被转写。\\
+\end{longtable}
+\endgroup
+
+\section{方法与可信度}
+
+\paragraph{原材料与抽取。} 录像为 Bilibili \texttt{BV1Dv411y76y} p=3（cid 232519164，3016\,s）。原始 ASR 是 faster-whisper large-v3 的未改输出，分三个 1200\,s 块转写，共 95 个原始段、约 4486 个原始词，末段止于 3013.39\,s。我们按施工单用 \texttt{tools/segment.py 45 72} 在完整 ASR 上切成 43 块，未改原始 ASR，也未改 \texttt{id,t\_start,frame,en\_raw,asr\_segments}；\texttt{en\_raw} 是原始段的逐字拼接。完整的 \texttt{p03\_v3.json} 就绪后才开始最终校译，没有用前半段 0--1200\,s 的半截 ASR 定稿。\zm 工具问题与最小修正：仓库的 \texttt{tools/verify\_delivery.py} 用闭窗口 $t_{\mathrm{start}}-0.11\le x_{\mathrm{start}}\le t_{\mathrm{end}}+0.11$ 归属原始段，而 \texttt{segment.py} 让相邻块首尾相接，于是下一块的首段同时落入上一块的窗口，校验器一度报 \texttt{covered=115/95} 与 \texttt{en\_raw} 不一致（并非语料丢改原文）。我们未改任何 \texttt{tools/} 脚本，把 \texttt{segment.py} 的原始输出归档为本地 \texttt{blocks\_raw\_untrimmed.jsonl}，仅把 20 个与下一块首段相接的非末块的 \texttt{t\_end} 缩短 0.12\,s（其余 23 块保持原值，\texttt{t\_start}、\texttt{frame}、\texttt{en\_raw}、\texttt{asr\_segments} 全部不动），使每个原始段唯一归属；文本、主题、时间锚点均不受影响。修后原始段归属检查通过，语料中 \texttt{t\_end} 以本地 \texttt{blocks\_raw.jsonl} 为准，此事实已写入复核记录与 README。另：\texttt{metadata.json} 由主智能体在本稿完成后生成，故本地最后一次 verify 的剩余失败仅为缺该文件及其派生统计。
+
+\paragraph{轻校与中译。} 每个原始块都有非空的轻校英文 \texttt{en} 与完整中文 \texttt{zh}，并标注 \texttt{section}（16 个主题标签，与时间轴一致）、\texttt{kind}、\texttt{confidence}、\texttt{uncertainty} 与固定的 \texttt{source\_tier}。英文只做最小必要修正：标点大小写、明显误听的数学术语与人名、由底页或上下文确定的否定词；不把口语润色成论文，也不补讲者未说的定理。任何与 \texttt{en\_raw} 有可见差异的块都由 \texttt{tools/export\_corpus.py} 自动写入 \texttt{source/corrections.tsv}，其中 \texttt{uncertainty} 列说明改动依据。由于每块至少规范了大小写或标点，导出的修正表有 43 行；这不代表 43 块都有重大改义。中译以轻校英文为底，逐块忠实翻译；听不清处用〔?〕或〔听写不清：…〕，不编造技术细节。confidence 为 high 的只有 4 块（b009、b013、b014、b033），medium 35 块，low 4 块（b024、b040、b041、b042）。b024 的局部定理证明计算段 ASR 连续输出无意义重复音，b040--b042 的问答只有讲者零碎答话被转写；这些地方的中文只能译出可辨骨架并明确标疑。其余重要不确定处（如 b003 的 Gadman、b006 的 Zheng、b010 的 SL 与 n−1、b017 的 Blanc/Franke 归属、b020 的 “all zero representations”、b031 的 localized light、b035 与 b038 的记法、b042 的 Yier）逐块写入 \texttt{uncertainty}，并在 \texttt{source/review\_notes.md} 汇总。
+
+\paragraph{幻灯片与公式核对。} 形态为 VLN：左侧 4:3 幻灯片，右侧白板/讲者。我们运行 \texttt{tools/scan\_slides.py} 每秒采样一次共 3016 个样本，得到 91 个变化候选；这只是指纹变化数，不等于官方 PDF 的 34 页。整理者以联络表通览了 91 个候选缩略图，并全尺寸抽读 8 个 probe 时刻（1、15、120、600、1200、1800、2400、2900\,s），确认了主题与部分页的对应。官方同题讲义 \texttt{sun.pdf} 共 34 页，先用 \texttt{pdftotext -layout -enc UTF-8} 通读结构，再把第 5、7、9、10、21、22、25、26、28、29、30、31、32、33 页以 110\,dpi 渲染到本地目核记号。讲记排出的公式限于这些核过的页；第 29 页 Langlands 分解的并集细节未硬排，只写取其支配部分的映射名称；第 23 页只印“根系逐情形分析”，Kostant 定理、正规化诱导移位、Casselman--Wallach 的范畴等价、几乎平方可积部分的直和分解等均明确标为讲者口述或讲授补充，不冒充底页公式。官方讲义、摘要册与存档周表只作核对；没有把整页讲义、整段 \texttt{pdftotext} 或任何视频帧写入语料、笔记或 README。页码与录音时间只在可目核的主题层面（如 600\,s 为 Example 1、1200\,s 为第 4 节开头、1800\,s 为 Franke 定理页、2400\,s 为 Franke 分级公式页、2900\,s 为 Problem 页）对应，未声称逐页逐公式同步。
+
+\paragraph{B 级边界与如何复核。} 本交付是 \textbf{B（可用待校，未达 A）}：没有逐句回听，没有母语数学审校逐句润色，没有系统抽核 30 处或以上公式，也不声称“验证全部数学”。ASR 时间戳是模型输出，可能差数秒；问答的提问者语音缺失；官方 PDF 与录像实际放映可能有版式或翻页瞬时差异（目检候选确实看到若干回跳与问答回翻）。若需引用，请用下方方式回原录像或官方讲义核对：在 \texttt{source/VLN-016\_en\_zh.jsonl} 用 \texttt{id} 或 \texttt{t\_start} 定位块，对照 \texttt{en\_raw}（原始）、\texttt{en}（轻校）、\texttt{zh}（中译）与 \texttt{uncertainty}；改动可查 \texttt{corrections.tsv}；主题与时间见 \texttt{timeline.jsonl} 与 \texttt{notes\_map.tsv}；来源与误听清单见 \texttt{source/review\_notes.md}；所有术语登记于 \texttt{source/terms.tsv}（43 条，其中 17 条匹配仓库既有术语 ID，26 条为本条目新增）。若发现错误，按时间锚点回放原录像、查官方 PDF 对应页，修订后重新运行 \texttt{python tools/export\_corpus.py} 与 \texttt{python tools/verify\_delivery.py --write-report}。A 级所需的条件（至少 30 处公式逐符号核对、时间轴随机 5 处回听一致、术语与规范表对齐等）尚未满足。
+
+\end{document}

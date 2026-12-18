@@ -1,0 +1,418 @@
+% !TEX program = xelatex
+% BLK-012 · Masao Oi, On depth in the local Langlands correspondence
+% IMS-NUS Mini Courses on the Langlands Program: Endoscopy and Beyond, 2018-12-26
+% Chinese lecture note, B level (usable, unverified). XeLaTeX + ctexart, three passes.
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable,enumitem,xcolor,hyperref,url}
+\hypersetup{hidelinks}
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.8em}
+\linespread{1.16}
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\setlength{\LTpre}{0.4em}
+\setlength{\LTpost}{0.4em}
+
+% All [t=hh:mm:ss] are inside the actual video (00:00:00 = start of p=2).
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}\allowbreak}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small\textbf{整理者按：}#1}\par\smallskip}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\LLC}{\mathrm{LLC}}
+\newcommand{\Spec}{\operatorname{Spec}}
+
+\title{\bfseries 局部 Langlands 对应中的深度\\[4pt]
+\large On depth in the local Langlands correspondence\\[8pt]
+\normalsize BLK-012 · 中译讲记 v1.0 · 质量等级 B（可用待校）}
+\author{Masao Oi（University of Tokyo, Japan）\\[2pt]
+\small 白板报告（BLK）· IMS--NUS 存档周表 2018-12-26，排程 15:30--16:30}
+\date{报告日期 2018-12-26 \quad 整理稿 2026-12-18 \quad v1.0}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\section{元数据摘要}
+
+\begin{center}\small
+\begin{longtable}{@{}p{0.15\linewidth}p{0.79\linewidth}@{}}
+\toprule
+编号 & BLK-012（白板报告 BLK；目录 \texttt{13\_lecture\_notes}） \\
+\midrule
+题名 & \emph{On depth in the local Langlands correspondence}（局部 Langlands 对应中的深度） \\
+讲者/机构 & Masao Oi（大井雅雄，University of Tokyo, Japan） \\
+场合 & Mini Courses on the Langlands Program: Endoscopy and Beyond（IMS--NUS，2018-12-17 至 2019-01-04） \\
+日期 & 2018-12-26（存档周表日期与排程 15:30--16:30；不是上传日） \\
+来源 & Bilibili \texttt{BV1Dv411y76y}，p=2，cid 232521769；页面时长 3653 s = 01:00:53（视频流实测约 3652.15 s） \\
+形态 & 实体白板手写报告（BLK）：全程无投影幻灯片；单一机位，镜头移动与讲者遮挡常见，笔迹偏浅；只抽看 8 张审阅帧判定形态、核读少量清楚字样，不逐页转写 \\
+语料规模 & large-v3 原始 ASR 92 段（4484 词）$\to$ 48 个时间块；17 个主题；56 条术语；图 9 张审阅帧仅存本地 \\
+语言 & 音轨英语；讲记为中文；语料 JSONL 保留未校 raw、轻校英文、逐块中译三层 \\
+提取日期 & 2026-12-18 \\
+工具链 & faster-whisper large-v3（主智能体队列）$\to$ \texttt{tools/segment.py 45 72} $\to$ 逐块轻校英文与中译 $\to$ XeLaTeX/ctexart 三遍编译 \\
+质量等级 & \textbf{B（可用待校，未达 A）}：全量 large-v3、逐块轻校与中译、自动结构闸门；未逐句回听音频，未对白板公式逐符号核验，未核对讲者论文原文 \\
+权利 & 自产讲记、术语、时间轴与脚本按仓内 A 类口径；讲者原话与公式内容权归讲者，引用带时间锚点；原始媒体、抽帧与 raw ASR 不入库 \\
+复核 & 2026-12-18；自动校验见 \texttt{source/verification.txt}；人工式复核仅限读 8 张审阅帧、通读 ASR 全文并逐块校译；引用前请回原录像 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\zm{本文件是\textbf{从录像音轨的 large-v3 转写整理的中文讲记}，不是讲者审定的逐字稿，也没有官方幻灯片或讲义可供逐页对照。本场是白板报告：笔迹浅、镜头移动大，部分板书在画面外或被讲者遮挡。按仓内规范 §1.1，口语 ASR 是主底本，白板只作形态判定与少量清楚字样的旁证；凡“白板可辨”只记真读到的词，不补写看不清的公式。}
+
+\zm{文中的 \texttt{[t=hh:mm:ss]} 都指向 Bilibili \texttt{BV1Dv411y76y} 的 p=2 时间轴。带方括号的时间是整理者按块起始时刻标注的审阅锚点；\texttt{quote} 环境中的中文是讲者英文口语的忠实回译（整理者译），不是官方原文。整理者补充一律以“整理者按：”开头。公式只在口述足够清楚时写出；记号写法凡有疑处均随文标〔?〕，并在语料的 \texttt{uncertainty} 字段逐块记录。}
+
+\tableofcontents
+\clearpage
+
+\section{导读}
+
+据录音，本报告问：局部 Langlands 对应是否保持深度？讲者把表示的深度定义为 Moy--Prasad 滤过下固定向量非零的最小水平，把 L-参数的深度定义为它在惯性滤过上平凡的最小水平；再借内视特征关系，把 $L$-包中特征之和与 $GL_N$ 上内视提升的扭曲特征相等。结论是：剩余特征足够大时，拟分裂经典群的 $L$-包最大深度等于参数的深度；酉群时包内深度为常数，故逐成员保持。证明把比较化为特征展开半径的转移，并归约到正深度基本引理变体；非拟分裂酉群经 theta 提升化归。〔整理者据录音概括〕
+
+\section{论证线}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{问题来自“刻画之外的自然性”。} 局部 Langlands 对应给出 $\Irr(G)\to\Phi(G)$ 的有限纤维映射，已知群上它由 epsilon 因子、$L$ 因子或内视特征关系刻画；讲者追问它是否还保持深度，并以 $GL_1$ 的局部类域论为原型。\tv{00:00:01}\tv{00:04:28}\tv{00:06:39}
+\item \textbf{两侧的深度。} 表示 $\pi$ 的深度是使某个 parahoric 滤过 $G_{x,r^+}$ 的固定向量空间非零的最小 $r$；参数 $\phi$ 的深度是其限制到惯性滤过 $I_F^{r^+}$ 后平凡的最小 $r$。\tv{00:09:18}\tv{00:10:33}\tv{00:11:34}
+\item \textbf{主定理。} 对拟分裂经典群，在 $p$ 大于 $G$ 的矩阵大小两倍的假设下，$L$-包中成员深度的最大值等于 $d(\phi)$；若 $G$ 是酉群，则包内每个成员都满足 $d(\pi)=d(\phi)$。这加强了 Yu 与 Ganapathy--Varma 的先前结果。\tv{00:14:35}\tv{00:16:50}\tv{00:17:59}
+\item \textbf{内视提升把问题搬到 $GL_N$。} 把 $\hat G$ 的标准表示与 $\phi$ 复合得到 $GL_N$ 的 L-参数，再由 $GL_N$ 的 LLC 得表示（内视提升）；复合嵌入不改参数深度，Yu 的结果又使提升的深度等于 $d(\phi)$，故只需比较 $d(\pi)$ 与提升的深度。\tv{00:19:17}\tv{00:20:34}\tv{00:21:38}
+\item \textbf{内视特征关系与“特征道尽一切”。} 提升由扭曲特征与 $L$-包特征之和的相等刻画；缓增假设无害。既然表示由特征唯一决定，就把深度改写为特征的性质再用此等式比较。\tv{00:22:30}\tv{00:25:16}\tv{00:27:08}
+\item \textbf{第一步：转移特征展开的半径。} Harish-Chandra--DeBacker 的特征展开在原点附近把分布特征写成李代数上幂零轨道积分的 Fourier 变换；深度正是最优半径。扭曲版本加最优性给出 $d(\pi_\phi)\le \max_{\pi\in\Pi_\phi(G)}d(\pi)$，与先前上界合得最大深度等式。\tv{00:29:07}\tv{00:31:49}\tv{00:35:31}\tv{00:39:17}
+\item \textbf{第二步：投影算子与半单下降。} 对正深度基本引理变体取特征函数，则扭曲特征等于包中成员固定向量空间的维数（差一个体积因子）之和；取最小深度即得反向界。变体本身经半单下降化为初等群论计算，在酉群时下降就是转移，故得证。\tv{00:40:42}\tv{00:42:01}\tv{00:46:32}\tv{00:48:33}
+\item \textbf{范围与边界。} 非酉经典群只得到非标准内视转移等困难，本质障碍仍在；非拟分裂酉群则由局部 theta 对应、Pan 的深度保持与 LLC 对 theta 提升的描述回到拟分裂情形。问答提到 Reeder--Yu 的简单超尖点表示反例，说明结论依赖 $p$ 与群类型。\tv{00:50:34}\tv{00:55:13}\tv{00:59:14}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{从局部 Langlands 对应到深度保持之问}
+
+\textbf{本节要回答的问题：} 局部 Langlands 对应是什么？讲者为什么把它“保持深度”当作一个需要研究的问题？
+
+讲者开场即点题：报告要讲局部 Langlands 对应（local Langlands correspondence，简称 LLC）的深度保持性。按录音，设 $F$ 为 $p$ 进域（即 $\mathbb Q_p$ 的有限扩张），$G$ 为 $F$ 上连通约化群；这里 $p$ 进群是今天的焦点。约 00:00:30 的白板帧上可清楚读到报告标题；约 00:02:00 的白板帧上可辨 “Local Langlands corresp. for $G$”“a natural map” 以及 $\Irr(G)\to\Phi(G)$ 的开头，与口述一致。
+
+\begin{quote}
+“在我的报告中，我将解释关于局部 Langlands 对应的一个性质的一项结果，这个性质叫做局部 Langlands 对应的深度保持性。”\tv{00:00:01}
+\end{quote}
+
+据录音，对应是一个映射
+\[
+\Irr(G)\longrightarrow \Phi(G),
+\]
+左边是 $G$ 的不可约光滑表示的集合，右边是 $L$-参数模 $\hat G$-共轭的集合；每个纤维有限，称为 $L$-包（L-packet）。讲者强调对一般 $G$ 这仍是猜想，但对若干群已是定理：$G=GL_N$ 由 Harris--Taylor 建立；拟分裂经典群由 Arthur 与 Mok 建立（这里“经典群”尤其指辛群、特殊正交群与酉群）。〔录音中 Mok 被听成 Mock，已轻校；星号处的完整对应陈述是整理者按标准内容补足的，不是录音逐字。〕
+
+接着讲者问：LLC 有多“自然”（natural）？在 $GL_N$，对应由 epsilon 因子与 $L$ 因子的理论刻画；在经典群，由内视理论刻画。但讲者说，LLC 还满足许多超出这些刻画的好性质，围绕这些性质有许多猜想；这里的“自然性”正指刻画之外的自然性。$GL_1$ 给出原型：此时 LLC 就是局部类域论，$F^\times=GL_1(F)$ 与 $F$ 的阿贝尔化 Weil 群同构，并且 $F^\times$ 的高次单位群对应 Weil 群的分歧滤过（$I_F$ 为 $W_F$ 的惯性子群）。讲者称这就是 $GL_1$ 的 LLC 的深度保持性，而此时深度只是一个自然数。
+
+\begin{quote}
+“而实际上，这就是局部 Langlands 对应在 $GL_1$ 情形的深度保持性。……今天我们要考虑把这个性质推广到经典群的局部 Langlands 对应。”\tv{00:08:02}
+\end{quote}
+
+\zm{本节的史料性细节（谁证明了哪个群）是讲者口述的概述，讲记未逐一核对文献；`smooth dialog'、`Arberian value group' 等 ASR 原词在此处无法完全复原，已按局部类域论通行表述轻校，详见 \texttt{source/review\_notes.md}。}
+
+\textbf{这一节留下的东西：} 深度保持不是 LLC 的定义性刻画，而是它“应有”的额外性质；$GL_1$ 的分歧滤过现象是要推广的原型，但必须先把“深度”推广到表示与 $L$-参数两侧。
+
+\subsection{表示与 L-参数两侧的深度及讲者主定理}
+
+\textbf{本节要回答的问题：} 表示 $\pi$ 与 $L$-参数 $\phi$ 各自的“深度”怎样定义？讲者证明了什么？
+
+先定义表示的深度。设 $\pi$ 是 $G$ 的不可约光滑表示。讲者先取点 $x\in B(G)$，$B(G)$ 是 $G$ 的 Bruhat--Tits 建筑（约 00:02:00 的白板只写 $\Irr(G)$ 与 $\Phi(G)$，此处建筑的定义只在录音中口头给出，讲者说明本次不解释）。取定点 $x$ 给出一个开紧子群，即附属于 $x$ 的 parahoric 子群；它有一列由非负实数指标化的滤过，称为 parahoric 子群的 Moy--Prasad 滤过。据录音，$G_{x,r^+}$ 是 $G_{x,r}$ 的“下一层”，即 $r^+$ 表示 $r+\varepsilon$（充分小的正数 $\varepsilon$）。讲者口述的定义可整理为
+\[
+d(\pi):=\inf\bigl\{\,r\ge 0\ :\ \exists\,x\in B(G),\ \pi^{G_{x,r^+}}\ne 0\,\bigr\}.
+\]
+即：存在某点 $x$，使 $\pi$ 中被 $G_{x,r^+}$ 固定的向量空间非零的最小 $r$。〔这是据录音口述整理的公式；白板对应帧字迹浅，不能逐符号核对。〕
+
+其次定义 $L$-参数的深度。讲者提醒：$L$-参数是从 $W_F\times SL_2(\mathbb C)$（讲者称之为 Weil--Deligne 群）到 $G$ 的 $L$-群的同态，而 $L$-群是 $\hat G$ 与 $W_F$ 的半直积 ${}^L G=\hat G\rtimes W_F$。参数深度是使限制到惯性滤过 $I_F^{r^+}$ 后平凡的最小 $r$；这里“平凡”按讲者的说明指：对每个 $\sigma\in I_F^{r^+}$，$\phi$ 把 $\sigma$ 送到 $1\rtimes\sigma$。可写成
+\[
+d(\phi):=\inf\{\,r\ge 0\ :\ \phi(\sigma)=1\rtimes\sigma\ \text{对所有 }\sigma\in I_F^{r^+}\,\}.
+\]
+〔$I_F^{r^+}$ 的精确上标规范、以及“平凡”的正则截面含义来自录音口述的 ASR 轻校，属 medium 置信，见 b010 的 uncertainty。〕
+
+有了两侧的深度，讲者的纲领是：取 $L$-包 $\Pi_\phi(G)$ 及对应的 $\phi$，比较 $d(\phi)$ 与包中成员 $\pi$ 的 $d(\pi)$。讲者特别提醒：\emph{先验地}，表示的深度在每个 $L$-包中未必是常数；当然可以期待它是，但不能先验假定。因此这个问题也包含“包内深度是否为常数”的子问题。
+
+先前有两项重要结果：其一是 Jiu-Kang Yu（余九刚）的结果——$G=GL_N$ 时 LLC 总保持深度；其二是 Ganapathy 与 Varma 的结果——对拟分裂的 $Sp$ 或 $SO$，在剩余特征 $p$ 足够大时，每个表示的深度被其对应 $L$-参数的深度从上方界住，即 $d(\pi)\le d(\phi)$。讲者说今天是“对他们的结果的一个轻微加强”。
+
+主定理的假设与结论，据录音如下。考虑拟分裂经典群，设剩余特征 $p$ 大于 $G$ 的“大小”的两倍；讲者解释“大小”指矩阵大小，例如 $G=SO_{2n+1}$ 时条件为 $p>2(2n+1)$。讲者说这与 Ganapathy--Varma 的条件相同，只是他们的论文没有明确写出，他在这里明确化。结论为
+\[
+\max_{\pi\in\Pi_\phi(G)}d(\pi)=d(\phi);
+\]
+换言之，$L$-包中至少有一名成员达到 Ganapathy--Varma 不等式的等号。并且当 $G$ 是酉群时，可以证明包内深度为常数，故对每个成员都有 $d(\pi)=d(\phi)$。
+
+\begin{quote}
+“那么，我们的 $L$-包中深度的最大值等于对应 $L$-参数的深度。……而且，当 $G$ 是酉群时，我们可以证明 $L$-包中深度的常值性。……对这一 $L$-包的每个成员都成立。”\tv{00:16:50}\tv{00:17:59}
+\end{quote}
+
+\zm{上式左边的下标 $\pi\in\Pi_\phi(G)$ 与右边等式是整理者对讲者口述结论的数学书写；讲者口述中没有清楚逐字读出公式的每个量词。最大值/最小值、酉群逐成员取等是本次录音明确说出的结论，不经论文核对。}
+
+\textbf{这一节留下的东西：} 主定理把“深度保持”分成两层：一般拟分裂经典群只断言最大深度等于 $d(\phi)$；酉群才得到包内常值与逐成员保持。证明尚待展开，讲者预告先把问题用内视理论重新表述。
+
+\subsection{内视提升与内视特征关系}
+
+\textbf{本节要回答的问题：} 怎样把 $d(\pi)$ 与 $d(\phi)$ 的比较化到 $GL_N$？又如何用特征来计算这种比较？
+
+因为 $G$ 是经典群，$\hat G$ 有一个到某个 $GL_N$ 的自然表示（标准表示）。于是可以把 $G$ 的 $L$-群看作某个 $GL_N$ 的 $L$-群的子群；把原 $L$-参数与这个嵌入复合，得到 $GL_N$ 的一个 $L$-参数。再用 $GL_N$ 的 LLC，得到 $GL_N$ 的一个表示；这个表示称为该 $L$-包的内视提升（endoscopic lift）。以 $SO_{2n+1}$ 为例：$\hat G=Sp_{2n}(\mathbb C)$，嵌入到 $GL_{2n}(\mathbb C)$（故此处 $N=2n$）；此时 $GL_N^\theta=Sp_{2n}$ 会在第二节证明的后半出现。
+
+讲者指出这幅图景中有两个关键观察：第一，由 $L$-参数深度的定义，与 $L$-嵌入复合不改变参数的深度；第二，由 Yu 的 $GL_N$ 深度保持定理，内视提升的深度等于 $d(\phi)$。因此原先比较 $L$-包的成员深度与 $d(\phi)$，就化为比较 $d(\pi)$ 与内视提升的深度。约 00:19:17 后的白板把这一图景写成 $\hat G$ 的嵌入、$L$-参数与内视提升的对应（部分笔迹浅或被遮挡，未逐字转录）。
+
+如何比较？讲者说，正如 Wee Teck Gan 教授（录音作 Witek Gan 一类，已轻校）在其报告中所解释的，内视提升可以由\textbf{内视特征关系}（endoscopic character relation；录音 ASR 多写作 character identity）来刻画。讲者先说明一个无害的假设：为写特征关系，可以假设 $\phi$ 是缓增的；这是因为 LLC 与取 Langlands 商相容，而所讨论的不变量“深度”在取 Langlands 商与（据录音应为）抛物诱导下保持。于是可以只在这类参数下工作。
+
+在这个假设下，讲者描述特征关系如下：取 $GL_N$ 上的一个测试函数及其到 $G$ 的转移（transfer；讲者说转移的概念在 Tony 的报告中已解释，由匹配轨道积分刻画）。对于这样一对函数，等式的一边是内视提升的扭曲特征，另一边是遍历 $L$-包中成员、取特征之和。讲者特别指出：在内视这一侧，只是一个不带任何符号的和，因为我们考虑的是缓增 $L$-包；他认为这是 $L$-包在各类包中的特殊之处。
+
+接着是全部策略的口号。因为每个表示由其特征唯一决定（内视提升由上述特征等式刻画），所以“特征道尽一切”：
+
+\begin{quote}
+“所以这里的口号是：特征道尽一切（characters tell all）。因此我们的基本策略是：第一，把深度的概念重新表述为特征的一个性质；第二，利用这个等式来比较它们。”\tv{00:25:16}
+\end{quote}
+
+讲者随即给出证明的两步概要。第一步：证明 $L$-包中表示深度的最大值被内视提升的深度从下方界住，
+\[
+\max_{\pi\in\Pi_\phi(G)}d(\pi)\ \ge\ d(\text{内视提升}),
+\]
+再与 Ganapathy--Varma 的上界合起来，把不等式变成等式。第二步只对酉群：证明包中深度的\emph{最小值}也被内视提升的深度从下方界住。若能得到，则结合第一步的等式，包中深度的最大值被最小值从上方界住，于是常值性立即推出。讲者说第一步的想法是“转移特征展开的半径”。
+
+\begin{quote}
+“好，那么我们先考虑第一步的证明。第一步的想法是转移特征展开的半径。”\tv{00:27:08}
+\end{quote}
+
+\textbf{这一节留下的东西：} 问题已归约为 $GL_N$ 上内视提升的深度与 $G$ 的 $L$-包深度之比较；工具是内视特征关系，策略是把深度读成特征的局部展开性质。剩下要说明“特征展开的半径”到底指什么。
+
+\subsection{第一步：特征展开与半径转移}
+
+\textbf{本节要回答的问题：} 什么是特征展开？为什么它的最优半径能把 $GL_N$ 的提升深度与包中最大深度联系起来？
+
+讲者先解释一般情形下计算表示的特征很难，但若聚焦于 $p$ 进群原点附近的小邻域，特征的行为可以被很好描述。这就是 Harish-Chandra 与 DeBacker 建立的特征展开。约 00:30:00 的白板帧上可清楚读到板书 “(II) idea: transfer the radius of character expansions.”，与口述一致；下方 $G_{r^+}$ 的公式局部被讲者遮挡，本稿只按录音写。
+
+据录音，对非负实数 $r$，定义
+\[
+G_{r^+}:=\bigcup_{x\in B(G)} G_{x,r^+},
+\]
+即所有 parahoric 子群的 $r^+$-滤过之并（白板同一行可辨 $G_{r^+}$ 与并集记号，具体下标不逐符号确认）。特征展开说：对深度为 $d(\pi)$ 的表示 $\pi$，把分布特征限制到支集落在 $G_{d(\pi)^+}$ 上的函数（讲者写 $C_c^\infty(G_{d(\pi)^+})$），得到的分布可以写成 $G$ 的李代数 $\mathfrak g$ 上幂零轨道积分的 Fourier 变换的 $\mathbb C$-线性组合。讲者说 Harish-Chandra 先证明在原点足够小邻域上有此展开，然后 DeBacker 把这种小邻域的大小与表示的深度联系起来。
+
+讲者强调还有一条“非常重要”的逆命题（他归功于 Ganapathy--Varma）：如果对某个 $r$，分布特征在 $C_c^\infty(G_{r^+})$ 上已有这样的展开，那么 $d(\pi)\le r$。换言之，表示的深度是最优的——它给出特征展开的最优半径。这个性质在他们证明其不等式中起了重要作用。
+
+这里插入了听众问答。有人问（转录作 “You mean this property?”）关于小剩余特征时该性质如何；讲者回答自己不知道，因为 DeBacker 的证明非常关键地用了剩余特征假设：证明用了有限域上 Lie 代数的 Jacobson--Morozov 定理，而讲者认为该定理在小剩余特征下有反例；但他说不知道对这个定理的证明而言，这类有限 Lie 代数的 Jacobson--Morozov 定理是否必需，所以“实际上我不知道”。他随即转回正题：我们的目的是把这个理论与特征关系结合起来。
+
+接着讲者转向扭曲版本。问这个理论有无 twisted 版本很自然；讲者说事实上存在：可以在 $C_c^\infty(G_{d(\pi)^+})$ 上展开扭曲特征，这是 Adler 与 Coleman（录音音，〔?〕）的结果；并且可以证明 $d(\pi_\phi)^+$（讲者写作类似 “$D$ pi phi plus” 的音，〔?〕）作为此特征展开半径的最优性，办法是模仿（用讲者的话是“扭曲”）Ganapathy--Varma 的论证。
+
+现在把一切拼起来。令 $R$ 为包中表示深度的最大值。由 Harish-Chandra--DeBacker 的定理，可以展开分布特征之和；讲者先口误说“这个分布特征”，随即改口为“之和”。要把这个和与内视特征关系结合，须把和展开在原点处\emph{最小的}公共邻域上——这正是最大深度 $R$ 出现的原因。讲者说还可证明：支集落在 $(GL_N)_{R^+}$ 上的测试函数可转移为支集落在相应集合上的测试函数；于是内视提升的扭曲特征也在相应函数空间上具有展开。对这个扭曲特征使用半径最优性，就得到内视提升的深度被 $R$ 从上方界住。由于内视提升的深度等于 $d(\phi)$，而 Ganapathy--Varma 已给每个成员 $d(\pi)\le d(\phi)$（故最大值也不超过 $d(\phi)$），两边夹住便得到 $\max_{\pi\in\Pi_\phi(G)}d(\pi)=d(\phi)$。讲者宣布第一步完成。
+
+\begin{quote}
+“然后，利用半径的最优性，我们可以断定 $\pi_\phi$ 的深度被 $R$ 从上方界住。这就完成了第一步的证明。”\tv{00:37:38}
+\end{quote}
+
+\zm{本小节中 $\pi_\phi$ 是整理者对“内视提升所对应的表示”的暂记（录音作 pi-phi 一类），并非讲者白板上逐符号确认的记号；扭曲特征展开的准确群/李代数下标、$d(\pi_\phi)^+$ 的写法与人名“Adler and Coleman”均有 ASR 不确定，详见 b024、b027、b029、b030 的 uncertainty 与第八节。}
+
+\textbf{这一节留下的东西：} 深度被重新表述为特征展开的最优半径；分布特征之和在半径 $R=\max d(\pi)$ 上可展开，扭曲特征的最优性把提升深度压到 $R$ 以下，第一步由此完成。但要让不等式反向、并推出酉群包内常值，还需要第二步。
+
+\subsection{第二步的归约：从基本引理变体到半单下降}
+
+\textbf{本节要回答的问题：} 为证酉群情形包中最小深度不小于提升深度，需要什么陈述？它怎样化为“半单下降”的初等计算？
+
+讲者把第二步所需的核心陈述称为正深度方向的基本引理变体：对 $G$ 的建筑的每个点 $x$ 和每个深度 $R$，存在 $GL_N$ 的建筑的某个点 $y$，使得 $G_{x,R^+}$ 的特征函数是 $(GL_N)_{y,R^+}$ 的特征函数的转移。讲者把这一陈述记作 $(\ast)$，并把它称为整个证明的最本质部分：只要承认此变体，就可以通过非常形式化的论证得到所需等式。
+
+为何如此？讲者对内视特征关系取相应的特征函数：一边是内视提升的扭曲特征在 $(GL_N)_{y,R^+}$ 的特征函数处的值，另一边是包中成员的特征在 $G_{x,R^+}$ 的特征函数处之和。关键是这些特征可以非常明确地算出：每一项等于 $\pi$ 中被 $G_{x,R^+}$ 固定的向量空间的维数；讲者说“也许还要乘以 $G_{x,R^+}$ 的体积”，但基本上就是由这个维数写出。可轻易验证，是因为该测试函数作用在 $\pi$ 上正是到这个固定向量空间的投影算子，故由分布特征的定义即可得到。此处约 00:40:42 后的录音还出现 $\pi^{G_{x,R^+}}$ 类的口语表述，白板未逐符号核验。
+
+于是取 $R$ 为包中表示深度的\emph{最小值}。由深度的定义，存在某点 $x$ 使等式的右端非零；由特征关系，左端对陈述中与 $x$ 对应的某点 $y$ 也非零。反过来，用类似的论证（讲者说“与证明这个等式类似”）可从扭曲特征的非零推出固定向量空间非零，从而由深度定义得提升的深度被 $R$ 界住。这样包中最小深度不小于提升深度，与第一步的最大深度等式夹逼，立得酉群包内每个成员深度相等。
+
+剩下的就是证明变体 $(\ast)$。讲者说为此要计算测试函数的\textbf{半单下降}（semisimple descent）。先回忆：经典群 $G$ 是 $(GL_N,\theta)$ 对的扭曲内视群，$\theta$ 是 $GL_N$ 上的某个对合（讲者说 $\theta$ 的含义在 Wee Teck Gan 的报告中已解释）；在具体情形，它由转置求逆与某个反对角矩阵的共轭之复合显式给出。测试函数的转移给出 $GL_N$ 上测试函数与 $G$ 上测试函数之间的对应，由匹配轨道积分刻画。完全类似地，可以定义从 $GL_N$ 到 $GL_N^\theta$ 的对应，其中 $GL_N^\theta$ 是 $GL_N$ 在对合 $\theta$ 下的不动点；这称为半单下降。
+
+与扭曲内视的转移不同，半单下降对测试函数并不那么难算：通过非常初等的群论论证即可计算。特别地，对正深度的开紧子群的特征函数，可以非常显式地描述其下降。讲者说于是基本引理变体可归约为 $G$ 与 $GL_N^\theta$ 上测试函数的比较。此时酉群的特殊性起大作用：
+
+\begin{quote}
+“事实上，当 $G$ 是酉群时，$GL_N^\theta$ 等于 $G$ 本身。而且在这个情形，半单下降不是别的，正是转移。”\tv{00:46:32}
+\end{quote}
+
+因此对酉群，仅靠扭曲群的群论计算就得到正深度开紧子群特征函数的转移，从而证明变体 $(\ast)$、完成第二步。讲者说这就是第二步证明的结束。
+
+\textbf{这一节留下的东西：} 第二步的核心是正深度基本引理变体 $(\ast)$；借助特征函数的投影算子解释与半单下降，它被化为初等群论可算的对象，并在 $GL_N^\theta=G$ 的酉群情形给出所需转移。自然要问：其他经典群是否也有 $GL_N^\theta=G$？
+
+\subsection{酉群的突破、非标准内视与其他经典群}
+
+\textbf{本节要回答的问题：} 上述半单下降论证为什么只对酉群奏效？其他经典群障碍在哪里？
+
+讲者强调这里用了酉群的极大特殊性，并举例说明。对 $G=SO_{2n+1}$：$\hat G=Sp_{2n}(\mathbb C)$（此处 $N=2n$），而 $GL_N^\theta=Sp_{2n}$，并不等于内视群 $G$。在这种情形仍然可以计算从 $GL_N$ 到 $Sp_{2n}$ 的特征函数的半单下降，但它并不能如此直接地推出特征函数的转移。讲者说，把这两类测试函数联系起来的操作称为\textbf{非标准内视转移}（non-standard endoscopic transfer）；他形容其困难与通常转移的困难“并没有太大不同”。
+
+约 00:50:00 的白板帧左侧可辨 “$G$ is a twisted endoscopic gp for $(GL_N,\theta)$” 以及右侧的 “endo. char.” 与求和片段（右栏被裁切），与这一段录音内容呼应，但不能据以补全公式。讲者随后提 $G=SO_{2n}$ 的情形：他说明通常取 $\theta$ 为转置求逆与反对角矩阵的共轭之复合（矩阵条目 ASR 作 “one minus one, one minus one”，〔?〕，不能确认），并说此时 $GL_N^\theta$ 由 $sp_{2n}$〔?〕给出；这样属于标准内视而非非标准内视，但讲者认为转移仍然难做。综而言之，对酉群以外的其他经典群，“本质困难仍然存在”，只有酉群由本法打通。
+
+\textbf{这一节留下的东西：} 酉群是半单下降等于转移的唯一情形；对 $SO_{2n+1}$ 只能得到非标准内视转移，对 $SO_{2n}$ 即使属标准内视仍难描述转移。这是本证明框架的边界，也是为什么最后的“非拟分裂”推广只对酉群陈述。
+
+\subsection{非拟分裂酉群：经 theta 提升回到拟分裂情形}
+
+\textbf{本节要回答的问题：} 讲者的结果能否推广到非拟分裂酉群？如何用 theta 提升把非拟分裂情形化回已证的拟分裂情形？
+
+讲者最后说，事实上对非拟分裂经典群也可以证明同样的结果，这里集中谈 $G$ 为非拟分裂酉群的情形。此时局部 Langlands 对应由 Kaletha、M\'inguez、Shin 与 White 建立（录音把 M\'inguez 识成 Wingate 一类，〔?〕）；于是可对这样的 $G$ 提同样的问题。讲者说，利用局部 theta 对应（录音 ASR 作 local zeta correspondence，据下文 theta lift 与所引作者应为 theta），可以把非拟分裂情形归约到拟分裂情形。
+
+具体地，考虑一个拟分裂酉群 $G^*$，它与 $G$ 附着于同一个二次扩张，并且“$G^*$ 的大小等于 $G$ 的大小加一”。局部 theta 对应给出 $G$ 的表示与 $G^*$ 的表示之间的对应（theta lift）。讲者说这个 theta 提升有两个重要性质：第一，Theta lift 保持表示的深度，这是 Pan 的结果；第二，表示的 theta 提升可以由 LLC 描述——在这个特殊情形是 Gan 与 Ichino 的结果，更一般情形也许是 Atobe--Gan 的结果（讲者原话把两者并列，未只取其一）。
+
+约 00:55:00 的白板帧上可辨 $\Irr(G)\ni\pi\xrightarrow{\mathrm{LLC}}\phi\in\Phi(G)$，向下箭头标 “$\theta$-lift” 指向 $\Irr(G^*)\ni\theta(\pi)\xrightarrow{\mathrm{LLC}}$；左栏还能读到 “preserves depth (Pan)”“be described (Gan--Ichino), (Atobe--Gan)”，与录音一致；右端被裁切，未据以补公式。
+
+证明的链条如下。取 $G$ 的不可约光滑表示 $\pi$ 及其对应的 $L$-参数 $\phi$，考虑 $\pi$ 的 theta 提升。由 Pan 的结果，$d(\pi)$ 等于其 theta 提升的深度；提升是 $G^*$ 的表示，而 $G^*$ 是拟分裂的，由本报告对拟分裂酉群的结果，提升的深度等于其对应 $L$-参数的深度。最后，由 LLC 对 theta 提升的描述，这个 $L$-参数可以写成原参数 $\phi$ 被一个二次特征标作二次扭曲（原文口语 “some twist—a quadratic twist of this L-parameter by a quadratic character”），特别是其深度等于 $d(\phi)$。于是非拟分裂酉群情形的深度保持性也得证。讲者在此结束报告并致谢。
+
+\begin{quote}
+“最后，利用 LLC 对 theta 提升的描述，我们可以证明……的深度等于 $\phi$ 的深度。……这就完成了证明。好，就讲到这里。我在这里停下。非常感谢大家。”\tv{00:55:13}
+\end{quote}
+
+\zm{讲者此处用符号 $\theta_\pi$ 指代的对象（theta 提升的表示、还是其 L-参数）在录音中并不清楚；本稿仅按口述的论证功能转述，不把它固定为某一条精确公式。原文 “zeta of phi” 疑为 “depth of $\phi$” 的误听，见 b043 的 uncertainty。}
+
+\textbf{这一节留下的东西：} 非拟分裂酉群的深度保持性被化为三件已有一切：Pan 的 theta 提升保深度、拟分裂酉群的主定理、以及 LLC 把 theta 提升的 L-参数写成二次扭曲。至此报告的主体证明完整。
+
+\subsection{问答中的边界与反例}
+
+\textbf{本节要回答的问题：} 讲者在问答中承认哪些不知道的地方？结果依赖哪些假设？有没有反例？
+
+讲者致谢后进入问答，录音只清楚收进讲者一侧的短回应，提问者的原话多未收进。就讲者所述，可整理出以下几点：
+
+\begin{enumerate}[label=(\arabic*)]
+\item 对某些追问，讲者答“对，正是这样，但我还没有算过”；又说“我不知道，因为我还没有考虑过这个问题”。由于提问缺失，\emph{具体所问为何不能确定}。\tv{00:56:37}
+\item 关于假设 $p$ 足够大，讲者说明它用在 DeBacker 的结果中；在半单下降的计算中不需要这个假设，仅 $p$ 为奇数就足够。\tv{00:57:24}
+\item 有问及半单下降与轨道积分的关系。讲者说半单下降给出的是通常轨道积分的相等性，因此他认为它比稳定轨道积分更精细；但他补充另一要点：我们聚焦的是支集落在正深度部分的测试函数。\tv{00:58:22}
+\item 讲者重申表示的深度可以理解为特征展开半径的大小。随后提到反例：在 Reeder 与 Yu 的论文中，有一个深度保持性的反例，他们用一个简单超尖点表示（simple supercuspidal representation）构造反例。录音中该反例所在群名被识作 “SUPQP”，完全不能确认，本稿不猜。最后讲者总结：这个问题取决于 $p$（剩余特征），但也严重依赖群的类型。\tv{00:59:14}\tv{01:00:32}
+\end{enumerate}
+
+\begin{quote}
+“所以事实上，在 Reeder 和 Yu 的论文中，有一个关于深度保持性的反例。……他们用一个简单超尖点表示构造了反例。……这个问题取决于 $p$，但也严重依赖于群的类型。”\tv{00:59:14}\tv{01:00:32}
+\end{quote}
+
+\textbf{这一节留下的东西：} 深度保持不是在所有群、所有剩余特征下都成立；Reeder--Yu 的反例说明群类型与 $p$ 都关键，而讲者本报告的主定理有明确的“$p$ 足够大、拟分裂、经典群”边界。问答中还有若干“尚未计算/尚未考虑”的明确空白，但对应问题文本缺失。
+
+\section{讲者留下的问题}
+
+以下只列讲者在本次录音中明说不知道、未计算、或明确指为困难而未见解决的事项；凡问答问题本身未被录清者，不臆造提问。
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{小剩余特征下 DeBacker 型结果是否需要 Jacobson--Morozov 定理。} 面对关于小 $p$ 的追问，讲者说不知道该性质是否仍成立：DeBacker 的证明关键用了剩余特征假设，因为用了有限域上 Lie 代数的 Jacobson--Morozov 定理，而该定理在小剩余特征下有反例；但他不知道这个定理对该证明是否必需，“所以我实际上并不知道”。\tv{00:31:49}\tv{00:33:05}
+\item \textbf{某些被追问的计算尚未做。} 问答中讲者至少两次答“还没有算过”“还没有考虑过，所以不知道”。录音未收清问题，不能确定所问的数学对象；这是本次录音范围所限。\tv{00:56:37}
+\item \textbf{其他经典群：非标准内视转移与标准内视的困难。} 证明中 $GL_N^\theta=G$ 的便利只属酉群。对 $SO_{2n+1}$ 只得到非标准内视转移，讲者说其困难与通常转移相差不大；对 $SO_{2n}$ 属标准内视但仍难描述转移。故“对其他经典群，本质困难仍然存在”，本报告没有宣称一般经典群的包内常值或逐成员保持。\tv{00:48:33}\tv{00:49:30}\tv{00:50:34}
+\item \textbf{深度保持的边界：反例存在。} Reeder--Yu 用简单超尖点表示构造了深度保持的反例（反例中的具体群名在录音中听写失真，不能确认）。讲者的结论是问题既依赖剩余特征 $p$，也严重依赖群的类型；因此“大 $p$、拟分裂经典群”的假设不是装饰。\tv{00:59:14}\tv{01:00:32}
+\item \textbf{包内常值性的一般情形未被本报告断言。} 讲者在一开始指出，先验地 $L$-包内表示的深度未必是常数；本报告只对酉群证明了常值性，对一般拟分裂经典群只证明最大值等于 $d(\phi)$。因此对非酉经典群，常值性仍是本次录音没有回答的问题。\tv{00:13:08}\tv{00:17:59}
+\end{enumerate}
+
+\section{术语与记号}
+
+下表列出本讲关键术语与人名记号，中文与 \texttt{source/terms.tsv} 一致；术语 ID 若在仓内 \texttt{01\_corpus\_zh/数语规范/TERMS.tsv} 有对应词条则填其编号，否则记“本条目新增”。表内数学均在数学模式中排版。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\toprule
+英文 / 记号 & 中文 & 术语 ID \\
+\midrule
+\endfirsthead
+\toprule
+英文 / 记号 & 中文 & 术语 ID \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+local Langlands correspondence & 局部 Langlands 对应 & T1171 \\
+depth & 深度 & 本条目新增 \\
+depth preservation & 深度保持性 & 本条目新增 \\
+irreducible smooth representation & 不可约光滑表示 & 本条目新增 \\
+Langlands parameter (L-parameter) & Langlands 参数（L-参数） & T1114 \\
+L-packet & L-包 & T1095 \\
+L-group & L-群 & 本条目新增 \\
+Langlands dual group & Langlands 对偶群 & T1111 \\
+Weil group & Weil 群 & T2164 \\
+Weil–Deligne group & Weil–Deligne 群 & 本条目新增 \\
+inertia subgroup & 惯性子群 & T1007 \\
+ramification filtration & 分歧滤过 & 本条目新增 \\
+building (Bruhat–Tits building) & Bruhat–Tits 建筑（大楼） & T0215 \\
+parahoric subgroup & parahoric 子群 & T1416 \\
+Moy–Prasad filtration & Moy–Prasad 滤过 & 本条目新增 \\
+positive depth & 正深度 & 本条目新增 \\
+tempered representation & 缓增表示 & T1999 \\
+endoscopic group & 内视群 & 本条目新增 \\
+twisted endoscopic group & 扭曲内视群 & 本条目新增 \\
+twisted character & 扭曲特征 & 本条目新增 \\
+endoscopic lift & 内视提升 & 本条目新增 \\
+endoscopic character relation & 内视特征关系 & 本条目新增 \\
+transfer (of test functions) & 转移（测试函数） & 本条目新增 \\
+test function & 测试函数 & 本条目新增 \\
+orbital integral & 轨道积分 & 本条目新增 \\
+matching orbital integrals & 匹配轨道积分 & 本条目新增 \\
+stable orbital integral & 稳定轨道积分 & 本条目新增 \\
+nilpotent orbital integral & 幂零轨道积分 & 本条目新增 \\
+Fourier transform & Fourier 变换 & T0707 \\
+Lie algebra & Lie 代数 & T1141 \\
+character expansion & 特征展开 & 本条目新增 \\
+distribution character & 分布特征 & 本条目新增 \\
+semisimple descent & 半单下降 & 本条目新增 \\
+involution $\theta$ & 对合 $\theta$ & 本条目新增 \\
+fundamental lemma & 基本引理 & 本条目新增 \\
+non-standard endoscopic transfer & 非标准内视转移 & 本条目新增 \\
+theta lift & theta 提升 & 本条目新增 \\
+local theta correspondence & 局部 theta 对应 & 本条目新增 \\
+quadratic twist & 二次扭曲 & 本条目新增 \\
+quadratic character & 二次特征标 & 本条目新增 \\
+supercuspidal representation & 超尖点表示 & T1929 \\
+simple supercuspidal representation & 简单超尖点表示 & 本条目新增 \\
+quasi-split & 拟分裂 & T1577 \\
+non-quasi-split & 非拟分裂 & 本条目新增 \\
+reductive group & 约化群 & T1642 \\
+smooth representation & 光滑表示 & T1803 \\
+parabolic induction & 抛物诱导 & T1411 \\
+Langlands quotient & Langlands 商 & 本条目新增 \\
+classical group & 经典群 & 本条目新增 \\
+unitary group & 酉群 & 本条目新增 \\
+symplectic group & 辛群 & 本条目新增 \\
+special orthogonal group & 特殊正交群 & 本条目新增 \\
+residual characteristic & 剩余特征 & 本条目新增 \\
+Jacobson–Morozov theorem & Jacobson–Morozov 定理 & 本条目新增 \\
+Harish-Chandra & Harish-Chandra & 本条目新增 \\
+counterexample for depth preservation & 深度保持性的反例 & 本条目新增 \\
+\end{longtable}
+\end{center}
+
+\textbf{主要记号约定（据录音整理，非白板逐符号核验）。}
+\begin{itemize}
+\item $\Irr(G)$：$G$ 的不可约光滑表示集合；$\Phi(G)$：$L$-参数的集合（模 $\hat G$-共轭）；$\Pi_\phi(G)$：对应 $\phi$ 的 $L$-包；$d(\pi)$、$d(\phi)$：表示与 $L$-参数的深度。
+\item $F$：$p$ 进域，特征 $p$；$G$：$F$ 上连通约化群，本讲主情形为经典群；$\hat G$：Langlands 对偶群；${}^LG=\hat G\rtimes W_F$：$L$-群；$W_F$、$I_F$：Weil 群与惯性子群；$I_F^{r^+}$：其滤过。
+\item $B(G)$：Bruhat--Tits 建筑；$G_{x,r}$、$G_{x,r^+}$：点 $x$ 处 parahoric 子群的 Moy--Prasad 滤过，$r^+=r+\varepsilon$（$\varepsilon>0$ 充分小）；$G_{r^+}=\bigcup_x G_{x,r^+}$；$\pi^{G_{x,r^+}}$：被其固定的向量空间。
+\item $\mathfrak g$：$G$ 的 Lie 代数；$C_c^\infty(\cdot)$：紧支集光滑函数空间；测试函数与特征函数 $\mathbf 1_{G_{x,r^+}}$；$\widetilde{\Theta}$：扭曲特征（本稿记法；录音对波浪号的具体含义只说到 “a twist at F”，见 b020）。
+\item $GL_N^\theta$：$GL_N$ 在对合 $\theta$ 下的不动点群；$SO_{2n+1}$、$SO_{2n}$、$Sp_{2n}$、$G^*$（拟分裂酉同伴）：均为讲者口述的经典群例子。
+\end{itemize}
+
+\section{时间轴}
+
+时间范围为 Bilibili \texttt{BV1Dv411y76y} p=2 的秒数换算（总长 3653 s）；主题与 \texttt{source/timeline.jsonl} 的 17 段一致，摘要为本讲记的中文概括。
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.045\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.395\linewidth}@{}}
+\toprule
+序号 & 时间范围 & 主题 & 一句话要点 \\
+\midrule
+\endfirsthead
+\toprule
+序号 & 时间范围 & 主题 & 一句话要点 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 00:00:00--00:01:27 & 开场：局部 Langlands 对应与深度保持性 & 讲者致谢并点题，设 p 进域与连通约化群，回顾局部 Langlands 对应。 \\
+2 & 00:01:27--00:06:39 & LLC 的陈述、已知情形与自然性之问 & 陈述有限纤维的对应及已知定理，追问刻画之外的自然性，引出深度保持。 \\
+3 & 00:06:39--00:09:18 & 一维情形：局部类域论与深度保持的原型 & 回顾一维局部类域论：单位滤过对应分歧滤过，深度只是自然数。 \\
+4 & 00:09:18--00:13:08 & 表示与 L-参数的深度：Moy–Prasad 滤过与惯性滤过 & 用 Moy--Prasad 滤过定义表示深度，用惯性滤过定义参数深度。 \\
+5 & 00:13:08--00:14:35 & 纲领：比较 L-包成员的深度与 L-参数的深度 & 以 L-包与参数为对象提出比较问题，并指出包内常值性并非先验。 \\
+6 & 00:14:35--00:19:17 & 既有结果与主定理：最大深度及酉群常值性 & 回顾 Yu 与 Ganapathy--Varma 的结果，陈述最大深度等式与酉群常值定理。 \\
+7 & 00:19:17--00:22:30 & 内视提升：归约到一般线性群的深度 & 借对偶群到一般线性群的嵌入定义内视提升，把问题化为比较其深度。 \\
+8 & 00:22:30--00:27:08 & 内视特征关系与「特征道尽一切」 & 回顾内视特征关系，提出把深度化为特征性质再比较的策略。 \\
+9 & 00:27:08--00:29:07 & 证明的两步：上下界夹逼与酉群常值性 & 证明分两步：先证最大深度下界，再对酉群证最小深度下界以得常值。 \\
+10 & 00:29:07--00:35:31 & 特征展开及其扭曲版本 & 回顾 Harish-Chandra--DeBacker 特征展开及最优半径，讨论扭曲版本与小特征问答。 \\
+11 & 00:35:31--00:40:42 & 第一步的完成与基本引理变体的陈述 & 以包中最大深度为半径展开特征之和，得第一步；陈述正深度基本引理变体。 \\
+12 & 00:40:42--00:43:55 & 用投影算子读出固定向量维数；归约到半单下降 & 特征函数作投影算子给出固定向量维数，从而把变体归约到半单下降。 \\
+13 & 00:43:55--00:47:33 & 半单下降：测试函数、对合与酉群特例 & 定义半单下降与对合不动点，说明它对正深度特征函数易算且酉群时即转移。 \\
+14 & 00:47:33--00:49:30 & 酉群特例的完成与非标准内视转移 & 酉群情形完成第二步；对奇正交群则只得到非标准内视转移。 \\
+15 & 00:49:30--00:50:34 & 其余经典群的困难：偶正交群与非标准内视 & 偶正交群仍属标准内视，但转移难描述，其他经典群本质困难未除。 \\
+16 & 00:50:34--00:56:37 & 非拟分裂酉群：经 theta 提升回到拟分裂情形 & 非拟分裂酉群经 theta 提升与 Pan 的深度保持、二次扭曲描述回到拟分裂情形。 \\
+17 & 00:56:37--01:00:53 & 问答与展望：反例、假设与未解问题 & 问答涉及小特征假设、未计算的问题、稳定轨道积分及 Reeder--Yu 的反例。 \\
+\end{longtable}
+\end{center}
+
+\section{方法与可信度}
+
+\textbf{底本与流程。} 原始音轨由主智能体以 faster-whisper large-v3 转写，raw 为 92 个片段（4484 词，0.94--3640.4 s），保存于本地 \texttt{\_local/asr/p02\_v3.json/.srt/.jsonl}（只在 \texttt{\_local}，不入库）。待日志出现 \texttt{DONE p02} 且全量 raw 到位后，在本条目目录运行 \texttt{python tools/segment.py 45 72} 得 48 块（30 段句末/时长规则切块，asr\_segments 之和为 92）；\texttt{en\_raw}、\texttt{t\_start}、\texttt{t\_end}、\texttt{frame}、\texttt{asr\_segments} 均未改。英文轻校（\texttt{en}）只改标点大小写、明显专名与数学术语误听，不润色成论文、不把后块句子搬到前块；中文（\texttt{zh}）逐块以轻校英文为底翻译，存疑处写〔?〕并在 \texttt{uncertainty} 说明。每块 raw 与 en 的字符/token 比与顺序经脚本抽查（英文 token 长度比 0.92--1.08，序列相似度最低 0.83），导出件 \texttt{corrections.tsv} 逐块登记改动。
+
+\textbf{ASR 的主要不确定处。} 逐块置信为 high 6、medium 34、low 8；low 的块是 b004、b005、b006、b027、b039、b044、b047、b048。典型问题包括：$\phi/\pi$、$J/G$ 等记号和希腊字母互串（b008、b014、b031--b043）；术语音近误听（parahoric/parabolic induction、local zeta/theta correspondence、semisimple distance/descent、new potent/nilpotent、real algebra/Lie algebra、character identity/relation、non-cursive/non-quasi-split、endoscopic rift/lift）；人名拼写（Yu、Mok、Wee Teck Gan、Lei Zhang、Ganapathy--Varma、M\'inguez、Adler--Coleman 等）；残问残答（b004--b006、b025--b026、b044--b048）与白板公式读数（扭曲特征展开的下标、$d(\pi_\phi)^+$、SO$_{2n}$ 情形的 $\theta$ 矩阵与 $sp_{2n}$ 群名、SUPQP 反例群名）。完整清单见 \texttt{source/review\_notes.md} 与 \texttt{source/BLK-012\_en\_zh.jsonl} 的 \texttt{uncertainty} 字段。
+
+\textbf{白板可读性与公开材料。} 只使用既有 8 张审阅帧（0001、0030、0120、0900、1800、2700、3300、3600 s）：它们证明全程是实体白板手写、无投影；其中 0030、0120、1800、2700、3300、3600 s 的少数英文关键词可辨，已用于核对 $\Irr(G)\to\Phi(G)$、内视提升、转移特征展开半径等主题，但 0900 s 帧几乎全白模糊，多处公式被遮挡或裁边。故本稿不逐页转写、不逐符号抄公式，凡公式均标明来自口述整理且置信 medium/low。公开材料只有 IMS--NUS 存档周表与摘要册第 7 页：只用于核对题名、讲者、日期与主题大语境，未把摘要中讲者未口述的具体定理写入讲记，也没有任何官方 slides/讲义可对照。
+
+\textbf{B 级边界与如何复核。} 本稿是 \textbf{B 级（可用待校，未达 A）}，不是定稿或可直接引用的数学陈述。未做的工作：未逐句回听音频，未对白板逐符号核验，未与讲者论文核对作者名、假设的精确表述与定理编号，未逐条核对中文术语在外部文献的译法。可能的错误来源：ASR 误听导致数学对象或作者名偏差；整理者据上下文轻校时把不确定读法当成确定词；中文翻译为意译，可能有误；章节概括可能带入整理者理解。复核建议：以 \texttt{BV1Dv411y76y} p=2 对应时间锚点回听原声，逐条检查 \texttt{uncertainty}；对照录像中可见白板核对记号（尤其 00:30:00、00:55:00 附近）；查讲者相关论文核对主定理的精确假设、Ganapathy--Varma 及扭曲特征展开的作者与原话。自动结构校验（JSONL 字段、raw 逐字拼接、时间轴连续、术语表、PDF 文本无源码泄漏等）的结果见 \texttt{source/verification.txt}；通过结构校验不等于数学上已核。
+
+\end{document}

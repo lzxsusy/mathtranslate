@@ -1,0 +1,406 @@
+% !TEX program = xelatex
+% BLK-014 · Jonathan Wang, The Drinfeld-Gaitsgory operator on automorphic functions
+% IMS–NUS Endoscopy and Beyond, 2019-01-02 · whiteboard report (BLK) · B level: usable, unverified
+% Source: large-v3 ASR (85 raw segments -> 45 blocks) + 10 probe-frame whiteboard reads.
+% Three XeLaTeX passes; tables injected from source/timeline.jsonl and source/terms.tsv.
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.65em}
+\linespread{1.15}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\setlength{\LTpre}{0.35em}
+\setlength{\LTpost}{0.35em}
+
+% All [t=hh:mm:ss] point into the real Bilibili video BV1Dv411y76y p=5 (00:00:00 = start).
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}\allowbreak}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small\textbf{整理者按：}#1}\par\smallskip}
+\newcommand{\Bun}{\mathrm{Bun}}
+\newcommand{\Loc}{\mathrm{LocSys}}
+\newcommand{\Eis}{\mathrm{Eis}}
+\newcommand{\CT}{\mathrm{CT}}
+\newcommand{\Ql}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\PSC}{\mathrm{PSC}}
+\newcommand{\wb}{\textsf{\small 白板}}
+
+\title{\bfseries 自守函数上的 Drinfeld–Gaitsgory 算子\\[4pt]
+\large The Drinfeld–Gaitsgory Operator on Automorphic Functions\\[8pt]
+\normalsize BLK-014 · 中译讲记 v1.0 · 质量等级 B（可用待校）}
+\author{Jonathan Wang（Jonathan David Wang）\\[2pt]
+\small Massachusetts Institute of Technology, USA}
+\date{2019-01-02 \quad 版本 v1.0（2026-12-18）}
+
+\begin{document}
+\maketitle
+
+\section{元数据摘要}
+
+\begin{center}\small
+\begin{longtable}{@{}p{0.145\linewidth}p{0.80\linewidth}@{}}
+\toprule
+编号 & BLK-014（\texttt{13\_lecture\_notes}，白板报告类） \\
+题名 & \emph{The Drinfeld–Gaitsgory Operator on Automorphic Functions}（自守函数上的 Drinfeld–Gaitsgory 算子） \\
+讲者/机构 & Jonathan Wang（Jonathan David Wang）／Massachusetts Institute of Technology, USA \\
+场合 & Mini Courses on the Langlands Program: Endoscopy and Beyond（IMS–NUS，2018-12-17 至 2019-01-04）；本讲为白板报告 \\
+日期/排程 & 2019-01-02，11:30--12:30（IMS–NUS 存档周表）；B 站上传日 2020-09-05 不是报告日 \\
+来源 & Bilibili \texttt{BV1Dv411y76y}，第 5 P，cid 232524604，页面时长 01:04:07（3847 s；播放流实测 3846.896 s） \\
+形态 & 1920×1080 报告厅单机位；\textbf{全程实体白板手写，无投影幻灯片}；镜头随讲者移动，部分板书被遮挡或字迹浅。没有公开讲义，只抽读 10 张探针帧作形态判定与少量核读，不是逐页转写 \\
+语言 & 音轨英语；讲记与译文中文；英文保留原始 ASR、轻校与中译三层对照 \\
+语料规模 & 45 个内容块，来自 85 段未改的 large-v3 原始分段（原始 5087 词，最后一段止于 3813.94 s，片尾约 33 s 静默）；主题时间轴 14 段；术语 56 条；本讲记 8 节 \\
+提取日期 & 2026-12-18 \\
+工具链 & 公开 Bilibili 视频（PyAV 解码）→ faster-whisper large-v3（CUDA float16，batch 8，VAD，1200 s 分 4 块）→ \texttt{tools/segment.py 45 72} → 逐块轻校英文与中译 → 探针帧目检与局部放大 → XeLaTeX/ctexart 三遍 → \texttt{export\_corpus.py}／\texttt{verify\_delivery.py} \\
+质量等级 & \textbf{B（可用待校，未达 A）}：ASR 草稿加语境轻校与逐块全译；未逐句回听，未系统逐符号核验白板公式，引用前回原录像 \\
+权利 & 原录像与白板图像版权归 IMS–NUS 与讲者；公开可得的只有会议周表与摘要册（2019-01-02 更新），没有公开讲义。录像帧与媒体只留在 \texttt{\_local/}，不入库；自产讲记与语料按仓内 A 类口径，讲者原话与板书摘录带时间锚点并署名 \\
+复核 & 2026-12-18：自动闸门输出见 \texttt{source/verification.txt}；整理者通读全部 45 块并逐块中译，亲看全部 10 张探针帧并放大核读；未做 A 级 30 处逐符号抽核 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\zm{本文件是\textbf{从录像语音转写与少量白板读图整理的中文讲记}，不是讲者审定的逐字稿，也不是任何公开讲义的中译（本讲没有公开讲义）。带方括号的 \texttt{[t=hh:mm:ss]} 都指向 Bilibili 视频 \texttt{BV1Dv411y76y} 第 5 P 的真实时间轴。白板摘录是整理者按探针帧读图，另行标明 \wb{} 与读图时刻；它与“讲者说了什么”分开处理。}
+
+\section{导读}
+
+\noindent 据录音转写与白板读图：本讲要把几何 Langlands 中 Drinfeld–Gaitsgory 的“重整化 Verdier 对偶”（一个范畴等价）翻译成经典自守函数上的显式“奇异”算子。讲者从数域／函数域自守形式、$\Bun_G$ 与函数—层字典讲动机，再用常数项 $\CT_B$、伪 Eisenstein 级数 $\Eis_B$ 与交织算子的逆 $R_B^{-1}$ 定义 $L=\mathrm{id}-\Eis_{B^-}R_B^{-1}\CT_B$：它在尖点形式上为恒等，在伪 Eisenstein 级数上变为负的相反 Borel 版本，并与 Hecke 算子相容。讲者明言仍不知道 $L$ 在经典理论中扮演什么角色；其积分核是 $\Delta_*\Ql$ 的几何 Frobenius 迹。公开摘要提到的 Deligne–Lusztig 对偶与上同调对偶，在本次 ASR 转写中未见展开。
+
+\section{论证线}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 开场提出一个“具体问题”：它属于经典自守形式，即自守空间 $[G]=G(A)/G(F)$ 上的函数（讲者原话用右陪集记号），动机来自更几何的自守形式理论。\tv{00:00:00}
+\item 数域与函数域 $F=\mathbb F_q(X)$ 对照：对每个闭点取 $G(\mathcal O_v)$-不变（非分歧）函数后，$[G]$ 的相应空间等同于模叠 $\Bun_G$ 的 $\mathbb F_q$-点；$\Bun_G$ 是 $X$ 上 $G$-丛的模叠。\tv{00:02:41}
+\item Grothendieck 的函数—层字典（取 Frobenius 迹）把层变成函数；Drinfeld–Gaitsgory 的重整化 Verdier 对偶 $D^{\mathrm{ren}}$ 是范畴等价，讲者称其为几何 Langlands 中根本且“不可避免”的等价，并由它得到非分歧紧支函数到光滑函数的算子雏形。\tv{00:06:50}
+\item 讲者说字母 $L$ 是随意选的；把定义推广到任意整体域上从 Schwartz 空间到自守形式，提出主问题“$L$ 在经典理论中扮演什么角色”，并明确说还不知道答案；在尖点形式上 $L$ 就是恒等。\tv{00:11:43}
+\item 正式设定 $F$ 整体域、$G$ 分裂连通约化（本次多取 $SL_2$）；常数项 $\CT_B$ 沿 $U$ 积分，伪 Eisenstein 级数 $\Eis_B$ 是其伴随；把速降条件拆成 $y\to\infty$ 的 $\Ccal_{B,-}$ 与 $y\to0$ 的 $\Ccal_{B,+}$。\tv{00:28:54}
+\item 标准交织算子 $R_B$ 方向与所需相反；它由沿幂幺根基的积分给出、白板把“等于局部因子张量积”加上引号。$G=SL_2$ 时局部情形化为去掉原点的仿射平面沿不过原点超平面的 Radon 变换；整体 $R_B$ 是同构，证明先证局部同构并给显式逆，阿基米德情形需要 $K$-有限性。\tv{00:35:05}
+\item 显式算子 $L=\mathrm{id}-\Eis_{B^-}R_B^{-1}\CT_B$；白板给出 $Lf=f$（$f$ 尖点）与 $L\circ\Eis_B(\varphi)=-(\Eis_{B^-}\circ R_B^{-1})(\varphi)$，两算子有相同 Mellin 变换。一般 $G$ 是遍及标准抛物子的交错和；像是“伪紧支”$\PSC$，在像上逆很简单，$L$ 是单射。\tv{00:47:04}
+\item 积分核 $b$ 与 Drinfeld 合作：$SL_2$ 情形及一般分裂 $G$ 的单独论文表明 $b$ 是 $\Delta_*\Ql$ 的几何 Frobenius 迹；$\Delta_!\Ql$ 经 Grothendieck–Lefschetz 给恒等，Drinfeld–Gaitsgory 用 $\Delta_*$ 在导出范畴层面定义 $D^{\mathrm{ren}}$ 并证明等价，而 $\Delta_!$ 给通常 Verdier 对偶。谱侧 Serre 对偶给等价，经几何 Langlands 相容性猜想应成交换图。\tv{00:58:18}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{开场：一个具体的问题与数域—函数域对照}
+
+\textbf{本节要回答的问题：}报告要提的“具体问题”属于哪个数学世界？函数域一侧如何从自守空间 $[G]$ 走到 $\Bun_G$，又为何要引入层？\tv{00:00:00}
+
+开场白后，讲者把他的问题定位在经典自守形式。据 \tv{00:00:00} 的转写：\emph{“So the question lives in the world of classical automorphic forms... automorphic forms, I mean functions on the automorphic space, which I want to be denoting by bracket G, of G of A mod G of F.”} 即他所说的自守形式是自守空间 $[G]=G(A)/G(F)$ 上的函数（这是讲者的右陪集写法；通常也写成 $G(F)\backslash G(A)$）。随后他说明动机来自“更几何的”自守形式理论，并指出 Tony 在先前报告里提过，这里再回顾。
+
+在 \tv{00:02:41} 附近他说 $F$ 是某个有限域上光滑射影曲线的函数域，并解释函数域一侧的“非分歧函数”：不是整个 $[G]=G(A)/G(F)$，而是再对每个闭点 $v\in|X|$ 的极大紧子群取不变。他观察到的等同由白板 \tv{00:10:00} 的全景看得最清楚（整理者读图，不是官方讲义）：
+
+\begin{quote}\small
+\textbf{\wb{}（$t\approx00{:}10{:}00$，整理者读图）：}左框 “automorphic forms over number field”，其下 “functions on $[G]=G(A)/G(F)$”；中框 “automorphic forms on $F=\mathbb F_q(X)$”；中框下
+\[
+[G]\Big/\prod_{v\in|X|}G(\mathcal O_v)\ \cong_{\mathrm{Weil}}\ \Bun_G(\mathbb F_q),
+\qquad
+\Bun_G=\text{moduli stack of }G\text{-bundles on }X .
+\]
+右框 “l-adic sheaves on $\Bun_G$” 与中框之间有双向箭头，上写 “Grothendieck functions--sheaves”。
+\end{quote}
+
+\noindent 讲者把这一步归于“他们观察到”，并说 $\Bun_G$ 是 $X$ 上 $G$-丛的模叠；就本报告而言，可以把 $\Bun_G$ 几乎就当作那个自守空间。接下来的关键词是 \textbf{Grothendieck 的函数—层字典}：从一个层取 Frobenius 的迹，就得到一个函数；反过来字典也让函数对应到 $\ell$-adic 层。到 \tv{00:04:16} 他再往前走一步：$\ell$-adic 层与 $D$-模之间有类比（“波浪号”表示类比），在有限域上若限制到反常层（perverse sheaves），Riemann–Hilbert 使其成为真正的等价；但 $D$-模的自然底域是复曲线，而且我们可能想走出反常层的范围，因此这只是一条引导性的对应。
+
+这一节留下的东西：数域与函数域的对照；$[G]$ 上非分歧函数 $\leftrightarrow\big(\Bun_G(\mathbb F_q)\big)$ 上的函数；函数—层字典与 $\ell$-adic 层／$D$-模的类比。它们是下一节几何 Langlands 动机的入口。
+
+\subsection{几何 Langlands 动机：重整化 Verdier 对偶}
+
+\textbf{本节要回答的问题：}$D^{\mathrm{ren}}$ 是什么样的函子，为什么讲者说它在几何 Langlands 中“根本且不可避免”，它又如何给出自守函数的算子 $L$？\tv{00:05:28}
+
+讲者在 \tv{00:05:28} 说这里是几何 Langlands 纲领所在；该纲领最初由 Drinfeld 和 Langlands 倡导（ASR 把 Langlands 误听为 Lamont），现在有许多人研究。他说不需要谈技术细节，要点是：几何地拥有层之后，能看到比函数层面更多的东西。下面是他对 Drinfeld–Gaitsgory 函子的介绍（\tv{00:06:50} 起）：它可被看作一种\textbf{重整化的 Verdier 对偶}（REN 即 renormalized）；$D$ 表示 $D$-模范畴（也可想成 $\ell$-adic 层的某个导出范畴）；上标 “check” 表示某种对偶范畴（口述记号，ASR 不能确认其精确写法），只是与自身对偶略有不同。它并不恰好是 Verdier 对偶，而是接近的东西；重要的是它是\textbf{范畴的等价}，并且在几何 Langlands 视角下是真正基本的等价。\tv{00:08:08} 的他进而说：在这个 $\ell$-adic 层的框框里用函数—层字典，若把 $\Bun_G$ 视作自守空间，就得到一个真正的算子，从 $[G]$ 上非分歧的紧支函数送到所有光滑函数。这一段的板书见 \tv{00:10:00} 的 “Overview” 栏：
+
+\begin{quote}\small
+\textbf{\wb{}（$t\approx00{:}10{:}00$，整理者读图；上标读作对偶 $\vee$）：}
+\[
+D^{\mathrm{ren}}:\ D(\Bun_G)^\vee\ \xrightarrow{\ \sim\ }\ D(\Bun_G)
+\quad\text{（下注 “fundamental equivalence”）};
+\]
+其下写 “functions/sheaves”，并画
+\[
+C_c^\infty([G])^K\ \longrightarrow\ C^\infty([G])^K,
+\qquad\Downarrow
+\qquad
+L:\ S([G])\ \longrightarrow\ \Acal([G])\quad\text{（下注 “over any global F”）}.
+\]
+\end{quote}
+
+\noindent \zm{白板把上方 $D^{\mathrm{ren}}$ 的“基本等价”与下方函数空间的箭头上下对齐；“check”的语音转写与板书 $\vee$ 之间的对应是整理者的判断，ASR 此处不确定。}
+
+到 \tv{00:09:20} 讲者说他可以把这一定义推广，使它有意义地定义为从任意整体域上自守函数的 \textbf{Schwartz 空间}（ASR 多次误作 “short space”）到自守形式空间的算子；他连说这“稍微出人意料”。他还开玩笑说选择字母 $L$ 纯属随意（某天用光了别的字母）。至于为何符号用带 “check” 的“对偶范畴”、为何两个空间不完全相同，他承认完整解释要留到后面；并预告之后会看到这是一个单射，其像比整个空间小。
+
+这一节留下的东西：$D^{\mathrm{ren}}:D(\Bun_G)^\vee\leadsto D(\Bun_G)$ 是重整化 Verdier 对偶型的基本等价；函数—层字典把它翻译成 $C_c^\infty([G])^K\to C^\infty([G])^K$ 与 $L:S([G])\to\Acal([G])$ 的启发。
+
+\subsection{\texorpdfstring{从几何回到经典：主问题、$SL_2$ 设定与函数空间}{从几何回到经典：主问题、SL2 设定与函数空间}}
+
+\textbf{本节要回答的问题：}离开几何范畴后，讲者对算子 $L$ 提的唯一主问题是什么？他在经典一侧的工作设定与函数空间是什么？\tv{00:09:20}
+
+讲者在 \tv{00:09:20} 至 \tv{00:13:05} 说明：字母 $L$ 没有深意；左空间与右空间“由不同的东西生成”，支集条件也有变化；在尖点形式上不会得到有趣的东西，因此 $L$ 实际上是“以某种特定方式处理 Eisenstein 级数”。他决定从经典一侧先定义 $L$，并说定义可能显得像凭空拽出，但请记住后面会解释其几何来源。本讲最明确的主问题由他亲口说出：
+
+\begin{quote}\small
+\textbf{讲者原话（\tv{00:11:43}，ASR 轻校）：} “The question really is, what role does this operator L play in the classical theory? So I still don't know the answer to this question. So it's an actual question.”
+\par\smallskip
+译：真正的问题是：这个算子 $L$ 在经典理论中扮演什么角色？我仍然不知道这个问题的答案，所以这是一个真正的问题。
+\end{quote}
+
+\noindent 他随即补充：在定义之前就可指出，若限制到尖点形式（cusp forms），这个算子就是恒等。\tv{00:13:05} 又说虽然起源是几何 Langlands，但这里很多事在经典图景中就能看到。
+
+正式设定在 \tv{00:14:22}：$F$ 是整体域，$A$ 是阿代尔环；为本次报告，$G$ 一般只取 $SL_2$（一般 $G$ 是分裂、连通、约化的）。他给了一个明确的保留：\textbf{对一般 $G$ 的某些解析结果，他没有在数域情形核查过}。\tv{00:15:26} 解释：函数域情形没有分析，一切是组合学以及关于不同锥与格的问题，所以函数域上所有组合问题都已解决；数域情形还有解析工作要做。\tv{00:17:07} 定义 $\Acal$ 为 $[G]$ 上一个特定的自守形式空间：$K$ 是标准极大紧子群，$\Acal$ 是光滑 $K$-有限、具有\textbf{一致适度增长}（即各阶导数被同一个多项式界住）的函数。它里面是 \textbf{Schwartz 空间}：光滑 $K$-有限、所有导数在尖点处速降的函数。关于 $SL_2(\mathbb A_{\mathbb Q})$ 的极大紧子群，ASR 把讲者的口述记成了 “SL2 times SLO for all the places”，无法可靠还原，整理者不在此补写。
+
+到 \tv{00:18:02} 他说在通常（秩一）的图景里只有一个方向，要求各阶导数在 $y\to\infty$ 方向速降。$L$ 将把 Schwartz 函数送到自守形式；这样的算子已有一个候选者——自然包含（identity），但 $L$ 并不是它。$L$ 与恒等相差不太远：它是在恒等上加上“边界贡献”来修正。
+
+这一节留下的东西：主问题（$L$ 的经典角色，讲者明言未知）；在尖点形式上 $L=\mathrm{id}$；整体域、$G=SL_2$（一般分裂连通约化，数域解析待核）、$\Acal$、Schwartz 空间 $S([G])$ 与“恒等加边界修正”的定义动机。
+
+\subsection{常数项与伪 Eisenstein 级数：两类增长条件}
+
+\textbf{本节要回答的问题：}“边界贡献”中的两个基本算子 $\CT_B$ 与 $\Eis_B$ 如何定义、彼此是什么关系，为何要区分 $\Ccal_{B,-}$ 与 $\Ccal_{B,+}$？\tv{00:19:26}
+
+讲者用 \tv{00:19:26} 起约四分钟复习常数项与伪 Eisenstein 级数。他强调此处的设定略有不同：\textbf{不固定特征形式}（eigenforms），而且会有“某种奇特的支集条件”，所以复习是为了突出这些面向；他只在 $SL_2$ 下陈述，但相关组合学对一般 $G$ 也可以或已经算出。\tv{00:21:28} 起描述常数项算子：它是从自守函数到 $\Ccal_B$ 的映射，$\Ccal_B$ 是 $G(A)$ 模 $T(F)U(A)$ 上的光滑 $K$-有限函数。几何上可把它看成“拉回—前推”：先从 $G(A)/G(F)$ 拉回到只模 $N(F)$（只模掉水平平移）的函数，再沿 horocycle（极限圆）积分（前推）。他画的图是对 $F=\mathbb Q$ 的。若从紧支函数出发，所得常数项的支集只在向下的方向（靠近零），在无穷远没有支集。
+
+把紧支函数换成 Schwartz 函数也有类似结论（\tv{00:23:01}）：常数项限制到 Schwartz 空间后落在子空间 $\Ccal_{B,-}$，即 $\Ccal_B$ 中在 $y\to\infty$ 方向各阶导数速降的函数。\tv{00:25:12} 他说 $\Ccal_B$ 中函数有两个方向 $y\to\infty$ 与 $y\to0$；若要求 Schwartz，则希望两个方向都速降，但他把这两个条件拆成两个子空间。接着是伴随算子：从 $\Ccal_B$ 中紧支或 Schwartz 函数送到整个自守函数空间，这就是\textbf{伪 Eisenstein 级数}。\tv{00:27:11} 补充其收敛性：它不仅对紧支函数收敛，只要从 $\Ccal_{B,+}$（$y\to0$ 方向速降）出发就收敛；$\Ccal_B$ 中的函数应处处适度增长（他自嘲没把这一点写上），除此之外不需要别的条件，因为 $\CT_B$ 与 $\Eis_B$ 是伴随算子，只要能与 $\Ccal_{B,-}$ 配对积分即可。
+
+白板在 \tv{00:30:00} 的正面帧最清楚，与上面的口述可互相印证（整理者读图）：
+
+\begin{quote}\small
+\textbf{\wb{}（$t\approx00{:}30{:}00$，整理者读图；$C_{B,c}$ 表示紧支部分）：}
+\[
+\CT_B:\ S([G])\longrightarrow \Ccal_{B,-},\qquad
+\Ccal_{B,-}=\bigl\{\text{functions in }\Ccal_B\text{ of moderate growth,}
+\]
+\[
+\text{rapidly decreasing in }y\to\infty\bigr\};
+\qquad
+\Eis_B(\varphi)(g)=\sum_{B(F)\backslash G(F)}\varphi(\gamma g);
+\]
+\[
+\Eis_B:\ \Ccal_{B,+}\longrightarrow\Acal([G]),\qquad
+\Ccal_{B,+}=\bigl\{\text{functions in }\Ccal_B\text{ rapidly decreasing as }y\to0\bigr\};
+\]
+\[
+S([G])\ \xrightarrow{\ \CT_B\ }\ \Ccal_{B,-}\ \dashrightarrow\ \Ccal_{B,+}\ \xrightarrow{\ \Eis_B\ }\ \Acal([G]).
+\]
+\end{quote}
+
+\noindent 白板在 \tv{00:40:00} 另写一般定义 $\CT_B:\Acal([G])\to\Ccal_B$，
+\[
+\CT_B(f)(g)=\int_{[U]}f(ug)\,du,
+\]
+并注明它是 $\Eis_B$ 的伴随（板书缩写为 “[MW] pseudo-Eis”，讲者口中相应的人名被 ASR 转成 “Moglen-Walsperge”，不能可靠还原，整理者不补）；同帧还有 “$K$-finiteness important” 与 “Rmk $F_v$ Archimedean: Mellin inversion and formulas (Wallach, Goro…)” 的残片。
+
+这一节留下的东西：$\CT_B$ 的积分定义与几何拉回—前推图景；$\Eis_B(\varphi)(g)=\sum_{B(F)\backslash G(F)}\varphi(\gamma g)$ 的求和定义；$\Ccal_{B,-}$（$y\to\infty$ 速降）与 $\Ccal_{B,+}$（$y\to0$ 速降）以及 $S([G])\xrightarrow{\CT_B}\Ccal_{B,-}$、$\Ccal_{B,+}\xrightarrow{\Eis_B}\Acal([G])$。还缺 $\Ccal_{B,-}$ 与 $\Ccal_{B,+}$ 之间的算子。
+
+\subsection{\texorpdfstring{标准交织算子 $R_B$：方向、局部 Radon 变换与整体同构}{标准交织算子 RB：方向、局部 Radon 变换与整体同构}}
+
+\textbf{本节要回答的问题：}$R_B$ 为什么方向与 $L$ 所需相反？它的积分定义是什么，局部与整体有什么关系，$G=SL_2$ 时同构性靠什么证明？\tv{00:28:54}
+
+讲者把前面的链画成图后指出：$\CT_B$ 把 Schwartz 函数送到 $\Ccal_{B,-}$，$\Eis_B$ 把 $\Ccal_{B,+}$ 送回自守函数；要定义 $L$ 就需要一个在 $\Ccal_{B,-}$ 与 $\Ccal_{B,+}$ 之间走的算子。而标准交织算子虽然正是这两个（带相反 Borel 的）空间之间的对象，它的方向却\textbf{与所需相反}（\tv{00:28:54}、\tv{00:30:23}）。他说“所以要取 to its opposite”，所以才需要逆。“这个算子真正定义在这两个空间之间”；在 \tv{00:31:19} 他写出所考虑的空间 $G(A)$ 模 $U^-(A)$ 模 $T(F)$，并说若想让函数在 $U(A)$ 下不变，就沿幂幺根基积分。
+
+关键的“加引号等号”在此出现：与之前沿 $[U]=U(F)\backslash U(A)$ 的常数项不同，交织算子只是对 $U$ 的\textbf{阿代尔点} $U(A)$ 积分，因此它“真正是局部积分的乘积”。\tv{00:32:36} 他解释：整体空间有对 $T(F)$ 的不变性，局部空间没有，所以这些空间略有不同；但整体交织算子本质上是局部的乘积。通常的交织算子是在\textbf{固定特征}（character）之后看的，这里他考虑的是不固定特征的空间；两者的关系由 \textbf{Mellin 变换}给出。字母 $R$ 在这里代表 \textbf{Radon 变换}。因为 $G=SL_2$ 时，$SL_2$ 模掉幂幺根基等同于去掉原点的仿射平面。
+
+\tv{00:34:09} 他于是看局部交织算子：取仿射平面上的函数，沿超平面积分；仿射平面的超平面本身也等同于仿射平面，但这里\textbf{不过原点的超平面才被考虑}——这正是去掉原点的“穿孔”条件。\tv{00:34:09} 与 \tv{00:39:27} 之间的白板有一行被右边框切掉，整理者只能读到 $R_B:\Ccal_{B,-}\to\cdots$、$R_B(\varphi)=\int_{U(A)}\cdots$、$R_B\;\text{``}{=}\text{''}\;\bigotimes_v R_{B,v}$ 与 $R_{B,v}:\Ccal_+([U_v\backslash G\cdots)$。讲者称这种表述在两个方面都“略微非标准”：数论上因为不固定特征，几何分析上因为 $G/U$ 带来穿孔条件。
+
+解析结果是（\tv{00:35:05}）：
+
+\begin{quote}\small
+\textbf{讲者原话（\tv{00:35:05}，ASR 轻校）：} “And so the analytic result is that for G equals SL2, this global operator, once you define it between these two particular spaces, is an isomorphism. And also, so because it's SL2, you can give explicit formulas for each of the local. So the way it's proved is you really first prove that all of the local operators are also isomorphisms.”
+\par\smallskip
+译：解析结果是：当 $G=SL_2$ 时，这个整体算子一旦定义在这两个特定空间之间，就是同构。而且因为它是 $SL_2$，可以对每个局部算子给出显式公式。证明的方式是：先证明所有局部算子也都是同构。
+\end{quote}
+
+\tv{00:36:11} 起他继续解释各局部逆的显式公式，以及“把所有局部空间张量起来并不直接得到整体空间”这一困难（语音转写此处非常破碎，出现 “quotation/quote” 等词，疑为“加引号的等号”的误听；本讲记只按可辨内容概述，见 \texttt{uncertainty} 与 \texttt{review\_notes.md}）。\tv{00:38:06} 他给出一条重要提醒：\textbf{无论非阿基米德还是阿基米德位点，$K$-有限性都至关重要，否则这个同构不成立}；在阿基米德位点的证明用到已知公式。
+
+这一节留下的东西：$R_B$ 由沿 $U(A)$ 的积分给出，方向为 $\Ccal_{B,-}\to\Ccal_{B,+}$（与 $L$ 中需要的 $R_B^{-1}$ 相反），启发式地 $\bigotimes_v R_{B,v}$；$G=SL_2$ 时 $R_B$ 在同构意义下可逆，局部有显式逆，并用 $K$-有限性。
+
+\subsection{局部逆的公式、Gindikin–Karpelevich 公式与渐近—邻近循环}
+
+\textbf{本节要回答的问题：}局部交织算子的已知公式来自哪里？一般情形与 $SL_2$ 之外的结果做到什么程度？逆的积分核与对称空间上的什么操作有关？\tv{00:39:27}
+
+\tv{00:39:27} 讲者回顾文献：一旦固定特征并对特定的 $K$-型，交织算子有已知公式；更早就有人知道，但最方便的参考文献是 \textbf{Wallach 在 Corvallis 的文章}，复情形下还有 \textbf{Duflo} 的一篇文章。\tv{00:40:44} 他说陈述对任意抛物子群及其对侧都成立；对任意 $G$，他没有在阿基米德情形核查过，但限制到非分歧函数时已核对（“抱歉，任意 $P$”）。\zm{这一句 ASR 为 “it's checked if you restrict to unramified functions, sorry, arbitrary P”，整理者按字面照译，未把 two 句子合并成更强的定理。} 他说明非分歧情形的结果由 \textbf{Gindikin–Karpelevich 公式}推出，这里可以用 \textbf{Harish-Chandra 变换}；非分歧的特别之处正是有 Harish-Chandra 变换。\tv{00:42:07} 接上句：更一般、非分歧之外的公式属于 \textbf{Knapp 和 Zuckerman}。但他提醒解析部分要小心如何陈述；非阿基米德域情形他说“everything is proof”（ASR 如此，语义不明），并与某些有趣的其他工作相关。
+
+接着是几何解释。\tv{00:42:07} 起：若要找逆的描述，逆的\textbf{积分核}是一个分布；从 $G\bmod U^-$ 走到 $G\bmod U$，所以它是乘积空间上的分布，而交织算子是某种相对于 Levi $M$（$P$ 的 Levi）的扭曲等变对象。\tv{00:43:41} 他把这与他人工作对照：在群的情形是 \textbf{Bezrukavnikov–Kazhdan}，更一般的球簇（spherical variety）情形是 \textbf{Sakellaridis–Venkatesh}；他们研究某种 \textbf{asymptotics（渐近）}，即从 $G$ 上的分布到边界退化上的分布。几何上这是 $G$ 的边界退化，或把 $G$ 看成对称空间。\tv{00:45:25}：渐近是某种 \textbf{nearby cycles（邻近循环）}型操作；若取群中单位元处的 delta 函数的渐近，就得到逆交织算子的积分核。他总结这是“逆 Radon 的东西”，本质上是关于对称空间上函数退化的问题。
+
+有了这个结果，\tv{00:45:25} 末他宣布终于可以定义 $L$：从恒等出发，取常数项修正它，再复合逆交织算子；下一节接着把结果送回自守形式。此外 \tv{00:51:59} 他说在像空间上逆非常简单，是 \textbf{Aubert 对合}的更直接类比（ASR 把 involution 误作 evolution）；因为逆落在 Eisenstein 级数收敛的部分，所以没有交织发生，只要真的先取常数项再作用 Eisenstein。
+
+这一节留下的东西：Wallach、Duflo、Knapp–Zuckerman 等局部公式线索；Gindikin–Karpelevich 公式与 Harish-Chandra 变换用于非分歧情形；逆核＝单位元 delta 的渐近＝nearby cycles 型对象；Levi $M$ 的扭曲等变性与 Bezrukavnikov–Kazhdan、Sakellaridis–Venkatesh 的对照；以及“先 $\CT_B$ 再 $\Eis_B$”的像上逆与 Aubert 对合的类比。
+
+\subsection{\texorpdfstring{显式算子 $L$：公式、像空间、逆与单射}{显式算子 L：公式、像空间、逆与单射}}
+
+\textbf{本节要回答的问题：}$L$ 的最终公式是什么？它在尖点形式、伪 Eisenstein 级数上各取什么值？它的像如何刻画，为什么是单射？\tv{00:47:04}
+
+\tv{00:47:04} 他把逆交织算子接回：用伪 Eisenstein 级数把函数送回自守形式，于是得到从 Schwartz 函数到自守函数的算子。一般地，它是遍及所有标准抛物子群的一个\textbf{交错和}；但对 $SL_2$ 只有 Borel 情形，即下一节白板上的公式（\tv{00:48:46} 起口头描述，白板 \tv{01:00:00} 写出）：
+
+\begin{quote}\small
+\textbf{\wb{}（$t\approx01{:}00{:}00$，整理者读图；ASR \tv{00:47:04} 起与 \tv{00:48:46} 的口述给出同样的定义与符号）：}
+\[
+\boxed{\ L:=\mathrm{id}-\Eis_{B^-}\,R_B^{-1}\,\CT_B\ }
+\]
+\[
+\bullet\ Lf=f,\quad f\ \text{cusp};
+\qquad
+\bullet\ L\circ\Eis_B(\varphi)=-\bigl(\Eis_{B^-}\circ R_B^{-1}\bigr)(\varphi),
+\quad \varphi\ \text{compactly supported}.
+\]
+白板用两支弯箭头分别指向 $\Eis_B$ 与 $\Eis_{B^-}\circ R_B^{-1}$，注 “these operators have same Mellin transform”；顶端写 $S([G])\to\Acal([G])\quad G(A)$-equivariant。
+\end{quote}
+
+\noindent 逐条解释：$f$ 是尖点形式时 $\CT_B f=0$，故 $Lf=f$；若 $\varphi$ 例如紧支，则 $L\circ\Eis_B(\varphi)$ 中恒等项减去 $\Eis_{B^-}R_B^{-1}\CT_B\Eis_B(\varphi)$，利用 $\CT_B\circ\Eis_B(\varphi)=\varphi$ 得第二条；讲者先漏说负号，随即补上 “Sorry, there's a minus.”。\tv{00:48:46} 起他解释两条公式的关联：由 Eisenstein 级数的通常函数方程，括号中的两个算子有相同的 Mellin 变换（或解析延拓到同一 Mellin 变换），所以看起来几乎一样；但它们在纯 Eisenstein 级数上其实未定义，差别在于“移动积分路径”（shifting contours）。这里只是类比：如果存在直接关系会很有意思。\tv{00:48:46} 还提到 $L$ 与 \textbf{Hecke 算子相容}，以及它“使类比更精确”。最后他说 $L$ 是一个\textbf{单射}（\tv{00:48:46} 这一块的末句；该块覆盖到 00:50:36）。
+
+像空间的描述见 \tv{00:50:49}：像是 $\PSC$，代表 \textbf{pseudo-compactly supported}（伪紧支）。讲者提醒这是更多来自函数域的记号，因为数域上没有任何东西是紧支的。若用 $\PSC$ 记像，则可显式刻画为 $\Acal$ 中那些常数项实际落在 $\Ccal_{B,+}$ 里的函数；回忆对 $SL_2$，Schwartz 空间恰是 $\Acal$ 中常数项落在 $\Ccal_{B,-}$ 里的函数。他说不清楚的地方见 ASR “So somehow A is this subspace…”（原文如此，指代待核）。\tv{00:51:59}：若从像里的函数出发，逆有非常简单的公式：因为落在 Eisenstein 级数收敛的部分，没有交织发生，\emph{字面上取常数项然后作用 Eisenstein} 即可；这是 Aubert 对合更直接的类比。\tv{00:53:52} 他说前面已确立“这个算子是一个等价，在两个不同的自守形式子空间之间”（ASR 作 “an equivalent Between…”），随即转回几何来源：若问 $L$ 的积分核，它是 $[G]\times[G]$ 上的分布；限制到非分歧函数时，因为非分歧，这个核等同于一个光滑函数。这与上一节“单射、像 $\PSC$、像上逆很简单”合在一起，是讲者对 $L$ 结构的完整刻画。
+
+这一节留下的东西：$L=\mathrm{id}-\Eis_{B^-}R_B^{-1}\CT_B$；尖点形式上恒等；紧支 $\varphi$ 的伪 Eisenstein 级数上为 $-(\Eis_{B^-}\circ R_B^{-1})(\varphi)$；两算子的 Mellin 变换／函数方程／移动积分路径解释；与 Hecke 算子相容；$L$ 是单射，像 $\PSC$ 由常数项落入 $\Ccal_{B,+}$ 刻画，像上的逆是先 $\CT_B$ 后 $\Eis_B$；一般 $G$ 为遍及标准抛物子的交错和。
+
+\subsection{\texorpdfstring{积分核 $b$、Drinfeld 合作的结果与几何 Langlands 回望}{积分核 b、Drinfeld 合作的结果与几何 Langlands 回望}}
+
+\textbf{本节要回答的问题：}非分歧情形下 $L$ 的光滑积分核 $b$ 是什么几何对象的 Frobenius 迹？为什么是 $\Delta_*\Ql$ 而不是 $\Delta_!\Ql$？这与 Drinfeld–Gaitsgory 的重整化对偶及谱侧的 Serre 对偶如何对应？\tv{00:54:55}
+
+\tv{00:54:55} 讲者把核记作“小 $b$”，属于 $C^\infty([G]\times[G])$（ASR 说 “G times G”，按上文的 $[G]$ 理解，整理者标疑），是 $K\times K$-不变的。由函数—层字典，它就是 $\Bun_G(\mathbb F_q)\times\Bun_G(\mathbb F_q)$ 上的光滑函数。他宣布的\textbf{与 Drinfeld 合作的结果}是（ASR 原话）：对 $SL_2$ 情形是 joint with Drinfeld，一般分裂 $G$ 则在另一篇单独论文中；这个积分核真正来自函数—层字典，是 $\Bun_G\times\Bun_G$ 上某个 $\ell$-adic 复形的\textbf{几何 Frobenius 的迹}。\tv{00:56:55} 他说明：这里 $\delta$ 是沿对角线从 $\Bun_G$ 到两份 $\Bun_G$ 的映射，$Q$-bar（ASR 作 “Kyo bar”，按白板读作 $\Ql$）是一份 $\Bun_G$ 上的常数层；因此该复形是 $\Delta_*\Ql$。白板在 \tv{01:03:20}（即 $t\approx63{:}20$）的末段写着（整理者读图）：
+
+\begin{quote}\small
+\textbf{\wb{}（$t\approx01{:}03{:}20$，整理者读图）：}
+\[
+\text{Thm (Drinfeld--W., }G=SL_2;\ \text{w. }G\text{ split)}
+\]
+\[
+b\ \text{is trace of geom.\ Frob.\ of }\ \Delta_*\Ql\in D(\Bun_G\times\Bun_G),
+\qquad
+\Delta:\ \Bun_G\longrightarrow\Bun_G\times\Bun_G .
+\]
+同帧右上还写 $S([G])\to\Acal([G])$ 为 $G(A)$-equivariant，左缘可见 $\cdots\cong_{\mathrm{Weil}}C^\infty(\Bun_G(\mathbb F_q)\times\Bun_G(\mathbb F_q))$。
+\end{quote}
+
+\noindent 但只挑一个随机层取迹会显得任意，所以讲者给出为什么是 $\Delta_*$ 的线索。\tv{00:56:55}–\tv{00:58:18}：若改为看 $\Delta_!$（他口述 “delta lower shriek”，ASR 误作 “delta lower streak”），由 \textbf{Grothendieck–Lefschetz 迹公式}，它也会定义某种积分核，但所得算子只是从 Schwartz 空间到自守函数的\textbf{恒等包含}。\tv{00:58:18}：Drinfeld 和 Gaitsgory 在范畴（导出范畴）设定下，正是用 $\Delta_*$（口述 “delta lower star”）作为积分核，来定义那个称为\textbf{重整化 Verdier 对偶}的函子。他们先证明它是良定义的（对 $\Delta_*$ 要验证一些相当于收敛性的问题），再证明它是\textbf{等价}；而对 $\Delta_!$ 做同样的事只得到通常的 Verdier 对偶。白板 \tv{01:00:00} 左侧把这一点写成 $\Delta_!\Ql\Longrightarrow\mathrm{id}:S([G])\to\Acal([G])$（“Grothendieck Lefschetz” 写在上方）、紧接着自问 “Why $\Delta_*\Ql$?”，并在下方画 $D(\Bun_G)^\vee\xrightarrow{D^{\mathrm{ren}}}D(\Bun_G)$；\tv{01:03:20} 的右下图则写出 GLC 两侧，并注明 “Rmk $\Delta_!\Ql\leftrightarrow D^{\mathrm{Verd}}$ is NOT an equivalence”。\zm{白板画面较淡；$\Delta_!\Ql$ 对应通常 Verdier 对偶而不等价，是白板与 \tv{00:58:18} 录音相互印证的要点。}
+
+最后是动机回望（\tv{00:59:32} 起）：讲者说本来会期望 Verdier 对偶是范畴等价；这只是自守一侧。几何 Langlands 认为自守一侧应对应某个谱一侧：\textbf{LocSys} 是 Galois 表示的示性零（characteristic zero）类比，\textbf{QCoh} 把其上的对象组织成连续族（他提及一个“撇号 prime”表示这不是最合适的空间，但语义被 ASR 转得不清，整理者不补）。在谱一侧对拟凝聚层有 \textbf{Serre 对偶}，那里没有问题，而且确实给出等价。\tv{01:01:03}：于是你期望由几何 Langlands，自守侧的（重整化）Verdier 对偶与谱侧的 Serre 对偶相匹配，因为等价应该对应等价；Drinfeld–Gaitsgory 表明必须把自守侧的 Verdier 对偶\textbf{稍加重整化}。讲者说基于几何 Langlands 的相容性猜想，这应给出一个交换图；虽然在经典层面很难看清自守侧的对偶，但几何图景里应是极基本的现象，而结果表明至少可以在函数层面定义这个对象。\zm{ASR 在 \tv{01:01:03} 处作 “Serre duality on the automorphic side”；按上一块说 Serre 对偶在谱侧、白板 $D^{\mathrm{Serre}}$ 也在 $\mathrm{QCoh}(\mathrm{LocSys})$ 一侧，此处疑为口误或误听，原文与译文均保留并标疑。}
+
+这一节留下的东西：非分歧核 $b$ 是光滑 $K\times K$-不变函数；它是 $\Delta_*\Ql$ 的几何 Frobenius 迹（与 Drinfeld 合作，$SL_2$；一般分裂 $G$ 的单独论文，均为讲者口述）；$\Delta_!$ 经 Grothendieck–Lefschetz 给恒等，$\Delta_!$ 给通常 Verdier 对偶，而 Drinfeld–Gaitsgory 用 $\Delta_*$ 定义并证明重整化等价；谱侧 Serre 对偶等价，经几何 Langlands 的相容性猜想应成交换图。讲者在 \tv{01:02:00} 收尾时仍说想弄清 $L$ 的角色，并指出它关于 Petersson 内积形式上自伴、作为算子却不自伴（详见下节）。
+
+\section{讲者留下的问题}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+\item \textbf{主问题（讲者两次明确承认未解决）：}$L$ 在经典自守形式理论中扮演什么角色？\tv{00:11:43} 的原话是 “I still don't know the answer to this question. So it's an actual question.”；到 \tv{01:02:00} 收尾时他仍说 “And so I would still be interested in figuring out what role this plays.” 这不是修辞性的设问：讲者把它称为一个真正的问题，且整场报告只给出 $L$ 的定义、在尖点形式与伪 Eisenstein 级数上的作用、以及几何来源，并未回答其经典角色。
+\item \textbf{一般 $G$ 的数域解析结果未核：}讲者在 \tv{00:14:22} 明确说，对一般 $G$ 有某些解析结果，但他没有在数域情形核查过；\tv{00:15:26} 说函数域没有分析、组合问题都已解决，而数域情形还有解析工作要做。\tv{00:38:06} 又强调 $K$-有限性在非阿基米德与阿基米德位点都必不可少，否则同构不成立。哪些一般 $G$ 的结果已证、哪些待证，以录音原话为限，本讲记不作更强断言。
+\item \textbf{自伴性：形式上的 vs 真正的伴随：}\tv{01:02:00} 讲者说 $L$ 关于 Petersson 内积“in some sense... formally it has that property”，但 \tv{01:03:17} 紧接着说 “It's not self-adjoint as an operator... there's like a question of what like the actual like function analytic adjoint is.” 即形式上自伴不等于算子自伴；真正的函数论（或泛函分析）意义上的伴随是什么，仍是一个问题。
+\item \textbf{公开摘要提到、但本次转写未见展开的联系：}会议摘要把本讲与 \textbf{Deligne–Lusztig 对偶}及局部域表示的\textbf{上同调对偶}相连。整理者对完整 85 段 large-v3 原始转写做了关键词检索，未出现 Deligne、Lusztig、cohomolog、Whittaker、Bernstein、tempered 等词；因此本讲记不把这些联系写成讲者口述的定理或已讨论的具体命题。这可能是录音未收录的部分、转写遗漏或讲者本场未展开，属来源边界的疑点，不是整理者可补写的结论。
+\item \textbf{问答：}转写里没有可辨认的完整听众提问句子，但 \tv{00:38:06} 的 “Yeah, I always think about that… there's something local that looks similar”、\tv{00:48:46} 的 “Yeah, I was just going to…” 与 \tv{01:03:17} 的短答都像是回应插话或问题；提问内容不在 ASR 文本中，不能复原。报告末段 “Sorry for going over.” 之后只有上述关于自伴性的短评，末段原始 ASR 止于 3813.94 s（片尾约 33 s 静默）。
+\end{enumerate}
+
+\section{术语与记号}
+
+下表与 \texttt{source/terms.tsv} 的 56 条一一对应（英文键唯一；“仓内 TERMS”表示 \texttt{term\_id} 经脚本核对存在于仓内 \texttt{TERMS.tsv}，“本条目新增”表示仓内暂无对应词条）。表中数学均在数学模式内；完整短注（含 ASR 原词与出现块号）见该 TSV。
+
+\begin{center}\small
+\begin{longtable}{@{}p{0.29\linewidth}p{0.27\linewidth}p{0.16\linewidth}p{0.16\linewidth}@{}}
+\toprule
+英文 & 中文 & 术语号 & 备注 \\
+\midrule
+\endhead
+automorphic form & 自守形式 & T0143 & 仓内 TERMS \\
+automorphic function & 自守函数 & 本条目新增 & 本条目新增 \\
+automorphic quotient & 自守商 & T0144 & 仓内 TERMS \\
+cusp form & 尖点形式 & 本条目新增 & 本条目新增 \\
+Eisenstein series & 艾森斯坦级数 & T0581 & 仓内 TERMS \\
+pseudo-Eisenstein series & 伪 Eisenstein 级数 & 本条目新增 & 本条目新增 \\
+constant term & 常数项 & 本条目新增 & 本条目新增 \\
+constant term functor & 常数项函子 & T0386 & 仓内 TERMS \\
+standard intertwining operator & 标准交织算子 & 本条目新增 & 本条目新增 \\
+intertwining operator & 交织算子 & 本条目新增 & 本条目新增 \\
+adjoint operator & 伴随算子 & 本条目新增 & 本条目新增 \\
+spherical variety & 球簇 & 本条目新增 & 本条目新增 \\
+nearby cycles & 邻近循环 & 本条目新增 & 本条目新增 \\
+asymptotics & 渐近 & 本条目新增 & 本条目新增 \\
+Aubert involution & Aubert 对合 & 本条目新增 & 本条目新增 \\
+Gindikin–Karpelevich formula & Gindikin–Karpelevich 公式 & 本条目新增 & 本条目新增 \\
+Harish-Chandra transform & Harish-Chandra 变换 & 本条目新增 & 本条目新增 \\
+Radon transform & Radon 变换 & 本条目新增 & 本条目新增 \\
+geometric Langlands & 几何 Langlands & T0790 & 仓内 TERMS \\
+geometric Langlands correspondence & 几何 Langlands 对应 & T0794 & 仓内 TERMS \\
+Langlands program & Langlands 纲领 & T1116 & 仓内 TERMS \\
+reductive group & 约化群 & T1641 & 仓内 TERMS \\
+split reductive group & 分裂约化群 & T1858 & 仓内 TERMS \\
+Borel subgroup & Borel 子群 & T0190 & 仓内 TERMS \\
+unipotent radical & 幂幺根 & T2090 & 仓内 TERMS \\
+Levi subgroup & Levi 子群 & T1140 & 仓内 TERMS \\
+parabolic subgroup & 抛物子群 & T1414 & 仓内 TERMS \\
+moduli stack & 模叠 & T1266 & 仓内 TERMS \\
+$\mathrm{Bun}_G$ & $\mathrm{Bun}_G$ & T0218 & 仓内 TERMS \\
+Frobenius & Frobenius & T0718 & 仓内 TERMS \\
+geometric Frobenius & 几何 Frobenius & 本条目新增 & 本条目新增 \\
+Grothendieck–Lefschetz trace formula & Grothendieck–Lefschetz 迹公式 & 本条目新增 & 本条目新增 \\
+functions–sheaves dictionary & 函数—层字典 & 本条目新增 & 本条目新增 \\
+l-adic sheaf & l-adic 层 & 本条目新增 & 本条目新增 \\
+Verdier duality & Verdier 对偶 & T2134 & 仓内 TERMS \\
+Serre duality & Serre 对偶 & 本条目新增 & 本条目新增 \\
+quasi-coherent sheaf & 拟凝聚层 & T1564 & 仓内 TERMS \\
+LocSys & LocSys & 本条目新增 & 本条目新增 \\
+eigenform & 特征形式 & 本条目新增 & 本条目新增 \\
+character & 特征标 & T0259 & 仓内 TERMS \\
+Hecke operator & Hecke 算子 & T0904 & 仓内 TERMS \\
+local field & 局部域 & T1166 & 仓内 TERMS \\
+global field & 整体域 & T0821 & 仓内 TERMS \\
+number field & 数域 & T1363 & 仓内 TERMS \\
+function field & 函数域 & T0731 & 仓内 TERMS \\
+archimedean place & 阿基米德素位 & T0118 & 仓内 TERMS \\
+moderate growth & 适度增长 & T1255 & 仓内 TERMS \\
+rapid decay & 速降 & 本条目新增 & 本条目新增 \\
+K-finite & K-有限 & 本条目新增 & 本条目新增 \\
+K-type & K-型 & 本条目新增 & 本条目新增 \\
+Mellin transform & Mellin 变换 & 本条目新增 & 本条目新增 \\
+Petersson inner product & Petersson 内积 & 本条目新增 & 本条目新增 \\
+pseudo-compactly supported & 伪紧支 & 本条目新增 & 本条目新增 \\
+Schwartz space & Schwartz 空间 & 本条目新增 & 本条目新增 \\
+Deligne–Lusztig duality & Deligne–Lusztig 对偶 & 本条目新增 & 本条目新增 \\
+cohomological duality & 上同调对偶 & 本条目新增 & 本条目新增 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{时间轴}
+
+下表由 \texttt{source/timeline.jsonl} 的 14 段自动排版（时间列为真实视频时间）；每段都从上一段终点连续开始，覆盖 00:00:00--01:04:07（3847 s）。各段的一句话要点见 JSONL 的 \texttt{gist}，下表为纯中文概述。
+
+\begin{center}\small
+\begin{longtable}{@{}p{0.125\linewidth}p{0.225\linewidth}p{0.59\linewidth}@{}}
+\toprule
+时间范围 & 主题 & 一句话要点 \\
+\midrule
+\endhead
+00:00:00--00:01:22 & 开场：一个具体的问题 & 讲者以“一个具体问题”开场：经典自守形式是自守空间上的函数，动机来自更几何的理论。 \\
+00:01:22--00:05:28 & 数域与函数域：层—函数字典 & 从数域与函数域类比出发，介绍模叠、函数—层字典以及层与模的类比。 \\
+00:05:28--00:09:20 & 几何纲领的动机：重整化对偶 & 几何纲领中“重整化对偶”被视为基本范畴等价；用函数—层字典得到自守函数上的算子雏形。 \\
+00:09:20--00:14:22 & 算子的提法：从几何到经典 & 讲者说字母选择随意，比较两端空间的生成元与支集条件，并抛出主问题：该算子在经典理论中扮演什么角色；它在尖点形式上为恒等。 \\
+00:14:22--00:19:26 & 设定：整体域、二维特殊线性群与自守形式空间 & 设定整体域与分裂连通约化群（本次多取二维特殊线性群）；定义一致适度增长的光滑有限型自守形式空间与尖点处速降的测试函数空间，并说数域情形尚有解析工作待核。 \\
+00:19:26--00:25:12 & 常数项与边界项 & 边界项即先取常数项再用伪艾森斯坦级数回到自守形式；讲者强调不固定特征形式、支集条件特殊，并给出常数项的定义与沿极限圆的拉回—前推图景。 \\
+00:25:12--00:28:54 & 增长条件与伪艾森斯坦级数 & 紧支或测试函数经常数项落到向无穷远速降的子空间；把速降条件分到两个子空间，伴随的伪艾森斯坦级数可定义在向零速降的子空间上。 \\
+00:28:54--00:34:09 & 交织算子：方向与局部因子 & 所需算子要在两个增长子空间之间走，而标准交织算子方向相反；它由沿幂幺根基积分给出，并加引号地等于局部因子的张量积；二维情形局部化为沿不过原点超平面的积分变换。 \\
+00:34:09--00:39:27 & 局部积分变换与整体同构 & 局部交织算子是沿不过原点超平面的积分变换；整体交织算子在二维特殊线性群情形是同构，证明先证各局部算子为同构并给显式逆，阿基米德位点需有限型条件。 \\
+00:39:27--00:47:04 & 局部逆、渐近与相关文献 & 交织算子的已知公式、特定公式与变换；逆的积分核被解释为对称空间或边界的渐近与邻近循环，并联系对合；由此回到主算子的定义。 \\
+00:47:04--00:54:55 & 显式算子：公式、像与逆 & 定义主算子为恒等减去“伪艾森斯坦、逆交织、常数项”的复合；在尖点形式上为恒等，在紧支函数的伪艾森斯坦级数上等于负的相反博雷尔版本，两算子由梅林变换与函数方程相关；一般群为遍及标准抛物子的交错和；像空间由增长条件刻画，逆很简单且算子是单射。 \\
+00:54:55--00:59:32 & 积分核：几何弗罗贝尼乌斯迹与对角映射 & 积分核在非分歧情形是光滑双不变函数；与德林费尔德合作的结果（二维情形，及一般分裂群的单独论文）说它是模叠上对角复形的几何弗罗贝尼乌斯迹；换成下惊叹号核经格罗滕迪克—莱夫谢茨给恒等，重整化对偶则用下星号核证明为等价。 \\
+00:59:32--01:02:00 & 动机回望：两种对偶与几何纲领 & 回望几何纲领：谱侧塞尔对偶给出等价，自守侧的对偶经相容性猜想应与它对应；需稍加重整化才得交换图，而函数层面至少能定义该对象。 \\
+01:02:00--01:04:07 & 收尾：算子的作用与自伴性 & 收尾：字母选择无深意，讲者仍想弄清该算子的作用；它关于彼得松内积形式上自伴，但作为算子并非自伴，真正的函数论伴随仍是问题。 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{方法与可信度}
+
+\paragraph{底本与流程。}语音底本为 faster-whisper large-v3 的原始分段（\texttt{\_local/asr/p05\_v3.json}，未改动、未回听）：共 85 段、5087 词，首段起点 0.0 s、末段终点 3813.94 s（视频流 3846.90 s，片尾约 33 s 无语音转写）。原始分段在 \texttt{\_local/work/blocks\_raw.jsonl} 中保留，本讲记的块由 \texttt{tools/segment.py 45 72} 按长度与句末标点合并为 45 块（每块 16.8--128.6 s），未重切其他方式。英文层 \texttt{en} 只在明显专名、术语误听与标点大小写处轻校，不改写整段，也不把相邻块的句子搬入；中文层 \texttt{zh} 逐块只译本块 \texttt{en}。三层（\texttt{en\_raw}、\texttt{en}、\texttt{zh}）在 \texttt{source/BLK-014\_en\_zh.jsonl} 中同块并列；\texttt{en\_raw} 与原始段逐字拼接的相等性由 \texttt{verify\_delivery.py} 检查。45 块中有 41 块的 \texttt{en} 与 \texttt{en\_raw} 不同，全部逐行列出在 \texttt{source/corrections.tsv} 供审计；其余 4 块 \texttt{en} 就是原始 ASR 文本（仅规范空白）。各块 \texttt{confidence} 的分布为 high 10、medium 31、low 4（\texttt{b009}、\texttt{b013}、\texttt{b027}、\texttt{b031}），每条 \texttt{uncertainty} 写明实际疑点而非套话。
+
+\paragraph{白板目检。}整理者亲自看了主智能体切的全部 10 张 1920×1080 探针帧：$t\approx$ 2、30、150、600、1200、1800、2400、3000、3600、3800 s（即 00:00:02 至 01:03:20）。前两张为空板与讲者走向白板，确认无投影、是白板报告；其余用于少量清晰板书的核读。另用 Pillow 把已有帧的局部放大并略增对比度（仅在 \texttt{\_local/crops/}，未新增时刻、未入库），只为辨认小字。白板是连续擦写的，镜头随讲者移动；文中的 \wb{} 摘录只是这些时刻的快照，不是逐页转写。被遮挡、被切掉或字迹浅处写〔不清〕或明说不补；例如 \tv{00:50:00} 的 $R_B$ 积分右端、\tv{00:40:00} 的 Note 右端、\tv{01:03:20} 图中 $\mathrm{LocSys}$ 的下标/上标都未强行补读。全部读图清单（含放大前后的坐标范围）见 \texttt{source/review\_notes.md} 与 \texttt{\_local/board\_notes.md}。
+
+\paragraph{公开材料。}只用了 IMS–NUS 存档摘要册（2019-01-02 更新）第 8 页的题名、讲者/机构与摘要，以及周表的日期/时段；没有公开讲义，也没有同题作者笔记或投影可供校核。摘要只用于主题、术语与“摘要声称什么”的核对，不用来补写录音没说过的具体公式或定理；摘要提到而录音转写未见的两项对偶联系已单列在“讲者留下的问题”中，不作为讲者口述内容。
+
+\paragraph{ASR 的主要误听与处理。}整理者实际看到的高频误听包括：\texttt{short space}/\texttt{Schwarz}/\texttt{Schwartz} 与 “Schwartz space”；\texttt{k-finite} 与 $K$-有限；\texttt{elatic}/\texttt{adele-adic}/\texttt{ellatic} 与 $\ell$-adic；\texttt{Rovenius}、\texttt{Verdié}/\texttt{Vertier}/\texttt{Verde} 与 Frobenius、Verdier；\texttt{Mellon} 与 Mellin；\texttt{radon} 与 Radon；\texttt{adjoining} 与 adjoint；\texttt{levy} 与 Levi；\texttt{close points} 与 closed points；\texttt{Gendrikin-Karpelovitch} 与 Gindikin–Karpelevich；\texttt{Bezirkovnikov/Kazhdans}、\texttt{Saklaridis} 与 Bezrukavnikov–Kazhdan、Sakellaridis；\texttt{Peterson} 与 Petersson；\texttt{Aubert evolution} 与 Aubert involution；\texttt{delta lower streak} 与 delta lower shriek（$\Delta_!$）；\texttt{Kyo bar} 与 $\Ql$；\texttt{Lamont} 与 Langlands。最不确定的是 \texttt{b006}/\texttt{b009}/\texttt{b010} 的 “check”（疑为对偶上标 $\vee$/hat 的口述）、\texttt{b019} 的 garbled 人名 “Moglen-Walsperge”、\texttt{b023}/\texttt{b024} 的空间记号 “G of A mod U minus of A mod T of F”、\texttt{b027} 的 “quotation/quote”（疑为 equality 误听）、\texttt{b031} 的 “everything is proof”、\texttt{b032} 的 “This is F.”、\texttt{b036} 的 “A is this subspace” 与 \texttt{b042} 的 “prime” 语义。凡无法由上下文、白板或标准术语确定的，均在 \texttt{uncertainty} 中标疑、在译文用〔?〕或说明，不擅自改成确定的数学陈述。
+
+\paragraph{可信度边界（B 级）。}本稿是 \textbf{B 级（可用待校，未达 A）}：large-v3 草稿 + 语境轻校 + 逐块全译，整理者通读但未逐句回听原始音频，也未对照任何官方讲义（不存在）。白板公式未经系统逐符号核验；部分公式来自整理者读图（并已在正文标明 \wb{} 及读图时刻），可能与讲者现场所写略有出入。机器闸门 \texttt{verify\_delivery.py} 只查结构、原文对齐与版式，不证明数学或翻译正确。引用具体公式、定理或讲者原话前，请回看原录像 \texttt{BV1Dv411y76y} 第 5 P 的相应 \texttt{[t=hh:mm:ss]}，不要仅凭本讲记。
+
+\paragraph{如何复核。}（i）播放原视频到相应锚点（正文所有时间锚点都在 $[0,3847]$，与 ASR 块的 \texttt{t\_start} 或探针帧时刻对应）；（ii）在 \texttt{source/BLK-014\_en\_zh.jsonl} 比较同块的 \texttt{en\_raw}、\texttt{en}、\texttt{zh}，任何与原文不符处先查 \texttt{uncertainty} 栏与 \texttt{source/corrections.tsv}；（iii）看 \texttt{source/verification.txt} 的自动闸门结果；（iv）若要升 A 级，需对白板公式逐处标注来源并由人回看录像抽核至少 30 处。
+
+\end{document}

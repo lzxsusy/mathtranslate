@@ -1,0 +1,368 @@
+% !TEX program = xelatex
+% BLK-013 · Daniel Johnstone, On the stable transfer factor for the symmetric square lifting from GL2 to GL3
+% IMS–NUS Endoscopy and Beyond, 2019-01-02 · Chinese lecture note (B level: usable, unverified)
+% Compiled with XeLaTeX + ctexart (at least three passes).
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.65em}
+\linespread{1.15}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\setlength{\LTpre}{0.35em}
+\setlength{\LTpost}{0.35em}
+
+% All [t=hh:mm:ss] refer to the actual Bilibili video BV1Dv411y76y p=4 (00:00:00 = start of p=4).
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}\allowbreak}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small\textbf{整理者按：}#1}\par\smallskip}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\D}{\mathfrak D}
+
+\title{\bfseries 稳定转移因子与从 $\GL_2$ 到 $\GL_3$ 的对称平方提升\\[5pt]
+\large On the stable transfer factor for the symmetric square lifting from GL2 to GL3\\[9pt]
+\normalsize BLK-013 · 白板报告中文讲记 v1.0 · 质量等级 B（可用待校）}
+\author{Daniel Johnstone（University of Minnesota, USA）\\[2pt]
+\small 公开摘要注明：joint work with Zhilin Luo\\[2pt]
+\small IMS--NUS, Mini Courses on the Langlands Program: Endoscopy and Beyond}
+\date{报告日期：2019-01-02 \quad 整理日期：2026-12-18 \quad 版本 v1.0}
+
+\begin{document}
+\maketitle
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.82\linewidth}@{}}
+\toprule
+编号 & BLK-013（\texttt{13\_lecture\_notes}，白板报告 BLK-） \\
+题名 & \emph{On the stable transfer factor for the symmetric square lifting from GL2 to GL3}（从 $\GL_2$ 到 $\GL_3$ 的对称平方提升：稳定转移因子） \\
+讲者/机构 & Daniel Johnstone，University of Minnesota, USA；公开摘要注明与 Zhilin Luo 合作 \\
+场合/日期 & IMS--NUS“Mini Courses on the Langlands Program: Endoscopy and Beyond”第一周；2019-01-02，排程 10:15--11:15 \\
+来源 & Bilibili \texttt{BV1Dv411y76y} 第 4 P，cid 232522899；公开存档摘要册《Updated as of 2 January 2019》第 5 页。平台上传日 2020-09-05 不是报告日 \\
+时长 & 01:07:26（页面 4046 s；实测约 4045.66 s；ASR 原始段覆盖 0.88--4041.07 s） \\
+形态 & 白板报告：全程实体白板手写、无投影幻灯片；报告厅单机位，字迹细浅、顶灯反光、镜头移动、讲者遮挡明显 \\
+语料规模 & 原始 large-v3 ASR 124 段 $\to$ 55 块；14 段时间轴；48 条术语；审阅帧 10 张（另仅作局部放大，未新增时刻） \\
+语言 & 音轨英语；讲记为中文；保留未校英文、轻校英文、中译三层 \\
+提取日期 & 2026-12-18 \\
+工具链 & PyAV 读流；faster-whisper large-v3（CUDA float16，1200 s 分块）$\to$ \texttt{segment.py 45 72} 切块 $\to$ 逐块最小轻校与中译 $\to$ XeLaTeX/ctexart 三遍 \\
+质量等级 & \textbf{B（可用待校）}：ASR 为唯一系统底本；未逐句回听，未系统逐符号核对板书；仅少量清楚标题、词与一个示意核公式作旁证 \\
+权利 & 自产讲记、术语、时间轴、校译与脚本按仓内 A 类自产口径；讲者原话、板书事实归讲者，引用带时间锚点；录像、帧、原始 ASR 草稿只在 \texttt{\_local/}，不入库 \\
+复核 & 2026-12-18 自动闸门见 \texttt{source/verification.txt}；建议引用前按 \texttt{[t=hh:mm:ss]} 回原录像复核；B 级不是可直接引用的定稿 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\zm{这是\textbf{一场白板报告的中文讲记}，不是讲者审定的逐字稿，也不是任何论文的中译。报告全程没有投影幻灯片；ASR 是主要底本，整理者只把录像帧用于形态判断与极少量清楚板书的旁证。所有 \texttt{[t=hh:mm:ss]} 都是 Bilibili \texttt{BV1Dv411y76y} 第 4 P 时间轴上的位置（00:00:00 为该 P 起点），不是墙上时钟。}
+
+\zm{语料分三层：\texttt{en\_raw} 是 faster-whisper large-v3 的原始输出，逐字保留在 \texttt{source/BLK-013\_en\_zh.jsonl}（本地原始 JSON 在 \texttt{\_local/asr/}）；\texttt{en} 是按上下文作最小必要修正的轻校英文（不是重新听写）；\texttt{zh} 是逐块忠实中译。讲记是第四层，属于整理者据录音的概括与串联。}
+
+\tableofcontents
+\clearpage
+
+\section{元数据摘要}
+
+本讲记属于数译仓库视频语料项目条目 \textbf{BLK-013}（白板报告，BLK 路线），讲者为 Daniel Johnstone（University of Minnesota, USA），公开摘要注明工作与 \textbf{Zhilin Luo} 合作。报告题为 \emph{On the stable transfer factor for the symmetric square lifting from GL2 to GL3}，场合为 IMS--NUS“Mini Courses on the Langlands Program: Endoscopy and Beyond”，日期 \textbf{2019-01-02}，排程 10:15--11:15。公开材料只有存档摘要册（更新至 2019-01-02）第 5 页的摘要与周表：摘要说这是 \emph{work in progress towards an explicit computation of the stable transfer factor for the symmetric square lifting from $\GL_2(F)$ to $\GL_3(F)$ for $F$ a $p$-adic field}，joint work with Zhilin Luo。没有找到公开的幻灯片、讲义或板书照片。
+
+录像来自 Bilibili \texttt{BV1Dv411y76y} 第 4 P（cid 232522899），页面时长 4046 s（01:07:26），上传日 2020-09-05 仅为转载日期。本次转写用 faster-whisper large-v3，得到 124 个原始段（6692 词，0.88--4041.07 s）；用 \texttt{segment.py 45 72} 按长度与句末标点切为 \textbf{55 块}，逐块轻校英文并中译；据此分为 \textbf{14 个主题}，术语表 \textbf{48 条}。讲记正文有八节、六个主题小节、多个真实时间锚点与两处以上 \texttt{quote} 引文。
+
+\textbf{质量等级 B（可用待校）}：这是“流水线跑通、AI 据 large-v3 通读并校译、自动闸门通过”的候选稿，不是 A 级已核定稿。讲者口音清楚处英文较连贯，但白板笔迹浅、镜头移动、遮挡普遍；凡是长的、符号密集的公式，本讲记只描述讲者说出的结构，不把猜测写成板书原文或定理。引用前请回原录像对应时间。
+
+\section{导读}
+
+本报告问：$\GL_2$ 到 $\GL_3$ 的对称平方提升的稳定转移因子能否显式算出？据录音，讲者先回顾博士论文中 $\SL_2$（Gelfand--Graev）及 $\SL_L$（$L$ 为奇素数）的环面情形：稳定转移因子是借 Fourier 反演求得的分布。再报告与 Zhilin Luo 的进行中工作：对 $\GL_2$、$\GL_3$，把超尖 $\pi_\psi$ 送到抛物诱导的容许表示 $\Pi_\psi$，借 Van Dijk 公式把其特征标化归到 $\GL_2$ 特征标，并用离散谱正交性把核的一大块化为旧核的正则化卷积。讲者强调这只是部分核，远非完整答案，尚无具体例子。
+
+\section{论证线}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{函子性的稳定特征标观点。} 两约化群 $H,G$ 的 $L$ 群同态应给出 $L$ 包之间（等价地稳定特征标之间）的映射；据 Langlands 2013 年论文的想法，要把这看成找一个实现它的分布 $K$，并称此分布为稳定转移因子。\tv{00:00:01}\tv{00:01:33}\tv{00:02:46}\tv{00:03:53}
+\item \textbf{对偶的函数观点与范围。} 对偶地希望匹配两边的稳定轨道积分，从而有光滑函数的稳定转移，但归一化项与函数侧在许多情形尚未做出；讲者说 $K$ 或转移已被理解的情形极少，今天只讲分布本身的显式计算。\tv{00:04:47}\tv{00:05:54}\tv{00:06:37}
+\item \textbf{SL(2) 的 Gelfand--Graev 先例。} 取 $G=\SL_2$、$H=T$ 极大椭圆环面：环面特征标给出超尖对 $\pi_\psi^\pm$，其直和特征标 $\chi_\psi$ 在 $\GL_2$ 共轭下稳定；对特征标作 Mellin 变换、再作 Fourier 反演得到用 $\tr g-\tr t$ 及其 $p$ 进绝对值写出的函数。\tv{00:07:01}\tv{00:08:38}\tv{00:09:24}\tv{00:10:59}
+\item \textbf{讲者博士论文的 SL(L) 情形。} $L$ 为奇素数，$H=T$ 为极大椭圆（可设非分歧）环面；$\SL_L$ 的稳定特征标是 $\GL_L$ 特征标的限制，故先取 $\GL_L$ 超尖特征标公式，再作 Fourier 反演；结果在环面稳定类上是带 $q$ 的幂、$p$ 进深度最小值与 delta 质量项的真分布，类外类似地对李代数共轭类求和。\tv{00:12:27}\tv{00:18:16}\tv{00:19:48}\tv{00:21:14}
+\item \textbf{为特征标公式准备的 Howe--Yu--Adler--DeBacker--Spice 工具。} $\GL_N$ 超尖表示由 Howe 分解（环面特征标乘积、域塔、扭曲 Levi 塔）经 Yu 的构造得到；Adler--DeBacker--Spice 给出其特征标公式：末端特征标、判别式、受限求和、形似内窥转移因子的首项、归一化特征标与轨道积分的 Fourier 变换，并需 $n=L$ 素数的紧致性限制。\tv{00:23:04}\tv{00:25:40}\tv{00:29:51}\tv{00:32:13}\tv{00:35:21}\tv{00:39:10}
+\item \textbf{与 Zhilin Luo 的对称平方工作。} 现在 $H=\GL_2$、$G=\GL_3$，$L$ 群之间是对称平方映射；因 $H$ 非阿贝尔，先前的阿贝尔积分与简单 Fourier 反演不再直接可用，讲者只取核中较易的一块，并利用“剩余特征非 2 时只有三个二次扩张族”来参数化超尖谱。\tv{00:40:26}\tv{00:42:01}\tv{00:43:02}\tv{00:44:02}\tv{00:46:45}
+\item \textbf{显式表示与 Van Dijk 归约。} 对称平方把 $\GL_2$ 的 $\pi_\psi$ 送到 $\GL_3$ 的容许表示 $\Pi_\psi=\Ind_M^G(\eta_\psi)$，其中 $M=\GL_1\times\GL_2$、$\eta_\psi$ 是 $\psi$ 与对应 $\psi^2$ 的 $\GL_2$ 表示的张量积；它非超尖，但由 Van Dijk 1972 年的公式，其表达为 Levi 特征标带判别式因子的求和，于是特征标化归到已完全理解的 $\GL_2$ 特征标。\tv{00:46:45}\tv{00:48:06}\tv{00:49:15}\tv{00:50:38}\tv{00:51:48}\tv{00:52:51}
+\item \textbf{核的局部计算与边界。} 对分块 $g=(\lambda,\mu)$ 写出 Levi 特征标，在超尖离散谱（Plancherel 测度为点质量）上作反演，用离散序列特征标正交性化为二次扩张求和与对偶环面积分，再把特征标替换为 $\GL_2$ 的核，得到正则化的旧核卷积，原则上“从旧核造新核”；但讲者反复强调这只是核的一大块，不含其他谱部分、非稳定部分与内窥情形，尚无具体例子。\tv{00:52:51}\tv{00:55:25}\tv{00:58:09}\tv{01:01:03}\tv{01:02:52}\tv{01:03:54}\tv{01:04:49}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{从函子性到稳定转移因子：定义、对偶观点与两个先例}
+
+\textbf{本节要回答的问题：} 稳定转移因子是什么，为什么需要它，讲者在进入对称平方之前先介绍了哪些可计算的情形？
+
+据录音，讲者先感谢主办方并设 $F$ 为非阿基米德局部域，$\operatorname{char}F=0$，剩余特征不等于 2 \tv{00:00:01}。他从 Langlands 函子性说起：若 $H,G$ 是 $F$ 上约化群，且 $L$ 群之间有同态 ${}^LG\to{}^LH$（按通常方向），应诱导 $H$ 的表示 $L$ 包到 $G$ 的 $L$ 包之间的映射；等价地，一个 $L$ 包可赋予一个\textbf{稳定特征标}，即包内各表示特征标的适当线性组合，于是该同态给出 $H$ 的稳定特征标到 $G$ 的稳定特征标之间的映射 \tv{00:01:33}。
+
+讲者引用 Langlands 2013 年的论文（ASR 作 \emph{Singularité et Transfert}）说，应当采取第二种看法并把它显式化：寻找一个分布，先记为 $K$，它定义在 $G\times H$ 上；随即更正：更一般地应在 Steinberg--Hitchin 基的乘积上，而今天为了记号方便假设只在群上工作 \tv{00:02:46}。这个分布应以下列方式实现上述稳定特征标映射：
+\begin{quote}\small
+“Suppose that you have some stable character of $H$ that's mapped via this correspondence to a stable character of $G$; what we want is to be able to compute this stable character of $G$ via \dots\ so this isn't really an integral, it's a pairing of distributions, but I'm writing it as an integral, as is often done.”\hfill\tv{00:02:46}
+\end{quote}
+讲者明确说：“我们把这个分布称为\textbf{稳定转移因子}” \tv{00:03:53}。整理者按：白板约 00:10:00 处可辨核公式的轮廓
+\[
+\chi^H\;\longmapsto\;\chi^G,\qquad
+\chi^G(g)=\int_H K(g,h)\,\chi^H(h)\,dh
+\]
+（据约 00:10:00 那帧暂读；讲者同时提醒这不是普通积分而是分布配对 $K\in\mathcal D(G\times H)$ 型的配对，且书写时把更一般的基简化为群；因此该式只用来理解定义，不是已逐符号核过的公式）。
+
+对偶地，讲者希望这个分布能作用于稳定轨道积分，从而实现光滑函数的稳定转移：给定 $G$ 上光滑紧支函数 $f^G$，希望有 $H$ 上的转移函数 $f^H$，使 $f^H$ 在 $H$ 上的稳定轨道积分与 $f^G$ 在 $G$ 上的相匹配（这里写成乘以分布的形式）\tv{00:04:47}。讲者承认自己省略了处理 Steinberg--Hitchin 基时出现的一些重要归一化项；并说函数的这一稳定转移在许多情形尚未做出，今天只讲分布本身的显式计算 \tv{00:05:54}。他把它比作内窥情形中 endoscopic transfer of functions 在稳定情形的类比；但被问及 $K$ 或转移在哪些情形已被理解时，他回答“very few at this point（目前非常少）”：知道 Shelstad 在阿基米德情形的工作仍在进行中 \tv{00:06:37}，而他关注 $p$ 进情形。
+
+第一个已完全清楚的例子是 $G=\SL_2$、$H=T$ 为极大椭圆环面，归功于 Gelfand 与 Graev 20 世纪 60 年代的工作，Langlands 近期论文也再讨论过 \tv{00:07:01}。据 Gelfand--Graev《Generalized Functions》第 6 卷，给定极大环面 $T$ 的某特征标 $\psi$，可指派一对 $\SL_2$ 的超尖表示 $\pi_\psi^+,\pi_\psi^-$；直接算这两个表示的特征标 $\chi_\psi^\pm$ 较难，他们改看直和的特征标 $\chi_\psi=\chi_\psi^++\chi_\psi^-$，其优点是稳定：在 $\GL_2$ 共轭下稳定，而不仅是在 $\SL_2$ 共轭下稳定 \tv{00:08:38}。讲者也如实提醒：他们只在括号中说这个公式容易由 Mellin 变换得到，并未在书里完整证明所写出的公式（“they certainly didn't appear in their book”）。
+
+Gelfand--Graev 的定理（据口语转述）是：对 $\chi_\psi(g)$ 作环面特征标上的积分，也就是作反 Fourier 变换，得到如下函数——常数 2 乘以某个特征标作用于 $\tr g-\tr t$，再除以 $\tr g-\tr t$ 的 $p$ 进绝对值 \tv{00:09:24}。讲者说同一公式对此情形的阿基米德域也成立。\zm{这一段的 ASR 在“where sine of T is the quadratic character associated to the field E times, which is what the F-points of T look like”处明显破碎；原意或为某个由二次扩张 $E/F$ 给出的符号/二次特征标（可能是 $s_T$、$\operatorname{sign}$ 或 $E^\times$ 的缩写被误听），无法可靠还原记号。上面只用文字概述，不把可能的 $\varepsilon_T$、$E^\times$ 等猜测写进公式。} 讲者指出这个函数正是该情形的稳定转移因子：因为此处是阿贝尔情形，可用标准调和分析（仍需分布方法），对等式一边取反 Fourier 变换就能把所需项“剥离”出来 \tv{00:10:59}。他回顾 Gelfand--Graev 当年并不是为稳定转移而算的；现场有听众插话，讲者确认必须走环面的特征群。
+
+\begin{quote}\small
+「此外，另一个我在博士论文里做过的情形是 $G$ 等于 $\SL_L$，$L$ 是一个奇素数。……在这个情形下，$\SL_L$ 的稳定特征标就是 $\GL_L$ 的特征标限制到 $\SL_L$。」（据录音中译）\hfill\tv{00:12:27}
+\end{quote}
+
+\textbf{这一节留下的东西：} 稳定转移因子的定义是一个实现稳定特征标（对偶地稳定轨道积分）转移的分布，其命名与内窥转移因子只是类比，稳定指 $G(F)$ 的稳定共轭意义；已完全算清的先例只有 $G=\SL_2$、$H$ 极大椭圆环面，由 Fourier 反演把问题化为阿贝尔群上的调和分析；函数侧的稳定转移与归一化细节大多尚未展开。
+
+\subsection{讲者博士论文的 SL(L) 情形与超尖特征标公式工具}
+
+\textbf{本节要回答的问题：} 当 $H$ 仍是环面、但 $G=\SL_L$ 时稳定转移因子长什么样？为得到它，需要哪些关于 $\GL_N$ 超尖特征标的构造与公式？
+
+讲者说，他博士论文处理 $G=\SL_L$（$L$ 为奇素数）、$H=T$ 为 $G$ 中极大椭圆环面的情形，甚至假设 $T$ 非分歧 \tv{00:13:44}。之所以写 $\SL_L$ 而不是 $\SL_N$，是因为超尖表示的特征标公式在此情形更漂亮。策略仿照 Gelfand--Graev：先把环面的每个特征标 $\psi$ 送到 $\SL_L$ 的超尖稳定特征标，再作 Fourier 反演求 $K(g,t)$ \tv{00:14:53}。这里出现很好的一般性简化：$\SL_L$ 的稳定特征标是 $\GL_L$ 特征标限制下来的，所以只需知道 $\GL_L$ 各超尖特征标的构造，完全不必先操心“稳定”问题；在 $\GL$ 上写出特征标公式，最后做积分 \tv{00:15:48}。现场问答中讲者再次确认：这个特征标是诸迹的直和/和，积分就是把这些迹合在一起做 \tv{00:16:55}。
+
+当 $g$ 与环面中元素稳定共轭时，讲者得到的不再是光滑函数，而是\textbf{真正的分布}：它等于一个常数乘 $q$ 的某次幂、再乘元素 $g$ 与 $t$ 的 $p$ 进深度的最小值，随后还要加几个 delta 质量分布 \tv{00:18:16}。若 $g$ 不在环面的稳定类中，则是类似的公式，但对李代数中各种共轭类求和；他因为板面不够把常数擦掉了，只说这些常数容易写出，不愿为省空间展开 \tv{00:19:48}。
+
+\begin{quote}\small
+「如果这里 $L$ 等于 2，在这个环面情形你会得到 $(4+2-2)/2$，也就是 2。……在 $L$ 等于 2 的情形，因为特征标公式里含有一种 $(-1)^N$ 的东西，你在上面会得到这个 sine 项，而它在奇数 $L$ 时不会出现。……当 $g$ 和 $t$ 靠得非常近时，分母出现奇点。」（据录音中译，个别词存疑）\hfill\tv{00:21:14}
+\end{quote}
+
+这说明他的 $\SL_L$ 公式与 Gelfand--Graev 的 $\SL_2$ 公式如何对应：$L=2$ 时指数算得 2；分母的奇性在 $g\to t$ 时由 $\GL$ 情形的分布性点质量替代，讲者承认“不如他们的干净，但确实吻合”；他还提到李代数中只有两类幂零轨道，并可验证代入分裂元素也得到同一公式 \tv{00:22:07}。\zm{白板约 00:20:00 处的帧顶部可辨 “Theorem (J, 2017)”（括号内字母读作 J 但不很清楚），下方公式中指数分子形似 $\ell^2+\ell-2$ 除以 2 再乘 $\min\{d(g),d(t)\}$，与 $L=2$ 时口算 (4+2−2)/2=2 一致；但 ASR 在 00:39:10 又作“$L$ squared minus $L$ over 2”。两处口述/板书可能有版本或符号差异，整理者不静默统一，引用前必须核帧。} 接着讲者提醒还有后续：一旦公式在手，就能计算那个 Fourier 积分并得到因子 \tv{00:39:10}。
+
+为一般地做特征标公式，讲者引入两条工具。第一条是 \textbf{Howe 的构造}（他相信在 1960--70 年代）：Gelfand--Graev 与 Piatetski-Shapiro 书中有极显式的算子和好的积分表示，但一般情形没有；Howe 证明，只要取 $\GL_N$ 的极大椭圆环面特征标 $\psi$ 并假定它 admissible，就可指派一个超尖表示 $\pi_\psi$ \tv{00:24:09}。这个构造是归纳的，最终是紧开子群的紧诱导；关键是 $\psi$ 有 \textbf{Howe 分解}
+\[
+\psi=\psi_0\cdot\psi_1\cdots\psi_d ,
+\]
+其中 $\psi_0$ 是 $E$ 的真正特征标、不通过范数映射分解，而往下的 $\psi_i$ 通过更小域的范数映射分解；对应一列域 $E=E_0\supset E_1\supset\cdots\supset E_d=F$。若要求深度随往下而增大，分解唯一；讲者说“深度基本上就是导子” \tv{00:25:40}。从这个分解可得子环面 $T_i$（其 $F$ 点像 $E_i$ 的单位）并令 $G_i$ 为 $T_i$ 在 $G$ 中的中心化子，于是得到一列并非 Levi、而是\textbf{扭曲 Levi 子群}的塔，一路到 $G_0=T$ \tv{00:28:53}。
+
+第二条是 \textbf{Yu（J.-K. Yu）的构造}。讲者说这是他最早从 Tasho 的一篇论文里学到的观察：把 Yu 的构造与 Howe 分解联系起来；Yu 的构造对 $F$ 上一般约化群给出超尖表示，数据包括一列扭曲 Levi 子群、每一层的若干特征标、$G_0$ 的一类特殊表示、以及 Bruhat--Tits 建筑中的一个点 \tv{00:29:51}。这些“看起来很难看的部件”在 $\GL_N$ 情形大为简化，正好化归为 Howe 的构造：群塔与特征标塔就是上面写下的那些；用 Adler--DeBacker--Spice 的语言说，Howe 构造在 $\GL_N$ 上就是 Yu 构造 \tv{00:31:09}。
+
+于是可用 \textbf{Adler--DeBacker--Spice 的特征标公式}（讲者说这是约 2012 年起才出现的工作；此前真正有的超尖特征标公式基本只有 $\GL_2$ 的已知情形）\tv{00:32:13}\tv{00:34:17}。据他口头概述，计算一个由 Yu 构造给出的超尖表示的特征标需要：取末一层的特征标作用到 $g$；判别式；一个对“共轭后把部分元素落到往下一层群”的元素的求和（他不写集合）；公式中有两个项：首项只与群的根数据有关，形式上很像这些群的内窥转移因子中的项；再乘以往下一层表示的归一化特征标；此外还有轨道积分的 Fourier 变换项。Yu 构造是归纳的，须先有 $G_0$、$G_1$、$G_2$ 一路往上的特征标，再把它们代入 \tv{00:33:24}\tv{00:34:17}。
+
+这一公式有一个他称为“相当关键”的限制：需假设 $G$ 模中心各向异性（anisotropic mod the center）；对一般 $\GL_N$ 的长 Howe 分解，只有 $d=1$（本质上是单项分解）时才自动满足此紧致性条件。这正是“$n$ 等于 $L$ 为素数”的用处：此时 Howe 分解只有两个项 $\psi_0\psi_1$，某一层 $G_d$ 就是 $\GL_L$ 本身、$G_0=T$ 椭圆因而是模中心紧的，正好能套用公式 \tv{00:35:21}\tv{00:36:35}。讲者说更近期 Spice 的工作去掉了这个条件；但在他写论文时只用了 $n=L$ 的情形。现场有人问 $n=2$ 或合数，讲者回答：$n=2$ 也可以；只要现在有了这样的特征标公式，方法在合数情形也应行得通，只是当时还没有；他目前仍先限制在这一情形 \tv{00:37:33}。
+
+在 $\GL_L$ 的环面元素上，这个“有点恶心”的公式确实大为化简：首项贡献一个对 $E/F$ 的 Galois 群的求和（取元素特征标的 Galois 共轭），而后面的轨道积分项也化简；讲者说一旦公式在手，就能完成 Fourier 积分并得到那个因子 \tv{00:39:10}。\zm{这一化简公式的完整上下标在口语中很难确定：他说的是“$q$ 的以深度的最小值为底……的幂”，随后又提到“$L$ squared minus $L$ over 2”与 $\psi$、Galois 群等；本讲记不给出完整公式。}
+
+\textbf{这一节留下的东西：} $\GL_L$ 的超尖特征标可由 Howe 分解、Yu 构造与 Adler--DeBacker--Spice 公式显式计算（在 $n$ 为素数的紧致情形）；讲者博士论文据此在环面情形算出了稳定转移因子的分布，但其具体指数、常数与归一化在本稿中只能作示意，必须回原录像/板书才能引用。
+
+\subsection{转向对称平方提升：与 Zhilin Luo 的合作及 GL(2) 的困难}
+
+\textbf{本节要回答的问题：} 当 $H$ 从环面换成非阿贝尔的 $\GL_2$、$G=\GL_3$ 时，问题难在哪里？对称平方提升把 $\GL_2$ 的超尖表示送到什么样的 $\GL_3$ 表示？
+
+讲者说这部分“比预想多花了点时间”，在报告最后介绍与 \textbf{Zhilin Luo} 的近期合作：现在取 $H=\GL_2$、$G=\GL_n$（暂取 $n=3$），$L$ 群之间的映射是对称平方幂映射 \tv{00:40:26}。先前 $H$ 始终只是环面；在定义稳定转移因子时不必太担心 Steinberg--Hitchin 基，只要考虑阿贝尔群上的好积分，再用 Fourier 反演就得到分布 \tv{00:42:01}。现在群非阿贝尔，生活困难得多；可稍作补救的是：他今天\textbf{不}讲核的整个计算，而只看核中比较好计算的一部分。
+
+\begin{quote}\small
+「我们现在转而考虑 $H$ 等于 $\GL_2$、$G$ 等于 $\GL_n$（暂取 $3$）的情形，其中 $L$ 群之间的映射就是这些 $L$ 群之间的对称平方幂映射。……这里出现一个问题，就是 $H$ 不是阿贝尔的。」（据录音中译）\hfill\tv{00:40:26}
+\end{quote}
+
+他列出 $H=\GL_2$ 的容许表示类型：主序列（principal series）、Steinberg 表示及其扭曲（这些不多讲）；还有超尖表示 \tv{00:43:02}\tv{00:44:02}。超尖表示由数对 $(T,E)$ 以及环面 $T_E$ 的一个特征标 $\psi$ 参数化，其中 $T_E(F)=E^\times$，$E$ 是 $F$ 的二次扩张。因为 $F$ 是非阿基米德、特征 0、剩余特征不等于 2 的局部域，它恰好只有三个二次扩张：一个非分歧扩张和两个互不同构的分歧扩张；所以 $\GL_2$ 的超尖表示基本上完全落入这三族 \tv{00:45:30}。讲者说他想讲的是：对称平方映射对这些表示做了什么，以及有这些信息后怎样计算稳定转移因子核；他看了看时间，然后转到 Langlands 参数。
+
+\begin{quote}\small
+「对称平方映射……对这个表示 $\pi_\psi$（$\psi$ 属于这个数对）做了什么？事实上，我们可以确切指出它去了哪里。它去到一个表示，我们把它叫作大写的 $\Pi_\psi$。……它由 Levi 子群 $\GL_1\times\GL_2$（在 $\GL_3$ 内）的一个表示作抛物诱导得到。」（据录音中译，记号为整理者归一）\hfill\tv{00:46:45}
+\end{quote}
+
+据讲者，这个 Levi 表示记作 $\eta_\psi$：它是特征标 $\psi$ 与 $\GL_2$ 的一个表示的张量积，而后者对应的不是 $\psi$ 本身，而是 $\psi$ 的平方 \tv{00:48:06}。整理者把这段口述整理成如下示意（上下标与“对应”的确切含义未核，不是引用公式）：
+\[
+G=\GL_3\supset M=\GL_1\times\GL_2,\qquad
+\Pi_\psi\simeq\Ind_{M}^{G}(\eta_\psi),\qquad
+\eta_\psi\simeq\psi\otimes \pi_{\psi^2}.
+\]
+讲者强调 $\Pi_\psi$ 不是超尖表示，而是容许表示；这不要紧：他可以对它应用特征标公式，显式得到其特征标，再像先前工作那样作某种 Fourier 变换 \tv{00:48:06}。\zm{板书约 00:50:00 处可辨 Levi 子群 $M=\GL(1)\times\GL(2)\subset\GL(3)$、$\eta_\psi$ 及“抛物诱导”字样，与口语一致；但 $\pi_{\psi^2}$ 的下标、是否带 $\psi$ 的平方号或 $\psi^2$ 的上标，本稿不逐符号确认。}
+
+\textbf{这一节留下的东西：} 对称平方提升在参数一侧把 $\GL_2$ 的超尖 $\pi_\psi$ 送到由 Levi $\GL_1\times\GL_2$ 抛物诱导出的 $\GL_3$ 容许表示 $\Pi_\psi$；后者非超尖，但它的特征标可以借一般公式与 Van Dijk 的旧结果由 $\GL_2$ 的特征标算出，这正是下一节的入口。
+
+\subsection{Van Dijk 公式与到 GL(2) 特征标理论的归约}
+
+\textbf{本节要回答的问题：} $\Pi_\psi$ 的特征标怎样从 Levi 数据算出来？为什么 $\GL_3$ 的困难最终化归为 $\GL_2$ 的特征标理论？待求核的积分又长什么样？
+
+讲者说，$\Pi_\psi$ 的特征标由 \textbf{Van Dijk} 的工作给出，他相信是 1972 年（白板约 00:50:00 处也清楚写着 “First work of Van Dijk, 1972”，旁有 “The character of $\Pi_\psi$ may be computed via”）\tv{00:49:15}。据口语，其公式是：对一个集合（ASR 反复记作 \emph{vial set}，疑为 Weyl 集或某专用集合，未核实）求和——讲者描述为 Levi 子群 $M$ 的分裂分支到 $G$ 的分裂分支之间的双射，对元素取限制；每一项是“该元素共轭对 $M$ 的判别式”除以“对 $G$ 的判别式”，整体取二分之一次幂，再乘以 Levi 子群的特征标 \tv{00:49:15}\tv{00:50:38}。\zm{这段公式的分子分母到底是 $D_M$ 与 $D_G$ 还是别的判别式、求和集合的准确定义，单凭 ASR 不能确认；本稿只保留讲者的结构描述。}
+
+讲者强调该结果的意义：Van Dijk 在 1972 年、远早于超尖特征标理论成熟（除 $\GL_2$ 外）就算出：只要知道怎样算超尖表示的特征标，就能算由 Levi 子群超尖表示诱导出的容许表示的特征标 \tv{00:50:38}。如今 Adler--DeBacker–Spice 等人的公式补上了“超尖特征标怎么算”这一环，于是可回到 Van Dijk 的工作，显式计算这里这些容许表示的特征标。\zm{“Levis that they were induced from”按讲者的意思应是“诱导出该表示的抛物 Levi 子群”；原文的复数只是口述。}
+
+\begin{quote}\small
+「Van Dijk 基本上算出了：如果你知道怎样计算超尖表示的特征标，那么只要你知道它们所诱导自的那些 Levi 子群的超尖表示，你事实上就能计算容许表示的特征标。……所以现在既然我们真的有了超尖表示的特征标公式，我们就可以回过头去用 Van Dijk 的这项工作显式地计算这些容许表示的特征标。」（据录音中译）\hfill\tv{00:50:38}
+\end{quote}
+
+如何在 $\GL_3$ 的具体情形做？设 $g$ 分块为 $\lambda\in\GL_1$ 与 $\mu\in\GL_2$；讲者说可以把某个特征标（此前记作 $\eta_\psi$）显式写成：取特征标 $\psi$ 作用在 $\lambda$（或对角线上全是 $\lambda$ 的对角矩阵）上，再乘以“这个表示作用在 $\mu$ 上”的特征标 \tv{00:51:48}\tv{00:52:51}。他随即解释：这个 $\GL_3$ 的讨厌表示虽非超尖，其特征标却完全可理解，基本上化归到我们完全理解的 $\GL_2$ 特征标理论。整理者把这段归纳为示意：
+\[
+\chi_{\eta_\psi}\bigl(\operatorname{diag}(\lambda,\mu)\bigr)
+   \;=\;\psi(\lambda)\cdot\chi_{\pi_{\psi^2}}(\mu),
+\qquad \lambda\in\GL_1(F),\ \mu\in\GL_2(F),
+\]
+其中 $\pi_{\psi^2}$ 暂记与 $\psi^2$ 对应的 $\GL_2$ 表示；式中下标与表示的具体对应未经板书核对。
+
+最后，为了算所求因子，讲者说大致要作某种 \textbf{Fourier 反演}；这其中一部分超出报告范围，例如主序列等其他部分会更复杂 \tv{00:44:02}（他早先的提醒）。但对于超尖的部分，他提到关于“离散序列表示的（特征标）独立性/正交性”的好结果（ASR 作 \emph{Independence of characters for discrete series representations}，名称未必准确），并写下一个非常像博士论文中环面积分的积分：在对 $H$ 的谱的超尖部分上积分，被积式含大 $\Pi_\psi$ 在 $g$ 处的特征标与小 $\pi_\psi$（他临时改口只说 $\pi$，又说“我想是 $\mathrm{Sym}^2$ 的 $\pi$”、以及测度 $d\pi$）\tv{00:54:31}。他特别说明：在这个情形一切都是超尖的，所以不必担心 Plancherel 测度的麻烦，都是点质量；形式上可以先提出 vial 集上的求和，再利用超尖表示由二次扩张参数化，得到对 $E/F$ 二次的求和；具体地出现与 $\psi^2$ 对应的表示的特征标作用在 $g$ 上，而 $L$ 群间的提升是对称平方 \tv{00:55:25}。他对照早先写过的式子确认：根据函子性对应于 $H$ 的表示的 $G$ 的表示，积分中会出现该类表示在 $g$ 处的特征标乘以 $\psi$ 一侧的表示作用在 $H$ 的逆元上，还会提出 $\psi(\lambda)$ 这一因子 \tv{00:57:03}。\zm{此处许多变量名叫法与“大 $\Pi_\psi$/小 $\pi_\psi$/Sym$^2$”的使用在口语中交错，还有听众插话与讲者更正；以上只说明结构，不当作严格的被积式。}
+
+\textbf{这一节留下的东西：} $\Pi_\psi$ 的特征标由 Van Dijk 1972 年的公式化归为 $\GL_2$ 特征标，后者已经完全理解；于是所求核的这部分变成在 $\GL_2$ 超尖离散谱上的 Plancherel/Fourier 反演，因测度为点质量而可写成对三个二次扩张 $E/F$ 求和并降到对偶环面上的积分；公式的确切因子与记号仍有待回核。
+
+\subsection{核的 Fourier 反演、正则化卷积与“只是片段”}
+
+\textbf{本节要回答的问题：} 讲者实际把待求核写成什么运算？得到的公式是完整答案吗？
+
+讲者先纠正下标：$\psi$ 已经平方过，作用在 $T_1$ 上的是 $\psi$ 的平方（ASR 续作“which is just $\psi$ of $T_1$ squared，不是逆”）；又引入 $\lambda$ 与 $T_1$（$T_1$ 要平方，因为用的是平方后的特征标）。他说，既然可以把这里的特征标换成核上的积分，对另一个特征标也如此，那么原则上可以尝试“\textbf{从旧核构造新的稳定转移因子核}” \tv{00:59:47}。他接着解释：在对偶环面上积分后，可以把 Plancherel 积分化为三个不同环面上的积分；把其中一个特征标换成对环面（两份拷贝）的积分，并把被积的“家伙”换成 $\GL_2$ 的相应核，得到带 $\psi^2(T_1)$ 的核表达式 \tv{00:58:09}\tv{00:59:47}。\zm{ASR 作 “integral over the dual of the torus, T-E, D-E-psi”，显系口语拼出的记号，无法确定是 $T_E$、$d_{E,\psi}$ 或其它；同样 “three distinct tori” 可能指三个不同环面而非“互异”，本稿只保留数字三与“对偶环面上的积分”。}
+
+\begin{quote}\small
+「但需要一些形式上的操作，它们需要理由。理由是在的，我只是此刻不打算讲。……我们可以尝试从旧的核构造新的稳定转移因子核，在这个意义上。……我们把这些核记作 $K_e$ 之类，计算这两个核的卷积。因为我是把一个值代入一个分布，需要在这里加上引号，但确实存在一个有意义的正则化值。」（据录音中译）\hfill\tv{00:58:09}\tv{01:01:03}
+\end{quote}
+
+最后的机制是：把某些表达式在分布意义下代入时，必须先\textbf{正则化}——这些核可以实现为光滑函数的极限；经过形式操作，所需的量可写成一个正则化的\textbf{卷积}（ASR 记为 $K_e$ 等，具体下标未核）。讲者的结论是：为计算稳定转移因子核的\textbf{一大部分}，可以从旧核构造新核并作这样的卷积运算 \tv{01:01:03}。讲者随后说“我没时间了，谢谢”，进入问答。
+
+问答中他进一步限定：这\textbf{不是完整的核}，只是其中一块；他只在约一小时报告范围内说明“这个核的一个重要部分可以从旧核构造”，完整的图景还要考虑其他谱部分（主序列等），所以“this isn't the full answer” \tv{01:02:52}。当被问及离散序列特征标正交性时，他确认还有另一个额外项，来自离散序列特征标的正交性 \tv{01:02:52}；对“能否对整个谱这样做”的质疑，他同意那样太天真，但此处一切都是离散谱，所以可以“稍微取巧”得到这一部分核 \tv{01:03:54}。
+
+\textbf{这一节留下的东西：} 一个只覆盖超尖/离散谱部分的计算方案——把特征标替换为 $\GL_2$ 核、作正则化卷积，从旧核造新核；其中“形式操作需要理由”被讲者明确承认而推迟，谱的其余部分未处理，完整核仍是未来的工作。
+
+\subsection{问答与边界：beyond endoscopy、内窥的缺失与未知例子}
+
+\textbf{本节要回答的问题：} 这项对称平方工作与内窥理论是什么关系？哪些部分尚未完成，有没有具体例子？
+
+讲者在问答中反复划清界限。有人问及内窥时，他回答：
+
+\begin{quote}\small
+「请记得我在这里不操心任何内窥的东西。我只是严格地在做这个对称平方提升，所以根本不考虑内窥理论。……不，不，只是 $L$ 群之间的一个映射。这是 beyond endoscopy 的东西。」（据录音中译）\hfill\tv{01:04:49}
+\end{quote}
+
+他进一步说明：因为只在这些相当受限的情形里工作，可用大为简化的数据来处理特征标；若想做 $\GL$ 以外的情况，就需要更复杂的设置。但对 $\SL_L$（他此处说 $\GL_L$，后又说 $\SL_L$ 的稳定特征标为 $\GL_L$ 特征标的限制）的超尖特征标，不需要 Yu 数据的全部包袱，基本上只看环面与特征标的数对 \tv{01:05:43}。当被问到能否把稳定特征标分离开时，他说原则上可以，但在本问题里不想这样做，因为关心的是稳定特征标；这里处理的是单独的稳定转移情形，内窥情形处理的是“另一边”，而本报告只考虑稳定情形 \tv{01:05:43}。
+
+关于例子，讲者说：尚未有；老实说，通过研究这些例子正是他想要寻找的东西，这绝对是一个目标，但目前他不知道任何例子 \tv{01:03:54}。最后他为自己“跑题”致歉，报告结束 \tv{01:07:00}。
+
+\textbf{这一节留下的东西：} 本报告只处理对称平方 $L$ 群映射的稳定转移，明确不涉及内窥/非稳定一侧，也不是 endoscopy 而是 beyond endoscopy；工作仍是进行中，具体例子、完整核与其它谱部分都未完成。
+
+\section{讲者留下的问题}
+
+讲者在本场没有给出一个形式化的“未来工作”清单，但在总结与问答中明确留下了以下未解决、未完成或未展开之处（按录音原意整理，均带时间）：
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{一般情形的稳定转移因子所知极少。} “目前非常少”；他只知道 Shelstad 在阿基米德情形有进行中的工作，自己关注 $p$ 进情形；函数侧（匹配稳定轨道积分的转移函数）在许多情形也还没有做出。\tv{00:05:54}\tv{00:06:37}
+\item \textbf{完整核尚缺其它谱部分。} 本次只讨论并只算出了核的一大块（超尖/离散谱部分）；讲者强调“this isn't the full kernel”“this isn't the full answer”，主序列等其它谱部分仍需考虑；他同意对整个谱直接这样做“太天真”。\tv{00:44:02}\tv{01:02:52}\tv{01:03:54}
+\item \textbf{形式操作的理由被推迟。} 从 Plancherel 积分到环面积分、用分布核替换特征标、取核的极限与正则化卷积，都需要论证；讲者说“justification is there, I just won't talk about it at the moment”。\tv{00:58:09}
+\item \textbf{不知道任何具体例子。} 被问及例子时他说目前还没有；通过研究这些例子寻找它们是明确目标。\tv{01:03:54}
+\item \textbf{稳定与内窥/非稳定部分的分离未处理。} 报告只做稳定一侧，不涉及内窥；当被问是否可分离时，他说原则上可以但本问题不想分，因为关心稳定特征标；并称这是 beyond endoscopy 而非 endoscopy。\tv{01:04:49}\tv{01:05:43}
+\item \textbf{素性限制与推广。} 论文当时限于 $n=L$ 素数（以便特征标准公式只含两项 Howe 分解并满足紧致性）；讲者说 Spice 的近期工作去掉了这个限制，方法在合数情形也应成立，但未在本场展开。\tv{00:35:21}\tv{00:36:35}\tv{00:37:33}
+\item \textbf{推广到 GL 以外需更复杂设置。} 讲者明言若做 $\GL$ 之外的情形，需要一般得多的数据；而对 $\GL_L$ 超尖特征标，环面与特征标数对已够用。\tv{01:05:43}
+\end{enumerate}
+
+\section{术语与记号}
+
+下表与 \texttt{source/terms.tsv} 一致（48 条）：术语 ID 已与仓内 \texttt{01\_corpus\_zh/数语规范/TERMS.tsv} 逐条核对存在且中文一致；标“本条目新增”的是仓内尚无对应词条、由本条目首次登记者，不是已核定的 T 编号。英文列保留索引写法；翻译以通用中文为准，不确定的音译/人名一律保留拉丁名。
+
+\begingroup\footnotesize
+\begin{longtable}{@{}p{3.65cm}p{2.9cm}p{1.7cm}p{7.0cm}@{}}
+\toprule
+英文 & 中文 & 词条号 & 说明 \\
+\midrule
+\endfirsthead
+\toprule
+英文 & 中文 & 词条号 & 说明 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+symmetric square lifting & 对称平方提升 & 本条目新增 & 从 GL(2) 到 GL(3) 的函子式提升；局部由对称平方表示给出，本讲主题。 \\
+stable transfer factor & 稳定转移因子 & 本条目新增 & 与稳定（扭曲）轨道积分相配的转移因子；本讲要显式计算的对象。 \\
+transfer factor & 转移因子 & 本条目新增 & 比较扭曲轨道积分与稳定轨道积分时出现的因子。 \\
+Langlands–Shelstad transfer factor & Langlands–Shelstad 转移因子 & 本条目新增 & Langlands–Shelstad 内窥理论中的转移因子；本讲讨论对称平方情形的稳定版本。 \\
+orbital integral & 轨道积分 & 本条目新增 & 在共轭轨道上对测试函数积分。 \\
+twisted orbital integral & 扭曲轨道积分 & 本条目新增 & 沿扭曲共轭类的轨道积分，常见于基变换与扭曲内窥。 \\
+stable conjugacy & 稳定共轭 & 本条目新增 & 由在代数闭包上共轭所给出的、比 F-有理共轭更粗的等价关系。 \\
+stable conjugacy class & 稳定共轭类 & 本条目新增 & 稳定共轭等价类。 \\
+stable orbital integral & 稳定轨道积分 & 本条目新增 & 对稳定共轭类求和后的轨道积分。 \\
+character expansion & 特征标展开 & 本条目新增 & 把 Harish-Chandra 特征标按特定基底或轨道展开的公式。 \\
+Harish-Chandra character & Harish-Chandra 特征标 & 本条目新增 & 表示在分布意义下的特征标；本讲用其显式公式。 \\
+regular semisimple & 正则半单 & 本条目新增 & 中心化子为极大环面的半单元素；特征标公式的通常适用区域。 \\
+local Langlands correspondence & 局部 Langlands 对应 & T1171 & 局部域上约化群的表示与 Langlands 参数之间的对应。 \\
+Langlands dual group & Langlands 对偶群 & T1110 & 由根数据取对偶得到的复约化群。 \\
+reductive group & 约化群 & T1641 & 本讲中主要涉及 GL(2)、GL(3) 及其 Levi 子群。 \\
+p-adic field & p 进域 & 本条目新增 & 特征零的非阿基米德局部域；本讲记为 F。 \\
+local field & 局部域 & T1166 & 带离散赋值的局部域；本讲中 F 为非阿基米德的。 \\
+nonarchimedean & 非阿基米德的 & T1343 & 满足超度量三角不等式的赋值域。 \\
+parabolic induction & 抛物诱导 & T1411 & 从 Levi 子群的表示经抛物子群诱导得到 G 的表示。 \\
+Levi subgroup & Levi 子群 & T1139 & 抛物子群的标准 Levi 因子；如 GL(3) 中的 GL(1)$\times$GL(2)。 \\
+induced representation & 诱导表示 & T1004 & 由子群表示诱导出的表示。 \\
+tempered representation & 缓增表示 & T1999 & 在 Plancherel 理论意义下缓增的酉表示。 \\
+admissible representation & 容许表示 & T0062 & 每个紧开子群的不动点空间有限维的光滑表示。 \\
+irreducible representation & 不可约表示 & 本条目新增 & 没有非平凡闭不变子空间的表示。 \\
+character of a representation & 特征标 & T0263 & 表示的迹函数；在 p 进群上作为分布理解。 \\
+conjugacy class & 共轭类 & T0375 & 群作用下一条轨道；本讲区分 F-有理共轭与稳定共轭。 \\
+maximal torus & 极大环面 & T1233 & G 中极大的可对角化子群。 \\
+torus & 环面 & T2030 & 代数群意义下的可对角化群；本讲中作为共轭类的中心化子出现。 \\
+unipotent & 幂幺 & T2087 & 所有特征值均为 1 的元素；本讲在轨道分解时可能涉及。 \\
+distribution & 分布 & T0534 & 局部紧空间上测试函数的连续线性泛函；特征标与转移核均为分布。 \\
+trace formula & 迹公式 & T2036 & 比较谱侧与几何侧的公式；本讲在其背景下讨论转移因子。 \\
+stable trace formula & 稳定迹公式 & 本条目新增 & 按稳定共轭类组织的迹公式。 \\
+twisted trace formula & 扭曲迹公式 & 本条目新增 & 带自同构扭曲的迹公式。 \\
+Fourier inversion & Fourier 反演 & 本条目新增 & 由 Fourier 变换回到原函数的反演公式；末段用于求核。 \\
+Plancherel formula & Plancherel 公式 & 本条目新增 & 酉对偶上分解正则表示的测度公式。 \\
+test function & 测试函数 & 本条目新增 & 局部域上紧支光滑函数，轨道积分的自变量。 \\
+fundamental lemma & 基本引理 & 本条目新增 & 匹配的测试函数之扭曲轨道积分与稳定轨道积分相等；内窥理论的基石。 \\
+endoscopy & 内窥理论 & 本条目新增 & Langlands 纲领中比较 G 与其内窥群稳定性的部分；中文亦见译作“内视理论”。 \\
+Whittaker model & Whittaker 模型 & T2179 & 由非退化特征给出的 Whittaker 泛函所实现的模型。 \\
+automorphic representation & 自守表示 & T0145 & 自守形式空间分解出的表示；本讲只在背景处可能提及。 \\
+Steinberg representation & Steinberg 表示 & 本条目新增 & 对应最长 Weyl 元的特殊表示；本讲若提及则为诱导来源之一。 \\
+L-function & L 函数 & 本条目新增 & 与自守表示或 Galois 表示相配的 Euler 乘积函数。 \\
+base change & 基变换 & T0159 & 表示沿域扩张的提升；与内窥理论的方法论相互平行。 \\
+Kottwitz invariant & Kottwitz 不变量 & T1085 & 定义 Langlands–Shelstad 转移因子的上同调不变量。 \\
+Weil group & Weil 群 & T2164 & 局部类域论中参与局部 Langlands 对应的群。 \\
+Weil–Deligne representation & Weil–Deligne 表示 & T2167 & 局部 Langlands 参数的语言之一。 \\
+support & 支集 & T1938 & 分布或函数的非零闭包；本讲或涉及支集条件。 \\
+archimedean place & 阿基米德素位 & T0118 & 实数或复数位；本讲主要处理非阿基米德局部域。 \\
+\end{longtable}
+\endgroup
+
+\noindent\textbf{若干关键记号（仅列本稿用到的，含义据录音/板书暂定）：} $F$ 为特征 0、剩余特征非 2 的非阿基米德局部域；$G,H$ 为约化群（后段 $H=\GL_2$、$G=\GL_3$）；$\chi^G,\chi^H$ 为稳定特征标，$\chi_\psi^\pm$ 为 Gelfand--Graev 一对超尖表示的特征标，$\chi_\psi=\chi_\psi^++\chi_\psi^-$；$\pi_\psi$ 为 $\GL_2$ 的超尖表示，$\Pi_\psi$ 为对称平方提升到 $\GL_3$ 的容许表示，$\eta_\psi$ 为 Levi $M=\GL_1\times\GL_2$ 上的张量积表示；$q$ 为剩余域大小；$d(g)$ 为 $g$ 的 $p$ 进深度，$\tr$ 为迹，$|x|_F$ 为 $F$ 上 $p$ 进绝对值；$D_G$ 为判别式型因子（具体归一化未核）；$T_1$、$K_e$、\emph{vial set} 按 ASR 暂录，后二者含义待核。上述公式级记号只在讲者口述/板书可辨时使用，不保证涵盖完整公式。
+
+\section{时间轴}
+
+下表给出 \texttt{source/timeline.jsonl} 的 14 个主题，连续覆盖 $0$ 至 $4046$ 秒（01:07:26）；每行先列时间范围与主题，再给一句纯中文要点。时间码均为 \texttt{hh:mm:ss}，与正文 \texttt{[t=\dots]} 同一坐标。
+
+\begingroup\footnotesize
+\begin{longtable}{@{}p{0.6cm}p{2.4cm}p{4.15cm}p{8.1cm}@{}}
+\toprule
+序号 & 时间范围 & 主题 & 一句话要点 \\
+\midrule
+\endfirsthead
+\toprule
+序号 & 时间范围 & 主题 & 一句话要点 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 00:00:00--00:07:01 & 开场：稳定转移因子与函子性 & 感谢主办方并设定非阿基米德局部域 F（特征 0、剩余特征非 2）；从 Langlands 函子性与 L 包稳定特征标出发，寻找实现稳定特征标映射的分布，称之为稳定转移因子，并导出函数稳定转移的愿景与 SL(2) 先例。 \\
+2 & 00:07:01--00:12:27 & SL(2) 的 Gelfand–Graev 先例 & G 为 SL(2)、H 为极大椭圆环面时，Gelfand–Graev 把环面特征标送到一对超尖表示，取直和的特征标使其在 GL(2) 共轭下稳定，再用 Mellin 变换与 Fourier 反演得到由迹之差及其 p 进绝对值写出的函数。 \\
+3 & 00:12:27--00:19:48 & SL(L) 的类比与 Fourier 反演策略 & 讲者博士论文处理 G 为 SL(L)（L 为奇素数）、H 为极大椭圆非分歧环面的情形：把稳定特征标化归为 GL(L) 特征标的限制，用超尖特征标公式加 Fourier 反演求因子；所得分布在环面稳定类上含 q 的幂、p 进深度最小值与 delta 质量项。 \\
+4 & 00:19:48--00:23:04 & SL(L) 的公式及与 SL(2) 的对照 & 把分母的 p 进绝对值换成 q 的幂与深度最小值，检查 L 等于 2 时指数算得 2 并多出符号项；逼近对角时分母出现奇点，环面稳定类之外则对李代数的共轭类求和。 \\
+5 & 00:23:04--00:29:51 & 从 Howe 分解到 Yu 的构造 & 介绍 GL(N) 超尖特征标的 Howe 构造：紧开子群的紧诱导、环面特征标的 Howe 分解、域塔与扭曲 Levi 子群塔，并过渡到 Yu 更一般的构造及其所需数据。 \\
+6 & 00:29:51--00:32:13 & Yu 的构造与 Howe 构造的吻合 & 说明 Yu 的构造在 GL(N) 情形化归为 Howe 构造；经 Tasho 的观察与 Adler–DeBacker–Spice 的语言确认两者一致，从而可套用后者的特征标公式。 \\
+7 & 00:32:13--00:37:33 & Adler–DeBacker–Spice 特征标公式 & 口头概述 Adler–DeBacker–Spice 公式的组成：末端特征标作用、判别式、受限求和、形似内窥转移因子的第一项、归一化特征标与轨道积分的 Fourier 变换；并说明 n 等于 L 且为素数时的紧致性限制。 \\
+8 & 00:37:33--00:40:26 & GL(L) 情形的化简与听众问答 & 回答听众关于 n 等于 2 与合数的提问，指出后来的工作去掉了素性限制；在 GL(L) 的环面元素处公式化简为 q 的幂、深度最小值、Galois 求和并完成 Fourier 积分。 \\
+9 & 00:40:26--00:46:45 & 近期合作：对称平方提升的 GL(2) 来源 & 转述与 Zhilin Luo 的合作：H 为 GL(2)、G 为 GL(3)，L 群间为对称平方映射；H 非阿贝尔，故只取核的较易部分，并列出 H 的表示类型与由三个二次扩张参数化的超尖族。 \\
+10 & 00:46:45--00:49:15 & 对称平方提升的显式表示 & 对称平方映射把 GL(2) 的超尖表示送到 GL(3) 的容许表示，后者由 Levi 子群 GL(1) 乘 GL(2) 的表示抛物诱导而来，该 Levi 表示是特征标与对应平方的 GL(2) 表示的张量积；此容许表示可用特征标公式处理。 \\
+11 & 00:49:15--00:51:48 & Van Dijk 1972 与容许表示的特征标 & 引 Van Dijk 1972 年的结果：抛物诱导表示的特征标由 Levi 特征标在一些元素上的求和给出，每项包含判别式比的二分之一次幂；于是只要能算 Levi 子群的超尖特征标，就能算抛物诱导容许表示的特征标。 \\
+12 & 00:51:48--00:58:09 & GL(3) 特征标到 GL(2) 特征标理论的归约 & 对分块对角元素，把 Levi 表示的特征标写成环面特征标作用于第一块与 GL(2) 特征标作用于第二块的乘积；再在超尖离散谱上作 Plancherel 积分，利用离散序列特征标正交性化为对二次扩张的求和与对偶环面积分。 \\
+13 & 00:58:09--01:02:52 & 核的 Fourier 反演：环面积分与 GL(2) 核 & 把 Plancherel 积分化为三个不同环面上的积分，并把特征标替换为 GL(2) 的核；经正则化与形式操作，把某部分的稳定转移因子核写成旧核的卷积，原则上可从旧核构造新核，但讲者强调这只是核的一大块。 \\
+14 & 01:02:52--01:07:26 & 问答：局部片段、离散谱正交性与内窥之外 & 结尾问答强调目前只构造部分核，完整核需处理其他谱部分；尚不知具体例子，也未分离非稳定部分；讲者声明不涉及内窥理论，只是 L 群间对称平方映射的稳定转移，并说明 GL(L) 时可用环面与特征标数对。 \\
+\end{longtable}
+\endgroup
+
+\section{方法与可信度}
+
+\paragraph{来源与形态。} 公开材料只用了 IMS--NUS 存档周表/摘要册（更新至 2019-01-02）第 5 页的摘要与排期，以及 Bilibili 页面元数据。没有任何公开幻灯片/笔记；全程实体白板手写。因此按《视频讲义提取与笔记规范》§1.1 的 BLK 路线：不做逐页转写，ASR 是唯一系统底本，录像帧只判形态与核读极少量清楚文字。
+
+\paragraph{ASR 与切块。} 用 faster-whisper \textbf{large-v3}（CUDA，float16，1200 秒分块、VAD 500 ms，主智能体统一调度；本条目不另起 ASR）得 124 个原始段、约 6692 词，覆盖 0.88--4041.07 s；完整 raw 落盘并见到 \texttt{DONE p04} 后才运行 \texttt{segment.py 45 72}。得到 \textbf{55 块}（原始 \texttt{asr\_segments} 合计 124）；\texttt{en\_raw} 逐字等于所归属原始段的拼接，未删改；\texttt{en} 只在同块内作最小修正（标点、大小写、确定的专名/术语误听），并保持与 raw 的 token 相似度和长度比在闸门阈值内；\texttt{zh} 只依该块 \texttt{en} 翻译，不搬邻块句子。块间有少量 2--3 s 的自然换气/插话间隙，时间轴连续覆盖到页面时长。
+
+\paragraph{置信分布与低置信块。} 55 块的 confidence 为 \textbf{high 10、medium 37、low 8}（low：b009、b017、b027、b028、b041、b045、b048、b049）。每块的 \texttt{uncertainty} 写明具体可疑处，例如 ASR 的 \emph{Mellon}$\to$Mellin、\emph{supercuspal/supercustable/super-custodial}$\to$supercuspidal、\emph{How/U/use/JKU}$\to$Howe/Yu/J.-K. Yu、\emph{house factorization}$\to$Howe factorization、\emph{Levy}$\to$Levi、\emph{no-potent}$\to$nilpotent、\emph{Brouhaha-Tits}$\to$Bruhat--Tits、\emph{Van Dyck}$\to$Van Dijk、\emph{sim squared}$\to$symmetric square、\emph{Pateski-Shapiro}$\to$Piatetski-Shapiro、\emph{commutation}$\to$computation（b051）等；而 \emph{vial set}、\emph{sine term}、\emph{Steinberg kitchen/Hitchin base}、\emph{T-E, D-E-psi}、$G_d$ 与 $G_1$、\emph{chi-sci} 等属于不能确定、保留 [?]/low 的疑点。b017 末尾 “Thank you for watching. See you next time.” 是 Whisper 典型片尾幻听，在 \texttt{en\_raw} 原样保留；主智能体质检已从 \texttt{en}/\texttt{zh} 删除该幻听片段，只在 uncertainty 说明。
+
+\paragraph{白板目检（10 张既有帧，另只裁剪不增时刻）。} 我逐一亲看了预抽帧 0002、0030、0150、0600、1200、1800、2400、3000、3600、3900 s；另仅为辨读把既有帧局部放大到 \texttt{\_local/frames/crops/}（不入库）。要点：0002 s 板空、讲者抱纸走过；0030 s 清晰可辨标题 “Some Stable Transfer Factors” 与 “F nonarch. local field” 正在写；0150 s 镜头偏、遮挡严重，只辨到 GL、L-parameters 等词；0600 s 可见 “Seek a distribution K on $G\times H$ …”、$\chi^H\mapsto\chi^G$ 与核积分轮廓，左上有 “Theorem …” 与大积分；1200 s 可辨 “Theorem (J, 2017)”（字母 J 存疑）及含 $q$、$C_T$、$D_G$、求和的长公式，讲者遮挡；1800 s 右块可辨 “Characters of G”“(Howe, 1970s)”“$\psi\in T(F)$”“$\psi\mapsto\Pi_\psi$”，左块公式被遮；2400 s 标题近似 “Character Formula (Adler--DeBacker--Spice)”（连写有不确定）与长公式，右块 “$n=\ell$ prime”“we can only have $\psi=\psi_0\cdot\psi_1$”；3000 s 清楚可辨 “First work of Van Dijk, 1972”“The character of $\Pi_\psi$ may be computed via”及左块 “obtained by parabolic induction … Levi $M=\GL(1)\times\GL(2)\subset\GL(3)$”；3600 s 镜头左移且糊，只见长积分无法转录；3900 s 可辨 “To compute $K(g,h)$ we want to do some sort of Fourier inversion”、分块 $g=(\lambda,m)$、含 $D_H/D_G$ 与 $E/F$ quadratic 的求和。顶灯反光、字细浅、讲者背影与镜头摇移使长公式（上下标、求和范围、归一化常数）不可靠；本讲记因此没有抄录这些长公式，只把清楚标题/短语作旁证并在正文标明。
+
+\paragraph{对公开材料的使用与 B 级边界。} 摘要只用于确认讲者、机构、题名、日期、时长、合作者与“work in progress”主题；没有用摘要中的“对称平方/稳定转移因子”去补任何录音没说的公式，也未引用任何外部同题论文/讲义。本文是 \textbf{B 级候选稿}：未逐句回听原始视频，未系统逐符号核验白板公式；轻校英文可能校错，中译可能误，主题划分与导读是整理者判断，不是讲者审定。采访/引用任何公式或引文前，请按正文的 \texttt{[t=hh:mm:ss]} 回原录像 \texttt{BV1Dv411y76y} p=4，或查本地审阅帧；再看 \texttt{source/BLK-013\_en\_zh.jsonl} 的 \texttt{en\_raw/en/zh/uncertainty}、\texttt{source/corrections.tsv} 与 \texttt{source/verification.txt}。
+
+\end{document}

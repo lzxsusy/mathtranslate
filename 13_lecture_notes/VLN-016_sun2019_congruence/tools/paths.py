@@ -1,0 +1,37 @@
+"""Path conventions and verified identifiers for VLN-016 (no personal absolute paths).
+
+Environment overrides:
+  ENDO_REPO   repository root (inferred from tools/ -> entry -> 13_lecture_notes)
+  ENDO_WORK   local gitignored work directory (default: <entry>/_local)
+  ENDO_MODEL  faster-whisper large-v3 directory (default: <work>/models/large-v3)
+"""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ENTRY = os.path.abspath(os.path.join(HERE, '..'))
+REPO = os.environ.get('ENDO_REPO') or os.path.abspath(os.path.join(ENTRY, '..', '..'))
+WORK = os.environ.get('ENDO_WORK') or os.path.join(ENTRY, '_local')
+SOURCE = os.path.join(ENTRY, 'source')
+NOTES = os.path.join(ENTRY, 'notes')
+MEDIA = os.path.join(WORK, 'media')
+ASR_DIR = os.path.join(WORK, 'asr')
+FRAMES = os.path.join(WORK, 'frames')
+MODEL_DIR = os.environ.get('ENDO_MODEL') or os.path.join(WORK, 'models', 'large-v3')
+GLOSSARY = os.path.join(REPO, '01_corpus_zh', '数语规范', 'TERMS.tsv')
+
+# Verified 2026-12-18 against the public Bilibili view API and the IMS-NUS archived programme.
+ID = 'VLN-016'
+SLUG = 'VLN-016_sun2019_congruence'
+KIND = 'VLN'
+BVID = 'BV1Dv411y76y'
+AID = 244378214
+CID = 232519164
+PART = 3
+TITLE_EN = 'Low degree cohomologies of congruence groups'
+TITLE_ZH = '同余群的低次上同调'
+SPEAKER = 'Binyong Sun'
+SERIES = 'Endoscopy2018-IMS'
+UPLOAD_DATE = '2020-09-05'
+DURATION_SECONDS = 3016
+DURATION = '00:50:16'
+RAW_NAME = 'p03'
