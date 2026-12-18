@@ -70,7 +70,7 @@ def main():
     ap.add_argument('--require-complete', action='store_true')
     ap.add_argument('--write-report', action='store_true')
     args = ap.parse_args()
-    print('BLK-008 delivery gate · entry=%s' % ENTRY)
+    print('BLK-008 delivery gate · entry=%s' % os.path.basename(ENTRY))
     meta_path = os.path.join(SRC, 'metadata.json')
     check(os.path.exists(meta_path), 'source/metadata.json exists')
     meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
@@ -295,8 +295,9 @@ def main():
     check('_local/' in gi and 'models/' in gi, '.gitignore excludes _local/ and models/')
     # tracked files under _local must be none
     try:
-        r = subprocess.run(['git', 'ls-files', '--', os.path.relpath(ENTRY, paths.REPO)], cwd=paths.REPO, capture_output=True, text=True, timeout=30)
-        tracked_bad = [x for x in r.stdout.splitlines() if '/_local/' in x.replace('\\', '/') or x.startswith('13_lecture_notes/BLK-008_neitzke2024_bpsgeometry/_local')]
+        r = subprocess.run(['git', 'ls-files', '--', os.path.relpath(ENTRY, paths.REPO)], cwd=paths.REPO, capture_output=True, timeout=30)
+        out = r.stdout.decode('utf-8', 'replace')
+        tracked_bad = [x for x in out.splitlines() if '/_local/' in x.replace('\\', '/') or x.startswith('13_lecture_notes/BLK-008_neitzke2024_bpsgeometry/_local')]
         check(not tracked_bad, 'no _local file is tracked in git (%s)' % (tracked_bad[:3] or 'none'))
     except Exception as e:
         print('INFO git ls-files check skipped:', type(e).__name__)

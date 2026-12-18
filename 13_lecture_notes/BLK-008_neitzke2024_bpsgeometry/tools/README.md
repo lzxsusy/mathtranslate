@@ -37,7 +37,7 @@ python tools/fetch.py --part 1 --max-height 720  # 再取视频（或一次不�
 python tools/probe_frames.py --part p01   # 8 张等分探针帧 + 联系表 -> _local/frames/probe/
 ```
 
-四讲各 8 张探针帧（时刻见 `source/review_notes.md`）全部为实体黑板：判 **BLK**（当前最大 BLK-007 → 新占 **BLK-008**；不是 VLN）。p02 约自 t≈1:26:40 起为画中画：左侧黑板、右侧软件谱网络动画窗口，不是完整讲义页投屏；仍按 BLK 记，动画段以口述与官方 notes 为准，不据动画猜公式。
+四讲各 8 张探针帧（时刻见本地 `_local/frames/probe/pXX_manifest.json`，不入库）判为实体黑板：判 **BLK**（当前最大 BLK-007 → 新占 **BLK-008**；不是 VLN）。p02 约自 t≈1:26:40 起为画中画：左侧黑板、右侧软件谱网络动画窗口，不是完整讲义页投屏；仍按 BLK 记，动画段以口述与官方 notes 为准，不据动画猜公式。
 
 ```powershell
 python tools/grab.py --part p02 --times 5200 5300 5350 5400 5450 5500 5600 5660 --subdir p02_end
