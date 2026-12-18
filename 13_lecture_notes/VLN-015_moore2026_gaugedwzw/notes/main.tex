@@ -1,0 +1,528 @@
+% !TEX program = xelatex
+% VLN-015 · Gregory Moore, Topological Sector of the Gauged WZW Model
+% IAS, 2026-11-30 · Chinese lecture note (B level: usable, unverified)
+% Compiled with XeLaTeX + ctexart (three passes).
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.65em}
+\linespread{1.15}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\setlength{\LTpre}{0.35em}
+\setlength{\LTpost}{0.35em}
+
+% All [t=hh:mm:ss] are inside the actual Bilibili video (00:00:00 = start).
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}\allowbreak}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small\textbf{整理者按：}#1}\par\smallskip}
+\newcommand{\WZW}{\mathrm{WZW}}
+\newcommand{\GKO}{\mathrm{GKO}}
+\newcommand{\MTC}{\mathrm{MTC}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Vir}{\mathrm{Vir}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\bC}{\mathbb C}
+\newcommand{\bR}{\mathbb R}
+\newcommand{\bZ}{\mathbb Z}
+
+\title{\bfseries 规范 WZW 模型的拓扑扇区\\[4pt]
+\large Topological Sector of the Gauged WZW Model\\[8pt]
+\normalsize VLN-015 · 中译讲记 v1.0 · 质量等级 B（可用待校）}
+\author{Gregory Moore（Rutgers University）\\[2pt]
+\small 与 Eliezer Rabinovici、Ranveer Singh 的合作工作\\[2pt]
+\small Institute for Advanced Study（IAS），2026-11-30}
+\date{2026-12-18 \quad 版本 v1.0}
+
+\begin{document}
+\maketitle
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.81\linewidth}@{}}
+\toprule
+编号 & VLN-015（\texttt{13\_lecture\_notes}，投影幻灯片报告） \\
+题名 & \emph{Topological Sector of the Gauged WZW Model}（规范 WZW 模型的拓扑扇区） \\
+讲者/机构 & Gregory Moore，Rutgers University（IAS 页面署名；标题页亦署 Rutgers） \\
+场合/日期 & IAS 报告厅报告；标题页与 IAS 视频页题名一致，日期 2026-11-30 \\
+来源 & Bilibili 用户转载 \texttt{BV1z9kozDE2T}（单 P，cid 44266816959）；短链 \texttt{b23.tv/SYhHf6F}；原视频页 \texttt{ias.edu/video/topological-sector-gauged-wzw-model}（简介指向 YouTube \texttt{@videosfromIAS}） \\
+时长 & 00:59:23（3563 s；视频流实测 3562.50 s，音频流 3562.89 s） \\
+形态 & 1920$\times$1080 投影幻灯片＋右上角讲者小窗；约 00:50:18--00:51:29 曾切入 PowerPoint 编辑/幻灯片浏览界面，末段为补充幻灯片；非黑板 \\
+语料规模 & 822 段 large-v3 ASR 原始片段 $\to$ 69 个时间块；36 段时间轴；86 条术语 \\
+语言 & 音轨英语；讲记为中文；英文原文层保留 \\
+提取日期 & 2026-12-18 \\
+工具链 & 公开 Bilibili view/playurl（1080p AVC＋AAC，无登录）→ PyAV 19.1 → faster-whisper 1.2.1 large-v3（CUDA float16，beam 5，1800 s 分块）→ 长度＋标点切块 → 轻校英文＋中译 → 扫描幻灯片变化并读代表帧 → XeLaTeX/ctexart 三遍 \\
+质量等级 & \textbf{B（可用待校）}：全程 large-v3；逐块中译；扫描 284 个画面变化候选并抽读稳定态；与 arXiv:2608.11308v2 逐条核对主结果；未逐句人工回听，未做 A 级 30 处系统逐符号公式核对 \\
+权利 & Bilibili 公开转载可转写（view API：\texttt{no\_reprint=0}、\texttt{download=1}、\texttt{pay=0}）；原录像版权归 IAS／讲者，未见开放许可，原始媒体不入库。配套论文 arXiv:2608.11308v2 标 CC BY 4.0。自产讲记、术语、时间轴、脚本按仓内 A 类口径；讲者原话与公式带时间锚点并署名 \\
+复核 & 2026-12-18，自动闸门见 \texttt{source/verification.txt}；关键陈述对照 arXiv:2608.11308v2 摘要、引论、式 (2.31)(4.34)--(4.36)(4.39)、§5--§6；讲记仍为 B 级，引用前回原录像或原文 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\zm{本文件是\textbf{从录像与投影幻灯片整理的中文讲记}，不是讲者审定的逐字稿，也不是配套论文的中译。这是\textbf{一场}约一小时的报告（VLN-015）。\texttt{[t=hh:mm:ss]} 只指向 Bilibili 视频 \texttt{BV1z9kozDE2T} 的真实时间轴；文中\textbf{不加方括号的 arXiv 公式号}是整理者对照配套论文 arXiv:2608.11308v2 的校注，不是声称讲者口播了该编号。}
+
+\zm{配套论文（只作核对，不冒充录像）：Gregory W. Moore, Eliezer Rabinovici, Ranveer Kumar Singh, \emph{A Comment On Topological Degeneracy In Gauged WZW Models}, arXiv:2608.11308v2（2026-10-06 修订，37 页；CERN-TH-2026-153；CC BY 4.0）。报告开头讲者说“去年八月写了一篇论文、还有更长手稿在准备”；这里的“last August”是相对 2026-11-30 而言。}
+
+\zm{语料分层：原始 faster-whisper 输出只在本地 \texttt{\_local/asr/}；入库的 \texttt{source/VLN-015\_en\_zh.jsonl} 保留 \texttt{en\_raw}（未改 ASR）、\texttt{en}（轻校英文）与 \texttt{zh}（中译）三层；讲记是第四层。原文 ASR 的误听（如把 Wess–Zumino 识成 Vesemino、把 \emph{quiche} 识成 Kish 等）保留在 \texttt{en\_raw}，不把它们当数学事实。}
+
+\tableofcontents
+\clearpage
+
+\section{导读}
+
+Moore 这场报告回答两个紧贴的问题：\textbf{第一，规范 $H$ 对称的 WZW 模型 WZW$(G,H;k)$ 的二维拓扑扇区是什么？第二，它与 Goddard--Kent--Olive（GKO）陪集理论究竟是什么关系？} 讲者的答案是：在连通、单连通、半单且“$Z$-正则”的群对下，
+\[
+\WZW(G,H,k)\;\cong\;\GKO(G,H,k)\otimes\!\simeq\,\End(B),
+\]
+其中 $B$ 是模张量范畴 $\MTC(G,k)\boxtimes_D\MTC(H,\widetilde k)^{\mathrm{rev}}$ 中由 FFRS 构造的代数对象，$\End(B)$ 带有交换 Frobenius 代数结构；因此规范 WZW 模型比 GKO 模型多出一个二维拓扑场论。对一般紧群对的同一陈述是猜想，已在 parafermion、酉极小模型、Maverick 陪集等非平凡例子中检验。报告的核心计算是圆上 Hilbert 空间：Gauss 律在 $e^2\to\infty$ 极限下把分支空间与 Ishibashi 态配对，得到式 $(*)$；$Z$-正则时按 simple current 识别群的轨道重写，就读出 $\bC[Z]$（$Z=Z(G)\cap Z(H)$）及其与 $\End(B)$ 的同构。
+
+\section{论证线}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{两个问题与基本词典。} 紧李群 $G$ 与 level $k$ 给 WZW$(G,k)$；李子群 $H$ 通过共轭非反常作用，规范且无规范动能项得 WZW$(G,H;k)$。问它的拓扑扇区（等价于共形维数零场的交换 Frobenius 代数），并问它与手征代数 $V(G,k)$ 的 commutant $V_{\GKO}$ 所定义 GKO 理论的关系。\tv{00:00:26}\tv{00:02:26}\tv{00:03:18}\tv{00:03:47}\tv{00:06:58}
+
+\item \textbf{从 VOA 到模张量范畴与代数对象 $B$。} $V(G,k)$ 是有理 VOA，最高权模范畴 $\MTC(G,k)$ 是模张量范畴。FFRS/Kapustin--Saulina：存在交换、特殊、对称、haploid 的 Frobenius 代数对象 $B\in\MTC(G,k)\boxtimes_D\MTC(H,\widetilde k)^{\mathrm{rev}}$，其局部 $B$-模范畴 $\cong\MTC(G,H,k)$。讲者的新点：$\End(B)$ 自身有交换 Frobenius 代数结构，从而定义一个二维 TFT。\tv{00:08:36}\tv{00:09:34}\tv{00:10:03}\tv{00:10:17}\tv{00:11:53}
+
+\item \textbf{$Z$-正则定理。} 若 $H<G$ 连通、单连通、半单且 $(H_k,G_k)$ 为 $Z$-正则对，则 $\End(B)$ 就是问题一的二维 TFT；等价地，规范 WZW 模型是 GKO 模型与 $\End(B)$ 的带扭张量积 $\otimes\!\simeq$。不是普通 QFT 张量积。\tv{00:12:07}\tv{00:12:21}\tv{00:15:04}\tv{00:15:36}\tv{00:39:26}
+
+\item \textbf{GKO 回顾与分支空间。} GKO VOA 是 $V(H,\widetilde k)$ 在 $V(G,k)$ 中的 commutant；Goddard--Kent--Olive 说 $T_V-T_U$ 给中心荷 $c_V-c_U$ 的应力张量。按讲者定义，GKO 理论是它的\textbf{对角模不变}二维 CFT，而非仅用环面配分函数。分支空间 $L(\lambda,\mu)$ 引出选择定则、场识别、不动点分解、完备性四个难题。\tv{00:16:02}\tv{00:16:37}\tv{00:17:46}\tv{00:21:33}\tv{00:22:16}
+
+\item \textbf{$Z$-正则五条件与 simple currents。} 选择定则在 $Z$-正则时为“公共中心在 $\lambda,\mu$ 上同特征标”；场识别由 simple current 对 $(J,J')$ 的融合作用 $L(\lambda,\mu)\cong L(J\lambda,J'\mu)$ 给出。五条：分支空间均不可约；选择定则／场识别均来自 $G^s_{\mathrm{id}}$；$G^s_{\mathrm{id}}$ 在 $\cE$ 上无不动点；$G_k,H_{\widetilde k}$ 均非 $(E_8)_2$。\tv{00:23:27}\tv{00:24:00}\tv{00:24:40}\tv{00:24:56}\tv{00:25:36}
+
+\item \textbf{规范 WZW 与圆上 Hilbert 空间。} 一般作用量须用微分上同调写规范 Wess--Zumino 项；圆上 Gauss 律取环路群 $LH$-不变态，$e^2\to\infty$ 极限把有限能量规范不变态化为 WZW Hilbert 空间的 $LH$-不变量。对 $H,G$ 连通单连通，流算符核只在 $\mu=\widetilde\mu$ 非零，由 Ishibashi 态 $|\mu\rangle\!\rangle$ 张成，遂得式 $(*)$：
+\[
+\mathcal H^{\WZW}(S^1)\cong\bigoplus_{(\lambda,\mu)\in\cE}|L(\lambda,\mu)|^2\otimes\bC|\mu\rangle\!\rangle .
+\tag{*}
+\]
+\tv{00:28:11}\tv{00:30:07}\tv{00:30:38}\tv{00:30:51}\tv{00:32:50}\tv{00:34:11}
+
+\item \textbf{$Z$-正则证明与 Ising 检验。} $Z$-正则时 GKO 不可约表示 $W_r$ 与 $G^s_{\mathrm{id}}$ 在 $\cE$ 上的轨道一一对应；把 $(*)$ 按轨道重写，内层对识别群求和化为群代数，固定轨道代表后化为稳定子群代数，最终 $\cong\bC[G^s_{\mathrm{id}}]=\bC[Z]$。写 $\mathcal H^{\WZW}\cong\oplus_r|W_r|^2\otimes M_r$，$M_r\cong\End(B)$ 仅为向量空间同构，$r=1$ 才是交换 Frobenius 代数同构，$r\ne1$ 为秩 1 自由 $\End(B)$-模。$k=1$ Ising（$c=1/2$）给出具体检验。\tv{00:36:15}\tv{00:37:17}\tv{00:38:12}\tv{00:38:45}\tv{00:39:10}\tv{00:40:14}
+
+\item \textbf{猜想、推广、应用与开放问题。} 猜想对任意紧群对 $H<G$ 成立；$H$ 非单连通时分阶段对 $\pi_0(LH)=Z_H$ 施 Gauss 律，但需 $Z_H$ 无不动点地作用于权；Maverick $SU(3)_2/SO(3)_8$ 等例被检验。展望 0/1-形式对称性、二维 YM＋Majorana 费米子的非阿贝尔玻色化、非紧群与弦黑洞。问答中讲者把非 $Z$-正则现象称为高度量子现象，并坦言带扭张量积 $\otimes\!\simeq$ 的代数含义他并不真正理解。\tv{00:41:04}\tv{00:42:05}\tv{00:45:00}\tv{00:47:21}\tv{00:48:22}\tv{00:52:00}\tv{00:57:53}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{两个问题、规范 WZW 与手征代数}
+
+\textbf{本小节要回答的问题：} 报告要比较的两个二维共形场论如何定义？为什么“拓扑扇区”有交换 Frobenius 代数，两个主问题又是什么？
+
+讲者开场致谢主持人 Sahand 与组织者，并打趣：上周一他刚在同一高等研究院（IAS）讲一维量子场论，这一周努力工作后，今天来作\textbf{二维}量子场论的报告。工作与 Eliezer Rabinovici、Ranveer Singh 合作；去年八月写成一篇论文，另有长得多的手稿在准备。问题源自 Eliezer 十多年来关于弦黑洞与弦宇宙学的动机，但讲者坦率地说，报告的结果能否回答那些更宏大的问题“还有待观察”，至少先回答了某些问题。\tv{00:00:26}\tv{00:01:24}\tv{00:02:02}
+
+设 $G$ 是正维数紧李群，选 level $k\in H^4(BG;\mathbb Z)$（等价于 $\mathfrak g$ 的内禀不变量二次型）。这确定著名的二维有理共形场论 $\WZW(G,k)$。与午饭前 Davide Gaiotto 的报告一样，再取 $H\subset G$ 为紧李子群：$H$ 通过共轭 $h\cdot g(z,\bar z)=h\,g(z,\bar z)\,h^{-1}$ 作用在 WZW 场上，这是\textbf{非反常}对称性，可以规范。讲者先把规范场动能项关掉（即后文的 $e^2\to\infty$ 极限），得到的理论记
+\[
+\WZW(G,H;k)\quad\text{（讲者有时写 WZW of }(G,H,k)\text{）}.
+\]
+它是带共形对称性的幺正二维 QFT。\tv{00:02:26}\tv{00:02:55}\tv{00:03:02}
+
+讲者随即给出两个一般事实。第一，任一带共形对称性的幺正二维 QFT，其共形维数零的局域场（真空模的算符）在算子乘积下构成\textbf{交换 Frobenius 代数}；反过来，给一个定向二维 TFT 等价于给一个交换 Frobenius 代数。第二，WZW$(G,k)$ 的\textbf{手征代数}——全纯场的 OPE 代数——数学上是顶点算子代数（VOA）$V(G,k)$，且是有理 VOA。\tv{00:03:18}\tv{00:03:29}\tv{00:04:20}\tv{00:04:45}
+
+若 $H\subset G$，拉回 $H^4(BH;\mathbb Z)\leftarrow H^4(BG;\mathbb Z)$ 给出 $H$ 上的 level $\widetilde k$，于是 $V(H,\widetilde k)\subset V(G,k)$ 是顶点算子子代数。定义 GKO VOA 为其中的 commutant：
+\[
+V_{\GKO}(G,H,k)=\operatorname{Com}\bigl(V(H,\widetilde k),\,V(G,k)\bigr)
+=\{v\in V(G,k): v \text{ 与 } V(H,\widetilde k) \text{ 的场有非奇异 OPE}\}.
+\]
+“commutant 本身仍是 VOA”并不平凡；讲者的工作假设是它还是有理 VOA（许多情形已被数学证明，但并非全都严格证明）。\textbf{按本报告的定义}，GKO 理论 $\GKO(G,H,k)$ 是这个有理 VOA 的\textbf{对角模不变}二维 CFT，因此按定义有唯一真空。讲者说文献中对“GKO 二维 CFT”没有好定义；他们给这个定义，其他模不变组合一概不讨论。\tv{00:05:02}\tv{00:05:15}\tv{00:05:55}\tv{00:06:16}\tv{00:06:44}\tv{00:06:58}
+
+于是两个问题：\textbf{Q1：能否描述规范 WZW 模型的二维 TFT 扇区？} 已知两个极端：$H=\{1\}$ 时 WZW 模型有唯一真空，没有拓扑扇区；$H=G$ 时长期知道整个理论就是二维 TFT，其 Frobenius 代数正是 $(G,k)$ 的 Verlinde 代数。\textbf{Q2：规范 WZW 模型与 GKO 理论之间的精确关系是什么？} 二者自八十年代末、九十年代初就被认为密切相关：中心荷相同，出现的共形权取值也相同。\tv{00:03:47}\tv{00:03:59}\tv{00:04:07}\tv{00:06:58}\tv{00:07:15}
+
+\begin{quote}
+“那些就是仅有的两个问题；这场报告只谈这两个问题。”\tv{00:07:30}
+\end{quote}
+
+在进入形式之前，有听众插问规范变换在 WZW 场上的作用；讲者说明是共轭 $g\mapsto h g h^{-1}$。\tv{00:07:44}\tv{00:08:10}
+
+这一节留下的东西：两个精确对照的 2d CFT——规范 WZW 与 GKO；$V(G,k)$、$V(H,\widetilde k)$ 及其 commutant $V_{\GKO}$；以及“拓扑扇区 $\leftrightarrow$ 交换 Frobenius 代数 $\leftrightarrow$ 二维 TFT”的词典。
+
+\subsection{\texorpdfstring{模张量范畴、FFRS 代数对象 $B$ 与 $\End(B)$}{模张量范畴、FFRS 代数对象 B 与 End(B)}}
+
+\textbf{本小节要回答的问题：} 问题一的答案为什么藏在一个代数对象的自同态里？FFRS 给的是什么，讲者新证了什么，$Z$-正则定理又怎么陈述？
+
+对任意有理 VOA $V$，记 $\MTC(V)$ 为其最高权模的范畴；讲者与合作者多年前的“一行摘要”就是这个范畴是\textbf{模张量范畴}（MTC），如今也已是数学定理。简记
+$\MTC(G,k)=\MTC(V(G,k))$，$\MTC(H,\widetilde k)$ 同理，$\MTC(G,H,k)=\MTC(V_{\GKO}(G,H,k))$。问题变成这三者的关系。\tv{00:08:36}\tv{00:08:46}\tv{00:09:01}\tv{00:09:19}
+
+讲者大量使用 Ostrik、Kirillov 的数学工作以及 Fröhlich--Fuchs--Runkel--Schweigert 一系列论文；Kapustin--Saulina 把它们解释为三维 TQFT 的\textbf{曲面缺陷}。FFRS 的关键陈述是：在 Deligne 张量积范畴
+\[
+\mathcal C=\MTC(G,k)\boxtimes_D\MTC(H,\widetilde k)^{\mathrm{rev}}
+\]
+中存在一个\textbf{交换、特殊、对称、haploid 的 Frobenius 代数对象} $B$，使得局部 $B$-模的模范畴作为模张量范畴同构于 $\MTC(G,H,k)$。讲者笑称第一次听这一串形容词会想“这什么鬼”，但它是精确的技术条件。$B$ 的显式式子是
+\[
+B\;\cong\;\bigoplus_{a,b} n_{ab}\;L_a\boxtimes_D L_b^{\mathrm{rev}},
+\]
+其中 $a,b$ 遍历 $V(G,k)$、$V(H,\widetilde k)$ 的单对象，$n_{ab}$ 是相应 Hom 空间的维数（Hom 取在共形嵌入 $V_{\GKO}\otimes V(H,\widetilde k)\hookrightarrow V(G,k)$ 中）。这一步是 FFRS 做的。\tv{00:09:34}\tv{00:10:03}\tv{00:10:17}\tv{00:11:15}\tv{00:11:43}
+
+讲者的新贡献是：\textbf{$\End(B)$ 具有交换 Frobenius 代数结构}。用 $B$ 的乘法 $\mu_B$、余乘法 $\Delta_B$、单位 $\eta_B$、余单位 $\varepsilon_B$，自同态 $f,g\in\End(B)$ 的乘法可取
+\[
+f\cdot g=\mu_B\circ(f\boxtimes g)\circ\Delta_B,\qquad
+\langle f,g\rangle=\varepsilon_B\circ\mu_B\circ(f\boxtimes g)\circ\Delta_B\circ\eta_B .
+\]
+（交换性来自 $B$ 作为代数对象既交换又余交换，颇为出人意料；见论文 (4.34)--(4.35)。）于是 $\End(B)$ 定义一个二维定向 TFT。\tv{00:11:53}\tv{00:12:00}
+
+\begin{quote}
+“我们的定理是：对连通、单连通的半单紧李群 $H<G$，且 $(H_k,G_k)$ 是所谓 $Z$-正则对，则 $\End(B)$ 就是问题一所要的二维 TFT。”\tv{00:12:07}\tv{00:12:21}
+\end{quote}
+
+粗略地说，$Z$-正则对是使 $\MTC(G,H,k)$ 等同于 Chern--Simons--Witten 理论
+\[
+\frac{G_k\times H_{-\widetilde k}}{\bZ(G)\cap\bZ(H)}
+\]
+的 MTC 的那些对——讲者开玩笑说，就是“Moore 与 Seiberg 当年那篇动物园论文没有搞错”的情形；精确定义见后文五条件。\tv{00:12:40}\tv{00:12:52}
+
+这一陈述可对任意紧群对 $H<G$（$G$ 正维数）说出，于是讲者猜想它对更一般情形成立；他自嘲说“我不该再作猜想，因为人们总把它证伪，但管他呢”。随后列出超出定理论断假设、已检验主要结论的非平凡例子：\tv{00:13:07}\tv{00:13:18}\tv{00:13:44}
+\begin{itemize}
+\item \textbf{parafermion}：$H$ 不是单连通（详见论文 §5.1）；
+\item \textbf{酉极小模型}的构造：从 $Spin(4n)_1$ 开始嵌入，$n$ 偶数时 $H$ 不单连通——讲者说正是这批例子启动了整个项目；
+\item \textbf{Maverick 陪集}：$G_k=SU(3)_2,\ H_k=SO(3)_8$，既不 $Z$-正则又有不动点分解问题；
+\item \textbf{共形嵌入陪集}：如 $(G_2)_1\supset SU(2)_1\times SU(2)_3$，以及 $\mathrm{Spin}(N^2-1)_1$ 的例；
+\item \textbf{二维 QCD 相关例}：$G=\mathrm{Spin}(N^2-1)_1,\ k=1,\ H=(SU(N)/\Gamma_N)_N$，Komargodski--Ohmori--Roumpedakis--Seifnashri 详细研究过。
+\end{itemize}
+\tv{00:13:52}\tv{00:14:09}\tv{00:14:18}\tv{00:14:26}
+
+接着给出 Q2 的答案。在上述连通、单连通、半单、$Z$-正则情形，
+\[
+\boxed{\;\WZW(G,H,k)\;\cong\;\GKO(G,H,k)\otimes\!\simeq\;\End(B)\;}
+\tag{定理}
+\]
+其中 $\otimes\!\simeq$ 是与交换 Frobenius 代数 $\End(B)$ 相伴的二维 TFT 的\textbf{带扭张量积}。讲者强调\textbf{这不是普通两个 QFT 的张量积}；普通张量积 $T_1\otimes T_2$ 的真空空间是张量积，而这里的扭曲在于别的扇区是 $\End(B)$-模而不是代数。\tv{00:15:04}\tv{00:15:36}\tv{00:15:42}
+
+这一节留下的东西：FFRS 的交换特殊对称 haploid Frobenius 代数对象 $B$；$\End(B)$ 是新得到的交换 Frobenius 代数；“规范 WZW = GKO $\otimes\!\simeq\,\End(B)$”的精确含义；以及 $Z$-正则假设与一般紧群对猜想的边界。
+
+\subsection{GKO 回顾、分支空间与定义之辨}
+
+\textbf{本小节要回答的问题：} 为什么说 GKO 理论通常被误用？交换子、应力张量与分支分解怎样组织起来？
+
+讲者先复习 GKO 理论。设 $V$ 是带应力张量 $T$、Virasoro 中心荷 $c_V$ 的 VOA；每个 $\psi\in V$ 对应顶点算子 $Y(\psi,z)$。设 $U\subset V$ 是子 VOA，交换子为
+\[
+C_V(U)=\{v\in V:\;Y(v,z)\,Y(u,w)=Y(u,w)\,Y(v,z)\quad(\text{形式上})\quad\forall u\in U\}.
+\]
+Goddard、Kent、Olive 指出——这并不显然——能量动量张量差 $T_{V/U}=T_V-T_U$ 的 OPE 奇异项本身又是一个应力张量，中心荷为 $c_{V/U}=c_V-c_U$；并且严格证明交换子是 VOA。\tv{00:16:02}\tv{00:16:25}\tv{00:16:37}\tv{00:17:09}
+
+还回忆：$V$ 幺正且单（simple）时 $C_V(U)$ 是一维的，就是平凡 VOA。若子 VOA 是\textbf{共形嵌入}（$c_V=c_U$，即 $c_{V/U}=0$），则 commutant 平凡。回到 $V(H,\widetilde k)\subset V(G,k)$：$V_{\GKO}$ 是交换子。对共形嵌入，GKO 理论（对角模不变）于是是平凡理论；反过来 WZW$(G,H;k)$ 可能是非平凡的二维 TFT——这与前面“$H=G$ 时 WZW 是 TFT”一致。\tv{00:17:46}\tv{00:17:54}
+
+现在细看 GKO VOA。对连通半单李群 $G$，记其单连通覆盖为 $\widetilde G$，此时 $V(G,k)$ 就是由仿射李代数 $\widehat{\mathfrak g}$ level $k$ 生成的 VOA。若群的连通版本是 $\widetilde G$ 对中心子群的商，则相应 VOA 是 $V(\widetilde G,k)$ 的\textbf{扩张}：Moore--Seiberg 当年说它带有某个整数维数，没讲 simple currents 但指的是它们；现代语言是规范 $\pi_1(G)$ 的一形式对称，或凝聚某个阿贝尔任意子（若干 simple currents 之和）。\tv{00:18:08}\tv{00:19:31}\tv{00:19:41}\tv{00:19:49}
+
+对半单 $G$ 选单根系。单连通群的最高权可积不可约表示由优势整权
+\[
+P_k^+(\mathfrak g)=\{\lambda:\ \langle\lambda,\theta^\vee\rangle\le k\}
+\]
+标号，记 $L_{\mathfrak g}(k,\lambda)$；$H$ 的不可约表示同理记 $L_{\mathfrak h}(\widetilde k,\widetilde\mu)$。由 $H\subset G$ 得等型分解
+\[
+L_{\mathfrak g}(k,\lambda)\;\cong\;\bigoplus_{\mu}L_{\mathfrak g/\mathfrak h}(\lambda,\mu)\otimes L_{\mathfrak h}(\widetilde k,\mu),
+\]
+分支空间 $L(\lambda,\mu)$ 是 $V_{\GKO}(G,H,k)$ 的（可能可约的）表示。\tv{00:20:05}\tv{00:20:11}\tv{00:20:32}
+
+用通常特征标 $\chi_\lambda(\tau)=\operatorname{Tr}_{L_{\mathfrak g}(k,\lambda)}q^{L_0-c/24}$，等型分解给 $\chi_\lambda=\sum_\mu n_{\lambda\mu}\chi^{(G/H)}_\mu\chi^{(H)}_\mu$。讲者提醒：不少文献把 GKO 理论说成由环面配分函数 $Z_{\GKO}=\sum|\chi_{\lambda\mu}|^2$ 定义；\textbf{按他们的定义这完全不对}：首先不符合“有理 VOA 的对角模不变”定义，其次单给环面配分函数不足以定义一个完整的二维 CFT。\tv{00:21:11}\tv{00:21:33}\tv{00:21:50}
+
+这一节留下的东西：$T_{V/U}$、共形嵌入与“交换子平凡”；用 affine Lie algebra、优势整权与等型分解定义的分支空间 $L(\lambda,\mu)$；以及“GKO 理论”必须定义为 $V_{\GKO}$ 的对角模不变而非一条环面公式。
+
+\subsection{\texorpdfstring{$Z$-正则对、简单流与选择定则}{Z-正则对、简单流与选择定则}}
+
+\textbf{本小节要回答的问题：} 分支空间什么时候非零、何时同构、何时可约？$Z$-正则五条件为什么能把这些都组织起来？
+
+一般而言分支空间有四类难题：\tv{00:22:16}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{选择定则（selection rule）}：何时 $L(\lambda,\mu)\ne0$？记 $\cE=\{(\lambda,\mu):L(\lambda,\mu)\ne0\}$。
+\item \textbf{场识别（field identification）}：何时 $L(\lambda,\mu)\cong L(\lambda',\mu')$？
+\item \textbf{不动点分解（fixed point resolution）}：$L(\lambda,\mu)$ 何时可约？若可约如何分解？
+\item \textbf{完备性（completeness）}：这些分支空间的子表示是否生成整个 MTC？会不会有与其无关的模？
+\end{enumerate}
+讲者说这些问题很难，答案只由 FFRS 定理隐式知道。$Z$-正则对是使答案简单的特殊情形。\tv{00:22:23}\tv{00:22:33}\tv{00:22:43}\tv{00:22:55}
+
+在 $Z$-正则时：
+\begin{itemize}
+\item \textbf{选择定则}：$L(\lambda,\mu)\ne0$ 当且仅当 $Z=\bZ(G)\cap\bZ(H)$ 在 $L_{\mathfrak g}(k,\lambda)$ 与 $L_{\mathfrak h}(\widetilde k,\mu)$ 上按同一个特征标作用。
+\item \textbf{场识别}：在 $G\times H$ 的 Chern--Simons 理论中，Wilson 线
+\[
+W_G(\lambda)\otimes W_H(\mu)^{\mathrm{rev}}\;\cong\;W_G(\lambda')\otimes W_H(\mu')^{\mathrm{rev}}
+\]
+当且仅当二者可由“闭合在某个 $z\in Z$”的奇异规范变换联系。
+\end{itemize}
+\tv{00:23:27}\tv{00:23:33}
+
+另一套更有用的刻画是 \textbf{simple currents}。$MTC(G,k)$ 中量子维数 $d_j=S_{j1}/S_{11}=1$ 的对象叫 simple current；Verlinde 定理说它们在融合下构成阿贝尔群。取一对 simple current $(J,J')\in\MTC(G,k)\times\MTC(H,\widetilde k)$，要求其共形维数之差为整数——一般 simple current 的共形维数并不整数，所以这是非平凡条件。这样的对在融合乘积下构成群，称 \textbf{simple current identification group} $G^s_{\mathrm{id}}$；对任意 $(J,J')\in G^s_{\mathrm{id}}$ 有同构
+\[
+L(\lambda,\mu)\;\cong\;L(J\lambda,J'\mu).
+\]
+$Z$-正则的要点之一就是：这些是\textbf{全部}场识别。\tv{00:23:51}\tv{00:24:00}\tv{00:24:10}\tv{00:24:15}\tv{00:24:40}\tv{00:24:46}
+
+下面是 $Z$-正则的正式五条件（讲者逐条投屏）：\tv{00:24:56}
+\begin{enumerate}[label=\textbf{Z\arabic*.}]
+\item $L(\lambda,\mu)$（对所有 $(\lambda,\mu)\in\cE$）都是不可约表示；
+\item 所有选择定则都来自 $G^s_{\mathrm{id}}$ 的作用：把一对 simple currents 绕 $(\lambda,\mu)$ 一圈，仍得到原来的 Wilson 线（只差平凡相位 1）；
+\item 所有场识别都来自 $G^s_{\mathrm{id}}$ 的作用 $(\lambda,\mu)\mapsto(J\lambda,J'\mu)$；
+\item $G^s_{\mathrm{id}}$ 在 $\cE=\{(\lambda,\mu):L(\lambda,\mu)\ne0\}$ 上无不动点地作用；
+\item $G_k$ 与 $H_{\widetilde k}$ 都不是 level 2 的 $E_8$。
+\end{enumerate}
+最后一条让讲者说“真不知道是谁规定的，很奇怪，但你不得不信”。\tv{00:25:02}\tv{00:25:36}
+
+对从“黄皮书”（大部头共形场论教材）学这门课的人，场识别也可用 $\mathrm{Out}(G)\times\mathrm{Out}(H)$ 的一个子群 $G^0_{\mathrm{id}}$ 描述：它总同构于 $Z=\bZ(G)\cap\bZ(H)$，且除 $G_k$ 或 $H_{\widetilde k}$ 为 $(E_8)_2$ 的奇特情形外，$G^0_{\mathrm{id}}\cong G^s_{\mathrm{id}}$；在同构下 $(J,J')\in G^s_{\mathrm{id}}$ 对应 $(A,\widetilde A)\in G^0_{\mathrm{id}}$，且 $(J\lambda,J'\mu)=(A\lambda,\widetilde A\mu)$。一边是按融合作用，一边是外自同构作用。\tv{00:25:52}\tv{00:26:15}\tv{00:26:25}
+
+这一节留下的东西：四个难题（选择定则、场识别、不动点分解、完备性）；simple current 与 $G^s_{\mathrm{id}}$；以及 $Z$-正则五条件和它与旧文献“外自同构子群”词典的等价（除 $E_8$ level 2 的例外）。
+
+\subsection{规范 WZW 的场、微分上同调与圆上 Hilbert 空间}
+
+\textbf{本小节要回答的问题：} 规范 WZW 的作用量如何无歧义定义？圆上的 Hilbert 空间怎么被 Gauss 律约化，为什么得到 Ishibashi 态？
+
+\textbf{世界面上的场。} 在二维世界面 $\Sigma$ 上，规范理论的数据是：定向与度规；主 $H$-丛 $P$ 及联络 $\nabla$；因为 $G$ 是 $H$-空间（$H$ 共轭作用于 $G$），有相伴的 $G$-丛 $P\times_H G$，其截面 $g$ 就是 WZW 场。注意它不是主 $G$-丛，也没有到 $G$ 的整体映射（除非 $P$ 平凡）。规范理论对 $(P,\nabla,g)$ 的同构类求和，作用量形如
+\[
+S=\int_\Sigma\frac1{e^2}\,\|F^\nabla\|^2+S_{\rm top}+S_{\WZW}(g;\nabla),
+\]
+其中 $S_{\rm top}$ 可含
+$\theta\int_\Sigma c_1(P)+\langle\alpha,w^2(P)\rangle+\cdots$，$\theta$ 角、离散 $\theta$ 角等。\tv{00:26:41}\tv{00:26:57}\tv{00:27:24}\tv{00:27:31}
+
+\textbf{规范 WZW 作用量。} 文献中常见显式公式只适用于主 $H$-丛平凡时；此时 $g:\Sigma\to G$ 是整体映射，可写动能项、Wess--Zumino 项与规范修正项。一般情形规范 Wess--Zumino 项必须在\textbf{微分上同调}中表述（讲者提到 Dan Freed 的论文；原文只讨论四维，但可用于二维）。\tv{00:27:48}\tv{00:28:05}\tv{00:28:11}\tv{00:28:20}
+
+讲者用 $U(1)$ 的 WZW 模型（高斯模型、周期玻色子）说明。U(1) 交换，其通过共轭作用在自己上是平凡作用，普通 Wess--Zumino 项也为零；但不能因此说规范后什么都为零。正确的规范 Wess--Zumino 项是微分上同调中的乘积：
+\[
+\widehat H^1(\Sigma)\times\widehat H^2(\Sigma)\longrightarrow \widehat H^1(\mathrm{pt})\cong\bR/\bZ,
+\]
+其中 $\widehat H^1$ 是 Wess--Zumino 场所在，$\widehat H^2$ 是带联络的主丛所在。若能取整体对数，此乘积形式上像 $\phi(z,\bar z)=-i\log g(z,\bar z)$ 与 $\int_\Sigma\phi F$；但一般没有用普通上同调的简单整体公式。\tv{00:28:32}\tv{00:28:59}\tv{00:29:05}\tv{00:29:14}\tv{00:29:23}
+
+\textbf{圆上 Hilbert 空间。} 现在把理论放在圆上（空间切片 $S^1$）。规范变换群是 $H$ 的环路群 $LH$，它嵌入 WZW 的对称群——$G$ 环路群在 level $k$ 的中心扩张 $L_G(k)$。Gauss 律要求取 $LH$-不变态。这里\textbf{取 $e^2\to\infty$ 极限很关键}：可证明规范不变空间中的有限能量态，等同于直接取 WZW Hilbert 空间 $\mathcal H^{\WZW}$ 的 $LH$-不变部分（而不必把规范场的 $L^2$ 因子也加进来）。\tv{00:30:07}\tv{00:30:13}\tv{00:30:27}\tv{00:30:38}\tv{00:30:51}
+
+讲者强调这并不完全平凡：若群 $G$ 作用在表示 $V_1,V_2$ 上，一般 $(V_1\otimes V_2)^G\ne V_1^G\otimes V_2^G$；之所以上面能“把不变量拿进去”，是因为取了红外极限 $e^2\to\infty$。\tv{00:31:06}\tv{00:31:23}
+
+先设 $H$ 连通、单连通，于是 $LH$ 由 $\operatorname{Lie}(H)$ 生成。取 $\mathfrak h$ 的正交基 $A^a$（$a=1,\dots,\dim H$），Gauss 条件是
+\[
+\bigl(J_n^a+\widetilde J_{-n}^a\bigr)\,|\psi\rangle=0\qquad \forall n\in\bZ,\ \forall a,
+\]
+其中 $J_n^a$ 是左行流，$\widetilde J_{-n}^a$ 是右行流。再设 $G$ 连通、单连通：圆上的 WZW Hilbert 空间按 $G$ 环路群的酉不可约表示分解，每个 $L_{\mathfrak g}(k,\lambda)$ 再按 $H$ 作分支分解；左、右行各做一次。\tv{00:31:35}\tv{00:31:45}\tv{00:32:04}\tv{00:32:13}\tv{00:32:18}
+
+这些流算符只作用在 $H$ 表示的张量积 $L_{\mathfrak h}(\widetilde k,\mu)\otimes L_{\mathfrak h}(\widetilde k,\widetilde\mu)$ 上。计算表明这组算符的核只在 $\mu=\widetilde\mu$ 时非零，且此时是一维的，由 Ishibashi 态 $|\mu\rangle\!\rangle$ 张成。讲者说这有点奇怪：本来是 Gauss 律的算符方程，却正好是边界共形场论中保持对称性的边界态所满足的方程。\tv{00:32:50}\tv{00:33:04}\tv{00:33:10}
+
+对 $H,G$ 都连通、单连通、半单，最终得到（记作 $(*)$）：
+\[
+\mathcal H^{\WZW}(G,H,k)(S^1)\;\cong\!
+\bigoplus_{(\lambda,\mu)\in\cE}|L(\lambda,\mu)|^2\otimes\bC\,|\mu\rangle\!\rangle .
+\tag{*}
+\]
+这里 $|L(\lambda,\mu)|^2$ 表示左行与右行取同一个分支空间，$\cE=\{(\lambda,\mu):L(\lambda,\mu)\ne0\}$。\tv{00:33:36}\tv{00:34:02}\tv{00:34:11}
+
+\textbf{严苛的解析细节。} 有听众问 Ishibashi 态是否可归一。讲者承认这类态像平面波，严格处理需用 Gelfand 的 rigged Hilbert space；不过一旦作用 $q^{L_0}$ 且 $|q|<1$，态就变为可归一化。讲者说自己在此略过了泛函分析细节，但这是很重要的微妙之处。\tv{00:34:28}\tv{00:34:50}\tv{00:35:03}\tv{00:35:21}
+
+这一节留下的东西：规范 WZW 的主丛／相伴丛表述与微分上同调；$LH$ Gauss 律和 $e^2\to\infty$ 的化简；流算符核＝Ishibashi 态；以及式 $(*)$ 这一“分支空间 $\otimes$ Ishibashi 态 / 左-右配对”的圆上 Hilbert 空间公式。
+
+\subsection{\texorpdfstring{$Z$-正则定理的证明与 Ising 例子}{Z-正则定理的证明与 Ising 例子}}
+
+\textbf{本小节要回答的问题：} 如何从式 $(*)$ 读出 $\End(B)$ 就是拓扑扇区？为什么 $\bC[Z]$ 出现，为什么叫“带扭”张量积？
+
+现在设 $(H_k,G_k)$ 是 $Z$-正则对。记 GKO VOA 的不可约表示为 $W_r$，$r$ 遍历其不可约表示。$Z$-正则时这些不可约表示与 simple current 识别群 $G^s_{\mathrm{id}}$ 在 $\cE$ 上的轨道一一对应。把 $(*)$ 按轨道重写：
+\[
+\mathcal H^{\WZW}(S^1)\;\cong\;
+\bigoplus_{r}\ |W_r|^2\otimes
+\left(\bigoplus_{(J,J')\in G^s_{\mathrm{id}}}\bC\,|J'\cdot\mu_*\rangle\right).
+\tag{证明中间式}
+\]
+这里固定每条轨道的一个代表 $\mu_*$；$|W_r|^2$ 是左行、右行取同一个 $W_r$；括号中的内部求和就是该扇区的\textbf{拓扑简并度}。\tv{00:36:15}\tv{00:36:33}\tv{00:37:05}\tv{00:37:10}\tv{00:37:17}\tv{00:37:33}
+
+固定 $r$，考虑轨道 $\mathcal O_r\to P_{\widetilde k}^+(H)$ 的投影 $\pi$，取 $\mu_*\in\pi(\mathcal O_r)$。利用 $G^s_{\mathrm{id}}$ 的作用，可把上面的内部空间写成
+\[
+\bigoplus_{\mu\in\pi(\mathcal O_r)}\bC[G_\mu]\;\cong\;\bC[G^s_{\mathrm{id}}]\;=\;\bC[Z],
+\]
+其中 $G_\mu$ 是稳定子群；最后的等号用 $Z=Z(G)\cap Z(H)\cong G^s_{\mathrm{id}}$。这与前面一般代数对象 $B$ 的 $\End(B)$ 一致：$Z$-正则时 $\End(B)\cong\bC[Z]$。\tv{00:37:57}\tv{00:38:04}\tv{00:38:12}\tv{00:38:21}
+
+关键的精炼：$\bC[Z]$ 是交换 Frobenius 代数，故给二维 TFT；上面的同构作为\textbf{向量空间}同构成立，只有真空模 $r=1$ 时才是\textbf{代数}同构。于是可写
+\[
+\mathcal H^{\WZW}(G,H,k)(S^1)\;\cong\;\bigoplus_{r}\,|W_r|^2\otimes M_r,
+\]
+其中 $M_r$ 是有限维向量空间，并且
+\begin{align*}
+&\forall r:\quad M_r\cong\End(B)\quad\text{（向量空间）};\\
+&r=1:\quad M_1=\End(B)\quad\text{（交换 Frobenius 代数同构）};\\
+&r\ne1:\quad M_r\ \text{是秩 1 自由 }\End(B)\text{-模}.
+\end{align*}
+这就是为何写 $\WZW\cong\GKO\otimes\!\simeq\,\End(B)$ 而不是普通直积：只有真空扇区直接乘上拓扑 TFT，其他扇区被自由模“扭”了。\tv{00:38:45}\tv{00:38:49}\tv{00:39:02}\tv{00:39:10}\tv{00:39:18}\tv{00:39:26}
+
+\textbf{Ising 检验。} 取 $k=1$ 的酉极小模型，即 Ising 模型，$c=1/2$。此时
+\[
+G=SU(2)_1\times SU(2)_1,\qquad H=SU(2)_2,\qquad Z=Z(G)\cap Z(H)=\bZ_2,
+\]
+故 $\End(B)\cong\bC[\bZ_2]$ 是二维交换 Frobenius 代数。规范 WZW 的 Hilbert 空间分解中，Virasoro 真空模 $| \Vir(1/2,0)|^2$ 与 $|\Vir(1/2,1/2)|^2$ 各张量 $\End(B)$，另有自旋场对应的非平凡模；$\End(B)$ 由相应的 Ishibashi 态张成。具体地，论文式 (4.39) 给出
+\[
+\begin{aligned}
+\mathcal H^{\WZW}_{G/H}\cong\;&
+\Big(\Vir(\tfrac12,0)\otimes\widetilde{\Vir}(\tfrac12,0)\Big)\otimes\big(\bC|0\rangle\!\rangle\oplus\bC|2\rangle\!\rangle\big)\\
+&\oplus\Big(\Vir(\tfrac12,\tfrac12)\otimes\widetilde{\Vir}(\tfrac12,\tfrac12)\Big)\otimes\big(\bC|0\rangle\!\rangle\oplus\bC|2\rangle\!\rangle\big)\\
+&\oplus\Big(\Vir(\tfrac12,\tfrac1{16})\otimes\widetilde{\Vir}(\tfrac12,\tfrac1{16})\Big)\otimes\big(\bC|1\rangle\!\rangle\oplus\bC|1\rangle\!\rangle\big),
+\end{aligned}
+\]
+其中 $|i\rangle\!\rangle$ 是 $SU(2)_1$ 表示标号 $i=0,1,2$（两倍自旋）的 Ishibashi 态；最后一个括号里两项相同不是笔误。\zm{上式按论文 (4.39) 排版，是整理者对照论文的校注；录像中讲者只口头说明“真空模、h=1/2 模各平方乘 2 维空间，自旋场给非平凡模”，未逐字念出全部公式。}\tv{00:40:14}\tv{00:40:25}\tv{00:40:44}\tv{00:40:53}
+
+这一节留下的东西：轨道重写、稳定子群代数给出 $\bC[Z]\cong\End(B)$；真空模的代数同构与其余扇区的秩 1 自由模区别；以及 Ising $c=1/2$、$\End(B)\cong\bC[\bZ_2]$ 的显式检验。
+
+\subsection{猜想、非单连通推广、Maverick 例子与展望}
+
+\textbf{本小节要回答的问题：} 离开 $Z$-正则、离开单连通假设后还剩什么？$B$ 为什么能给出交换代数？后续又在哪些方向未完成？
+
+\textbf{为什么 $\End(B)$ 是交换的？} 讲者先自我设问：若只看 $\End(B)$，$B$ 有不止一个单对象，自同态复合当然是不可交换矩阵式代数；但他们的乘法不是普通复合，而是用 $B$ 的乘法、余乘法（$f\cdot g=\mu_B\circ(f\boxtimes g)\circ\Delta_B$）以及 $B$ 的交换、特殊、对称、haploid Frobenius 性质；结果 $\End(B)$ 是交换 Frobenius 代数。这个陈述不依赖 $Z$-正则，所以猜想有广泛意义：
+\begin{quote}
+“我们的猜想是：这个 $\End(B)$ 总是规范 WZW 模型的拓扑扇区。”\tv{00:41:54}
+\end{quote}
+\tv{00:41:04}\tv{00:41:13}\tv{00:41:35}\tv{00:42:01}
+
+\textbf{$H$ 非单连通的推广。} 保持 $G$ 连通、单连通，放宽 $H$：$H$ 仍连通但不必单连通，即 $H=\widetilde H/Z_H$，$Z_H$ 是 $\widetilde H$ 中心子群。现在要对整个 $LH$ 施 Gauss 律，分阶段做：\tv{00:42:05}\tv{00:42:16}
+\begin{enumerate}[label=(\roman*)]
+\item 先对 $LH$ 的单位连通分支 $L\widetilde H$ 施 Gauss 律；
+\item 再对连通分支群 $\pi_0(LH)\cong Z_H$ 施加条件。
+\end{enumerate}
+讲者说这里跳过相当困难的分析：投影到单位分支不变量后，$\pi_0(LH)$ 有一个作用，而且\textbf{只作用在 Ishibashi 态上}。于是 $(*)$ 的类比是：分支空间部分仍为 $|L(\lambda,\mu)|^2$ 的张量积，但一维 Ishibashi 空间换成 $\pi_0(LH)$-不变的 Ishibashi 态所张成的一维空间。这个公式只在 $Z_H$ 无不动点地作用在 $H$ 的优势整权上时成立；有不动点的情形“很乱”，但他们知道精确答案。\tv{00:42:40}\tv{00:43:00}\tv{00:43:04}\tv{00:43:21}\tv{00:43:49}\tv{00:44:01}\tv{00:44:08}
+
+为什么不再走远？因为这只是起点；还要知道哪些项同构、把它们归组，需要选择定则、场识别、不动点分解，而非 $Z$-正则时这些都更复杂。尽管如此，猜想已在若干非平凡例子上检验。\tv{00:44:10}\tv{00:44:28}\tv{00:44:45}
+
+\textbf{Maverick 例子} $SU(3)_2/SO(3)_8$：$H=SO(3)_8$ 非单连通且非 $Z$-正则，还需不动点分解。GKO VOA 有\textbf{六个}不可约表示，记作 $V_I,V_\epsilon,V_{\psi_1},V_{\psi_2},V_{\sigma_1},V_{\sigma_2}$；其 MTC $\MTC(SO(3),8)$ 有\textbf{四个}单对象 $I=L_{\mathfrak h}(0)\oplus L_{\mathfrak h}(8)$、$X=L_{\mathfrak h}(2)\oplus L_{\mathfrak h}(6)$、$Y^\pm=L(4)^\pm$（固定点分解）。讲者说这个 MTC “基本上就是我很早以前与合作者说的东西”。$B$ 可写成
+\[
+\mathcal B=L_{\mathfrak{su}(3)}(1)\boxtimes I^{\mathrm{rev}}\oplus L_{\mathfrak{su}(3)}(8)\boxtimes(Y^-)^{\mathrm{rev}}
+\quad\text{（按该例的简记）},
+\]
+$\End(\mathcal B)$ 是二维的。Hilbert 分解（论文 (5.18)）中恒等模 $V_I\otimes\widetilde V_I$ 乘二维 Frobenius 代数 $\End(\mathcal B)$，而 $V_\epsilon,V_{\psi_1},V_{\psi_2},V_{\sigma_1},V_{\sigma_2}$ 各乘一个秩 1 自由模 $M_{(1,4)},M_{(3,4)},M_{(6,4)},\dots$。这清楚展示“带扭张量积”。\tv{00:45:00}\tv{00:45:13}\tv{00:45:38}\tv{00:45:50}\tv{00:46:06}\tv{00:46:10}\tv{00:46:25}
+
+\zm{本段的六个不可约表示、四个单对象、$B$ 的式子和 $\End(\mathcal B)$ 的维数，除录像投屏外，按论文 §5.4 与式 (5.18)--(5.19) 校对；录像 ASR 中 “Nadia and I” 一段专名不清，本注不补人名。}
+
+\textbf{总结与展望。} 规范 WZW 模型的拓扑扇区是二维 Frobenius 代数 $\End(B)$；$B$ 是 MTC$(G,k)\boxtimes\MTC(H,\widetilde k)^{\mathrm{rev}}$ 中典范的、交换特殊对称 haploid 的代数对象；GKO 理论取适当定义后，WZW = GKO $\otimes\!\simeq\,\End(B)$。$Z$-正则情形已证，一般紧群对是猜想且已检若干非平凡例。接下来：\tv{00:46:31}\tv{00:46:51}\tv{00:47:03}
+\begin{itemize}
+\item 对一般紧群对 $H<G$ 是否成立？还要验证“裤面”（pair of pants）相容性以确定整个 CFT；讲者相信有 Hilbert 空间后一般 VOA 理论会给出裤面，但论文未详细做。\tv{00:47:21}\tv{00:47:30}\tv{00:47:43}
+\item 由此分析规范 WZW 的 0-形式与 1-形式对称性；论文有专节。\tv{00:47:54}
+\item 二维 Yang--Mills＋Majorana 费米子：Komargodski--Ohmori--Roumpedakis--Seifnashri 用 Witten 非阿贝尔玻色化积掉费米子，得到 level 1 WZW 耦合 $H$，再取红外极限，得 $\mathrm{Spin}(R)$ 规范 $H$ level 1（细节微妙，讲者未展开）。\tv{00:48:10}\tv{00:48:22}\tv{00:48:57}
+\item 讲者很想用 \emph{quiche/sandwich} 图像（用缺陷曲面分层推导对称性）来理解 $B$ 的角色，但坦言“应该显然，可对我却不显然”，尚未做到。\tv{00:49:16}\tv{00:49:27}
+\item Eliezer 的弦论／弦宇宙学动机需要把整个分析推广到\textbf{非紧群}；如 Witten 的二维弦黑洞模型 $SL(2,\bR)/U(1)$ 型陪集。尚未做。\tv{00:49:39}\tv{00:49:51}\tv{00:50:16}
+\end{itemize}
+
+这一节留下的东西：不依赖 $Z$-正则的 $\End(B)$ 交换 Frobenius 结构；一般紧群对猜想与 $H$ 非单连通的两阶段推广（带无不动点条件）；Maverick 例的显式检验；以及非紧群、弦论应用与带扭张量积的代数解释等待办事项。
+
+\subsection{\texorpdfstring{问答：量子性、局部模与无法言尽的 $\otimes\!\simeq$}{问答：量子性、局部模与无法言尽的带扭张量积}}
+
+\textbf{本小节要回答的问题：} 大 level 是否半经典？$\End(B)$ 的代数语言如何翻译？讲者为何说并不真正理解 $\otimes\!\simeq$？
+
+\textbf{大 level 与“高度量子”。} 有听众问：level 很大时陪集识别是否通常半经典？是否有 large-$k$ 极限、能否对充分大 $k$ 证明？讲者说这是个好问题，“我有点怀疑”。随后他突然想起 KORS 例子，认为固定群而增大 level 时，该例可能不是 $Z$-正则；他自我修正说“我可能错了”，经听众提醒“固定群、增大 level”后说“哦，我明白了”，并同意：非 $Z$-正则现象是一种\textbf{高度量子}（in your language, highly quantum）现象。\tv{00:50:28}\tv{00:51:15}\tv{00:51:29}\tv{00:51:42}\tv{00:52:00}\tv{00:52:06}
+
+\textbf{“规范非可逆对称性”与“凝聚任意子”。} 有听众问：讲者所说的（GKO 与 TFT 的）张量积，能否理解为对某个非可逆代数作规范，或凝聚某个非阿贝尔任意子？讲者说这些在 MTC 语言里当然都是对的：他自己说\textbf{局部 $B$-模}；另一些人说“规范非可逆对称性”；还有人说“凝聚非阿贝尔任意子”。他个人喜欢 local $B$-module 的语言；在三维这些图像都完全没问题，二维则不知能否那样想。用 quiche 图像来推导正是他们失败的地方：一边说这些词一边图像就在眼前，却总陷入麻烦。\tv{00:52:13}\tv{00:52:42}\tv{00:52:49}\tv{00:53:16}\tv{00:53:35}
+
+\textbf{与 Davide 报告的 interface 解释。} 有听众把 Davide 报告中的嵌入 $G_k\to H_{\widetilde k}$ 看成两层之间的 interface，把它放在圆上再折成区间：中间是 $G_k\times H_{-\widetilde k}$ 与两个共形边界条件，问是否中间插入 GKO 的 MTC、连接由与代数 $B$ 对应的 Kapustin--Saulina 曲面给出。讲者答“也许”，并回忆他们试图插入 Kapustin--Saulina 曲面缺陷时，总用那些图像证出
+\[
+\GKO\;\cong\;\text{规范 WZW}\otimes\End(B)
+\]
+——方向反了，他们想要的是相反方向；他说也许他们做了蠢事，而听众可能刚解开了谜题，但他不确定。\tv{00:55:23}\tv{00:56:03}\tv{00:56:16}\tv{00:56:31}\tv{00:56:50}\tv{00:57:03}
+
+\textbf{$\otimes\!\simeq$ 到底是什么？} 听众追问“带 tilde 的张量积与普通张量积”。讲者解释：\textbf{作为向量空间}它是张量积，但\textbf{作为代数}不是；若有两个 QFT 可直接取普通张量积，这里却不是，因为非真空扇区不是代数，那些场并不在代数里彼此相乘；\tv{00:57:06}\tv{00:57:14}\tv{00:57:23}\tv{00:57:30}
+\begin{quote}
+“它们像模一样。所以很奇怪，我并不真正理解这个张量积。我只能把刚才说的再说一遍，没有更多了，我理解得并不好。”\tv{00:57:44}\tv{00:57:53}
+\end{quote}
+他以 Maverick 例说明这种结构在全部例子里都可见：某对象 $M$ 作用在另一对象上，但 $M$ 自身不是代数，没有自然乘法；把它与“平方和直接乘 $\End(B)$”对比，二者不同。最后有听众说合并理论中局域算符如何相乘“肯定有某种东西”，讲者说关于合并理论中局域算符如何相乘肯定有某种结构、它不是通常理论张量积，但究竟是什么他说不清，并感谢大家。\tv{00:58:10}\tv{00:58:27}\tv{00:58:41}\tv{00:59:07}
+
+这一节留下的东西：large level 是否半经典仍存疑、非 $Z$-正则现象高度量子；local $B$-modules／非可逆规范／任意子凝聚是同一 MTC 语言的不同说法；带扭张量积作为向量空间成立、作为代数/理论张量积不成立，讲者明言尚未真正理解——这是报告最坦诚的开放处。
+
+\section{讲者留下的问题}
+
+\begin{itemize}
+\item \textbf{一般紧群对的猜想}：是否对任意紧群对 $H<G$（$G$ 正维数）成立？需要证明 $\End(B)$ 总给拓扑扇区，并对非 $Z$-正则对计算。\tv{00:41:04}\tv{00:47:21}
+\item \textbf{完整 CFT 的相容性}：目前主要分析圆上 Hilbert 空间；还要验证裤面相关性与整个 CFT 的构造。讲者相信 VOA 一般理论会给出，但“我们没有详细做”。\tv{00:47:30}\tv{00:47:43}
+\item \textbf{$H$ 非单连通的困难}：需选择定则、场识别、不动点分解；公式只在 $Z_H$ 无不动点作用时简单；有不动点情形虽知答案但很乱。\tv{00:43:49}\tv{00:44:01}\tv{00:44:45}
+\item \textbf{large level 是否半经典}：讲者怀疑不是，非 $Z$-正则现象是高度量子现象；KORS 例是否为反例仍未定。\tv{00:50:28}\tv{00:52:00}\tv{00:52:06}
+\item \textbf{用 quiche/sandwich 图像推导}：想从曲面缺陷／对称性的物理图像推出 $\WZW\cong\GKO\otimes\!\simeq\End(B)$，但只证得反方向，尚未成功。\tv{00:49:16}\tv{00:53:16}\tv{00:56:31}
+\item \textbf{$\otimes\!\simeq$ 的代数含义}：作为向量空间是张量积，作为代数不是；非真空扇区只是模。讲者坦言不真正理解，也没有自然乘法。\tv{00:57:06}\tv{00:57:44}
+\item \textbf{非紧群与弦论应用}：弦黑洞／弦宇宙学需要推广到非紧群；如 $SL(2,\bR)/U(1)$ 模型。\tv{00:49:39}\tv{00:49:51}\tv{00:50:16}
+\item \textbf{0/1-形式对称性与二维 YM＋费米子}：论文有初步讨论；精确的 Verlinde 线作用、非阿贝尔玻色化中的微妙处、non-invertible 对称的曲面缺陷实现均留待后续。\tv{00:47:54}\tv{00:48:22}\tv{00:48:57}
+\end{itemize}
+
+\section{术语与记号}
+
+完整 86 条术语见 \texttt{source/terms.tsv}（含英文、中文、仓内术语号或新增、说明）。下表只列正文最常用的记号。
+
+\begin{center}\small
+\begin{longtable}{@{}p{3.3cm}p{3.8cm}p{8.6cm}@{}}
+\toprule 英文／记号 & 中文 & 说明 \\ \midrule \endhead
+$\WZW(G,k)$ & WZW 模型 & 紧李群 $G$、level $k\in H^4(BG;\bZ)$ 的二维有理 CFT。 \\
+$\WZW(G,H;k)$ & 规范 WZW 模型 & 规范 $H$ 共轭对称且规范场无动能项；讲者有时写 WZW of $(G,H,k)$。 \\
+$V(G,k)$, $V(H,\widetilde k)$ & 手征代数／VOA & 全纯场 OPE 代数；$H$ 上 level 为拉回的 $\widetilde k$。 \\
+$V_{\GKO}(G,H,k)$ & GKO VOA & $V(H,\widetilde k)$ 在 $V(G,k)$ 中的 commutant。 \\
+$\GKO(G,H,k)$ & GKO 理论 & 本报告定义为 $V_{\GKO}$ 的\textbf{对角模不变}二维 CFT。 \\
+$\MTC(G,k)$ 等 & 模张量范畴 & VOA 的最高权模范畴；$\MTC(G,H,k)=\MTC(V_{\GKO})$。 \\
+$B$ & FFRS 代数对象 & $\MTC(G,k)\boxtimes_D\MTC(H,\widetilde k)^{\mathrm{rev}}$ 中交换特殊对称 haploid Frobenius 代数对象。 \\
+$\End(B)$ & $B$ 的自同态代数 & 讲者证明其为交换 Frobenius 代数；$Z$-正则时 $\cong\bC[Z]$。 \\
+$Z$ & 公共中心 & $Z=\bZ(G)\cap\bZ(H)$；也是 relevant one-form symmetry 群。 \\
+$G^s_{\mathrm{id}}$ & simple current 识别群 & 使共形维数差为整数的 simple current 对 $(J,J')$；$Z$-正则时 $\cong Z$。 \\
+$\cE$ & 非零分支对集合 & $\cE=\{(\lambda,\mu):L(\lambda,\mu)\ne0\}$。 \\
+$L(\lambda,\mu)$ & 分支空间 & $L_{\mathfrak g}(k,\lambda)=\oplus_\mu L(\lambda,\mu)\otimes L_{\mathfrak h}(\widetilde k,\mu)$ 中的因子。 \\
+$W_r$, $M_r$ & GKO 不可约表示／模 & $\mathcal H^{\WZW}\cong\oplus_r|W_r|^2\otimes M_r$；$M_1=\End(B)$。 \\
+$|\mu\rangle\!\rangle$ & Ishibashi 态 & 圆上左右 H 表示配对的一维核；非可归一，需 rigged Hilbert space。 \\
+$\otimes\!\simeq$ & 带扭张量积 & 非普通 QFT 张量积；真空扇区乘 $\End(B)$，非真空扇区为 $\End(B)$-模。 \\
+$\cE$, $\widetilde k$, $\widetilde\mu$ & — & 带上波浪的量均指 $H$ 上的 level／表示标号；$J'$ 上撇为 simple current。 \\
+$Z$-regular & $Z$-正则对 & 五条件见 §4.4（式 Z1--Z5）。 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{时间轴}
+
+下表为本讲的 36 段主题时间轴；$t=0$ 到 $t=3563$ s（00:59:23）连续覆盖。每段末尾的 \texttt{cite} 是真实视频起点；它对应 \texttt{source/timeline.jsonl} 的同一行。
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{3.05cm}p{2.9cm}p{9.55cm}@{}}
+\toprule 时间（本讲） & 主题 & 要点（cite 为真实视频起点） \\ \midrule
+\endhead
+\texttt{00:00:00--00:01:33} & \textbf{开场、致谢与报告缘起} & 主持人介绍 Greg Moore；讲者致谢并打趣：一周前在高等研究院讲一维量子场论，今天讲二维量子场论。提纲是先作较长的引言，讲清问题与答案，再补细节。\hfill{\color{black!55}\texttt{t=00:00:00}} \\[1pt]
+\texttt{00:01:33--00:02:03} & \textbf{合作工作与十年动机} & 与 Eliezer Rabinovici、Ranveer Singh 合作；去年八月写成论文，更长的手稿在准备。问题源于 Eliezer 十多年来关于弦黑洞与弦宇宙学的动机，结果能否回答那些问题尚待观察。\hfill{\color{black!55}\texttt{t=00:01:33}} \\[1pt]
+\texttt{00:02:03--00:02:55} & \textbf{数据、两个问题与规范设定} & 取正维数紧李群 G 与 level k 定义 WZW(G,k)，H 为紧李子群，H 通过共轭非反常地作用。总问题：规范 WZW 的二维 TFT 是什么？它与 GKO 理论什么关系？讲者有猜想性的普遍答案。\hfill{\color{black!55}\texttt{t=00:02:03}} \\[1pt]
+\texttt{00:02:55--00:03:48} & \textbf{规范 WZW 与共形 Frobenius 代数} & 规范 H 对称性且规范场无动能项，得 WZW(G,H;k)。任意带共形对称性的幺正二维 QFT，其共形维数零的场构成交换 Frobenius 代数；二维交换 Frobenius 代数等价于一个二维 TFT。\hfill{\color{black!55}\texttt{t=00:02:55}} \\[1pt]
+\texttt{00:03:48--00:04:41} & \textbf{问题一：拓扑扇区与手征代数} & 问规范 WZW 模型的二维 TFT 是什么。H 平凡时 WZW 有唯一真空、无拓扑扇区；H=G 时整个理论是二维 TFT，其 Frobenius 代数是 (G,k) 的 Verlinde 代数。为此引入全纯场 OPE 的“手征代数”。\hfill{\color{black!55}\texttt{t=00:03:48}} \\[1pt]
+\texttt{00:04:41--00:06:28} & \textbf{VOA、GKO 交换子与工作假设} & 手征代数是顶点算子代数 VOA，且为有理 VOA；H$\subset$G 给子 VOA V(H,k̃)，其交换子为 V\_GKO(G,H,k)。工作假设（已在许多情形证明）它也是有理 VOA。按定义，GKO 理论是它的对角模不变所给的二维 CFT，有唯一真空；不讨论其他模不变组合。\hfill{\color{black!55}\texttt{t=00:04:41}} \\[1pt]
+\texttt{00:06:28--00:07:29} & \textbf{问题二：规范 WZW 与 GKO 的关系} & 长期知道两者密切相关（八十年代末、九十年代初）：中心荷相同，共形权取值也相同。讲者强调文献中对“GKO 二维 CFT”并无好定义，本报告采用自己的定义。\hfill{\color{black!55}\texttt{t=00:06:28}} \\[1pt]
+\texttt{00:07:29--00:09:35} & \textbf{模张量范畴 MTC 与 FFRS 代数对象} & MTC(V) 是 V 的最高权模范畴（模张量范畴），简记 MTC(G,k)、MTC(H,k̃)、MTC(G,H,k)。FFRS 与 Kapustin–Saulina 给出：存在交换、特殊、对称、haploid 的 Frobenius 代数对象 B 位于 MTC(G,k)$\boxtimes$MTC(H,k̃)\textasciicircum{}\{rev\}，其局部 B-模范畴 $\cong$ MTC(G,H,k)。\hfill{\color{black!55}\texttt{t=00:07:29}} \\[1pt]
+\texttt{00:09:35--00:11:16} & \textbf{B 的显式构造与 End(B)} & B 的公式对 G、H 的单对象分别求和，系数 n\_\{ab\} 是相应 Hom 空间的维数，把 L\_a 与 L\_b\textasciicircum{}\{rev\} 作 Deligne 张量积。FFRS 给出 B；讲者证明 End(B) 有交换 Frobenius 代数结构，从而定义一个二维 TFT；图给出乘法、单位与迹。\hfill{\color{black!55}\texttt{t=00:09:35}} \\[1pt]
+\texttt{00:11:16--00:12:32} & \textbf{定理叙述：End(B) 即问题一的答案} & 设 H<G 连通、单连通、半单紧李群，且 (H\_k,G\_k) 为 Z-regular 对，则 End(B) 是规范 WZW 所需二维 TFT。粗略地，Z-regular 是 MTC(G,H,k) 等于群乘积 (G\_k$\times$H\_\{$-$k̃\})/Z 的 Chern–Simons–Witten 理论的情形。\hfill{\color{black!55}\texttt{t=00:11:16}} \\[1pt]
+\texttt{00:12:32--00:13:30} & \textbf{Z-regular 对与一般猜想} & Z-regular 大致是“Moore–Seiberg 没搞错”的对。陈述对任意紧群对 H<G（G 正维数）都有意义；讲者打趣本不该再猜，但仍猜想该答案适用于广泛得多的情形。\hfill{\color{black!55}\texttt{t=00:12:32}} \\[1pt]
+\texttt{00:13:30--00:15:04} & \textbf{检验过的非平凡例子清单} & parafermion（H 非单连通）；酉极小模型的 Spin(4n)$_{1}$ 构造（n 偶时非单连通，是最早启动项目的例子）；Maverick 例子（不 Z-regular，需不动点分解）；共形嵌入陪集；2d QCD 例 G=Spin(N$^{2}$$-$1)$_{1}$、H=(SU(N)/$\Gamma$\_N)\_N。\hfill{\color{black!55}\texttt{t=00:13:30}} \\[1pt]
+\texttt{00:15:04--00:15:52} & \textbf{问题二答案：带扭张量积} & 在连通、单连通、半单、Z-regular 情形：规范 WZW 模型 $\cong$ GKO 模型 $\otimes$\textasciitilde{} End(B)，其中 $\otimes$\textasciitilde{} 是与该交换 Frobenius 代数相伴的二维 TFT 的带扭乘积。它不是两个 QFT 的普通张量积，而是有一种 twisting。\hfill{\color{black!55}\texttt{t=00:15:04}} \\[1pt]
+\texttt{00:15:52--00:18:35} & \textbf{GKO 回顾：交换子、应力张量与共形嵌入} & 对 VOA V 与子 VOA U 定义交换子 C\_V(U)；Goddard–Kent–Olive：T\_\{V/U\}=T\_V$-$T\_U 给出中心荷 c\_V$-$c\_U 的应力张量，交换子是 VOA。共形嵌入指 c\_V=c\_U；V 幺正单时交换子平凡。对 (G,k) 与 (H,k̃)，共形嵌入使 GKO 理论平凡，故 WZW(G,H,k) 是二维 TFT。G 连通半单时取其单连通覆盖 G̃，V(G,k) 由仿射李代数生成。\hfill{\color{black!55}\texttt{t=00:15:52}} \\[1pt]
+\texttt{00:18:35--00:19:42} & \textbf{仿射李代数、陪集 VOA 与 Verlinde 问答} & 听众插问 G=H=SU(N)\_k：讲者答是 Verlinde 代数；按我们的定义 GKO 理论有唯一真空。由仿射李代数生成单连通群的 VOA；若群是中心子群的商，则 VOA 是一个扩张。\hfill{\color{black!55}\texttt{t=00:18:35}} \\[1pt]
+\texttt{00:19:42--00:21:20} & \textbf{简单流、等型分解与分支空间} & 这种扩张在现代语言中是规范 $\pi$$_{1}$(G) 的一形式对称，或凝聚某个阿贝尔任意子（若干 simple currents 之和）。G 半单、选单根后，最高权可积不可约表示由优势整权 $\lambda$$\in$P\_k\textasciicircum{}+($\mathfrak g$) 标号；等型分解 L\_$\mathfrak g$(k,$\lambda$)=$\oplus$\_$\mu$ L\_\{$\mathfrak g$/$\mathfrak h$\}($\lambda$,$\mu$)$\otimes$L\_$\mathfrak h$(k,$\mu$) 定义分支空间 L($\lambda$,$\mu$)，它是 GKO VOA 的模。\hfill{\color{black!55}\texttt{t=00:19:42}} \\[1pt]
+\texttt{00:21:20--00:22:09} & \textbf{GKO 理论的定义与环面配分函数之辨} & 有人用环面配分函数定义 GKO 理论；讲者说按我们的定义这完全不对：一是不合定义，二是单个公式不足定义一个完整二维 CFT。正确做法是有理 VOA 取对角模不变；由此提出分支空间的重要问题。\hfill{\color{black!55}\texttt{t=00:21:20}} \\[1pt]
+\texttt{00:22:09--00:23:48} & \textbf{分支空间的难题与 Z-regular 选择定则} & 四问：L($\lambda$,$\mu$) 何时非零？何时两对给出同构表示（场识别）？何时可约、如何分解（不动点分解）？这些子表示是否生成整个 MTC（完备性）？Z-regular 时选择定则自然：非零当且仅当公共中心在 $\lambda$、$\mu$ 上按同一特征标作用；场识别用 Wilson 圈通过闭合到 Z 的奇异规范变换刻画。\hfill{\color{black!55}\texttt{t=00:22:09}} \\[1pt]
+\texttt{00:23:48--00:25:25} & \textbf{简单流与 simple current 识别群} & simple current 是 MTC(G,k) 中量子维数 d\_j=S\_\{j1\}/S\_\{11\}=1 的对象；Verlinde 定理说它们在融合下构成阿贝尔群。取一对 simple currents (J,J$\prime$) 使共形维数差为整数——这是非平凡条件；这些对在融合乘积下成群，记 G\textasciicircum{}s\_id；每个元素给同构 L($\lambda$,$\mu$)$\cong$L(J$\lambda$,J$\prime$$\mu$)。\hfill{\color{black!55}\texttt{t=00:23:48}} \\[1pt]
+\texttt{00:25:25--00:26:58} & \textbf{Z-regular 五条件与公共中心} & 五条件：所有分支空间不可约；所有选择定则来自 G\textasciicircum{}s\_id；所有场识别来自 G\textasciicircum{}s\_id 的作用；G\textasciicircum{}s\_id 在 $\mathcal E$=\{($\lambda$,$\mu$):L($\lambda$,$\mu$)$\ne$0\} 上无不动点；G\_k、H\_\{k̃\} 都不是 (E$_{8}$)$_{2}$。对读黄皮书者：Out(G)$\times$Out(H) 中对应子群同构于共同中心 Z=Z(G)$\cap$Z(H)，通常也同构于 G\textasciicircum{}s\_id，融合作用等于外自同构作用。\hfill{\color{black!55}\texttt{t=00:25:25}} \\[1pt]
+\texttt{00:26:58--00:28:33} & \textbf{规范 WZW：世界面上的场、Gauss 律与作用量} & H 通过共轭非反常作用于 G。二维世界面 $\Sigma$ 上有定向与度规、带联络 $\nabla$ 的主 H-丛 P，以及相伴的 G-丛（截面 g 为 WZW 场）；规范理论对 (P,$\nabla$,g) 的同构类求和。作用量由 Yang–Mills 项 (1/e$^{2}$)||F||$^{2}$、可写拓扑项 S\_top（$\theta$$\int$c$_{1}$(P)+$\langle$$\alpha$,w$_{2}$(P)$\rangle$+$\ldots$）与规范 WZW 项组成。\hfill{\color{black!55}\texttt{t=00:26:58}} \\[1pt]
+\texttt{00:28:33--00:30:08} & \textbf{规范 Wess–Zumino 项与微分上同调} & 文献公式只适用于平凡主 H-丛，此时 g:$\Sigma$$\to$G 可写显式动能、Wess–Zumino 及规范项。一般规范 WZ 项必须用微分上同调（Freed 的四维论文可搬用）；U(1) 高斯模型中普通 WZ 项为零且共轭作用平凡，但规范后给出微分上同调乘积 Ĥ$^{1}$($\Sigma$)$\times$Ĥ$^{2}$($\Sigma$)$\to$Ĥ$^{1}$(pt)=$\mathbb{R}$/$\mathbb{Z}$，并非普通上同调可简单写出。\hfill{\color{black!55}\texttt{t=00:28:33}} \\[1pt]
+\texttt{00:30:08--00:31:53} & \textbf{圆上 Hilbert 空间、Gauss 律与 e$^{2}$$\to$$\infty$} & 圆上规范变换群是 H 的环路群 LH，它嵌入 G 环路群的中心扩张（WZW 的对称群）。Gauss 律取 LH-不变态。关键取 e$^{2}$$\to$$\infty$：有限能量的规范不变态等价于直接取 WZW Hilbert 空间的 LH-不变量。一般张量积的 G-不变部分不等于各自不变部分之积，但红外极限使这件事成立。\hfill{\color{black!55}\texttt{t=00:30:08}} \\[1pt]
+\texttt{00:31:53--00:33:33} & \textbf{流算符、分支分解与 Ishibashi 核} & H 连通单连通时 LH 由 Lie(H) 基 A\textasciicircum{}a 生成；Gauss 条件 J\_n\textasciicircum{}a+\textasciitilde{}J\_\{-n\}\textasciicircum{}a=0 作用在左行与右行 H 流上。G 连通单连通时把 WZW 圆上 Hilbert 空间按 G 环路群酉不可约表示分解，再对 H 作分支分解；算符只作用于 H 表示的张量积，核仅当 $\mu$=$\mu$̃ 非零，是一维的，由 Ishibashi 态 |$\mu$$\rangle$$\rangle$ 张成——正与对称保持边界态的条件相同。\hfill{\color{black!55}\texttt{t=00:31:53}} \\[1pt]
+\texttt{00:33:33--00:35:59} & \textbf{式 (*) 与 rigged Hilbert 空间问答} & 对 H、G 连通单连通半单：圆上规范 WZW 状态空间 $\mathcal H$(S$^{1}$)$\cong$$\oplus$\_\{($\lambda$,$\mu$)$\in$$\mathcal E$\}|L($\lambda$,$\mu$)|$^{2}$$\otimes$$\mathbb{C}$|$\mu$$\rangle$$\rangle$，记作 (*)。Ishibashi 态不可归一，像平面波，严格处理需 Gelfand 的 rigged Hilbert space；作用 q\textasciicircum{}\{L$_{0}$\} 且 |q|<1 后变为可归一。讲者说这里略过了泛函分析细节。\hfill{\color{black!55}\texttt{t=00:33:33}} \\[1pt]
+\texttt{00:35:59--00:37:40} & \textbf{Z-regular 定理证明：轨道重写与简并度} & 设 (H\_k,G\_k) 为 Z-regular 对，GKO VOA 的不可约表示记 W\_r；它们与 G\textasciicircum{}s\_id 在 $\mathcal E$ 上的轨道一一对应。把式 (*) 改写为 $\oplus$\_r |W\_r|$^{2}$$\otimes$($\oplus$\_\{(J,J$\prime$)$\in$G\textasciicircum{}s\_id\}$\mathbb{C}$|J$\prime$$\cdot$$\mu$\_*$\rangle$)（任取轨道代表 $\mu$\_*）；括号中的内层求和就是拓扑简并度。\hfill{\color{black!55}\texttt{t=00:35:59}} \\[1pt]
+\texttt{00:37:40--00:39:26} & \textbf{群代数 $\mathbb{C}$[Z]、Frobenius 代数与 End(B)-模} & 固定 r，轨道到 H 的 level k̃ 可积权有投影 $\pi$；简并空间 $\cong$$\mathbb{C}$[G\textasciicircum{}s\_id]=$\mathbb{C}$[Z]，Z=Z(G)$\cap$Z(H)。$\mathbb{C}$[Z] 是交换 Frobenius 代数，给二维 TFT。所有 M\_r 作为向量空间 $\cong$End(B)；只有真空模 r=1 是 Frobenius 代数同构；r$\ne$1 时 M\_r 是秩 1 的自由 End(B)-模。\hfill{\color{black!55}\texttt{t=00:37:40}} \\[1pt]
+\texttt{00:39:26--00:41:03} & \textbf{定理完成与 Ising 例子} & WZW(G,H,k)$\cong$GKO(G,H,k)$\otimes$\textasciitilde{}End(B) 不是字面直积。定理证毕，部分回答问题一、二。例子：BPZ 极小模型与 Friedan–Qiu–Shenker 酉极小模型由 GKO 陪集重构；取 k=1 Ising（c=1/2），规范 WZW 给出 c=1/2 Virasoro 真空模与其 h=1/2 模分别平方后张量 End(B)，以及自旋场的非平凡模。End(B) 是由 Ishibashi 态张成的二维空间。\hfill{\color{black!55}\texttt{t=00:39:26}} \\[1pt]
+\texttt{00:41:03--00:42:41} & \textbf{一般紧群对的猜想与 H 非单连通推广} & End(B) 虽然从 B 的自同态复合看未必交换，但利用 B 的交换特殊对称 haploid Frobenius 性质可以构造交换 Frobenius 代数。猜想它对任意紧群对都是规范 WZW 的拓扑扇区。推广：G 仍连通单连通，H 连通但非单连通（单连通覆盖的中心商），分阶段施加 Gauss 律：先单位连通分支 LH̃，再 $\pi$$_{0}$(LH)=Z\_H。\hfill{\color{black!55}\texttt{t=00:41:03}} \\[1pt]
+\texttt{00:42:41--00:45:14} & \textbf{$\pi$$_{0}$ 条件、证明限度与非平凡例检验} & 新公式把 Ishibashi 态换成 $\pi$$_{0}$(LH)-不变者，且仅在 Z\_H 无不动点作用于 H 优势整权时成立；有不动点情形很乱但知精确答案。证明止步于此，因为还需识别等价项、用选择定则/场识别/不动点分解归组。 尽管如此在若干非平凡例检验猜想；如 Maverick 陪集 SO(3)$_{8}$ 既不单连通也不 Z-regular，且有不动点分解。\hfill{\color{black!55}\texttt{t=00:42:41}} \\[1pt]
+\texttt{00:45:14--00:47:03} & \textbf{Maverick 例子：SU(3)$_{2}$/SO(3)$_{8}$} & H=SO(3)$_{8}$ 的表示用两倍自旋 0,$\ldots$,8 标号；该 MTC 有四个单对象；GKO VOA 有六个不可约表示，确需不动点分解；B 显式写出。Hilbert 分解中恒等模乘二维 Frobenius 代数 End(B)，其余表示各乘不同的 End(B)-模——这就是 twisted tensor product 的含义。\hfill{\color{black!55}\texttt{t=00:45:14}} \\[1pt]
+\texttt{00:47:03--00:48:41} & \textbf{总结、展望与 0/1-形式对称性} & 总结：规范 WZW 的拓扑扇区是 End(B)，B 是 MTC(G,k)$\boxtimes$MTC(H,k̃)\textasciicircum{}\{rev\} 中的典范代数对象；适当定义 GKO 后 WZW$\cong$GKO$\otimes$\textasciitilde{}End(B)；Z-regular 已证，一般紧群对为猜想并检验若干例。展望：一般紧群对、裤面关联（讲者相信 VOA 一般理论会保证）以确定整个 CFT；0/1-形式对称性与 Komargodski–Ohmori–Roumpedakis–Seifnashri 的二维 YM+费米子。\hfill{\color{black!55}\texttt{t=00:47:03}} \\[1pt]
+\texttt{00:48:41--00:51:04} & \textbf{二维 YM＋费米子、非阿贝尔玻色化与弦论展望} & KORS 型工作：取 Majorana 费米子得 O(R) 群，规范 H$\times$O(R) 的二维 YM；用 Witten 非阿贝尔玻色化积掉费米子得 level 1 WZW 耦合 H，再取红外极限得 Spin(R) 规范 H level one。微妙处很多，讲者未展开。还想用 quiche/sandwich 图像的对称性曲面理解 B；Eliezer 的弦论/宇宙学应用需非紧群推广（如 Witten 的 SL(2,$\mathbb{R}$)/U(1) 二维弦黑洞），尚未做；致谢。\hfill{\color{black!55}\texttt{t=00:48:41}} \\[1pt]
+\texttt{00:51:04--00:55:24} & \textbf{问答：large k、非 Z-regular 量子性与 local B-modules} & 问 large k 是否半经典、是否有大 k 极限证明；讲者有点怀疑，并想起 KORS 例子作反例，固定群增大 level 后认为非 Z-regular 现象是“高度量子”的。又问 End(B) 与二维 TFT 的张量积是否对应规范非可逆对称性/凝聚非阿贝尔任意子；讲者说 local B-modules 是同一 MTC 语言，3d 可以这样想，2d 不确定，且从 quiche 图像推导失败。\hfill{\color{black!55}\texttt{t=00:51:04}} \\[1pt]
+\texttt{00:55:24--00:57:45} & \textbf{问答：interface、Kapustin–Saulina 曲面与 $\otimes$\textasciitilde{}} & 听众把 Davide 的嵌入 G\_k$\to$H\_\{k̃\} 看作 interface，置于圆上折成区间，联系 GKO 模与两个边界条件，问是否由与 B 相关的 Kapustin–Saulina 曲面连接。讲者说“也许”，并回忆尝试插入该缺陷时总证得反方向 GKO$\cong$规范 WZW$\otimes$End(B)；又澄清 $\otimes$\textasciitilde{} 是带扭乘积：作为向量空间是张量积，作为代数不是。\hfill{\color{black!55}\texttt{t=00:55:24}} \\[1pt]
+\texttt{00:57:45--00:59:23} & \textbf{问答：非真空扇区是模；散会} & 非真空扇区的场像 End(B)-模，没有自然乘法，并非普通 QFT 张量积。讲者坦言并不真正理解这一张量积，只能如实报告这一结构；在 Maverick 例子中也清晰可见。最后说关于合并理论中局域算符如何相乘“肯定有某种东西”，感谢听众并散会。\hfill{\color{black!55}\texttt{t=00:57:45}} \\[1pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+
+\section{方法与可信度}
+
+\textbf{来源。} 2026-12-18 用 requests 访问 Bilibili 公开 \texttt{view} API 得到 \texttt{BV1z9kozDE2T}（aid 117748088701378）：标题 \emph{Topological Sector of the Gauged WZW Model - Gregory Moore}，UP 主“热爱数学的小渣渣”（mid 436609612），上传 2026-12-08 09:32:21（Asia/Shanghai），单 P，cid 44266816959，页面时长 3563 s；简介仅给出 YouTube 频道 \texttt{@videosfromIAS}。短链 \texttt{https://b23.tv/SYhHf6F} 302 到该 BV 的 \texttt{p=1}。公开 \texttt{playurl}（\texttt{fnval=4048}，无 cookie）返回 1920$\times$1080 AVC 与 AAC；实测视频流 3562.50 s、29.97 fps，音频流 3562.89 s。标题幻灯片与 IAS 视频页均署名 Gregory Moore／Rutgers，日期 November 30, 2026；报告与 arXiv:2608.11308v2 的摘要、定理一致（标题为 \emph{A Comment On Topological Degeneracy in Gauged WZW Models}，作者 Moore--Rabinovici--Singh）。\tv{00:00:15}\tv{00:01:24}
+
+\textbf{幻灯片与分块。} 光扫每 1 s 取投影区 $x=240$--$1679$、$y=0$--$1079$ 的 360$\times$270 灰度缩略指纹，平均绝对差 $>2$ 记一次变化，共 284 个候选（含逐步显示 build、讲者来回翻页，以及 00:50:18--00:51:29 误入 PowerPoint 编辑界面的 20 余次）。人工读联系表并把最终稳定态按主题归并；录像没有可发布的 deck PDF，关键公式按屏幕读入并与论文核对，未逐页逐帧 OCR。文中 [t=] 是视频真实时间（按块起点向下取整或取块内）；ASR 时间戳来自 faster-whisper，非人工强制对齐，个别句子边界可能有一两秒误差。
+
+\textbf{ASR 与翻译。} 音轨经 PyAV 直接送入 faster-whisper 1.2.1 \texttt{large-v3}（CTranslate2 4.9.3，CUDA float16，RTX 3060 Laptop，beam 5，初始提示只给专名表，\texttt{condition\_on\_previous\_text=False}，VAD 关，1800 s 分块，两块实际耗时 659 s、619 s）。共 822 段，第一块 408、第二块 414；术语提示帮助了 WZW、Frobenius、Verlinde 等拼写，但错听仍多。原始 \texttt{\_local/asr/v3.json/.srt} 不改；\texttt{source/VLN-015\_en\_zh.jsonl} 的 \texttt{en\_raw} 保留原始输出，\texttt{en} 只做透明替换（名字、术语、少量重复词），\texttt{zh} 为逐块中译。按长度＋句读切为 69 块（平均约 51.6 s，5--18 个 ASR 段），\texttt{frame} 为块中点。原始 ASR 的重要陷阱包括：Wess--Zumino→Vesemino/“Vesemino-Witten”；GKO→“GKO3”/“GKOVOA”；Verlinde→Fralinda/Ferlinda；Ostrik→Ostrich；Fröhlich--Fuchs--Runkel--Schweigert 的人名碎裂；$\End(B)$→“NB/N of B”；WZW(G,H;k)→“gauge WZW3/ghk”；Ishibashi→“ishipashi”；quiche→“Kish”；以及 $\otimes\!\simeq$→“tensor tilde”。这些只在 \texttt{en\_raw} 保留，不能当数学内容。
+
+\textbf{与论文的关系。} 我们使用 arXiv:2608.11308v2 的 PDF（本地只读，不入库）核对主结果：摘要、引论、式 (2.31)（$B$ 的定义）、(4.34)--(4.36)（$\End(B)$ 的 Frobenius 结构与定理 4.1）、(4.39)（Ising）、§5 例（parafermions、共形嵌入、$(G_2)_1$、$SO(3)_8$、$SU(3)_2$）、§6 应用。讲记中每个引用与时间锚点来自录像；论文只用于校正符号、补齐口述跳过的公式，并以“整理者按／论文式”标明。两者并非逐句等同；若冲突，数学定义与论文式以原文为准，讲者态度与现场强调以录像为准。
+
+\textbf{可信度边界。} 这是 \textbf{B 级（可用待校）}，不是 A 级：
+(1) 未逐句人工回听，ASR 错听可能造成个别词误译；我们已对专名、公式、论证大结构按论文校正，但不能保证每个口语反问都正确。
+(2) 问答段的 ASR 质量较差（尤其 00:52--00:59 的 quiche/sandwich、“trans-Simons/GMO-G”、听众低语），文中以“〔ASR 多处不清，待核〕”或整段概括处理，并把讲者的保留（“也许”“我不确定”“我不知道”）原样标出。
+(3) 幻灯片只读代表帧，没有对每页做逐符号 OCR；公式错误应由读者回原录像或论文核对。
+(4) 来源页日期取自标题幻灯片（2026-11-30）；B 站上传日期 2026-12-08 与录播日期不同。
+(5) 版权：原始录像、音频、抽帧、未校 ASR、PPT 页面图像和配套论文 PDF 都只在 \texttt{\_local/}（gitignore）；入库的只有自写中文、术语、时间轴、校译与脚本。讲者原话与公式带时间戳并署名 Gregory Moore。
+
+\end{document}
