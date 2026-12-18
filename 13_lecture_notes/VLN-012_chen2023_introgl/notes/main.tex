@@ -1,0 +1,434 @@
+% !TEX program = xelatex
+% VLN-012 讲义导读：Introduction to Geometric Langlands Theory（陈麟 2023 秋，第 1 段录像）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md；PACM 权利口径：只出自撰中文导读，不出逐字稿。
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.2em,topsep=0.3em,leftmargin=1.6em}
+\linespread{1.14}
+\setlength{\emergencystretch}{2.5em}
+
+% 讲者观点出处：一律带视频时间 [t=hh:mm:ss]
+\newcommand{\tv}[1]{{\small\textcolor{black!60}{[t=#1]}}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\Ql}{\overline{\mathbb{Q}}_{\ell}}
+\newcommand{\Qell}{\mathbb{Q}_{\ell}}
+\newcommand{\Zell}{\mathbb{Z}_{\ell}}
+\newcommand{\Fq}{\mathbb{F}_{q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Grpd}{\operatorname{Grpd}}
+
+\title{\bfseries 视频讲义导读\\[2pt]
+\large Introduction to Geometric Langlands Theory\\[2pt]
+\normalsize 第 1 段录像（2023-09-21）：从几何类域论到 Deligne 的 $\mathrm{GL}_1$ 定理\\[2pt]
+\normalsize 陈麟（Lin Chen，清华大学丘成桐数学科学中心）}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.4em}
+
+\section*{0\quad 元数据摘要}
+\addcontentsline{toc}{section}{0 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}lp{12.1cm}@{}}
+\toprule
+编号 & VLN-012（视频语料队列 V14，seq 20）\\
+题名 & Introduction to Geometric Langlands Theory（2023 年秋清华大学课程）\\
+讲者/单位 & 陈麟（Lin Chen）／清华大学丘成桐数学科学中心（YMSC）\\
+日期/地点 & 2023-09-21（画面时间戳 13:54:25 起，002 YMSC 教室）；课程网页所列讲次见 \S\ref{sec:align}\\
+来源 & PACM 课程录像页 \url{https://archive.ymsc.tsinghua.edu.cn/pacm_course}\\
+ & PACM 文件名 \texttt{2023.9.21.mp4}（课程页与讲次错位见 \S\ref{sec:align}）\\
+时长 & \textbf{01:16:40}（实测 4{,}600.4 s；队列原估 95 min，以实测为准）\\
+视频规格 & H.264 640$\times$360，25 fps，AAC 单声道 32 kHz；固定机位实拍教室\\
+形式 & \textbf{实体黑板手写}（两块升降黑板，白粉笔；无投影幻灯片），中文导读自撰\\
+语言 & 板书与讲授为英文；术语按课程讲义与 \texttt{SY02-33} 通行中译\\
+工具链 & Python 3.12 / PyAV 19.1 / faster-whisper large-v3（CTranslate2 4.9，float16，CUDA）\\
+ & 572 个转写片段；关键帧抽核（开场、休息前、Picard、乘性层、Lang、Abel--Jacobi、收尾）\\
+质量等级 & \textbf{B}（全片 ASR＋关键帧抽核＋对照课程讲义；课堂远场录音，未逐句回听）\\
+权利 & PACM 页声明不得商用、未经许可不得转载。本导读为自撰中文叙述，\\
+ & 只附章节时间轴、术语与不超一句的带时间戳短引；录像、音频、抽帧与 ASR 只在本机 \texttt{\_local/}\\
+复核 & 2026-12-17；与 \texttt{SY02-33} 第 1 章 §1.1 逐条对照，差异见 \S\ref{sec:align}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{本讲在做什么：一句话结论}
+本段录像不是泛泛的“课程宣传综述”，而是\textbf{只讲几何 Langlands 对应的阿贝尔情形 $\mathrm{GL}_1$}：
+从整体类域论出发，把非分歧 Galois 特征标翻译成曲线上的秩一局部系统，再把 Frobenius 特征值关系
+提升为 Picard 概形上层的 Hecke 特征同构；最后给出 Deligne 存在性定理的一个“纯几何”证明路线
+\cite{lec1,book}。讲者开宗明义：这是一门用代数几何（曲线、层、模叠）重写经典 Langlands 关系的课，
+今天先处理 $\mathrm{GL}_1$，以后再走向 $\mathrm{GL}_n$ 与一般约化群 \cite{lc}。
+
+本录像的时间分配很有特点：前约 18 分钟先补 $\ell$-进层与 Weil 层的定义（并顺带立下“结构
+还是性质”的方法论），接着课间休息约 6 分钟；下半场（约 24:20 起）从 Picard 概形一路讲到
+Lang 同源、乘性局部系统，最后约 24 分钟用于 Deligne 存在性的对称幂证明草图。
+课程网页所附 7 页 \emph{Lecture 1: Overview} 讲义（日期 2023-09-19）的 §2--§5 在本录像里
+\textbf{并没有展开}；本讲实际落点只有 \texttt{SY02-33} 的 §1.1（详见 \S\ref{sec:align}）。
+
+\section{路线图：六个环节}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{非分歧表示几何化。} $\rho:\Gal_{\overline K/K}\to\Ql^\times$ 非分歧，当且仅当它经由
+  $\pi_1(\Spec K,\eta)\to\pi_1(X,\eta)$ 分解，于是对应 $X$ 上秩一局部系统 \cite{lc}。\tv{00:03:06}
+\item \textbf{系数侧的预备。} 把 $\Zell$、$\Qell$、有限扩张 $E$ 与 $\Ql$ 上的层依次定义好；
+  函数域要工作在整个几何基变换上，故需 Weil 层（带 Frobenius 下降数据的层）\tv{00:07:57}。
+\item \textbf{自守侧几何化。} 把 $\Pic(X)=K^\times\backslash\mathbb A_K^\times/\mathcal O_K^\times$ 提升为
+  相对 Picard 概形 $\Pic_{X/k}$；$\Pic_{X/k}(k)=\Pic(X)$，但它是群概形而不再是离散群 \tv{00:25:20}。
+\item \textbf{乘性层与迹函数。} 对 $\Pic_{X/k}$ 上的层 $\mathcal F$ 取迹函数
+  $f_{\mathcal F}(y)=\Tr(\Fr_y;\mathcal F_{\bar y})$；若 $\mathcal F$ 有乘法结构
+  $m^*\mathcal F\simeq\mathcal F\boxtimes\mathcal F$，则 $f_{\mathcal F}$ 是特征标 \tv{00:28:24}。
+  这正是 Hecke 特征同构 $a^*\mathcal F\simeq\sigma\boxtimes\mathcal F$ 的函数论影子。
+\item \textbf{Lang 同源把特征变成局部系统。} 对交换群概形 $H/\Fq$，映射
+  $L(x)=\Fr(x)\cdot x^{-1}$ 的核是 $H(\Fq)$；沿这个覆盖拉回群特征便得乘性秩一局部系统 \tv{00:34:58}。
+\item \textbf{Deligne 存在性。} 用 $\operatorname{Sym}^d X$ 的 Abel--Jacobi 映射
+  $\operatorname{AJ}_d:X^{(d)}\to\Pic^d$（$d>2g-2$ 时为射影丛）先造高次数的层，再下降次数到 $0$，
+  得到 $\Aut_\sigma$ \tv{00:52:08}。
+\end{enumerate}
+
+\section{预备之一：$\ell$-进层速成（视频独有的补充）}
+正式定义局部系统之前，讲者先在黑板上把系数环写清楚 \tv{00:07:57}：
+对 $\ell\ne\operatorname{char}k$，从有限环 $\Lambda_n=\mathbb Z/\ell^n\mathbb Z$ 上的 étale 层
+$\Shv(Y,\Lambda_n)$ 出发，取逆极限与正向极限：
+\[
+\Shv(Y,\Zell):=\varprojlim_n\Shv(Y,\mathbb Z/\ell^n\mathbb Z),\qquad
+\Qell\text{-层}:=\Big(\varinjlim_n\ \Shv(Y,\mathbb Z/\ell^n\mathbb Z)\Big)\otimes_{\Zell}\Qell .
+\]
+再对有限扩张 $E/\Qell$ 定义 $E$-层，并取并（或正向极限）得到 $\Ql$-层。黑板上实际写的是
+$\Shv(Y,\Zell)=\varprojlim\Shv(Y,\mathbb Z/\ell^n)$、$\Shv(Y,\Qell)=\varinjlim$（反演 $\ell$）
+以及 $\Shv(Y,\Ql)=\varinjlim_E\Shv(Y,E)$；细节以标准教材为准 \tv{00:11:39}。
+
+\zm{要点不在括号怎么摆，而在必须记住系数环的拓扑：$\Zell$ 是逆极限拓扑，$\Qell$ 是正向极限拓扑。
+只有带着这个拓扑，连续 Galois 表示 $\rho:\Gal_{\overline K/K}\to\Ql^\times$ 的范畴才与这些层一致。
+讲者说这些忘掉也没关系，但拓扑是定义的一部分。\tv{00:11:17}}
+
+\subsection{为什么函数域需要 Weil 层}
+进入函数域情形后，Galois 群要换成 Weil 群。讲者没有先给 Weil 群的定义，而是直接介绍
+Deligne 的\textbf{Weil 层}：它由“几何基变换 $Y_{\bar k}$ 上的一个层”加上“Frobenius 的下降数据”组成
+\tv{00:12:17}。确切地说，$\mathcal F$ 定义在 $Y_{\bar k}$ 上，还要给出从 $\Fr^*\mathcal F$ 到
+$\mathcal F$ 的半线性同构 $\varphi$ 作为下降数据 \tv{00:14:57}。
+
+\zm{讲者两次提高音量强调：Weil 层不是“存在某个 Frobenius 作用”这种性质，而是额外给定的结构；
+下降同构是数据的一部分，不能从层本身自动恢复 \tv{00:14:49}。这个“结构 vs 性质”的提醒在全课出现
+至少三次（开场、Weil 层、乘性层的相容性），是本讲的一条暗线。}
+
+由 Frobenius 的下降数据，秩一局部系统与相应的 Weil 层相等同；Galois 一侧的“非分歧”也就可以
+改写成 $\pi_1(X,\eta)$ 的秩一表示，再改写成 $X$ 上的秩一局部系统 \tv{00:17:03}。这部分是
+后面所有“取迹”工作的地基。
+
+\section{预备之二：几何类域论的整体图景}
+\subsection{从整体类域论到函数域曲线}
+整体类域论给出互反映射 \cite{lec1}：
+\[
+\theta_K:K^\times\backslash\mathbb A_K^\times\longrightarrow
+\Gal_{\overline K/K}^{\mathrm{ab}},\qquad \theta_K(\pi_v)=\Fr_v\ \text{（模单位/惯性）}.
+\]
+对非分歧特征标，它把 $\{\text{非分歧 }\xi:K^\times\backslash\mathbb A_K^\times\to\Ql^\times\}$
+与 $\{\text{非分歧 }\rho:\Gal_{\overline K/K}\to\Ql^\times\}$ 几乎对应起来，由
+$\xi(\pi_v)=\rho(\Fr_v)$ 刻画。讲者说“almost（几乎）”是为了课程开头的直观先不追精确；
+函数域时应把 Galois 群换成 Weil 群，后面会用精确陈述取代 \tv{00:03:06}。
+
+现在设 $K=k(X)$ 是有限域 $k=\Fq$ 上光滑完备曲线 $X$ 的函数域。Weil 定理给出
+\[
+K^\times\backslash\mathbb A_K^\times/\mathcal O_K^\times\simeq\Pic(X),\qquad
+\pi_v\longmapsto\mathcal O_X(v).
+\]
+于是抽象的非分歧特征标变成 $\Pic(X)$ 的特征标。另一边，$\rho$ 非分歧等价于它穿过
+$\pi_1(X,\eta)$，也就是 $X$ 上的秩一 $\ell$-进局部系统 $\sigma$ \tv{00:04:26}。所以
+\[
+\big\{\xi:\Pic(X)\to\Ql^\times\big\}\quad\longleftrightarrow\quad
+\big\{\sigma:\text{$X$ 上秩一 }\ell\text{-进局部系统}\big\},
+\]
+而剩下要做的是把 $\xi(\pi_v)=\rho(\Fr_v)$ 这一等式也几何化 \tv{00:05:14}。
+
+\zm{讲者在这里插了一段方法论比较：研究代数曲线时学过拓扑意义的分歧，学数论时又学了算术意义的分歧；
+两个“分歧”看起来同名，其实不是同一件事，要证明它们可比较。他笑着说今天先请大家相信这个“黑箱”，
+有兴趣的可在网上找到证明 \tv{00:05:06}。}
+
+\subsection{层--函数对应：Frobenius 的迹}
+对 $k=\Fq$ 上的代数簇 $Y$ 上的 $\ell$-进层 $\mathcal F$，在一点 $y\in Y(k)$ 取几何 Frobenius 在茎上的迹
+\cite{lec1}：
+\[
+f_{\mathcal F}(y):=\Tr\big(\Fr_y;\mathcal F_{\bar y}\big)\in\Ql .
+\]
+这就是 Grothendieck 的\textbf{层--函数对应}。若 $\sigma$ 对应 $\rho$，则对 $k$-点 $v$ 有
+$\rho(\Fr_v)=f_\sigma(v)$；对闭点也照样取相应的几何 Frobenius \tv{00:24:20}。所以前面的类域论
+双射可以改写成
+\[
+\xi\big(\mathcal O_X(v)\big)=f_\sigma(v).
+\]
+
+\subsection{从 Picard 群到 Picard 概形}
+为了实现“对每个 $\sigma$ 造一个层 $\Aut_\sigma$，使其迹函数给出 $\xi$”，必须把离散的 $\Pic(X)$
+换成几何对象。讲者定义相对 Picard 函子 \tv{00:25:20}：对仿射 $k$-概形 $S$，
+\[
+\Pic_{X/k}(S):=\Pic(X\times_k S)\big/\Pic(S),\qquad
+\Pic_{X/k}(k)=\Pic(X).
+\]
+这里除以 $\Pic(S)$ 是为去掉来自底概形的线丛；这是 Grothendieck 在 FGA 中的定理所保证的可表示性：
+$\Pic_{X/k}$ 由局部有限型的群概形表示。讲者指出：在复数域上它可能约化，而在有限域上未必；
+（顺带提到 Picard 概形存在性的现代导出/同伦理解，并说有兴趣可会后讨论）\tv{00:26:40}。
+
+于是问题变成：在 $\Pic_{X/k}$ 上找一个层 $\mathcal F$，使它的迹函数 $f_{\mathcal F}$ 是特征标，
+并且对 $v$ 有 $f_{\mathcal F}(\mathcal O(v))=f_\sigma(v)$ \tv{00:27:54}。注意 $\Pic_{X/k}$ 现在是群概形，
+有乘法 $m:\Pic_{X/k}\times\Pic_{X/k}\to\Pic_{X/k}$；这就允许把“乘法性”写进层的条件里。
+
+\section{乘性层、Hecke 特征层与 Lang 同源}
+\subsection{为什么要乘性：让迹函数成为特征标}
+在 $\Pic_{X/k}$ 上取层 $\mathcal F$，它的迹函数自动是某个函数
+$f_{\mathcal F}:\Pic(X)=\Pic_{X/k}(k)\to\Ql$，但不自动是乘法特征标。讲者说：
+层--函数对应与拉回相容；如果给 $\mathcal F$ 一个乘法同构
+\[
+m^*\mathcal F\simeq\mathcal F\boxtimes\mathcal F
+\]
+（并在单位元处配上常值/单位结构），那么沿乘法映射两边取迹就会得到
+$f_{\mathcal F}(L_1L_2)=f_{\mathcal F}(L_1)f_{\mathcal F}(L_2)$ \tv{00:28:24}。
+因此“迹函数是特征标”的几何条件就是 $\mathcal F$ 的乘性结构。
+
+对 $\mathrm{GL}_1$，Hecke 修改就是除子加法
+\[
+a=\operatorname{add}:X\times_k\Pic_{X/k}\longrightarrow\Pic_{X/k},\qquad (v,L)\mapsto L(v).
+\]
+若 $\mathcal F$ 配上同构 $a^*\mathcal F\simeq\sigma\boxtimes\mathcal F$（满足两次修改次序的相容性），
+就称 $\mathcal F$ 是以 $\sigma$ 为特征值的 Hecke 特征层；并且要求 $\mathcal F$ 在单位点
+$\mathcal O_X$ 的纤维是常值层，以保证迹函数把单位元送到 $1$ \cite{book,cd}。讲者把这一步
+比作经典自守函数是球面 Hecke 算子的特征向量：层论里把“特征函数”升级成了“层的特征同构”
+\tv{00:44:27}。
+
+\begin{quote}\small
+\textbf{引理（迹函数给出类域论特征标）}\quad 若 $\mathcal F$ 是以 $\sigma$ 为特征值的 Hecke 特征层，
+且 $\mathcal F|_{\mathcal O_X}$ 为常值层，则 $\xi:=f_{\mathcal F}:\Pic(X)\to\Ql^\times$ 是特征标，
+且 $f_{\mathcal F}(\mathcal O_X(v))=f_\sigma(v)$ 对每个素位 $v$ 成立。\cite{book}
+\end{quote}
+讲者说整个等式链就是把经典类域论的“乘法性”与“Frobenius 特征值”两个要求分别提升为层的
+乘性同构与 Hecke 特征同构；导出范畴里它们必须作为数据保存，而不是当作性质 \tv{00:44:27}。
+
+\subsection{乘性层的相容性清单：讲者为何反复说“结构而非性质”}
+在一般交换群概形 $H$ 上，讲者逐项列出乘性层需要的数据 \tv{00:31:20}：
+\begin{itemize}
+\item 乘法同构 $\alpha:m^*\mathcal F\xrightarrow{\sim}\mathcal F\boxtimes\mathcal F$；
+\item 单位同构 $\mathcal F|_{e}\simeq$ 常值层（使特征标把单位元送到 $1$）；
+\item 结合律相容：$m\circ(m\times\operatorname{id})$ 与 $m\circ(\operatorname{id}\times m)$
+  两次拉回得到的同构要一致；
+\item 交换律相容：沿 $m\circ\mathrm{swap}$ 拉回与先交换两个 $\mathcal F$ 因子再拉回所得的同构相符。
+\end{itemize}
+他说对这些普通层，部分相容性可以当作自动的性质来验证；但一旦在导出范畴、在复形层面工作，
+高阶相容性必须显式给出，否则“数据”不完整 \tv{00:32:06}。后面讲 Hecke 特征同构时我们又看到
+同样的现象：两次修改 $v,w$ 的先后次序会给出两个同构，必须额外要求它们相同；讲者说这一条件
+常被作者们省略，但没有它证明是走不通的 \tv{00:50:40}。
+
+\subsection{Lang 同源：交换群概形上的特征标与乘性局部系统的双射}
+这是本讲最漂亮也最“几何”的一段，课程讲义 \cite{lec1} 只写了结论而没有写这段构造。
+设 $H$ 是 $\Fq$ 上有限型交换群概形。考虑 \textbf{Lang 同源} \cite{lc}：
+\[
+L_H:H\longrightarrow H,\qquad x\longmapsto \Fr_H(x)\cdot x^{-1},
+\]
+其中 $\Fr_H$ 是 $\Fq$ 上的 Frobenius 同态。由于 $H$ 交换，$L_H$ 是群同态；其核
+$\ker L_H=\{x:\Fr_H(x)=x\}=H(\Fq)$，因此在适当连通性假设下 $L_H:H\to H$ 是有限 étale 的
+Galois 覆盖，群为 $H(\Fq)$ \tv{00:34:58}。
+
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}c@{}}
+\toprule
+\textbf{Galois/局部系统侧} & \textbf{函数/特征标侧}\\
+\midrule
+乘性秩一局部系统 $\mathcal L$ on $H$ & 群特征 $\chi:H(\Fq)\to\Ql^\times$\\
+沿 Lang 覆盖 $L_H$ 拉回：$\mathcal L=L_H^*\chi$ & 沿几何 Frobenius 取迹：$h\mapsto\Tr(\Fr_h;\mathcal L_h)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+一方面，任一特征 $\chi:H(\Fq)\to\Ql^\times$ 可看作 $\pi_1(H)$ 的一维表示；沿 Lang 覆盖拉回，就得到
+$H$ 上秩一的乘性局部系统 \tv{00:38:39}。反过来，给乘性局部系统沿 Frobenius 取迹回到函数；
+乘性结构保证它是特征标，再由层--函数对应/反常层上的单射性得唯一性（讲者说这是他知道的证明，
+若有人知道更直接的证明欢迎告诉他）\tv{00:40:26}。由于 Lang 覆盖需要 $H$ 连通时群恰为 $H(\Fq)$，
+听众追问了连通性：讲者的回答是先对连通分支做，或者换用连通群概形版本，非连通情形只是记号与
+技术问题 \tv{00:42:54}。
+
+\zm{这一步把“抽象特征标”变成了“群概形上具体的局部系统”，下一步就可以把它放到
+$\Pic_{X/k}$（或其连通分支/对称幂）上，用 Abel--Jacobi 几何造出所需的 $\Aut_\sigma$。}
+
+\section{Deligne 存在性定理与讲者的证明草图}
+\begin{quote}\small
+\textbf{定理（Deligne；非分歧整体几何类域论，$\mathrm{GL}_1$ 情形）}\quad
+对 $X$ 上每个秩一局部系统 $\sigma$，在 $\Pic_{X/k}$ 上存在本质唯一的、以 $\sigma$ 为特征值的
+Hecke 特征层 $\Aut_\sigma$；而且 $\Aut_\sigma$ 自身是局部系统。这里的“本质唯一”是忽略与
+$\Shv(\Spec k)$ 中对象张量积后的唯一 \cite{lec1,book}。
+\end{quote}
+讲者说定理的陈述与证明都是纯几何的，因此可称为非分歧整体几何类域论，也可说是
+$\mathrm{GL}_1$ 的非分歧整体几何 Langlands 对应 \tv{00:44:27}。课程讲义对这一定理只给了陈述；
+录像里讲者用约 24 分钟给了证明的详细草图，以下按录像时间整理，\textbf{数学细节以讲者原话为准，
+因课堂 ASR 不清处已用板书与标准论证校正，未能逐句核实者标为“讲者草图”} \tv{00:52:08}。
+
+\paragraph{第一步：对称幂、Abel--Jacobi 与射影丛。}
+固定 $d>0$。对称幂 $X^{(d)}:=X^d/S_d$ 参数化 $X$ 上次数 $d$ 的有效除子；
+Abel--Jacobi 映射
+\[
+\operatorname{AJ}_d:X^{(d)}\longrightarrow\Pic^d_{X/k},\qquad
+x_1+\cdots+x_d\longmapsto\mathcal O_X(x_1+\cdots+x_d)
+\]
+忘掉除子的次序，把有效除子送到相应线丛 \tv{00:53:05}。对 $d>2g-2$，Riemann--Roch 给出
+$h^0(X,L)=d-g+1$，且 $\operatorname{AJ}_d$ 的每根纤维
+\[
+\operatorname{AJ}_d^{-1}(L)\simeq \mathbb P H^0(X,L)\cong\mathbb P^{d-g}
+\]
+是射影空间 \tv{00:54:32}。所以 $\operatorname{AJ}_d$ 是射影丛；其纤维单连通（$\pi_1=0$），
+由标准同伦/平展基本群论证，拉回给出 $X^{(d)}$ 上秩一局部系统与 $\Pic^d_{X/k}$ 上秩一局部系统
+之间的等价 \tv{00:59:28}。讲者说这是本课程第一次看到“曲线而非曲面”的关键用处：对称幂的奇点
+在曲线情形仍足够温顺，Abel--Jacobi 的纤维是射影空间 \tv{00:54:21}。
+
+\paragraph{第二步：在 $X^d$ 上外张量、沿 $S_d$ 下降。}
+从给定的秩一局部系统 $\sigma$（E）出发，在 $X^d$ 上取外张量 $\sigma^{\boxtimes d}$。
+$S_d$ 置换因子，并给出自然的对称性同构 $\sigma^{\boxtimes d}\simeq s^*\sigma^{\boxtimes d}$。
+在离开对角线的开集 $X^d-\Delta$ 上，商映射 $X^d-\Delta\to(X^{(d)}-\Delta)$ 是 $S_d$-覆盖，
+因此可把带 $S_d$-等变结构的 $\sigma^{\boxtimes d}$ 下降为 $X^{(d)}-\Delta$ 上的局部系统
+\tv{01:00:00}。
+
+讲者详细讨论这里的关键一致性：要得到真正的下降数据，不仅要给一个 $S_d$ 作用下的同构，
+还要要求它与张量对称性所给的交换同构是同一个结构；用他的话说，第二次拉回与第一次得到的
+两个同构必须相等（这就是前面说的、常被略去的条件三）\tv{01:03:00}。为什么交换两个因子时
+“自然”得到的同构恰好是所需的？他画了一个交换图：先沿乘法拉回再交换，与先交换再沿乘法拉回，
+这两条路所得 automorphism 必须一致；没有这一要求，下降数据可能有不同选择，唯一性无从谈起
+\tv{01:04:24}。
+
+\paragraph{第三步：越过对角线——中间延拓。}
+下降后只得到开集上的局部系统，还要延拓到整个 $X^{(d)}$。讲者引用两个“黑箱”：
+(i) 沿开嵌入的中间延拓是唯一的；
+(ii) 若局部系统在余维一子簇附近可延拓（例如局部平凡），则可以越过它；
+而对角线是余维一的 \tv{01:05:20}。因此问题归结为在对角线处构造延拓。讲者解释直观：
+秩一局部系统 E 局部平凡，所以可先把 E 化为常值层；常值层到常值层的延拓是平凡的，
+而一般情形由这些局部平凡的延拓唯一地粘起来。用平展局部平凡性，把问题化到常值层是合法的；
+他说完整写下来需要较多技术细节，但思路就是如此 \tv{01:07:06}。
+
+\paragraph{第四步：送到 $\Pic^d$ 并向下归纳。}
+由上一步得到 $X^{(d)}$ 上的局部系统；对 $d>2g-2$，经 Abel--Jacobi 的等价送到
+$\Pic^d_{X/k}$ 上，得到层 $\mathcal F^{(d)}$。讲者说它满足所需的 Hecke 特征性质：
+沿“加一个点”的对应 $X^{(d)}\times X\to X^{(d+1)}$，外张量 $\sigma$ 的作用给出相应的
+特征同构；在对称幂上拉回到 $X^d$ 便一目了然 \tv{01:09:45}。
+
+现在要把 $d$ 降下来。固定一个闭点 $x\in X$，用平移映射 $t_x:\Pic^{d-1}\to\Pic^d$，
+$L\mapsto L(x)$（或反向 $L\mapsto L(-x)$）；沿 $t_x$ 拉回 $\mathcal F^{(d)}$ 再张量上
+$\sigma_x^{-1}$，应得到 $\mathcal F^{(d-1)}$：
+\[
+\mathcal F^{(d-1)}\simeq t_x^*\mathcal F^{(d)}\otimes\sigma_x^{-1}
+\quad(\text{讲者草图的归一化}).
+\]
+需要验证它不依赖 $x$ 的选择，并核对与 Hecke 特征同态的相容性；讲者说这是形式练习
+\tv{01:10:38}。一旦成立，从任意大 $d$ 逐次降到 $d=0$，所得
+$\mathcal F^{(0)}=\Aut_\sigma$ 就在 $\Pic^0_{X/k}=\Pic_{X/k}$ 上，正是定理所需
+\tv{01:12:41}。
+
+\paragraph{收尾问答。}
+最后几分钟讲者回答了关于 $\Pic$ 的连通分支、下降唯一性与 $d=2$ 时如何延拓的提问。
+$d=2$ 时对角线是余维一的，他重复“先在局部把 E 平凡化、把常值层延拓成常值层、再靠唯一性粘合”
+的想法；对于归纳中相关交换图的具体写法，他承认细节繁多，会在课程网站给出参考文献，
+建议听众自行查阅 \tv{01:15:00}。录音在 01:16:02 之后主要是课堂杂音，视频止于 01:16:40。
+
+\section{与 \texttt{SY02-33} 的逐节对照}\label{sec:align}
+\texttt{SY02-33}《几何 Langlands 理论导论（陈麟）中文译注校订版》的底本是陈麟 2023 年秋课程、
+戴文晗记录的 2025-08-08 修订讲义（85 页，16 章），其中第 1 章「导论」§1.1「几何类域论」
+对应本录像；书里的证明与展开比课堂录像更系统，而录像补上了书中省略的预备、Lang 同源构造
+与 Deligne 证明草图。逐段对齐如下。
+
+\begin{center}\small
+\begin{longtable}{@{}p{3.1cm}p{4.3cm}p{6.4cm}@{}}
+\toprule
+录像时间 & 内容 & \texttt{SY02-33} 对照与核对结论\\
+\midrule
+\endhead
+00:00:00--00:01:43 & 开场：「性质 vs 结构」的方法论提醒 & 书外课堂语；与 §1.2 对 $t$-结构/心的译注、以及 §2 的相容性要求精神一致。\\
+00:03:06--00:07:57 & 非分歧 $\rho$ 穿过 $\pi_1(X,\eta)$；秩一局部系统 & 对齐第 1 章 §1.1 开头（原书 pp.5--6；\texttt{SY02-33} 定理 1.1.1 前后）。\\
+00:07:57--00:12:15 & $\Zell/\Qell/E/\Ql$ 进层速成 & 书第 1 章只把 $\ell$-进层当既定语言；此段为课堂补充，可配 §1.2 的层论约定阅读。\\
+00:12:17--00:18:20 & Weil 群、Weil 层、Frobenius 下降数据 & \texttt{SY02-33} §1.1 提到函数域要用 Weil 群；Weil 层的显式定义见于书 §1.2 的 $\ell$-进例（「反常 $\ell$-进 Weil 层」），此段为展开。\\
+00:18:20--00:24:20 & 课间休息 & 无内容。\\
+00:24:20--00:28:24 & 层--函数对应；相对 Picard 概形 $\Pic_{X/k}$ & 对齐 §1.1（原书 p.6）：$\Pic_{X/k}(S)=\Pic(X\times_k S)/\Pic(S)$、由 Grothendieck FGA 表示。\\
+00:28:24--00:31:20 & 乘性层 $m^*\mathcal F\simeq\mathcal F\boxtimes\mathcal F$；迹函数成为特征标 & 对齐 §1.1 中 Hecke 特征层定义（\texttt{SY02-33} 定义 1.1.3）前的动机；书用 $\operatorname{add}$ 的一行条件，录像把背后的乘法同构讲得更细。\\
+00:31:20--00:34:58 & 结合律/交换律/单位与高阶相容性 & 对应 \texttt{SY02-33} 定义 1.1.3 后译注对「两次修改的通常交换性条件」的说明（原书条件此处展开为「条件三」）。\\
+00:34:58--00:44:27 & Lang 同源；特征标 $\leftrightarrow$ 乘性局部系统 & \textbf{书外补充}。\texttt{SY02-33} 仅陈述 Deligne 定理（定理 1.1.5），未写该构造；录像给出动机与逆命题的证明思路。\\
+00:44:27--01:00:00 & Hecke 特征层定位；Deligne 证明（一）：对称幂、Abel--Jacobi、射影丛 & 对应 \texttt{SY02-33} 定理 1.1.5 的陈述与证明方向；书中亦只述不证，此段为书外补充。\\
+01:00:00--01:16:40 & 证明（二）--（四）：下降、中间延拓、向下归纳；问答 & 书外补充（Deligne 证明草图）。\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\noindent\textbf{核对结论。} 本录像没有发现与 \texttt{SY02-33} §1.1 相矛盾的陈述；讲者的加法记号、
+$\Pic_{X/k}$ 的相对定义、定义 1.1.3 的 $\operatorname{add}^*$ 条件与定理 1.1.5 均与中译本一致。
+两点必须如实说明：
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{本录像只覆盖第 1 章 §1.1。} 讲义 \emph{Lecture 1: Overview} 的 §2「非分歧整体几何
+Langlands 对应」、§3「非分歧整体几何 Langlands 等价（范畴猜想）」、§4「局部几何 Langlands」、§5「量子局部形式」
+（\texttt{SY02-33} §1.2--§1.5，原书 pp.7--11）在本段录像中均未开始讲；不要因为录像叫「第 1 讲」
+就以为这些内容已经讲过。它们应是后续讲次或读者自读的部分。
+\item \textbf{课程网页讲次与 PACM 上传序号有错位。} 见下。
+\end{enumerate}
+
+\subsection*{关于「第 1 讲」与上传序号的说明}
+课程主页 \texttt{windshower.github.io/linchen/teaching/f2023.html} 的 \emph{Lecture 1: Introduction}
+只挂了 2023-09-19 的 \emph{Overview} 讲义，而 PACM 课程录像页第一条是 2023-09-21，共 20 条；
+\texttt{SY02-33} 底本所记开课日期也是 2023-09-19。本段 2023-09-21 录像一开场就讲「几何点、
+$\pi_1(\Spec K)\to\pi_1(X)$、非分歧」，并在约 00:17:46 说「after the break we will review
+Grothendieck's sheaf-function correspondence」，随后 00:24:20 回来说「上次做了…」——它实际承接的
+是 09-19 的概论，内容上对应课程网页的 \emph{Lecture 2: Geometric Class Field Theory}。
+下一条录像 2023-09-26 开场白为「I think this is the third lecture… last time we established
+the geometric Langlands correspondence for GL$_1$」，讲的正是 \emph{Lecture 3: Bun$_G$}。
+因此：\textbf{队列 V14「第 1 讲」按上传序号取的是 2023-09-21 这段；它的实际课程讲次是
+Lecture 2；真正的 Lecture 1（09-19 Overview）没有出现在 PACM 的 20 条录像中。}
+这不影响本条的交付对象（V14 的录像可下载、完整可做），但阅读和引用课程网页时必须记住此偏移。
+
+\section{术语、时间轴与复用入口}
+\begin{itemize}
+\item \texttt{source/timeline.jsonl}：15 条，整数秒首尾相接覆盖 0--4600 s（最后取整到 4600 s，
+  实际时长 4600.4 s），每条有 t0/t1、\texttt{kind}、中文小标题、要点与首个引用时刻。
+\item \texttt{source/terms.tsv}：24 条术语。已有条目只引用 \texttt{01\_corpus\_zh/数语规范/TERMS.tsv}
+  的既定译名（不修改全局表）；新词标「新词待裁定」，只在本条登记。
+\item \texttt{tools/}：\texttt{probe.py}（时长/规格与 8 帧判形态）、\texttt{grab.py}（定时刻原帧）、
+  \texttt{asr.py}（faster-whisper large-v3，按 1800 s 分块断点续跑）、\texttt{transcript.py}
+  （带时间戳纯文本，只落本机）、\texttt{paths.py}（环境变量）。复现命令见条目 \texttt{README.md}。
+\item 录像 \texttt{2023.9.21.mp4}（263{,}529{,}483 字节）、全部抽帧、ASR、参考讲义 PDF 均只在
+  本机 \texttt{\_local/}（已 gitignore），不入仓，也不据此发布逐字稿或英中对照。
+\end{itemize}
+
+\section{质量、权利与已知局限}
+\begin{itemize}
+\item \textbf{质量 B（已核到主题与数学框架，未逐句回听）。} 本讲是 640$\times$360 固定机位远场录像，
+  板书字小、粉笔字迹受灯光反射；课堂 ASR 在开场三分钟与课间噪声段不可靠，术语常被听成近音词
+  （如把 sheaf 写成 various、把 Lang isogeny 写成 Lang's exogeny 等）。本导读只按可辨认的
+  句子、黑板关键帧与课程讲义互证后自撰，不把 ASR 原文当引文；未使用、也不发布 ASR 逐字稿。
+\item \textbf{讲者观点归属。} 凡「讲者说/讲者强调/他认为」均为转述其课堂表述并给时间戳；
+  证明草图中 ASR 不清处已按标准数学补足并明确标注「讲者草图」，不作为讲者原话逐字引用。
+\item \textbf{权利。} PACM 课程录像受版权保护、页面声明不得商用及未经许可不得转载；本导读只做
+  中文综述、术语与时间轴，属整理者自撰内容（CC BY 4.0）。录像、截图、抽帧、ASR 文件只在本机。
+\item \textbf{长度。} 实测 4{,}600.4 s = 76 min 40 s，占今晚两单元额度的一部分（另见 VLN-013）。
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{lec1} Lin Chen, \emph{Introduction to Geometric Langlands Theory}, Lecture 1: Overview,
+  course notes taken by Wenhan Dai, Tsinghua University, Fall 2023 (lecture1.pdf, 7 pp.;
+  \url{https://windshower.github.io/linchen/teaching/f2023.html}).
+\bibitem{book} 陈麟（Lin Chen）, \emph{Introduction to Geometric Langlands Theory},
+  戴文晗记录，2025-08-08 修订；中译本：\texttt{SY02-33\_几何Langlands理论导论（陈麟）\_中文译注校订版}，
+  第 1 章 §1.1（原书 pp.5--7）。本导读只读其源码/成品作核对，不改动该工程。
+\bibitem{cd} 录像 2023-09-21，PACM 课程页
+  \url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}
+  （20 条录音；本条取第 1 条，实测 01:16:40）。
+\bibitem{lc} Lin Chen, \emph{Introduction to Geometric Langlands Theory}, 2023 秋课程主页
+  \url{https://windshower.github.io/linchen/teaching/f2023.html}（讲次标题与讲义链接）。
+\end{thebibliography}
+
+\end{document}
