@@ -5,7 +5,7 @@
 > - **性质**：本栏是**测试项目**，产物只服务于「录像 → 英中对照语料」实验，不是正式语料。
 > - **隔离**：与正常语料完全隔离——`08_source_code/`、`01_corpus_zh/`、`datasets/` 中没有任何文件引用本栏；本栏只读取 `datasets/` 的资料卡做核对，产物（含视频锚点索引）全部落在本栏 `cards/`。
 > - **整栏撤除**：`git rm -r 13_lecture_notes`（或把整个目录移出仓）后，只需回滚 `00_README.md` 目录表里本栏那一行，以及 `04_playbook/24`、`04_playbook/32` 中提到本栏的段落，其余不受影响。
-> - **现有条目**：VLN-001—VLN-011、BLK-001—BLK-008（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
+> - **现有条目**：VLN-001—VLN-011、VLN-014、VLN-015、BLK-001—BLK-008（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
 
 本专栏收**视频形式**的数学讲义（会议报告、系列课、暑期学校），把「只有录像」的知识变成
 可检索、可引用、可训练的文本：**逐页幻灯片转写 + 讲者原话摘录 + 时间轴**。
@@ -69,8 +69,9 @@
 | [BLK-005](BLK-005_nekrasov2024_bimsa_integrable/) | Nikita Nekrasov | Integrable Many-Body Systems and Gauge Theories（BIMSA 2024 北京雁栖湖）· 5 讲 | 08:09:22（p01 01:40:02） | —（黑板） | 571（全 5 讲） | B | [系列总览](BLK-005_nekrasov2024_bimsa_integrable/notes/BLK-005_系列总览.md) · [p01 英中对照](BLK-005_nekrasov2024_bimsa_integrable/source/p01/BLK-005_p01_corpus_en_zh.md) · [合并 JSONL](BLK-005_nekrasov2024_bimsa_integrable/source/BLK-005_all_en_zh.jsonl) |
 | [BLK-006](BLK-006_nakajima2019_coulomb/) | Hiraku Nakajima（东京大学 Kavli IPMU） | Coulomb branches of 3d N=4 gauge theories · 3 讲（ICTP smr 3326，2019-09-30 至 10-02） | 03:11:54（p01 01:07:14） | —（黑板） | 188（全 3 讲） | B | [系列总览](BLK-006_nakajima2019_coulomb/notes/BLK-006_系列总览.md) · [p01 英中对照](BLK-006_nakajima2019_coulomb/source/p01/BLK-006_p01_corpus_en_zh.md) · [合并 JSONL](BLK-006_nakajima2019_coulomb/source/BLK-006_all_en_zh.jsonl) |
 | [BLK-007](BLK-007_benzvi2022_emduality/) | David Ben-Zvi（UT Austin） | The Langlands Program as Electric-Magnetic Duality · 4 讲（INI Cambridge NC2W01，2022-08） | 04:32:34（p01 01:03:29） | —（黑板） | 510（全 4 讲） | B | [系列总览](BLK-007_benzvi2022_emduality/notes/BLK-007_系列总览.md) · [p01 英中对照](BLK-007_benzvi2022_emduality/source/p01/BLK-007_p01_corpus_en_zh.md) · [合并 JSONL](BLK-007_benzvi2022_emduality/source/BLK-007_all_en_zh.jsonl) |
-| [BLK-008](BLK-008_neitzke2024_bpsgeometry/) | Andrew Neitzke（Yale） | BPS geometry · 4 讲（Les Houches 2024，Week 3，2024-08-13 至 08-16，实体黑板） | 06:23:24（p01 01:36:47） | —（黑板；官方 preliminary notes 18 页，非逐页 deck） | 442（全 4 讲） | B | [四讲合订 PDF](BLK-008_neitzke2024_bpsgeometry/notes/BLK-008_BPS几何_四讲视频讲记_v1.pdf) · [p01 英中对照](BLK-008_neitzke2024_bpsgeometry/source/p01/BLK-008_p01_en_zh.md) · [合并 JSONL](BLK-008_neitzke2024_bpsgeometry/source/BLK-008_en_zh.jsonl) |
+| [BLK-008](BLK-008_neitzke2024_bpsgeometry/) | Andrew Neitzke（Yale） | BPS geometry · 4 讲（Les Houches 2024，Week 3，2024-08-13 至 08-16，实体黑板） | 06:23:24（p01 01:36:47） | —（黑板；官方 preliminary notes 18 页，非逐页 deck） | 442（全 4 讲） | B | [四讲合订 PDF](BLK-008_neitzke2024_bpsgeometry/notes/BLK-008_BPS几何_四讲视频讲记_v1.pdf) · [p01 英中对照](BLK-008_neitzke2024_bpsgeometry/source/p01/BLK-008_p01_en_zh.md) · [合并 JSONL](BLK-008_neitzke2024_bpsgeometry/source/BLK-008_en_zh.jsonl) · [书单](BLK-008_neitzke2024_bpsgeometry/书单.md) |
 | [VLN-014](VLN-014_neitzke2013_wallcrossing/) | Andrew Neitzke（UT Austin） | Introduction to wall-crossing, in physics and differential equations（IHÉS，2013-11-07，投影＋黑板） | 02:07:37 | —（固定机位报告厅；关键帧核读 18 处，作者 2011 旧讲义非本 deck） | 227 条英中分段 | B | [PDF](VLN-014_neitzke2013_wallcrossing/notes/VLN-014_穿墙现象导论_中译讲记_v1.pdf) |
+| [VLN-015](VLN-015_moore2026_gaugedwzw/) | Gregory Moore（Rutgers） | Topological Sector of the Gauged WZW Model（IAS，2026-11-30，投影幻灯片） | 00:59:23 | —（投影幻灯片；284 个变化候选，无公开 deck） | 69 条英中对照 | B | [PDF](VLN-015_moore2026_gaugedwzw/notes/VLN-015_规范WZW模型的拓扑扇区_中译讲记_v1.pdf) · [英中对照](VLN-015_moore2026_gaugedwzw/source/VLN-015_en_zh.md) |
 
 「页数」是录像里 deck 的实际页数；"块数"是按讲者翻页与逐步显示（build）折叠后的内容块数。
 两者不等是正常的：讲者常在同一页停很久，也会一口气翻过去。黑板类（`BLK-`）没有讲义页，
@@ -79,7 +80,7 @@
 ## 排队与每日节拍
 
 手上的视频不止这三条，队列账本在 [`视频语料排队_2026-11.md`](视频语料排队_2026-11.md) 与
-[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 **162 条**：原有 60 条（Gaitsgory 2021、Gan 2025、Simpson 2024、Lin Chen 2023 前七讲、Sheridan 2013 HMS 十一讲、Nekrasov 2026 Gauge Origami 五讲、Nekrasov 其他讲座 18 个候选，见 `queue/Nekrasov视频清单_2026-12.md`）＋ **2026-12-16 新批 93 条**：Nakajima Coulomb branches 3、Yale Geometric Langlands 6、SIMIS 2025 北上暑校 28、Costello 2020 合集 17、Gaiotto 1、Witten 2018 1、Ben-Zvi 2007 Oxford 10、Buzzard MSRI 20、Lafforgue 1、Philsang Yoo 1、Balodis 2、Witten 2021 Knots 1、ICBS 2025 1、Langlands 简介 1；明细见 `queue/新批视频清单_2026-12-16.md`）＋ **2026-12-16 补入 4 条**：Ben-Zvi INI 2022 四讲（BLK-007，已完成）＋ **2026-12-18 补入 4 条**：Andrew Neitzke《BPS geometry》Les Houches 2024 四讲（BLK-008，已完成）。每天 **22:30 起做两个单元、总时长 ≤180 分钟**（先完整做完第一个单元；单讲 >100 分钟仍按 90 分钟切段），跑不完次日照原单元续做，
+[`queue/视频语料队列.tsv`](queue/视频语料队列.tsv)（当前 **163 条**：原有 60 条（Gaitsgory 2021、Gan 2025、Simpson 2024、Lin Chen 2023 前七讲、Sheridan 2013 HMS 十一讲、Nekrasov 2026 Gauge Origami 五讲、Nekrasov 其他讲座 18 个候选，见 `queue/Nekrasov视频清单_2026-12.md`）＋ **2026-12-16 新批 93 条**：Nakajima Coulomb branches 3、Yale Geometric Langlands 6、SIMIS 2025 北上暑校 28、Costello 2020 合集 17、Gaiotto 1、Witten 2018 1、Ben-Zvi 2007 Oxford 10、Buzzard MSRI 20、Lafforgue 1、Philsang Yoo 1、Balodis 2、Witten 2021 Knots 1、ICBS 2025 1、Langlands 简介 1；明细见 `queue/新批视频清单_2026-12-16.md`）＋ **2026-12-16 补入 4 条**：Ben-Zvi INI 2022 四讲（BLK-007，已完成）＋ **2026-12-18 补入 4 条**：Andrew Neitzke《BPS geometry》Les Houches 2024 四讲（BLK-008，已完成）。＋ **2026-12-18 补入 1 条**：Gregory Moore《Topological Sector of the Gauged WZW Model》IAS 单讲（MO01／seq 164，VLN-015，已完成，B 级，投影幻灯片）。每天 **22:30 起做两个单元、总时长 ≤180 分钟**（先完整做完第一个单元；单讲 >100 分钟仍按 90 分钟切段），跑不完次日照原单元续做，
 不追进度。以后主人给的链接批次**一律全部入队**：去重后按整系列 / 多 P 展开，先进队列，再挑一讲开工。PACM 来源的录像**只做中文导读**（页面明写不得转载），不做逐字稿；只有可自由引用的
 公开讲座才走 `BLK-`/逐页转写的全量路线。
 
