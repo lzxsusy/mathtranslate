@@ -1,0 +1,412 @@
+% !TEX program = xelatex
+% VLN-013 讲义导读：Introduction to Geometric Langlands Theory（陈麟 2023 秋，第 2 段 PACM 录像）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md；PACM 权利口径：只出自撰中文导读，不出逐字稿。
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.2em,topsep=0.3em,leftmargin=1.6em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% 讲者观点出处：一律带视频时间 [t=hh:mm:ss]
+\newcommand{\tv}[1]{{\small\textcolor{black!60}{[t=#1]}}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small 整理者按：#1}\par\smallskip}
+
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Hecke}{\operatorname{Hecke}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Perv}{\operatorname{Perv}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\checkG}{\check{G}}
+\newcommand{\Lplus}{L^{+}}
+\newcommand{\LG}{LG}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Fq}{\mathbb{F}_{q}}
+\newcommand{\A}{\mathbb{A}}
+
+\title{\bfseries 视频讲义导读\\[2pt]
+\large Introduction to Geometric Langlands Theory\\[2pt]
+\normalsize 第 2 段录像（2023-09-26；课堂板书自报第 3 讲）\\[2pt]
+\normalsize 从预叠到 $\Bun_G$、Hecke 叠与 Hecke 特征层\\[2pt]
+\normalsize 陈麟（Lin Chen，清华大学丘成桐数学科学中心）}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}lp{12.1cm}@{}}
+\toprule
+编号 & VLN-013（视频语料队列 V15，seq 21；PACM 上传第 2 条）\\
+题名 & Introduction to Geometric Langlands Theory（2023 年秋清华大学课程）\\
+讲者/单位 & 陈麟（Lin Chen）／清华大学丘成桐数学科学中心（YMSC）\\
+日期/地点 & 2023-09-26（录像画面时间戳 13:28:34 起，002 YMSC 教室）；课堂自报第 3 讲，见 \S\ref{sec:align}\\
+来源 & PACM 课程录像页 \url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}；文件 \texttt{2023.9.26.mp4}\\
+时长 & \textbf{01:37:10}（PyAV 实测容器 5{,}830.32 s；约 97.17 min，含约 7 分钟课间/散谈，以实测为准）\\
+视频规格 & H.264 640$\times$360，25 fps，AAC 单声道 32 kHz；固定机位实拍两块升降黑板\\
+形式 & \textbf{实体黑板手写}、无投屏幻灯片；自撰中文导读，不是逐字稿\\
+语言 & 板书与讲授为英语；术语尽量采用 \texttt{01\_corpus\_zh/数语规范/TERMS.tsv} 定译，新词仅在本条登记待裁定\\
+提取日期 & 2026-12-17 至 2026-12-18（前夜抽帧/转写，2026-12-18 续做并定稿）\\
+工具链 & Python 3.12 / PyAV 19.1 / faster-whisper large-v3（CTranslate2 4.9，CUDA float16，4 块断点续跑）→ 关键帧与课程讲义只读核读 → XeLaTeX/ctexart 两遍 → 交付自检\\
+质量等级 & \textbf{B（可用待校）}：780 个原始 ASR 片段、约 9{,}192 词仅作定位；远场英语 ASR 误听极多，数学内容按板书关键帧与官方课程讲义互证后重述；未逐句回听、未做 30 处逐符号公式抽核\\
+权利 & PACM 页声明不得商用、未经许可不得转载。仅自撰中文导读、术语与章节时间轴；\textbf{不发布逐字稿/英中对照}。录像、抽帧、ASR、参考讲义仅在本机 \texttt{\_local/}\\
+复核 & 2026-12-18：两遍 XeLaTeX 0 error；\texttt{tools/verify\_delivery.py} 通过时间轴、术语、时间锚点、隔离与 PDF 检查；与官方 2025-08-08 修订讲义 \S2.1--\S2.7 只读对照。仍为 B 级\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲是陈麟 2023 秋几何 Langlands 课程的第二段 PACM 录像（2023-09-26），讲者开场自报第三讲。承接已建立的 $\mathrm{GL}_1$ 对应，本讲目标是把 Hecke 特征层推广到 $\mathrm{GL}_n$ 与一般约化群。为此先用约半堂课速成预叠、下降与分类叠，陈述 $\Bun_G$ 的 Artin 叠定理，以 $\Bun_{\mathrm{GL}_n}$ 的洋葱几何和阿代尔均匀化作直观；休息后定义全局与局部 Hecke 叠、环路群和仿射 Grassmannian，陈述几何 Satake，最后写出 $\mathrm{GL}_n$ 极小 Hecke 特征层定义并预告下讲证明路线。全讲重在定义与路线图，不是定理的完整证明；这是 B 级中文导读，公式按关键帧与课程讲义核读。
+
+\section{论证线：七步看懂本讲}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{先立目标。} 上次解决 $\mathrm{GL}_1$，今天要从 $X$ 上秩 $n$ 局部系统 $E$ 造 $\Bun_n$ 上的层，并向往 $\check G$ 局部系统与 $\Bun_G$ 的一般图景 \tv{00:03:06}。
+\item \textbf{先补语言。} 模空间不是概形而是叠：预叠取值在群胚，所选 Grothendieck 拓扑下满足下降才成为 $\tau$-叠；$G$-主丛的模叠 $B_\tau G$ 是把点按 $G$ 取商的叠化 \tv{00:04:53}，\tv{00:15:05}，\tv{00:17:57}。
+\item \textbf{再建自守侧。} $\Bun_{G,X/S}$ 定义为 $X\times_S S'$ 上平展 $G$-主丛的模叠；它是 Artin 代数叠，对角仿射，被带光滑图册的开子叠穷竭，曲线情形到 $S$ 光滑 \tv{00:24:25}，\tv{00:28:44}。
+\item \textbf{用 $\mathrm{GL}_n$ 建立几何直观。} $\Bun_{\mathrm{GL}_n}$ 分类秩 $n$ 向量丛；Serre 型开子叠 $U_r$ 逐层穷竭，整体不连通、单分支也不拟紧，像一颗越来越稳定的洋葱 \tv{00:33:29}，\tv{00:39:17}。
+\item \textbf{用双商建立函数论影子。} 在适当的处处局部平凡假设下，$\Bun_G(k)$ 等于 $G(\mathcal O_X)\backslash G(\A_X)/G(K)$；讲者说明假设为何不可少并列举成立情形 \tv{00:41:43}。
+\item \textbf{定义 Hecke 修改并给出局部模型。} 全局 Hecke 叠记录在一个动点修改一个 $G$-torsor；固定平凡化得到仿射 Grassmannian $\Gr_{G,X}$，再用正/全环路群与无限级 $\Bun_G^\infty$ 把 Hecke 叠实现为 $\Lplus G_X$ 的扭曲积 \tv{00:54:50}，\tv{00:57:41}，\tv{01:15:11}。
+\item \textbf{走向特征性与 $\mathrm{GL}_n$。} 固定点的局部 Hecke 叠是双商 $[\Lplus G_x\backslash LG_x/\Lplus G_x]$；几何 Satake 把球面反常层识别为 $\check G$ 表示，给出 Hecke 算子。对 $\mathrm{GL}_n$ 极小修改是长度 $i$ 的挠商，定义 $H_i^n(\mathcal F)\simeq\wedge^iE\boxtimes\mathcal F$，并预告下讲首算子推出全部极小算子 \tv{01:20:44}，\tv{01:29:03}，\tv{01:34:23}。
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{从 $\mathrm{GL}_1$ 到非阿贝尔情形：今天要造什么}
+\textbf{本节要回答的问题：} 上次已经有的 $\Aut_E$ 为什么不够，今天要把它换成什么？
+
+讲者先复盘上次的构造：给定曲线上秩一局部系统 $E$，在外张量幂上造局部系统，经 Abel--Jacobi 映射在 Picard 上下降，再利用 Hecke 特征性延拓，得到 $\Aut_E$ \tv{00:01:09}。他强调 $\Aut_E$ 自身仍是一个局部系统，这是 $\mathrm{GL}_1$ 的特别现象；非阿贝尔情形要造的是 $\Bun_G$ 上的特征层（导出范畴中的对象），不能指望它还是 $X$ 上的局部系统 \tv{00:03:01}。
+
+\begin{quote}\small
+\textbf{目标（录像陈述的路线图）。} 对 $X$ 上秩 $n$ 局部系统 $E$，在秩 $n$ 向量丛的模叠 $\Bun_n=\Bun_{\mathrm{GL}_n}$ 上构造以 $E$ 为特征值的层；更一般地，把秩 $n$ 换成约化群 $G$，谱侧换成朗兰兹对偶群 $\check G$ 的局部系统，自守侧换成 $\Bun_G$ \tv{00:03:06}。
+\end{quote}
+
+讲者坦率地说，此刻还不能给出“特征值”的严格含义，因为既未定义 $\Bun_G$ 是什么模空间，也未定义何谓 Hecke 修改与特征同构；这些正是今天的任务 \tv{00:03:57}。他还预告 $\Bun_G$ 一般不是概形而是代数叠，所以要先用一段话介绍叠的语言 \tv{00:04:25}。
+
+\subsection{代数叠速成：从取值在群胚的预叠到 $B_\tau G$}
+\textbf{本节要回答的问题：} 为什么普通层/函子不够？怎样把“点按群 $G$ 取商”变成可用的模空间？
+
+\paragraph{预叠（prestack）．}讲者从熟悉的预层开始：预层是 $\mathrm{Aff}_k^{op}\to\mathrm{Set}$ 的函子。把集合换成\textbf{群胚}（groupoid，所有态射都是同构的范畴），并要求每个仿射 $k$-概形 $S$ 给一个群胚 $Y(S)$、每个态射给拉回函子，就得到预叠的粗略形象 \tv{00:04:53}，\tv{00:05:49}。
+\[
+Y:\mathrm{Aff}_k^{op}\longrightarrow\mathrm{Grpd},\qquad
+(f:S_1\to S_2)\ \longmapsto\ f^*:Y(S_2)\to Y(S_1).
+\]
+难点在相容性：$f^*$ 与 $g^*$ 的复合只要求与 $(g\circ f)^*$ 自然同构，而不必严格相等；这些自然同构还要满足结合律图表的高阶相干性 \tv{00:07:01}，\tv{00:10:02}。讲者用道路同伦作类比：两点之间可以有多条不通道，必须指定同伦；同样的，函子图的“交换”要由自然同构见证 \tv{00:09:30}。他说现代写法可用 $\infty$-范畴，也可用 Grothendieck 构造，把伪函子换成带下降数据的纤维范畴 \tv{00:10:50}，\tv{00:11:33}。
+
+\paragraph{Grothendieck 拓扑．}要在预叠上讲覆盖与粘合，须先约定一个 Grothendieck 拓扑 $\tau$：在仿射概形上说哪些态射族是覆盖 \tv{00:12:50}。例如 Zariski 用开嵌入，étale 允许平展覆盖，还有 smooth、fppf、fpqc；越往后“局部平凡”的条件越弱 \tv{00:13:20}，\tv{00:14:03}。本讲不需要逐个证明拓扑的技术细节。
+
+\paragraph{$\tau$-叠与下降．}给定覆盖 $S_0\to T$，作切赫神经
+\[
+S_n=\underbrace{S_0\times_T S_0\times_T\cdots\times_T S_0}_{n+1\ \text{个因子}},\qquad S_\bullet:\ \cdots\rightrightarrows S_1\rightrightarrows S_0\to T .
+\]
+预叠 $Y$ 是 $\tau$-叠，若 $Y(T)$ 到沿 $S_\bullet$ 的极限等价；即对象可局部给出并配粘合同构，粘合同构之间也要满足相容性 \tv{00:14:52}，\tv{00:15:05}。
+\[
+Y(T)\ \xrightarrow{\ \sim\ }\ \lim\Big(Y(S_0)\rightrightarrows Y(S_1)\cdots\Big).
+\]
+讲者说集合值时这就是通常层；取值到群胚（同伦型）时，必须保留态射层的同伦/高阶信息，不能只要求“点能粘起来” \tv{00:16:55}，\tv{00:17:14}。
+
+\paragraph{分类叠 $B_\tau G$．}对 $k$ 上群概形 $G$，$B_\tau G$ 是商预叠 $\mathrm{pt}/G$ 的叠化；它的 $S$-点群胚是 $S$ 上 $\tau$-局部平凡的 $G$-\textbf{主丛}（torsor）\tv{00:17:45}，\tv{00:18:40}，\tv{00:19:04}：
+\[
+B_\tau G(S)=\{S\ \text{上}\ \tau\text{-局部平凡的}\ G\text{-torsor}\}.
+\]
+若 $G/k$ 光滑，则 torsor 可在 étale 拓扑下局部平凡化，于是 \tv{00:20:08}，\tv{00:20:57}：
+\[
+B_{\mathrm{et}}G=B_{\mathrm{sm}}G=B_{\mathrm{fppf}}G=B_{\mathrm{fpqc}}G.
+\]
+讲者用覆盖 $P\to S$ 本身说明这一点：$P$ 是 torsor，拉回到 $P$ 后主丛可借群乘法平凡化；因此存在光滑（甚至平展）覆盖把 $G$-torsor 化为平凡丛 \tv{00:21:25}，\tv{00:22:43}。他同时提醒，$B_\tau G$ 是叠而非通常的几何商，不能用粗糙商空间替代它 \tv{00:23:50}。
+
+\zm{本小节的公式是把黑板定义写成现代记号；pseudo-functor 的高阶相干性与 stackification 的严格构造，讲者只给直观和 Grothendieck 构造的指引 \tv{00:11:33}。}
+
+\subsection{$\Bun_G$：定义、Artin 叠定理与“仿射对角、光滑图册”}
+\textbf{本节要回答的问题：} 怎样参数化曲线上的 $G$-主丛？它是什么类型的几何对象？
+
+讲者先对相对情形定义：$p:X\to S$ 是射影、平坦、有限呈示的相对曲线（实际应用中 $S$ 上曲线族），$G$ 是光滑仿射代数群概形（应用时取连通约化群）。定义预叠
+\[
+\Bun_{G,X/S}(S')=\Hom_S(X\times_S S',\,B_{\mathrm{et}}G)
+ =\{\text{$X\times_S S'$ 上的平展 $G$-主丛}\}.
+\]
+\tv{00:24:25}，\tv{00:25:15}，\tv{00:25:52}。当 $S=\Spec k$ 记作 $\Bun_G$。由于 $X$ 射影，可选有限仿射开覆盖；预叠层的粘合性使上述群胚值函子确实是叠 \tv{00:27:07}。
+
+讲者陈述了全讲的第一个大定理（只说明含义，证明留作黑箱与参考）\tv{00:28:44}：
+
+\begin{quote}\small
+\textbf{定理（$\Bun_{G,X/S}$ 是 Artin 叠）．} $\Bun_{G,X/S}$ 是局部有限呈示的 Artin 代数叠，对角仿射；存在开子叠穷竭 $\Bun_{G,X/S}=\bigcup_r U_r$，每个 $U_r$ 有有限呈示的光滑图册 $V_r\to U_r$。若 $G/k$ 光滑且 $X\to S$ 是相对曲线，则 $\Bun_{G,X/S}\to S$ 光滑 \tv{00:28:44}，\tv{00:31:51}。
+\end{quote}
+
+他逐词解释术语 \tv{00:29:29}：
+\begin{itemize}
+\item \textbf{对角仿射}指 $\Bun_G\to\Bun_G\times_S\Bun_G$ 仿射：把对角（即两个主丛的同构模空间）沿任意仿射 $S'$ 作纤维积，所得是仿射概形；这控制稳定子（自同构群是仿射代数群）\tv{00:29:34}，\tv{00:30:30}。
+\item \textbf{光滑图册}指存在光滑满射 $V_r\to U_r$，其中 $V_r$ 是概形而 $V_r\to S$ 有限呈示；对叠而言“光滑”可借助图册检验。约化群情形 $V_r\to S$ 可取光滑 \tv{00:31:09}，\tv{00:31:42}。
+\item \textbf{局部有限呈示、开子叠穷竭}使 $\Bun_G$ 虽非有限型，仍是可按有限型分片研究的 Artin 叠；定理的证明在课堂上没有展开 \tv{00:28:44}。
+\end{itemize}
+
+\zm{以上精确表述按官方修订讲义定理 2.2.1--2.2.2 与录像陈述互校；课堂 ASR 对“affine diagonal／atlas／smooth”误听严重，不能据 ASR 字面抄写。}
+
+\subsection{几何直观：$\Bun_{\mathrm{GL}_n}$ 的向量丛、开子叠穷竭与洋葱}
+\textbf{本节要回答的问题：} 去掉叠的语言后，$\Bun_{\mathrm{GL}_n}$ 到底长什么样？为何它不是通常的有限型概形？
+
+当 $G=\mathrm{GL}_n$ 时，$\Bun_{\mathrm{GL}_n}$ 分类 $X$ 上秩 $n$ 向量丛；讲者说这是理解代数叠最好的例子 \tv{00:33:29}，\tv{00:33:55}。固定 $X$ 上充足线丛 $\mathcal O(1)$。对充分大的 $r$，考虑满足
+\[
+R^i p_*\big(\mathcal F\otimes\mathcal O(r)\big)=0\ (i>0),
+\qquad p^*p_*\big(\mathcal F\otimes\mathcal O(r)\big)\twoheadrightarrow
+\mathcal F\otimes\mathcal O(r)
+\]
+的秩 $n$ 向量丛 $\mathcal F$，它们组成开子叠 $U_r\subset\Bun_{\mathrm{GL}_n}$；当 $r$ 足够大时这些 $U_r$ 覆盖整个 $\Bun_{\mathrm{GL}_n}$ \tv{00:34:49}，\tv{00:35:06}。讲者把“高阶直像消失与求值满射”的标准验证也留作黑箱，以 Serre 型判据的结论为主 \tv{00:35:24}。
+
+接着他说明三个反直觉现象：
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{不连通。} 行列式次数给 $\Bun_{\mathrm{GL}_n}\to\mathbb Z$，且每个次数都有向量丛，故模叠有无穷多连通分支 \tv{00:36:10}。
+\item \textbf{不拟紧。} 甚至固定一个连通分支也不拟紧；讲者以 $\mathrm{GL}_2$、次数 $0$ 的情形为例，指出当 $r$ 沿某个方向增大时，相应向量丛的高阶上同调并不在上同调中消失，因而该分支不能被任何有限个 $U_r$ 覆盖 \tv{00:36:47}，\tv{00:37:16}，\tv{00:38:45}。
+\item \textbf{像洋葱一样分层。} 他用手势把分支画成无限多层洋葱：核心是“最不稳定”、自同构群最大的向量丛；向外移动越来越稳定，自同构群逐层变小，最后在稳定层趋于稳定 \tv{00:39:17}，\tv{00:39:55}。讲到自同构群的估计时，他举例把丛的自同构分解为对角可逆元及两个方向的 Hom；用 Riemann--Roch 可知越靠近核心非对角自同构的维数增长越快 \tv{00:40:27}，\tv{00:41:12}。
+\end{enumerate}
+
+\zm{“洋葱”是讲者的几何比喻，不是精确分层定理名称。录像 ASR 把部分下标与层名听错；开子叠公式取官方讲义注 2.2.3。本讲没有在此处展开 Harder--Narasimhan 约化或稳定性证明。}
+
+\subsection{阿代尔均匀化：从整体函数域到双商}
+\textbf{本节要回答的问题：} 代数叠 $\Bun_G$ 与函数论中的整体自守双商是什么关系？为何要假设处处局部平凡？
+
+设 $K=k(X)$，各闭点 $x\in X$ 处有完备局部域 $K_x$、整数环 $\mathcal O_x$，$\A_X$ 是限制直积意义下的阿代尔环，$\mathcal O_X=\prod_x\mathcal O_x$。讲者陈述了连接自守表示论与栈论的基本定理 \tv{00:41:43}，\tv{00:42:11}：
+
+\begin{quote}\small
+\textbf{定理（$k$-点上的阿代尔均匀化）．} 若函子域 $K$、每个完备局部域 $K_x$、以及 $k$ 的每个有限扩张 $k'$ 上的 $G$-torsor 都平凡，则存在由局部--整体粘合给出的自然双射
+\[
+\Bun_G(k)\ \simeq\ G(\mathcal O_X)\backslash\,G(\A_X)\,/\,G(K)
+\]
+（右 torsor 约定；若用左 torsor，则把两个 $G$ 因子的次序反过来）\tv{00:41:43}，\tv{00:42:30}。
+\end{quote}
+
+讲者解释“为什么正好需要这些假设”：阿代尔双商只允许在有限多个素位作改动，因此必须能把整体 $G$-torsor 在与这些点之外平凡化；若只使用 fppf 下降，得到的仅是以 fppf 局部数据粘合的对象，必须额外有局部可平凡性，才能把每个 adele 矩阵与整体 torsor 对应起来 \tv{00:43:04}，\tv{00:43:41}，\tv{00:44:05}。他提到一个常被忽视的局部平凡性条件在文献中有微妙之处，会在课程网页给参考，不在课堂展开证明 \tv{00:44:12}，\tv{00:44:28}。
+
+他列出满足平凡性假设的重要情形 \tv{00:45:37}，\tv{00:46:31}：有限域上单连通半单群（如 $\mathrm{SL}_2$）以及 $\mathrm{GL}_n$；代数闭域上特征零的连通代数群（不要求约化），特征 $p$ 的连通约化群。随后问有没有问题，并于约 47 分 34 秒宣布休息 \tv{00:47:34}。录音在休息期间断续录入走动、低声交谈和前排讨论，ASR 多数为无意义音节；本导读不据此立论。
+
+\zm{不同满射/单射约定（右 torsor 与左 torsor）会把双商左右倒置；录像中讲者说约定可以翻转。这里明确标出右 torsor 约定。成立情形按官方讲义注 2.2.5 核对，因为 ASR 把这些群名读得残缺。}
+
+\subsection{Hecke 叠、仿射 Grassmannian、环路群与扭曲积}
+\textbf{本节要回答的问题：} 怎样把“在一点修改一个 $G$-主丛”变成模空间？其局部模型和整体模型分别是什么？
+
+\paragraph{第一步：全局 Hecke 叠．}讲者说，前面定义了 $\Bun_G$；对一般约化群 $G$，Hecke 特征性今天先给一个“道德上正确”的直观，严格定义要等几何 Satake；但 $\mathrm{GL}_n$ 可直接用线性代数写清楚 \tv{00:54:50}，\tv{00:55:08}。先定义全局 Hecke 叠 $\Hecke_{G,X}$：
+\[
+\Hecke_{G,X}(S)=
+\left\{(x,\mathcal P,\mathcal P',\beta)\ \middle|\
+\begin{array}{l}
+x:S\to X,\ \mathcal P,\mathcal P'\in\Bun_G(S),\\
+\beta:\mathcal P|_{X\times S-\Gamma_x}
+\xrightarrow{\ \sim\ }\mathcal P'|_{X\times S-\Gamma_x}
+\end{array}\right\}.
+\]
+即先取动点 $x$，再取 $X\times S$ 上两个 $G$-torsor，并在去掉 $x$ 的图像 $\Gamma_x$ 后给同构 \tv{00:55:29}，\tv{00:56:04}。它带“修改前”“修改后”两个投影到 $\Bun_G$，以及记录修改位置的支撑映射到 $X$；在 $X$ 上移动 $x$ 就得到 Hecke 对应 \tv{00:56:47}。讲者说，这个预叠很快将看到是代数叠，因为它是某个函子图的纤维/可表构造 \tv{00:57:08}。
+
+\paragraph{第二步：固定平凡侧，得到仿射 Grassmannian．}为研究局部行为，讲者考虑 $X\times S$ 上的平凡 $G$-torsor，并把 Hecke 叠沿“一个 torsor 平凡”的截面作纤维积；得到的新对象是相对仿射 Grassmannian $\Gr_{G,X}$，粗略说是“在动点之外与平凡 torsor 等同一个平凡化的 $G$-torsor”的模空间 \tv{00:57:41}，\tv{00:58:04}。他说：把 Hecke 修改的支撑点固定后，修改只取决于该点附近的形式局部行为；这个局部对象是 $\Bun_G$ 上的相伴扭曲对象 \tv{00:59:50}，\tv{01:00:00}。
+
+\begin{quote}\small
+\textbf{定理（$\Gr_{G,X}$ 的有限型性质）．} $\Gr_{G,X}$ 是 ind-局部有限型（可写成有限型概形的滤过余极限）；若 $G$ 约化，则它是 ind-射影的 \tv{00:58:26}，\tv{00:58:58}。
+\end{quote}
+
+讲者说明约化情形的证明想法：取忠实表示 $G\hookrightarrow\mathrm{GL}_n$，约化时对应的商空间是仿射的，再用 $\mathrm{GL}_n$ 情形的 Grassmann 型估计；一般群的商只能给出部分仿射性，故只能先得 ind-拟紧型 \tv{00:59:00}。他不在今天证明，并承诺在讲义给参考 \tv{00:59:31}。
+
+\paragraph{第三步：从主丛的相伴丛理解“扭曲积”．}为了让“$\Gr$ 沿 $\Bun_G$ 扭一扭”有严格意义，讲者先讲一般构造：若有 $H$-主丛 $P\to B$，$H$ 作用在空间 $F$ 上，则取 $P\times F$ 沿反斜对角 $H$ 作用取商 \tv{01:00:57}，\tv{01:01:16}：
+\[
+P\times^H F=(P\times F)/H\longrightarrow B.
+\]
+它局部上只是 $F$ 的平凡丛，转移函数由 $H$ 作用给出；即使 $P$ 平凡，这个商也要保留 $H$-作用的数据 \tv{01:02:43}，\tv{01:03:01}。讲者称之为 twisted product / 相伴空间，并说下一步要找到作用在 $\Gr_{G,X}$ 上的群，以及底空间 $\Bun_G$ 上的主丛 \tv{01:03:36}，\tv{01:03:52}。
+
+\paragraph{第四步：正环路群与全环路群．}在点 $x$ 附近取形式圆盘。讲者先给坐标直观：选局部坐标 $t$，
+\[
+D=\Spec k[[t]],\qquad D^\circ=\Spec k((t)) .
+\]
+但相对曲线上的点 $x:S\to X$ 可以在不同测试概形间移动，不能总选一个固定坐标；正确做法是沿图像 $\Gamma_x\subset X\times S$ 取形式完备化，所得形式圆盘记 $D_x$，去掉 $\Gamma_x$ 得穿孔形式圆盘 $D_x^\circ$；再用沿图像的 Zariskien 形式邻域（示意近似）处理 \tv{01:04:51}，\tv{01:05:37}，\tv{01:07:13}，\tv{01:08:39}。
+定义（取值在测试 $S$ 上的预叠，按课程讲义规范写法）\tv{01:05:15}，\tv{01:08:46}：
+\[
+\begin{aligned}
+\Lplus G_X(S)&=\{(x,\gamma)\mid x:S\to X,\ \gamma:D_x\to G\},\\
+LG_X(S)&=\{(x,\gamma)\mid x:S\to X,\ \gamma:D_x^\circ\to G\}.
+\end{aligned}
+\]
+$\Lplus G_X$ 常称正环路群（arc group），是形式圆盘到 $G$ 的映射；$LG_X$ 常称环路群，在穿孔圆盘上取值，允许 $t$ 的负幂。讲者说若在拓扑世界，圆盘可缩故其中的 $G$-torsor 都可平凡化，但平凡化不唯一；圆盘上的自同构群是 $\Lplus G$，而穿孔圆盘上的转移函数落在 $LG$ \tv{01:11:49}，\tv{01:12:07}。因此可把 $\Gr_{G,X}$ 看成商 $\LG_X/\Lplus G_X$（严格取法是层/叠商，忽略技术条件会误导）\tv{01:10:37}，\tv{01:12:14}。
+
+\paragraph{第五步：无限级 $\Bun_G^\infty$ 与 Hecke 叠的精确模型．}为了把“一个整体主丛 + 圆盘上的平凡化”参数化，讲者在 $X\times\Bun_G$ 上定义在动点处的级结构：
+\[
+\Bun_G^\infty(S)=\{(x,\mathcal P,\alpha)\mid x:S\to X,\ \mathcal P\in\Bun_G(S),\
+\alpha:\mathcal P|_{D_x}\xrightarrow{\sim} \mathcal P^0|_{D_x}\}.
+\]
+即 $S$ 上的 $G$-torsor $\mathcal P$ 连同它在圆盘 $D_x$ 上到平凡 torsor 的平凡化 \tv{01:15:03}，\tv{01:15:11}。忽略平凡化得 $\Bun_G^\infty\to X\times\Bun_G$；改变平凡化相当于作用 $\Lplus G$，所以它是 $\Lplus G_X$-torsor \tv{01:15:27}，\tv{01:16:40}，\tv{01:17:06}。把 $\Gr_{G,X}$（带 $LG$ 穿孔转移数据）沿此主丛作第四步的扭曲积，就得到讲者所称的预期公式 \tv{01:17:26}，\tv{01:17:47}：
+\[
+\boxed{\ \Hecke_{G,X}\ \simeq\ \Bun_G^\infty\times^{L^{+}G_X}\Gr_{G,X}\ }.
+\]
+讲者说其严格意义要在正确的商范畴中理解，完整验证留作练习/后续；今天的重点是知道 Hecke 叠不是黑箱，其局部是 $\Gr$，整体是在 $\Bun_G$ 上扭一层的相对对象 \tv{01:17:59}，\tv{01:18:10}。
+
+\zm{录像这一段 ASR 对术语误听尤其严重：把 positive loop 读成 arc、把 “twisted product” 读成 treated/printed product、把 “schematic approximation” 读成 schematic … 等。上述公式取自讲者所用符号的官方讲义 \S2.3--2.4（定理 2.4.1 与 Hecke 的表示），不是听写 ASR；整理者把讲义中较略的 fiber product 统一写成带圈作用的上标形式。引用公式前请回录像关键帧或官方讲义。}
+
+\subsection{局部 Hecke 叠与几何 Satake：算子从哪里来}
+\textbf{本节要回答的问题：} 球面层、朗兰兹对偶群的表示与 Hecke 算子为何是同一件事的三面？
+
+固定闭点 $x\in X$。记 $\Lplus G_x=G(\mathcal O_x)$、$LG_x=G(K_x)$（取形式圆盘/穿孔圆盘函子）。讲者定义\textbf{局部 Hecke 叠}
+\[
+\Hecke^{\mathrm{loc}}_{G,x}:=[\Lplus G_x\backslash\,LG_x\,/\Lplus G_x]
+\ \simeq\ [\Lplus G_x\backslash\,\Gr_{G,x}].
+\]
+直观上它是圆盘上两个 $G$-torsor 连同在去掉 $x$ 的穿孔圆盘上的同构；整体 Hecke 叠把修改在点 $x$ 完备化，就有到局部 Hecke 叠的相对位置映射 \tv{01:20:44}，\tv{01:21:12}，\tv{01:21:23}。讲者说这仍是“一个点的版本”；让 $x$ 在 $X$ 上移动即得全局相对版本 \tv{01:24:19}。
+
+\paragraph{几何 Satake 定理（只陈述）．}讲者明确说他先不解释所谓 spherical/proper 层的全部技术条件，只给大方向 \tv{01:22:26}。取自守侧的球面反常层范畴，到对偶群表示范畴，有张量等价：
+\[
+\Perv_{\Lplus G_x}(\Gr_{G,x})
+\ \simeq\ \Perv(\Hecke^{\mathrm{loc}}_{G,x})
+\ \simeq\ \Rep(\check G).
+\]
+左边的幺半结构是卷积，右边是张量积 \tv{01:22:35}，\tv{01:23:10}。对每个表示 $V\in\Rep(\check G)$，以 $\Sat_V$ 记其对应球面反常层 \tv{01:23:25}，\tv{01:24:00}。
+
+\paragraph{全局 Hecke 算子．}把 $\Sat_V$ 沿整体 Hecke 叠的相对位置拉回，再与来自 $\Bun_G$ 的函数层拉回张量，最后沿对应作紧支前推，可定义 \tv{01:25:00}，\tv{01:25:14}，\tv{01:25:34}：
+\[
+\begin{aligned}
+H_V:\D(\Bun_G)&\longrightarrow\D(X\times\Bun_G),\\
+\mathcal F&\longmapsto
+(\operatorname{supp},h^{\to})_!
+\big(m^*\Sat_V\otimes h^{\leftarrow *}\mathcal F\big).
+\end{aligned}
+\]
+这里 $m:\Hecke_{G,X}\to\Hecke^{\mathrm{loc}}_{G,X}$ 是完备化相对位置，$h^\leftarrow,h^\to$ 是修改前/后投影。取固定点 $x$ 的纤维时，$H_{V,x}$ 回到 $\D(\Bun_G)$ 的自函子 \tv{01:24:47}，\tv{01:25:34}。讲者说现在只求建立感觉，完整六函子细节和准确星号/感叹号归一化在后续课程再讲 \tv{01:26:04}，\tv{01:26:08}。
+
+设 $E$ 是 $X$ 上 $\check G$-局部系统，$V_E$ 是 $V$ 的相伴局部系统。特征层的精神是 $H_V(\mathcal F)\simeq V_E\boxtimes\mathcal F$：把经典“自守函数是球面 Hecke 算子的特征函数”提升为层的特征同构 \tv{01:26:41}，\tv{01:27:05}，\tv{01:27:21}。讲者在这里对“如何使定义不依赖局部选择、如何写成函子性及相容张量积”的细节只给预告，并说这些将在以后讲清楚；随后有一小段关于点的移动/分解的问答，ASR 不清，不计入正式定义 \tv{01:27:43}，\tv{01:28:54}。
+
+\zm{本小节前两个公式与 Hecke 算子定义按官方讲义定义 2.5、2.6 与录像关键词“monoidal equivalence、tensor product、shift、pushforward”核对。录像未展开几何 Satake 的证明，也未给出所有归一化符号。}
+
+\subsection{$\mathrm{GL}_n$ 的极小 Hecke 算子、特征层定义与下课}
+\textbf{本节要回答的问题：} 不借助几何 Satake 的抽象语言，$\mathrm{GL}_n$ 的特征层条件能否直接写出？下讲要证明什么？
+
+讲者说对 $G=\mathrm{GL}_n$，其表示论是大家熟悉的；可完全用秩 $n$ 向量丛的初等修改来定义算子 \tv{01:29:03}，\tv{01:29:11}。对 $0\le i\le n$，令
+\[
+\omega_i=(\underbrace{1,\ldots,1}_{i},
+\underbrace{0,\ldots,0}_{n-i}).
+\]
+记 $\Hecke^n_i\to X\times\Bun_n$ 为相应的全局极小 Hecke 对应：一个 $S$-点是在 $x:S\to X$ 处给秩 $n$ 向量丛的单射 $\mathcal V'\hookrightarrow\mathcal V$，使商 $\mathcal V/\mathcal V'$ 是支撑在 $\Gamma_x$ 上、长度 $i$ 的挠层；在几何点上等价于 $\mathcal V/\mathcal V'\simeq k(x)^{\oplus i}$ 或 $\mathcal V'\subset\mathcal V\subset\mathcal V'(x)$ \tv{01:29:41}，\tv{01:30:00}。极小余权 $\omega_i$ 在几何 Satake 下对应外幂表示 $\wedge^i\mathrm{Std}$；$i=0$ 与 $i=n$ 分别给出两个端点闭轨道 \tv{01:31:37}，\tv{01:31:49}。
+
+讲者先解释为何只看这些极小/闭轨道就够：在 $\Gr$ 上支配余权 $\lambda$ 标号 $L^+G$-轨道，$\omega_i$ 对应的 Schubert 型子簇 $\Gr(i,n)$ 是最小的闭轨道；几何 Satake 的球面层范畴由这些闭轨道的卷积生成，因此只需写出有限多个标准算子的特征性 \tv{01:32:04}，\tv{01:32:19}，\tv{01:32:28}。
+
+\begin{quote}\small
+\textbf{定义（$\mathrm{GL}_n$ 的 Hecke 特征层；讲者据几何 Satake 给出）．} 设 $E$ 是 $X$ 上秩 $n$ 局部系统，$\mathcal F\in\D(\Bun_n)$。称 $\mathcal F$ 以 $E$ 为特征值的 Hecke 特征层，若对 $0\le i\le n$ 有自然同构
+\[
+H^n_i(\mathcal F)\ \simeq\ \wedge^iE\boxtimes\mathcal F
+\qquad\text{于}\quad \D(X\times\Bun_n),
+\]
+其中 $H^n_i$ 是沿 $\Hecke^n_i$ 拉回、紧支前推并带适当的移位/Tate 扭归一化 \tv{01:32:46}，\tv{01:33:38}。
+\end{quote}
+
+讲者提醒：与上次定义 $\mathrm{GL}_1$ 的 Hecke 特征同构一样，仅有单个同构还不够，还要加相容性；在两条曲线的乘积上会出现 $S_2$ 交换作用，必须要求相应的同构在这种对称下也一致（或等价地要求对张量积/交换点的函子性）\tv{01:34:04}，\tv{01:34:17}。今天先把定义说出来，相容性的完整公理留待下讲。
+
+最后他预告下一次课的主定理方向：在加上该对称相容性之后，\textbf{第一个}极小 Hecke 算子的特征性就足以推出所有极小算子 $H^n_i$ 的特征性；这是经典“由初等对称多项式恢复 Frobenius 特征值”的层论类比 \tv{01:34:23}，\tv{01:34:39}。随后有听众提问：在定义这些模叠时为何要商去/引入平凡化，能否只用群胚分类？讲者回答说这正是要用模叠（而非把对象当作集合）的原因，并以圆盘上 $G$-torsor 及其自同构的分类作了解释 \tv{01:35:10}，\tv{01:35:36}，\tv{01:36:01}。确认没有更多问题后，他说周四继续 \tv{01:36:51}。录像在约 01:36:51 后仅余噪声/静音至 01:37:10。
+
+\section{讲者留下的伏笔与未展开事项}
+\begin{itemize}
+\item \textbf{下讲主线：} 证明带适当对称相容性的首个极小算子特征性可推出全部极小算子的特征性；完整公理与证明今天未写 \tv{01:34:23}。
+\item \textbf{相容性条件：} 两条曲线乘积上的 $S_2$ 交换作用如何给出 Hecke 函子性，留待下一次课明确 \tv{01:34:04}。
+\item \textbf{留给学生/文献的证明：} $\Bun_{G,X/S}$ 是 Artin 叠且带开穷竭、$\Gr_{G,X}$ 的 ind-有限型/ind-射影性，均只陈述并给证明想法，讲者承诺在课程网站给参考 \tv{00:28:44}，\tv{00:59:31}。
+\item \textbf{几何 Satake 的技术细节：} 今天只把它作为黑箱陈述（幺半等价、卷积对张量积），不证明也不展开 proper/spherical 层条件 \tv{01:22:26}。
+\item \textbf{技术基础：} 预叠的高阶相干性、叠化、取商在导出/派生世界的正确范畴均未展开；讲者说后续会用课程讲义补齐 \tv{00:10:50}，\tv{01:27:43}。
+\end{itemize}
+
+\section{术语与记号简表}
+完整 36 条（含来源、等级、首现时刻）见 \texttt{source/terms.tsv}。其中 17 条引用库内既有术语，19 条为库内尚无、只在本条登记为“新词待裁定”；按本轮隔离约束未改动 \texttt{01\_corpus\_zh/} 全局表。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}L{3.7cm}L{4.1cm}L{7.1cm}@{}}
+\toprule
+英文 / 记号 & 中文 & 本讲用法（时间锚点）\\
+\midrule
+\endhead
+prestack & 预叠 & 取值在群胚的（伪）函子 \tv{00:04:53}\\
+groupoid & 群胚 & 所有态射可逆的范畴；同伦/高阶相容性 \tv{00:05:55}\\
+Grothendieck topology & Grothendieck 拓扑 & Zariski/étale/smooth/fppf/fpqc 的选择 \tv{00:12:50}\\
+$\tau$-stack & $\tau$-叠 & 对 $\tau$-覆盖作切赫下降的群胚值预叠 \tv{00:15:05}\\
+$B_\tau G$ & 分类叠 & $G$-torsor 的模叠；$G$ 光滑时拓扑选择相同 \tv{00:17:57}\\
+$G$-torsor & $G$-主丛 & 局部平凡、带自由 $G$-作用的主齐性空间 \tv{00:18:40}\\
+Artin stack & Artin 叠 & $\Bun_G$ 的类型：可表对角线＋光滑图册 \tv{00:28:44}\\
+affine diagonal & 仿射对角 & $\Bun_G\to\Bun_G\times\Bun_G$ 仿射 \tv{00:29:34}\\
+smooth atlas & 光滑图册 & 光滑满射 $V_r\to U_r$ 从有限型概形覆盖开子叠 \tv{00:31:09}\\
+$\Bun_G$ & --- & $X\times_S S'$ 上 $G$-torsor 的模叠 \tv{00:24:25}\\
+$\Bun_{\mathrm{GL}_n}$ & 向量丛模叠 & 秩 $n$ 向量丛；开子叠 $U_r$ 的可视化 \tv{00:33:29}\\
+adelic uniformization & 阿代尔均匀化 & $\Bun_G(k)\simeq G(\mathcal O_X)\backslash G(\A_X)/G(K)$ \tv{00:41:43}\\
+$\Hecke_{G,X}$ & Hecke 叠 & 动点处两 torsor 的修改数据 \tv{00:55:29}\\
+affine Grassmannian & 仿射 Grassmann 形 & $\Gr_{G,X}$；相对修改的局部模型 \tv{00:57:41}\\
+loop group & 环路群 & $LG_X=\mathrm{Maps}(D_x^\circ,G)$；$\Lplus G_X$ 为正环路群 \tv{01:04:51}\\
+formal disc & 形式圆盘 & 沿图像完备化；$D^\circ$ 为穿孔圆盘 \tv{01:05:37}\\
+twisted product & 扭曲积 & $P\times^H F$；以 $\Lplus G_X$ 扭曲 $\Gr_{G,X}$ 沿 $\Bun_G^\infty$ 的丛 \tv{01:02:43}\\
+local Hecke stack & 局部 Hecke 叠 & $[\Lplus G_x\backslash LG_x/\Lplus G_x]$ \tv{01:20:44}\\
+geometric Satake & 几何 Satake & 球面反常层 $\simeq\Rep(\check G)$，卷积 $\leftrightarrow$ 张量积 \tv{01:22:26}\\
+Hecke operator & Hecke 算子 & $H_V$；对 $\mathrm{GL}_n$ 记 $H_i^n$ \tv{01:25:14}\\
+minuscule coweight & 极小余权 & $\omega_i=(1^i,0^{n-i})$ 对应 $\wedge^i\mathrm{Std}$ 与 $\Gr(i,n)$ \tv{01:31:49}\\
+torsion sheaf & 挠层 & $\mathcal V/\mathcal V'$ 长度 $i$、支撑于 $\Gamma_x$ \tv{01:30:00}\\
+Hecke eigensheaf & Hecke 特征层 & $H_i^n(\mathcal F)\simeq\wedge^iE\boxtimes\mathcal F$ \tv{01:32:46}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{时间轴（17 段，另见 \texttt{source/timeline.jsonl}）}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}L{3.0cm}L{10.9cm}@{}}
+\toprule
+时间区间 & 主题（kind）\\
+\midrule
+\endhead
+00:00:00--00:03:06 & 开场与上回回顾：$\mathrm{GL}_1$ 的层从哪里来（intro）\\
+00:03:06--00:04:53 & 今日路线图：从 $\mathrm{GL}_1$ 到 $\mathrm{GL}_n$ 与一般约化群（roadmap）\\
+00:04:53--00:12:50 & 预叠：取值在群胚里的伪函子（prelim）\\
+00:12:50--00:15:05 & Grothendieck 拓扑：先规定什么算覆盖（prelim）\\
+00:15:05--00:17:57 & $\tau$-叠：切赫神经上的下降条件（def）\\
+00:17:57--00:24:25 & 分类叠 $B_\tau G$：$G$-主丛的模叠（def）\\
+00:24:25--00:33:29 & $\Bun_G$ 的定义与 Artin 代数叠定理（theorem）\\
+00:33:29--00:41:43 & $\Bun_{\mathrm{GL}_n}$：向量丛、开子叠穷竭与“洋葱”几何（example）\\
+00:41:43--00:47:34 & 阿代尔均匀化：$\Bun_G(k)$ 的双商描述（theorem）\\
+00:47:34--00:54:47 & 课间休息与课后散谈（break）\\
+00:54:47--00:57:40 & 全局 Hecke 叠：在移动的点做一次 $G$-torsor 修改（def）\\
+00:57:40--01:04:46 & 仿射 Grassmannian 与扭曲积的动机（def）\\
+01:04:46--01:20:44 & 环路群、形式圆盘与 Hecke 的扭曲积实现（concept）\\
+01:20:44--01:29:03 & 局部 Hecke 叠、几何 Satake 与 Hecke 算子（concept）\\
+01:29:03--01:31:49 & $\mathrm{GL}_n$ 的极小 Hecke 对应：向量丛的初等修改（def）\\
+01:31:49--01:35:10 & 几何 Satake 的闭轨道、Hecke 特征层与下讲预告（def）\\
+01:35:10--01:37:10 & 收尾问答与下课（outro）\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{方法与可信度：这是怎样的一份 B 级整理}
+\begin{itemize}
+\item \textbf{底层材料。}录像长度由 PyAV 实测为 5{,}830.32 s，画面 640$\times$360、25 fps、H.264，AAC 单声道 32 kHz \tv{00:00:00}（技术参数取自容器，不依赖录像内时间）。课堂从首条清晰 ASR 的约 00:00:30 开始；末条约 01:36:59，之后为静音/杂讯。
+\item \textbf{ASR 只作定位。}faster-whisper large-v3 分 4 块（前三块各 1800 s，末块 430.3 s）得到 780 段、约 9{,}192 个原始词；原始 JSON/SRT 只在 \texttt{\_local/asr/}。课堂远场音质差，讲者带口音、术语连读且黑板粉笔反光；ASR 大量误听：\emph{stack} 成“DAC/DAQ”，\emph{sheaf} 成“chief/cheep”，\emph{Grassmannian} 成“alpha-carotene maline”，\emph{Hecke} 成“Hex/Higel”，\emph{G-torsor} 成“G-torter/porter”，\emph{twisted product} 成“treated product”等。逐字照抄会产出错误数学，故本讲不发布英中对照/逐字稿。
+\item \textbf{关键帧与讲义互证。}前夜已抽 40 余张跨度全片的 640$\times$360 原帧与联系表；本次读开场、板书的预叠/下降、Artin 叠、GLn 的开子叠、阿代尔双商、Hecke 叠与环路群/几何 Satake 的对应关键帧。数学公式用只读的官方 2025-08-08 修订讲义 \S2.1--2.7（pp.12--15）规范化；录像与 2025 修订本的措辞、顺序可能不同，凡超出录像可辨信息的补充均标“整理者按”，不声称讲者逐字如此说。
+\item \textbf{质量 B，不升 A。}给每段主要转述都标注了 ASR 可定位时刻，但不等于已逐句人工回听；没有做 A 级要求的 30 处系统逐符号板书抽核。尤其 \S3.6--3.8 的公式记号已按讲义整理，引用前须回录像或讲义原文。
+\item \textbf{时间戳约定。}所有 \verb|\tv{hh:mm:ss}| 为录像容器时间（从 00:00:00 起算），不是画面右下墙上日期钟（约 13:28:34 起）。时间轴按说话主题取整秒边界，最后边界取容器 5{,}830 s；实际末 9 s 无声不影响归档。
+\item \textbf{权利与隔离。}PACM 仅允许自撰导读、术语、章节时间轴；本条目未出逐字稿。录像、参考 PDF、抽帧、ASR 只在 \texttt{\_local/}（已 gitignore）。所有产物在 \path{13_lecture_notes/VLN-013_chen2023_introgl_p2/}；未碰 \path{08_source_code}、\path{datasets}、\path{01_corpus_zh} 或其它工程。
+\end{itemize}
+
+\section{与课程实际讲次的对应}\label{sec:align}
+课程主页的讲次标题与 PACM 上传序号并不一一对应。本录像画面左下角署 2023-09-26；开头讲者说“我认为这是第三讲”，紧接回顾“上次建立了 $\mathrm{GL}_1$ 的几何 Langlands 对应”，与 2023-09-21 那段（相邻条目 \texttt{VLN-012}）的内容衔接 \tv{00:00:30}，\tv{00:01:09}。因此：
+\begin{itemize}
+\item 队列 V15 的“第 2 讲”是 PACM 上传第 2 条的账本标签；本录像实际是课程进度上的第 3 讲（2023-09-26）。
+\item 本讲内容在 2025 修订课程讲义中对应第 2 章 “Hecke eigenproperty” \S2.1--2.7 的概览：叠语言、$\Bun_G$、Hecke 叠/局部模型、几何 Satake 与 $\mathrm{GL}_n$ 极小算子。修订本后面的 $H_V$ 精确公式、交换点公理与“首算子推出全部”的证明主要写在后文/下一次课，本录像只给定义、直观与预告。
+\item 本讲不涉及上一段录像的 Deligne GL$_1$ 证明细节，也未进入 Whittaker、Laumon 层或 Fourier 变换的证明；不要把本讲的“预告下讲”误当作已在本录像证明。
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{video} Lin Chen, \emph{Introduction to Geometric Langlands Theory}, 清华大学 2023 年秋课程，PACM 课程录像 \texttt{2023.9.26.mp4}（2023-09-26，实测 5{,}830.32 s）。课程录像页：\url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}。
+\bibitem{notes} Lin Chen (notes taken by Wenhan Dai), \emph{Introduction to Geometric Langlands Theory}, 课程讲义，最后修订 2025-08-08，第 2 章 \S2.1--2.7, pp.12--15（本条目只读对照；不复刻其原文）。课程主页：\url{https://windshower.github.io/linchen/teaching/f2023.html}。
+\bibitem{prev} 本仓视频条目 \texttt{VLN-012\_chen2023\_introgl}（PACM 2023-09-21 录像的中文导读，v1.0，2026-12-18）。
+\end{thebibliography}
+
+\end{document}
