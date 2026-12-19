@@ -1,20 +1,13 @@
-# SY02-220 状态（2026-12-19 19:32，Asia/Shanghai）
+# SY02-220 状态（2026-12-19 20:36，终稿）
 
-- 阶段：**进行中 · 全译初稿 + 资料卡五件套已落盘，待终校清版与登记**。队列第 08 项保持「进行中」，不提前标「已完成」、未写 RELEASE_REGISTER、未推送。
-- 选题与取源：Moore 队列第 08 项，arXiv:1810.07191v1，104 页；作者源 `WCinSQM_Submission.tex`（5636 行）+ 6 图已取到 L4 工作区。
-- 全译：11/11 块由 11 名译手完成（8+3 并行）；Lead 主文件/摘要/导读/参考文献/图件装配。正文汉字约 **29,022**（去注释、按 U+4E00–U+9FFF 统计，含标题、脚注、摘要外正文）。
-- 编译：`源码/main.tex` xelatex 三遍退出码 0；**0 error、0 Missing character、0 undefined reference/citation**；成品初稿 **99 页**，详见 `成品/` 与 `投稿信息.md` 的字节/sha256。
-- 自动对账（Lead，`_qa220.py`）：11 块 label/ref/eqref/cite、环境、行内数学、显示数学、控制序列、注释全部一致（仅 ch02 多一行无影响的注释分段；ch04 为修图宽新增 width/linewidth 参数，非数学）。339+ 显示公式保真。
-- 独立 QA（qa220，前八块）：报告 `work/qa/qa_report.md`。初检严重 2 项（ch03 漏译整句/定义分句）已由译手修复，QA 复审确认关闭；G1–G4、A1–A2 已由 Lead/译手修复并由 QA 定点核对关闭；A3「最小/极小」保留为非阻塞术语建议。前八块未发现译文新引入的数学错误。
-- 独立 QA（qa220b，末三块 ch09–ch11）：报告 `work/qa/qa_report_ch09_11.md`，**严重 0 / 一般 0 / 建议 0**；95/95 显示公式、194/194 行内数学、label/ref/eqref、环境 111/111、注释 147 条全量一致，人工精查 41 式＋18 段未发现可证漏译、误译或术语不一致；`\rmk` 中文「注记」显示正常。
-- 门禁：`translate_kit.py gate` ✓、`contract --check` ✓（11/11）、`tools/check_delivery.py` ✓（资料卡补齐后）。`translate_kit.py check` 仍报 1 条「环境数」启发式告警：源 jheppub 的定理类文本标记在译文为普通段落，无漏内容；待终校裁定。
-- 排版：残留 **12 个 Overfull hbox + 1 个 Overfull vbox**（见 main.log；多为源文自带的超长公式/长表格；已修原 97pt 图溢出、首轮 30–52pt 中文段落溢出与大部分 Underfull）；**尚未达到仓库 0-0-0-0 的终稿成品门**，故只称初稿。
-- 资料卡：`资料卡/` 五件套齐：00-速览（58 行）、01-概念.tsv（40 条）、02-命题.tsv（29 条）、03-条款索引.md、04-术语文献勘误.md（E01–E21 等）；TSV 列数/非空已校验。
-- 流程欠账（如实）：（1）`work/contracts/ch01–ch11.md` 是译文收齐后按块复核补录的「译后补录契约」，并非施工前冻结；gate 只校验状态字段，已注明补录性质。（2）通读笔记为 Lead 摘要式速览；各块细读见 11 份 handoff 与 QA 报告。（3）`translate_kit prep` 的默认 18 页块仅作参考，实际按章节/子节边界改为 11 块（chunks.json）。（4）未登记未发布，待主人/终校决定。
-
-## 下一步（终校清单）
-
-1. ~~独立复审 ch09–ch11 的 QA 报告~~（已完成：0 严重、0 一般、0 建议）。
-2. 逐个处理 main.log 的 12 个 Overfull hbox / 1 个 Overfull vbox（数学式可考虑 \small/拆行/缩小间距；源文已有项可加注明），重跑三遍至目标门，复算成品字节/hash并同步投稿信息、README、队列。
-3. 全量复核资料卡 01/02 页码与引文，补「最小/极小」术语裁定。
-4. 完成 `RELEASE_REGISTER.csv` 追加与 `.gitignore` 例外（已预置）、`make_stats.py --write`/`tools/inventory.py --write` 等发布步骤（须在真正完工后）。
+- 阶段：**已完成（终稿 v1.0）**。队列第 08 项已标「已完成」；RELEASE_REGISTER 已追加；成品随仓公开；已提交推送。
+- 底本：arXiv:1810.07191v1，104 页；作者源 main.tex + 6 图；11 块全译，正文约 **29,022 汉字**（去注释 U+4E00–U+9FFF；含标题/脚注）。
+- 最终成品：`成品/SY02-220_SQM中的tHooft缺陷与墙穿越.pdf`，**99 页，983,825 字节，sha256 `49a39be4b60a9e2e286e25c72a0530fd6edf89211d9a084789cbb25a82efc46f`**；与 `源码/main.pdf` 逐字节相同。
+- 最终编译门（xelatex 三遍 exit 0）：**error 0 / Overfull hbox 0 / Overfull vbox 0 / Underfull 0 / Missing character 0 / undefined reference or citation 0**。详见 `工程文件/work/qa/qa_final_layout.md`。日志仅余两条非门禁提示：inputenc ignored（XeLaTeX）与源文 ch03 L427 `\large` in math mode 字体提示，不影响输出。
+- 终校排版：final220 只做排版 token 修改（TikZ hex/hexs 节点宽 2.9em/2.2em、首幅箭图 node distance 2.6cm、IntroBranes 图宽 0.99\linewidth、ch03/ch07/ch09 长公式局部 \small、ch09 长表 \footnotesize、ch10 两个 8×8 矩阵 \small + \arraycolsep 3pt）。逐字节 diff 确认未改任何汉字/数学/编号/label/引用。终稿自动重排后部分目录/成品页码前移（总页数仍 99；资料卡 01/02 只引原文 PDF 页，不受影响）。
+- QA：前八块 qa220 报告（初检 S1/S2 已修复并复审关闭；G1–G4/A1–A2 已修；A3 最小/极小保留非阻塞）；末三块 qa220b **0 严重/0 一般/0 建议**（95/95 显示式、194/194 行内式）。自动对账 11 块 label/ref/eqref/cite、环境、数学多重集一致。人工抽查未发现译文新引入数学错误。
+- 门禁：`translate_kit gate` ✓；`contract --check` ✓（11/11；译后补录卡，已注明）；`check_delivery.py` ✓；`translate_kit check` 仅余 1 条环境数启发式告警（源 jheppub 定理类文字标记非环境，无漏内容）。
+- 资料卡：五件套齐：00-速览、01-概念 40 条、02-命题 29 条、03-条款索引、04-术语文献勘误（E01–E21 等；Lead 已补 sweep 状态）。
+- 术语：正文 wall crossing=穿墙（题名保留墙穿越）；localization=局部化；'t Hooft/Witten/AGT/Fermi 保留；glossary 52 条、definitions 16 条；world-volume=世界体、simply laced=单链、留数规定统一；A3「最小/极小」并存为非阻塞建议。
+- 流程留痕：契约卡为译后补录；通读笔记为 Lead 摘要式速览，细读见 handoff 与 QA。
+- 发布：RELEASE_REGISTER 行 `SY02-220` 已由 Lead 追加；.gitignore 例外成品随仓、L4 不入库；stats/inventory/推送见提交记录。

@@ -6,9 +6,9 @@ T. Daniel Brennan、Anindya Dey、Gregory W. Moore，*'t Hooft Defects and Wall 
 
 论文研究四维 $\mathcal N=2$ 拉氏规范理论中单极子冒泡对超对称 't Hooft 缺陷期望值的贡献。作者把它解释为缺陷世界体上冒泡超对称量子力学（SQM）的 Witten 指标，指出非紧库仑/混合分支上的散射态连续谱使标准局部化（Jeffrey–Kirwan 留数）漏计 BPS 基态，并在留数公式外补入沿非紧分支局域化的基态项，使之恢复味 Weyl 对称性并重现 AGT 对应。
 
-## 状态（2026-12-19）
+## 状态（2026-12-19 终稿）
 
-**进行中 · 全译初稿**：19:20 认领 Moore 队列第 08 项，锁号 **SY02-220**；11 个源文块全部译完并合稿编译。初稿成品 **99 页**，XeLaTeX 三遍 0 error / 0 Missing character / 0 未定义引用；公式、标签、引用与环境自动对账通过。正文约 **29,022 汉字**；成品 974,574 字节，sha256 `acb17d947236bbdd492a613b1be72a411777df11c7acffc16c96da77731c1f70`。尚有 **12 处 Overfull hbox + 1 处 Overfull vbox**（多为原文自带的超长公式/长表格）。前八块独立 QA 初检的 2 项严重漏译（ch03）已修复并复审关闭（其后无严重项，仅余非阻塞术语建议）；末三块独立 QA 为 **0 严重 / 0 一般 / 0 建议**（95/95 显示式、194/194 行内式一致）。五件套资料卡已齐（40 概念 / 29 命题）。**保持进行中：未达 0-0-0 终稿排版门，未标「已完成」、未登记 RELEASE_REGISTER、未发布**。
+**已完成 v1.0**：Moore 队列第 08 项，锁号 **SY02-220**；11/11 块全译，正文约 **29,022 汉字**。最终成品 **99 页、983,825 字节、sha256 `49a39be4b60a9e2e286e25c72a0530fd6edf89211d9a084789cbb25a82efc46f`**。XeLaTeX 三遍：**0 error / 0 Overfull hbox / 0 Overfull vbox / 0 Underfull / 0 Missing character / 0 undefined**。独立 QA：前八块初检的 2 项严重漏译（ch03）已修复并复审关闭、其后无严重项（仅余非阻塞的「最小/极小」建议）；末三块 **0 严重/0 一般/0 建议**。资料卡五件套齐（40 概念、29 命题）。已登记 RELEASE_REGISTER 并推送仓库。
 
 ## 目录
 
@@ -31,5 +31,5 @@ T. Daniel Brennan、Anindya Dey、Gregory W. Moore，*'t Hooft Defects and Wall 
 ## 已知限制
 
 - 初稿已做自动全量公式/标签对账与前八块独立人工抽查，末三块独立 QA（0 问题）见 `工程文件/work/qa/qa_report_ch09_11.md`；全量逐式人工复核、排版终校与发布登记尚未完成。
-- 剩余排版警告清单与原文疑点见 `STATUS.md`、`工程文件/work/疑点清单.tsv` 与各块 handoff。
+- 终校排版报告与原文疑点见 `工程文件/work/qa/qa_final_layout.md`、`STATUS.md`、`工程文件/work/疑点清单.tsv` 与各块 handoff。
 - 本译本仅供学习研究；原文版权归原作者，若权利方要求即撤下。
