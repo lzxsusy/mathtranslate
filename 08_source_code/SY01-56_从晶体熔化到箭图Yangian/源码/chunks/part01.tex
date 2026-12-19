@@ -1,0 +1,444 @@
+\documentclass[12pt,a4paper]{article}
+% \pdfoutput=1
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{jheppub}
+\usepackage{epstopdf}
+\usepackage{graphicx}
+\usepackage{epsfig}
+\usepackage{dcolumn}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{etex}
+\usepackage{slashed}
+\usepackage{youngtab}
+\usepackage[mathscr]{euscript}
+\usepackage{epsfig}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{mathrsfs}
+\usepackage{cases}
+\usepackage{bbding}
+\usepackage{pifont}
+\usepackage{dcolumn}
+\usepackage{graphicx}
+\usepackage[all]{xy}
+\usepackage{titlesec}
+\usepackage{ytableau}
+\usepackage{collectbox}
+\usepackage{centernot}
+\usepackage[utf8]{inputenc}
+\usepackage{color}
+\usepackage{young}
+\usepackage[most]{tcolorbox}
+
+\newcounter{savefootnote}% Save footnote counter
+
+
+%%%%%%
+
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{tikzmark,calc,arrows,shapes,decorations.pathmorphing,decorations.pathreplacing}
+\usetikzlibrary{arrows}
+\usetikzlibrary{automata}
+\newcommand{\midarrow}{\tikz \draw[-triangle 90] (0,0) -- +(.1,0);}
+
+\makeatletter
+\newcommand{\sqbox}{%
+    \collectbox{%
+        \@tempdima=\dimexpr\width-\totalheight\relax
+        \ifdim\@tempdima<\z@
+            \fbox{\hbox{\hspace{-.5\@tempdima}\BOXCONTENT\hspace{-.5\@tempdima}}}%
+        \else
+            \ht\collectedbox=\dimexpr\ht\collectedbox+.5\@tempdima\relax
+            \dp\collectedbox=\dimexpr\dp\collectedbox+.5\@tempdima\relax
+            \fbox{\BOXCONTENT}%
+        \fi
+    }%
+}
+\makeatother
+
+%%%%%
+\titleclass{\subsubsubsection}{straight}[\subsection]
+
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection.\arabic{subsubsubsection}}
+\renewcommand\theparagraph{\thesubsubsubsection.\arabic{paragraph}} % optional; useful if paragraphs are to be numbered
+
+\titleformat{\subsubsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsubsection}{1em}{}
+\titlespacing*{\subsubsubsection}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{5}{\z@}%
+  {3.25ex \@plus1ex \@minus.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subparagraph{\@startsection{subparagraph}{6}{\parindent}%
+  {3.25ex \@plus1ex \@minus .2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\def\toclevel@subsubsubsection{4}
+\def\toclevel@paragraph{5}
+\def\toclevel@paragraph{6}
+\def\l@subsubsubsection{\@dottedtocline{4}{7em}{4em}}
+\def\l@paragraph{\@dottedtocline{5}{10em}{5em}}
+\def\l@subparagraph{\@dottedtocline{6}{14em}{6em}}
+\makeatother
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+
+%%%%%
+
+\newdimen\tableauside\tableauside=1.0ex
+\newdimen\tableaurule\tableaurule=0.4pt
+\newdimen\tableaustep
+\def\phantomhrule#1{\hbox{\vbox to0pt{\hrule height\tableaurule width#1\vss}}}
+\def\phantomvrule#1{\vbox{\hbox to0pt{\vrule width\tableaurule height#1\hss}}}
+\def\sqr{\vbox{%
+		\phantomhrule\tableaustep
+		\hbox{\phantomvrule\tableaustep\kern\tableaustep\phantomvrule\tableaustep}%
+		\hbox{\vbox{\phantomhrule\tableauside}\kern-\tableaurule}}}
+\def\squares#1{\hbox{\count0=#1\noindent\loop\sqr
+		\advance\count0 by-1 \ifnum\count0>0\repeat}}
+\def\tableau#1{\vcenter{\offinterlineskip
+		\tableaustep=\tableauside\advance\tableaustep by-\tableaurule
+		\kern\normallineskip\hbox
+		{\kern\normallineskip\vbox
+			{\gettableau#1 0 }%
+			\kern\normallineskip\kern\tableaurule}%
+		\kern\normallineskip\kern\tableaurule}}
+\def\gettableau#1 {\ifnum#1=0\let\next=\null\else
+	{{\tiny\yng(1)}}s{#1}\let\next=\gettableau\fi\next}
+
+\tableauside=1.0ex
+\tableaurule=0.4pt
+
+%%%%%
+\newcommand{\ysm}{\Yboxdim{8.5pt}\Ylinethick{.9pt}}
+\def\tyng{\ysm\yng}
+
+\newcommand\cropped[1]{%
+    \immediate\write18{convert -trim #1.png #1cropped.png}%
+    \includegraphics[width=\linewidth]{#1cropped.png}}
+
+\newcommand{\includeCroppedPdf}[2][]{%
+    \IfFileExists{./#2-crop.pdf}{}{%
+        \immediate\write18{pdfcrop #2 #2-crop.pdf}}%
+    \includegraphics[#1]{#2-crop.pdf}}
+
+\newcommand\Kappa{\mathrm{K}}
+
+\newcommand{\sectiono}[1]{\section{#1}\setcounter{equation}{0}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+%%%%%
+\colorlet{mygreen}{green!10}
+%%%%%
+
+%\def\lw#1{\textcolor{orange}{{\bf[{\sc lw}: \small #1]}}}
+%\def\MY#1{\textcolor{blue}{{\bf[{\sc MY}: \small #1]}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\graphicspath{{./figures/}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{从晶体熔化到箭图 Yangian}
+
+\author{Wei Li$^a$ and Masahito Yamazaki$^b$}
+\affiliation{$^a$中国科学院理论物理研究所，\\
+\hspace*{0.3cm}北京 100190，中国}
+\affiliation{$^b$东京大学 Kavli 宇宙物理与数学研究所（WPI），\\
+\hspace*{0.3cm}日本千叶县柏市 277-8583}
+
+\emailAdd{weili@mail.itp.ac.cn, masahito.yamazaki@ipmu.jp}
+
+\abstract{
+我们发现了一个新的无限族，其中的代数都是作用于非紧环面 Calabi-Yau 三维簇上的 BPS 态的无限维代数。
+在环面 Calabi-Yau 三维簇上的 IIA 型超弦紧致化中，包裹全纯闭链的 D-膜表示 BPS 态，而 BPS 态模空间的不动点由晶体熔化的统计构型描述。
+我们的代数由熔融晶体构型“自举”而来，因此它们作用于 BPS 态。
+我们讨论代数的截断及其与 D4 膜的关系。我们通过许多例子来说明我们的结果，其中包括含紧致 $4$-闭链的情形和不含这类闭链的情形。}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\normalem
+
+\maketitle
+
+\makeatletter
+\g@addto@macro\bfseries{\boldmath}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{引言}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Bogomol'nyi-Prasad-Sommerfield（BPS）态 \cite{Bogomolny:1975de, Prasad:1975kr} 的计数一直是量子场论、黑洞和弦理论中最核心的问题之一。
+环面 Calabi-Yau 流形为解决这个问题提供了理想的框架——环面 Calabi-Yau 流形本身的几何由其环面图的组合数据描述，而 BPS 态计数问题可以重新表述为晶体熔化的统计计数问题 \cite{Okounkov:2003sp, Iqbal:2003ds}。
+
+\cite{Okounkov:2003sp} 中最初的晶体熔化模型对三维平面分拆进行计数，并计数最简单的 Calabi-Yau 几何 $\mathbb{C}^3$ 上的 BPS 态。
+晶体熔化构型随后被推广到任意环面 Calabi-Yau 三维簇 \cite{Ooguri:2008yb}，\footnote{
+这里所说的晶体不同于由拓扑顶点形式 \cite{Aganagic:2003db} 得到的晶体。这两种晶体描述通过 BPS 穿墙相联系。}
+这一推广基于更早的工作 \cite{Szendroi, MR2592501}。
+这一描述也涵盖了 BPS 穿墙，其中穿墙由晶体构型的改变来描述 \cite{Young:2008hn, MR2836398, MR2999994, Jafferis:2008uf, Chuang:2008aw, Nagao:2009ky, Nagao:2009rq, Sulkowski:2009rw, Aganagic:2010qr}（例如\ \cite{Yamazaki:2010fz} 给出了综述）。
+
+尽管环面 Calabi-Yau 流形的 BPS 态计数方案取得了成功，该方案仍有一个不尽如人意之处。
+BPS 计数问题虽然产生无穷多个数（BPS 简并度），但其中显然蕴含着某些结构；
+长期以来，人们一直期待存在一个底层的代数，即作用于 BPS 态的 BPS 态代数 \cite{Harvey:1996gc}。
+人们希望这样的代数能为 BPS 态计数问题提供更好的组织原则。
+然而，关于这一代数的讨论却很少，尤其缺少针对一般的环面 Calabi-Yau 三维簇的讨论。
+
+最近，这一方向取得了令人瞩目的进展。
+对于 $\mathbb{C}^3$ 几何的情形，人们发现，我们可以在平面分拆的集合上定义 $Y(\widehat{\mathfrak{gl}_1})$（即 $\mathfrak{gl}_1$ 的仿射 Yangian，它等价于 $\mathcal{W}_{1+\infty}$ 代数的泛包络代数 \cite{SV,Maulik:2012wi,Tsymbaliuk,Tsymbaliuk:2014fvq,Prochazka:2015deb,Gaberdiel:2017dbk}）的作用 \cite{feigin2012, Tsymbaliuk:2014fvq, Prochazka:2015deb}（另见 \cite{MR2793271}），而该代数也因此作用于对 BPS 简并度有贡献的 BPS 态。
+BPS 配分函数（即 MacMahon 函数）等同于 $\mathfrak{gl}_1$ 的仿射 Yangian 的特征标。
+换言之，针对 $\mathbb{C}^3$ 显式构造该代数的问题现在已经解决。
+
+随之而来的自然问题是：对于其他环面 Calabi-Yau 几何，是否存在类似的代数？
+也就是说，我们能否显式构造一个无限维代数，使其作用于 \cite{Ooguri:2008yb} 的 BPS 晶体构型？\footnote{最近，\cite{Rapcak:2018nsl} 中提出了相关问题。}
+
+本文旨在回答这一问题。
+我们为{\it 任意}环面 Calabi-Yau 三维簇显式定义一个无限维代数 $\mathsf{Y}$，并表明可以用 BPS 晶体熔化的统计模型来定义该代数的表示。
+事实上，对于每个环面 Calabi-Yau 三维簇 $M$，其相应的 BPS 代数 $\mathsf{Y}$ 都是通过要求该代数恰当地作用于相应的晶体集合，由描述 $M$ 中 IIA 弦的 BPS 态的有色晶体集合“自举”得到的。
+我们的代数及表示约化为 $Y(\widehat{\mathfrak{gl}_1})$ 及其平面分拆表示；这里考虑的是 $\mathbb{C}^3$ 的特殊情形。
+
+有色晶体提供了我们用来“自举”这些代数的表示。
+然而，就定义代数而言，一旦得到了这些代数，便可以不再考虑晶体构型的具体细节。
+换言之，进入 BPS 代数定义的只有定义晶体的那些基本要素，即一个二元组 $(Q,W)$，它由一个箭图 $Q$ 和一个超势 $W$ 构成；二者均由环面 Calabi-Yau 几何决定。
+因此，可以将我们的代数记作 $\mathsf{Y}_{(Q,W)}$，并称它为{\it BPS 箭图 Yangian}，或简称为箭图 Yangian。
+
+在我们的讨论中，密切关注箭图的定向至关重要，同时还需要在箭图 $Q$ 中具有闭合回路；该箭图一般是手征的。
+箭图中回路的存在，是非零超势 $W$ 存在的必要因素，而超势本身是独立的数据。
+在这方面，我们的讨论似乎比文献中关于无限维代数的类似讨论更为一般，例如\ \cite{Maulik:2012wi} 的工作，其中与箭图相关联的 Yangian 作用于箭图簇的上同调。
+充分理解与 \cite{Maulik:2012wi} 以及其他工作（例如\ \cite{Kimura:2015rgi}）的关系将会很有意义；我们将在第 \ref{sec:summary} 节进一步讨论。
+还需提及的是，在本文撰写期间，我们获悉了正在进行的工作 \cite{RSYZ}，
+该工作研究某些环面 Calabi-Yau 流形的上同调 Hall 代数 \cite{MR2851153}。\footnote{
+箭图 Yangian 被猜想为 CoHA 的 Drinfeld 双；或者反过来说，CoHA 刻画的是箭图 Yangian 的正部分，即\ 产生部分而非湮灭部分。}
+
+
+本文其余部分安排如下。
+我们首先回顾 BPS 晶体熔化（第 \ref{sec:review_crystal} 节）和 $\mathfrak{gl}_1$ 的仿射 Yangian（第 \ref{sec-Yangian-W-PP} 节）。我们在第 \ref{sec-quiver-Yangian} 节引入 BPS 箭图 Yangian。
+为了说明这一定义的动机，我们在第 \ref{sec:bootstrap_gl1} 节先回到第 \ref{sec-Yangian-W-PP} 节讨论过的平面分拆，并对 $\mathfrak{gl}_1$ 的仿射 Yangian 进行自举。
+然后，在第 \ref{sec:bootstrap_general} 节中，我们对与环面 Calabi-Yau 三维簇相对应的一般箭图重复类似的分析，以得到我们的 BPS 箭图 Yangian。
+我们在第 \ref{sec:truncation} 节讨论代数的截断及其与 D4 膜的关系。
+我们给出许多例子，既有不含紧致 $4$-闭链的环面 Calabi-Yau 三维簇（第 \ref{sec:generalno4cycle} 节），也有含紧致 $4$-闭链的环面 Calabi-Yau 三维簇（第 \ref{sec:general4cycle} 节）。这些例子将为前几节的许多一般性结果提供有用的例证。
+最后一节（第 \ref{sec:summary} 节）旨在总结并进行讨论。
+
+\bigskip
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{回顾：BPS 晶体熔化} \label{sec:review_crystal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{箭图与超势}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+我们首先简要概述一般环面 Calabi-Yau 三维簇的 BPS 晶体熔化。
+更完整的讨论可参见 \cite{Ooguri:2008yb, Yamazaki:2010fz}。
+
+让我们考虑紧致化在非紧环面 Calabi-Yau 三维簇 $X$ 上的 IIA 型弦理论。
+从组合上看，$X$ 的选取编码在所谓的环面图 $\Delta$ 中，它是 $\mathbb{Z}^2$ 中的一个格点凸多胞形；例子见图 \ref{fig.SPP_quiver}。
+\begin{figure}[htbp]
+\centering\includegraphics[scale=0.5]{SPPquiver.pdf}
+\caption{环面 Calabi-Yau 三维簇的环面图，即所谓的悬挂夹点几何（Suspended Pinched Point，SPP）：$x y=z^2 w$。}
+\label{fig.SPP_quiver}
+\end{figure}
+
+该理论的 BPS 态由包裹 Calabi-Yau 三维簇 $X$ 内部的全纯闭链（0/2/4-闭链）的 D-膜（D0、D2、D4 膜）描述。
+D-膜上的有效理论是超对称箭图量子力学，而 BPS 态的模空间可以等同于该箭图量子力学的真空模空间。
+
+箭图量子力学一般具有四个超荷，可以看作四维 $\mathcal{N}=1$ 超对称箭图规范理论的维数约化。
+该理论由二元组 $(Q,W)$ 指定，其中 $Q$ 是箭图，$W$ 是全纯超势。
+
+箭图 $Q=\{Q_0, Q_1\}$ 由顶点集合 $Q_0$ 以及顶点之间的箭头集合 $Q_1$ 给出。
+下文使用记号
+\begin{equation}
+Q_0=\{a\}_{a\in Q_0} \qquad \textrm{与} \qquad Q_1=\{I\}_{I\in Q_1} \;,
+\end{equation}
+即，我们用 $a,b,\dots$ 标记顶点，用 $I, J,\dots$ 标记边。
+我们分别用 $|Q_0|$ 和 $|Q_1|$ 表示顶点数和箭头数。
+箭头 $I \in Q_1$ 的起点和终点分别记作 $s(I)\in Q_0$ 和 $t(I)\in Q_0$。
+
+在箭图量子力学中，$Q_0$ 和 $Q_1$ 指定规范群和双基本物质场：对每个顶点，我们有一个矢量多重态 $V_a$，这里 $a \in Q_0$；对每个箭头，我们有一个双基本物质手征多重态 $\Phi_I$，这里 $I \in Q_1$。
+
+超势 $W$ 指定物质场之间的相互作用。
+给定 $W$，对于每个双基本物质，我们都可以写出所谓的 F 项关系 $\partial W/\partial \Phi_I=0$，其中该物质 $\Phi_I$ 对应于箭头 $I$。
+在数学文献中，$W$ 被称为势 \cite{Ginzburg:2006fu}，并定义了所谓的“带关系的箭图路径代数” $A_{(Q,W)}$。
+它定义为 Jacobian 代数 $\mathbb{C}Q/(\partial W)$，其中 $\mathbb{C}Q$ 是由箭图上（一般为非闭合的）路径集合生成的路径代数，乘法由路径的拼接定义。
+无限维代数 $A_{(Q,W)}$ 是晶体熔化模型定义的基础，并与我们的无限维代数 $\mathsf{Y}_{(Q,W)}$ 密切相关。
+
+一般而言，确定二元组 $(Q,W)$ 是一个高度非平凡的问题，其中 $X$ 是相应的 Calabi-Yau 流形。
+幸运的是，对于非紧环面 Calabi-Yau 三维簇，存在一种系统性的算法，可以从环面图 $\Delta$ 出发得到这样的二元组 \cite{Hanany:2005ss, Ueda:2006jn, Gulotta:2008ef, Goncharov:2011hp}。
+本文不需要这一过程的细节，只需注意该算法以周期箭图的形式生成二元组 $(Q,W)$，而周期箭图是在环面上实现的箭图（例子见图 \ref{fig.SPPPQ}）。
+
+给定一个周期箭图，我们可以先暂时忽略该箭图是在二维环面上实现的这一事实，从而得到一个作为抽象图的箭图 $Q$。
+然而，周期箭图包含更多信息——对于环面上的每个多边形区域，箭图中的箭头都指向同一方向（顺时针或逆时针），而沿该多边形区域的双基本场之积表示一个规范不变的超势项。
+超势 $W$ 可还原为这类单项式贡献之和
+\begin{align}
+W=\sum_{F: \textrm{周期箭图的面}} \pm \textrm{Tr} \left(\prod_{e\in F}  \Phi_e \right) \;,
+\end{align}
+其中关于 $e\in F$ 的乘积沿面 $F$ 的边进行，而符号 $\pm$ 由箭头的定向（分别对应顺时针或逆时针）决定。
+对于图 \ref{fig.SPPPQ} 中的例子，周期箭图给出超势
+\begin{align}
+W=\textrm{Tr}\left(-\Phi_{11} \Phi_{13} \Phi_{31}+ \Phi_{11} \Phi_{12} \Phi_{21} - \Phi_{21}\Phi_{12} \Phi_{23} \Phi_{32}+
+\Phi_{32}\Phi_{23}\Phi_{31}\Phi_{13}\right) \;,
+\end{align}
+其中，我们将与从顶点 $a$ 到 $b$ 的箭头相关联的双基本手征多重态记为 $\Phi_{ab}$（在这个例子中，任意顶点 $a,b$ 之间至多有一条箭头）。
+\begin{figure}[htbp]
+\centering\includegraphics[scale=0.4]{SPPPQ.pdf}
+\caption{图 \ref{fig.SPP_quiver} 中悬挂夹点几何的周期箭图。
+绿色区域是二维环面的基本区域。
+周期箭图紧凑地同时编码了作为抽象图的箭图 $Q$ 和超势 $W$。}
+\label{fig.SPPPQ}
+\end{figure}
+
+在周期箭图描述中，超势 $W$ 的单项式项与周期箭图的面相关联，这些面的集合记作 $Q_2$。
+采用这一记号，箭图 $Q=(Q_0, Q_1)$ 和超势 $W$ 可以简洁地合并为周期箭图的数据 $\tilde{Q}=(Q_0, Q_1, Q_2)$。
+
+周期箭图的对偶通常表示为一个二部图，
+也就是说，\ 这是一个顶点用两种颜色（黑色和白色）着色的图，其中每个黑色顶点都与唯一一个白色顶点相连，反之亦然。
+箭图的定向典范地决定了二部图顶点的颜色：规则是，箭图箭头围绕二部图的白色（黑色）顶点顺时针（逆时针）定向；例子见图 \ref{fig.SPPbipartite}。
+在高能理论中，这样的二部图通常称为膜铺砌 \cite{Hanany:2005ve, Franco:2005rj, Franco:2005sm}（例如\ 可参见 \cite{Kennaway:2007tq, Yamazaki:2008bt} 的综述），并已大量用于超对称箭图规范理论的研究。
+我们将在第~\ref{sec:truncation} 节中说明，二部图的完美匹配这一概念将有助于我们把代数的截断与 D4 膜的荷联系起来。
+
+\begin{figure}[htbp]
+\centering\includegraphics[scale=0.4]{SPPbipartite.pdf}
+\caption{图 \ref{fig.SPP_quiver} 中悬挂夹点几何的二部图（示于左侧），
+它是图 \ref{fig.SPPPQ} 中周期箭图的对偶图（示于右侧）。
+二部图顶点的颜色由围绕它的箭图箭头定向决定（逆时针为黑色，顺时针为白色）。}
+\label{fig.SPPbipartite}
+\end{figure}
+
+超势的周期箭图表示使人们可以容易地读出 F 项关系（见图 \ref{fig.SPPFterm}）：周期箭图上具有相同起点和终点的两条路径是 F 项等价的。
+这在讨论箭图量子力学的整体对称性时将会很有用。
+\begin{figure}[htbp]
+\centering\includegraphics[scale=0.44]{SPPFterm.pdf}
+\caption{
+本图表示周期箭图的一部分。在此例中，超势 $W$ 包含两个单项式项 $W= \textrm{Tr}(-\Phi_{ba}\Phi_{ac}\Phi_{cb}+\Phi_{ba} \Phi_{ad} \Phi_{de}\Phi_{eb})$。
+F 项关系 $\partial W/\partial \Phi_{ba}=-\Phi_{ac}\Phi_{cb}+\Phi_{ad} \Phi_{de}\Phi_{eb}=0$（针对场 $\Phi_{ba}$）由以下事实表示：两条不同的路径 $a\to c\to b$ 和 $a\to d\to e\to b$，其起点为 $a$、终点为 $b$，表示两个 F 项等价的场（即\ 手征环中的同一元素）。}
+\label{fig.SPPFterm}
+\end{figure}
+
+\medskip
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{周期箭图提升所得的晶体}\label{subsec.crystal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+接下来，我们构造 BPS 晶体。
+为此，考虑将周期箭图提升到二维环面的万有覆盖（即二维平面）而得到的新箭图 $\mathfrak{Q}$。
+所得箭图上的每个顶点 $\mathfrak{a}$ 仍用 $a\in Q_0$ 标记（着色）。
+注意，与之前一样，我们将用符号 $a,b,\dots$ 表示原箭图 $Q$ 的顶点（因而也是周期箭图的顶点），而用符号 $\mathfrak{a}, \mathfrak{b}, \dots$ 表示万有覆盖上箭图 $\mathfrak{Q}$ 的顶点。
+
+让我们选取一个特定的顶点 $a_0\in Q_0$ 作为“初始颜色”，
+并在万有覆盖上的 $\mathfrak{Q}$ 中选取一个具有该颜色的顶点作为原点 $\mathfrak{o} \in \mathfrak{Q}$。\footnote{
+这一选择对应于框架的选择，并体现了充满整个 Calabi-Yau 三维簇的非紧 D6 膜所产生的影响。}
+然后，让我们考虑从原点 $\mathfrak{o}$ 出发、模去 F 项关系的路径集合。
+在 $\mathfrak{Q}$ 中，任意一条这样的路径在模去 F 项关系（如图 \ref{fig.SPPFterm} 所述）后，都在晶体中定义一个原子。
+该原子放置在二维平面中的位置 $\mathfrak{a}$ 处，其中 $\mathfrak{a}$ 是该路径的终点。
+这定义了 BPS 晶体的二维投影。
+
+为了完整描述晶体的三维结构，注意到任何从原点 $\mathfrak{o}$ 出发并在 $\mathfrak{a}$ 结束的路径，模去 F 项关系后都可写成 $p_{\mathfrak{o}, \mathfrak{a}}\, \omega^{n}$ 的形式，
+其中 $p_{\mathfrak{o}, \mathfrak{a}}$ 是连接两点 $\mathfrak{o}$ 与 $\mathfrak{a}$ 的最短路径之一，$\omega$ 则表示沿周期图的任一面的箭图回路（见图 \ref{fig.SPPpathEx}）。
+于是，相应的原子位于晶体中深度 $n$ 处（见图 \ref{fig.RuleEx}）。
+\begin{figure}[htbp]
+\centering\includegraphics[scale=0.3]{SPPpathEx.pdf}
+\caption{
+模去 F 项关系，任何从原点 $\mathfrak{o}$ 出发并终止于位置 $\mathfrak{a}$ 的路径（例如\ 左图中的绿色路径），都等价于最短路径 $p_{\mathfrak{o}, \mathfrak{a}}$（例如\ 两图中的蓝色箭头）乘以沿周期图各面的闭合回路 $\omega$ 的幂（例如\ 右图中的绿色回路）。}
+\label{fig.SPPpathEx}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[scale=0.4]{RuleEx.pdf}
+\caption{晶体构型的三维结构。
+晶体中的一个原子由一条从原点 $\mathfrak{o} \in \mathfrak{Q}$ 到 $\mathfrak{a}\in \mathfrak{Q}$ 的路径表示。
+如果该路径在模去 F 项关系后表示为 $p_{\mathfrak{o}, \mathfrak{a}} \,\omega^n$，
+则相应的原子位于深度 $n$ 处，位置为 $\mathfrak{a}$。}
+\label{fig.RuleEx}
+\end{figure}
+
+作为示例，我们在图 \ref{fig.SPPatom} 中展示了图 \ref{fig.SPPPQ} 所讨论的悬挂夹点几何的 BPS 晶体。
+
+由定义可知，对于一个原子 $\Box$ 和一条箭头 $I \in Q_1$，晶体中存在一个典范定义的原子 $I\cdot \Box$——$I\cdot \Box$ 由表示 $\Box$ 的路径与箭头 $I$ 拼接而定义，且这一定义与模去 F 项关系后的等同相一致。
+换言之，BPS 晶体自然地给出箭图路径代数的一个表示。
+
+\clearpage
+\begin{figure}[htbp]
+\centering\includegraphics[scale=0.22]{SPPatom.pdf}
+\caption{悬挂夹点奇点的 BPS 晶体构型。
+我们选取了图 \ref{fig.SPP_quiver} 中的顶点 $1$ 作为晶体的原点 $\mathfrak{o}$，其位置由中心的蓝点标出。}
+\label{fig.SPPatom}
+\end{figure}
+
+\medskip
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{晶体熔化与熔融晶体}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+对于给定的 BPS 晶体，我们可以考虑熔融晶体的一个构型。
+
+BPS 晶体中由原子构成的一个有限集合 $\Kappa$ 若满足下述熔化规则，便是熔融晶体的一个构型：
+\begin{tcolorbox}[ams equation]\label{eq.melting_rule}
+\begin{split}
+&\textrm{\bf 熔化规则：}\\
+&\quad \textrm{$\Box \in \Kappa$ 成立，只要存在一条边 $I \in Q_1$ 使得  $I \cdot \Box \in \Kappa$ \;。 }
+\end{split}
+\end{tcolorbox}
+\noindent
+这等价于条件：$I\cdot \Box \notin \Kappa$ 在 $\Box \notin \Kappa$ 时成立；换言之，$\Kappa$ 的补集是路径代数 $A_{(Q,W)}$ 的一个理想。
+\begin{figure}[htbp]
+\centering\includegraphics[scale=0.21]{SPPmolten_rev.pdf}
+\caption{图 \ref{fig.SPPatom} 中晶体的一个熔融晶体构型示例（左）及其补集（右）。
+这给 BPS 配分函数贡献一项 $q_1^4 q_2^3 q_3^2$。}
+\label{SPPmolten_rev}
+\end{figure}
+
+由于按定义任何路径都从原点 $\mathfrak{o}$ 出发，可知原点 $\mathfrak{o}$ 总是包含在 $\Kappa$ 中，除非 $\Kappa$ 为空。
+
+熔融构型 $\Kappa$ 含有有限个原子。
+将颜色为 $a$ 的原子数记作 $|\Kappa(a)|$。
+于是，BPS 晶体熔化的统计配分函数定义为形式幂级数\footnote{
+更准确地说，我们需要在这一定义中插入符号因子 \cite{MR2592501,Ooguri:2008yb}。}
+\begin{align}
+Z(q_1,\dots, q_{|Q_0|}) =\sum_{\Kappa} \prod_{a\in Q_0} q_a^{|\Kappa(a)|} \;.
+\end{align}
+这一论断是说，它与晶体的 BPS 构型一致。
+
+正如 M 理论所解释的，对于解奇 conifold，以及更一般地对于不含紧致 $4$-闭链的环面 Calabi-Yau 几何，配分函数具有无穷乘积形式 \cite{Dijkgraaf:2006um, Aganagic:2009kf, Aganagic:2009cg}。
+这表明可以将 BPS 配分函数视为某个无限维代数的特征标。
+我们将看到，情况确实如此。
+
+\bigskip
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
