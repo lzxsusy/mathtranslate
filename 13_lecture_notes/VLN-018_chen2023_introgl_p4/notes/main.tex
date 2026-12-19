@@ -1,0 +1,394 @@
+% !TEX program = xelatex
+% VLN-018 讲义导读：Introduction to Geometric Langlands Theory（陈麟 2023 秋，2023-10-17 录像）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md；PACM 权利口径：只出自撰中文导读，不出逐字稿。
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.2em,topsep=0.3em,leftmargin=1.6em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tv}[1]{{\small\textcolor{black!60}{[t=#1]}}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small 整理者按：#1}\par\smallskip}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Hecke}{\operatorname{Hecke}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Perv}{\operatorname{Perv}}
+\newcommand{\Wh}{\operatorname{Wh}}
+\newcommand{\LocSys}{\operatorname{LocSys}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\checkG}{\check{G}}
+\newcommand{\Ql}{\mathbb{Q}_{\ell}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lplus}{L^{+}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Frob}{\operatorname{Frob}}
+
+\title{\bfseries 视频讲义导读\\[2pt]
+\large Introduction to Geometric Langlands Theory\\[2pt]
+\normalsize 第 5 讲：Whittaker（2023-10-17，PACM 上传第 4 条）\\[2pt]
+\normalsize 从经典 Whittaker 函数到几何 Whittaker 范畴\\[2pt]
+\normalsize 陈麟（Lin Chen，清华大学丘成桐数学科学中心）}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}lp{12.1cm}@{}}
+\toprule
+编号 & VLN-018（视频语料队列 V17，seq 23；PACM 上传第 4 条）\\
+题名 & Introduction to Geometric Langlands Theory，Lecture 5: Whittaker\\
+讲者/单位 & 陈麟（Lin Chen）／清华大学丘成桐数学科学中心（YMSC）\\
+日期/场合 & 2023-10-17（录像日期戳；停课两周后的周二，讲者说本周二起换到大教室）；2023 秋清华课程\\
+来源 & PACM 课程录像页 \url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}；文件 \texttt{2023.10.17.mp4}\\
+时长 & \textbf{01:18:42}（PyAV 实测 4{,}722.24 s $\approx$ 78.70 min；ASR 有效语音止约 4{,}710.7 s，末为收尾；时间轴整数秒 0--4{,}722）\\
+视频规格 & H.264 640$\times$360，25 fps，AAC；固定机位实拍实体黑板，无投屏幻灯片\\
+形式/语言 & \textbf{实体黑板手写}；英语讲授；本导读为自撰中文，不发布逐字稿/英中对照\\
+提取日期 & 2026-12-19（PACM 取流、全片 GPU 转写、抽帧、整理与闸门）\\
+工具链 & Python 3.12 / PyAV / faster-whisper large-v3（CTranslate2，CUDA float16，3 块：2$\times$1800 s + 约 1{,}122 s）→ 关键帧与课程讲义只读对照 → XeLaTeX 两遍 → \texttt{verify\_delivery.py}\\
+质量等级 & \textbf{B（可用待校）}：838 个原始 ASR 片段、约 7{,}492 词只用于定位；ASR 对人名、术语及公式多处误听，数学内容按黑板关键帧与官方 2025-08-08 修订讲义 \S3.1--3.6 互证后重述；几何部分讲者明说只给 big picture，未逐句回听、未做 30 处逐符号抽核\\
+权利 & PACM 页声明不得商用、未经许可不得转载。仅自撰中文导读、术语与章节时间轴；\textbf{不出逐字稿/英中对照，不转载板书截图}。录像、抽帧、ASR、参考讲义只在 \texttt{\_local/}（不入仓）\\
+复核 & 2026-12-19：两遍 XeLaTeX 与交付自检；对照官方修订讲义第 3 章 \S3.1--3.6（pp.19--22）；仍为 B 级，引用前回录像或原讲义\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲是停课两周后的第五讲。目标是把“以给定不可约局部系统为特征值的尖点 Hecke 特征层存在”这一 FGKV 定理放进经典自守表示与 Whittaker 模型的对应中理解。讲者先用约半堂课复习经典函数域故事：球面 Hecke 积分算子、归一化的特征函数、Lafforgue 的尖点自守表示，以及 Whittaker 归一化为何能固定标量；再定义非退化 Whittaker 特征、$\rho$-移位、局部 Whittaker 函数，陈述并解读 Casselman--Shalika 公式，说明它如何几何化为 Whittaker 范畴与对偶群表示的等价。随后给出整体 Whittaker 函数的限制直积、mirabolic Fourier 变换与自守性定理，指出经典归一化只剩“从 $Q_1(F)$-不变提升为 $G(F)$-不变”这一步。最后转入几何大图：局部 Whittaker 范畴、沿曲线的手征同调、谱侧 $\LocSys_{\checkG}$ 与尖点层的比较，并用“摩天楼层 $\delta_E$ 出发下降得到 $\Aut_E$”概述 FGKV 的现代解读。几何部分只给图景，不是精确定义或证明。
+
+\section{论证线：七步看懂本讲}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{复习并定目标。} 上次定义极小 Hecke 特征层并证首算子推出全部算子；未来两三周的主定理（FGKV）说：对几何不可约局部系统 $E$，存在尖点 Hecke 特征层 $\Aut_E$，且在 $\Bun_n$ 的每个连通分支上不可约 \tv{00:00:00}，\tv{00:06:06}，\tv{00:07:12}。尖点的几何定义是所有真抛物子群的常项函子 $\CT_!=q_!p^*$ 为零 \tv{00:08:08}，\tv{00:09:18}，\tv{00:09:31}。
+\item \textbf{经典 Hecke 特征函数。} 取 $f\in C^\infty(\mathrm{GL}_n(F)\backslash\mathrm{GL}_n(\A)/\mathrm{GL}_n(\mathcal O))$，以球面双陪集的特征函数作 Hecke 积分 $T_x^d$；特征条件把 $T_x^d f$ 等于 $q_x^{d(n-d)/2}\Tr(\wedge^d\sigma(\Frob_x))f$，正是几何条件 $H_d^n(\mathcal K)\simeq\wedge^dE\boxtimes\mathcal K$ 的函数影子 \tv{00:10:29}，\tv{00:12:00}，\tv{00:15:35}，\tv{00:17:05}。
+\item \textbf{归一化的两套习惯。} 几何归一化用 Tate 扭 $(d_i/2)$ 使算子与 Verdier 对偶相容并保持反常性；数论家常把 $\sigma$ 再作中心 Tate 扭，使 $d=1$ 时指数为零。两套只差归一化，讲者建议初学时抓住归一化动机而不必逐一匹配文献 \tv{00:17:25}，\tv{00:19:02}，\tv{00:19:25}。
+\item \textbf{Whittaker 是群 $N$ 上的 Fourier 系数。} 对最大幂幺子群 $N$ 取非平凡特征 $\psi$，$W(ug)=\psi(u)W(g)$ 定义 Whittaker 函数；为坐标不变地取留数，把 $G$ 作 $\rho$-移位，使第一上对角线元素落在微分形式 $K_x\Omega_x$ 中。这样得到典范特征 $\Psi_x$ 与 Whittaker 函数 $W(ug)=\Psi_x(u)W(g)$ \tv{00:26:53}，\tv{00:28:40}，\tv{00:33:17}，\tv{00:35:13}，\tv{00:37:19}。
+\item \textbf{局部 Whittaker 特征函数。} 对任意 $\gamma\in\mathrm{GL}_n(\overline{\mathbb Q}_\ell)$，有唯一满足 $W(1)=1$、右 $G(\mathcal O_x)$-不变、$(N,\Psi_x)$-等变及 Hecke 特征性的 Whittaker 函数；Casselman--Shalika 显式公式在支配余权 $\lambda$ 上给 $q_x^{-\sum_i(i-1)\lambda_i}\Tr(\gamma,V^\lambda)$，非支配为零 \tv{00:40:11}，\tv{00:43:34}，\tv{00:44:35}，\tv{00:45:15}。其范畴化是几何 Whittaker--Satake 等价 $\Wh(\dot\Gr_{G,x})\simeq\Rep(\checkG)$ \tv{00:48:31}。
+\item \textbf{整体 Whittaker 与 mirabolic 展开。} 各局部解作限制直积得整体 $W_\sigma=\prod'_xW_{\gamma_x,x}$，是 Whittaker 商上唯一的 Hecke 特征函数 \tv{00:49:35}，\tv{00:51:48}，\tv{00:53:08}。沿 mirabolic 子群 $Q_1=\left(\begin{smallmatrix}\mathrm{GL}_{n-1}&V\\0&1\end{smallmatrix}\right)$ 左平均（Fourier 变换）把 $W_\sigma$ 送到尖点函数 $f_\sigma$；唯一未证的是它是否进一步左 $G(F)$-不变，而 Piatetski-Shapiro--Shalika 自守性定理正好保证这一点 \tv{00:54:54}，\tv{00:57:17}，\tv{00:59:26}，\tv{01:01:04}。
+\item \textbf{几何化图景。} 局部 Whittaker 范畴沿曲线作手征同调/因子分解同调得到整体 Whittaker 范畴，并与谱侧局部系统的拟凝聚层对应；对 $\mathrm{GL}_n$，其 mirabolic 尖点部分应等同于 $\Bun_G$ 上的尖点层。取局部系统 $E$ 的摩天层 $\delta_E$，穿过 Whittaker 侧再下降到 $\Bun_G$，便得到 $\Aut_E$——这是 FGKV 的现代范畴语言版本 \tv{01:04:00}，\tv{01:07:27}，\tv{01:09:20}，\tv{01:12:32}，\tv{01:13:07}。
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{开场复习与 FGKV 目标：几何尖点性的常项定义}
+\textbf{本节要回答的问题：} 接下来两三周要造什么对象？在几何里“尖点”是什么意思，和经典自守表示的尖点条件如何对应？
+
+上一次课是两周前，讲者先复习：已定义 $\mathrm{GL}_n$ 的极小 Hecke 栈 $\Hecke_i^n$、归一化 Hecke 算子 $H_i^n$，以及反常年 $\mathcal K$ 的 Hecke 特征性 $H_i^n(\mathcal K)\simeq\wedge^iE\boxtimes\mathcal K$；还证明了若 $\mathcal K$ 是反常层且满足第一极小特征性（连同对称相容性），就满足所有极小特征性 \tv{00:00:00}，\tv{00:01:43}，\tv{00:02:07}，\tv{00:04:28}。讲者坦言上次证明较赶，但其中元素以后还会反复出现，忘了也不必担心 \tv{00:05:34}。
+
+\paragraph{主目标（FGKV 定理）．}接下来约两三周的目标是陈述、理解并证明 Frenkel--Gaitsgory--Vilonen 的结果：若 $E$ 是曲线 $X$ 上的\textbf{几何不可约}局部系统（即基变到代数闭包后仍不可约），则存在以 $E$ 为特征值的\textbf{尖点} Hecke 特征层 $\Aut_E$；进一步，把它限制到 $\Bun_n$ 的每个连通分支（按次数分）都是不可约对象 \tv{00:06:06}，\tv{00:06:16}，\tv{00:06:26}，\tv{00:06:52}，\tv{00:07:12}，\tv{00:07:38}，\tv{00:07:50}。讲者强调“几何不可约”是为避开谱侧可约局部系统导致的坏奇点；本讲最后问答还会回到这一点。
+
+\paragraph{几何尖点性的定义．}为把经典“沿幂幺根积分消失”几何化，先对任意约化群 $G$ 定义。设 $P\subsetneq G$ 是真抛物子群，$U$ 为其幂幺根，$M$ 为 Levi 商。有对应的模叠与态射
+\[
+\Bun_G\ \xleftarrow{\ p\ }\ \Bun_P\ \xrightarrow{\ q\ }\ \Bun_M .
+\]
+定义常项函子 $\CT_!:=q_!\,p^*$（黑板上说先沿 $p$ 拉回、再沿 $q$ 前推）\tv{00:08:08}，\tv{00:08:28}，\tv{00:08:41}，\tv{00:08:45}，\tv{00:09:04}，\tv{00:09:12}。称 $\mathcal K\in\D(\Bun_G)$ 为\textbf{尖点}（cuspidal），若对每个真抛物子群 $P$ 都有
+\[
+\CT_!(\mathcal K)=0 .
+\]
+这就是本课程后面要在几何侧使用的定义 \tv{00:09:18}，\tv{00:09:31}，\tv{00:09:40}。
+
+\zm{官方讲义 \S3.1 用 $\CT_!=q_!p^*$（常数项函子）的记号；转写把 upper star 写成“p-upper star”。更现代的讲义版本在存在 $\rho$-移位时会写扭曲后的形式，这里按本段课堂口述只述最简定义；精确六函子约定需回原书。}
+
+\subsection{经典函数论对照：Hecke 积分算子、特征函数与归一化}
+\textbf{本节要回答的问题：} 几何算子 $H_d^n$ 在经典自守函数一侧对应什么？特征值为什么是 $\Tr(\wedge^d\sigma(\Frob_x))$，Tate 扭又是为何？
+
+讲者说证明 FGKV 的动机来自经典自守形式理论，所以先花时间讲经典侧 \tv{00:10:29}，\tv{00:10:37}。在函数域情形，把局部系统 $E$ 换成 Galois 表示 $\sigma$（取几何不可约对应）\tv{00:11:06}，\tv{00:11:38}，\tv{00:11:49}。设 $f$ 是球面自守函数，即定义在双商
+\[
+\mathrm{GL}_n(F)\backslash\mathrm{GL}_n(\A)/\mathrm{GL}_n(\mathcal O)
+\]
+上的函数。对闭点 $x\in|X|$ 与 $0\le d\le n$，取局部非分歧球面双陪集 $\mathcal M_x^d\subset\mathrm{GL}_n(K_x)$（由基本余权对应的对角元 $t_x$ 确定），定义经典 Hecke 算子为右卷积
+\[
+(T_x^d f)(g)=\int_{\mathcal M_x^d(\mathcal O_x)}f(gh)\,dh ,
+\]
+也就是用该球面双陪集的特征函数与 $f$ 卷积 \tv{00:12:00}，\tv{00:12:25}，\tv{00:12:52}，\tv{00:13:09}，\tv{00:13:38}，\tv{00:14:04}，\tv{00:14:11}，\tv{00:14:17}。
+
+称 $f$ 是给定 $\sigma$ 的 Hecke 特征函数，若对每个闭点 $x$ 与 $d$ 有
+\[
+T_x^d f\;=\;q_x^{d(n-d)/2}\,\Tr\!\bigl(\wedge^d\sigma(\Frob_x)\bigr)\,f ,
+\qquad q_x=|k(x)|.
+\]
+这里 $q_x$ 是剩余域大小；$\Frob_x$ 是局部 Frobenius 元，因 $\sigma$ 非分歧只在共轭类中定义，$\Tr$ 消去共轭歧义；它作为 $n$ 维空间上的算子，其第 $d$ 外幂作用在 $\binom nd$ 维空间上取迹 \tv{00:14:24}，\tv{00:15:11}，\tv{00:15:35}，\tv{00:15:45}，\tv{00:16:17}，\tv{00:16:33}，\tv{00:16:43}。与几何侧比较，形状正是 $H_d^n(\mathcal K)\simeq\wedge^dE\boxtimes\mathcal K$ 取迹后的等式：左边是函数的 Hecke 积分算子，右边是外幂的迹 \tv{00:17:05}，\tv{00:17:10}。
+
+\paragraph{为什么有 Tate 扭．}讲者解释几何定义里的 $(d_i/2)$：Tate 扭使算子成为\textbf{纯权零}（pure of weight zero），从而与 Verdier 对偶相容，并保持反常层所在的度数；这是几何上最自然的归一化 \tv{00:17:25}，\tv{00:17:31}，\tv{00:17:37}，\tv{00:19:25}，\tv{00:19:34}。取迹函数时每个 Tate 扭乘一个 $q_x$ 的幂；另一个 $q_x$ 幂来自 Frobenius/表示的 Tate 扭，两者合起来正是特征值前的 $q_x^{d(n-d)/2}$ \tv{00:18:03}，\tv{00:18:09}，\tv{00:18:20}，\tv{00:20:02}。
+
+他提醒文献里还有另一套记号：数论家常把 $\sigma$ 作中心 Tate 扭，使归一化 Satake 参数为 $\gamma_x$，特征值写成 $q_x^{-d(d-1)/2}\Tr(\wedge^d\gamma_x)$，刻意让 $d=1$ 的指数为零；几何与算术两套仅差归一化（中心的一维 Tate 表示把 $\sigma$ 平移 $(1-n)/2$，形式分次可按连续参数理解），他建议初学不必背两套，只要相信归一化一致，两边结论等价 \tv{00:19:02}，\tv{00:19:16}，\tv{00:20:07}，\tv{00:20:23}，\tv{00:20:54}，\tv{00:21:07}，\tv{00:21:23}。下面讲局部 Whittaker 公式时，他改用含 $\gamma$ 的归一化，使公式写法最简洁。
+
+\zm{经典算子、$q_x$ 指数与 $\wedge^d\sigma(\Frob_x)$ 的精确公式按官方讲义 \S3.2（pp.19--20）；转录把“球面双陪集、特征函数、Frobenius、外幂”读得含混。$\gamma_x$ 与 $\sigma$ 的关系及两套指数的换算也见讲义同页；本导读把中心 Tate 平移称为形式约定，不主张 $n$ 为偶数时必须有某一选定平方根。}
+
+\subsection{经典尖点条件、Lafforgue 定理与 Whittaker 归一化的动机}
+\textbf{本节要回答的问题：} 经典函数 $f$ 何时尖点？已知存在唯一性到哪一步，为什么还需要 Whittaker 函数？
+
+对抛物子群 $P$ 的幂幺根 $U$，称球面自守函数 $f$ 尖点，若对所有 $g\in\mathrm{GL}_n(\A)$ 有
+\[
+\int_{U(F)\backslash U(\A)}f(ug)\,du=0 .
+\]
+按层--函数字典，右边正是几何常项函子 $\CT_!$ 取迹后的积分：$p^*$ 对应限制到抛物子群，$q_!$ 对应沿幂幺根积分；因此几何定义 $\CT_!(\mathcal K)=0$ 对每个真 $P$ 成立，恰对应经典尖点条件。讲者说这是一个练习，本质是拉回对限制、紧支前推对积分 \tv{00:22:12}，\tv{00:22:22}，\tv{00:22:34}，\tv{00:22:41}，\tv{00:22:50}，\tv{00:22:59}，\tv{00:23:08}，\tv{00:23:19}。
+
+\paragraph{经典定理（讲者回顾）．}对处处非分歧且几何不可约的 $\sigma$（函数域上），存在尖点的 Hecke 特征函数 $f=f_\sigma$；按通常有限行列式/中心归一化，球面向量在标量意义下唯一 \tv{00:23:37}，\tv{00:23:46}，\tv{00:24:11}，\tv{00:24:36}。讲义 \S3.2 将其归于 Lafforgue 定理：每个这样的不可约 $\sigma$ 对应一个尖点自守表示，具有上述全部非分歧特征值。讲者补充：Hecke 特征函数的唯一性已有经典结果；但在 FGKV 时代还不会证明 Whittaker 归一化的唯一性，现在最好的解释来自他们即将发展的范畴化几何机制 \tv{00:24:59}，\tv{00:25:15}，\tv{00:25:27}，\tv{00:25:32}，\tv{00:25:54}。因此要固定球面向量的标量，并给几何构造一个“最标准”的选取，自然引入 Whittaker 函数。
+
+\zm{Lafforgue 的名字在 ASR 中读成“Laforgue/the book”，此处以官方讲义 \S3.2 的归属为准；课程把“Hecke 特征函数”与“Whittaker 归一化”的存在唯一性分开叙述，不要把两者混为一个定理。}
+
+\subsection{Whittaker 函数的定义：非退化特征、留数与 $\rho$-移位}
+\textbf{本节要回答的问题：} Whittaker 函数满足什么变换律？为何要改看带微分形式系数的 $\rho$-移位群，才能选出一个不依赖坐标的特征？
+
+讲者先给词源轶事：Whittaker 是十九世纪一位中学教师/数学家，研究由 Fourier 变换给出的特殊函数；他说自己是凭维基百科记忆，不保证历史准确 \tv{00:26:53}，\tv{00:27:03}，\tv{00:27:09}。数学上，这里说的 Whittaker 函数（或 Whittaker 系数）就是群 $N(K_x)$ 上的“Fourier 变换/频率分解”，其中 $N$ 是 $G$ 的极大幂幺子群（上三角幺幂矩阵，Borel 的幂幺根）\tv{00:27:17}，\tv{00:27:21}，\tv{00:27:36}，\tv{00:27:45}。
+
+设 $\psi:N(K_x)\to\overline{\mathbb Q}_\ell^\times$ 是加法特征或一般乘法特征。若函数 $f:G(K_x)\to\overline{\mathbb Q}_\ell$ 满足
+\[
+f(ug)=\psi(u)f(g),\qquad \forall u\in N(K_x),\ g\in G(K_x),
+\]
+就称它关于 $(N,\psi)$ 是 Whittaker／等变的 \tv{00:28:11}，\tv{00:28:40}，\tv{00:29:04}。当 $\psi$ 平凡时只是左 $N$-不变函数；有趣的是\textbf{非平凡}特征。所有“泛型”非平凡特征在极大环面 $T(K_x)$ 的共轭作用下等价，故只需选定一个典范的泛型特征 \tv{00:29:44}，\tv{00:29:59}，\tv{00:30:00}，\tv{00:30:30}。
+
+\paragraph{典范选取与 $\rho$-移位．}特征须经阿贝尔化 $N/[N,N]\cong\bigoplus_{\alpha\in\Delta}\mathbb G_a$ 分解；对 $\mathrm{GL}_n$ 这是 $n-1$ 个 $K_x$ 的拷贝 \tv{00:30:39}，\tv{00:30:51}，\tv{00:31:08}。朴素做法取 Laurent 级数的 $t^{-1}$ 系数，再把 $\mathbb F_{q_x}$ 经迹送到 $\mathbb F_q$、再经固定加法特征 $\psi_0$ 送到 $\Ql^\times$；但“取 $t^{-1}$ 系数”依赖局部坐标，不是内蕴的 \tv{00:31:17}，\tv{00:31:25}，\tv{00:31:30}，\tv{00:31:45}，\tv{00:32:14}，\tv{00:32:41}。规范做法是把系数换为微分形式并取留数：把 $K_x$ 换成 $K_x\Omega_x$（$\Omega_x$ 为 $x$ 处典范线丛），留数 $\Res_x:K_x\Omega_x\to k$ 才是坐标不变的 \tv{00:33:13}，\tv{00:33:17}，\tv{00:33:29}，\tv{00:33:32}。
+
+为此把群作 $\rho$-\textbf{移位}（通常记加点，$\dot G,\dot N$）：在 $\mathrm{GL}_n$ 中矩阵元素 $a_{ij}$ 不再是同一个 $K_x$ 中的函数，而是
+\[
+a_{ij}\in K_x\otimes\Omega_x^{\otimes(j-i)},\qquad 1\le i,j\le n.
+\]
+于是对角线仍在 $K_x$，对角线上方第一条 $j-i=1$ 落在 $K_x\Omega_x$，可对其 $(i,i+1)$ 坐标取留数；再往下是 $K_x\Omega_x^{-1}$ 等，允许负幂 \tv{00:33:52}，\tv{00:34:03}，\tv{00:34:07}，\tv{00:34:34}，\tv{00:34:53}，\tv{00:35:13}，\tv{00:35:19}，\tv{00:35:28}，\tv{00:35:56}。讲者说这也可看成 $X$ 上群概形/常值群的内形式，细节以后再讲 \tv{00:36:25}，\tv{00:36:33}，\tv{00:36:42}。
+
+对 $\dot N(K_x)$ 的简单根坐标 $u_\alpha$，典范特征可取为
+\[
+\Psi_x(u)=\psi_0\!\Bigl(\Tr_{k(x)/k}\big(\sum_{\alpha\in\Delta}\Res_x u_\alpha\big)\Bigr)
+\in\overline{\mathbb Q}_\ell^\times .
+\]
+称定义在 $\dot G(K_x)$ 上的函数 $W$ 为 Whittaker 函数，若
+\[
+W(ug)=\Psi_x(u)\,W(g)\qquad(u\in\dot N(K_x),\ g\in\dot G(K_x)).
+\]
+通常再要求右 $\dot G(\mathcal O_x)$-不变 \tv{00:37:02}，\tv{00:37:19}，\tv{00:38:16}。
+
+\zm{$\Omega_x^{\otimes(j-i)}$ 的次数与讲义 \S3.3 式一致；ASR 把 rho-shift 读成“row shift”，把 canonical bundle 读成“clinical bundle”，把 residue 读成“his ID”。上式的 $\Psi_x$ 用简单根留数之和概括讲义的定义，准确的加法特征、迹与 $\psi_0$ 合成顺序见讲义 pp.20--21；所有变换律中的 $\dot G,\dot N$ 都是 $\rho$-移位后的群。}
+
+\subsection{局部 Whittaker 特征函数：Casselman--Shalika 公式与范畴化预告}
+\textbf{本节要回答的问题：} 给定任意谱参数 $\gamma$，满足 Whittaker 变换律的 Hecke 特征函数是否唯一？它的值能否显式算出？
+
+讲者陈述局部主定理（归于 Casselman--Shalika）：对任意 $\gamma\in\mathrm{GL}_n(\overline{\mathbb Q}_\ell)$（例如上一讲的归一化 Satake 参数 $\gamma_x$，但定理对任意 $\gamma$ 成立），在 $\dot G(K_x)/\dot G(\mathcal O_x)$ 上存在唯一的归一化非分歧 Whittaker 函数 $W_{\gamma,x}$，满足 \tv{00:40:11}，\tv{00:40:26}，\tv{00:41:02}，\tv{00:41:22}，\tv{00:41:42}，\tv{00:41:51}，\tv{00:42:04}：
+\begin{enumerate}[label=(\arabic*)]
+\item 归一化 $W_{\gamma,x}(1)=1$（$1$ 为仿射 Grassmann 形基点）\tv{00:43:46}；
+\item 右不变：$W_{\gamma,x}(gh)=W_{\gamma,x}(g)$，$h\in\dot G(\mathcal O_x)$ \tv{00:42:10}；
+\item Whittaker 等变：$W_{\gamma,x}(ug)=\Psi_x(u)W_{\gamma,x}(g)$，$u\in\dot N(K_x)$ \tv{00:42:19}；
+\item Hecke 特征性：对 $0\le d\le n$，
+\[
+T_x^dW_{\gamma,x}\;=\;q_x^{-d(d-1)/2}\,\Tr(\wedge^d\gamma)\,W_{\gamma,x}.
+\]
+\end{enumerate}
+他提到定理的通常名字是 Casselman--Shalika 公式 \tv{00:43:34}，\tv{00:43:39}。按 $\rho$-移位的局部坐标把余权格与 Whittaker 双商对应为
+\[
+\dot N(K_x)\backslash\dot G(K_x)/\dot G(\mathcal O_x)\cong\Lambda,\qquad
+\dot N(K_x)t_x^\lambda\dot G(\mathcal O_x)\longleftrightarrow\lambda,
+\]
+则显式公式为 \tv{00:43:55}，\tv{00:44:08}，\tv{00:44:15}，\tv{00:44:35}
+\[
+W_{\gamma,x}(t_x^\lambda)=
+\begin{cases}
+q_x^{-\sum_{i=1}^{n}(i-1)\lambda_i}\Tr(\gamma,V^\lambda),&\lambda\ \text{支配},\\[2pt]
+0,&\lambda\ \text{不支配},
+\end{cases}
+\]
+其中 $V^\lambda$ 是 $\checkG$ 的最高权 $\lambda$ 不可约表示，对 $\mathrm{GL}_n$ 即 $\checkG=\mathrm{GL}_n$ 的相应 Schur 函子作用于 $\gamma$ \tv{00:44:48}，\tv{00:45:08}，\tv{00:45:15}，\tv{00:45:25}。对一般约化群，把 $\mathrm{GL}_n$ 换成 $\checkG$，指数换成一个只依赖根 datum 的组合数，同一公式成立 \tv{00:45:34}，\tv{00:45:47}，\tv{00:45:59}，\tv{00:46:03}。
+
+\paragraph{为何非支配时为零．}Whittaker 双商是余权格。$\dot N(K_x)$ 在单个双陪集 $\dot N t_x^\lambda\dot G(\mathcal O_x)$ 上传递作用，故支撑在该双陪集上的 Whittaker 函数至多差一个标量；存在非零者当且仅当 $\dot N$ 在 $t_x^\lambda$ 的稳定子落在特征 $\Psi_x$ 的核中。这是纯组合条件，算出来等价于 $\lambda$ 支配；不支配时任何 Whittaker 函数在该双陪集恒为零 \tv{00:46:18}，\tv{00:46:32}，\tv{00:46:44}，\tv{00:47:11}，\tv{00:47:26}，\tv{00:47:38}，\tv{00:47:56}，\tv{00:48:02}，\tv{00:48:08}。有非零值后，Hecke 特征性加上唯一性便给出上述显式值 \tv{00:48:20}，\tv{00:48:28}，\tv{00:48:31}。
+
+\paragraph{几何化预告．}这个局部定理的范畴化就是几何 Casselman--Shalika：在 $\rho$-移位仿射 Grassmann 形 $\dot\Gr_{G,x}$ 上取 Whittaker 反常层范畴，有幺半/张量等价
+\[
+\Wh(\dot\Gr_{G,x})\ \simeq\ \Rep(\checkG),\qquad
+\D_{\mathrm{Wh}}(\dot\Gr_{G,x})\ \simeq\ D^b(\Rep(\checkG)).
+\]
+讲者说它把“最高权 $\lambda$ 的不可约表示”变成“某个球面轨道上的 IC/干净延拓层”，正对应公式中 $\Tr(\gamma,V^\lambda)$ 的线性化；以后会看到更多 \tv{00:48:31}，\tv{00:48:41}，\tv{00:49:03}，\tv{00:49:20}。他随后提议休息并转入整体图景 \tv{00:49:20}。
+
+\subsection{整体 Whittaker 函数、mirabolic Fourier 变换与自守性}
+\textbf{本节要回答的问题：} 局部 Whittaker 特征函数如何拼成整体对象？它如何变成经典自守函数，剩下哪一步是几何方法要越过的？
+
+\paragraph{整体 Whittaker 特征函数．}把局部特征相乘，得整体特征 $\Psi=\prod_x\Psi_x:\dot N(\A)\to\overline{\mathbb Q}_\ell^\times$；由留数定理它在 $\dot N(F)$ 上平凡，故可在整体商上谈 Whittaker 等变函数 \tv{00:49:35}，\tv{00:50:24}，\tv{00:50:39}。局部定理的整体推论是：存在唯一归一化的非分歧 Hecke 特征 Whittaker 函数 $W$ 在 $\dot G(\A)$ 上，满足 $W(1)=1$、
+\[
+W(gh)=W(g)\ (h\in\dot G(\mathcal O)),\qquad
+W(ug)=\Psi(u)W(g)\ (u\in\dot N(\A)),
+\]
+且对每个闭点 $x$、每个 $d$ 是 Hecke 算子 $T_x^d$ 的特征向量；采用经典归一化时特征值为
+\[
+T_x^dW=q_x^{d(n-d)/2}\Tr\!\bigl(\wedge^d\sigma(\Frob_x)\bigr)W
+\]
+\noindent（见 \tv{00:50:24}，\tv{00:51:05}，\tv{00:51:11}，\tv{00:51:20}）
+取局部参数 $\gamma_x$ 对应于 $\sigma$ 的归一化 Satake 参数，则
+\[
+W_\sigma:=\sideset{}{'}\prod_{x\in|X|}W_{\gamma_x,x}
+\]
+是一个定义良好的限制直积，并且整体唯一性/局部唯一性使任何这种非分歧 Hecke 特征 Whittaker 函数都必为这样的乘积 \tv{00:51:48}，\tv{00:52:05}，\tv{00:52:17}，\tv{00:52:27}，\tv{00:52:38}，\tv{00:52:44}，\tv{00:53:00}。
+
+因此，如果把经典自守函数的双商换成 Whittaker 商 $(\dot N(\A),\Psi)\backslash\dot G(\A)/\dot G(\mathcal O)$，Hecke 特征函数立刻唯一存在（归一化固定后）——但自守函数定义在更小的左商 $G(F)\backslash G(\A)$ 上，左不变群更大，仍需证明下降 \tv{00:53:08}，\tv{00:53:13}，\tv{00:53:21}，\tv{00:53:38}，\tv{00:53:45}。
+
+\paragraph{mirabolic Fourier 变换．}讲者引入 $\mathrm{GL}_n$ 的 mirabolic 子群
+\[
+Q_1=\left\{\begin{pmatrix} A&v\\ 0&1\end{pmatrix}\ \middle|\ A\in\mathrm{GL}_{n-1},\ v\in K^{n-1}\right\}
+\subset\mathrm{GL}_n,
+\]
+他说这是一类特殊但极其重要的子群；很多关于 $\mathrm{GL}_n$ 的定理只能用 mirabolic 子群证明，若找到一般约化群的替代品就可能推广 \tv{00:54:54}，\tv{00:55:54}，\tv{00:56:07}，\tv{00:56:30}，\tv{00:57:02}。著名的 Whittaker 展开/Fourier 变换定理断言有典范同构 \tv{00:54:54}，\tv{00:55:02}，\tv{00:57:15}：
+\[
+\phi:\ C^\infty\!\bigl((\dot N(\A),\Psi)\backslash\dot G(\A)\bigr)
+\xrightarrow{\ \sim\ }\ C^\infty\!\bigl(\dot Q_1(F)\backslash\dot G(\A)\bigr)_{\mathrm{cusp}},
+\]
+它把 Whittaker 函数 $W$ 送到对 mirabolic 子群的左平均：
+\[
+\phi(W)(g)=\int_{(\dot Q_1(F)\cap\dot N(F))\backslash\dot Q_1(F)} W(hg)\,dh
+=\sum_{\gamma\in \dot N(F)\backslash\dot Q_1(F)}W(\gamma g).
+\]
+更精确地说，因 $W$ 已关于 $\dot N(F)$ 等变，积分定义在 $(\dot Q_1(F)\cap\dot N(F))\backslash\dot Q_1(F)$ 上；等价地按左陪集求和 \tv{00:57:17}，\tv{00:57:30}，\tv{00:57:42}，\tv{00:57:52}，\tv{00:58:07}，\tv{00:58:13}。由于 $\Psi$ 非平凡且 $W$ 的右不变性等，该积分/和实际化为有限和，可以显式计算；但结果极其困难，这正是 $\mathrm{GL}_n$ 函数域的 Ramanujan/Lafforgue 型定理直到二十一世纪才证、而非 1980 年代的原因 \tv{00:58:17}，\tv{00:58:22}，\tv{00:58:30}，\tv{00:58:38}，\tv{00:58:43}。
+
+\paragraph{整体自守性还差哪一步．}讲义 \S3.5 把上述提升归于 Piatetski-Shapiro--Shalika 自守性定理：对归一化 Hecke 特征解 $W_\sigma$，$\phi(W_\sigma)$ 不仅左 $\dot Q_1(F)$-不变，而且实际上左 $\dot G(F)$-不变，于是得到尖点 Hecke 特征函数 $f_\sigma=\phi(W_\sigma)$ \tv{00:59:26}，\tv{00:59:49}，\tv{01:00:43}，\tv{01:00:51}。讲者按逻辑拆开：$W_\sigma$ 已满足全部 Hecke 特征性；$\phi$ 是典范同构，给出 mirabolic 尖点函数；唯一还缺的是从 $Q_1(F)$-不变升到完整 $G(F)$-不变。若承认完整自守性，$f_\sigma$ 就只能是那个经典尖点 Hecke 特征函数；早在 1990 年代人们已知证明 $\mathrm{GL}_n$ 函数域经典猜想只需证此下降 \tv{01:01:04}，\tv{01:01:11}，\tv{01:01:17}，\tv{01:01:22}，\tv{01:01:28}，\tv{01:01:35}。这正是几何/FGKV 方法要接住的地方。
+
+\zm{整体 Whittaker 定理的 $q_x^{d(n-d)/2}\Tr(\wedge^d\sigma(\Frob_x))$ 写法与讲义 \S3.5 p.21 一致，是含 $\sigma$ 的经典归一化；局部公式用 $\gamma$、指数 $-d(d-1)/2$。mirabolic 群有的作者把最后对角元换成任意 $a\in k^\times$，课堂与讲义取右下角为 $1$ 的子群。$\phi$ 的求和公式按讲义 p.22 为 $\sum_{\gamma\in\dot N(F)\backslash\dot Q_1(F)}W(\gamma g)$；由 $W$ 的左 $N(F)$-等变，等价地是在 $(\dot Q_1(F)\cap\dot N(F))\backslash\dot Q_1(F)$ 上的积分。}
+
+\subsection{几何版大图：Whittaker 范畴、手征同调与谱侧局部系统}
+\textbf{本节要回答的问题：} 把上述经典链条逐项换成层与范畴，得到什么？为什么 Whittaker 模型是连接 $\Bun_G$ 与 $\LocSys_{\checkG}$ 的桥？
+
+讲者说几何故事时间不够给精确定义，只讲大图景 \tv{01:04:00}，\tv{01:04:03}。回忆局部 Whittaker 范畴的等价 $\Wh(\dot\Gr_{G,x})\simeq\Rep(\checkG)$：一边是带 Whittaker 等变的球面层范畴，一边是对偶群的表示；这是 Casselman--Shalika 公式的几何化/范畴化 \tv{01:04:14}，\tv{01:04:21}，\tv{01:04:31}，\tv{01:04:39}，\tv{01:04:44}，\tv{01:04:47}，\tv{01:05:03}。在几何侧，$\Gr_G$ 是 $G(K_x)/G(\mathcal O_x)$ 的代数几何化身；它无限维，直到高阶范畴工具成熟才能直接书写。更具体的等价是：最高权 $\lambda$ 的不可约表示对应到由 $\dot N(K_x)\pi_x^\lambda\dot G(\mathcal O_x)$ 所标号轨道上的 IC（干净）延拓层——其 $!$ 与 $*$ 延拓相同，无需额外选择 \tv{01:05:06}，\tv{01:05:18}，\tv{01:05:42}，\tv{01:05:49}，\tv{01:05:52}，\tv{01:06:09}，\tv{01:06:16}，\tv{01:06:32}，\tv{01:06:45}，\tv{01:06:55}。这就是几何 Casselman--Shalika 对应。
+
+\paragraph{从局部到整体：手征同调．}让 $x$ 遍历曲线 $X$ 的闭点，把局部 Whittaker 范畴沿曲线作“范畴积分”，即手征同调（chiral homology）或因子分解同调（factorization homology）\tv{01:07:10}，\tv{01:07:14}，\tv{01:07:24}，\tv{01:07:27}，\tv{01:07:32}，\tv{01:07:36}，\tv{01:07:44}。局部等价 $\Wh\simeq\Rep$ 积分后给
+\[
+\int_X^{\mathrm{ch}}\Wh(\dot\Gr_{G,x})\ \simeq\ \int_X^{\mathrm{ch}}\Rep(\checkG),
+\]
+左侧期望是全局 Whittaker 商上层的范畴，即经典整体 Whittaker 模型的层论替代；右侧按定义/由形式性质对应到谱侧局部系统模叠上的（导出）拟凝聚层 $\operatorname{QCoh}(\LocSys_{\checkG})$（严格说需要适当的导出/受限版本）\tv{01:07:51}，\tv{01:08:04}，\tv{01:08:15}，\tv{01:08:23}，\tv{01:08:37}，\tv{01:08:44}，\tv{01:08:55}。
+
+\paragraph{整体 Whittaker 展开与尖点层．}几何侧还有 Whittaker 展开函子 $\operatorname{Av}_!$，把整体 Whittaker 范畴送到 mirabolic 尖点层范畴；对 $G=\mathrm{GL}_n$ 讲者说这一步可以证明是等价，并将在下一次用 Fourier 变换说明 \tv{01:09:20}，\tv{01:09:27}，\tv{01:09:48}，\tv{01:10:26}，\tv{01:10:33}，\tv{01:10:41}。mirabolic 商 $\dot Q_1(F)\backslash\dot G(\A)/\dot G(\mathcal O)$ 的几何意义（课堂口述）是：曲线上的 $\mathrm{GL}_n$-丛/向量丛配一个泛型约化，展开后就是秩 $n$ 向量丛连同其一个泛型截面（generic section）\tv{01:09:55}，\tv{01:10:02}，\tv{01:10:07}，\tv{01:10:12}，\tv{01:10:15}，\tv{01:10:18}。它是经典同构 $\phi:C^\infty_{\Wh}\simeq C^\infty_{Q_1,\mathrm{cusp}}$ 的几何版本 \tv{01:10:26}。
+
+由常项消失的尖点条件，$\Bun_G$ 上的尖点层范畴可嵌入 mirabolic 尖点/Whittaker 范畴；如果能比较两侧的本质像（essential images），就得到范畴化几何 Langlands 等价 \tv{01:11:07}，\tv{01:11:15}，\tv{01:11:20}，\tv{01:11:49}，\tv{01:11:55}，\tv{01:12:04}。谱侧的可约局部系统使模叠奇异，所以只能在适当的意义下限制到不可约/受限部分；这正是第一讲提到的范畴猜想 \tv{01:12:11}，\tv{01:12:18}，\tv{01:12:27}。本讲描绘的是纲领图景，不是该猜想的证明。
+
+\subsection{FGKV 的现代解读：从谱侧摩天层到 $\Aut_E$ 与历史路线}
+\textbf{本节要回答的问题：} 有了上面的大图，FGKV 定理的“造 $\Aut_E$”在范畴语言中变成哪条路径？当年的困难是什么？
+
+讲者总结：从曲线上的任意局部系统 $\sigma$（谱侧一个点）出发，在 $\operatorname{QCoh}(\LocSys_{\checkG})$ 中取其摩天层 $\delta_\sigma$；经局部--整体手征同调/几何 Casselman--Shalika 把它送到 Whittaker 侧的函数/层，再沿 Whittaker 展开下降到（或检验其落在）$\Bun_G$ 上的尖点层；若下降成功，所得对象就是以 $\sigma$ 为特征值的 Hecke 特征层 $\Aut_E$。这正是 FGKV 定理的现代语言版本：Whittaker 模型充当局部系统与 Hecke 特征层之间的桥 \tv{01:12:32}，\tv{01:12:40}，\tv{01:12:43}，\tv{01:12:50}，\tv{01:12:55}，\tv{01:13:01}，\tv{01:13:07}。
+
+他回顾历史：FGKV 那个年代还无法直接研究这些整体 Whittaker 商/泛型约化的模空间——它们不是通常有限型的代数叠，只是代数叠的适当商，行为看似不可控；现代同调/高阶范畴方法才使它们可被处理 \tv{01:13:07}，\tv{01:13:20}，\tv{01:13:29}，\tv{01:13:34}，\tv{01:13:49}，\tv{01:13:53}。因此 FGKV 只能把每个对象替换成非常相似的有限型模型：例如上述“秩 $n$ 向量丛配一个泛型截面”的商，他们退而研究“秩 $n$ 向量丛配一个正则截面（regular section）”的有限型/适当开子栈，限制到开集并做繁琐的粘贴/比较，才能让证明落地 \tv{01:13:56}，\tv{01:14:10}，\tv{01:14:13}，\tv{01:14:18}，\tv{01:14:21}，\tv{01:14:25}，\tv{01:14:29}，\tv{01:14:32}，\tv{01:14:36}，\tv{01:14:42}。讲者说如果今天重写 FGKV，就可以用这套现代语言代替那些 ad hoc 模型；接下来的课会尝试说明 \tv{01:14:42}，\tv{01:14:44}。
+
+\paragraph{下次预告．}下节课先用 Fourier 变换解释整体 Whittaker 展开/比较同构的证明，然后回到 FGKV 原文的经典方法；若有时间，再讲如何用现代范畴方法重写 \tv{01:14:51}，\tv{01:15:02}，\tv{01:15:10}，\tv{01:15:18}。他重申今天只讲大图，很多几何定义留到以后 \tv{01:04:00}，\tv{01:15:25}。
+
+\zm{本小节是讲者的纲领性叙述而非严格定理链。$\delta_\sigma$、Whittaker 范畴、手征同调与 $\operatorname{QCoh}$ 的精确导出/受限版本、$!$ 与 $*$ 的取法均未在本次课逐一定义；讲义 \S3.6 以图示概括，后续 \S3.7--3.10 的 generic reduction、退化特征、迭代 Fourier 变换与凝聚层紧化等更细内容课堂没有展开，本导读不把它们冒充已讲内容。}
+
+\section{讲者留下的伏笔、问题与问答}
+\begin{itemize}
+\item \textbf{下一阶段的两条主线。} 先用在下次的 Fourier 变换证明 mirabolic Whittaker 展开同构；再讲 FGKV 的经典构造，业余时间才用现代范畴论重写。整体 Whittaker 商/泛型约化空间如何用现代同调代数几何处理，是本课程后续的技术核心 \tv{01:10:33}，\tv{01:14:42}，\tv{01:15:10}。
+\item \textbf{为什么限于几何不可约局部系统。} 问答中讲者说：若限制到不可约谱点，局部系统模叠非常光滑、行为很好；所有奇点来自可约局部系统，且可以坏得很严重 \tv{01:15:32}，\tv{01:15:41}，\tv{01:15:46}。Hecke 特征层会随局部系统作连续形变（范畴化几何 Langlands 的精神）；但讲者提醒在算术/正规化问题中不应直接考虑所有局部系统的全体，而应固定一个局部系统，考虑它的形式形变/受限变分，此时 Hecke 对应可形式地形变 \tv{01:15:55}，\tv{01:16:02}，\tv{01:16:24}，\tv{01:16:33}，\tv{01:16:35}，\tv{01:16:45}，\tv{01:17:01}，\tv{01:17:07}。
+\item \textbf{mirabolic 平均的商。} 有听众问左平均为何要商去与 $N$ 的交。讲者答：$W_\sigma$ 已对 $N(F)$ 等变，若在积分里再沿 $N(F)$ 平均就会重复计算；所以积分自然地定义在 $Q_1(F)/(Q_1(F)\cap N(F))$（等价地 $N(F)\backslash Q_1(F)$）的陪集上 \tv{01:17:43}，\tv{01:17:54}，\tv{01:17:58}，\tv{01:18:02}，\tv{01:18:09}。确认无更多问题后于约 \tv{01:18:20} 宣布下课；容器余下约 22 s 为收尾/无新内容。
+\item \textbf{历史轶事只作趣闻。} Whittaker 的词源与十九世纪 Fourier 特殊函数研究是讲者凭维基记忆的闲谈，他自己标注不确定 \tv{00:26:53}，\tv{00:27:09}；不应当作数学史定论。
+\end{itemize}
+
+\section{术语与记号简表}
+完整 36 条（含英文、等级、状态、依据、首现时刻）见 \texttt{source/terms.tsv}。其中 23 条引用库内既有术语，13 条为库内尚无、仅在本条登记的“新词待裁定”；遵循本栏隔离口径，没有回写 \texttt{01\_corpus\_zh/} 全局表。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}L{3.8cm}L{3.8cm}L{7.3cm}@{}}
+\toprule
+英文 / 记号 & 中文 & 本讲用法（时间锚点）\\
+\midrule
+\endhead
+Whittaker function & Whittaker 函数 & $W(ug)=\Psi_x(u)W(g)$ 等变条件 \tv{00:28:40}\\
+Whittaker character & Whittaker 特征 & 典范非退化特征 $\Psi_x:\dot N(K_x)\to\overline{\mathbb Q}_\ell^\times$ \tv{00:28:11}\\
+Whittaker model & Whittaker 模型 & 以 Whittaker 函数实现的模型 \tv{00:28:40}\\
+Whittaker category & Whittaker 范畴 & 局部 $\Wh(\dot\Gr_{G,x})\simeq\Rep(\checkG)$ \tv{00:48:31}\\
+Whittaker sheaf & Whittaker 层 & 几何 Whittaker 范畴中的层 \tv{01:07:51}\\
+generic character & 一般特征标 & 非平凡泛型特征，在 $T(K_x)$ 下等价 \tv{00:29:59}\\
+rho-shift & $\rho$-移位 & 给群元素加微分形式次数，使留数典范 \tv{00:34:03}\\
+Casselman--Shalika formula & Casselman--Shalika 公式 & 局部 Whittaker 特征函数的显式值 \tv{00:43:34}\\
+cuspidal & 尖点 & 所有真抛物常项消失 \tv{00:09:31}\\
+cuspidal representation & 尖点表示 & 与尖点 Hecke 特征函数对应的自守表示 \tv{00:24:11}\\
+constant term functor & 常数项函子 & $\CT_!=q_!p^*$ \tv{00:09:12}\\
+parabolic subgroup & 抛物子群 & 真抛物 $P\subsetneq G$ \tv{00:08:28}\\
+unipotent radical & 幂幺根 & 抛物子群 $P$ 的幂幺根 $U$ \tv{00:08:53}\\
+Borel subgroup & Borel 子群 & $N$ 是其幂幺根 \tv{00:27:36}\\
+unipotent & 幂幺 & $N$ 的极大幂幺子群 \tv{00:27:36}\\
+residue field & 剩余域 & $k(x)$，大小 $q_x$ \tv{00:15:11}\\
+canonical bundle & 典范丛 & $\Omega_x$；$\rho$-移位里出现 $\Omega_x^{\otimes(j-i)}$ \tv{00:33:29}\\
+Tate twist & Tate扭转 & 中心 Tate 扭调节两套归一化 \tv{00:18:03}\\
+unramified & 非分歧 & $W_{\gamma,x}$ 右 $G(\mathcal O_x)$-不变 \tv{00:41:24}\\
+Hecke operator & Hecke 算子 & 局部/整体积分算子 $T_x^d$ 与几何 $H_i^n$ \tv{00:02:07}\\
+Hecke eigensheaf & Hecke 特征层 & $\Aut_E$；FGKV 存在性目标 \tv{00:07:12}\\
+perverse sheaf & 反常层 & 几何 Whittaker/Satake 所用层范畴 \tv{00:04:33}\\
+local system & 局部系统 & 谱侧数据 $E$ 或 Galois 表示 $\sigma$ \tv{00:06:26}\\
+geometric Satake & 几何 Satake & 局部 Whittaker 版本的来源 \tv{01:04:21}\\
+affine Grassmannian & 仿射 Grassmann 形 & $\dot\Gr_{G,x}=\dot G(K_x)/\dot G(\mathcal O_x)$ 的几何化身 \tv{01:05:03}\\
+mirabolic subgroup & mirabolic 子群 & $Q_1=\left(\begin{smallmatrix}\mathrm{GL}_{n-1}&V\\0&1\end{smallmatrix}\right)$ \tv{00:54:54}\\
+Whittaker expansion & Whittaker 展开 & 沿 $Q_1$ 左平均的 Fourier 变换 $\phi$ \tv{00:54:54}\\
+automorphy theorem & 自守性定理 & Piatetski-Shapiro--Shalika 提升到 $G(F)$-不变 \tv{00:59:26}\\
+Fourier transform & Fourier 变换 & 整讲核心类比；几何侧下次再证 \tv{00:27:21}\\
+restricted product & 限制直积 & $W_\sigma=\prod'_xW_{\gamma,x}$ \tv{00:51:48}\\
+chiral homology & 手征同调 & $\int_X^{\mathrm{ch}}\Wh(\dot\Gr_{G,x})$ \tv{01:07:27}\\
+factorization homology & 因子分解同调 & 手征同调的因子分解同调语言 \tv{01:07:29}\\
+quasi-coherent sheaves & 拟凝聚层 & 谱侧 $\operatorname{QCoh}(\LocSys_{\checkG})$ \tv{01:08:37}\\
+generic section & 泛型截面 & mirabolic 约化的口述描述 \tv{01:10:12}\\
+regular section & 正则截面 & FGKV 当年用的有限型替代模型 \tv{01:14:21}\\
+categorical geometric Langlands & 范畴化几何 Langlands & 比较尖点层与谱侧的本质像 \tv{01:12:18}\\
+\bottomrule
+\end{longtable}
+\end{center}
+\noindent 上表 36 条与 TSV 一一对应；其中既有库内定译的条目均未改全局表，新词仅在本条登记待裁定。
+
+\section{时间轴（17 段，另见 \texttt{source/timeline.jsonl}）}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}L{3.0cm}L{10.9cm}@{}}
+\toprule
+时间区间 & 主题（kind）\\
+\midrule
+\endhead
+00:00:00--00:06:06 & 开场复习：Hecke 栈、归一化算子与首算子推出全部极小算子（intro）\\
+00:06:06--00:10:29 & FGKV 定理目标、几何不可约局部系统与常项尖点定义（theorem）\\
+00:10:29--00:17:25 & 经典 Hecke 积分算子、特征函数与 $\wedge^d\sigma$ 迹（background）\\
+00:17:25--00:22:12 & 归一化两套习惯：Tate 扭、Verdier 对偶与中心平移（convention）\\
+00:22:12--00:26:39 & 经典尖点、Lafforgue 定理与 Whittaker 归一化动机（background）\\
+00:26:39--00:31:17 & Whittaker 词源、最大幂幺子群与 Whittaker 等变函数（def）\\
+00:31:17--00:40:11 & 留数、典范线丛与 $\rho$-移位；典范特征 $\Psi_x$（def）\\
+00:40:11--00:48:31 & 局部 Whittaker 特征函数、Casselman--Shalika 公式及支配性（theorem）\\
+00:48:31--00:49:35 & 几何 Casselman--Shalika 范畴化预告、提议休息（spoiler）\\
+00:49:35--00:54:54 & 整体 Whittaker 特征函数与限制直积 $W_\sigma$（global）\\
+00:54:54--01:01:42 & mirabolic 子群、Fourier 变换 $\phi$、自守性与剩余下降步骤（theorem）\\
+01:01:42--01:04:00 & 听众追问、泛型特征的选择与经典故事收尾（qa）\\
+01:04:00--01:07:10 & 几何 Whittaker 范畴与局部 Casselman--Shalika 的层论版本（geometry）\\
+01:07:10--01:09:20 & 手征同调/因子分解同调与谱侧局部系统的拟凝聚层（roadmap）\\
+01:09:20--01:12:32 & GL$_n$ 的 mirabolic 展开、泛型截面与范畴化几何 Langlands 图景（roadmap）\\
+01:12:32--01:15:25 & FGKV 现代解读：摩天层经 Whittaker 下降到 $\Aut_E$ 与历史障碍（synthesis）\\
+01:15:25--01:18:42 & 问答：不可约谱点的光滑性、形式形变与平均的商；下课（qa）\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{方法与可信度：这是怎样的一份 B 级整理}
+\begin{itemize}
+\item \textbf{实测与取流。}PACM 课程页所列公开文件 \texttt{2023.10.17.mp4} 本地只读副本大小 203{,}896{,}782 B；PyAV 读得 H.264 640$\times$360、25 fps、AAC 单声道，容器 4{,}722.24 s。录像日期戳为 2023-10-17，开场黑板写“Lecture 5: Whittaker”，并回顾两周前的 Lecture 4；与 \texttt{VLN-017} 的停课通知及“下次讲 Whittaker”衔接。
+\item \textbf{ASR 只作定位。}faster-whisper large-v3 用 CUDA float16、1800 s 分块、断点续跑，3 块共 838 段、约 7{,}492 词；原始 JSON/SRT 只在 \texttt{\_local/asr/}。误听举例：Whittaker → “V. Tucker/retiker/take-engine/typical”，cuspidal → “capital/hospital”，Casselman--Shalika → “Kashima-Schnakel”，mirabolic → “miraculous/mirror-phonic”，parabolic → “power/parabolic”混用，chiral homology → “chiral/trial homogeneity”，Lafforgue → “Laforgue/the book”，Frobenius → “flobbiness”，Tate → “take/tape/tip”。因此绝不把 ASR 当逐字稿或英文引文；本条目只发布自撰中文、术语、时间轴与脚本。
+\item \textbf{关键帧与只读讲义互证。}本机在 \texttt{\_local/frames/} 留有等距探针帧及 00:00:59、00:15:59、00:29:59、00:49:59、01:09:59 等原帧，核读了开场标题、FGKV 定理/尖点定义、经典 Hecke 特征函数、局部 Casselman--Shalika 及几何 Whittaker 转化。公式用课程主页链接的戴文晗记录、2025-08-08 修订讲义（85 页）第 3 章 \S3.1--3.6，并渲染 pp.21--22 逐式复核；超出课堂口述的精确化均标“整理者按”。讲义 \S3.7--3.10 比课堂更细，未冒充已讲。
+\item \textbf{B 级、不升 A。}全部转述配容器时间；但没有逐句人工回听，也没有做 30 处系统逐符号公式抽核。后半几何大图讲者明确未给精确定义，本导读只作路线示意，不断言技术性命题（如各类导出层/受限谱模叠的具体版本）已在本讲证明。
+\item \textbf{隔离与权利。}全部发布物在 \path{13_lecture_notes/VLN-018_chen2023_introgl_p4/}；PACM 权利口径仅许自撰中文导读、术语、章节时间轴，不转载原文/截图、不出逐字稿。录像、参考 PDF/渲染页、帧图、ASR 仅在本机 \texttt{\_local/}（gitignore 命中、未跟踪）。未改 \texttt{01\_corpus\_zh}、\texttt{08\_source\_code}、\texttt{datasets} 或相邻条目。
+\end{itemize}
+
+\section{讲次衔接、范围与两晚时长核验}\label{sec:align}
+\begin{itemize}
+\item 队列 V17 的“陈麟 2023 IntroGL 第 4 讲”是 PACM 上传第 4 条的账本标签；录像日期 2023-10-17，黑板自题“Lecture 5: Whittaker”。上一录像 \texttt{VLN-017}（2023-09-28，课堂第 4 讲）末尾预告停课两周、10 月 17 日进入 Whittaker，本讲正是该次课。课程主页把“Whittaker”“Whittaker II”列为后续两讲标题；本录像只完成第一个 Whittaker 导论，未进入 Laumon 层、Fourier 变换技术证明或 \S3.7 后的退化特征/紧化细节。
+\item 本讲前半是经典导览（Hecke 算子、自守表示、Whittaker 函数与 Casselman--Shalika），后半是范畴化纲领，并非完整证明 FGKV。它解释为什么 Whittaker 归一化应产生唯一 Hecke 特征层，并把问题化为整体自守性/本质像比较；真正的证明在后续课程与 FGKV 原文。
+\item 今晚两单元为本条与 \texttt{VLN-017}：实测 4{,}722.24 s（78.70 min）＋5{,}609.80 s（93.50 min）＝10{,}332.04 s ＝172.20 min $\le180$ min；二者均实体黑板、B 级、只中文导读。第一单元 \texttt{VLN-017} 已完成并通过自检后才开做本条；本条状态以队列最终落盘为准。
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{video} Lin Chen, \emph{Introduction to Geometric Langlands Theory}, Lecture 5: Whittaker, 清华大学 2023 年秋课程，PACM 录像 \texttt{2023.10.17.mp4}（2023-10-17，实测 4{,}722.24 s）。\url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}。
+\bibitem{notes} Lin Chen (notes taken by Wenhan Dai), \emph{Introduction to Geometric Langlands Theory}, 课程讲义，2025-08-08 修订，第 3 章 \S3.1--3.6, pp.19--22（只读对照；\S3.7 以后课堂未展开）。\url{https://windshower.github.io/linchen/teaching/f2023.html}；\url{https://dai-wenhan.github.io/blurbs/LinChenGLC2023.pdf}。
+\bibitem{prev} 本仓视频条目 \texttt{VLN-017\_chen2023\_introgl\_p3}（PACM 2023-09-28 Lecture 4 中文导读，v1.0，2026-12-19）。
+\end{thebibliography}
+
+\end{document}

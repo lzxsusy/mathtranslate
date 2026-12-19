@@ -80,6 +80,8 @@
 | [VLN-014](VLN-014_neitzke2013_wallcrossing/) | Andrew Neitzke（UT Austin） | Introduction to wall-crossing, in physics and differential equations（IHÉS，2013-11-07，投影＋黑板） | 02:07:37 | —（固定机位报告厅；关键帧核读 18 处，作者 2011 旧讲义非本 deck） | 227 条英中分段 | B | [PDF](VLN-014_neitzke2013_wallcrossing/notes/VLN-014_穿墙现象导论_中译讲记_v1.pdf) |
 | [VLN-015](VLN-015_moore2026_gaugedwzw/) | Gregory Moore（Rutgers） | Topological Sector of the Gauged WZW Model（IAS，2026-11-30，投影幻灯片） | 00:59:23 | —（投影幻灯片；284 个变化候选，无公开 deck） | 69 条英中对照 | B | [PDF](VLN-015_moore2026_gaugedwzw/notes/VLN-015_规范WZW模型的拓扑扇区_中译讲记_v1.pdf) · [英中对照](VLN-015_moore2026_gaugedwzw/source/VLN-015_en_zh.md) |
 | [VLN-016](VLN-016_sun2019_congruence/) | Binyong Sun（中科院数学与系统科学研究院；与 Jian-Shu Li 合作） | Low degree cohomologies of congruence groups（IMS–NUS，2019-01-02，投影幻灯片） | 00:50:16 | 34 页官方同题讲义（仅核对，原页不入库） | 43 条英中对照 | B | [中译讲记 PDF](VLN-016_sun2019_congruence/notes/VLN-016_notes_zh_v1.pdf) · [英中对照](VLN-016_sun2019_congruence/source/VLN-016_en_zh.md) |
+| [VLN-017](VLN-017_chen2023_introgl_p3/) | 陈麟（Lin Chen，清华 YMSC） | Introduction to Geometric Langlands Theory · PACM 上传第 3 条（2023-09-28，课堂自题第 4 讲 Hecke eigenproperty；实体黑板） | 01:33:30 | —（黑板手写；无投屏） | —（中文导读；原始 ASR 仅本地） | B | [10 页 PDF](VLN-017_chen2023_introgl_p3/notes/VLN-017_讲义导读_v1.pdf) · [元数据/时间轴/术语](VLN-017_chen2023_introgl_p3/README.md) |
+| [VLN-018](VLN-018_chen2023_introgl_p4/) | 陈麟（Lin Chen，清华 YMSC） | Introduction to Geometric Langlands Theory · PACM 上传第 4 条（2023-10-17，课堂自题第 5 讲 Whittaker；实体黑板） | 01:18:42 | —（黑板手写；无投屏） | —（中文导读；原始 ASR 仅本地） | B | [12 页 PDF](VLN-018_chen2023_introgl_p4/notes/VLN-018_讲义导读_v1.pdf) · [元数据/时间轴/术语](VLN-018_chen2023_introgl_p4/README.md) |
 
 「页数」是录像里 deck 的实际页数；"块数"是按讲者翻页与逐步显示（build）折叠后的内容块数。
 两者不等是正常的：讲者常在同一页停很久，也会一口气翻过去。黑板类（`BLK-`）没有讲义页，

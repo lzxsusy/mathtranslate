@@ -1,0 +1,384 @@
+% !TEX program = xelatex
+% VLN-017 讲义导读：Introduction to Geometric Langlands Theory（陈麟 2023 秋，2023-09-28 录像）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md；PACM 权利口径：只出自撰中文导读，不出逐字稿。
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.2em,topsep=0.3em,leftmargin=1.6em}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.5em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tv}[1]{{\small\textcolor{black!60}{[t=#1]}}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small 整理者按：#1}\par\smallskip}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Hecke}{\operatorname{Hecke}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Perv}{\operatorname{Perv}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\IC}{\mathrm{IC}}
+\newcommand{\Lplus}{L^{+}}
+\newcommand{\LG}{LG}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Fq}{\mathbb{F}_{q}}
+\newcommand{\checkG}{\check{G}}
+\newcommand{\Ql}{\mathbb{Q}_{\ell}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\Std}{\operatorname{Std}}
+
+\title{\bfseries 视频讲义导读\\[2pt]
+\large Introduction to Geometric Langlands Theory\\[2pt]
+\normalsize 第 4 讲：Hecke eigenproperty（2023-09-28，PACM 上传第 3 条）\\[2pt]
+\normalsize 一个极小 Hecke 算子如何推出全部外幂特征性\\[2pt]
+\normalsize 陈麟（Lin Chen，清华大学丘成桐数学科学中心）}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}lp{12.1cm}@{}}
+\toprule
+编号 & VLN-017（视频语料队列 V16，seq 22；PACM 上传第 3 条）\\
+题名 & Introduction to Geometric Langlands Theory（2023 年秋清华大学课程）\\
+讲者/单位 & 陈麟（Lin Chen）／清华大学丘成桐数学科学中心（YMSC）\\
+日期/场合 & 2023-09-28（录像日期戳；标题板书“Lecture 4: Hecke eigenproperty”）；2023 秋清华课程课堂讲授\\
+来源 & PACM 课程录像页 \url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}；文件 \texttt{2023.9.28.mp4}\\
+时长 & \textbf{01:33:30}（PyAV 实测 5{,}609.80 s $\approx$ 93.50 min；时间轴取整数秒 0--5{,}609）\\
+视频规格 & H.264 640$\times$360，25 fps，AAC；固定机位实拍多块升降黑板，无投屏幻灯片\\
+形式/语言 & \textbf{实体黑板手写}；英语讲授；本导读为自撰中文，不发布逐字稿/英中对照\\
+提取日期 & 2026-12-19（PACM 取流、全片 GPU 转写、抽帧、整理与闸门）\\
+工具链 & Python 3.12 / PyAV / faster-whisper large-v3（CTranslate2，CUDA float16，4 块：3$\times$1800 s + 约 210 s）→ 关键帧与课程讲义只读对照 → XeLaTeX 两遍 → \texttt{verify\_delivery.py}\\
+质量等级 & \textbf{B（可用待校）}：691 个原始 ASR 片段、约 8{,}601 词只用于定位；远场 ASR 把 Hecke、Satake、Springer、torsion 等大量误听，公式按黑板关键帧与官方修订讲义 \S2.7--2.14 互证后重述；未逐句回听、未做 30 处逐符号抽核\\
+权利 & PACM 页声明不得商用、未经许可不得转载。仅自撰中文导读、术语与章节时间轴；\textbf{不出逐字稿/英中对照，不转载板书截图}。录像、抽帧、ASR、参考讲义只在 \texttt{\_local/}（不入仓）\\
+复核 & 2026-12-19：两遍 XeLaTeX 与交付自检；对照官方 2025-08-08 修订讲义第 2 章；仍为 B 级，引用前回录像或原讲义\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+本讲是课程第四讲，承接上次对 $\Bun_G$、Hecke 修改与极小 Hecke 算子的定义，专攻 $\mathrm{GL}_n$ 的 Hecke 特征性。讲者先把极小修改与外幂表示对应起来，借 Grothendieck 迹公式说明归一化算子为何应有经典特征函数；随后陈述并证明主线：若反常层 $\mathcal F$ 带第一个极小 Hecke 算子的特征同构，且该同构对两个不同点的交换是对称相容的，则所有 $\wedge^iE$ 的特征同构自动成立。证明把奇异退化用有序修改的 Springer 型消解拉开，利用符号等型分量提取外幂，最后由投影公式收口。全讲约在 1:26:00 结束讲授，余为问答与调课通知。
+
+\section{论证线：七步看懂本讲}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{定义并归一化。} 对 $\mathrm{GL}_n$ 的极小余权 $\omega_i=(1^i,0^{n-i})$，修改栈 $\Hecke_i^n$ 记录秩 $n$ 向量丛的长度 $i$ 挠商；算子先拉回再紧支前推，并作 $[d_i](d_i/2)$ 的移位--Tate 扭，$d_i=i(n-i)$ \tv{00:05:10}，\tv{00:07:02}，\tv{00:09:55}。
+\item \textbf{找到几何来源。} 相对仿射 Grassmannian 的 $\Lplus G$-轨道由支配余权标号；$\omega_i$ 对应闭轨道 $\Gr(i,n)$，其维数正是 $d_i$ \tv{00:13:38}，\tv{00:16:13}，\tv{00:17:27}。
+\item \textbf{读出函数论影子。} 迹函数把拉回变限制、紧支前推变积分，Tate 扭变 $q$ 的幂；特征多项式 $\det(1-\rho(\mathrm{Frob}_x)s)=\sum_i(-1)^i\operatorname{tr}(\mathrm{Frob}_x;\wedge^i\rho)s^i$ 解释为何特征性应给外幂 \tv{00:18:22}，\tv{00:21:35}，\tv{00:23:53}。
+\item \textbf{提出主命题。} 设 $\mathcal F$ 反常，且 $H_1^n(\mathcal F)\simeq E\boxtimes\mathcal F$ 在 $X^2-\Delta$ 上与交换两点的 $S_2$-作用相容；则对一切 $0\le i\le n$ 有 $H_i^n(\mathcal F)\simeq\wedge^iE\boxtimes\mathcal F$ \tv{00:25:34}，\tv{00:27:06}，\tv{00:30:00}。
+\item \textbf{用 Satake 找直觉，发现障碍。} 几何 Satake 下 $\wedge^i\mathrm{Std}$ 对应 $\omega_i$，而 $\wedge^i\mathrm{Std}$ 是 $\mathrm{Std}^{\otimes i}$ 的直和项；但仅从张量积分解不能直接得到几何算子的特征性，需在修改栈上实现反对称投影 \tv{00:36:15}，\tv{00:37:19}，\tv{00:39:56}。
+\item \textbf{紧化、消解、取符号分量。} 紧化 $\Mod_n^{-i}$ 记录任意长度 $i$ 挠商；按长度逐级加细为有序旗栈 $\widetilde{\Mod}_n^{-i}$，投到 $\Mod_n^{-i}$ 是 Springer 型消解，其 $\phi_!\IC$ 的中延拓与符号等型分量恰抽出极小核 \tv{00:41:33}，\tv{00:44:15}，\tv{01:00:00}，\tv{01:04:19}。
+\item \textbf{投影公式收口。} 把 $\mathcal F$ 拉回、与 Springer 层作张量再前推；投影公式把这一复合改写为 $i$ 次 $H_1^n$ 的对称化，取符号分量后得到 $\wedge^iE$，于是 $H_i^n(\mathcal F)\simeq\wedge^iE\boxtimes\mathcal F$ \tv{01:11:29}，\tv{01:16:10}，\tv{01:17:31}。讲者随后解释消解命题的局部化思路，并坦言其中两步约化尚未细查 \tv{01:22:46}。
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{极小 Hecke 算子与 $\Gr(i,n)$ 的几何来源}
+\textbf{本节要回答的问题：} $\mathrm{GL}_n$ 的“长度 $i$ 修改”究竟是什么？为什么定义里必须带一个看似多余的移位？$i(n-i)$ 又从何而来？
+
+讲者开场说明：上次对一般约化群 $G$ 只匆忙给出了特征性的定义，今天回到线性群 $\mathrm{GL}_n$，把它具体写实并开始构造 \tv{00:01:14}，\tv{00:01:59}。记 $\Bun_n=\Bun_{\mathrm{GL}_n}$。对 $0\le i\le n$，全局极小 Hecke 对应（修改栈）$\Hecke_i^n$ 带三个记号的对应：
+\[
+\Hecke_i^n\ \xrightarrow{\ \supp\ }\ X,\qquad
+\Hecke_i^n\ \xrightarrow{\ \overleftarrow h\ }\ \Bun_n,\qquad
+\Hecke_i^n\ \xrightarrow{\ \overrightarrow h\ }\ \Bun_n .
+\]
+一个 $S$-点含 $x:S\to X$ 以及秩 $n$ 向量丛的同构 $\mathcal V'\hookrightarrow\mathcal V$，其商 $\mathcal V/\mathcal V'$ 是支撑在 $\Gamma_x$ 上、长度 $i$ 的有限局部自由层；逐几何点即 $\mathcal V/\mathcal V'\simeq k(x)^{\oplus i}$ \tv{00:02:05}，\tv{00:03:01}，\tv{00:04:18}。讲者强调不要把“商同构于 $k(x)^{\oplus i}$”放进结构数据：它是所考虑修改子栈的\textbf{性质}；若把中间对象/细分结构一并记入，便会离开极小对应的轨道 \tv{00:03:34}，\tv{00:04:10}。
+
+归一化 Hecke 算子定义为
+\[
+H_i^n:\D(\Bun_n)\longrightarrow\D(X\times\Bun_n),\qquad
+H_i^n(\mathcal F):=(\supp,\overrightarrow h)_!\bigl(\overleftarrow h^*\mathcal F\bigr)[d_i](d_i/2),
+\quad d_i:=i(n-i).
+\]
+即先沿“修改前”投影拉回，再沿支撑与“修改后”的合并映射作前推，并作适当的移位与 Tate 扭 \tv{00:05:10}，\tv{00:05:47}，\tv{00:06:21}。对 $\mathrm{GL}_n$，$d_i=i(n-i)=\dim\Gr(i,n)$ 是修改栈两投影到 $\Bun_n$ 的共同相对维数 \tv{00:07:02}，\tv{00:07:20}。
+
+为什么不能把 $[d_i]$ 吸收到特征值里？讲者给出两点。第一，若只在等式两边同时移位，当然可约掉，但算子本身须是一个对\textbf{任意}特征值都有固定归一化的函子，不能随 $E$ 改变 \tv{00:08:02}，\tv{00:09:14}。第二，也是几何原因：$\mathcal F$ 取反常层时，沿相对维数 $d_i$ 的修改作 $!$-前推并配以 $[d_i]$ 的平移，才把拉回--前推的复合调整到保持反常 $t$-结构所需的中介扩张次数；少了这项，特征同构两边不再处在同一反常度数 \tv{00:09:55}，\tv{00:10:16}，\tv{00:10:46}。$i=0,n$ 时 $d_i=0$，端点给平凡修改；中间 $i=1,\dots,n-1$ 是真正的新算子。
+
+\zm{讲者口述里把 $[d_i]$ 与 Tate 扭分开说明；上面的合并写法依官方讲义 \S2.8 式，$(d_i/2)$ 的符号取决于上同调/Tate 扭约定。录像音轨把“perverse”“relative dimension”“Tate twist”多有误听，不能据 ASR 字面抄公式。}
+
+\paragraph{从环路群轨道到 $\Gr(i,n)$．}为什么只取 $\omega_i=(1^i,0^{n-i})$ 就够覆盖 $\mathrm{GL}_n$ 的全部极小算子？
+
+讲者回到上次的全局图景：相对仿射 Grassmannian $\Gr_{G,X}$ 沿无穷级主丛 $\Bun_G^\infty$ 作扭曲积，得到 $\Hecke_{G,X}\simeq\Gr_{G,X}\times^{\Lplus G_X}\Bun_G^\infty$（本讲简写为沿 $\Lplus G$ 的扭曲积）\tv{00:11:00}，\tv{00:11:26}。$\Lplus G$-稳定的 Schubert 子簇可同样扭曲；若轨道/闭 Schubert 簇由支配余权 $\lambda$ 标号，则记其全局对应为 $\Hecke_{G,X}^{\lambda}$ \tv{00:12:24}，\tv{00:12:59}，\tv{00:13:09}。
+
+对 $G=\mathrm{GL}_n$，支配余权是整数序列 $\lambda=(\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n)$，相应的 $\Lplus\mathrm{GL}_n$-轨道写成
+\[
+\Gr_n^\lambda=\Lplus\mathrm{GL}_n\cdot t^\lambda\cdot\Lplus\mathrm{GL}_n/\Lplus\mathrm{GL}_n
+\subset\Gr_n,\qquad t^\lambda=\operatorname{diag}(t^{\lambda_1},\dots,t^{\lambda_n}).
+\]
+轨道闭包含关系由支配序控制：$\lambda$ 对应的闭包落在 $\mu$ 的闭包中，当且仅当逐项部分和 $\sum_{r=1}^j\lambda_r\ge\sum_{r=1}^j\mu_r$（$1\le j<n$）\tv{00:13:38}，\tv{00:14:32}，\tv{00:15:16}。取特殊的极小余权
+\[
+\omega_i=(\underbrace{1,\dots,1}_{i},\underbrace{0,\dots,0}_{n-i}),\qquad \Gr_n^{\omega_i}\cong\Gr(i,n),
+\]
+它是其所处总次数为 $i$ 的分支中最小的支配余权，故轨道是闭的；作为普通 Grassmann 簇维数正是 $i(n-i)$ \tv{00:16:13}，\tv{00:16:57}，\tv{00:17:27}。把 $\Gr_n^{\omega_i}$ 沿 $\Bun_n^\infty$ 扭曲即回到 $\Hecke_i^n$，这从轨道一侧再次给出相对维数 $d_i$ \tv{00:17:08}，\tv{00:17:41}。讲者说，一般支配余权的修改可由这些基本闭轨道通过卷积生成；下面要证的正是只需检验第一极小 $\omega_1$ 便能得到全部 $\omega_i$ \tv{00:17:41}，\tv{00:38:59}。
+
+\zm{“极小余权”“支配序”及 $\Gr(i,n)$ 的识别按官方讲义 \S2.7--2.9 整理。黑板把 $\Gr_n^{\omega_i}$ 简写为 $\Gr(i,n)$，与只依赖 $i,n$ 的普通 Grassmann 簇同记；ASR 把“dominant co-weight / minuscule / closure”读得面目全非。}
+
+\subsection{函数论影子：迹公式、积分算子与特征多项式}
+\textbf{本节要回答的问题：} 一个层的 Hecke 特征同构为什么应当给出经典自守函数的 Hecke 特征性？为何右边一定是 $\wedge^i\rho$ 的迹？
+
+讲者用 Grothendieck 的“层--函数”字典解释动机：在有限域上取层的迹函数，拉回对应限制函数，紧支前推对应沿纤维积分，Tate 扭则把函数乘上 $q$ 的幂；特别地，几何 Frobenius 的归一化把 $q^{d_i/2}$ 放进算子，使左右两边的归一化一致 \tv{00:18:28}，\tv{00:18:49}，\tv{00:19:00}，\tv{00:20:16}。于是 $H_i^n$ 的迹函数就是通常的球面 Hecke 积分算子（带讲者强调的归一化因子）\tv{00:20:32}，\tv{00:20:38}。
+
+右侧 $\wedge^iE$ 的迹函数又是什么？设 $E$ 对应表示 $\rho$（几何点处取 Frobenius 元 $\mathrm{Frob}_x$）。讲者展开特征行列式
+\[
+\det\!\bigl(1-\rho(\mathrm{Frob}_x)s\bigr)
+ =\sum_{i=0}^{n}(-1)^i\operatorname{tr}\!\bigl(\mathrm{Frob}_x\mid\wedge^i\rho\bigr)s^i
+\]
+说明第一项是常数、一次项给 $\operatorname{tr}\rho$、二次项给 $\wedge^2\rho$ 的迹，依此类推；常数项对应 $i=0$，最高次对应行列式 \tv{00:21:35}，\tv{00:22:06}，\tv{00:23:06}，\tv{00:23:28}。因此若层上满足 $H_i^n(\mathcal F)\simeq\wedge^iE\boxtimes\mathcal F$，取迹即得左边积分算子的特征值等于右边的 $\operatorname{tr}(\mathrm{Frob}_x\mid\wedge^i\rho)$（按归一化）；换言之，$\mathcal F$ 的迹函数是局部系统 $E$ 的经典 Hecke 特征函数 \tv{00:23:53}，\tv{00:24:25}。这就是“几何特征性”命名的来由，也是 $H_1^n$ 一项不够、必须控制所有外幂的原因：这些特征值由表示论中的基本对称多项式组织 \tv{00:24:47}，\tv{00:25:04}。
+
+\zm{讲义 \S2.10 把局部归一拳写成 $T_x^i(f)(y)=q_x^{-d_i/2}\int_{\mathcal G_i}f(yg)\,dg$ 形式，并写 $\det(1-\rho(\mathrm{Frob}_x)s)=\sum(-1)^i\operatorname{tr}(\wedge^i\rho)s^i$。本导读只取讲者口述的“拉回限制、前推积分、Tate 扭乘幂”及特征多项式，不把某一归一化常数当作唯一约定。}
+
+\subsection{主命题：首算子的特征性加交换对称推出全部极小算子}
+\textbf{本节要回答的问题：} 假设只给 $i=1$ 的特征同构，它需要满足什么相容性，才能推出 $i=2,\dots,n$？
+
+讲者现在进入证明。设 $\mathcal F\in\Perv(\Bun_n)$，并给定同构
+\[
+\alpha:\ H_1^n(\mathcal F)\ \xrightarrow{\ \sim\ }\ E\boxtimes\mathcal F
+\quad\text{于 }\D(X\times\Bun_n).
+\]
+由于 $i=1$ 的修改在 $X$ 上随支撑点移动，可把 $H_1^n$ 看作一个在 $X$ 上参数化的函子；连续作用两次得到 $H_1^nH_1^n(\mathcal F)\in\D(X\times X\times\Bun_n)$。在 $X^2-\Delta$（两支撑点不同）上，两次初等修改的先后可交换：一个 $S$-点给三层向量丛 $\mathcal V''\subset\mathcal V'\subset\mathcal V$，两个长度一的商分别支撑在 $x,x'$，交换 $x,x'$ 即颠倒两次修改的次序 \tv{00:25:34}，\tv{00:28:42}，\tv{00:30:00}。因此左边有内在的 $S_2$-作用；右边 $E\boxtimes E\boxtimes\mathcal F$ 上则有交换两个 $E$ 的典范 $S_2$-作用 \tv{00:27:06}，\tv{00:27:13}。
+
+\paragraph{相容性假设．}讲者要求 $\alpha$ 在 $X^2-\Delta$ 上是 $S_2$-等变的；等价地，从 $\alpha$ 与交换次序的几何作用得到的两个同构必须一致 \tv{00:29:48}，\tv{00:31:07}，\tv{00:31:28}。迭代后，对 $i$ 个两两不同的点（$X^i-\Delta$ 上）得到 $S_i$-等变的同构
+\[
+(H_1^n)^i(\mathcal F)\big|_{X^i-\Delta}\ \simeq\ E^{\boxtimes i}\boxtimes\mathcal F\big|_{X^i-\Delta},
+\]
+其中 $S_i$ 置换各点以及对应的 $E$ 因子 \tv{00:31:36}，\tv{00:32:31}。
+
+\paragraph{主命题（讲者陈述）．}在上述归一化与 $S_i$-交换相容性下，对一切 $0\le i\le n$，
+\[
+H_i^n(\mathcal F)\ \simeq\ \wedge^iE\boxtimes\mathcal F
+\qquad\text{于 }\D(X\times\Bun_n).
+\]
+这就是上次预告的“第一极小算子推出全部极小算子” \tv{00:25:34}，\tv{00:26:58}，\tv{00:34:07}。
+
+讲者插入了关于“高阶相容性”的诚实提醒：在经典函数论中，人们往往默认局部算子的交换相容性而不写；在 $\mathrm{GL}_n$ 的反常层情形，可通过函子性默认这些高阶 coherence 自动成立（文献中未必逐条写出）。但一旦进入范畴化 Hecke 特征性、处理层的链复形时，交换数据本身就是结构的一部分，必须显式要求 \tv{00:32:01}，\tv{00:32:31}，\tv{00:32:48}，\tv{00:33:07}。本讲先集中证明上述 $\mathrm{GL}_n$ 的反常层命题。
+
+\subsection{几何 Satake 的启发：为什么“只验第一项”可信，又为何不能直接证明}
+\textbf{本节要回答的问题：} 从表示论看，$\wedge^i\mathrm{Std}$ 只是 $\mathrm{Std}^{\otimes i}$ 的直和项；能否由此一句话得到证明？
+
+讲者先复述几何 Satake 的输入：球面反常层范畴等价于对偶群的表示范畴，
+\[
+\Perv_{\Lplus G}(\Gr_G)\ \simeq\ \Rep(\checkG),\qquad
+\IC_{\overline{\Gr_G^\lambda}}\ \longleftrightarrow\ V_\lambda .
+\]
+对 $G=\mathrm{GL}_n$ 即 $\checkG=\mathrm{GL}_n$：标准表示 $\Std$ 对应 $\omega_1=(1,0,\dots,0)$，$\wedge^i\Std$ 对应 $\omega_i=(1^i,0^{n-i})$ \tv{00:36:15}，\tv{00:36:49}，\tv{00:37:03}。又因为 $\mathrm{GL}_n$ 的表示范畴由张量积生成，$\Std^{\otimes i}$ 分解成不可约张量幂的直和，而 $\wedge^i\Std$ 必作为其直和项出现 \tv{00:37:19}，\tv{00:37:49}，\tv{00:38:06}。
+
+若已知 $H_1^n$ 的特征性，重复应用可得张量幂的特征性；直观上再“投影到 $\wedge^i$ 的直和项”就应得到 $H_i^n$ 的特征性 \tv{00:38:59}，\tv{00:39:22}，\tv{00:39:33}。但讲者马上说不算证明：必须给出一个几何机制，把 $H_i^n$ 的核真正实现为 $\Std^{\otimes i}$ 的反对称投影，并同时控制修改支撑碰撞时的对角线行为 \tv{00:39:56}，\tv{00:40:01}。这正是下面紧化栈、消解和符号等型分量的任务。
+
+\subsection{紧化修改栈：从极小挠商到任意长度 $i$ 的挠商}
+\textbf{本节要回答的问题：} 为何 $\Hecke_i^n$ 本身不足以做上述投影？自然紧化添进了哪些奇异点？
+
+对固定 $i$，考虑
+\[
+\Mod_n^{-i}=\{(\mathcal V'\hookrightarrow\mathcal V)\mid
+\mathcal V',\mathcal V\in\Bun_n,\ \mathcal V/\mathcal V'\in\operatorname{Tor}_i\},
+\]
+其中商是长度 $i$ 的挠层（不要求同构于一个点上的 $k(x)^{\oplus i}$）。取行列式模的零点可见商的支持是一个次数 $i$ 的有效除子，因此 $\Mod_n^{-i}$ 带着支撑映射到对称积 $X^{(i)}$，也带着修改前后的投影到 $\Bun_n$ \tv{00:41:10}，\tv{00:41:33}，\tv{00:42:44}，\tv{00:43:03}，\tv{00:43:28}。
+
+与 $\Hecke_i^n$ 比较：$\Hecke_i^n$ 要求 $\mathcal V/\mathcal V'$ 在单一几何点 $x$ 上是秩 $i$ 的半单层（等价 $\mathcal V'\subset\mathcal V\subset\mathcal V'(x)$，即“极点阶至多一”）；而 $\Mod_n^{-i}$ 允许商在任何支撑上，也允许同一点上的非分裂商，例如长度二的商既可能是 $k(x)\oplus k(x)$，也可能是局部地由非平凡扩张给出的非半单层 \tv{00:44:15}，\tv{00:45:14}，\tv{00:45:36}。因此 $\Hecke_i^n$ 只是 $\Mod_n^{-i}$ 的一个层（单一支撑、半单的长度 $i$ 商）\tv{00:45:59}。把支撑沿对角线压到同一个动点 $x$ 的纤维记 $\mathcal H_i^{+}$；它紧化了 $\Hecke_i^n$，允许非半单商 \tv{00:47:20}。
+
+\paragraph{Beilinson--Drinfeld 的实现．}讲者给出另一条定义：从相对仿射 Grassmannian 出发，把 $i$ 个点的有序支撑拉回到 $X^i$，考察全局版本——正 Schubert 簇的某闭子簇 $\Gr^{+,\le(1,\dots,1)}$ 沿环路群作扭曲积，再映到 $\Mod_n^{-i}$。在 $X^i-\Delta$（各点互异）上，它分解为 $i$ 个 $\Gr_1^n$ 的乘积，因为互不相交的形式圆盘上的修改彼此独立 \tv{00:47:20}，\tv{00:48:47}，\tv{00:49:09}，\tv{00:50:04}。一旦有重复点，固定子簇的纤维不再是 $\Gr(1,n)^i$，还可能包含多个 Schubert 胞腔；压到主对角线时恰是所谓“融合过程”，得到奇异纤维 \tv{00:52:43}，\tv{00:53:01}，\tv{00:53:16}，\tv{00:54:06}。
+
+\paragraph{最小例子 $i=2$．}讲者让大家看两次长度一修改的纤维积：离开对角线是两次独立修改的乘积；在主对角线 $x=x'$ 上，中间对象夹在 $\mathcal V''\subset\mathcal V'\subset\mathcal V$ 中，每一层长度一，但复合的长度二商未必直和，可能是两层 $\mathcal O$ 的扩张 \tv{00:55:07}，\tv{00:56:32}，\tv{00:57:18}，\tv{00:58:04}。模去中间选择只记端点 $\mathcal V''\subset\mathcal V$ 便得到紧化 $\Mod_n^{-2}$；它也包含“直接跳过中间层”的退化情形。$\Mod_n^{-i}$ 的奇异正来自这种丢失中间对象的记忆，故要恢复它。
+
+\zm{紧化栈的符号及 Beilinson--Drinfeld 子簇的精确上界按讲义 \S2.13 写成 $\Gr^{+,\le(1,\dots,1)}$。讲者口述里“proper / projective / Schubert / convolution Grassmannian”被 ASR 多处误听；本导读不把“允许非半单商”误写成“允许向量丛本身奇异”——$\mathcal V',\mathcal V$ 仍是局部自由丛，奇异的是商的模空间。}
+
+\subsection{有序旗栈的 Springer 型消解与符号分量}
+\textbf{本节要回答的问题：} 怎样把“丢失的中间修改次序”系统地补回来，并用 $S_i$ 的符号表示抽出 $\wedge^i$？
+
+讲者定义有序版本
+\[
+\widetilde{\Mod}_n^{-i}:=\{(\mathcal V_0\subset\mathcal V_1\subset\cdots\subset\mathcal V_i)
+\mid \operatorname{length}(\mathcal V_j/\mathcal V_{j-1})=1,\ j=1,\dots,i\},
+\]
+各 $\mathcal V_j$ 是秩 $n$ 向量丛，每个单步商由一点处的长度一挠层给出 \tv{01:00:00}，\tv{01:19:36}。投到端点 $\phi:( \mathcal V_0\subset\cdots\subset\mathcal V_i)\mapsto(\mathcal V_0\subset\mathcal V_i)$ 是 $\Mod_n^{-i}$ 的消解；有序支撑映射 $r$ 记录每步商所在的点，给 $i$ 元支撑组：
+\[
+\begin{array}{ccc}
+\widetilde{\Mod}_n^{-i}&\xrightarrow{\ \phi\ }&\Mod_n^{-i}\\
+\big\downarrow\scriptstyle{r}&&\big\downarrow\scriptstyle{\supp}\\[2pt]
+X^i&\xrightarrow{\ \Sym\ }&X^{(i)}.
+\end{array}
+\]
+离开对角线时，$\phi$ 是 $S_i$-等变覆盖（把一个端点商按各单步商的所有次序拉开，共 $i!$ 个），$S_i$ 置换各层商的顺序；在对角线上，它用完整旗消解长度 $i$ 商的退化 \tv{01:00:59}，\tv{01:01:43}，\tv{01:07:47}。$i=2$ 时这就是把长度二商展开成一条长度一的二层旗，正是 Springer 型“全旗”思想的局部模型 \tv{00:58:22}，\tv{01:01:50}。
+
+\paragraph{Springer 层．}定义
+\[
+\mathrm{Spr}_i:=\phi_!\bigl(\IC_{\widetilde{\Mod}_n^{-i}}\bigr)\in\D(\Mod_n^{-i}).
+\]
+讲者列出三条性质（作为待证引理）\tv{01:04:19}，\tv{01:05:24}：
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathrm{Spr}_i$ 是反常层（$\phi$ 适当、相对维数受控；此消解具有“小消解”性质）\tv{01:05:13}，\tv{01:05:25}；
+\item $\mathrm{Spr}_i$ 是其光滑开部（$X^i-\Delta$ 上的有序覆盖局部系）的中间延拓；离开对角线时它正是该 $S_i$-覆盖对应的局部系 \tv{01:05:37}，\tv{01:06:27}，\tv{01:06:43}；
+\item 取符号表示 $\sgn$ 的等型分量。限制到极小半单修改层 $\Hecke_i^n$，有
+\[
+\operatorname{Hom}_{S_i}\!\bigl(\sgn,\mathrm{Spr}_i\bigr)\big|_{\Hecke_i^n}
+\ \simeq\ (\mathbb{Q}_{\ell})_{\Hecke_i^n}[d_i](d_i/2).
+\]
+即符号分量恰好把归一化常值层抽出，别的等型分量不贡献到目标极小核 \tv{01:07:09}，\tv{01:08:32}，\tv{01:15:10}。
+\end{enumerate}
+为什么是符号？在互异支撑上，$i$ 次长度一修改的局部系带正则表示 $\mathbb Q_\ell[S_i]$；$\wedge^i$ 是张量幂的反对称部分，对应符号表示的张量幂。讲者以 $S_i$ 的符号特征把几何的置换作用与 $\wedge^iE$ 的交替性接上 \tv{01:15:40}，\tv{01:16:10}。至于为何消解的性质成立，他留到最后十分钟给局部化证明思路，见 \S\ref{sec:why}。
+
+\zm{上式左端的 $\operatorname{Hom}_{S_i}(\sgn,\mathrm{Spr}_i)$ 是取 $\sgn$-等型分量的标准写法；讲者口述常直接说“sign invariant / anti-invariant”。$\phi_!$ 与 $\phi_*$ 在 $\phi$ 适当且讨论反常层时可互换；Tate/移位因子按讲义记。}
+
+\subsection{投影公式收口：从对称化的迭代修改到 $\wedge^iE$}
+\textbf{本节要回答的问题：} 怎样把有序消解上的核计算翻译成 $H_1^n$ 的 $i$ 次复合，并在取符号分量后恰得外幂？
+
+现在把 $\mathcal F$ 沿 $\widetilde{\Mod}_n^{-i}$ 的“修改前”端点拉回，与 Springer 层作张量，再沿 $\phi$ 及“修改后”端点推到 $X\times\Bun_n$。讲者从 $X^i$ 上的卷积 Grassmannian 视角重述：$\Hecke_1^n$ 的 $i$ 次纤维积记录有序的 $i$ 个长度一修改，取 $S_i$-对称化后对应先前的无序修改堆；加入 Springer 核 $\mathrm{Spr}_i$ 则在紧化上取相应的可容许对应 \tv{01:09:22}，\tv{01:10:07}，\tv{01:10:47}。
+
+关键是投影公式。因为整个构造来自 $\phi$ 与端点投影的交换图，张量 $\mathrm{Spr}_i$ 再前推可改写成先迭代 $H_1^n$ 再沿对称商作前推：在正规化后，
+\[
+(\supp,\overrightarrow h)_!\bigl(\overleftarrow h^*\mathcal F\otimes \mathrm{Spr}_i\bigr)
+\ \simeq\ (\Sym\times\operatorname{id}_{\Bun_n})_!\
+\bigl((H_1^n)^i(\mathcal F)\bigr).
+\tag{$\star$}
+\]
+讲者逐块把拉回、张量核、沿支撑与前推拆开，强调移项不改变性质，所用的只是适当基变换与投影公式；归一化的移位/Tate 扭已吸收在两边的定义中 \tv{01:10:15}，\tv{01:11:17}，\tv{01:11:29}，\tv{01:12:05}。
+
+在 $X^i-\Delta$ 上，由主命题假设的 $S_i$-等变特征性，$(H_1^n)^i(\mathcal F)\simeq E^{\boxtimes i}\boxtimes\mathcal F$。前推与取 $S_i$-等型分量交换，于是 $\mathrm{Spr}_i$ 的符号分量在右端化为先对 $E^{\boxtimes i}$ 作反对称化再沿对角嵌入 $\Delta_i:X\to X^{(i)}$（$x\mapsto i\,x$）拉回：
+\[
+\Delta_i^*\operatorname{Hom}_{S_i}\!\bigl(\sgn,\ \Sym_!\,E^{\boxtimes i}\bigr)
+\ \simeq\ \wedge^iE.
+\]
+这正是外幂的泛性质：在 $E^{\otimes i}$ 中把符号表示分量取出，等价于把 $i$ 个因子的张量交替化 \tv{01:14:10}，\tv{01:14:45}，\tv{01:15:10}，\tv{01:15:40}，\tv{01:16:10}，\tv{01:16:17}。另一方面，左端与 $\mathrm{Spr}_i$ 的第三条性质（在 $\Hecke_i^n$ 上符号分量是归一化常值层）比较，剩下的恰是 $H_i^n(\mathcal F)$ \tv{01:16:24}，\tv{01:17:00}，\tv{01:17:11}。合起来即
+\[
+\boxed{\ H_i^n(\mathcal F)\ \simeq\ \wedge^iE\boxtimes\mathcal F\ }
+\]
+对全部 $0\le i\le n$ 成立，主命题得证 \tv{01:17:31}。讲者说，三条关于 Springer 层的断言一旦接受，证明到此结束；接下来解释为何它们可信 \tv{01:17:41}，\tv{01:18:21}。
+
+\zm{$\star$ 的精确箭头、换位与 Tate 扭按讲义 \S2.14 的投影公式写成；讲者的黑板口述用的是“the left-hand side ... same thing by projection formula”一类简写，ASR 分不清 $\phi$、$h$ 与 $\operatorname{sym}$。把 $\wedge^iE$ 看成 $\Sym_!(E^{\boxtimes i})$ 的符号分量是对 $S_i$-表示的标准分解；这不是讲者额外假设的公式，而是符号等型分量计算的展开。}
+
+\subsection{为何三条断言成立：光滑局部化与 $\mathbb A^1$ 的旗消解}\label{sec:why}
+\textbf{本节要回答的问题：} Springer 型消解为何是小的、为何 $\mathrm{Spr}_i$ 是中间延拓、符号分量为何只留常值层？
+
+最后约八分钟，讲者给出自己的理解与证明路线，并坦白其中若干技术约化“尚未亲自核对” \tv{01:18:21}，\tv{01:22:46}。要点如下。
+
+\paragraph{一、光滑局部性．}$\IC$ 的拉回与中间延拓在光滑态射下保持，故三条断言可在光滑局部验证；于是可把全旗中的 $\mathcal V_0$ 忘掉（沿光滑遗忘映射），只保留相对修改的局部数据 \tv{01:18:59}，\tv{01:19:36}，\tv{01:20:03}。再把支撑收缩到形式圆盘/把曲线局部化，问题降到 $\mathbb A^1$ 上的模型 \tv{01:21:39}，\tv{01:22:46}。
+
+\paragraph{二、$\mathbb A^1$ 上变成线性代数．}$\mathbb A^1$ 上的凝聚层就是一个带不定元 $t$ 作用的向量空间：长度为 $i$、支撑在原点（或一点）的挠模是 $i$ 维向量空间配幂零算子（模去 $t^i$），而模空间连同基变换正是幂零锥 $/\!/\mathrm{GL}_i$ 的对应物 \tv{01:23:13}，\tv{01:23:18}，\tv{01:24:08}。记住复合修改的端点得到幂零线性算子 $T$；把它消解为一条由 $T$-稳定子空间组成的完整旗，就得到 Springer 消解 $\widetilde{\mathcal N}\to\mathcal N$ \tv{01:24:50}，\tv{01:25:02}，\tv{01:25:10}。
+
+\paragraph{三、小消解给出中间延拓与符号分量．}全旗消解是适当的，纤维维数界保证它是小消解；于是 $\phi_!\IC$ 是反常的，并且恰为光滑开部局部系的中间延拓 \tv{01:25:10}，\tv{01:25:17}。在光滑开部，$i$ 个有序长度一修改给出正则 $S_i$-覆盖，交换次序即置换群，故带正则表示；取符号等型分量等于在 Springer 构造中取最高外幂/符号表示的分量，这正是极小 Hecke 核所要求的归一化常值层 \tv{01:25:29}，\tv{01:28:02}，\tv{01:28:12}。讲者最后用 $\mathrm{GL}_n$ 的标准表示 $\omega_1=(1,0,\dots,0)$ 与 $\Gr_1^n$ 再说明：目标分量对应的是标准表示，而不是别的更高权表示 \tv{01:32:31}，\tv{01:32:45}。
+
+讲者反复声明，这部分是“如何理解这些断言”的路线，不是逐行完备的公理论文；尤其把全局紧化与局部 $\mathbb A^1$ 模型互相约化的两步，他说仍需补充检查 \tv{01:22:29}，\tv{01:22:46}。因此本篇不把该末节升格为独立定理的完整证明，只忠实记录其归约图景。
+
+\section{讲者留下的伏笔、限制与问答}
+\begin{itemize}
+\item \textbf{高阶交换相容性仍是数据。}经典情形常默认；进入范畴化/链复形后必须显式记录，讲者甚至说 $\mathrm{GL}_n$ 反常层情形虽大概自动，文献中未必写全 \tv{00:32:01}，\tv{00:32:48}，\tv{00:33:07}。
+\item \textbf{三条 Springer 断言的证明只给路线。}小消解、中间延拓、符号分量三条被清楚陈述并用于收口；最后十分钟的解释两次承认局部化步骤尚未细查，留待以后进一步说明 \tv{01:05:24}，\tv{01:18:21}，\tv{01:22:46}。
+\item \textbf{本次只做 $\mathrm{GL}_n$ 的反常层版本。}一般约化群的特征性、导出/范畴化版本没有在本讲完成；讲者把 $\mathrm{GL}_n$ 的这个命题标为初步测试，后面还要花数讲构造 $\Aut_E$ \tv{00:24:50}，\tv{00:25:04}。
+\item \textbf{问答（约 01:26:58 起）．}有学生要求重讲符号表示的等型分量和中间延拓。讲者回到投影公式：右边是 $i$ 次 $H_1^n$ 的对称化；左边张量 Springer 层后取符号分量，在光滑开部这条等型分量是一维的，并且对应标准表示；再用 $\Gr_1^n$ 检查目标就在极小半单层上 \tv{01:27:16}，\tv{01:28:58}，\tv{01:30:00}，\tv{01:30:52}，\tv{01:31:08}，\tv{01:31:45}，\tv{01:32:31}。
+\item \textbf{日程。}讲者宣布接下来两周停课，下次课为 2023-10-17（周二换大教室，周四回原教室），届时进入 Whittaker \tv{01:26:23}，\tv{01:26:37}。随后约一分钟确认无更多问题，\tv{01:33:15} 说今天到这里；容器末约 0.8 s 余量至 5{,}609.8 s。
+\end{itemize}
+
+\section{术语与记号简表}
+完整 36 条（含英文、等级、状态、依据、首现时刻）见 \texttt{source/terms.tsv}。其中 21 条引用库内既有术语，15 条为库内尚无、仅在本条登记的“新词待裁定”；遵循本栏隔离口径，没有回写 \texttt{01\_corpus\_zh/} 全局表。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}L{3.6cm}L{3.9cm}L{7.4cm}@{}}
+\toprule
+英文 / 记号 & 中文 & 本讲用法（时间锚点）\\
+\midrule
+\endhead
+Hecke operator & Hecke 算子 & 沿 $\Hecke_i^n$ 拉回--紧支前推并归一化 \tv{00:05:10}\\
+Hecke correspondence & Hecke 对应 & 支撑在动点的向量丛修改对应 \tv{00:02:05}\\
+Hecke stack & Hecke 叠 & 记录修改前后向量丛的栈 \tv{00:02:05}\\
+minuscule coweight & 极小余权 & $\omega_i=(1^i,0^{n-i})$，对应闭轨道 \tv{00:16:13}\\
+dominant coweight & 支配余权 & $\mathrm{GL}_n$ 的整数递减序列 $\lambda$ \tv{00:13:38}\\
+coweight & 余权 & 标号环路群轨道的格元素 \tv{00:13:09}\\
+affine Grassmannian & 仿射 Grassmann 形 & $\Gr_{G,X}$ 与局部 $\Gr_G$ \tv{00:11:00}\\
+Grassmannian & Grassmann 簇 & 闭合极小轨道 $\Gr(i,n)$ \tv{00:16:57}\\
+Schubert variety & Schubert 簇 & Schubert 闭包/全局 Schubert 簇 \tv{00:15:16}\\
+relative dimension & 相对维数 & $d_i=i(n-i)$，决定移位 \tv{00:07:02}\\
+Tate twist / shift & Tate 扭与移位 & 归一化中的 $[d_i](d_i/2)$ \tv{00:06:47}\\
+perverse sheaf & 反常层 & 特征层与 $\mathrm{Spr}_i$ 所在范畴 \tv{00:09:55}\\
+perverse $t$-structure & 反常 $t$-结构 & 归一化保持的 $t$-结构 \tv{00:10:33}\\
+local system & 局部系统 & $X$ 上秩 $n$ 局部系统 $E$ \tv{00:02:05}\\
+Hecke eigenproperty & Hecke 特征性 & $H_i^n(\mathcal F)\simeq\wedge^iE\boxtimes\mathcal F$ \tv{00:25:34}\\
+Hecke eigensheaf & Hecke 特征层 & 满足特征同构的层 $\mathcal F$ \tv{00:24:47}\\
+exterior power & 外幂 & $\wedge^iE$ 与 $\wedge^i\Std$ \tv{00:37:19}\\
+compactified modification stack & 紧化修改叠 & 允许任意长度 $i$ 挠商的 $\Mod_n^{-i}$ \tv{00:41:33}\\
+torsion sheaf & 挠层 & 长度 $i$ 的有限支撑商 $\mathcal V/\mathcal V'$ \tv{00:42:44}\\
+ordered Springer resolution & 有序 Springer 消解 & 记录完整长度一旗的 $\phi:\widetilde{\Mod}_n^{-i}\to\Mod_n^{-i}$ \tv{01:00:00}\\
+Springer sheaf & Springer 层 & $\mathrm{Spr}_i=\phi_!\IC_{\widetilde{\Mod}_n^{-i}}$ \tv{01:04:19}\\
+sign representation & 符号表示 & $S_i$ 的交替特征，抽出 $\wedge^i$ 分量 \tv{01:15:40}\\
+isotypic component & 等型分量 & $\operatorname{Hom}_{S_i}(\sgn,\mathrm{Spr}_i)$ \tv{01:15:45}\\
+intermediate extension & 中间延拓 & $j_{!*}$；从 $X^i-\Delta$ 延拓 $\mathrm{Spr}_i$ \tv{01:05:37}\\
+projection formula & 投影公式 & 把张量核前推改成迭代 $H_1^n$ \tv{01:11:29}\\
+coherent sheaf & 凝聚层 & 最后局部模型中的 $k[t]$-模/挠模 \tv{01:23:18}\\
+Springer resolution & Springer 消解 & 全旗消解幂零锥的类比 \tv{01:24:50}\\
+nilpotent cone & 幂零锥 & $\mathbb A^1$ 模型中幂零算子的模空间 \tv{01:24:50}\\
+vector bundle & 向量丛 & 秩 $n$ 向量丛 $\mathcal V,\mathcal V'$ \tv{00:02:05}\\
+$\Bun_n$ & --- & $\Bun_{\mathrm{GL}_n}$，秩 $n$ 向量丛模叠 \tv{00:01:59}\\
+\bottomrule
+\end{longtable}
+\end{center}
+\noindent 未列入上表的新词（如闭包序、极小 Hecke 对应、有序旗等）仍完整保存在 TSV 中；本表的 30 条只是正文最常用的一组。
+
+\section{时间轴（19 段，另见 \texttt{source/timeline.jsonl}）}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}L{3.0cm}L{10.9cm}@{}}
+\toprule
+时间区间 & 主题（kind）\\
+\midrule
+\endhead
+00:00:00--00:01:14 & 设备杂音与误识别，非数学内容（intro）\\
+00:01:14--00:05:00 & 从一般 $G$ 收回 $\mathrm{GL}_n$：修改栈、极小余权与今日目标（intro）\\
+00:05:00--00:11:00 & 归一化 Hecke 算子、相对维数与移位的必要性（def）\\
+00:11:00--00:18:22 & 环路群轨道、支配序与闭轨道 $\Gr(i,n)$（geometry）\\
+00:18:22--00:25:04 & 函数论动机：迹公式、积分算子、特征多项式与外幂（motivation）\\
+00:25:04--00:34:30 & 主命题、$S_2$/$S_i$ 交换相容性与高阶 coherence（theorem）\\
+00:34:30--00:41:10 & 几何 Satake 启发：张量生成与外幂直和项，及直接证明的缺口（heuristic）\\
+00:41:10--00:50:00 & 紧化修改栈 $\Mod_n^{-i}$：任意挠商与对角线退化（def）\\
+00:50:00--00:54:06 & Beilinson--Drinfeld 全局 Schubert 构造与奇异纤维（geometry）\\
+00:54:06--01:00:00 & $i=2$ 的扩张模型与有序修改动机（example）\\
+01:00:00--01:05:13 & 有序旗栈消解 $\phi$、支撑方图与 Springer 层（def）\\
+01:05:13--01:09:22 & 三条断言：反常、中间延拓、符号分量给极小核（claim）\\
+01:09:22--01:14:10 & 投影公式：张量核前推改写为迭代 $H_1^n$ 的对称化（proof）\\
+01:14:10--01:18:21 & 取符号/交替分量得 $\wedge^iE$，证得全部极小特征性（proof）\\
+01:18:21--01:22:46 & 断言证明思路（一）：光滑局部化，忘掉 $\mathcal V_0$（proof）\\
+01:22:46--01:26:00 & 断言证明思路（二）：$\mathbb A^1$ 上的幂零算子与旗消解（proof）\\
+01:26:00--01:26:58 & 课程安排：停两周，下次 10 月 17 日讲 Whittaker（outro）\\
+01:26:58--01:33:15 & 问答：重讲符号等型分量、投影公式与标准表示（qa）\\
+01:33:15--01:33:30 & 宣布下课，余下为容器尾部（outro）\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{方法与可信度：这是怎样的一份 B 级整理}
+\begin{itemize}
+\item \textbf{实测与取流。}PACM 课程录像页列出的文件 \texttt{2023.9.28.mp4} 由公开地址取回只读本地副本，大小 307{,}664{,}381 B；PyAV 打开为 H.264 640$\times$360、25 fps、AAC 单声道，容器 5{,}609.80 s。画面左下“002 YMSC”，右下日期戳 2023-09-28；开场约 \tv{00:00:59} 黑板上写“Lecture 4: Hecke eigenproperty”，与上一段讲者预告衔接。
+\item \textbf{ASR 仅作定位。}faster-whisper large-v3 用 CUDA float16、每 1800 s 分块、断点续跑，4 块共 691 原始段、约 8{,}601 词；原始 JSON/SRT 只在 \texttt{\_local/asr/}。开场首条约 1 分钟为室外/设备杂音触发的多语种幻觉（“speak Chinese with my parents”等），不含数学，明确切出。进入正文后 far-field ASR 仍把 Hecke 读成 “hack/key/Hex”、torsion 读成 “portion”、Schubert 读成 “supercell”、Springer 读成 “stringer”、Satake 读成 “sotaki”、projection formula 读成 “projection boundary” 等；故本条目不出逐字稿/英中对照，所有公式按关键帧与讲义重述。
+\item \textbf{关键帧与只读讲义互证。}本机在 \texttt{\_local/frames/} 抽有等距探针帧和 00:00:59、00:11:59、00:23:59、00:47:59、01:14:59、01:24:59 等关键帧；核读了开场标题、Hecke 算子/相对维数、特征多项式、$i=2$ 退化示意、Springer 核与消解方图。讲义用课程主页链接、戴文晗记录的 2025-08-08 修订本（85 页）作只读核对，重点第 2 章 \S2.7--2.14（pp.15--19）；官方 note 比课堂口述精确，凡超出口述的精确记号、对 $\phi$ 及扭的规范化均在“整理者按”说明，不冒充讲者原话。
+\item \textbf{B 级，不升 A。}全部主题转述均配容器时间锚点，便于回原录像；但没有逐句人工回听、没有对 30 处板书公式逐符号核验，且末节讲者自承归约未全查，故只是可用的学习线索。引用任何归一化、箭头方向或定理条件前，请回原录像对应时刻或 2025 修订讲义原文。
+\item \textbf{隔离与权利。}本条目全部发布物在 \path{13_lecture_notes/VLN-017_chen2023_introgl_p3/}；只写自撰中文、时间轴、术语与脚本。录像、参考 PDF、帧图、ASR 仅在本地 \texttt{\_local/}（.gitignore 命中、未跟踪）。未改 \texttt{01\_corpus\_zh}、\texttt{08\_source\_code}、\texttt{datasets} 或相邻条目；PACM 权利口径为仅导读，不转载、不出逐字稿。
+\end{itemize}
+
+\section{讲次、上下讲衔接与范围}\label{sec:align}
+\begin{itemize}
+\item 队列 V16 的账本标签是“陈麟 2023 IntroGL 第 3 讲”，指 PACM 上传第 3 条（日期 2023-09-28）；录像板书自题“Lecture 4: Hecke eigenproperty” \tv{00:00:59}。前一录像 \texttt{VLN-013}（2023-09-26，课堂第 3 讲）末段预告“带适当对称相容性的第一个极小算子足以推出全部极小算子” \tv{00:25:04}，本讲立即兑现该预告。
+\item 本讲从极小修改/归一化算子定义起步，很大篇幅复述与推广上一讲的设置，再完整走主命题的几何证明；它对应 2025 修订讲义 \S2.7--2.14，不涉及第 3 章 Whittaker 的证明。讲者在 \tv{01:26:23} 明确说下次课是 2023-10-17，并给出“下次讲 Whittaker”的衔接；该下一录像另见 \texttt{VLN-018}。
+\item 本讲没有构造一般的 $\Aut_E$，也没有完成几何 Langlands 对应；只证了“若 $\mathcal F$ 带第一极小算子的对称特征性，则带全部极小特征性”。存在性留在后续 Laumon/Whittaker 路线；读者不应把标题“Hecke eigenproperty”误读为已证明任意 $E$ 都有 Hecke 特征层。
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{video} Lin Chen, \emph{Introduction to Geometric Langlands Theory}, Lecture 4: Hecke eigenproperty, 清华大学 2023 年秋课程，PACM 录像 \texttt{2023.9.28.mp4}（2023-09-28，实测 5{,}609.80 s）。\url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}。
+\bibitem{notes} Lin Chen (notes taken by Wenhan Dai), \emph{Introduction to Geometric Langlands Theory}, 课程讲义，2025-08-08 修订，第 2 章 \S2.7--2.14, pp.15--19（只读对照）。\url{https://windshower.github.io/linchen/teaching/f2023.html}；\url{https://dai-wenhan.github.io/blurbs/LinChenGLC2023.pdf}。
+\bibitem{prev} 本仓视频条目 \texttt{VLN-013\_chen2023\_introgl\_p2}（PACM 2023-09-26 录像中文导读，v1.0，2026-12-18）。
+\bibitem{next} 本仓视频条目 \texttt{VLN-018\_chen2023\_introgl\_p4}（PACM 2023-10-17 录像中文导读，v1.0，2026-12-19）。
+\end{thebibliography}
+
+\end{document}
