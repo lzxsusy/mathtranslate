@@ -1,0 +1,525 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{top=2.3cm,bottom=2.4cm,left=2.3cm,right=2.3cm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{hidelinks}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\sloppy
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}\allowbreak}
+\newcommand{\zm}{\textbf{整理者按：}}
+\newcommand{\Mod}{\mathcal{M}}
+\newcommand{\SMod}{\mathfrak{M}}
+\newcommand{\Vop}{\mathcal{V}}
+\newcommand{\Wpar}{\mathcal{W}}
+\newcommand{\Fform}{F}
+\newcommand{\Qbrst}{Q}
+
+\title{\bfseries 超对称为何与众不同\\[0.35em]
+\large Why Supersymmetry is Different\\[0.5em]
+\normalsize 视频讲记与中文导读（B 级候选稿）}
+\author{讲者：Edward Witten（Institute for Advanced Study）\\
+场合：Strings 2013, Seoul（Sogang University）\\[0.3em]
+整理：数译仓库视频语料项目}
+\date{2026-12-20 \quad v1.0 \quad 质量等级 B（可用待校）}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section{元数据摘要}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{center}
+\begin{tabular}{@{}p{0.19\linewidth}p{0.76\linewidth}@{}}
+\toprule
+条目 ID & VLN-019（目录 \texttt{VLN-019\_witten2013\_whysusy}）\\
+讲者/机构 & Edward Witten，School of Natural Sciences, Institute for Advanced Study（IAS）\\
+原题 & Why Supersymmetry is Different（超对称为何与众不同）\\
+场合 & Strings 2013, Sogang University, Seoul, Korea；会议日期 2013-06-24 至 06-29\\
+报告日期 & 2013 年 6 月（会期内；具体报告日未独立核实）。PDF 元数据创建时间 2013-06-27 22:21:19 $+09{:}00$\\
+来源 & Bilibili 公开转载合集 \texttt{BV1TV41167Gf} 第 10 P（cid 208822841，aid 413667598，UP 主“尼古丁真博士”，合集上传 2020-07-04）；分 P 题名 \emph{Edward Witten - How supersymmetry is different}。PDF 为讲者公开幻灯片的同一文件：IPMU Tachikawa 非官方镜像 \texttt{stringsmirrors/2013/Witten.pdf} 与来件 SHA-256 完全一致\\
+时长 & 页面时长 00:38:07（2287\,s）；视频容器 2285.978\,s，音轨容器约 2286.1\,s。讲授与致谢到约 00:34:14，余下为问答、主持人致谢约到 00:38:01\\
+形态 & VLN 投影幻灯片：1280$\times$720 分屏录屏，左侧讲者近景与 Strings 2013 会标，右侧 4:3 幻灯片。约 00:34:06 导播切成全屏讲者，此后不再见幻灯片画面\\
+讲义规模 & 公开 PDF 共 96 页（Beamer，含逐条显示的叠层页）。录像右侧画面与 PDF 逐页匹配确认实际出现 \textbf{p1--p94，共 94 个不同页面}；p95--p96 只在 PDF 中，录像未显示。另有 4 次早期回翻/重看，故共 98 个画面状态。原页图不入库\\
+语言 & 讲授英语；英文层保留未改的 \texttt{en\_raw} 与轻校后的 \texttt{en}；中文层为全译 \texttt{zh} 与整理者讲记\\
+提取日期 & 2026-12-20\\
+工具链 & Bilibili 公开 view/playurl（DASH，qn64）$\to$ requests 下载 $\to$ PyAV 解码；faster-whisper large-v3（CTranslate2，CUDA float16，beam 5，1200\,s 两段）原始转写；5\,Hz 右半屏帧差扫描 + PDF 渲染页归一化互相关对页；AI 据上下文与幻灯片轻校英文并全译；XeLaTeX + ctexart 三遍编译\\
+质量等级 & \textbf{B（可用待校，未逐句人工回听，未达 A）}\\
+权利/边界 & 公开转载 \& 公开会议幻灯片，未检出开放许可；版权归 Edward Witten 与 Strings 2013 主办方。原始录像、音频、抽帧、渲染页图只在 \texttt{\_local/}，不入仓；仓内只发布自写讲记、校译、术语、时间轴与脚本。引用请带时间锚点并署名\\
+复核 & 2026-12-20，主控（lead）：文件名/元数据/公开镜像 SHA-256、B 站分 P 元数据、全量 ASR、225 块逐块校勘与中译抽检、\texttt{verify\_delivery.py} 结构自检、XeLaTeX 编译与 \texttt{latex\_look} 目检。边界详见第 8 节与 \texttt{source/review\_notes.md}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+\section{导读}
+
+通常的整体对称性来自世界面上的守恒流，Ward 恒等式在任意圈都自动成立。Witten 要说明时空超对称为何不同：它的候选“流”是 Ramond 扇区的费米顶点算子 $S_\alpha$，其插入点由超黎曼面的几何内建，不能单独挪动而保持曲面不变，因此不能在固定世界面上做分部积分。必须复用有质量零态的 BRST 机器，在超模空间上把超对称 Ward 恒等式约化为边界求和。边界项中，$S_\alpha$ 与恰好一个 $V$ 的项定义时空超荷 $\{Q_\alpha,V\}$；只有 $S_\alpha$ 的一侧则可产生 Goldstone 费米子，对应超对称的自发破缺。一圈的 SO(32) 异弦紧化到 Calabi--Yau 时确有这种贡献。
+
+\section{论证线}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=0.15em]
+\item \textbf{三脚架与缘起。} 弦论的基础像三脚架：微扰弦论、非微扰对偶之网、规范/引力对偶；微扰弦论“同辈中居首”，因为另两条腿最终都要与它接触。近年另两侧进展很大，微扰基础反而显得需要澄清，所以报告只讲一件基本而容易忽略的事：RNS 超弦中时空超对称的起源。\tv{00:00:00--00:02:11}
+\item \textbf{玻色弦无质量态的热身。} 封闭玻色弦的无质量引力子/$B$ 场态是物质量场的 $(1,1)$ 初级态 $V$。纯规范即零态 $V=L_{-1}W$（或反全纯对应物）。对顶点算子就是 $V=\partial W$，于是 $\int_\Sigma V=\int_\Sigma\partial W=0$，这是无质量态规范不变性最初步的解释。\tv{00:02:11--00:03:50}
+\item \textbf{有质量零态不能只靠世界面。} 有质量零矢量还可能是 $(L_{-2}+\tfrac32L_{-1}^2)W$，它不是世界面上的全导数。须改用 BRST：把 $V$ 换成 $\Vop=\tilde c\,c\,V$，把“零态”换成 $\Vop=\{\Qbrst,\Wpar\}$。在 $n$ 点世界面路径积分中插入 $6g-6+2n$ 个反鬼场，得到 $\Mod_{g,n}$ 上的顶次微分形式 $\Fform_{V_1,\dots,V_n}$，属 $g$ 振幅是它的模空间积分。\tv{00:03:50--00:07:28}
+\item \textbf{模空间上的分部积分。} 若 $V_1=\{\Qbrst,\Wpar\}$，换成 $\Wpar$ 少一个鬼数、少一个反鬼场插入，得到低一次的 $\Fform_{\Wpar,V_2,\dots,V_n}$，且 $\Fform_{V_1,V_2,\dots,V_n}=d\Fform_{\Wpar,V_2,\dots,V_n}$。Stokes 定理把振幅变成 $\partial\Mod_{g,n}$ 上的积分；纯规范脱耦时边界项相消。遗忘一个标记点的纤维化只在无质量零态时让第一步就成为全导数，有质量零态只靠最后整体积分。\tv{00:07:28--00:12:19}
+\item \textbf{无质量零态的另一面：守恒律。} 有质量规范对称性自发破缺、不给守恒律；无质量规范对称性不破缺、通常有守恒律。以 $\Wpar=\bar c\,\epsilon\cdot\partial X\,e^{ik\cdot X}$ 为例，$k\ne0$ 时 $V_1=\{\Qbrst,\Wpar\}$ 是无质量纯规范态；令 $k=0$ 则 $\{\Qbrst,\Wpar\}=0$，RHS 仍有非平凡边界分量，它们相加为零就是动量/绕数守恒。玻色弦可直接看世界面流：去掉鬼场，$V=\partial W$ 在零动量变成 $W$ 为守恒（反全纯）流，通常的 Ward 恒等式给出 $\sum_i q_i=0$。这种论证对任意亏格成立，自动到微扰论各阶；没有 Goldstone 玻色子能破坏它。\tv{00:12:19--00:20:07}
+\item \textbf{超弦的转折。} Neveu--Schwarz 无质量玻色态没有本质区别；无质量的 Ramond 态，即引力微子，却不同。Ramond 顶点算子的插入点内建在几何中：常说的是奇坐标 $\theta$ 在那里有平方根分支点；整体上可改述为超共形结构沿一除子的退化。关键只是不能移动 Ramond 顶点而保持 $\Sigma$ 不变。故引力微子零态脱耦——以及对应的时空超对称——必须照有质量玻色零态的 BRST 办法，在超模空间 $\SMod_{g,n}$ 上分部积分；遗忘标记点的纤维化对 Ramond 穿刺没有类比。\tv{00:20:07--00:25:36}
+\item \textbf{超模空间上的 Ward 恒等式。} 同一套代数在超流形上逐字成立（积分形式、外微分、Stokes 定理的推广是标准事实，今天不证）。引力微子零态的规范生成元 $\Wpar=\exp(ik\cdot X)\zeta^\alpha S_\alpha$；$k=0$ 时取 $\Wpar=S_\alpha$，且 $V_1=\{\Qbrst,S_\alpha\}=0$。于是
+\[
+0=\int_{\SMod_{g,n}}\Fform_{V_1,\dots,V_n}
+=\int_{\SMod_{g,n}}d\Fform_{S_\alpha,V_2,\dots,V_n}
+=\int_{\partial\SMod_{g,n}}\Fform_{S_\alpha,V_2,\dots,V_n}.
+\]
+右边按边界分量 $D_i$ 展开；多数 $D_i$ 不贡献，剩下项的结构决定时空是否真有超对称。\tv{00:25:36--00:31:02}
+\item \textbf{超荷从边界来，超对称可破缺。} 必出现的边界分量是左侧（一个连通分量）只含 $S_\alpha$ 与恰好一个 $V$：左侧路径积分等价于一个线性依赖于 $S_\alpha,V$ 的有效算符，定义 $\{Q_\alpha,V\}$，即时空超荷。若只有这类项，就得到 $0=\sum_i\langle V_1\cdots\{Q_\alpha,V_i\}\cdots V_n\rangle$。但还可设想一侧只有 $S_\alpha$：它从真空产生 Goldstone 费米子，再耦到 $V_1,\dots,V_n$。只有无此贡献时超对称 Ward 恒等式成立；有它则可自发破缺。报告说这种贡献在一圈 SO(32) 异弦紧化到 Calabi--Yau 时出现。\tv{00:31:02--00:34:14}
+\end{enumerate}
+
+\section{主题小节}
+
+以下八小节按报告顺序整理；前七节是讲稿，第八节是问答选记。幻灯片公式按公开 PDF 原页核对后转写，口述时间锚点是录像的秒数。引文均为录音 ASR 轻校后的中文转述，不是经讲者审定的逐字稿。整理者所加的连接语一律以“整理者按：”开头。
+
+\subsection{三脚架、缘起与一个“好玩”的问题}
+
+\textbf{本节要回答：}为什么在非微扰进展众多的年份，讲者要回头谈微扰弦论里的一条基本事实？
+
+报告开场先致谢主办方和邀请。Witten 说，他把弦论的基础看成三脚架：一条腿是发现这门学科的微扰弦论，第二条是非微扰对偶之网——它的自洽性强有力地说明理论存在于微扰动论之外，第三条是规范/引力对偶——它在某些情形给出非微扰定义。\tv{00:00:24}
+
+他随即强调一个价值判断：在一定意义上，微扰弦论“同辈中居首（first among equals）”；仔细看，关于另外两条腿我们所知道的大部分事情，最终都要与微扰弦论里已知的东西接触。\tv{00:00:42}二十五年前他觉得微扰弦论已被充分理解，而这段时间另外两方面的进展使微扰基础相比之下显得有些摇晃，这促使他想澄清一些基础。\tv{00:01:04}
+
+时间只够讲一件事，他想讲透，而且因为大家已经开了一周会，想挑一件自己觉得好玩的事；他补了一句：只保证对自己好玩，不保证对听众好玩。\tv{00:01:25}今天的主题是 RNS 表述中超弦的时空超对称的基本事实。同样的故事在纯旋量（pure spinor）表述里也有类比，但本报告不展开。\tv{00:01:43}
+
+\begin{quote}\small
+“这些点都是初等的；但从某种意义上说它们很容易被忽略。一旦忽略了，就会掉进 1980 年代文献中实际遇到的那些复杂局面。”\tv{00:01:58}
+\end{quote}
+
+\textbf{这一节留下的东西：}超对称的困难不是深奥的新定义，而是微扰弦论里一个被漂亮但不适用的无质量态论证所掩盖的层次。
+
+\subsection{玻色弦无质量纯规范态：世界面上的全导数}
+
+\textbf{本节要回答：}为什么 $L_{-1}W$ 型无质量零态可以从散射振幅中脱耦？
+
+先只取封闭玻色弦的物质量部分，不含鬼场。设 $V$ 是一个 $(1,1)$ 初级态，代表无质量的引力子（或 $B$ 场）模式。\tv{00:02:24}在共形场论里，纯规范模式是某种后代：$V=L_{-1}W$ 或反全纯的对应 $\bar L_{-1}W$，其中 $W$ 是适当维数的初级场。\tv{00:02:35}要有引力的合理理论，这些纯规范模式必须脱耦。\tv{00:02:50}
+
+由算符--态对应，$V$ 对应一个 $(1,1)$ 初级场，也叫顶点算子 $V$；因为是 $(1,1)$ 型，可以把它积分到弦世界面 $\Sigma$ 上以描述相应态的耦合。若 $V$ 纯规范，$V=L_{-1}W$ 翻成顶点算子的语言就是
+\[
+V=\partial W ,
+\qquad
+\int_\Sigma V=\int_\Sigma\partial W=0 .
+\]
+也就是被积函数是全导数，积分自动消失。\tv{00:02:59--00:03:41}这是玻色弦无质量态规范不变性最初步的解释。注意它完全发生在世界面上，没有用到模空间，也没有鬼场或 BRST。
+
+\textbf{这一节留下的东西：}无质量态的简化来自“平移一个顶点只是在该点上乘一个全导数”。下一节会看到，有质量零态并没有这种逐点的全导数表示。
+
+\subsection{有质量零态：BRST、模空间顶形式与两种规范不变性}
+
+\textbf{本节要回答：}当 $V$ 不是全导数时，如何把“纯规范应脱耦”翻译成模空间上的可证命题？
+
+\paragraph{为什么老论证失效。}有质量能级仍有大量纵向的纯规范零态要除掉。\tv{00:03:57}一个有质量零矢量可能是 $L_{-1}W$，但也可能是\footnote{幻灯片 p14 原文为 $V=(L_{-2}+\frac32L_{-1}^2)W$，$W$ 仍为适当维数的初级场。}
+\[
+V=(L_{-2}+\tfrac32 L_{-1}^2)W .
+\]
+此时 $V$ 不是世界面上的全导数，没有理由要求 $\int_\Sigma V$ 为零。\tv{00:04:23}
+
+\paragraph{BRST 重写。}正确工具是 BRST 形式。引入鬼场后，用 BRST 不变的顶点算子
+\[
+\Vop=\tilde c\,c\,V
+\]
+代替 $(1,1)$ 初级场 $V$。$\Vop$ 有时称为顶点算子的\emph{未积分形式}，鬼数为 $(1,1)$，维数为 $(0,0)$。\tv{00:04:56}原来说 $V$ 是零矢量，现在说 $\Vop$ 是 BRST 恰当的：
+\[
+\Vop=\{\Qbrst,\Wpar\},
+\]
+其中 $\Qbrst$ 是 BRST 算符，$\Wpar$ 的鬼数比 $\Vop$ 少 $1$（即 $1$ 而非 $2$），并可取为共形初级场。\tv{00:05:26}
+
+\paragraph{顶形式从反鬼场插入来。} $n$ 粒子 $S$ 矩阵元写成世界面路径积分 $\langle\Vop_1\cdots\Vop_n\rangle_{\rm worldsheet}$。裸积分按鬼数计数为零；要非零需要很多反鬼场（antighost）插入。若没有顶点算子，指标定理要求 $6g-6$ 个；每个 $\Vop$ 的鬼数为 $2$，再补两个反鬼场。合计\footnote{幻灯片 p20 与口述均为 $6g-6+2n$；这是封闭弦的计数。}
+\[
+6g-6+2n
+\]
+个反鬼场插入。\tv{00:05:47--00:06:32}
+
+关键在于：路径积分对反鬼场插入位置的依赖使它不是模空间上的函数或数，而是黎曼面模空间上的微分形式。所需反鬼场数恰使它成为带 $n$ 个标记点、亏格 $g$ 的黎曼面模空间 $\Mod_{g,n}$ 上的顶次形式 $\Fform_{V_1,\dots,V_n}$。\tv{00:06:35}于是散射振幅的亏格 $g$ 贡献是
+\[
+\langle V_1V_2\cdots V_n\rangle_g
+=\int_{\Mod_{g,n}}\Fform_{V_1,\dots,V_n}.
+\]
+\tv{00:07:03}
+
+\paragraph{纯规范时降到低一次。}若 $V_1=\{\Qbrst,\Wpar\}$，把路径积分中的 $\Vop_1$ 换成 $\Wpar$：鬼数少 $1$，所需反鬼场插入也少 $1$，所得仍是模空间上的微分形式 $\Fform_{\Wpar,V_2,\dots,V_n}$，但次数低一。\tv{00:07:28}它不能直接积分顶维；真正关键的是 Alvarez-Gaumé--Gómez--Moore--Vafa（1988，幻灯片 p22 所引）的关系
+\begin{equation}
+\Fform_{V_1V_2\cdots V_n}=d\,\Fform_{\Wpar V_2\cdots V_n},
+\label{eq:q-to-d}
+\end{equation}
+即 BRST 算符 $\Qbrst$ 在模空间形式层面对应外微分 $d$。讲者说这就是证明有质量零态脱耦所需的一切。\tv{00:08:22--00:09:01}
+
+\textbf{这一节留下的东西：}“纯规范”不再是对世界面积分直接为零，而是把振幅写成模空间上一个恰当形式的积分。
+
+\paragraph{Stokes 定理与遗忘纤维化。}为什么一个有质量零态的脱耦最终是模空间边界上的条件？为什么不能只对世界面 $\Sigma$ 分部积分？
+
+由 \eqref{eq:q-to-d}，对任意亏格 $g$ 的贡献立即有
+\begin{equation}
+\langle V_1V_2\cdots V_n\rangle_g
+=\int_{\Mod_{g,n}}\Fform_{V_1,\dots,V_n}
+=\int_{\Mod_{g,n}}d\Fform_{\Wpar,V_2,\dots,V_n}
+=\int_{\partial\Mod_{g,n}}\Fform_{\Wpar,V_2,\dots,V_n}.
+\label{eq:stokes-bos}
+\end{equation}
+最后一步是分部积分加 Stokes 定理；$\partial\Mod_{g,n}$ 是模空间的“边界”，后面会把它理解为黎曼面退化的各分量之并。\tv{00:09:01--00:09:56}要证明纯规范态从 $S$ 矩阵脱耦，只需证明边界贡献为零；讲者说眼下这个问题在边界上并无大困难，但不在此展开详细相消。\tv{00:10:02--00:10:39}
+
+\paragraph{道德。}纵向模式脱耦总可由分部积分证明，但一般必须在整个模空间上分部积分，而不只是世界面上；只在 $\Sigma$ 上就行的情形是例外，仅对无质量零矢量成立。\tv{00:10:39--00:11:05}
+
+\paragraph{两种分部积分为何相连。}“给觉得这有帮助的人”的说法是遗忘一个穿刺点的遗忘纤维化（forgetful fibration）
+\[
+\begin{array}{c}
+\Sigma\\[-2pt]
+\downarrow\\[-2pt]
+\Mod_{g,n}\\[-2pt]
+\downarrow\\[-2pt]
+\Mod_{g,n-1}
+\end{array}
+\qquad(\pi:\Mod_{g,n}\to\Mod_{g,n-1}).
+\]
+纤维是可移动顶点所在的 Riemann 面本身：先对纤维积分就是固定其余模后移动 $V_1$ 的位置，再对底流形（其余模与其余顶点位置）积分。\tv{00:11:05--00:12:04}
+
+\begin{itemize}[leftmargin=2em,itemsep=0.1em]
+\item 无质量零矢量：幸运，第一步纤维积分已经给出全导数，于是可在 $\Sigma$ 上完成。
+\item 有质量零矢量：第一步不给全导数；只有最后整体积分（对全部模）才是恰当积分。所以两步纤维积分不能直接帮忙。\tv{00:11:52--00:12:07}
+\end{itemize}
+
+\paragraph{另一种区别：守恒律。}正像场论里一样，有质量与无质量粒子的规范不变性还有本质不同：有质量粒子的规范对称性自发破缺，不导致守恒律；无质量粒子的一般不破缺，且通常导致守恒律。\tv{00:12:19--00:12:48}
+
+\textbf{这一节留下的东西：}有质量零态的脱耦只给“模空间边界的积分”，并不直接给什么粒子数或动量守恒。守恒律要看无质量情形，并回到同一等式的另一种退化。
+
+\subsection{无质量零态的另一面：守恒流、Ward 恒等式与“总能成功”}
+
+\textbf{本节要回答：}为什么无质量规范不变性对应一个在所有亏格都成立的全局对称性，而它为何不能原封不动搬到超对称？
+
+\paragraph{零动量极限。}在封闭玻色弦取规范参数
+\[
+\Wpar=\bar c\,(\epsilon\cdot\partial X)\,e^{ik\cdot X}.
+\]
+$k$ 非零且在壳时 $V_1=\{\Qbrst,\Wpar\}$ 是一个无质量零矢量（引力子与 $B$ 场模式的线性组合），显然纯规范。$\{\Qbrst,\Wpar\}$ 一般正比于 $k$；要寻找全局对称性应令 $k=0$。此时 $\Wpar$ 变成反全纯的 BRST 不变量，而
+\[
+\{\Qbrst,\Wpar\}=0 .
+\]
+讲者说，$k=0$ 时出现的反全纯流 $\bar\partial X$ 就是通常所说的、生成弦的动量与绕数之线性组合的守恒流（这里默认平直或环面紧化的背景）。\tv{00:12:48--00:14:17}
+
+\paragraph{同一个恒等式，现在左边平凡地为零。}因为 $V_1=0$，\eqref{eq:stokes-bos} 左边对嵌入了 $V_1$ 的振幅是零，理由很平凡。但右边的边界积分并不平凡：在 $k=0$ 时各个边界分量仍有非零贡献；它们必须相加为零。这正是无质量零态对应的守恒律。\tv{00:14:21--00:15:35}
+
+对这里的封闭弦例子，守恒量是动量与绕数的某个线性组合；要单独得到动量或单独得到绕数，应把所写表达式与它的复共轭作适当的加减。\tv{00:15:35}讲者预告：讨论时空超对称时会回到这种“边界贡献相加为零”的看法；但对玻色弦不必用这么抽象的机器，因为可以直接看世界面上的流。
+
+\paragraph{玻色弦的直接版本。}$k=0$ 时 $\{\Qbrst,\Wpar\}=0$。去掉鬼场，$\Vop$ 的零条件回到普通 $V=0$，而 $V=\partial W$ 的关系变成 $\partial W=0$（按讲者的反全纯约定应读为相应 Cauchy--Riemann 型守恒方程），即 $W$ 是反对称的守恒流。\tv{00:16:29--00:17:02}
+
+取带流散度与任意多个其他顶点算符的关联函数。围绕 $n-1$ 个顶点各挖去小圆盘，在余下曲面上用 Stokes 定理，把二维散度的积分化成每个顶点周围小圈 $\gamma_i$ 上 $W$ 的积分。幻灯片 p40 的公式为\footnote{按 p40 与 p42 原页照录。原页求和指标写 $\sum_{j=2}^n$ 而圈指标写 $\gamma_i$；下文电荷式中的关联函数原页写 $\langle V_2\cdots V_n\rangle$。这些记号不一贯是原幻灯片如此，本文不静默改动。}
+\[
+0=\int_\Sigma d^2z\,\big\langle \partial W(\bar z,z)\cdot V_2\cdots V_n\big\rangle_\Sigma
+=\sum_{j=2}^{n}\Big\langle V_2\cdots \oint_{\gamma_i} W\cdot V_i\cdots V_n\Big\rangle_\Sigma .
+\]
+若 $\gamma_i$ 是围绕 $V_i$ 的小圈，且用
+\[
+\oint_{\gamma_i}W\cdot V_i=2\pi i\,q_i\,V_i
+\]
+定义 $V_i$ 的“荷” $q_i$，则 $0=\sum_i q_i\,\langle V_2\cdots V_n\rangle$。要使关联函数非零，必须有守恒律
+\[
+\sum_i q_i=0 .
+\]
+\tv{00:17:02--00:18:37}
+
+\paragraph{为什么“总能成功”。}这只需标准守恒流论证：有守恒流就生成守恒荷，无需模空间积分的高深机器。玻色弦中与无质量零态相关的全局对称性因而都可这样直接理解。\tv{00:18:37--00:19:07}
+
+更值得注意的是它\emph{总是}成立：若树图级的共形场论有一个守恒流 $W$，同一论证在任意亏格的黎曼面上都有效，于是证明了各亏格散射振幅满足守恒荷的 Ward 恒等式。树图级的守恒流给出微扰论各阶的全局对称性；没有 Goldstone 玻色子能进来破坏 Ward 恒等式。\tv{00:19:07--00:20:07}
+
+\begin{quote}\small
+“这不是平凡陈述，因为——我们后面会讨论——对时空超对称就\emph{不}成立。”\tv{00:19:44}
+\end{quote}
+
+\textbf{这一节留下的东西：}无质量规范对称性的世界面证明给出自动的全局 Ward 恒等式；“有守恒流”四个字是关键前提。超弦的 Ramond 费米顶点算子并不真正扮演这样的流。
+
+\subsection{超弦的转折：Ramond 顶点内建于几何}
+
+\textbf{本节要回答：}为什么引力微子虽然无质量，其规范不变性却不能用刚才的无质量简化？
+
+先看 Neveu--Schwarz 扇区：无质量 NS 态的规范不变性没有本质区别，有的可只在世界面上分部积分证明；对 NS 有质量态仍得上模空间。真正的差别在 Ramond 扇区：无质量 Ramond 态就是引力微子，它们的规范不变性不同。\tv{00:20:07--00:20:38}
+
+引力微子零态脱耦，以及与之相伴的全局对称性——时空超对称——必须按玻色弦\emph{有质量}零态的脱耦方式来研究；玻色弦无质量零态的特殊简化对引力微子不出现。\tv{00:20:38--00:21:09}讲者说，这就是超对称与其他对称性最要紧的差别：其他对称性的机器通常只在有质量零矢量上才需要，时空超对称却要用它。
+
+\paragraph{原因初等得容易忽略。}超弦世界面 $\Sigma$ 上插入 Ramond 顶点算子的位置是\emph{内建在几何里}的。通常的说法是：世界面的奇坐标 $\theta$ 在 Ramond 顶点处有平方根分支点。因此不能只移动顶点而不改变曲面。\tv{00:21:09--00:21:46}
+
+这在局部是好描述。整体上还有一个他更偏爱的描述：不说平方根，而说 $\Sigma$ 作为光滑超流形，其超共形结构沿某一除子发生特定类型的退化。这个表述有优点，但今天用不到；今天只需要知道：没有“移动一个 Ramond 顶点而其余超黎曼面保持不变”的概念。\tv{00:21:46--00:22:35}
+
+这并不等于不能证明引力微子零态脱耦。它只意味着正确形式体系与玻色弦有质量零态的脱耦相同。玻色弦顶点算子可以在世界面上挪动而不改 $\Sigma$，但有质量零态时这信息不够，需要模空间上更强的分部积分；Ramond 顶点根本不能只挪它而不改 $\Sigma$，所以不可能靠 $\Sigma$ 上分部积分证明。
+\tv{00:22:35--00:23:15}
+
+\paragraph{两段平行的三句话。}讲者把前文与现在排成两段，每段三句，第三句相同：
+\begin{center}
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}
+\toprule
+玻色弦（有质量零态） & 超弦（Ramond 态，无质量也适用）\\
+\midrule
+顶点可在世界面上移动而不改 $\Sigma$。 &
+Ramond 顶点\textbf{不能}移动而不改 $\Sigma$（无论质量）。\\
+但对有质量零态这没用。 &
+故即使对无质量顶点，也不能用 $\Sigma$ 上分部积分证规范不变。\\
+需要模空间上更强的分部积分。 &
+需要超模空间上更强的分部积分。\\
+\bottomrule
+\end{tabular}
+\end{center}
+两条推理路线不同，第三句相同；因此超弦为时空超对称要做的，恰是玻色弦为有质量零矢量要做的。\tv{00:23:15--00:25:11}
+
+\paragraph{给偏好现代几何的听众。}遗忘一个穿刺点的纤维化 $\Mod_{g,n}\to\Mod_{g,n-1}$（现在要换成 $\SMod$）对超黎曼面上的 Ramond 穿刺没有类比，所以不能先对纤维积分。若忽略超模部分，可以以为有这种纤维化；讲者打趣说，那样以后就得写非常复杂的论文。这也说明为何不能像玻色弦无质量（而非有质量）规范不变性那样沿纤维积分。\tv{00:25:11--00:25:36}
+
+\textbf{这一节留下的东西：}“不同”的几何根源是 Ramond 顶点是曲面结构的一部分，不是可任意移动的标记点。
+
+\subsection{重访超模空间：引力微子零态与 Ward 恒等式}
+
+\textbf{本节要回答：}把上节的几何观察翻译成方程，时空超对称 Ward 恒等式究竟长什么样？
+
+约十分钟前已讲过有质量玻色零态的证明；现在为应用于时空超对称再走一遍并加细节。每一步都适用于超弦的 Ramond 或 NS 态规范不变性，唯一要改的是把积分形式、外微分 $d$、Stokes 定理等概念搬到超流形 $\SMod_{g,n}$ 上。\tv{00:25:36--00:26:15}讲者说这些全是标准内容，今天没有时间解释细节；超引力工作者即使不说“超流形版 Stokes 定理”，实际上也总在分部积分，所以这样的形式体系一定存在。\tv{00:26:15--00:27:04}
+
+\paragraph{重述抽象框架。}若 $V_1,\dots,V_n$ 是物理态的 BRST 不变顶点算子，则世界面路径积分定义模空间上的顶次形式 $\Fform_{V_1,\dots,V_n}$。若 $V_1=\{\Qbrst,\Wpar\}$，把路径积分中的顶点换成 $\Wpar$ 定义余维一的形式 $\Fform_{\Wpar,V_2,\dots,V_n}$，二者关系仍是
+\[
+\Fform_{V_1V_2\cdots V_n}=d\,\Fform_{\Wpar V_2\cdots V_n}.
+\]
+这在玻色弦与超弦都成立。\tv{00:27:10--00:27:59}
+
+\paragraph{把 $M$ 换成 $\mathfrak M$。}于是脱耦证明逐字照搬：
+\begin{equation}
+\langle V_1V_2\cdots V_n\rangle_g
+=\int_{\SMod_{g,n}}\Fform_{V_1,\dots,V_n}
+=\int_{\SMod_{g,n}}d\Fform_{\Wpar,V_2,\dots,V_n}
+=\int_{\partial\SMod_{g,n}}\Fform_{\Wpar,V_2,\dots,V_n}.
+\label{eq:stokes-super}
+\end{equation}
+幻灯片上这一步写成 $\int_{\SMod}dF=\int_{\partial\SMod}F$；讲者自嘲说这张是从前一张抄的，只把花体 $M$ 换成哥特体 $\mathfrak M$，有的地方字体还没改全，但方程确实如此。最后一步用的是超流形版分部积分与 Stokes 定理。和以前一样，剩下来只需证边界贡献消失；对于纯规范模式从 $S$ 矩阵脱耦，这没有真正困难。\tv{00:27:59--00:29:00}
+
+\paragraph{为什么这次不能绕过重机器。}玻色弦只在有质量规范不变性上用这套形式体系，而那与守恒律无关，所以证明守恒律时不必用它。超弦的新情况是：一部分\emph{无质量}规范场——引力微子——就需要它，因而相应的守恒律（时空超对称）确实离不开它。\tv{00:28:46--00:29:00}
+
+\paragraph{零动量的引力微子生成元。}引力微子零态的规范生成元为
+\[
+\Wpar=\exp(ik\cdot X)\,\zeta^\alpha S_\alpha ,
+\]
+其中 $S_\alpha$ 是 Friedan--Martinec--Shenker（FMS）的费米顶点算子，$\zeta^\alpha$ 是 $c$-数，解 Dirac（类）方程
+\[
+k\cdot\Gamma\,\zeta=0 .
+\]
+令 $k=0$，Dirac 方程变平凡，可忘掉 $\zeta^\alpha$，取 $\Wpar=S_\alpha$（某个 $\alpha$）。现在得到和证明零矢量脱耦同样的公式，只是处于特殊情形：零矢量本身实际上为零，
+\[
+V_1=\{\Qbrst,\Wpar\}=\{\Qbrst,S_\alpha\}=0,
+\]
+故
+\[
+0=\int_{\SMod_{g,n}}\Fform_{V_1,\dots,V_n}
+=\int_{\SMod_{g,n}}d\Fform_{S_\alpha,V_2,\dots,V_n}
+=\int_{\partial\SMod_{g,n}}\Fform_{S_\alpha,V_2,\dots,V_n}.
+\]
+\tv{00:29:00--00:30:14}
+
+\textbf{这一节留下的东西：}我们得到了一个完全显式的超模空间边界求和。它不是普通意义下“$S_\alpha$ 是世界面上的守恒流所以关联函数满足 Ward 恒等式”；必须逐分量算 $\partial\SMod$。
+
+\subsection{边界分量、时空超荷与 Goldstone 费米子}
+
+\textbf{本节要回答：}边界 $\partial\SMod_{g,n}$ 的哪些分量有贡献？它们如何产生时空超荷，又为何允许超对称破缺？
+
+边界 $\partial\SMod_{g,n}$ 是若干不可约分量的并 $\bigcup_i D_i$，每个 $D_i$ 代表超黎曼面的一种退化方式。\tv{00:30:14}讲者展示一张手绘图作典型例子：世界面退化成两个由节点相连的分量（他口中说是两个亏格一的环面分量），各顶点按某种方式分居两侧。于是 $0=\int_{\partial\SMod}\cdots$ 写成
+\[
+0=\sum_i\int_{D_i}\big\langle S_\alpha\cdot V_1\cdots V_n\big\rangle .
+\]
+幻灯片把 $\bigcup_i D_i$ 与这一求和称作将（在有利条件下）导致时空超对称的恒等式。\tv{00:30:22--00:30:52}
+
+\paragraph{多数分量不贡献。}讲者明确说他现在没时间解释原因，只给必要条件：流经奇点的动量一般应在壳（generically on-shell）；这淘汰了大多数 $D_i$。剩下的边界分量有两种值得区分。\tv{00:30:52--00:31:02}
+
+\paragraph{第一类：产生时空超荷的项。}总会有一种相关贡献，形如一侧（图中左边分量）只含 $S_\alpha$ 与恰好一个另外的顶点算子 $V$，其余 $V$ 都在另一侧。\tv{00:31:02--00:31:26}右侧看到的是一段传播的弦态；它“神奇地”由左侧含 $S_\alpha$ 与 $V$ 的路径积分产生。把这个左侧部分替换成一个到右侧的有效算符：它对 $S_\alpha$ 与 $V$ 都是线性的，因此可记作
+\[
+\{Q_\alpha,V\} .
+\]
+这个公式\emph{定义}了时空超对称生成元 $Q_\alpha$。\tv{00:31:26--00:32:10}它与前面 BRST 的 $\Qbrst$ 是两个不同对象：$Q_\alpha$ 是时空超荷，$\{Q_\alpha,V\}$ 是边界路径积分定义的线性有效作用。\zm 这里的“有效算符”是从世界面族积分读出的 S 矩阵意义下的作用，不是声称已逐点构造出一个局域世界面算符。
+
+如果只有这类贡献，把它们相加，就得到
+\begin{equation}
+0=\sum_{i=1}^n\big\langle V_1\cdots V_{i-1}\,\{Q_\alpha,V_i\}\,V_{i+1}\cdots V_n\big\rangle=0 .
+\label{eq:susy-ward}
+\end{equation}
+这就是标准形式的超对称 Ward 恒等式：每个 $S$ 矩阵项里把某个 $V_i$ 替换成 $\{Q_\alpha,V_i\}$，求和为零。讲者写到屏幕左边也放了一个零，自嘲说两边都写零没有关系；右边才是要证的物理含量。\tv{00:32:10--00:32:29}
+
+\paragraph{第二类：Goldstone 费米子项。}机器还允许另一种可设想的贡献：一侧只有 $S_\alpha$，没有伴随的那个 $V$。\tv{00:32:29--00:32:47}用场论语言，这涉及超流从真空产生一个 Goldstone 费米子，随后该 Goldstone 费米子耦合到全部的 $V_1\cdots V_n$。幻灯片 p89 明确写 Goldstone fermion；讲者说这种贡献在一圈阶出现于 25 年前研究过的具体模型——紧化在 Calabi--Yau 上的 SO(32) 异弦，相关旧分析是 Dine--Ichinose--Seiberg 与 Atick--Dixon--Sen。\tv{00:32:48--00:33:28}
+
+\zm 录像 ASR 在这里和后文 p93 听后像“Goldstone boson”，而 p89 的 PDF 原文确为 Goldstone fermion，p93 的文字层确为“Goldston boson contribution”。本文保留两种原件的字面差异：p89 为费米子，p93 原页为 boson（还少一个 e）；不静默改成物理上更惯常的术语，读者引用时请回两页核对。
+
+因此时空超对称成立\textbf{当且仅当}这些边界贡献只有第一类。只要存在 Goldstone 费米子型项，Ward 恒等式就被修正，超对称可自发破缺；框架既能证明超对称（在它成立的情形），也能理解它如何在微扰论中破缺。\tv{00:31:02--00:33:43}
+
+讲者收束：这一整套正是证明玻色弦有质量态规范不变性的那一套，只是把微分几何的基本概念推广到超流形；一旦接受这一点，形式体系完全平移过来。他最后指出，一般情形下 Ward 恒等式确实有 Goldstone 贡献，这反映出“把费米顶点算子看成弦世界面上的守恒流”并不真正正确。\tv{00:33:43--00:34:00}
+
+致谢 Strings 2013 主办方的辛劳与款待，并宣布邀请大家参加 Strings 2014 in Princeton。\tv{00:34:00--00:34:14}录像随后切到讲者，问答开始；PDF 的 p95--p96（邀请页与 June 23--27、Richardson Auditorium 的地点页）没有出现在录像画面里，属于公开 PDF 的尾部信息。
+
+\paragraph{整理者小结：为何标题是“Different”。}内部对称性的流 $W$ 是可在固定世界面上定义的局域守恒流；每个顶点周围的小圈可独立取出，所以 Ward 恒等式是运动方程/拓扑的直接结果，任意圈不会多出阻碍。超对称的候选对象 $S_\alpha$ 属于 Ramond 扇区，它改变世界面的自旋/超几何结构；能谈的只是超模空间整体的边界关系。于是：
+\begin{enumerate}[leftmargin=2em,itemsep=0.1em]
+\item 有超荷时，它从边界上“$S_\alpha$ 加一个 $V$”的分量读出；
+\item 允许“只有 $S_\alpha$”的分量，即 Goldstone 费米子中间态，使 Ward 恒等式不必自动成立；
+\item 所以超对称是否未破缺是动力学问题，而不像玻色弦无质量内部对称性那样由树图守恒流一劳永逸保证。
+\end{enumerate}
+这是整理者据报告逻辑作的概括；“Goldstone 子是可设想的另一类边界分量、一般 Ward 恒等式有它的贡献”是讲者原话，具体模型的一圈结论按他引用的旧文献陈述，不是本次整理独立复算的结果。
+
+\subsection{问答选记：twist 场、picture changing 与积分形式}
+
+\textbf{本节要回答：}听众把超对称故事放进 orbifold、图像变换与超流形积分时，遇到了哪些边界问题？以下据单声道现场 ASR 校读；讲者与提问者的声线未自动分离，后两问原话有重叠，标〔不清〕处不补。
+
+\paragraph{问一：orbifold 的 twist 场也会造成分支割线吗？}（约 00:34:13）提问者先说，除报告强调的 spin fields 外，有 orbifold 等情形中的 twist fields，它们也产生 branch cuts；在黎曼面上移动 twist field 是否有类似问题？
+
+Witten 答：twist 场只扭曲物质量场。抽象地看，一个 twist field 就是一个共形场、一个量子场，只是它的经典极限可能看起来不寻常；在抽象层面它与任何其他量子场没有不同。因此对 twist field 没有我上面描述的那种困难。\tv{00:34:47--00:35:07}
+
+但当心不要把“spin field 是 twist field”当成精确图像：这个看法过分简化，因为 spin fields 与几何的相互作用方式特殊。在树图级可以这样蒙混过去，若在圈图把这种观点当真，形式体系会变得复杂。他补了一句：“我会说，那正是 1980 年代发生的事。”\tv{00:35:14--00:35:36}
+
+\paragraph{问二：时空守恒律的表述与 Ramond 顶点的 picture-changing 歧义有关吗？}（约 00:35:41）提问者说：你讲与费米顶点算子没有相应守恒律；这是否与 Ramond 顶点定义中的 picture-changing 歧义有关？
+
+Witten 先纠正措辞：费米顶点算子\emph{确实}有时空中的守恒律。我说的是把费米顶点算子想成\emph{世界面上的守恒流}有一点误导。只要超模不重要，这样想没有问题；但到圈图，超模就重要了，于是你会撞上这个事实：“费米顶点算子是固定世界面上的守恒流”的框架是过分简化的。\tv{00:36:01--00:36:21}他随后停了一下，说记不清是否真正回答了问题，请对方若觉得没有可以追问。\tv{00:36:31--00:36:38}
+
+\paragraph{问三：超流形上的 Stokes 定理、图像变换算符与积分形式。}（约 00:36:38 起）这一段单路 ASR 把提问者与讲者的插话粘连得厉害。可辨认的线索是：提问者提到超流形上的 Stokes 定理以及 picture-changing；讲者回应“你问的是 picture changing 的作用”，随后给出一段较清楚的说明，另一位提问者又追问 picture-changing 算符的非幂零性如何与 Stokes 定理相容；最后讲者坦承没有完全听清问题，建议会后讨论。为可核查，原文层保留 ASR 的全部碎片与置信度标记，这里只记明确的回答。
+
+Witten 说：picture changing 在超几何中非常核心。刚才讲到超弦时，我相当含糊地说“形式的积分”，没有告诉你们是哪一种形式。在普通流形上积分微分形式；在超流形上能积分的东西有时称为\emph{积分形式}（integral forms），不是通常的微分形式。可以把积分形式想成微分形式的“picture-changed 版本”，但那是另一个场合的话题。\tv{00:36:55--00:37:25}
+
+对最后追问，他答：我不够确定你真正问的是什么；我想说没有问题，但也许我们以后可以再讨论“问题”究竟何在。毕竟我写过一篇非常详细的论文解释这些事情，可是我现在没有清楚到足以给你简短答复的画面，不知道从何答起。主持人接过话说可以会后讨论，请再谢谢 Edward。\tv{00:37:25--00:38:01}
+
+\textbf{这一节留下的东西：}三个问题都指向同一条界线：固定世界面上的流/顶点直觉在树图或忽略超模时好用，到了圈图必须用超流形上的积分形式与超模空间几何；“spin 场就是普通 twist 场”正是不够用的简化图景。
+
+\section{讲者留下的问题与明说的边界}
+
+这不是一篇提出问题清单的展望报告；以下逐条记讲者明说“今天不证/以后再说/不确定”的位置，避免把报告的省略读成已证。
+
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+\item \textbf{超流形上的形式积分没有在报告中证明。} 重复证明前，他说 $d$、积分与 Stokes 定理在 $\SMod$ 上的版本都是标准事实，但今天没有时间解释细节，是“另一个场合的话题”；请听众先接受这些微分几何概念的推广确实存在。\tv{00:26:07--00:27:04}
+\item \textbf{剔除大多数边界分量的必要条件未展开。} “流经奇点的动量一般应在壳”只是必要条件，他说现在没有时间解释；哪些 $D_i$ 真消失、奇点附近动量如何定义，报告未给计算。\tv{00:30:52--00:31:02}
+\item \textbf{纯规范脱耦的边界相消未逐项证明。} 无论玻色 \eqref{eq:stokes-bos} 还是超对称 \eqref{eq:stokes-super}，都说到“对纯规范脱耦这无大困难”，未在黑板上逐分量验证。\tv{00:10:02--00:10:39；00:28:15--00:29:00}
+\item \textbf{Goldstone 贡献是否出现是动力学判据。} 仅当边界分量只有产生 $\{Q_\alpha,V\}$ 的那些项时得到时空超对称守恒律；允许只有 $S_\alpha$ 的项就会破坏。一圈 SO(32) 异弦 on Calabi--Yau 的例子是作为旧文献陈述提出，报告没有给出新的一圈计算，也没有对所有真空断言破缺与否。\tv{00:31:02--00:33:43}
+\item \textbf{两个物理上敏感的措辞留给核对。} 约 00:01:25 的 ASR 把剩余时间听成“25 minutes”，而录像显示讲授实际延续约 34 分钟；这是寒暄不是数学陈述，不据此改任何内容。约 00:33:43 p93 的 Goldston boson 与 p89 的 Goldstone fermion 字面不一致，本稿保留并已标明。
+\item \textbf{最后的 picture-changing 追问没有在会场解决。} 讲者两次说不够确定提问者的意思；提到自己写过详细论文，却不能给快速答复；主席建议会后继续。\tv{00:36:31--00:38:01}
+\end{enumerate}
+
+\section{术语与记号表}
+
+\subsection*{关键符号}
+\begin{longtable}{@{}p{0.19\linewidth}p{0.75\linewidth}@{}}
+\toprule
+记号 & 含义（按本讲用法）\\
+\midrule
+\endhead
+$V$ & 世界面上的 $(1,1)$ 初级态/顶点算子；在超对称章节 $V_i$ 也泛指 BRST 不变物理顶点算子。\\
+$\Vop$ & 未积分 BRST 不变顶点算子 $\tilde c\,c\,V$，鬼数 $(1,1)$，维数 $(0,0)$。\\
+$L_n$ & 全纯 Virasoro 生成元；$L_{-1}$ 与平移/全导数对应，有质量例子用 $L_{-2}+\frac32L_{-1}^2$。\\
+$\Qbrst$ & BRST 算符；与 $\Wpar$ 的花括号为分次对易子。在模空间上对应外微分 $d$。不作时空超荷。\\
+$\Wpar$ & 规范生成元/规范参数；也在电荷公式中表示被小圈积分的守恒流。具体身份看上下文。\\
+$c,\tilde c,\bar c$ & 全纯与反全纯鬼场；$\tilde c\,c\,V$ 为封闭弦未积分顶点。反鬼场插入不带算符乘积而只标模形式。\\
+$\Mod_{g,n}$ & 亏格 $g$、$n$ 个标记点（穿刺）的黎曼面模空间；复维 $3g-3+n$。\\
+$\SMod_{g,n}$ & 超黎曼面的超模空间；公式中亦保留 PDF 某些页的 $\Mod$ 字体（讲者说明是换字体没换全）。\\
+$\partial\Mod_{g,n}$，$\partial\SMod_{g,n}$ & 模空间边界，即不同方式的退化分量 $D_i$ 之并（讲课中用非正式“边界”）。\\
+$\Fform_{V_1\dots V_n}$ & 反鬼场插入依赖生成的世界面路径积分形式，顶次；换一个 $V$ 为 $\Wpar$ 得 $\Fform_{\Wpar,V_2\dots}$ 低一次。\\
+$\Sigma$ & 弦世界面（玻色弦为黎曼面；超弦须把结构升级到超黎曼面）。\\
+$S_\alpha$，$Q_\alpha$ & $S_\alpha$：FMS 费米顶点算子/超流候选；$Q_\alpha$：时空超荷，由边界有效算符 $\{Q_\alpha,V\}$ 定义。\\
+$\zeta^\alpha$，$\Gamma$ & $\zeta^\alpha$ 是 $c$-数旋量解 $k\cdot\Gamma\zeta=0$；$k=0$ 后在 $\Wpar=S_\alpha$ 中可略去。\\
+$q_i,\gamma_i$ & $V_i$ 的荷与围绕它的小圈；$\oint_{\gamma_i}W V_i=2\pi i q_i V_i$，关联函数非零要求 $\sum q_i=0$。\\
+$D_i$ & 超模空间边界的不可约退化分量；Goldstone 贡献对应一侧只有 $S_\alpha$ 的分量。\\
+\bottomrule
+\end{longtable}
+
+\subsection*{术语（完整四列版见 \texttt{source/terms.tsv}）}
+\begin{longtable}{@{}p{0.27\linewidth}p{0.23\linewidth}p{0.42\linewidth}@{}}
+\toprule
+English & 中文 & 说明 / 仓内术语号\\
+\midrule
+\endhead
+supersymmetry & 超对称 & T1936；本讲特指时空超对称。\\
+world-sheet / worldsheet & 世界面 & T2194 作 world-sheet；本稿英文照 ASR 多作 worldsheet。\\
+vertex operator & 顶点算子 & 本条目新增；对应一个世界面插入的局域共形场。\\
+(1,1) primary state & $(1,1)$ 初级态 & T1500 primary field 初级场；整数为全纯/反全纯共形权。\\
+pure gauge / null state & 纯规范 / 零态 & 本条目新增；$L_{-1}W$ 或 $\{\Qbrst,\Wpar\}$ 等应脱耦的态。\\
+conformal field theory & 共形场论 & T0366。\\
+Virasoro generator & Virasoro 生成元 & 本条目新增；$L_{-1}$ 与全导数 $\partial W$ 对应。\\
+ghost number & 鬼数 & T0813；$\Vop$ 为 $(1,1)$，$\Wpar$ 少一。\\
+BRST operator & BRST 算符 & T0211；本稿记 $\Qbrst$。\\
+antighost insertion & 反鬼场插入 & 本条目新增；封闭弦计数 $6g-6+2n$。\\
+moduli space & 模空间 & T1264（frozen）；$\Mod_{g,n}$。\\
+Riemann surface & 黎曼面 & 本条目新增（库内近义 T0339 compact Riemann surface 紧黎曼面）。\\
+differential form & 微分形式 & 本条目新增；$\Fform$ 为模空间上形式而非函数。\\
+exterior derivative & 外微分 & 本条目新增；$d$ 与 $\Qbrst$ 在形式层面的对应。\\
+Stokes theorem & Stokes 定理 / 斯托克斯定理 & 本条目新增；把 $d$ 的积分化为边界积分。\\
+fibration & 纤维化 & T0663；forgetful fibration 遗忘纤维化（本条目新增）。\\
+conserved current & 守恒流 & 本条目新增；T0435 仅 current 流。\\
+Ward identity & Ward 恒等式 & T2150。\\
+Goldstone boson / fermion & Goldstone 玻色子 / 费米子 & 本条目新增；$W$ 的普通对称性不出现 Goldstone 修正，超对称破缺候选是费米子。\\
+spontaneous symmetry breaking & 自发对称破缺 & 本条目新增；报告讲有质量规范对称性及超对称。\\
+Neveu--Schwarz sector & Neveu--Schwarz 扇区（NS） & T1323。\\
+Ramond sector & Ramond 扇区（R） & T1610。\\
+gravitino & 引力微子 & 本条目新增；无质量 Ramond 态，$R$ 扇区规范场。\\
+supercharge & 超荷 & T1924；本稿时空超荷记 $Q_\alpha$。\\
+supercurrent & 超流 & T1926；口语中 $S_\alpha$ 也被称作超流/费米顶点算子，笔记保留两者并说明差别。\\
+spacetime supersymmetry & 时空超对称 & 本条目新增；本报告主角。\\
+Ramond vertex operator & Ramond 顶点算子 & 本条目新增；插入点由几何决定。\\
+branch point & 分支点 & 本条目新增；$\theta$ 的平方根分支点。\\
+super Riemann surface & 超黎曼面 & 本条目新增；超共形结构可能沿除子退化。\\
+supermanifold & 超流形 & 本条目新增。\\
+supermoduli space & 超模空间 & 本条目新增；$\SMod_{g,n}$，不能简单用普通模空间纤维化。\\
+integrating by parts & 分部积分 & 本条目新增；报告中心技术。\\
+picture changing & 变图（图像变换） & 本条目新增；picture-changing operator 变图/图像变换算符，问答称超几何核心概念；全译多作“变图”。\\
+integral form & 积分形式 & 本条目新增；超流形上实际被积分的对象，可视为微分形式的图像变换版本。\\
+spin field & 自旋场 & 本条目新增；与几何耦合，不能仅当普通 twist 场。\\
+twist field & 扭转场（扭曲场） & 本条目新增；全译作“扭转场”，orbifold 中扭曲物质量场，移动无同类几何障碍。\\
+orbifold & 轨形 & T1394/T1395；问答例子。\\
+heterotic string & 杂化弦（异弦） & 本条目新增；全译作“杂化弦”，讲记简称“异弦”；一圈例子为 SO(32)。\\
+Calabi--Yau & Calabi--Yau 流形 & 本条目新增；异弦紧化的背景。\\
+one-loop & 单圈 / 一圈 & T1376；Goldstone 贡献出现阶数。\\
+FMS fermion vertex operator & FMS 费米顶点算子 & 本条目新增；Friedan--Martinec--Shenker。\\
+spinor / pure spinor & 旋量 / 纯旋量 & T1546 pure spinor；开场提纯旋量表述也有类比，未展开。\\
+\bottomrule
+\end{longtable}
+
+\section{时间轴}
+
+下表时间以 B 站第 10 P 从 00:00:00 起算；页面、片段边界以机器时间戳；只作检索锚点，不保证逐字同步到毫秒。更细的逐块时间在 \texttt{source/timeline.jsonl} 与 \texttt{source/VLN-019\_en\_zh.jsonl}。
+
+\begin{longtable}{@{}p{0.145\linewidth}p{0.31\linewidth}p{0.475\linewidth}@{}}
+\toprule
+时段 & 主题 & 内容提要\\
+\midrule
+\endhead
+00:00:00--00:02:11 & 开场：三脚架与问题缘起 & 致谢；微扰弦论、对偶之网、规范/引力对偶；为何回头澄清微扰基础；只讲时空超对称一件好玩的事；RNS 与纯旋量类比。\\
+00:02:11--00:03:50 & 玻色弦无质量态 & $(1,1)$ 初级引力子/$B$ 态；纯规范 $L_{-1}W$；算符--态对应；$\int_\Sigma\partial W=0$。\\
+00:03:50--00:05:26 & 有质量零态与 BRST 出场 & 有质量纵向模式；$V=(L_{-2}+\tfrac32L_{-1}^2)W$ 非全导数；$\Vop=\tilde c cV$；$\Vop=\{\Qbrst,\Wpar\}$。\\
+00:05:26--00:07:28 & 反鬼场、顶形式与振幅 & 鬼数计数；$6g-6+2n$ 个反鬼场插入；$\Fform_{V_1\dots V_n}$ 为 $\Mod_{g,n}$ 上顶次形式；亏格 $g$ 振幅是模积分。\\
+00:07:28--00:10:39 & 关键恒等式与 Stokes 证明 & 换 $\Vop_1\mapsto\Wpar$ 得低一次形式；$\Fform_{V\dots}=d\Fform_{\Wpar,\dots}$；$\int_{\Mod}F=\int_{\partial\Mod}F_W$；纯规范脱耦需边界相消；道德：在完整模空间上分部积分。\\
+00:10:39--00:12:19 & 遗忘纤维化；有质量 vs 无质量 & 先纤维（移动 $V_1$）再底空间；无质量第一步即全导数；有质量仅最后一步；有质量规范对称性自发破缺无守恒律。\\
+00:12:19--00:16:06 & 零动量与边界守恒律 & $\Wpar=\bar c\,\epsilon\cdot\partial X e^{ikX}$；$k\ne0$ 纯规范；$k=0$ 时 $\{\Qbrst,\Wpar\}=0$；LHS 平凡为零而边界非平凡；各项之和为零即动量/绕数守恒。\\
+00:16:06--00:20:07 & 世界面流直接证 Ward 恒等式 & 去掉鬼场得反全纯守恒流；小圈积分、荷 $q_i$ 与 $\sum q_i=0$；树图有守恒流则到所有亏格、各阶微扰都给全局对称性，没有 Goldstone 玻色子能破坏。\\
+00:20:07--00:22:35 & 超弦：Ramond 几何 & NS 与玻色类似；无质量 Ramond=引力微子不同；$R$ 顶点内建于几何：$\theta$ 平方根分支点/超共形结构退化；不能只移动顶点。\\
+00:22:35--00:25:36 & 两段平行三句、无纤维化 & 引力微子脱耦同有质量玻色零态；有质量玻色顶点可移动但不够；$R$ 顶点不能移动；需超模空间；遗忘 Ramond 穿刺的纤维化无类比。\\
+00:25:36--00:28:15 & 超模空间逐字重述 & 超流形上的形式、$d$、Stokes 为标准但不证；$\Fform_{V\dots}=d\Fform_{\Wpar,\dots}$；式 \eqref{eq:stokes-super}；超引力人也在分部积分。\\
+00:28:15--00:31:02 & 引力微子零态与边界求和 & 为何无质量引力微子需要重机器；$\Wpar=\exp(ikX)\zeta^\alpha S_\alpha$，$k\cdot\Gamma\zeta=0$；$k=0$ 取 $\Wpar=S_\alpha$，$\{\Qbrst,S_\alpha\}=0$；超对称 Ward 恒等式来自评估边界各分量。\\
+00:31:02--00:32:29 & 边界第一类：时空超荷 & $\partial\SMod=\cup D_i$；一侧 $S_\alpha$ 加恰好一个 $V$；左部路径积分换成有效 $\{Q_\alpha,V\}$，定义时空超荷；若仅此类项得 \eqref{eq:susy-ward}。\\
+00:32:29--00:34:14 & 第二类：Goldstone 费米子；结论与致谢 & 一侧只有 $S_\alpha$ 是 Goldstino 中间态；仅无此贡献时超对称成立；一圈 SO(32) 异弦 on Calabi--Yau，Dine--Ichinose--Seiberg、Atick--Dixon--Sen；不是真正世界面守恒流；致谢并邀 Strings 2014。\\
+00:34:13--00:35:36 & 问答一：twist 场 vs spin 场 & orbifold 的 twist 场只扭曲物质量场，抽象上就是普通量子场，没有同类移动问题；把 spin field 当普通 twist field 在树图可行，圈图会复杂——1980 年代的经验。\\
+00:35:41--00:36:38 & 问答二：picture-changing 歧义 & Witten 纠正：“没有世界面守恒流”不等于“没有时空守恒律”；只要超模不重要，流图像可用；到圈图超模重要，固定世界面流图像过分简化。他自问是否答清。\\
+00:36:38--00:38:01 & 问答三（部分不清）与散会 & picture changing 在超几何核心；超流形上所积为积分形式，可视为微分形式的 picture-changed 版本，另讲；追问非幂零图像变换算符与 Stokes 的相容性，讲者说不够确定问题、无快速答复，建议会后讨论；主持再谢讲者。\\
+\bottomrule
+\end{longtable}
+
+\section{方法与可信度}
+
+\paragraph{来源链与身份核实。}录像来自 Bilibili 合集 \texttt{BV1TV41167Gf}（64 P），第 10 P 标题 \emph{Edward Witten - How supersymmetry is different}，cid 208822841，页面时长 2287\,s。取流为公开 DASH：H.264 1280$\times$720 视频（id 64，约 1.28\,Mbps）与 AAC 音频，下载于 2026-12-20；页面发布时间 2020-07-04 是转载日，不是报告日。核对画面：00:01:00 右屏文字与 PDF p3 相同，页脚为 Strings 2013, Sogang University, Seoul, 24--29 June, 2013；00:05:00 的公式图为 PDF p24；结尾由画面与口述互相印证。来件 PDF 元数据作者 Edward Witten、题名 Why Supersymmetry is Different，96 页，与 Tachikawa 维护的公开镜像 SHA-256 完全相同（\texttt{0f08d0652cfdcf2418dcae002664c7314ee9f410f7cec670a20e5c9c1b6a5d85}），故不是 OCR 重排或改写本。报告的准确日期与正式视频原始托管页未从会议官网独立核实；本条目只称“Strings 2013 公开录像的 B 站转载”。
+
+\paragraph{画面切片怎样对齐 PDF。}每秒 5 次采样右侧投影区，取灰度均差得到候选换页时刻。100 个变化候选与 96 页 PDF 逐页渲染作归一化相关匹配；按最佳页序列得 p1--p94，相关性 0.54--0.71（绝对相关受重编码、投影白平衡影响，但逐状态最佳页与前后顺序清楚）。其中 p59 与 p66 各有一次光标移动造成的伪“变化”，经匹配排除；开头 p5$\to$p6$\to$p5$\to$p4$\to$p5$\to$p6 的回翻是真实显示，全部保留在 \texttt{frame} 锚点。$t\approx00:34:06$ 后画面为讲者，$frame=null$。精确的 98 个显示状态在 \texttt{\_local/analysis/slide\_timeline.json}，可复现脚本 \texttt{tools/scan\_slide\_changes.py}、\texttt{tools/match\_slides.py}；原始帧与渲染页不入仓。匹配是图像相似度而非人工逐页签字，B 级引用公式时仍请回 PDF。
+
+\paragraph{转写与校译。}faster-whisper large-v3（CTranslate2，CUDA float16，beam 5，\texttt{condition\_on\_previous\_text=False}，未开 VAD，1200\,s 两段）得 535 个原始段、约 5534 词，原始首末 0.00--2281.06\,s，已覆盖主持致谢。原始 JSON/SRT 只在 \texttt{\_local/asr/}；发布 JSONL 保留 \texttt{en\_raw} 不改。按句末标点为主、辅以长度上限合并为 225 块（B0001--B0225；少数口语长句跨两块，块号仍连续覆盖原始 535 段），每块轻校英文 \texttt{en} 并全译 \texttt{zh}；人名与公式名参照幻灯片，明显同音误听（Ramond、Neveu--Schwarz、worldsheet、gravitino、Goldstone fermion、Calabi--Yau、Ward identity、non-nilpotent 等）在 \texttt{en} 修正；原始写法留在 \texttt{en\_raw}，可疑处写入 \texttt{uncertainty}。这是 AI 辅助的校读全译，未逐句人工回听，亦未做母语审校；尤其问答后两轮为单声道现场录音，说话人切换、残缺句和专名错误较多。
+
+\paragraph{等级与已知风险。}质量从 B 起，未达 A：没有做 30 处以上公式的独立逐符号核对，也没有第二人回听；部分经典公式（$W=\bar c\epsilon\cdot\partial Xe^{ikX}$、$\Vop=\tilde c cV$、$F=dF$ 的符号/因子约定）依赖投影截图与 PDF 文字层。已放大目检关键公式渲染页 p14,18,32,40,42,74 及含手绘图的 p76--79,81--82,88--89 等页，并抽读笔记成品页，但报告是口头概览，不能替代 Witten 的论文。幻灯片 p76--p82、p87--p89 有嵌入的手绘/位图公式，已看原页并用文字描述，未把页图入仓。$S_\alpha$ 被口述为“fermion vertex operator/supercurrent”是直觉说法，讲者结论恰恰是不要把它当普通守恒流。Goldstone fermion/boson 字面不一致已在正文脚注保留。若用于正式引用，请以时间锚点回看原录像并查讲者原始论文。
+
+\paragraph{权利与可复现。}原录像、音频、PDF、截帧、ASR 草稿仅在本机 \texttt{\_local/}（已在条目 \texttt{.gitignore}）。本仓仅自写中文讲记、校译、术语、时间轴与脚本；自产文本可按仓内视频栏 A 类登记，转载录像不表示获得再分发许可。复现见 \texttt{tools/README.md}；模型权重不随仓分发，任何公开可得的 faster-whisper large-v3 转换权重均可重建原始层。
+
+\end{document}

@@ -5,7 +5,7 @@
 > - **性质**：本栏是**测试项目**，产物只服务于「录像 → 英中对照语料」实验，不是正式语料。
 > - **隔离**：与正常语料完全隔离——`08_source_code/`、`01_corpus_zh/`、`datasets/` 中没有任何文件引用本栏；本栏只读取 `datasets/` 的资料卡做核对，产物（含视频锚点索引）全部落在本栏 `cards/`。
 > - **整栏撤除**：`git rm -r 13_lecture_notes`（或把整个目录移出仓）后，只需回滚 `00_README.md` 目录表里本栏那一行，以及 `04_playbook/24`、`04_playbook/32` 中提到本栏的段落，其余不受影响。
-> - **现有条目**：VLN-001—VLN-016、BLK-001—BLK-014（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
+> - **现有条目**：VLN-001—VLN-019、BLK-001—BLK-014（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
 
 本专栏收**视频形式**的数学讲义（会议报告、系列课、暑期学校），把「只有录像」的知识变成
 可检索、可引用、可训练的文本：**逐页幻灯片转写 + 讲者原话摘录 + 时间轴**。
@@ -82,6 +82,7 @@
 | [VLN-016](VLN-016_sun2019_congruence/) | Binyong Sun（中科院数学与系统科学研究院；与 Jian-Shu Li 合作） | Low degree cohomologies of congruence groups（IMS–NUS，2019-01-02，投影幻灯片） | 00:50:16 | 34 页官方同题讲义（仅核对，原页不入库） | 43 条英中对照 | B | [中译讲记 PDF](VLN-016_sun2019_congruence/notes/VLN-016_notes_zh_v1.pdf) · [英中对照](VLN-016_sun2019_congruence/source/VLN-016_en_zh.md) |
 | [VLN-017](VLN-017_chen2023_introgl_p3/) | 陈麟（Lin Chen，清华 YMSC） | Introduction to Geometric Langlands Theory · PACM 上传第 3 条（2023-09-28，课堂自题第 4 讲 Hecke eigenproperty；实体黑板） | 01:33:30 | —（黑板手写；无投屏） | —（中文导读；原始 ASR 仅本地） | B | [10 页 PDF](VLN-017_chen2023_introgl_p3/notes/VLN-017_讲义导读_v1.pdf) · [元数据/时间轴/术语](VLN-017_chen2023_introgl_p3/README.md) |
 | [VLN-018](VLN-018_chen2023_introgl_p4/) | 陈麟（Lin Chen，清华 YMSC） | Introduction to Geometric Langlands Theory · PACM 上传第 4 条（2023-10-17，课堂自题第 5 讲 Whittaker；实体黑板） | 01:18:42 | —（黑板手写；无投屏） | —（中文导读；原始 ASR 仅本地） | B | [12 页 PDF](VLN-018_chen2023_introgl_p4/notes/VLN-018_讲义导读_v1.pdf) · [元数据/时间轴/术语](VLN-018_chen2023_introgl_p4/README.md) |
+| [VLN-019](VLN-019_witten2013_whysusy/) | Edward Witten（IAS） | Why Supersymmetry is Different（Strings 2013, Seoul，2013-06，投影幻灯片+讲者分屏；公开 PDF 96 页，录像实显 p1–p94） | 00:38:07（2287 s；讲授与致谢约 00:34:14，其余问答） | 96 页官方 Beamer PDF（录像实显 94 个不同页／98 个状态；p95–p96 未显示） | 225 块英中对照（原始 ASR 535 段，约 5534 词） | B | [19 页中译讲记 PDF](VLN-019_witten2013_whysusy/notes/VLN-019_超对称为何与众不同_中译讲记_v1.pdf) · [英中对照](VLN-019_witten2013_whysusy/source/VLN-019_en_zh.md) · [README/术语/时间轴](VLN-019_witten2013_whysusy/README.md) |
 
 「页数」是录像里 deck 的实际页数；"块数"是按讲者翻页与逐步显示（build）折叠后的内容块数。
 两者不等是正常的：讲者常在同一页停很久，也会一口气翻过去。黑板类（`BLK-`）没有讲义页，
