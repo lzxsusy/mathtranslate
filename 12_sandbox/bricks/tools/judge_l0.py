@@ -79,7 +79,9 @@ def judge(task, sub, bricks):
             used.add(cid)
             # 依赖闭合：该卡的依赖必须已在可用集或被前面的步骤建立
             for d in bricks[cid].get("deps", []):
-                if d not in usable and d not in concluded and d != "concept:":
+                if d not in bricks:
+                    continue  # concept id（盒外术语），不要求是卡
+                if d not in usable and d not in concluded:
                     errs.append(f"step{idx}: {cid} 的依赖 {d} 未建立也不在可用集")
             b = s.get("bind", {})
             if not isinstance(b, dict):
@@ -125,6 +127,8 @@ def judge(task, sub, bricks):
                     errs.append(f"step{idx}: conclude.by 引用了无效步号 {j}")
             # 目标依赖闭合
             for d in bricks[cid].get("deps", []):
+                if d not in bricks:
+                    continue
                 if d not in usable and d not in concluded and d not in goals:
                     errs.append(f"step{idx}: 目标 {cid} 的依赖 {d} 未建立")
                 elif d in goals and d not in concluded:
