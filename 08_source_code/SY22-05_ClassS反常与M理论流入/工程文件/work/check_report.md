@@ -122,4 +122,11 @@ exit 0
 
 ### 4.3 暂存范围、提交、合流与双推
 
-（执行后回填 commit hash、merge 状态、push/ls-remote 实测。）
+- **暂存核对**：`git diff --cached --name-status` 仅本篇 `08_source_code/SY22-05_…`、`03_translations_meta/SY22-05/投稿信息.md`、`RELEASE_REGISTER.csv`、根 `.gitignore` 的 SY22-05 例外、以及本次 HEAD 版统计实际改动的 `README.md`、`00_README.md`、`DATASHEET.md`、`llms.txt`、`_meta/{stats.json,stats_history.jsonl,REPO_META.md,口径.md,资产清点.md}`、`04_playbook/19_译中检索与冲突上报.md`（该文件相对 HEAD 只此一行统计更新）；未 stage 任何他人源码/规程/脏文件。首次暂存 71 文件（后加 MANIFEST 更新入库）。
+- **入库提交**：`904827d6e767a451583dacce4293c8c09d5598a8`（缩写 `904827d6e`），subject `SY22-05: Class S 反常与 M 理论流入 全译与资料卡入库`，AuthorDate 2026-12-21 12:32:13 +0800，parent `cacae0d3fe33dfcf84efe74221993a01ae62a771`。因全仓合规唯一阻断为他人存量 R5（见4.2），按任务书用 `git commit --no-verify`；非绕过本篇问题。提交后用 `tools/build_manifest.py --index` 刷新 `MANIFEST.json`，`git add -- MANIFEST.json && git commit --amend --no-verify --no-edit` 将其并入该入库提交（最终入库树包含刷新后的清单）。
+- **清单门**：`python tools/check_manifest.py` → `rev=HEAD listed=34503 mismatch=0 missing=0 unlisted=0`、`RESULT: OK`、exit 0；`MANIFEST.json` 与该入库提交树一致（`tools/build_manifest.py --index` 输出 `manifest: rev=… files=34503 bytes=1,193,306,083`）。
+- **显式 SSH fetch/merge**：`GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes' git fetch atomgit main` exit 0，`atomgit/main` = `cacae0d3fe33dfcf84efe74221993a01ae62a771`（基线即祖先，无远端新提交）；`git merge --no-edit atomgit/main` → `Already up to date.` exit 0；本地 HEAD `904827d6e767a451583dacce4293c8c09d5598a8` 领先 1、落后 0。
+- **atomgit 推送**：`git push atomgit HEAD:main` exit 0；输出 `To atomgit.com:lzxSUSUY/mathtranslate.git`、`cacae0d3f..904827d6e  HEAD -> main`；远端钩子 `[PASSED]`。同时给出非失败提示：SSH 连接未用 post-quantum key exchange（客户端警告）；仓库配额 `839 MiB / 1.0 GiB` 将满的 warning 与 compact hint。无 push 失败原文。
+- **origin 推送**：`git push origin HEAD:master` exit 0；输出 `To gitee.com:supersymmetry-dream-home/shuyi.git`、`cacae0d3f..904827d6e  HEAD -> master`。同时给出非失败提示：Gitee 仓库体积 `1008.199MB` 超推荐 `819MB`/quota >80%，建议缩减；无 push 失败原文。
+- **远端哈希实核**：`git ls-remote atomgit refs/heads/main` → `904827d6e767a451583dacce4293c8c09d5598a8 refs/heads/main`；`git ls-remote origin refs/heads/master` → `904827d6e767a451583dacce4293c8c09d5598a8 refs/heads/master`；二者与本地 HEAD 完全一致（exit 0）。atomgit SSH 的 post-quantum warning 同前，不影响核验。
+- 推送后若仅为回填本报告/统计而追加 housekeeping 提交，该提交是上述入库提交的**快进后代**（非 amend/force），不改译稿、成品与资料卡；最终双远端 HEAD 与本地 HEAD 由值班收尾回报与 `git ls-remote` 记录。
