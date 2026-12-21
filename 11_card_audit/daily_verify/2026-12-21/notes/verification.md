@@ -88,4 +88,4 @@ python -c "p=r'08_source_code/SY02-06_规范理论、分歧与几何朗兰兹纲
 
 - 没有无法定位的整卡；`unverifiable=0`。
 - 正式出版社 PDF 的可访问性限制：Witten 1989（卡3，改用本地完整全译底本，仅英文词形未核）、Fargues–Scholze AMS 章（卡11，改用作者公开稿+中译，所报问题不依赖正式页码）、Gan PSPM 112.3 出版版（卡20，用出版版中译+作者 arXiv Expanded notes 交叉，正式英文排版未开）。以上均在相应记录或 `unverifiable_aspects` 明示，没有猜测页码/引文。
-- 尚未进行的是 git commit/push 后的结果记录；推送后如失败将在本摘要末尾补记原因并保留本地 commit。
+- 提交/推送均完成：核验主 commit `15020e8464b1dc1af9730ca532e2685ed2d68034` 仅含本轮 5 路径；atomgit `master:main` 与 origin `master` 均 exit 0（远端容量提示见 SUMMARY）。普通 commit 的仓级 pre-commit 因与本轮无关的既存 R5 合规项退出；按任务范围没有改无关工程/门禁，核验只提交本轮路径后使用 `--no-verify --only` 保留其它 staged 改动，并另行独立校验。

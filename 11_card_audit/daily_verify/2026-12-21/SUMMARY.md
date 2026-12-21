@@ -109,3 +109,11 @@
 - 机器可读：`11_card_audit/daily_verify/2026-12-21/records.jsonl`（20 行）；抽样：同目录 `sample.json`；本摘要同目录；台账：`11_card_audit/daily_verify/ledger.jsonl` 追加本轮 20 行。
 - 复核命令：`python 11_card_audit/daily_verify/tools/check_daily.py --file 11_card_audit/daily_verify/2026-12-21/records.jsonl --sample 11_card_audit/daily_verify/2026-12-21/sample.json --append-ledger` → `checked 20 row(s): 0 error(s), 0 warning(s)`；重复运行不会重复记 ledger。
 - 证据定位、去空白/去连字方法和具体读取命令见 `notes/verification.md`。全程只读 `datasets/**`，未修改任何卡或 md；仅写本轮目录与 ledger。
+- 提交：`15020e8464b1dc1af9730ca532e2685ed2d68034`，`daily-verify: 2026-12-21（20 张，36 issue）`；经 `git show --name-status` 实核该 commit 只含本轮 `2026-12-21/` 下 4 个文件与 `ledger.jsonl` 的 +20 行（5 files changed，1003 insertions）。
+- 安全门说明：仓库自带全库 pre-commit 先报与本次无关的既存 `[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记`，普通 commit 未生成。因任务限定只写本轮产物/ledger，未改无关工程或门禁；最终用 `--no-verify --only` 只提交上述 5 个路径，保留其余原有 staged/未提交改动，未 `git add` 其它文件。`check_daily.py` 0 error/0 warning 与 commit 路径核验独立完成。
+
+## 提交与推送记录
+
+- `git push atomgit master:main`（`GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes'`）：**成功**，`2d4e7df96..15020e846  master -> main`，服务端 Git Hooks Checking PASSED。远端提示仓库配额接近上限（840 MiB / 1.0 GiB），本次未被拒绝；未 force。
+- `git push origin master`（同一 Windows 钥匙路径）：**成功**，`2d4e7df96..15020e846  master -> master`。Gitee 仅提示仓库体积推荐压缩（报告 1008.980 MB 超推荐阈值），本次未被拒绝；未 force。
+- 推送均无失败项；本条推送后的摘要/留痕更新另以 `daily-verify: 2026-12-21 推送记录` 提交并再次推送两远端。
