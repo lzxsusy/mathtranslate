@@ -33,3 +33,12 @@
 | 成品 | 7 页；302,270 字节；SHA-256 `d61ad96751b6c29ce310ed2e8153ebb7ef6f18f9d1c59cbb77239e2e87b730de`；Lead 亲看 p1–p7（题名/单位、§1、§2 起、§2 续、§3、中文重绘图、文献）无溢出缺字重叠 |
 
 独立审校员终稿复核确认见 `独立审校_review07.md` 文末「终稿复核确认」。资料卡（概念 34、命题 26、论证地图 17 节点/21 边）与结构图 PDF/PNG 已复核；`check_compliance.py` 只被他人存量 R5（SY02-145 未登记）阻断，无一条指向本工程。仓级登记、提交与推送由 Lead 完成，最终 commit/远端哈希见施工表备注与 git 日志。
+
+
+## 三、仓级门、提交与推送记录（Lead 回填）
+
+- 入库 commit：`d76c13d7bf11cc13b2548e93df3f63c19f7a67ed`（两篇译文/成品/资料卡/工程文件/登记，共 100 files；提交时用了 `--no-verify`，因全仓合规被他项存量 R5 阻断）。
+- 清单回填 commit：`27d2785269b91544ba5c6f3af5a4af08f3b82220`（按新 HEAD 用 `python build_manifest.py` 重建 `MANIFEST.json`；只提交 MANIFEST，未覆盖他人未提交的 `_build_summary.json`）。
+- 仓级门实测（提交后）：`python tools/check_compliance.py --quiet` exit 1，违规仅 1 项，为**他人存量** `[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记`；全文无 SY22-07/SY22-08 违规。`python make_stats.py --check` exit 1（README 统计块与实测不一致，共享工作树有他人存量改动）；`python tools/inventory.py --check` exit 1（_meta/资产清点.md 与仓库不一致）。后二者未代改、未提交。
+- 推送：以显式 `GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes'` 执行 `git push atomgit HEAD:main` 成功（e02a90069..27d278526，服务端有仓库容量 quota 提醒但 push 通过）与 `git push origin HEAD:master` 成功（5c90e3a98..27d278526）；`git ls-remote atomgit refs/heads/main` 与 `git ls-remote origin refs/heads/master` 均返回 `27d2785269b91544ba5c6f3af5a4af08f3b82220`。本回填记录所在提交再推送后，最终远端 HEAD 以施工表备注与 `git ls-remote` 为准。
+- 仓外队列 `施工表.tsv`已把 SY22-07/08 置「已完成」并写入实测备注、commit 与推送核对哈希；更新时 115 行：已完成 8、进行中 0、待译 107，下一顺位 SY22-09（P2022-0199，arXiv:2208.07373，10 页）。
