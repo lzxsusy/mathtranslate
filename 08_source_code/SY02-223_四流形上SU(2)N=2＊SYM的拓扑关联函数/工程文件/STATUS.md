@@ -1,0 +1,19 @@
+# SY02-223 状态（2026-12-21 终稿 v1.0）
+
+- 阶段：**已完成（终稿 v1.0）**。队列第 10 项（Moore）标「已完成」并填完成时间/实测页数/汉字数；RELEASE_REGISTER 追加 SY02-223；成品随仓公开；L4 不入仓。提交与推送记录见 `HANDOFF.md` 末尾与 `_meta/并行翻译批次_2026-12-21_Moore_SY02-223.md`。
+- 底本：Jan Manschot、Gregory W. Moore, *Topological correlators of $SU(2)$, $\mathcal N=2^*$ SYM on four-manifolds*, arXiv:2104.06492v1 [hep-th]，169 PDF 页（p.1 题名摘要、p.2–4 目录、正文 p.4–140、致谢 p.140–141、附录 p.141–157、参考文献 p.157–169）。作者源 `2starUplane_v21arXiv.tex` 9419 行；原图 1 张 `fundgamma2F.pdf`；正文源255–8351、内联参考文献8356–9414（186 bibitem）。原PDF/源码/source.tar/pages/fulltext/excerpts 均本地 L4。
+- 结构：30/30 块全译（§1–§9、致谢、附录 A–D；参考文献不译）。源行范围、主题与中文分工见 `work/chunks.json` 与批次文件。**正文汉字 44,595**（各块去 `%` 注释后 U+4E00–U+9FFF；不含题名/摘要/导读/参考文献；含标题等）。
+- 最终成品：`成品/SY02-223_四流形上SU(2)N=2＊SYM的拓扑关联函数.pdf`，**147 页、1,297,982 字节、sha256 `5e99484d85d6bb49c8d3f3c1a52fa4460859d1c688b90711a4618f68d2a273e5`**；与 `源码/main.pdf` 逐字节相同。
+- 编译门：MiKTeX xelatex；自干净 aux 启动共四轮，冷首轮 exit0但交叉引用未稳定（145页，2条临时 Overfull vbox），**aux 稳定后连续三轮 pass2–4 均 exit0、147页**：**error 0 / Overfull hbox 0 / Overfull vbox 0 / Underfull hbox 0 / Underfull vbox 0 / Missing character 0 / undefined reference 0 / undefined citation 0 / rerun warning 0**。最终 `latex_delivered.log` 同为零；非阻断类/字体/浮动体提示9条如实见 `work/qa/qa_final_layout.md`。初稿65条 O-hbox+1 O-vbox+1 U-hbox经38处显示式局部字号（35 footnotesize、2 scriptsize、1 tiny）、3处表格、1处 mbox清零，未改阈值、未改数学。
+- 公式编号修复：初版 amsart 漏作者源注释掉的按节编号，资料卡独立复核 cardsqa2 发现 §9 引用归属错误；Lead 在 `源码/main.tex` 与 `work/tools_prepare.py` 补 `\numberwithin{equation}{section}` 并重编。最终 `main.aux`：`Cttv2=2.56`, `tauvtauUV=2.64`, `CphijC=2.65`, `SW1Final=7.23`, `u2DPSfinal=7.32`, `u3DPSfinal=7.40`，与底本 p.25–26、p.113/115/117一致。底本 p.9 自身写 (2.64)/(2.65) 而 §9 写 (2.56)/(2.64)，为作者源内部不一致，只登记为资料卡04 E60，公式/引文照源。
+- 机械对账：`work/qa/mech_check.py` **30/30 OK**；`mech_report.md` 逐块记录 label/ref/eqref/cite、环境、控制序列、数学片段；`TOTAL_ZH 44595 ALL_OK True`。允许的 Lead 排版差异仅 `\footnotesize/\scriptsize/\tiny/\mbox`（白名单仅用于控制序列计数）与 `$u-$`→`$u$` 的作者连字符误排规范化。
+- 独立语义 QA 四组（报告 `work/qa/qa_report_*.md`，只审不译，Lead 回改并签字）：
+  - qa223a ch01–08：S0/G1/A3。G-01 `suggest` 弱化为「表明」→「提示」；A-01 associated=相伴；A-02 fixed point locus 统一不动点轨迹；A-03 degree two→「2 次上循环」。
+  - qa223b ch09–16：S0/G3/A7。G-01 超多重态拷贝数改为「两个 N=1 拷贝，二者手征相反」；G-02 `q^0 or smaller`→「更高阶项（数值更小）」；G-03 `k_m^2` 取 ACS 对应值，保留公式 token 而修范畴病句；A-01..07：`$u-$`→`$u$`-、模形式表达式、曲面算子、原函数、一维闭链、积掉、去多余「可能」。
+  - qa223c ch17–23：S0/G0/A5 全处置：anti-derivative 全稿统一原函数（依库内既有通行，非仅取局部多数）；unrefined 统一非精化；`$u-$`→`$u$`-；二次类→2 次类；修正 ch18 `τ1` 修饰范围。
+  - qa223d ch24–30：S0/G1/A2。G-01 M5-膜统一（横向五膜/M-理论五膜/5-膜→M5-膜）；A-01 补「局部标架群」限定；A-02 compact deformation 改为「一个由紧算子给出的形变」。源文疑点D-01–D-19只登记。
+  - **合计 S=0、G=5（全关闭）、A=17（全处置）**；另 Lead 统稿重正化→重整化、紧变形/紧致形变→由紧算子给出的形变、未精化→非精化、反导数→原函数等，详见各报告末节。
+- 资料卡五件套（终稿 v1.0）：`00-速览.md`（88行，15条带原文页码路线图/结论，已修致谢右界、§9式号、动能措辞、σ阈值、完备化措辞/页码）；`01-概念.tsv`（36条C01–C36，6列，全部带原文p.N）；`02-命题.tsv`（31条P01–P31，6列，全部带原文p.N，区分已给公式/预期/猜想/研究提议；P23归一化计数已修）；`03-条款索引.md`（89条：正文80含致谢+附录9；全部标题起止页/主题/关键定位；修复旧术语及§9式号）；`04-术语文献勘误.md`（E01–E60：待核27、仅登记33；含8条关键文献仅据refs.tex/作者源，不造卷页）。独立复核：cardsqa对01/02结构67/67、页码真实性67/67、唯一P23说明A已修；cardsqa2对03标题89/89、起始/右端页码89/89、348源label存在性通过，发现G-01/G-02/G-03及A均修，报告 `work/qa/cards_01_02_audit.md`、`cards_00_03_audit.md`。
+- 术语与定义：`glossary.tsv` 终稿256条（257行含表头，4列，含handoff新词与异译裁定）；`definitions.tsv` 24条（7列）；`疑点清单.tsv` 16条（10列，未解0、已解15、待核1条自拟bi-modular已首现括注英文）；`术语冻结.md` 先于任何chunks落盘。
+- 工具门：`translate_kit gate` ✓；`contract --check` ✓30/30（真实译前生成/已审）；`translate_kit check` ✓ exit0，30块，276k字符，问题0，译注0缺来源0，黑名单0，引用闭合；`tools/check_delivery.py` ✓见 `work/qa/check_delivery.txt`；原始输出 `work/check_stdout.txt`、`check_report.md`、`qa/mech_stdout.txt`。全仓 stats/inventory/compliance 如受他人存量影响，按实际输出记录于 HANDOFF；不替他人改、不 `git add -A`。
+- 流程如实：Lead通读为摘要+完整§1+§9/致谢+全部标题+各节导言/关键段速读，非全文逐式入主上下文；30名子译手各自完整读本块后译；独立QA为子代理逐段对读与抽检，不是全量逐式数值验算；作者源60条疑点只登记不改公式。权属：原文权利归原作者，译文仅供学习研究，要求即撤下；全文未新增解释性译注（译注0），作者源 `%` 注释保留不译（部分注释为源重复草稿，如ch27:L16已保持注释属性）。
