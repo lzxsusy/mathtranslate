@@ -200,6 +200,17 @@
    说明书 §4 的玩具例子已改注为「L0-only 反例」，不再是合法装配示例。
 5. 判词与汇总存 `l1_results/`（4 份判词 + 2 份 aggregate）；积木库不变：**3,863 条**，`validate.py` 0 error。
 
+## 2026-12-21（D10/D11：装回 PyMuPDF + SY02-76 机检）
+
+1. **PyMuPDF 装回**：`python -m pip install pymupdf` 成功（fitz 可导入），review/map_pages 恢复可跑。
+2. **SY02-76 的 42 条重跑 review**（main.pdf）：confirmed 25、relocated 8（页锚已改正）、unlocated 9；
+   **33 条升 reviewed，9 条降 draft**；`疑点.tsv` 重新生成为 57 条（原 48 + 新 9）。
+3. **正例尝试失败（记录在案）**：在 1,338 张已审卡里找「近乎重述」的卡片对（3-gram Dice >0.55）有 148 对，
+   但最高分对子都只差关键符号（`QCoh` vs `IndCoh`、`PreStklaft` vs `PreStk`、`Seqext` vs `Sq`），
+   **不能**当「同一陈述的换述」拿来做正例——否则是造假题。决定：不凑正例。
+4. 当前：**3,863 条**；status = raw 2,470 / reviewed 995 / 已核 286 / published 57 / draft 55；`validate.py` 0 error。
+5. 下一步把任务设计改小（子目标化/多卡可用），再让裁判找正例；否则 12 个任务全是 L0-only 反例。
+
 ## 已知问题（下一批修）
 
 1. **类型靠关键词猜**：`definition` 里混有「本章定义…」的叙述段落；人审时必须逐条改。
@@ -222,6 +233,6 @@
 - D7（已完成）：SY02-76 页锚规则 + GLC II 前 6 章 42 条陈述入库。
 - D8（已完成）：SY02-76 依赖边核查（0 条陈述引用）+ judge_l1 脚手架 + l1_packets。
 - D9（已完成）：L1 双裁判实跑 T-0001/T-0003，κ=1.0；任务 12 个（1 L2 + 11 L1）。
-- D10：造真正能过 L1 的正例提交（需要更多可引用卡片，或把目标改小）；任务扩到 30 需先让人审更多环境卡。
-- D11：装回 pymupdf，重跑 review/map_pages 相关校验。
+- D10（部分完成）：正例不能靠「重述对」；改为设计更小的子目标任务（下一批）。
+- D11（完成）：pymupdf 已装回；SY02-76 重跑 review（33 reviewed / 9 draft）。
 - 每晚 18:00 由定时任务继续（`schedule-81f1133e-02be-47b2-8204-db91f0e4f0a7`）。
