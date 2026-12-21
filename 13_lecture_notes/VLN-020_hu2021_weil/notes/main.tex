@@ -1,0 +1,622 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{top=2.25cm,bottom=2.35cm,left=2.25cm,right=2.25cm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{hidelinks}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.32em}
+\sloppy
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[#1]}}\allowbreak}
+\newcommand{\zm}{\textbf{整理者按：}}
+\newcommand{\Fq}{\mathbb{F}_{q}}
+\newcommand{\Fm}{\mathbb{F}_{q^{m}}}
+\newcommand{\Fbar}{\overline{\mathbb{F}}_{q}}
+\newcommand{\Qell}{\mathbb{Q}_{\ell}}
+\newcommand{\Zell}{\mathbb{Z}_{\ell}}
+\newcommand{\Zet}{\zeta}
+\newcommand{\et}{\text{\'et}}
+\newcommand{\sing}{\mathrm{sing}}
+\newcommand{\Xbar}{\overline{X}}
+\newcommand{\Ybar}{\overline{Y}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\FF}{\mathcal{F}}
+
+\title{\bfseries 韦伊猜想与平展上同调\\[0.35em]
+\large Weil conjectures and \'etale cohomology\\[0.5em]
+\normalsize 本科生论坛科普导论 · 中文视频讲记（B 级候选稿）}
+\author{讲者：胡昊宇（南京大学数学系）\\
+场合：南京大学本科生论坛·教师系列第 13 讲\\[0.3em]
+整理：数译仓库视频语料项目}
+\date{2026-12-21 \quad v1.0 \quad 质量等级 B（可用待校）}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section{元数据摘要}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{center}
+\begin{tabular}{@{}p{0.165\linewidth}p{0.785\linewidth}@{}}
+\toprule
+条目 ID & VLN-020（目录 \texttt{VLN-020\_hu2021\_weil}；投影幻灯片类 VLN，\texttt{13\_lecture\_notes} 首篇本科生科普导论）\\
+题名 & Weil conjectures and \'etale cohomology（韦伊猜想与平展上同调）\\
+讲者/机构 & 胡昊宇（Haoyu Hu）/ 南京大学数学系；官方回放页署“副教授”\\
+场合 & 南京大学数学系本科生论坛·教师系列第 13 讲（2020--2021 春季学期）\\
+日期 & 2021-06-02（周三）16:00--17:30。PPT 封面、PDF 创建时间（2021-06-02 15:24:51 $+08{:}00$）与校方回放页互证；回放页发布于 2021-06-05，B 站上传于 2021-07-31，二者均不是报告日\\
+来源 & Bilibili 官方账号“NJU本科生论坛”公开视频 \texttt{BV17M4y1N7tc}（aid 932010224），共 2 P：p01 cid 380136797，p02 cid 380155098。校方回放页同时给出两段录像及主讲人 PPT 附件：\url{https://math.nju.edu.cn/xsbg/bkslt/20240322/i262317.html}\\
+时长 & B 站分 P 页码 00:54:38 + 00:44:34 = 01:39:12（5952\,s）。解码音轨 3277.024 + 2673.684 = 5950.708\,s；解码画面 3273.325 + 2666.754 = 5940.079\,s（封装收尾略短于音轨）。备考时间按两段各自从零计\\
+讲义规模 & 官方 Beamer PDF 90 个物理页，页脚标明 39 个逻辑页框（含逐步显示的叠层状态）。0.5\,s 抽帧对页后人工复核：录屏实际覆盖 89 个不同渲染状态（p37、p38 完全相同，按 p37 计），共 134 个投屏状态（含回翻、快进和重讲），另有 3 段非幻灯片间隙；原页图不入库\\
+语言 & 幻灯片英语（少量法语书名）；讲解中文普通话；本稿为中文讲记，保留原始 ASR 并另编校订语料\\
+提取日期 & 2026-12-21\\
+ 工具链 & requests 取公开 view/playurl 与校方 PPT/页面 $\to$ PyAV 解码；faster-whisper large-v3（CTranslate2，CUDA float16，VAD，300\,s 分块，beam 1，单温度 greedy，术语提示仅作拼写偏置）得原始转写 $\to$ 整理者据 PPT 与录音上下文写校订要点；2\,Hz 灰度帧与官方 PDF 全 90 页归一化互相关对页 $\to$ XeLaTeX/ctexart；离线结构校验\\
+质量等级 & \textbf{B（可用待校，未达 A）}：全部原始转写、逐块校订稿、时间轴、对页与讲记完成；未逐句回听，公式为整理者对照原片转写并抽核，不能充当经同行审校的正式教材或金标语料\\
+权利/边界 & 公开回放与官方附件未见开放许可；视频、音频、原始 PPT、截帧和渲染页只留本机 \texttt{\_local/}（gitignore），不入仓。仓内只发布自撰笔记、校订文字、术语、时间轴与脚本；引用带时间戳并署名，权利归讲者及南京大学数学系/本科生论坛\\
+复核 & 2026-12-21：官方回放页、附件 PDF 元数据与 SHA-256、B 站 view/API 互证；全量 ASR 可读性校订；对页自动匹配加低相关帧目检；关键公式对照官方 PDF 高清渲染逐处核读；XeLaTeX 三遍及 PDF 目检；条目校验器见 \texttt{source/verification.txt}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+\section{导读}
+
+本讲从黎曼 $\Zet$ 函数与素数分布出发，把“非平凡零点落在临界线”的算术问题搬到有限域上的代数簇。韦伊为品种 $\Zet$ 函数提出三条：有理、函数方程、特征多项式的根具有指定绝对值。讲者以点计数为线索，说明扎里斯基拓扑为何不够，必须发展平展上同调；再用 Frobenius 在 $\ell$ 进上同调上的作用、Lefschetz 迹公式与 Poincar\'e 对偶读出前两条及第三条中多项式的来源，最后引出 Deligne 的权与关键定理。Deligne 于 1973、1980 年的工作解决了韦伊猜想；更持久的遗产是算术代数几何的共同语言与一批仍在发展的问题。
+
+\section{论证线}
+
+\begin{enumerate}[leftmargin=2.15em,itemsep=0.16em]
+\item \textbf{从分析与素数开始。} 黎曼 $\Zet$ 函数在 $\Re(s)>1$ 由 Dirichlet 级数定义，Euler 乘积把分析对象与素数相连；函数方程、逼近 $s=1$ 的零点信息又控制素数分布，黎曼猜想则是精度更高的零点假设。\tv{p01 00:01:14--00:10:41}
+\item \textbf{把几何换成算术。} 仿射簇、谱与扎里斯基拓扑让多项式零点成为可“粘合”的空间；$\operatorname{Spec}\mathbb{Z}$ 提示数论也是几何，但有限域上没有通常的拓扑／微分工具可数点。\tv{p01 00:10:41--00:22:17}
+\item \textbf{用点计数定义品种 $\Zet$ 函数。} 对 $\mathbb{F}_{q}$ 上代数簇按闭点的剩余域大小作 Euler 乘积，取对数后，$T^{m}$ 的系数恰是 $\#X(\mathbb{F}_{q^{m}})/m$；射影直线给出因子 $(1-T)^{-1}(1-qT)^{-1}$，射影曲线出现次数 $2g$ 的分子。\tv{p01 00:22:17--00:45:45}
+\item \textbf{韦伊三问。} 对 $d$ 维光滑射影簇，问 $Z(X,T)$ 是否有理（A）、是否满足函数方程（B）、以及能否写成交错的上同调因子乘积且各因子根的绝对值为 $q^{-i/2}$（C）。\tv{p01 00:45:45--00:54:38；p02 00:00:00--00:02:12}
+\item \textbf{造出正确的上同调。} 光滑／非分歧的平展态射取代开集，平展景上的层取代连续函数，右导出函子给出平展上同调；常值层上同调在光滑复簇时回到奇异上同调；取 $\ell$ 进极限得到有限维 $\Qell$ 向量空间，并带 Frobenius 线性作用。\tv{p02 00:02:12--00:18:46}
+\item \textbf{线性代数读出点计数。} Lefschetz 不动点公式把 $\#X(\Fm)$ 写成 Frobenius 幂的迹之和，取对数后得到 $Z$ 的迹公式乘积；Groth\-endieck 由此得到（A）及（C）的一半，再用 Poincar\'e 对偶得到（B）。\tv{p02 00:18:46--00:31:00}
+\item \textbf{Deligne 补上绝对值。} Weil I 证明各 $P_i$ 整系数、与 $\ell$ 无关、复根绝对值为 $q^{-i/2}$；Weil II 的权／混合性关键定理与 Poincar\'e 对偶给出（C），并推广到层与 $L$ 函数。报告最后列举由这套机器生长出的现代方向。\tv{p02 00:26:18--00:44:33}
+\end{enumerate}
+
+\section{主题小节}
+
+报告的五块路线图是：Riemann $\Zet$ 函数 $\to$ Weil 猜想 $\to$ \'etale 上同调 $\to$ 猜想的证明路径 $\to$ 后续发展\tv{p01 00:00:00--00:01:14}。以下按这条线索串讲。凡标“整理者按”的是为本科生补的读法，不是讲者原话；公式以官方 PPT 的图像为准，原始转写另存 \texttt{source/VLN-020\_zh.jsonl}。
+
+\subsection{从零点到素数：黎曼 \texorpdfstring{$\Zet$}{zeta} 函数为何是算术的}\label{sec:zeta}
+
+\textbf{本节要回答：}一个复变函数的零点，为什么能告诉我们素数的分布？
+
+在半平面 $\Re(s)>1$ 上定义
+\begin{equation}
+  \Zet(s)=\sum_{n=1}^{\infty}\frac{1}{n^{s}} .
+\end{equation}
+幻灯片指出 Euler 最早把它当实函数研究，Riemann 把它推广到复变量。对 $\Re(s)>1$ 有绝对收敛的 Euler 乘积
+\begin{equation}
+  \Zet(s)=\prod_{p\in\mathcal P}\left(1-\frac{1}{p^{s}}\right)^{-1},
+\end{equation}
+其中 $\mathcal P$ 为素数集\tv{p01 00:01:14--00:03:42}。\zm 几何级数展开因子后逐项相乘，每个正整数由唯一分解对应一个因子，这就是乘积的来源。它把左侧的“分析级数”与右侧的“算术素数”连在一起；这是整场报告的第一个隐喻：\emph{用解析对象的极点、零点读出离散算术对象的分布}。
+
+\begin{quote}\small
+\textbf{讲者解释 Euler 乘积为何重要（据录音整理）：}它把黎曼 $\zeta$ 函数这样一个分析定义的概念和数论联系起来，因为乘积的指标正好是素数。取 $s=1$ 时左边是发散的调和级数，右边若只有有限多个因子则应为有限数，矛盾；所以立刻得到素数有无穷多个。\tv{p01 00:02:25--00:03:40}
+\end{quote}
+
+Riemann 在 1859 年的论文中给出函数方程。幻灯片写
+\begin{equation}
+  \Lambda(s)=(s-1)\pi^{-s/2}\Gamma(s/2+1)\Zet(s),\qquad
+  \Lambda(s)=\Lambda(1-s),
+\end{equation}
+其中 $\Gamma(s)=\int_{0}^{\infty}e^{-t}t^{s-1}\,dt$。$\Lambda$ 在整个复平面有解析延拓并满足对称性；等价地，$\Zet$ 在 $\mathbb C\setminus\{1\}$ 解析延拓，只在一处 $s=1$ 有单极点\tv{p01 00:03:42--00:06:06}。这里 $\Gamma(s/2+1)=\tfrac{s}{2}\Gamma(s/2)$，所以此 $\Lambda$ 正是通常的完备 $\Zet$ 函数（差一个常数因子）。
+
+\textbf{黎曼猜想}：$\Zet(s)$ 的所有非平凡零点都在临界线 $\Re(s)=\tfrac12$ 上。幻灯片强调它至今仍未解决\tv{p01 00:06:06--00:07:25}。平凡零点是 $\Gamma$ 因子带来的负偶数，非平凡零点则是问题所在。
+
+为什么要在意零点？报告用两条经典结果作答。
+\begin{itemize}[leftmargin=1.8em,itemsep=0.12em]
+\item \textbf{Dirichlet 算术级数定理（1826）。} 若 $m,n\in\mathbb N$、$(m,n)=1$，则 $\{n+m k:k\ge0\}$ 中有无穷多素数。关键是 Dirichlet $L$ 函数以及 $\Zet(s)$ 在 $s=1$ 的单极点\tv{p01 00:07:25--00:08:10}。
+\item \textbf{素数定理（Hadamard；de la Vall\'ee-Poussin，1896）。}
+\begin{equation}
+  \lim_{n\to\infty}\frac{\ln(n)\pi(n)}{n}=1,\qquad
+  \pi(n)=\#\{p\in\mathcal P:p\le n\}.
+\end{equation}
+其解析关键是 $\Zet(1+t\sqrt{-1})\ne0$ 对所有 $t\in\mathbb R$ 成立，即 $s=1$ 线上没有零点\tv{p01 00:08:10--00:10:41}。若黎曼猜想成立，就能得到素数分布更精确的估计\tv{p01 00:09:34--00:10:41}。
+\end{itemize}
+\textbf{这一节留下的东西：}有限域上的模拟要把“$\Zet$ 函数的零点位置”翻译成“Frobenius 特征值的绝对值”；而定义新品种 $\Zet$ 函数需要先在有限域上做代数几何。
+
+\subsection{扎里斯基拓扑：有限域上的“几何”缺什么}\label{sec:zariski}
+
+\textbf{本节要回答：}数论方程定义的集合为什么能当作空间，又为什么不能直接照搬复几何的上同调？
+
+讲者先用泛函分析的 Gelfand 型思想作动机：紧 Hausdorff 空间 $X$ 与它上面的连续函数代数 $C(X)$ 相互决定；若只给你环 $C(X)$ 而不告诉底空间，可以取它的所有极大理想，极大理想之集又把 $X$ 还原出来\tv{p01 00:10:41--00:12:40}。当然这时的复原只在拓扑／环的层面，原片也说拓扑分辨得较粗。把这个“用函数环重建空间”的想法搬到多项式函数，就自然用极大理想定义点。
+
+报告先回顾代数几何的对象。对代数闭域 $k$，仿射簇是若干多项式公共零点
+\begin{equation}
+  X=\{x=(x_1,\dots,x_n):f_1(x)=\cdots=f_m(x)=0\},
+\end{equation}
+更一般地，若 $k$ 任意、$A=k[x_1,\dots,x_n]/I$ 是整环，极大理想之集 $X=\operatorname{Max}A$ 称为 $k$ 上仿射代数簇。把“极大理想”换成“所有素理想”，得到
+\begin{equation}
+  \operatorname{Spec}(A)=\{\mathfrak p\triangleleft A:\mathfrak p\ \text{素}\},
+\end{equation}
+称为仿射概形\tv{p01 00:12:49--00:17:05}。概形比簇更广，例如 $\operatorname{Spec}\mathbb Z$ 不在通常代数闭域上，却把所有素数放在同一个几何对象里。
+
+$\operatorname{Max}A$ 或 $\operatorname{Spec}A$ 上的 \textbf{扎里斯基拓扑}以主开集 $D_f=\{x:f\notin\mathfrak m_x\}$（或 $\{\mathfrak p:f\notin\mathfrak p\}$）为基。这里开集不是由距离小圆盘给出的，而是由多项式方程“不取某值”给出的代数条件。仿射簇再由有限个仿射片粘合，并满足分离性；概形同样由仿射概形粘合。态射局部来自环同态 $A_j\to B_i$，且对扎里斯基拓扑连续\tv{p01 00:17:05--00:19:21}。
+
+幻灯片用三行对齐说明“算术就是几何”\tv{p01 00:19:21--00:22:17}：
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & 闭点（以及泛点） & 函数域 \\
+\midrule
+算术 & $\operatorname{Spec}(\mathbb Z)$：素数 $2,3,5,\dots$ & $\operatorname{Spec}(\mathbb Q)$\\
+代数 & $\mathbb A^1_{\mathbb F_q}=\operatorname{Spec}(\mathbb F_q[x])$：首一不可约多项式 & $\operatorname{Spec}(\mathbb F_q(x))$\\
+几何 & $\mathbb A^1_{\mathbb C}=\operatorname{Spec}(\mathbb C[x])$：复平面上的点 & $\operatorname{Spec}(\mathbb C(x))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+讲者在此特别提醒：$\operatorname{Spec}(\mathbb Z)$ 不只有极大理想 $(2),(3),(5),\dots$，还包含唯一的另一个素理想 $(0)$，即泛点，其剩余域为 $\mathbb Q$。簇只允许由有限多个仿射片粘合且要求分离（对角态射为闭浸入）；概形则可以由任意多个仿射概形粘合，这是它更广的地方。概形态射不能仅看成扎里斯基拓扑空间的连续映射，局部还必须来自保持 $1$ 的环同态\tv{p01 00:17:05--00:22:17}。
+
+于是，Riemann 的 $\Zet(s)=\prod_p(1-p^{-s})^{-1}$ 可以重写成对 $\operatorname{Spec}(\mathbb Z)$ 的闭点求积：每个闭点贡献剩余域 $\mathbb Z/p\mathbb Z$ 的大小；同样，$\mathbb A^1_{\mathbb F_q}$ 的闭点是多项式环的素理想，其“大小”由商域 $\mathbb F_q[x]/\mathfrak p$ 的基数给出\tv{p01 00:22:17--00:28:28}。
+
+\zm 为什么不能直接在扎里斯基拓扑上做复拓扑的奇异上同调？在 $\mathbb C$ 上，$D(f)$ 太太大、开集太少，空间“太粗”。幻灯片把这一点压成一句：扎里斯基拓扑离奇异拓扑太远；对 $\mathbb C$ 上 $d$ 维簇与扎里斯基层 $\FF$，有 $H^r(X,\FF)=0$（$r>d$）\tv{p02 00:13:22--00:14:58}。这一般需通常的拟凝聚层、诺特分离等有限性假设，原片此处从简。有限域上更没有复圆盘可用，因此需要一种既代数又足够细的“覆盖”概念——这正是后面 \'etale 拓扑的入口。
+
+\textbf{这一节留下的东西：}品种是可以用 Euler 乘积定义 $\Zet$ 函数的几何对象；要证明韦伊猜想，必须为它造出类似奇异上同调、并携带 Frobenius 作用的理论。
+
+\subsection{品种的 \texorpdfstring{$\Zet$}{zeta} 函数：把点计数打包成生成函数}\label{sec:varietyzeta}
+
+\textbf{本节要回答：}有限域只有有限多个点，如何从所有扩域上的点数长出一个复分析对象？
+
+设 $X$ 是 $\mathbb F_q$ 上代数簇。它的 \textbf{闭点} $x\in|X|$ 的剩余域
+\begin{equation}
+  k(x)=\mathcal O_{X,x}/\mathfrak m_x
+\end{equation}
+是 $\mathbb F_q$ 的有限扩张，记 $\deg(x)=[k(x):\mathbb F_q]$。品种的 $\Zet$ 函数用 Euler 乘积定义为
+\begin{equation}
+  \Zet(X,s)=\prod_{x\in|X|}\frac{1}{1-\#k(x)^{-s}},\qquad T=q^{-s},
+\end{equation}
+再令 $T=q^{-s}$，改记为代数形式的 $Z(X,T)$\footnote{幻灯片从 $\Zet(X,s)$ 过渡到 $Z(X,T)=\prod_{x}(1-T^{\deg x})^{-1}$，其中 $T=q^{-s}$。本稿此后均写 $Z(X,T)$。}：
+\begin{equation}
+  Z(X,T)\;\overset{\text{先形式地}}{=}\;\prod_{x\in|X|}\frac{1}{1-T^{\deg(x)}}.
+\end{equation}
+当 $X=\operatorname{Spec}\mathbb Z$ 时，闭点为素数 $p$，$\deg(p)=1$，就回到 $\Zet(s)=\prod_p(1-p^{-s})^{-1}$；当 $X=\mathbb A^1_{\mathbb F_q}$ 时，闭点对应首一不可约多项式，商域大小就是 $q^{\deg}$\tv{p01 00:22:17--00:31:54}。
+
+\begin{quote}\small
+\textbf{讲者的收敛性提醒（据录音整理）：}对有限域上任意代数簇，先模仿 Riemann 的情形，让指标跑遍所有闭点，用剩余域大小写出那个无穷乘积。“当然我们只是形式上写这样一个东西，这个东西写出来有没有意义，我们还并不知道”；至少须证明 $s$ 取某些值时无穷乘积收敛，但“先不要管它收不收敛”，先看代数结构能推出什么。\tv{p01 00:29:00--00:29:15}
+\end{quote}
+
+这不是小漏洞而是路线：后面用上同调把 $Z$ 证明成有限个行列式之商，首先得到有理函数，从而是有严格意义的解析对象；（B）（C）才有内容。取对数与展开 \eqref{eq:zeta-pointcount} 先作为形式幂级数恒等式进行，它只用到每个闭点的贡献，不预先假设收敛\tv{p01 00:32:09--00:36:40}。
+
+有限域上真正可数的是各次扩域上的有理点。记
+\begin{equation}
+  X(\mathbb F_{q^m})=\operatorname{Hom}_{\operatorname{Spec}\mathbb F_q}(\operatorname{Spec}\mathbb F_{q^m},X),\qquad
+  \#X(\mathbb F_{q^m})=\sum_{\deg(x)\mid m}\deg(x).
+\end{equation}
+理由是：一个剩余域为 $\mathbb F_{q^r}$ 的闭点，恰在 $r\mid m$ 时贡献 $r$ 个 $\mathbb F_{q^m}$ 点。于是形式取对数再指数还原：
+\begin{align}
+  Z(X,T)&=\exp(\ln Z(X,T))
+  =\exp\!\left(\sum_{x\in|X|}-\ln(1-T^{\deg x})\right)\notag\\
+  &=\exp\!\left(\sum_{x\in|X|}\sum_{n\ge1}\frac{T^{n\deg x}}{n}\right)
+  =\exp\!\left(\sum_{m\ge1}\left(\sum_{\deg x\mid m}\deg x\right)\frac{T^m}{m}\right)\notag\\
+  &=\exp\!\left(\sum_{m\ge1}\#X(\mathbb F_{q^m})\frac{T^m}{m}\right)\in\mathbb Q[[T]].
+  \label{eq:zeta-pointcount}
+\end{align}
+这一步是全部证明的枢纽：\emph{左侧是 Euler 乘积定义的几何对象，右侧只用到点计数}。只要能用线性代数算出 $\#X(\mathbb F_{q^m})$，就能反过来读出 $Z$ 的解析性质\tv{p01 00:33:57--00:36:40}。
+
+\paragraph{两个具体例子。}
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.14em]
+\item 射影直线 $X=\mathbb P^1_{\mathbb F_q}=\mathbb A^1_{\mathbb F_q}\sqcup\{\infty\}$ 有
+$\#\mathbb P^1_{\mathbb F_q}(\mathbb F_{q^m})=q^m+1$。代入 \eqref{eq:zeta-pointcount}，
+\begin{equation}
+ Z(\mathbb P^1,T)
+ =\exp\!\left(\sum_{m\ge1}(q^m+1)\frac{T^m}{m}\right)
+ =\exp\!\left(\sum_{m\ge1}\frac{T^m}{m}\right)\exp\!\left(\sum_{m\ge1}\frac{(qT)^m}{m}\right)
+ =\frac{1}{(1-T)(1-qT)} .
+\end{equation}
+\item 若 $X$ 是 $\mathbb F_q$ 上亏格 $g>0$ 的射影曲线，则
+\begin{equation}
+  Z(X,T)=\frac{P_X(T)}{(1-T)(1-qT)},\qquad P_X(T)\in\mathbb Z[T],\quad \deg P_X=2g.
+\end{equation}
+曲线的“黎曼假设”是 $P_X(T)$ 的任一复根 $\alpha$ 满足 $|\alpha|=q^{-1/2}$；等价地 $P_X(q^{-s})$ 的零点都在 $\Re(s)=\tfrac12$ 上。幻灯片把它归于 Weil 在 1940 年代的工作\tv{p01 00:36:40--00:45:45}。分母两个因子已预示“$H^0$ 与 $H^2$ 各贡献一次，中间 $H^1$ 贡献 $2g$ 维”。
+\end{enumerate}
+\begin{quote}\small
+\textbf{讲者为何觉得曲线的结论激动人心（据录音整理）：}曲线这里 $g$ 可直观想成“洞”的个数：$g=1$ 的射影曲线是数论里常研究的椭圆曲线，在 $\mathbb C$ 上像环面；$g=2$ 像多一个洞的曲面。Weil 在曲线上算出分子 $P_X(T)$ 次数 $2g$，又发现把 $T=q^{-s}$ 代入后 $P_X(q^{-s})$ 的零点全在 $\Re(s)=1/2$，与 Riemann $\zeta$ 的情形一模一样。可是品种的 $Z$ 本是模仿 Riemann $\zeta$ 定义的，代数这边竟能证明零点位置，暗示它应该能被更强的几何结构解释，并推广到高维——这正是上同调路线的动机。\tv{p01 00:42:12--00:45:22}
+\end{quote}
+\textbf{这一节留下的东西：}$Z(X,T)$ 的系数被所有扩域的点数完全决定；要证明它是有限个行列式的乘积，等价于证明 Frobenius 在某个有限维上同调上的迹恰好给出这些点数。
+
+\subsection{韦伊猜想：有理、对偶、以及根的位置}\label{sec:weil}
+
+\textbf{本节要回答：}高维簇的 $Z(X,T)$ 应满足哪三条？每条分别回答什么？
+
+设 $X$ 是 $\mathbb F_q$ 上 $d$ 维\textbf{光滑射影}代数簇。韦伊提出\tv{p01 00:45:45--00:50:20}：
+\begin{itemize}[leftmargin=1.8em,itemsep=0.18em]
+\item \textbf{（A）有理性。} $Z(X,T)$ 是有理函数。
+\item \textbf{（B）函数方程。}
+\begin{equation}
+  Z\!\left(X,\frac{1}{q^{d}T}\right)=\pm q^{d\chi(X)/2}T^{\chi(X)}Z(X,T),
+  \label{eq:functional-conj}
+\end{equation}
+其中 $\chi(X)$ 是 $X$ 的 Euler--Poincar\'e 示性数。
+\item \textbf{（C）黎曼假设。}
+\begin{equation}
+  Z(X,T)=\frac{P_1(T)P_3(T)\cdots P_{2d-1}(T)}{P_0(T)P_2(T)\cdots P_{2d}(T)},
+  \label{eq:RH-factorization}
+\end{equation}
+其中 $P_i(T)\in\mathbb Z[T]$，$P_0(T)=1-T$，$P_{2d}(T)=1-q^dT$，并且 $P_i(T)$ 的每个根的绝对值都是 $q^{-i/2}$（$i=0,1,\dots,2d$）。
+\end{itemize}
+
+\zm 公式 \eqref{eq:RH-factorization} 的分母首因子在原片 p30 上印作 $P_0(X)$，同页紧接着定义 $P_0(T)=1-T$；据上下文应为 $P_0(T)$，此处按定义排版并在原页核对中记为疑似笔误。另须区分：$Z(X,T)$ 的零点来自奇数指标分子 $P_{2j+1}$；偶数指标 $P_{2j}$ 放在分母，其根是 $Z$ 的极点。$P_0$ 与 $P_{2d}$ 的根分别清楚给出绝对值为 $1$ 与 $q^{-d}$。
+
+\begin{quote}\small
+\textbf{讲者对“为何该有上同调”的解释（据录音整理）：}若 $X$ 是 $\mathbb C$ 上光滑射影簇，它的奇异上同调从 $H^0$ 一路到 $H^{2d}$ 每一阶都有内容，点计数／Euler 示性的行列式展开便出现 $0,\dots,2d$ 交替的因子。Weil 看到自己猜想的 $Z(X,T)$ 分子分母也正好排到 $2d$，就隐约觉得这些 $P_i(T)$ 应来自某种上同调，而且这种上同调应能解释并证明猜想；后人把他设想的这种东西叫 Weil 上同调。\tv{p01 00:50:05--00:51:06}
+\end{quote}
+
+\zm 讲者随后还区分：Grothendieck 的平展上同调以有限系数 $\mathbb Z/\ell^n\mathbb Z$（挠系数）为基础，一开始并不是他理想中与古典奇异上同调同样“整系数友好”的 Weil 上同调；还需要逆极限与 $\ell$ 进／有理系数等技术（见 \ref{sec:etale} 节）才能把 Frobenius 的特征多项式与点计数做成定理。这不减损其革命性，只说明历史并非一声令下全部完成\tv{p01 00:51:06--00:53:00}。
+
+这三条的分量并不相同：（A）只是解析／形式幂级数的有理性；（B）是 $T\mapsto (q^dT)^{-1}$ 的对称性及符号；（C）包含两件事——存在整系数特征多项式因子，以及最深的\emph{特征根绝对值}。报告把历史分为几层\tv{p01 00:50:20--00:54:38；p02 00:00:00--00:02:12}：
+\begin{itemize}[leftmargin=1.8em,itemsep=0.10em]
+\item 曲线情形由 Hasse--Weil 在 1940 年代解决；Weil 猜测一般情形应由一个良好的上同调 $H^*(X)$ 解释，后人称 \emph{Weil cohomology theory}。
+\item Dwork 在 1960 年用 $p$ 进解析方法证明了（A）。
+\item Grothendieck 及其学派在 SGA 中发展平展上同调，用它证明了（A）、（B），并给出（C）中 $P_i(T)$ 的上同调描述：$P_i(T)$ 应是 Frobenius 在 $H^i_{\et}$ 上的特征多项式。Grothendieck 还提出标准猜想（standard conjectures），它可推出（C），但至今未解。
+\item Deligne 把“权（weight）”的观念带到 $\ell$ 进层上，1973 年证明 Weil I，1980 年证明 Weil II，完成（C）并处理带层的 $L$ 函数。注意：\emph{标准猜想到现在仍开放，并不妨碍 Deligne 走另一条路完成韦伊猜想。}
+\end{itemize}
+\textbf{这一节留下的东西：}要证明三条，关键是构造一个“韦伊上同调”，让 Frobenius 在其中的特征多项式既给出 $Z$，又受 Poincar\'e 对偶和正性／权估计的约束。
+
+\subsection{平展拓扑、层与 \texorpdfstring{$\ell$}{l} 进上同调}\label{sec:etale}
+
+\textbf{本节要回答：}没有复圆盘时，怎样定义“局部可平凡、可以粘合、能算上同调”的理论？
+
+\begin{quote}\small
+\textbf{讲者的历史直觉（据录音整理）：}Zariski 拓扑对代数几何来说太差，用普通拓扑的办法似乎没有更好的选择；Grothendieck 的天才之处在于，他意识到定义一种新“拓扑”不一定要指定哪些子集是开集，可以让一类\emph{态射}来充当“开集”。他应该尝试过很多态射，最后总结出平展态射作为新拓扑的开集最合适——它恰好同时是平坦（flat）与非分歧（unramified）的。\tv{p02 00:00:31--00:01:15}
+\end{quote}
+
+\paragraph{平展态射。} 概形态射 $f:X\to Y$ 称为 \textbf{平展（\'etale）}，若它平坦且非分歧：平坦指局部是平坦环同态 $\operatorname{Spec}B_i\to\operatorname{Spec}A_j$；非分歧指 $f^{-1}(y)$ 离散且对角态射 $\Delta:X\to X\times_YX$ 是开浸入。直观上它是“代数版的局部同构”，允许有限可分覆叠但不允许分歧\footnote{代数几何通常还要求有限表示；原片 p36 只列平坦与非分歧两条，作为科普定义从简。}。四个例子\tv{p02 00:04:17--00:07:11}：
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=0.06em]
+\item 若 $K$ 为域、$X$ 连通，则 $X\to\operatorname{Spec}K$ 平展当且仅当 $X=\operatorname{Spec}L$，其中 $L/K$ 是有限可分扩张；
+\item $\operatorname{Spec}\mathbb C[x^{\pm1}]\to\operatorname{Spec}\mathbb C[x^{\pm1}]$，$a\mapsto a^n$，对每个 $n\ge1$ 都平展；
+\item 开浸入是平展的；
+\item 由 $\mathbb F_q[x]\to\mathbb F_q[x]$、$x\mapsto x^q$ 诱导的相对 Frobenius $F:\mathbb A^1_{\mathbb F_q}\to\mathbb A^1_{\mathbb F_q}$ \emph{不}平展。
+\end{enumerate}
+最后一条是要害：$x\mapsto x^q$ 在有限域上是双射，却微分恒为零，因此不是局部同构；它只给出纯不可分现象。平展上同调必须把 Frobenius 的作用与“可当作局部坐标”的覆盖分开处理。
+
+\paragraph{平展景与层。} 把 $X$ 上所有平展态射 $U\to X$ 组成范畴，以满射平展族为覆盖，即得粗略的平展景 $X_{\et}$；原片坦诚称其为 ``very vague'' 的定义\tv{p02 00:00:07--00:04:17}。景上的层论与通常层论平行：预层是反变函子 $X_{\et}^{\mathrm{op}}\to\mathbf{Ab}$；层还满足对所有平展满射 $V\to U$ 的下降条件，即等化子序列
+\begin{equation}
+  0\longrightarrow\FF(U)\longrightarrow\FF(V)\rightrightarrows\FF(V\times_UV).
+\end{equation}
+它替代了连续函数的粘合公理\tv{p02 00:07:11--00:08:30}。
+
+两个核心等价（$n$ 在域中可逆）\tv{p02 00:08:30--00:11:33}：
+\begin{itemize}[leftmargin=1.8em,itemsep=0.10em]
+\item $\operatorname{Spec}K$ 上取值的有限生成 $\mathbb Z/n\mathbb Z$-模平展层，等价于绝对 Galois 群 $\operatorname{Gal}(\overline K/K)$ 的有限维 $\mathbb Z/n\mathbb Z$-表示；
+\item $\mathbb F_q$ 上品种 $X$ 上局部常值、有限生成 $\mathbb Z/n\mathbb Z$-模平展层，等价于平展基本群 $\pi_1^{\et}(X,\bar x)$ 的有限维表示。
+\end{itemize}
+这说明平展层是把“局部系统／单值化”代数化，而不仅是用多项式开集冒充圆盘。
+
+\paragraph{从导出函子到 \texorpdfstring{$\ell$}{l} 进上同调。} 取层的整体截面 $\Gamma(X,-):\FF\mapsto\FF(X)$ 是左正合函子，其第 $i$ 个右导出函子就是平展上同调群
+\begin{equation}
+  H^i_{\et}(X,-)=R^i\Gamma(X,-).
+\end{equation}
+它是通常层上同调在平展景上的对应物\tv{p02 00:11:33--00:12:32}。几个检验直觉的例子\tv{p02 00:12:32--00:15:10}：
+\begin{itemize}[leftmargin=1.8em,itemsep=0.08em]
+\item $C$ 为代数闭域 $k$ 上连通光滑射影曲线、$\ell\ne\operatorname{char}k$、$\Lambda=\mathbb Z/\ell^n\mathbb Z$ 为常值层，则
+$H^0_{\et}(C,\Lambda)\cong\Lambda$，$H^1_{\et}(C,\Lambda)\cong\Lambda^{2g}$，$H^2_{\et}(C,\Lambda)\cong\Lambda$，与奇异上同调的维数一致；
+\item $X$ 是 $\mathbb C$ 上光滑簇时，$H^i_{\et}(X,\mathbb Z/n\mathbb Z)\cong H^i_{\sing}(X,\mathbb Z/n\mathbb Z)$：有限系数平展上同调确实“回归”通常拓扑。
+\end{itemize}
+但整数系数会遇 torsion／逆极限问题，算术上更自然的是固定素数 $\ell\ne\operatorname{char}K$ 并取
+\begin{equation}
+  H^i_{\et}(X,\Qell)=\left(\varprojlim_nH^i_{\et}(X,\mathbb Z/\ell^n\mathbb Z)\right)\otimes_{\mathbb Z_\ell}\Qell,
+\end{equation}
+称为 $X$ 的第 $i$ 个 $\ell$ 进上同调。对 $K$ 上品种，各 $H^i_{\et}(X,\Qell)$ 是有限维 $\Qell$ 向量空间\tv{p02 00:15:10--00:16:52}。若固定域同构 $\overline{\Qell}\cong\mathbb C$，则对 $\mathbb C$ 上光滑簇有（非典范）比较
+\begin{equation}
+  H^i_{\et}(X,\Qell)\otimes_{\Qell}\overline{\Qell}\cong H^i_{\sing}(X,\mathbb C).
+\end{equation}
+这解释了为什么有限域上的代数对象可以有类似 Betti 数的上同调维数，但证明定理仍须纯代数地建立基、维数、对偶与迹公式，不能真的搬来复圆盘\tv{p02 00:16:06--00:18:46}。
+
+\paragraph{Frobenius 的作用。} 设 $X$ 定义在 $\mathbb F_q$ 上，令 $\Xbar=X\times_{\operatorname{Spec}\mathbb F_q}\operatorname{Spec}\Fbar$。$\operatorname{Gal}(\Fbar/\mathbb F_q)$ 的拓扑生成元在几何纤维上诱导 Frobenius 态射，并在上同调上给出线性算子
+\begin{equation}
+  F^*:H^i_{\et}(\Xbar,\Qell)\longrightarrow H^i_{\et}(\Xbar,\Qell).
+\end{equation}
+原片 p51 定义几何纤维 $\Xbar$ 后，显示公式中仍把定义域写成 $X$；按上下文与上同调惯例这里应是 $\Xbar$，脚注存疑，后文统一写 $\Xbar$。有了这个线性作用，$Z(X,T)$ 的根立刻变成有限维线性代数的特征值问题\tv{p02 00:16:52--00:18:46}。
+
+\textbf{这一节留下的东西：}平展上同调提供了有限维 $\Qell$-向量空间 $H^i_{\et}(\Xbar,\Qell)$ 与 Frobenius 算子 $F^*$；下一步只需把 $\#X(\Fm)$ 写成这些算子的迹。
+
+\subsection{迹公式与 Poincar\'e 对偶：Grothendieck 拿到哪一半}\label{sec:trace}
+
+\textbf{本节要回答：}怎样用有限维线性代数证明 $Z$ 的有理性和对称性？
+
+\paragraph{Lefschetz 不动点公式。} 设 $Y$ 是代数闭域 $K$ 上的射影簇，$f:Y\to Y$ 是只有有限多个不动点的自同态，$\ell$ 在 $K$ 中可逆。Grothendieck 的平展 Lefschetz 迹公式说\tv{p02 00:18:46--00:21:00}
+\begin{equation}
+  \#Y^f=\sum_{i=0}^{2\dim Y}(-1)^i\operatorname{Tr}\!\left(f^*\mid H^i_{\et}(Y,\Qell)\right).
+\end{equation}
+左边数几何不动点，右边只看 $f$ 在各阶上同调上的线性迹；这是“点数=线性代数”的第一座桥。
+
+对 $\mathbb F_q$ 上 $d$ 维光滑射影 $X$ 及相对 Frobenius 的 $m$ 次幂，它的几何不动点正是 $\mathbb F_{q^m}$-有理点，因此
+\begin{equation}
+  \#X(\mathbb F_{q^m})=\sum_{i=0}^{2d}(-1)^i\operatorname{Tr}\!\left(F^{*m}\mid H^i_{\et}(\Xbar,\Qell)\right).
+  \label{eq:point-trace}
+\end{equation}
+把它代回 \eqref{eq:zeta-pointcount}，并对有限维算子 $A$ 使用形式恒等式
+\begin{equation}
+  \ln\det(1-TA)=-\sum_{m\ge1}\frac{\operatorname{Tr}(A^m)}{m}T^m,
+\end{equation}
+便得 \textbf{Grothendieck 迹公式／Euler 乘积展开}\tv{p02 00:21:00--00:25:51}：
+\begin{align}
+  Z(X,T)&=\exp\!\left(\sum_{m\ge1}\#X(\mathbb F_{q^m})\frac{T^m}{m}\right)\notag\\
+  &=\prod_{i=0}^{2d}\det\!\left(1-F^*T\mid H^i_{\et}(\Xbar,\Qell)\right)^{(-1)^{i+1}}.
+  \label{eq:trace-formula}
+\end{align}
+由于每个 $H^i$ 有限维，每个行列式都是多项式，有限多个这样的因子之积是有理函数：这证明了\textbf{（A）}。若记
+\begin{equation}
+  P_i(T)=\det\!\left(1-F^*T\mid H^i_{\et}(\Xbar,\Qell)\right),
+\end{equation}
+则 $Z=P_1P_3\cdots P_{2d-1}/(P_0P_2\cdots P_{2d})$，已得到\textbf{（C）}中的因子形状；尚未证明的是 $P_i$ 整系数、与 $\ell$ 无关以及最深的根绝对值\tv{p02 00:25:51--00:26:18}。另外由轨道 $F^*$ 在上同调的次数 $0$ 与 $2d$ 上分别应为 $1$ 与 $q^d$，可知 $P_0=1-T$、$P_{2d}=1-q^dT$，与猜想的边界因子相符。
+
+\paragraph{Poincar\'e 对偶。} 设 $Y$ 是代数闭域 $K$ 上 $d$ 维光滑射影簇，$\ell$ 在 $K$ 中可逆。Grothendieck 对偶定理断言，杯积与迹配对
+\begin{equation}
+  H^i_{\et}(Y,\Qell)\times H^{2d-i}_{\et}(Y,\Qell)(d)
+  \xrightarrow{\ \cup\ }H^{2d}_{\et}(Y,\Qell)(d)
+  \xrightarrow{\ \operatorname{Tr}\ }\Qell
+\end{equation}
+是完美配对；$(d)$ 是 Tate 扭转，作用是使 Frobenius 的特征值相应平移。对定义在 $\mathbb F_q$ 上的光滑射影 $X$，若 $\alpha_1,\dots,\alpha_s$ 是 $F^*$ 在 $H^i_{\et}(\Xbar,\Qell)$ 上的特征值，则
+\begin{equation}
+  \frac{q^d}{\alpha_1},\dots,\frac{q^d}{\alpha_s}
+\end{equation}
+是 $F^*$ 在 $H^{2d-i}_{\et}(\Xbar,\Qell)$ 上的特征值\tv{p02 00:26:18--00:27:36}。注意这是“$i$ 次与 $2d-i$ 次成对”，中心 $H^d$ 自对偶；它把高次的特征值反射为低次特征值的倒数乘 $q^d$。
+
+把特征值配对翻译成行列式，便得 \textbf{Grothendieck 的函数方程}\tv{p02 00:27:36--00:31:00}：
+\begin{equation}
+  Z\!\left(X,\frac{1}{q^dT}\right)=\varepsilon(X)\,(q^dT)^{\chi(X)}Z(X,T),
+\end{equation}
+其中
+\begin{equation}
+ \chi(X)=\sum_{i=0}^{2d}(-1)^i\dim_{\Qell}H^i_{\et}(\Xbar,\Qell),\qquad
+ \varepsilon(X)=\prod_{i=0}^{2d}\det\!\left(-F^*\mid H^i_{\et}(\Xbar,\Qell)\right)^{(-1)^{i+1}}.
+\end{equation}
+$\varepsilon(X)$ 称为 $X$ 的 epsilon 因子。这证明了韦伊猜想的\textbf{（B）}。到这里，有理性和函数方程都已从迹公式加对偶得到；Deligne 还要解决特征值大小，而这不能靠形式线性代数完成。
+
+\textbf{这一节留下的东西：}（A）、（B）已解；（C）中的上同调因子已经出现，剩下“各 $P_i$ 是整系数且根在半径 $q^{-i/2}$ 的圆上”。这是整场报告的技术高潮。
+
+\subsection{Deligne 的权与关键定理：最后一块绝对值}\label{sec:weight}
+
+\textbf{本节要回答：}为什么只用“光滑射影簇的上同调”还不够，Deligne 为何要把 Frobenius 的特征值大小提升为层的“权”？
+
+\paragraph{Weil I：整性与根的位置。} Deligne 1973 年的《Sur la conjecture de Weil I》给出\tv{p02 00:26:18--00:27:39}：
+
+\begin{quote}
+\small
+设 $X$ 为 $\mathbb F_q$ 上射影光滑簇。则每个
+$P_i(T)=\det(1-F^*T\mid H^i_{\et}(\Xbar,\Qell))$
+都有整系数，且与 $\ell$（$\ell\ne p$）无关；$P_i(T)$ 的每个复根都是绝对值为 $q^{-i/2}$ 的代数数（$i=0,1,\dots,2d$）。
+\end{quote}
+
+\noindent 这就是韦伊猜想的最后一步，因此原片紧接着写“Deligne's theorem fully solved Weil conjectures”\tv{p02 00:27:33--00:27:39}。\zm 这里说的是 $P_i(T)$ 的根；等价地，Frobenius 的特征值 $\alpha$ 满足 $|\alpha|=q^{i/2}$。报告标题中的上同调 $H^i_{\et}$ 随之把“有限域上点数”的振荡控制到恰好 $\sqrt{q}^{\,i}$ 的量级，类比经典黎曼猜想中零点都落在 $\tfrac12$ 线上。
+
+\paragraph{从簇到层：纯与混合。} 设 $X$ 是 $\mathbb F_q$ 上品种，$\GG$ 是其上的平展 $\Qell$-层。对每个闭点 $x\in X$，相对 Frobenius $F_x$ 作用在茎 $\GG_{\bar x}$ 上\tv{p02 00:27:39--00:29:10}。
+\begin{itemize}[leftmargin=1.8em,itemsep=0.12em]
+\item $\GG$ 称为\textbf{纯权 $r\in\mathbb Q$}，若对每个闭点 $x$，$F_x$ 在 $\GG_{\bar x}$ 上的所有特征值都是代数数（属于 $\overline{\mathbb Q}$），且它们嵌入复数的像的绝对值全为 $(\#k(x))^{r/2}$。
+\item $\GG$ 称为\textbf{混合权 $\le r$}，若它有有限滤过，使所有相继商都是纯权 $\le r$。
+\end{itemize}
+常值层 $\Qell$ 纯权 $0$\tv{p02 00:28:13--00:29:21}。纯度是“特征值大小恰好是一个固定指数”的强约束，混合性则允许用三角滤过把不同大小的块拆开；迹、上同调与函子性在混合范畴中比在纯范畴中更稳定。
+
+\paragraph{关键定理。} Deligne 的核心定理说\tv{p02 00:29:21--00:30:51}：
+\begin{quote}
+\small
+设 $f:X\to Y$ 是 $\mathbb F_q$ 上品种的态射，$\FF$ 是 $X$ 上混合权 $\le r$ 的 $\Qell$-层。则对任意 $i\ge0$，紧支高阶直接像 $R^if_!\FF$ 混合权 $\le r+i$。
+\end{quote}
+\zm 原片 p64 把 $R^if_!$ 的指标排得较松，标准记号即 $R^if_!$。一句话：\emph{每做一次上同调，权最多上升 $1$}。取 $f:X\to\operatorname{Spec}\mathbb F_q$ 为常值层 $\Qell$（权 $0$），关键定理给出 $H^i_c(X,\Qell)$ 权 $\le i$；当 $X$ 光滑射影时 $f$ 固有、$H^i_c=H^i$，再用 Poincar\'e 对偶从另一侧的权上界得到对应的下界，夹出 $H^i_{\et}(\Xbar,\Qell)$ 纯权 $i$。于是 $F^*$ 的特征值绝对值 $q^{i/2}$，$P_i$ 的根绝对值 $q^{-i/2}$；连同整性就得到上面的 Weil I 定理。原片把推理压缩成一行“key theorem + Poincar\'e duality $\Rightarrow$ Weil conjectures (C)”\tv{p02 00:30:25--00:32:01}。
+
+关键定理的证明分布在《La conjecture de Weil I》（1973）与《La conjecture de Weil II》（1980）中\tv{p02 00:30:25--00:31:47}。它还不只解决常值层：在 Weil II 中可用于证明带系数层的 $L$ 函数
+\begin{equation}
+  L(X,\FF,T)=\prod_{x\in|X|}
+  \frac{1}{\det\!\left(1-F_xT^{\deg(x)}\mid \FF_{\bar x}\right)}
+  \label{eq:L-sheaf}
+\end{equation}
+的韦伊型黎曼猜想\tv{p02 00:30:51--00:32:01}。原片 p68 又注明：Laumon 用平展层的 Deligne--Fourier 变换给出了关键定理的一个更简单证明\tv{p02 00:31:47--00:32:01}。\zm 这里“更简单”是相对 Deligne 原始证明而言，仍属高等技术，报告只报名字与路线，没有展开 Laumon 的证明。
+
+\textbf{这一节留下的东西：}韦伊猜想（对光滑射影簇的 $\Zet$ 函数）已由 Deligne 完成；证明中创造的纯度、混合性、关键定理与 Fourier 方法，反过来成为研究更一般簇、层与表示的核心工具。
+
+\subsection{后续发展：一棵仍在生长的树}\label{sec:further}
+
+\textbf{本节要回答：}为证明韦伊猜想造出的工具，后来长出了哪些方向？
+
+最后约 12 分钟，讲者不再写新公式，而是按官方幻灯片 p69--p88 列出后续版图。他先声明自己并非所有分支的专家，只能介绍其中一部分；算术代数几何分支极多，每一支都有很多人在做\tv{p01 00:00:00--00:01:14}。下列小字是对名称的导读，不是报告展开了这些定理。
+
+\paragraph{（一）反常层与几何表示论（幻灯片 p69--p73，p02 约 32:01--36:03）。}
+这一串词是：
+\begin{itemize}[leftmargin=1.8em,itemsep=0.08em]
+\item \textbf{反常层}（Bernstein--Beilinson--Deligne--Gabber）与 \textbf{Weil II}；
+\item \textbf{D-模与 Kazhdan--Lusztig 猜想}；
+\item \textbf{相交上同调}；
+\item \textbf{几何 Langlands 对应中的几何 Satake}，以及省略号指向的更多内容。
+\end{itemize}
+\zm 这几项共享一个思想：把空间上的上同调换成带“反常 $t$-结构”的层或 D-模，分解定理与特征循环可把表示论问题（如 Kazhdan--Lusztig 猜想、几何 Satake）化为几何计数。讲者把清单逐条点出，并未在此给出定义或证明\tv{p02 00:32:01--00:36:03}。
+
+\paragraph{（二）概形、模空间与算术几何（幻灯片 p74--p82，p02 约 36:03--41:14）。}
+\begin{itemize}[leftmargin=1.8em,itemsep=0.06em]
+\item \textbf{概形与模空间的平展上同调}：上同调从单个光滑射影簇走向奇簇、叠和模空间；
+\item \textbf{Tate 猜想}：用代数闭链的上同调类刻画 Galois 不变的类，是韦伊猜想的深远推广之一；
+\item \textbf{丢番图方程与局部--整体方法}：局部可解与整体可解之间的障碍；
+\item \textbf{$\ell$ 进层的分歧理论}，以及\textbf{层的 Deligne--Fourier 变换}；
+\item \textbf{模曲线、Galois 表示与费马大定理}：模曲线上同调给出的二维 Galois 表示可编码模形式，这是 Wiles 等证明费马大定理的表示论入口；
+\item \textbf{Shimura 簇与 Langlands 对应}；\textbf{函数域上的 Shtuka 与 Langlands 对应}；\textbf{perfectoid 空间、diamonds 与局部 Langlands 对应}。
+\end{itemize}
+其中 Tate 猜想在报告时仍是未解的重要猜想；最后一项把 $p$ 进几何也纳入同一张图景。这里只列官方片上的标题与最少的方向性解释\tv{p02 00:36:03--00:41:14}。
+
+\paragraph{（三）新的上同调理论（幻灯片 p83--p88，p02 约 41:14--44:21）。}
+\begin{itemize}[leftmargin=1.8em,itemsep=0.08em]
+\item \textbf{晶体上同调（crystalline cohomology）与算术 D-模}：在特征 $p$ 中工作，补足 $\ell=p$ 时平展上同调的局限；
+\item \textbf{$p$ 进 Hodge 理论}；
+\item \textbf{动因上同调（motivic cohomology）与 motive}；
+\item \textbf{pro-\'etale 上同调}；
+\item \textbf{棱镜上同调（prismatic cohomology）}；
+\item “$\cdots$”（报告止于路线图，没有给出这些方向的严格定义）。
+\end{itemize}
+\zm 晶体上同调是 Weil 上同调的另一种实现；动因设想把各经典上同调统一为同一个动机对象的实现；prismatic 上同调是 Bhatt--Scholze 等发展出的较新 $p$ 进整系数理论。这些是整理者为帮助阅读补的一句定位，并非讲者的技术展开\tv{p02 00:41:14--00:44:21}。
+
+幻灯片最后两页只有“$\cdots$”与“Thank you!”\tv{p02 00:44:21--00:44:33}。整场报告的收束不是“韦伊猜想结束了”，而是：为解决它而造的平展上同调、层论、迹公式、纯度与 Fourier 变换，已成为算术代数几何的基础设施，并持续通向新的上同调与 Langlands 型问题。
+
+\textbf{这一节留下的东西：}韦伊猜想是一个已经证明的出发点；它留下的语言、对偶、权与分解工具比单个定理更长寿，而 Tate 猜想、标准猜想以及表中所列新理论仍在发展。
+
+\section{讲者留下的问题与明说的边界}
+
+报告是一堂本科生概览课，没有布置习题，也没有在结束语中提出一个供人攻克的公开问题清单；它的价值恰在于诚实交代“哪些只是点到为止”。可复核的边界如下。
+
+\begin{enumerate}[leftmargin=1.9em,itemsep=0.22em]
+\item \textbf{上同调定义只求大意。} 讲者在开场路线图就预先声明，介绍 Grothendieck 发展的上同调理论时“都是 very very weak 的，因为很难在一个半小时之内把它讲得特别明白”\tv{p01 00:00:17--00:00:29}；讲平展景时幻灯片自己标注 ``very vague''\tv{p02 00:02:12--00:04:17}。因此本讲记只适合建立地图，严格的层上同调、导出函子与平滑基变换应回到 SGA/Milne/Stacks Project 等教材。
+\item \textbf{最新进展只列路线图。} 讲者说“我也不是特别好的专家，可能只是讲其中……只能提到其中的一部分。这个算术代数几何确实太庞大了，好多好多分支，每一个分支都有好多人在研究”\tv{p01 00:00:46--00:00:59}。p69--p88 几乎全是名称清单，没有技术证明；不能把列出一个方向当作讲者证明了其中的猜想。
+\item \textbf{标准猜想仍未解决。} 页 p34 明写 Grothendieck 提出的标准猜想可以推出（C），但“it is still open now”\tv{p01 00:52:49--00:53:30}。Deligne 完成韦伊猜想不是证明了标准猜想，而是用权与关键定理另辟蹊径。
+\item \textbf{经典黎曼猜想仍未解决。} p8 写“The conjecture is still open”\tv{p01 00:06:06--00:07:11}。报告只证明／解释了它在有限域代数簇上的类比；不要把二者混同。
+\item \textbf{更深的开放方向。} p34 说关键定理的证明分在 Weil I/II，Laumon 后来有更简证明；p75 的 Tate 猜想等只列名。报告没有给这些方向的精确陈述、等价形式或当时最新进展，读者不应从标题补出未经核对的定理。
+\item \textbf{给本科生的入口（整理者按，不是讲者原话）。} 最小前置是复分析（$\zeta$、$\Gamma$、解析延拓）、抽象代数（环、理想、有限域、Galois 理论）与点集／代数拓扑；格罗滕迪克上同调风格的语言需要交换代数与同调代数。可先把本稿第 \ref{sec:zeta}--\ref{sec:weil} 节的曲线／射影直线例子算熟，再学平展基本群与层，最后读 Deligne 的综述性介绍而不是直接硬读《Weil I》。
+\end{enumerate}
+
+\section{术语与记号表}
+
+下表中文依仓内 \texttt{01\_corpus\_zh/数语规范/TERMS.tsv}；已有术语注编号，未立条目的本讲术语标“本条目新增”，等待仓主统一。讲义用英文复数 \emph{étale cohomology}、\emph{sheaves} 等，本表给单数\footnote{完整可机读四列表在 \texttt{source/terms.tsv}，附更详细辨析；本表取同一数据。}。
+
+\pagestyle{plain}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.395\linewidth}p{0.345\linewidth}p{0.18\linewidth}@{}}
+\toprule
+English / 原词 & 本稿中文 & 仓内编号\\
+\midrule
+\endfirsthead
+\toprule
+English / 原词 & 本稿中文 & 仓内编号\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Riemann zeta function & 黎曼 $\zeta$ 函数 & 本条目新增 \\
+Euler product & 欧拉乘积 & 本条目新增 \\
+Riemann hypothesis & 黎曼猜想 & 本条目新增 \\
+prime number theorem & 素数定理 & 本条目新增 \\
+Dirichlet L-function & Dirichlet L 函数 & 本条目新增 \\
+functional equation & 函数方程 & 本条目新增 \\
+Meromorphic continuation & 亚纯延拓 & 本条目新增 \\
+finite field & 有限域 & 本条目新增 \\
+affine variety & 仿射簇 & T0080 \\
+projective variety & 射影代数簇 & T1524 \\
+affine scheme & 仿射概形 & 本条目新增 \\
+scheme & 概形 & 本条目新增 \\
+prime ideal & 素理想 & T1501 \\
+maximal ideal & 极大理想 & 本条目新增 \\
+Zariski topology & 扎里斯基拓扑 & 本条目新增 \\
+residue field & 剩余域 & T1673 \\
+closed point & 闭点 & T0285 \\
+rational point & 有理点 & 本条目新增 \\
+Frobenius & Frobenius & T0718 \\
+relative Frobenius & 相对 Frobenius & 本条目新增 \\
+étale morphism & 平展态射 & 本条目新增 \\
+etale cohomology & 平展上同调 & T0608 \\
+etale fundamental group & 平展基本群 & T0609 \\
+presheaf & 预层 & T1499 \\
+sheaf & 层 & 本条目新增 \\
+constant sheaf & 常值层 & T0385 \\
+derived functor & 导出函子 & T0487 \\
+$\ell$-adic cohomology & $\ell$ 进上同调 & 本条目新增 \\
+compactly supported cohomology & 紧支上同调 & T0345 \\
+Poincaré duality & Poincaré 对偶 & 本条目新增 \\
+Lefschetz fixed point formula & Lefschetz 不动点公式 & 本条目新增 \\
+trace formula & 迹公式 & T2036 \\
+Weil cohomology theory & Weil 上同调理论 & 本条目新增 \\
+Euler characteristic & 欧拉示性数 & T0610 \\
+epsilon factor & $\varepsilon$ 因子 & 本条目新增 \\
+weight & 权 & T2158 \\
+pure of weight r & 纯权 r & 本条目新增 \\
+mixed of weight $\le$r & 混合权 $\le$r & 本条目新增 \\
+perverse sheaf & 反常层 & T1454 \\
+intersection cohomology & 相交上同调 & T1029 \\
+D-module & D-模 & T0455 \\
+geometric Satake & 几何 Satake & T0804 \\
+Tate conjecture & Tate 猜想 & 本条目新增 \\
+Tate twist & Tate 扭转 & T1994 \\
+Galois representation & Galois 表示 & T0753 \\
+modular curve & 模曲线 & T1259 \\
+crystalline cohomology & 晶体上同调 & 本条目新增 \\
+p-adic Hodge theory & p 进 Hodge 理论 & T1409 \\
+motivic cohomology & 动因上同调 & 本条目新增 \\
+motive & motive（动因） & 本条目新增 \\
+pro-étale & pro-étale（不译） & T1514 \\
+prismatic cohomology & 棱镜上同调 & T1513 \\
+perfectoid space & 完全胚空间 & T1444 \\
+diamond & 钻石 & T0499 \\
+Shimura variety & Shimura 簇 & T1768 \\
+shtuka & shtuka & T1770 \\
+Fourier transform & Fourier 变换 & T0707 \\
+local-global principle & 局部整体原理 & T1186 \\
+Langlands correspondence & Langlands 对应 & T1106 \\
+\end{longtable}
+\endgroup
+
+\paragraph{常用记号。} $q$ 为素数幂，$p=\operatorname{char}\mathbb F_q$，$\ell\ne p$ 为另一素数；$\Fm=\mathbb F_{q^m}$，$\Fbar=\overline{\mathbb F}_q$，$\Xbar=X\times_{\operatorname{Spec}\mathbb F_q}\operatorname{Spec}\Fbar$。$H^i_{\et}(-)$ 简写 $H^i_{\et}(-,\Qell)$ 时省略系数；$F^*$ 是 Frobenius 拉回作用，$P_i(T)=\det(1-F^*T\mid H^i_{\et}(\Xbar,\Qell))$。$|X|$ 是闭点集，$\#S$ 表示集合 $S$ 的基数；$\operatorname{Tr}$ 为线性算子迹，$\det$ 为行列式。$T=q^{-s}$ 是本讲的局部参数，不是同调次数。
+
+
+\section{时间轴}
+
+两段上传各自从零计时，下表保留 \texttt{p01}/\texttt{p02} 前缀；区间由 2\,Hz 对页状态与主题合并，边界约 $\pm0.5$\,s。每段起点、终点相接，非幻灯片间隙单列。完整 137 行（134 个投屏状态 + 3 个间隙）见 \texttt{source/slides\_shown.tsv}，逐块起止见 \texttt{source/VLN-020\_zh.jsonl}。
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}r p{0.055\linewidth} p{0.25\linewidth} p{0.54\linewidth}@{}}
+\toprule
+序 & 段 & 本地时间 & 主题\\
+\midrule
+\endfirsthead
+\toprule
+序 & 段 & 本地时间 & 主题\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & p01 & 00:00.000--01:14.500 & 开场路线图\\
+2 & p01 & 01:14.500--03:42.000 & Riemann $\zeta$函数与Euler乘积\\
+3 & p01 & 03:42.000--05:49.500 & 1859函数方程与解析延拓\\
+4 & p01 & 05:49.500--05:59.500 & 非幻灯片间隙\\
+5 & p01 & 05:59.500--10:41.000 & 重开演示：Riemann猜想、Dirichlet与素数定理\\
+6 & p01 & 10:41.000--15:00.500 & 从函数到空间；仿射簇\\
+7 & p01 & 15:00.500--17:45.500 & 谱与仿射概形\\
+8 & p01 & 17:45.500--26:24.500 & Zariski拓扑、粘合与算术几何字典\\
+9 & p01 & 26:24.500--26:43.000 & 非幻灯片间隙\\
+10 & p01 & 26:43.000--29:15.500 & $\zeta$函数的算术与代数重写\\
+11 & p01 & 29:15.500--36:40.000 & 品种$\zeta$函数：闭点、剩余域、有理点\\
+12 & p01 & 36:40.000--45:45.000 & 点计数例子与系数核对\\
+13 & p01 & 45:45.000--51:44.000 & Weil猜想（A）（B）（C）；Dwork与Grothendieck\\
+14 & p01 & 51:44.000--54:37.024 & Grothendieck上同调、标准猜想与Deligne\\
+15 & p02 & 00:00.000--02:12.000 & 承接第一段；平展态射\\
+16 & p02 & 02:12.000--07:11.500 & 平展景与例子\\
+17 & p02 & 07:11.500--10:31.500 & 预层、层与下降；Galois表示\\
+18 & p02 & 10:31.500--15:10.500 & 导出上同调与例子；Zariski为何不够\\
+19 & p02 & 15:10.500--16:52.000 & $\ell$进上同调\\
+20 & p02 & 16:52.000--18:46.000 & 相对Frobenius作用\\
+21 & p02 & 18:46.000--22:58.000 & Lefschetz迹公式与Z的乘积\\
+22 & p02 & 22:58.000--26:18.500 & Poincaré对偶与函数方程\\
+23 & p02 & 26:18.500--29:21.500 & Deligne Weil I；层、纯与混合\\
+24 & p02 & 29:21.500--32:01.500 & 关键定理与L函数\\
+25 & p02 & 32:01.500--36:03.000 & 后续（一）：反常层与几何表示论\\
+26 & p02 & 36:03.000--41:52.000 & 后续（二）：算术几何与Langlands诸方向\\
+27 & p02 & 41:52.000--42:21.500 & 低相关界面间隙\\
+28 & p02 & 42:21.500--44:33.684 & 后续（三）：新上同调与致谢\\
+\end{longtable}
+\endgroup
+
+\section{方法与可信度}
+
+\paragraph{来源与日期。} 短链 \url{https://b23.tv/VeyWtna} 解析到 Bilibili \texttt{BV17M4y1N7tc}；view API 给出官方 UP 主“NJU本科生论坛”、两 P、aid/cid、时长与 2021-07-31 上传。南京大学数学系校方回放页同时嵌入这场的上半场、下半场并附官方 PPT，故不是仅凭标题推断讲者。日期有三重证据：PPT 封面印 June 2, 2021；PDF Info creationDate 为 \texttt{D:20210602152451+08'00'}、author 为 Haoyu Hu；校方 2020--2021 春季学期总结及活动预告给出 6 月 2 日（周三）16:00--17:30。回放页刊发 2021-06-05，B 站上传 2021-07-31，均不作报告日。
+
+\paragraph{底本与权利。} 官方附件 PDF 90 页，SHA-256 \texttt{46d4f56a163891eab3053cb95533cc88}\allowbreak\texttt{52a478cbf53fcc17203b15f2aad4de34}；下载页 HTML、view/playurl JSON、原 PDF、两段 DASH 视频/音频仅在 \texttt{\_local/}。讲授为中文，幻灯片为英文，本条目无需“中译英”，而是把口语整理为可检索中文；讲稿中英文术语保留原拼写。所有原页渲染与截帧只用于本地核对，不提交、不嵌入成品 PDF。
+
+\paragraph{语音转写。} 使用 faster-whisper large-v3（本地 CTranslate2 权重，CUDA float16，VAD，300\,s 分块，beam=1，单温度 greedy，condition\_on\_previous\_text=False，以在本机 6\,GB 显存上稳定运行）。保留原始 \texttt{\_local/asr/*\_v3.json/.srt}；仓内 \texttt{zh\_raw} 为原始输出，不把它冒充讲者逐字稿。教学英语术语常被听成中文谐音（如 Riemann zeta、cohomology、Weil 猜想），本稿在 \texttt{zh} 层整理为可读中文；拿不准的专名不写进直接引语。B 级：只做了基于幻灯片、术语表与上下文的通读校订，没有逐句盲听复核，故不升 A。
+
+\paragraph{对页。} 每 0.5\,s 从 2160$\times$1080 录屏取一帧，裁出 x=360--1799 的 4:3 幻灯片区，下缘避开 WPS 批注工具栏，灰度缩至 288$\times$216，对官方 90 页渲染逐页算零均值归一化互相关。正确页在稳定段通常 $r>0.97$；阈值只作候选，人工回看低相关段与桌面间隙。PDF p37/p38 位图相同，统一记 p37；p01 的 1646.0--1647.0 的孤立 p89 命中实为 WPS 缩略条覆盖仍可见的 p21，平滑回 p21。三处间隙为 00:05:49.5--00:05:59.5、00:26:24.5--00:26:43.0（p01）及 00:41:52.0--00:42:21.5（p02），期间无可靠页锚点。自动结果与人工改动全部留在 \texttt{tools/scan\_slides.py}、\texttt{tools/build\_states.py} 中。
+
+\paragraph{公式与排版。} 讲记公式为整理者据官方 PDF 高清渲染逐处重排的 LaTeX，不是 ASR 猜公式；关键页 p30、p50、p54、p57--p59、p62、p64、p67 已逐图核读。对原片疑似笔误（p30 分母 P0(X)、p51 定义几何纤维后仍写 X、p62 “complex conjugations”措辞）均在脚注标明，不静默改史。正文加“整理者按”的句子是本稿补充的读法；未标明者为主体陈述或对原片的直接转述。行内时间戳指向对应主题/页的录屏区间，块边界 0.5\,s；不表示逐字在此刻说出。
+
+\paragraph{自检与复现。} \texttt{tools/verify\_delivery.py} 离线检查：14 字段元数据卡、8 个一级章节、词表 59 行（其中仓内编号逐个对照 \texttt{TERMS.tsv}，其余明示“本条目新增”）、术语编号存在、时间轴两端封闭连续、示意页码范围、原始转写覆盖、无绝对路径、媒体只在 \texttt{\_local/}、PDF 与 TeX 可抽取。XeLaTeX 编译日志的 error/Overfull/缺字另行检查；结构 PASS 只说明交付完整，不等于同行评审或听校。任何引用关键公式、历史判断或直接引语，请点击对应 B 站分 P 时间或查官方 PDF 原页；本包是 B 级可用待校线索，不是正式出版物。
+
+\end{document}

@@ -5,7 +5,7 @@
 > - **性质**：本栏是**测试项目**，产物只服务于「录像 → 英中对照语料」实验，不是正式语料。
 > - **隔离**：与正常语料完全隔离——`08_source_code/`、`01_corpus_zh/`、`datasets/` 中没有任何文件引用本栏；本栏只读取 `datasets/` 的资料卡做核对，产物（含视频锚点索引）全部落在本栏 `cards/`。
 > - **整栏撤除**：`git rm -r 13_lecture_notes`（或把整个目录移出仓）后，只需回滚 `00_README.md` 目录表里本栏那一行，以及 `04_playbook/24`、`04_playbook/32` 中提到本栏的段落，其余不受影响。
-> - **现有条目**：VLN-001—VLN-019、BLK-001—BLK-014（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。
+> - **现有条目**：VLN-001—VLN-020、BLK-001—BLK-014（见下表）；队列与候选表在 `queue/`，逐项清点见 [`清点_2026-11.md`](清点_2026-11.md)。其中 **VLN-020 是首篇科普导论（本科生入门讲座）**，标记口径见规程 24 §1.2。
 
 本专栏收**视频形式**的数学讲义（会议报告、系列课、暑期学校），把「只有录像」的知识变成
 可检索、可引用、可训练的文本：**逐页幻灯片转写 + 讲者原话摘录 + 时间轴**。
@@ -83,10 +83,13 @@
 | [VLN-017](VLN-017_chen2023_introgl_p3/) | 陈麟（Lin Chen，清华 YMSC） | Introduction to Geometric Langlands Theory · PACM 上传第 3 条（2023-09-28，课堂自题第 4 讲 Hecke eigenproperty；实体黑板） | 01:33:30 | —（黑板手写；无投屏） | —（中文导读；原始 ASR 仅本地） | B | [10 页 PDF](VLN-017_chen2023_introgl_p3/notes/VLN-017_讲义导读_v1.pdf) · [元数据/时间轴/术语](VLN-017_chen2023_introgl_p3/README.md) |
 | [VLN-018](VLN-018_chen2023_introgl_p4/) | 陈麟（Lin Chen，清华 YMSC） | Introduction to Geometric Langlands Theory · PACM 上传第 4 条（2023-10-17，课堂自题第 5 讲 Whittaker；实体黑板） | 01:18:42 | —（黑板手写；无投屏） | —（中文导读；原始 ASR 仅本地） | B | [12 页 PDF](VLN-018_chen2023_introgl_p4/notes/VLN-018_讲义导读_v1.pdf) · [元数据/时间轴/术语](VLN-018_chen2023_introgl_p4/README.md) |
 | [VLN-019](VLN-019_witten2013_whysusy/) | Edward Witten（IAS） | Why Supersymmetry is Different（Strings 2013, Seoul，2013-06，投影幻灯片+讲者分屏；公开 PDF 96 页，录像实显 p1–p94） | 00:38:07（2287 s；讲授与致谢约 00:34:14，其余问答） | 96 页官方 Beamer PDF（录像实显 94 个不同页／98 个状态；p95–p96 未显示） | 225 块英中对照（原始 ASR 535 段，约 5534 词） | B | [19 页中译讲记 PDF](VLN-019_witten2013_whysusy/notes/VLN-019_超对称为何与众不同_中译讲记_v1.pdf) · [英中对照](VLN-019_witten2013_whysusy/source/VLN-019_en_zh.md) · [README/术语/时间轴](VLN-019_witten2013_whysusy/README.md) |
+| [VLN-020](VLN-020_hu2021_weil/) | 胡昊宇（南京大学数学系） | **【科普导论首篇】** Weil conjectures and étale cohomology／韦伊猜想与平展上同调（南京大学本科生论坛教师系列第13讲，2021-06-02） | 01:39:12（p01 00:54:38 + p02 00:44:34） | 90 页官方 PDF／89 种不同渲染页、134 个投屏状态（含回翻、快进；非幻灯片段 3） | 28 块中文讲授要点（原始 ASR 共 2370 段：p01 1275 + p02 1095） | B | [18 页中文讲记 PDF](VLN-020_hu2021_weil/notes/VLN-020_韦伊猜想与平展上同调_中文讲记_v1.pdf) · [中文语料](VLN-020_hu2021_weil/source/VLN-020_zh.md) |
 
 「页数」是录像里 deck 的实际页数；"块数"是按讲者翻页与逐步显示（build）折叠后的内容块数。
 两者不等是正常的：讲者常在同一页停很久，也会一口气翻过去。黑板类（`BLK-`）没有讲义页，
 「页数」栏写"—"，改在 README 的「讲义规模」里写**被讲到的讲义小节与块数**。
+
+> **科普导论／本科生入门标记。** 2026-12-21 起，面向本科生或公众、有讲者真实讲解的入门导论可在本栏收录并标“科普导论”（规程 24 §1.2）。它只是内容定位，不另起编号前缀：投影幻灯片仍 `VLN-`，纯黑板仍 `BLK-`。科普条目从 B 起，中文讲授可不造英中逐句对译，但原始 ASR、官方 PPT 对页、八节讲记、术语与边界声明一项不少；`zh` 若是改述必须明示非逐字稿。首篇 VLN-020 的 `zh` 即“讲授要点校订稿”，不是 verbatim。
 
 ## 排队与每日节拍
 
