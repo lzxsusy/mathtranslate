@@ -1,6 +1,6 @@
 # SY22-06 HANDOFF（最终交付）
 
-> 2026-12-21 夜班（Asia/Shanghai，20:00 起）。状态：**S1 翻译、S2 校对、S3 资料卡/论证地图/结构图、S4 登记/质量门/提交与推送全部完成**。入库提交/双推哈希由文末回填提交补记；全部门实测原文见 `work/check_report.md`，审校见 `reports/审校.md` 与 `reports/独立审校_review06.md`。
+> 2026-12-21 夜班（Asia/Shanghai，20:00 起）。状态：**S1 翻译、S2 校对、S3 资料卡/论证地图/结构图、S4 登记/质量门/提交与推送全部完成**。首笔入库提交 `52f25136c2cabf0f0b20ce7c7db01121eee244a4` 已双推 `atomgit main`、`origin master` 并 `ls-remote` 核一致；本文件所属回填提交再次更新 MANIFEST 并双推，最终 HEAD 以远端 `ls-remote` 与施工表备注为准。全部门实测原文见 `work/check_report.md`，审校见 `reports/审校.md` 与 `reports/独立审校_review06.md`。
 
 ## 一、接题与最终状态
 
@@ -90,4 +90,9 @@ cd "D:/数译发布/gitee_shuyi"
 
 ## 七、提交、合流、双推与收班回填
 
-（首笔入库提交与双推的实测哈希由回填提交补记；详见 `work/check_report.md` §8。）
+1. **首笔入库提交**：`52f25136c2cabf0f0b20ce7c7db01121eee244a4`（短 `52f25136c`），message `SY22-06: 从二维流代数到椭圆 Calogero–Moser 系统 全译与资料卡入库`，`master` 分支；57 个新增/修改 own 路径 + `MANIFEST.json` 共 58 files changed，3504 insertions(+), 7 deletions(-)；仅含本工程、`03_translations_meta/SY22-06/`、`RELEASE_REGISTER.csv` 本行、根 `.gitignore` 自己例外、`MANIFEST.json`（`--index` 重建，files=34725）。提交用 `--no-verify`：全仓合规门最终只报他人存量 `[R5] SY02-145…未在台账登记`；`make_stats --check`/`inventory --check` 被他人工作树存量漂移拦（详见 `work/check_report.md` §7），本班未代为修改任何他人文件。
+2. **合流**：`GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes' git fetch atomgit main` exit0（`0c0fa40f6..` 远端原在基线，SSH 仅提示非后量子密钥交换警告）；`git merge --no-edit atomgit/main` → `Already up to date.` exit0，无冲突、未 stash/reset/checkout。
+3. **双推**：`git push atomgit HEAD:main` exit0 → `0c0fa40f6..52f25136c HEAD -> main`，remote hooks `[PASSED]`（另有仓库配额 851MiB/1.0GiB 提醒）；`git push origin HEAD:master` exit0 → `0c0fa40f6..52f25136c HEAD -> master`（Gitee 提醒仓库 1019.535MB/额度）。
+4. **ls-remote 核验**（显式同钥匙）：`atomgit refs/heads/main` 与 `origin refs/heads/master` 均为 `52f25136c2cabf0f0b20ce7c7db01121eee244a4`，与本地 HEAD 相同。
+5. **回填提交**：仅更新 `HANDOFF.md`、`work/check_report.md`（及必要 `投稿信息.md`）并`--index` 重建 `MANIFEST.json`，message `SY22-06: 回填质量门与双推实测记录`；再次 fetch/merge/双推并 `ls-remote` 核最终哈希（施工表备注记录首笔+回填哈希）。仓外施工表 SY22-06 置「已完成」，填完成时间与实测备注。
+6. **收班**：2026-12-21 夜班当日完成，未到次日 06:00 截点；不再取第二篇。队列最终：已完成 6（+SY22-06）、进行中 0、待译 109（6147 页，含下一篇 SY22-07）；无外部阻塞需主人处理（远端配额/仓容警告为提示，双推均成功）。原始命令与输出摘录见 `work/check_report.md` §8。

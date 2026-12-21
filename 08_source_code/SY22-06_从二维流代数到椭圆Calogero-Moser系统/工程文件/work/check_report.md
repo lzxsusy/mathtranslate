@@ -143,4 +143,22 @@ sha256: ee304c5f245d8e371208570c2e3db5ab80ecf39052ec8e043f75cb3947d463be
 - `python tools/check_delivery.py 08_source_code/SY22-06_…`：最终 exit0，输出 `[ok] 交付完整`（7 块源码/成品>100KB/工程文件/资料卡五件套 30 概念25命题/版权/投稿信息齐；无 error；warnings 见原始运行）。
 - **存量合规拦截**：本班开工后、只读运行 `python tools/check_compliance.py --quiet`（exit 1）：43 行输出含 WARN 和最终 `违规 1 项：[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记`。这是他人工程存量未登记，不是 SY22-06；本班未修改该工程。提交后只读复跑（含本篇 staged/tracked 文件）仍仅此 1 项 R5；按任务书记明后自己的提交用 `--no-verify`。
 - **存量统计/清点漂移**：开工时 `python make_stats.py --check` exit1 → `[FAIL] README.md 的统计块与实测不一致，请跑 python make_stats.py --write`；`python tools/inventory.py --check` exit1 → `[FAIL] _meta\资产清点.md 与仓库不一致，运行 python tools/inventory.py --write`。这些及 `README.md/DATASHEET.md/_meta/stats.json/_meta/stats_history.jsonl/_meta/资产清点.md/llms.txt/00_README.md/make_stats.py` 在本班动手前已被他人修改（`git status` 初始已 `M`）；`make_stats --write`/`inventory --write` 会按工作区实测重写并吞入他人未提交变动，故**不代改**，只如实记录并保留原始文件。`tools/check_manifest.py` 开工时 exit0 `rev=HEAD listed=34670 mismatch=0 missing=0 unlisted=0 RESULT: OK`；本次只对 staged index 更新 `MANIFEST.json`，不触碰 stats/inventory 文件。
-- 最终提交/推送见下节与 `HANDOFF.md`。
+## 8. 提交、合流、双推与最终校验（S4 实测）
+
+1. **提交前范围核对**：`git add -- 08_source_code/SY22-06_… 03_translations_meta/SY22-06 RELEASE_REGISTER.csv .gitignore`（非 `-A`/`.`）。`git diff --cached --name-only` 共 58 项：`.gitignore`、`RELEASE_REGISTER.csv`、`MANIFEST.json`、`03_translations_meta/SY22-06/投稿信息.md`、工程目录 54 文件；脚本过滤 `outside-own` 为空、L4 匹配为空。`git diff --cached --check` 初报独立审校报告 1 处行尾空格（仅空白），trim 后 exit0。`git diff --cached --stat` 核对仅 own 路径。
+2. **MANIFEST**：`python tools/build_manifest.py --index` → `manifest: rev=59e440fa files=34725 bytes=1,199,768,640`；`git add MANIFEST.json`。提交后 `python tools/check_manifest.py` → `rev=HEAD listed=34725 mismatch=0 missing=0 unlisted=0`、`RESULT: OK` exit0。注：`--index` 只含本次 staged tree（HEAD + 本班 58 路径），未吸收他人工作树未提交改动；`tools/check_delivery.py` → `[ok] 交付完整` exit0。
+3. **首笔入库提交**：`git commit --no-verify -m "SY22-06: 从二维流代数到椭圆 Calogero–Moser 系统 全译与资料卡入库"` exit0 → `52f25136c2cabf0f0b20ce7c7db01121eee244a4`（`master`）；`58 files changed, 3504 insertions(+), 7 deletions(-)`。`--no-verify` 留痕：提交前 `python tools/check_compliance.py --quiet` exit1，43 行，末尾唯一违规：
+
+```
+违规 1 项：
+  [R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记
+```
+
+   其余为 WARN（Release 外链、文件大小等存量），无一条指向 SY22-06；`make_stats --check` exit1 `[FAIL] README.md 的统计块与实测不一致…` 与 `inventory --check` exit1 `[FAIL] _meta\资产清点.md 与仓库不一致…` 在本班未改任何统计文件前已如此，原因是他人未提交改动（`git status` 开工时这些路径已 `M`）。全仓预提交 hook 还会跑 `make_stats --check` 等，必然被他人存量拦；按任务书“合规门仅被他人存量 R5 拦，记明后可 --no-verify 提交自己的路径”，未用 `--no-verify` 掩盖任何本工程问题。
+4. **合流**：设 `$env:GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes'`；`git fetch atomgit main` exit0（`atomgit/main` = `0c0fa40f6f2c9842dc661941c78e19794b75f354`，与本地基线同；SSH 仅输出非后量子密钥交换算法提醒）；`git merge --no-edit atomgit/main` → `Already up to date.` exit0；无冲突、无 stash/reset/checkout。
+5. **双推（首笔）**：
+   - `git push atomgit HEAD:main` exit0：`0c0fa40f6..52f25136c HEAD -> main`；remote `Start Git Hooks Checking [PASSED]`；remote 提示仓库磁盘配额已用 851 MiB /1.0 GiB（仅 warning，push 成功）。
+   - `git push origin HEAD:master` exit0：`0c0fa40f6..52f25136c HEAD -> master`；Gitee 提示仓库 1019.535 MB 超建议值 819 MB（warning，push 成功）。
+   - `git ls-remote atomgit refs/heads/main` 与 `git ls-remote origin refs/heads/master` 均返回 `52f25136c2cabf0f0b20ce7c7db01121eee244a4`，与本地 HEAD 相同。
+6. **回填提交**：在首笔推送后，Lead 仅更新 `HANDOFF.md`、`work/check_report.md`、`03_translations_meta/SY22-06/投稿信息.md` 的本班记录（不改任何译文/成品/卡片），按 `--index` 重建 `MANIFEST.json`，再提交 `SY22-06: 回填质量门与双推实测记录` 并重复 fetch/merge/双推与 `ls-remote`。仓外施工表记录两笔提交（入库 `52f25136c` → 回填由最终值班记录/`git log` 可查）并置已完成。回填提交的最终哈希无法写入其自身文件（哈希自指），以 `git log -1`、施工表备注与最终中文回报为准。
+7. **收班状态**：任务书要求的 S1–S4 全部完成，成品/资料卡/审计/双推均可复核；无未解翻译阻塞、无未修严重/一般审校项；不取第二篇。队列：已完成 6、进行中 0、待译 109（6147 页）；下一篇 SY22-07（arXiv:1608.02952，9 页）。
