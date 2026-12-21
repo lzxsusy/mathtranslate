@@ -12,14 +12,14 @@
 - 含 major 的 9 张卡：`hav04/concept/cm-field-and-cm-type`、`functoriality/concept/guillemin-sternberg`、`dmod/concept/support-and-irreducibility`、`gw06/concept/affine-braid-group`、`sy02-31/concept/local-hecke-stack`、`siebert/concept/toric-variety`、`dmod/concept/projection-formula`、`ggl15/concept/n2-sqm-boundary-reduction`、`ags/concept/hochschild-cochains-dg-scheme`。
 - 仅 minor 的 5 张 issue 卡：`sy02148/concept/hecke-correspondence`、`whittaker/concept/raskin-adapted`、`glc3/concept/g1-app-c-unipotent`、`gw06/concept/dual-torus`、`sy02-158/concept/a2-relative-functoriality`。
 - 通过 6 张：`sy02124/theorem/hochschild-and-rigidity`、`csw/concept/cs-wzw-duality`、`gaiotto16/concept/interface-domain-wall`、`glc/concept/gl1-trace-character`、`ggl26/concept/module-category`、`vl18/concept/shtuka-stack`。
-- 判定口径：每条 issue 只记一个字段/根因；同卡多字段、重复措辞或同类页码错分别列出。`pass` 不等于逐句无保留：卡 3 的英文原刊词形、卡 11 的 AMS 正式页码、卡 20 的出版版英文排版各有已注明的证据限制，均未用受限部分作 issue 证据。
+- 判定口径：每条 issue 只记一个字段/根因；同卡多字段、重复措辞或同类页码错分别列出。`pass` 不等于逐句无保留：卡 11 的 AMS 正式页码、卡 20 的出版版英文排版各有已注明的证据限制，均未用受限部分作 issue 证据。卡 3 的英文原刊词形经后续取得原版扫描已逐字确认（见下），confidence 由 medium 升为 high、证据限制清空。
 - 证据与校验：20 张均有记录，共 110 条 checks（ok 71、issue 28、concern 10、na 1）；36 条 issue 共 93 条 evidence，`card_says` 均经脚本复核为原卡 JSON 去空白后的逐字子串。`check_daily.py`：`checked 20 row(s): 0 error(s), 0 warning(s)`；台账追加 20 行。
 
 ## 页码与一手材料口径
 
 - `sy02124`：Gaitsgory《Generalities on DG categories》作者主页原始 `textDG.pdf`，PDF 页 = 文章页眉 1–17；命题 6.3.2 在 p.16，推论 (3) 在 p.17。底本 `HCO` 确为原稿把 `CHO` 排错的字面，卡照录并说明，非 card 出错。
 - `hav04`：中译本 `zh.pdf` PDF = 印刷 + 13，卡 p.301–302 = PDF 314–315（p.302 页脚 302 实核）；工程内另有英文底本 `源码en/p02b.tex` 对读。
-- `csw`：Witten 1989 出版社英文 PDF 本轮不可达（Springer 付费、OpenAlex closed、Project Euclid 403、本地 `witten1989.pdf` 仅 1163 B 的 Incapsula HTML）；使用仓库内完整全译一手底本 `08_source_code/SY05-18_…/源码/witten.tex`（带原刊页注释，245 KB）核到态空间=共形块、式 (4.30)、射影平坦联络与 p.397 的 functoriality 表述，故 pass/medium。英文词形 “are” 未能逐字确认，列入卡 3 的 `unverifiable_aspects`。
+- `csw`：最终取得 **Witten 1989 原版扫描 PDF**（University of Edinburgh 数学系存档 `https://www.maths.ed.ac.uk/~aar/papers/witten.pdf`，HTTP 200 application/pdf，3,922,657 B，49 页 OCR，SHA256 `3e33b0ca5c5c04c0d1ecd842c5cc8b5f074c9956c5da33f39b31a8e17071540d`），原刊连续页 351–399，PDF 页 = 原刊页 − 350。实测原版 p.370（PDF20）“the space of conformal blocks in 1 + 1 dimensions **are** the quantum Hilbert spaces …”、p.397（PDF47）“**It is obvious at this point that** …”、p.387（PDF37）式 (4.30) `Z(X×S¹)=Tr(1)=dim H_X`；仓库内全译底本 `08_source_code/SY05-18_…/源码/witten.tex`（带原刊页注释）互证干净排版。故 **pass / high**，`unverifiable_aspects=[]`。本地卡库旧审计副本 `witten1989.pdf` 仅 1163 B 的 Incapsula HTML，不是一手源，未用它。
 - `functoriality`：本地审计库 `functoriality.pdf` 即 arXiv:2210.11159v1，PDF = 印刷 p.22–35；另解包同版 e-print `functors.tex` 核对式 (84) 的坐标数与凸性原句。
 - `gaiotto16`：arXiv:1609.09030v2，57 PDF 页；卡 `pages` 是论文页脚印刷页，PDF = 印刷 + 3（例如印刷 p.8 = PDF p.11、p.25 = PDF p.28）。6 条 quote 全部命中。
 - `dmod`：英文 `dmod.pdf` PDF = 印刷 + 6（PDF p.84=78、85=79、87=81、88=82、115=109、116=110）；卡所填 source 页有偏两页者，逐条列 minor。校订中译 `chap3.tex/chap4.tex` 可精确切行，其页码标记与英文原版对读。
@@ -78,9 +78,8 @@
 
 ## unverifiable
 
-- 整卡判 `unverifiable`：**0 张**。所有 20 张都核到了足以判定的一手文本（含本地校订全译/作者公开稿/arXiv 原版）。
+- 整卡判 `unverifiable`：**0 张**。所有 20 张都核到了足以判定的一手文本（含原版扫描/本地校订全译/作者公开稿/arXiv 原版）。
 - 非整卡的证据限制（保留在相应记录的 `unverifiable_aspects`，不据以报 issue）：
-  - `csw/concept/cs-wzw-duality`：正式出版社英文 PDF 不可达；以本地完整全译底本作 E1，数学实质通过、confidence=medium，仅英文原文词形 “are” 未逐字核。
   - `sy02-31/concept/local-hecke-stack`：AMS 正式版 PDF 不可达；数学、公式、quotes 由作者公开稿与中译源码双核，正式出版社页码未独立确认；所报 major/minor 均与页码无关。
   - `sy02-158/concept/a2-relative-functoriality`：出版版英文 PDF 不开放；出版版中译页锚与作者 Expanded notes arXiv:2303.14919v1 双核数学与 self-dual 原词，但 arXiv v1 编号/页码是另一版，正式英文排版及引用标签未直接核，故只报有双语一手支撑的 self-dual 术语 minor。
 
@@ -117,3 +116,4 @@
 - `git push atomgit master:main`（`GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes'`）：**成功**，`2d4e7df96..15020e846  master -> main`，服务端 Git Hooks Checking PASSED。远端提示仓库配额接近上限（840 MiB / 1.0 GiB），本次未被拒绝；未 force。
 - `git push origin master`（同一 Windows 钥匙路径）：**成功**，`2d4e7df96..15020e846  master -> master`。Gitee 仅提示仓库体积推荐压缩（报告 1008.980 MB 超推荐阈值），本次未被拒绝；未 force。
 - 推送均无失败项；本条推送后的摘要/留痕更新另以 `daily-verify: 2026-12-21 推送记录` 提交并再次推送两远端。
+- 后续补证：audit-a 续传取得并实读 Witten 1989 原版扫描后，卡 3 由 pass/medium 升为 **pass/high**，`records.jsonl`、ledger 的 confidence、本摘要与留痕同步修订；以 `daily-verify: 2026-12-21 卡3原版补证` 提交并推送两远端。总数、severity 分布与其余 19 张结论不变。

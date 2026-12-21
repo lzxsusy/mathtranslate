@@ -78,7 +78,7 @@ python -c "p=r'08_source_code/SY02-06_规范理论、分歧与几何朗兰兹纲
 ## 4. 通过卡的主要一手定位
 
 - 1：作者主页原始 `textDG.pdf`（快照 `_dv_2026-12-21_groupA_sources/Gaitsgory_Generalities_on_DG_categories_textDG.pdf`）p.16–17；中译 `s06.tex:163-186`。
-- 3：仓库全译底本 `08_source_code/SY05-18_…/源码/witten.tex` L1042–1056、1272–1285、1302–1304、2141、2496–2498、2575（原刊页注释）；正式英文 PDF 本轮不可达，已降 confidence=medium 并在记录列 `unverifiable_aspects`。
+- 3：最终取得并实读 Witten, *Quantum field theory and the Jones polynomial*, Commun. Math. Phys. **121** (1989) 351–399 原版扫描（University of Edinburgh 数学系存档 `https://www.maths.ed.ac.uk/~aar/papers/witten.pdf`，49 页 OCR，快照 `_dv_2026-12-21_groupA_sources/Witten1989_Quantum_field_theory_and_the_Jones_polynomial_Edinburgh.pdf`，SHA256 `3e33b0ca5c5c04c0d1ecd842c5cc8b5f074c9956c5da33f39b31a8e17071540d`；PDF=原刊页−350）。p.370（PDF20）原文 “the space of conformal blocks in 1 + 1 dimensions are the quantum Hilbert spaces …” 证实英文词形 “are” 与文档对象；p.397（PDF47）原句 “It is obvious at this point that …” 证实 gap_note；p.387（PDF37）式(4.30) `Z(X×S¹)=Tr(1)=dim H_X`，OCR 上下标略损而与仓库全译底本 `08_source_code/SY05-18_…/源码/witten.tex` L2141 干净排版互证。中译 L1042–1056、1272–1285、1302–1304、2141、2496–2498、2575 仅作互证；结论 pass/high，`unverifiable_aspects=[]`。
 - 5：arXiv:1609.09030v2 下载件及 pages/p009,p012,p013,p014,p025,p026 切片；p.8 印刷=PDF11，逐条 quote/物理对应规则实读。
 - 10：`glc.pdf` p.6–7 原文引理；中译 `ch01.tex:106-109`。
 - 15：arXiv:1002.0385v1 PDF9、17 及 p.35 的两种 monoidal 结构；原件 `_dv_groupC_work/ksv_1002.0385.pdf`。
@@ -87,5 +87,5 @@ python -c "p=r'08_source_code/SY02-06_规范理论、分歧与几何朗兰兹纲
 ## 5. 未完成/失败项
 
 - 没有无法定位的整卡；`unverifiable=0`。
-- 正式出版社 PDF 的可访问性限制：Witten 1989（卡3，改用本地完整全译底本，仅英文词形未核）、Fargues–Scholze AMS 章（卡11，改用作者公开稿+中译，所报问题不依赖正式页码）、Gan PSPM 112.3 出版版（卡20，用出版版中译+作者 arXiv Expanded notes 交叉，正式英文排版未开）。以上均在相应记录或 `unverifiable_aspects` 明示，没有猜测页码/引文。
+- 出版 PDF 的可访问性限制：Witten 1989 初查的出版社入口与仓库旧副本均不可用，但随后从 Edinburgh 大学数学系存档取得完整原版扫描并逐句实读，已无此限制。Fargues–Scholze AMS 章（卡11，改用作者公开稿+中译，所报问题不依赖正式页码）、Gan PSPM 112.3 出版版（卡20，用出版版中译+作者 arXiv Expanded notes 交叉，正式英文排版未开）两项限制保留，均在相应记录或 `unverifiable_aspects` 明示，没有猜测页码/引文。
 - 提交/推送均完成：核验主 commit `15020e8464b1dc1af9730ca532e2685ed2d68034` 仅含本轮 5 路径；atomgit `master:main` 与 origin `master` 均 exit 0（远端容量提示见 SUMMARY）。普通 commit 的仓级 pre-commit 因与本轮无关的既存 R5 合规项退出；按任务范围没有改无关工程/门禁，核验只提交本轮路径后使用 `--no-verify --only` 保留其它 staged 改动，并另行独立校验。
