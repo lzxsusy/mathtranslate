@@ -1,14 +1,16 @@
 /-
 几何 Langlands 定义层：B1 骨架四定义。
 
-本文件做定义层，并只附一个类型层引理（`ValuationPoint.continuous_of_isEquiv`，
-不声称任何几何 Langlands 定理的证明）。四个对象对应 adic 空间/perfectoid
-这一层最靠前的类型：
+本文件做定义层，并附类型层引理 `ValuationPoint.continuous_of_isEquiv` 与字段投影
+`HuberPair.exists_ideal_of_definition`，不声称任何几何 Langlands 定理的证明。
+四个对象对应 adic 空间/perfectoid 这一层最靠前的类型：
 
 * `HuberPair`：拓扑环 + 开子环，且 `A⁺` 的诱导拓扑是某个有限生成理想的
-  adic 拓扑（Huber 对的 adic 条件）；完备性仍留作后续谓词；
-* `Spa`：Huber 对的 adic 谱的赋值层——所有 `A⁺` 上有界、且对 `A` 的拓扑连续、
-  取值集合序连通的赋值，模 Wedhorn 的等价关系 `IsEquiv`；
+  adic 拓扑，并且 `A⁺` 是 `I`-adic 完备的（Huber 对的 adic 条件 + `A⁺` 的
+  `I`-adic 完备性；`A` 自身的完备性未要求）；
+* `Spa`：Huber 对的 adic 谱的赋值层——所有 `A⁺` 上有界、且关于 `A` 的给定拓扑
+  Wedhorn 连续（《Adic Spaces》定义 7.7，取值层形式）的赋值，模 Wedhorn 的等价关系
+  `IsEquiv`；`IsEquiv` 保持连续性，无需对取值集合加序连通条件；
 * `Perfectoid`：显式 `p` 的 perfectoid 环，Frobenius 满射作为字段；
 * `tilt`：`R^♭` 的骨架，先用 `ℕ → R` 上满足 Frobenius 兼容条件的子环实现；
   `R/p` 商环版本与完备化留到 B2（见 `tiltSubring` 的说明）。
@@ -20,6 +22,7 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.CharP.Pi
 import Mathlib.Algebra.CharP.Subring
 import Mathlib.Algebra.Ring.Subring.Basic
+import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Topology.Basic
@@ -34,11 +37,13 @@ universe u
 
 namespace ShuyiFormal.GeomLanglands
 
-/-- Huber 对：`A` 是拓扑交换环，`A⁺` 是开子环，且 `A⁺` 的诱导拓扑是某个
-有限生成理想 `I`（ideal of definition）的 `I`-adic 拓扑。
+/-- Huber 对：`A` 是拓扑交换环，`A⁺` 是开子环，且存在有限生成理想 `I`
+（ideal of definition），使 `A⁺` 的诱导拓扑是 `I`-adic 拓扑，并且 `A⁺`
+是 `I`-adic 完备的（mathlib `IsAdicComplete I Aplus`：Hausdorff + precomplete）。
 
-adic 条件用 mathlib 的 `Ideal.adicTopology` / `Ideal.FG` 陈述，不引入自造占位；
-完备性尚未接入，留作后续谓词。本结构不写任何空 `Prop` 字段。 -/
+`Ideal.adicTopology` / `Ideal.FG` / `IsAdicComplete` 都是 mathlib 定义，
+同一个理想 `I` 同时见证拓扑与完备性；本结构不写自造占位，也不写空 `Prop` 字段。
+这里只要求开子环 `A⁺` 完备，不要求 `A` 自身完备，也不声称已有具体实例。 -/
 structure HuberPair where
   A : Type u
   [commRing : CommRing A]
@@ -46,30 +51,31 @@ structure HuberPair where
   [isTopologicalRing : IsTopologicalRing A]
   Aplus : Subring A
   isOpen : IsOpen (Aplus : Set A)
-  isAdic : ∃ I : Ideal Aplus, I.FG ∧ IsAdic I
+  isAdic : ∃ I : Ideal Aplus, I.FG ∧ IsAdic I ∧ IsAdicComplete I Aplus
 
 attribute [instance] HuberPair.commRing HuberPair.topology HuberPair.isTopologicalRing
 
-/-- adic 谱的赋值点：值群 `Γ` 上、在 `A⁺` 上取值 `≤ 1`、且对 `A` 的拓扑连续的赋值。
+/-- 取出 `HuberPair` 的定义理想：有限生成、拓扑为 `I`-adic、`A⁺` 为 `I`-adic 完备。 -/
+theorem HuberPair.exists_ideal_of_definition (P : HuberPair.{u}) :
+    ∃ I : Ideal P.Aplus, I.FG ∧ IsAdic I ∧ IsAdicComplete I P.Aplus :=
+  P.isAdic
 
-值群 `Γ` 的拓扑由 `OrderTopology` 钉死为序拓扑——不能随手取平凡拓扑，
-否则 `Continuous` 会变成空条件。`A` 的拓扑由 `HuberPair` 携带；本结构只把
-「对给定拓扑连续」写成字段，没有声称它恰是 Wedhorn 的 adic 拓扑匹配。
+/-- adic 谱的赋值点：取值于值群 `Γ`、在 `A⁺` 上取值 `≤ 1`、且按 Wedhorn
+《Adic Spaces》（arXiv:1910.05934v1）定义 7.7 关于 `A` 的给定拓扑连续的赋值。
 
-`range_ordConnected` 要求取值集合在 `Γ` 中序连通：这让取值集合的子空间拓扑等于
-序拓扑，从而 `IsEquiv` 保连续性（见 `continuous_of_isEquiv`）。没有这条时一般命题不成立
-（有序群的子群子空间拓扑可以严格细于序拓扑），所以把它写成显式字段而非无条件声称。 -/
+连续性取取值层（attained-value）形式：`∀ b, IsOpen {a | v a < v b}`。在拓扑环上
+它等价于「对值群中每个元素 `γ`，`{a | v a < γ}` 开」——每个 `γ` 形如 `v b / v c`，
+见 `continuous_iff_forall_isOpen_lt_div`。这种形式只涉及 `A` 的拓扑，不需要在值群上
+另取人工拓扑，且在 `IsEquiv` 下不变（见 `continuous_iff_of_isEquiv`）。
+`A` 的拓扑就是 `HuberPair` 携带的拓扑。 -/
 structure ValuationPoint (P : HuberPair.{u}) where
   Γ : Type u
   [inst : LinearOrderedCommGroupWithZero Γ]
-  [topology : TopologicalSpace Γ]
-  [orderTopology : OrderTopology Γ]
   v : Valuation P.A Γ
   bounded : ∀ a ∈ (P.Aplus : Set P.A), v a ≤ 1
-  continuous : Continuous (v : P.A → Γ)
-  range_ordConnected : Set.OrdConnected (Set.range (v : P.A → Γ))
+  continuous : ∀ b : P.A, IsOpen {a : P.A | v a < v b}
 
-attribute [instance] ValuationPoint.inst ValuationPoint.topology ValuationPoint.orderTopology
+attribute [instance] ValuationPoint.inst
 
 namespace ValuationPoint
 
@@ -88,90 +94,46 @@ theorem isEquiv_trans {p q r : ValuationPoint P} (h₁ : p.IsEquiv q) (h₂ : q.
     p.IsEquiv r :=
   Valuation.IsEquiv.trans h₁ h₂
 
-/-- `IsEquiv` 保连续性：当两个赋值点的取值集合都在各自值群中序连通时，
-`IsEquiv` 诱导取值集合之间的序同构，从而把连续性从 `p` 搬到 `q`。
+/-- `IsEquiv` 保持 Wedhorn 连续性：两赋值比较同一批元素，`{a | v a < v b}` 作为集合
+相等，开性于是相同。不需要取值集合序连通之类的附加假设。 -/
+theorem continuous_iff_of_isEquiv {p q : ValuationPoint P} (h : p.IsEquiv q) :
+    (∀ b : P.A, IsOpen {a : P.A | p.v a < p.v b}) ↔
+      ∀ b : P.A, IsOpen {a : P.A | q.v a < q.v b} := by
+  refine forall_congr' fun b => iff_of_eq (congrArg IsOpen (Set.ext fun a => ?_))
+  exact h.lt_iff_lt
 
-没有 `range_ordConnected` 假设时这一步一般**不成立**（值群子空间拓扑可能严格细于序拓扑），
-所以这里把所需条件写成 `ValuationPoint` 的显式字段，而不是声称无条件成立。 -/
+/-- `IsEquiv` 保连续性（`continuous_iff_of_isEquiv` 的单向使用）。 -/
 theorem continuous_of_isEquiv {p q : ValuationPoint P} (h : p.IsEquiv q) :
-    Continuous (q.v : P.A → q.Γ) := by
-  classical
-  have hp_oc : Set.OrdConnected (Set.range (p.v : P.A → p.Γ)) := p.range_ordConnected
-  have hq_oc : Set.OrdConnected (Set.range (q.v : P.A → q.Γ)) := q.range_ordConnected
-  let : OrderTopology (Set.range (p.v : P.A → p.Γ)) :=
-    orderTopology_of_ordConnected (t := Set.range (p.v : P.A → p.Γ)) (ht := hp_oc)
-  let : OrderTopology (Set.range (q.v : P.A → q.Γ)) :=
-    orderTopology_of_ordConnected (t := Set.range (q.v : P.A → q.Γ)) (ht := hq_oc)
-  have hq_eq : ∀ {a b : P.A}, p.v a = p.v b → q.v a = q.v b :=
-    fun {a b} hab => (Valuation.IsEquiv.eq_iff h).mp hab
-  have hp_eq : ∀ {a b : P.A}, q.v a = q.v b → p.v a = p.v b :=
-    fun {a b} hab => (Valuation.IsEquiv.eq_iff h.symm).mp hab
-  let f : Set.range (p.v : P.A → p.Γ) ≃o Set.range (q.v : P.A → q.Γ) :=
-    { toFun := fun x =>
-        ⟨q.v (Set.mem_range.mp x.2).choose,
-          Set.mem_range_self (f := (q.v : P.A → q.Γ)) _⟩
-      invFun := fun y =>
-        ⟨p.v (Set.mem_range.mp y.2).choose,
-          Set.mem_range_self (f := (p.v : P.A → p.Γ)) _⟩
-      left_inv := by
-        intro x
-        apply Subtype.ext
-        set a := (Set.mem_range.mp x.2).choose
-        have ha : p.v a = x.1 := (Set.mem_range.mp x.2).choose_spec
-        set b := (Set.mem_range.mp
-          (Set.mem_range_self (f := (q.v : P.A → q.Γ)) a)).choose
-        have hb : q.v b = q.v a :=
-          (Set.mem_range.mp
-            (Set.mem_range_self (f := (q.v : P.A → q.Γ)) a)).choose_spec
-        change p.v b = x.1
-        exact (hp_eq hb).trans ha
-      right_inv := by
-        intro y
-        apply Subtype.ext
-        set a := (Set.mem_range.mp y.2).choose
-        have ha : q.v a = y.1 := (Set.mem_range.mp y.2).choose_spec
-        set b := (Set.mem_range.mp
-          (Set.mem_range_self (f := (p.v : P.A → p.Γ)) a)).choose
-        have hb : p.v b = p.v a :=
-          (Set.mem_range.mp
-            (Set.mem_range_self (f := (p.v : P.A → p.Γ)) a)).choose_spec
-        change q.v b = y.1
-        exact (hq_eq hb).trans ha
-      map_rel_iff' := by
-        intro x y
-        have hx : p.v (Set.mem_range.mp x.2).choose = x.1 :=
-          (Set.mem_range.mp x.2).choose_spec
-        have hy : p.v (Set.mem_range.mp y.2).choose = y.1 :=
-          (Set.mem_range.mp y.2).choose_spec
-        constructor
-        · intro hq
-          have hp : p.v (Set.mem_range.mp x.2).choose ≤
-              p.v (Set.mem_range.mp y.2).choose := h.le_iff_le.mpr hq
-          rwa [hx, hy] at hp
-        · intro hp
-          have hp' : p.v (Set.mem_range.mp x.2).choose ≤
-              p.v (Set.mem_range.mp y.2).choose := by rwa [hx, hy]
-          exact h.le_iff_le.mp hp' }
-  have hf_cont : Continuous f := f.continuous
-  let pToRange : P.A → Set.range (p.v : P.A → p.Γ) := fun a =>
-    ⟨p.v a, Set.mem_range_self (f := (p.v : P.A → p.Γ)) a⟩
-  have hp_cont : Continuous pToRange :=
-    p.continuous.codRestrict (fun a => Set.mem_range_self (f := (p.v : P.A → p.Γ)) a)
-  have hf_apply : ∀ a : P.A,
-      (f ⟨p.v a, Set.mem_range_self (f := (p.v : P.A → p.Γ)) a⟩ :
-        Set.range (q.v : P.A → q.Γ)).1 = q.v a := by
-    intro a
-    show q.v (Set.mem_range.mp
-        (Set.mem_range_self (f := (p.v : P.A → p.Γ)) a)).choose = q.v a
-    exact (Valuation.IsEquiv.eq_iff h).mp
-      (Set.mem_range.mp (Set.mem_range_self (f := (p.v : P.A → p.Γ)) a)).choose_spec
-  have hcomp : Continuous (fun a : P.A =>
-      ((f ⟨p.v a, Set.mem_range_self (f := (p.v : P.A → p.Γ)) a⟩ :
-        Set.range (q.v : P.A → q.Γ)) : q.Γ)) :=
-    continuous_subtypeVal.comp (hf_cont.comp hp_cont)
-  refine hcomp.congr ?_
-  intro a
-  exact hf_apply a
+    ∀ b : P.A, IsOpen {a : P.A | q.v a < q.v b} :=
+  (continuous_iff_of_isEquiv h).mp p.continuous
+
+/-- Wedhorn 定义 7.7 的值群形式：对每个值群元素 `γ`（写作比值 `v b / v c`，`v c ≠ 0`），
+`{a | v a < γ}` 开。在拓扑环上它与取值层形式 `continuous` 等价。 -/
+theorem continuous_iff_forall_isOpen_lt_div (p : ValuationPoint P) :
+    (∀ b : P.A, IsOpen {a : P.A | p.v a < p.v b}) ↔
+      ∀ b c : P.A, p.v c ≠ 0 →
+        IsOpen {a : P.A | p.v a < p.v b / p.v c} := by
+  constructor
+  · intro hv b c hc
+    have hcpos : 0 < p.v c := pos_iff_ne_zero.mpr hc
+    have hset : {a : P.A | p.v a < p.v b / p.v c} =
+        (fun a : P.A => a * c) ⁻¹' {a : P.A | p.v a < p.v b} := by
+      ext a
+      change p.v a < p.v b / p.v c ↔ p.v (a * c) < p.v b
+      rw [map_mul, lt_div_iff₀ hcpos]
+    rw [hset]
+    exact (hv b).preimage (continuous_mul_const c)
+  · intro h b
+    simpa using h b 1 (by simp)
+
+/-- 与上一版 `continuous : Continuous (v : P.A → Γ)`（值群取序拓扑）的关系：
+普通连续性蕴含上述取值层连续性（每个下水平集都是开射线的原像）。逆方向需要值群
+`v(A)` 在 `Γ` 中余首，不能无条件反推，所以不再拿它当 `ValuationPoint` 的字段。 -/
+theorem isOpen_lt_of_continuous_orderTopology
+    {Γ : Type u} [LinearOrderedCommGroupWithZero Γ] [TopologicalSpace Γ] [OrderTopology Γ]
+    (v : Valuation P.A Γ) (hv : Continuous (v : P.A → Γ)) (b : P.A) :
+    IsOpen {a : P.A | v a < v b} :=
+  (isOpen_Iio' (v b)).preimage hv
 
 end ValuationPoint
 
@@ -184,10 +146,12 @@ def valuationSetoid (P : HuberPair.{u}) : Setoid (ValuationPoint P) where
 
 /-- Huber 对的 adic 谱，赋值层。
 
-真正的 `Spa(A, A⁺)` 还要求值群序拓扑与 `A` 的 adic 拓扑匹配（Wedhorn 的连续性条件）；
-这里取「值群序拓扑下连续、`A⁺` 上有界、取值集合序连通」的赋值，模 `IsEquiv`。
-`range_ordConnected` 保证 `IsEquiv` 保连续性（`ValuationPoint.continuous_of_isEquiv`），
-所以这个商是连续赋值的等价类；仍差「与 `A` 的 adic 拓扑匹配」和 `A⁺` 的 adic 性。 -/
+对满足 `HuberPair` 结构的对，`Spa P` 就是 Wedhorn《Adic Spaces》里 `Spa(A, A⁺)` 的
+赋值层定义：`A⁺` 上取值 `≤ 1`、关于 `A` 的给定拓扑连续（定义 7.7，取值层形式见
+`ValuationPoint.continuous_iff_forall_isOpen_lt_div`）的赋值，模 `IsEquiv`（Wedhorn 1.27）。
+`IsEquiv` 保持连续性（`ValuationPoint.continuous_iff_of_isEquiv`），所以商是连续赋值的
+等价类，不再需要取值集合序连通。`A⁺` 的 adic 拓扑与 `I`-adic 完备性由 `HuberPair.isAdic`
+携带。这里只给定义层，不声称任何几何 Langlands 定理。 -/
 def Spa (P : HuberPair.{u}) : Type (u + 1) := Quotient (valuationSetoid P)
 
 /-- `Spa` 的商映射。 -/
