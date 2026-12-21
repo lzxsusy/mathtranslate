@@ -71,3 +71,9 @@
 - `python datasets/sy02-158/tools/validate.py` → 109 卡 0 error（quote_check=on）
 - `python tools/card_spec_check.py --set sy02-158 --strict` → cards=109 hard=0 warn=0
 - `python datasets/sy02-158/tools/gen_index.py --check`、`gen_map.py --check` → 与卡片一致
+
+## 2026-12-21 交付前独立复核返修
+
+- 逐项回原 PDF、中文译文与 JSON 核对后修复：`a8-arithmetic-inner-product` 的 Remark 4.5.3 显式公式分子漏括号（$q_v+1$ 应在分子），以及该卡 Theorem 4.5.2 的局部因子应为 $Z_v^\natural$；`a1-sv-local-conjecture` 补回 Conjecture 3.4 的「$G$ 拟分裂」前提；`a2-adams-conjecture` 区分 Proposition 8.6（取等条件）与 Theorem 8.7（结论范围）；`a6-hankel` 的 $\mathrm{Std}\oplus\mathrm{Std}\otimes\eta$ 情形归约到第一种 $r=\mathrm{Std}$ 情形；`a3-kunneth-proof` 的结论补回两个单群 EP 有定义的先决条件。
+- 同步处理日审台账所列两项：`a4-jacquet-rallis` 的 `definition.text` 补回 $V_n,V_1$ 非退化及 $T$ 充分正（此时 $J^T(f)$ 积分绝对收敛）的假设；`a2-relative-functoriality` 的 Lemma 13.3 由「对偶格」改正为「自对偶格」。
+- 叙述体 `资料卡/01-概念.tsv`、`02-命题.tsv`、`03-论证链.md` 已与修订卡同步；`index.jsonl` 已重新生成。上述修订不改变本集 `dev`/`rewritten` 定位或既有待核清单。

@@ -51,9 +51,10 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-2026-12-15 本机 XeLaTeX（MiKTeX 4.18，`ctexbook` + `fontset=windows`）三遍编译结果：
-**0 error / 0 undefined control sequence / 0 missing character**，本地 396 页；
-按用户要求仓库**只上传 `.tex` 源代码，不提交编译出的 PDF、aux、log**。
+2026-12-15 本机 XeLaTeX（MiKTeX 4.18，`ctexbook` + `fontset=windows`）三遍编译初版为本地 396 页。
+2026-12-21 交付前独立复核返修（补齐漏段、消除重复与句中强制分段、统一 a8 篇记号）后重编译：
+**0 error / 0 undefined control sequence / 0 missing character**，本地 394 页；仍有少量 Overfull/Underfull 等排版告警，
+详见 `工程文件/work/验收报告.md` §9。按用户要求仓库**只上传 `.tex` 源代码，不提交编译出的 PDF、aux、log**。
 
 ## 权利
 
