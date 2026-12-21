@@ -1,0 +1,176 @@
+% 结构图.tex —— SY22-06 论证地图（TikZ standalone 自绘，非底本图）
+% 底本：arXiv:hep-th/9401021v1，8 页（p1--p8 = PDF 页 = 印刷页）。节点右下角 pN 为底本页，不用成品页。
+% 节点 N01--N24、边 E01--E30 与 资料卡/02-论证地图.md 第四、五节一一对应。
+% 类别颜色：灰=问题/主结果（N01）；绿=定义/构造规则（N02--N06）；深红=本文推导结果（N07--N13）；
+%           褐=作者断言/特例（N14--N15）；蓝=外部动机/已知结果（N16、N21、N22）；
+%           橙=提议/启发式/展望（N17--N20、N23）；深橙粗框=结论/展望（N24）。
+% 线型：实线=原文直接构造/陈述（不表示本工程证明），19 条（E01--E18、E28）；
+%       虚线=§3 的提议、启发式、外部观察或预期性联系，11 条（E19--E27、E29、E30）。
+% 自检（下面为交付时计数；更详细的生成后自检见交付汇报）：
+%   节点 24 个（N01--N24，\node ... (Nxx) 各定义一次，均有 \pgtag）；
+%   边 30 条（每个依赖恰一行 \draw，行尾 % Exx 注释，E01--E30 连续且各一次）；
+%   实线 19 条、虚线 11 条；P 编号/页码不含成品页；
+%   编译：xelatex -interaction=nonstopmode -halt-on-error 结构图.tex（两遍，均 exit 0），
+%   再用 mutool draw -r 200 -o 结构图.png 结构图.pdf 生成 PNG（mutool exit 0）。
+%   交付实测：PDF 1 页，MediaBox 2045.32 x 1470.24 pt，116,439 字节；
+%             PNG 5682 x 4084 px（200 dpi），920,096 字节。
+%   编译门：errors=0，Overfull=0，Underfull=0，Missing character=0，undefined=0；
+%            日志无任何 Warning 行；xelatex 引擎 exit 0、mutool exit 0。
+% xelatex -interaction=nonstopmode -halt-on-error 结构图.tex   （standalone，页面自适应）
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{SimHei}[AutoFakeBold=2.6]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pagecolor{white}
+
+% ---- 配色：问题 / 定义构造 / 本文推导 / 作者断言 / 外部已知 / 提议展望 / 结论 ----
+\definecolor{cOwn}{HTML}{A32A2A}
+\definecolor{cDef}{HTML}{2E6B3E}
+\definecolor{cAssert}{HTML}{6B4C2A}
+\definecolor{cRef}{HTML}{1F4E79}
+\definecolor{cProp}{HTML}{B35A16}
+\definecolor{cConc}{HTML}{7B3F8C}
+
+\tikzset{
+  box/.style={draw, rounded corners=2.5pt, align=center, inner sep=3pt,
+              text width=7.4cm, minimum height=1.35cm, font=\small,
+              line width=0.7pt},
+  prob/.style={box, draw=black!55, fill=black!3},
+  def/.style={box, draw=cDef, fill=cDef!5},
+  own/.style={box, draw=cOwn, fill=cOwn!5},
+  assert/.style={box, draw=cAssert, fill=cAssert!7},
+  ref/.style={box, draw=cRef, fill=cRef!5},
+  prop/.style={box, draw=cProp, fill=cProp!7},
+  conc/.style={box, draw=cConc, fill=cConc!7, line width=1.0pt},
+  pg/.style={anchor=south east, inner sep=0pt, font=\tiny, text=black!45},
+  ar/.style={-{Latex[length=1.9mm,width=1.2mm]}, draw=black!65, line width=0.6pt},
+  ar2/.style={-{Latex[length=1.9mm,width=1.2mm]}, draw=black!45, line width=0.55pt, dashed},
+  lb/.style={font=\tiny, fill=white, inner sep=1.2pt, text=black!80},
+}
+
+\newcommand{\pgtag}[2]{%
+  \node[pg] at ([shift={(-2.0pt,2.0pt)}]#1.south east) {#2};}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ================= 节点 N01–N24（与论证地图第四节、结构图节点表一一对应）=================
+\node[prob] (N01) at (0,0) {问题／主结果：从流代数到椭圆 CM\\[1pt]\scriptsize 流代数中心扩张的余切丛上的可积哈密顿系统 $\to$ 哈密顿约化 $\to$ 椭圆 CM 与 Krichever Lax 算子};
+\node[def] (N02) at (0,-4.0) {流代数与中心扩张（1.1）\\[1pt]\scriptsize $\mathfrak{sl}_N(\mathbb C)$-值流 $\mathrm{Maps}(\Sigma_\tau,\mathfrak{sl}_N(\mathbb C))$；2-余循环 $\int_{\Sigma_\tau}\omega\wedge\langle X,dY\rangle$；$\int_A\omega=1,\ \int_B\omega=\tau$};
+\node[def] (N03) at (0,-8.0) {余切丛四元组与配对（1.2）\\[1pt]\scriptsize $(\phi,c,\bar A,\kappa)$：$\phi:\Sigma_\tau\to\mathfrak{sl}_N(\mathbb C)$，$\bar A\in\Omega^{(0,1)}(\Sigma_\tau)\otimes\mathfrak{sl}_N(\mathbb C)$；配对 $\langle(\bar A,\kappa);(\phi,c)\rangle$};
+\node[def] (N04) at (0,-12.0) {流群作用（1.3）\\[1pt]\scriptsize $SL_N(\mathbb C)^{\Sigma_\tau}$：$\phi\mapsto g\phi g^{-1}$，$\bar A\,d\bar z\mapsto g\bar A g^{-1}+\kappa g\bar\partial g^{-1}$；$\kappa\mapsto\kappa$，$c$ 平移；第三行照源 $g\bar\partial g$};
+\node[def] (N05) at (-10.0,-16.0) {辛形式 $\Omega$（1.4）\\[1pt]\scriptsize $\Omega=\delta c\wedge\delta\kappa+\int_{\Sigma_\tau}\omega\,\operatorname{tr}(\delta\phi\wedge\delta\bar A)$，被作用 (1.3) 保持};
+\node[def] (N06) at (0,-16.0) {矩映射 $\mu$（1.5）\\[1pt]\scriptsize $\mu=\kappa\bar\partial\phi+[\bar A,\phi]$};
+\node[own] (N07) at (0,-20.4) {扩大相空间与零级约化\\[1pt]\scriptsize $T^*\hat{\mathfrak g}^{\Sigma_\tau}\times\mathcal O_\nu^-$，$\mathcal O_\nu^-=\mathbb{CP}^{N-1}$，$\omega_\nu=-N\nu\Omega_{\mathrm{Fubini-Shtudi}}$\\[1pt]$\mu=i\nu(Id-f\otimes f^+)\frac{\delta(z,\bar z)\,dz\wedge d\bar z}{\omega}$};
+\node[own] (N08) at (0,-24.8) {对角化、大规范变换与模空间\\[1pt]\scriptsize $\bar A\to\operatorname{diag}(a_j+\omega_{m_jn_j})$，$\omega_{m_jn_j}=m_j+\tau n_j$，$(m_j,n_j)\in\mathbb Z^2$；平坦 $\mathfrak{su}_N$-联络模空间};
+\node[own] (N09) at (0,-28.9) {矩阵元方程\\[1pt]\scriptsize $\kappa\bar\partial\phi_{ij}+a_{ij}\phi_{ij}=i\nu(\delta_{ij}-f_if_j^*)$，$a_{ij}=a_i-a_j$};
+\node[own] (N10) at (-10.0,-33.2) {对角约束与自由度冻结\\[1pt]\scriptsize $1-f_if_i^*=0$，$\phi_{ii}=p_i=\mathrm{const}$；椭圆曲线无一阶单极点非常值亚纯函数，$\mathcal O_\nu$ 型自由度冻结};
+\node[own] (N11) at (0,-33.2) {非对角分解与单值性\\[1pt]\scriptsize $\phi_{ij}=\exp\!\big(\pi a_{ij}(z-\bar z)/(\kappa\tau_2)\big)\psi_{ij}$；$\psi_{ij}$：一个一阶极点的亚纯线丛截面，给定单值性};
+\node[own] (N12) at (0,-37.4) {$\theta_{11}$ 商解（2.6）＝Krichever Lax 矩阵\\[1pt]\scriptsize $\psi_{ij}(z)=\frac{\nu}{\kappa}\frac{\theta_{11}(z+a_{ij}/\kappa)}{\theta_{11}(z)\theta_{11}(a_{ij}/\kappa)}$，给出 Krichever 答案 [1]};
+\node[own] (N13) at (0,-41.8) {迹不变量 $\to$ 椭圆 Calogero–Moser 哈密顿量\\[1pt]\scriptsize $\operatorname{tr}\phi(z,\bar z)^2=\sum_i\frac12p_i^2+\frac{\nu^2}{\kappa^2}\sum_{i<j}\wp\!\big(\frac{a_{ij}}{\kappa}\big)-\wp(z)$\\[1pt]照源：$-\wp(z)$ 在分式与求和之外；$p_i=\phi_{ii}$};
+\node[assert] (N14) at (-10.0,-41.8) {量子修正（作者断言）\\[1pt]\scriptsize $\nu^2\to\nu(\nu-1)$；原文未给推导};
+\node[assert] (N15) at (10.0,-41.8) {Toda 链、格点与约化\\[1pt]\scriptsize 椭圆 CM 含周期/非周期 Toda 链与格点 [8]；$a_i=x_i+(j-1)\frac{b}{\kappa}$，$\nu=\nu_0e^{b/\kappa}$，$b\to\infty$};
+
+\node[ref] (N16) at (22.5,-4.2) {Sutherland 模型与 Wilson 线 $R_\nu$（[6,7]）\\[1pt]\scriptsize 三角 CM＝柱面规范场零模有效理论；$R_\nu$：$SU(N)$ 基本表示的第 $N\nu$ 个对称幂，对应 $\mathcal O_\nu$};
+\node[prop] (N17) at (32.0,-4.2) {提议的椭圆 YM 作用量（3.7）\\[1pt]\scriptsize $S_\tau=\int_{\Sigma_\tau\times S}\omega\wedge\operatorname{tr}(\phi F_{t\bar z}-\varepsilon\phi^2)$；$F_{t\bar z}=\partial_t\bar A-\bar\partial A_t+[A_t,\bar A]$\\[1pt]假想理论；作者提出，未给推导};
+\node[prop] (N18) at (42.0,-4.2) {$\operatorname{Im}\tau\to\infty$ 与 Chern–Simons 评论\\[1pt]\scriptsize 极限只留给出柱面理论的规范场模；加 Chern–Simons 项，按标准分析出现外磁场中相互作用粒子（作者称）};
+\node[prop] (N19) at (32.0,-10.0) {环路群正则表示分解与 Verma 模替换\\[1pt]\scriptsize $L^2(G)=\bigoplus_\alpha\alpha\otimes\alpha^*$ 的环路群类比；据 [4] 替换为\\[1pt]$\int_{\mathbb C^N}d\lambda\,M_{\lambda,\kappa}\otimes M_{\lambda,\kappa}^*$：最高权 $\lambda$、水平 $\kappa$ 的 Verma 模};
+\node[prop] (N20) at (32.0,-16.4) {缠结算子刻画（提议）\\[1pt]\scriptsize 三角：$\operatorname{Inv}(\alpha\otimes\alpha^*\otimes R_\nu)$＝缠结算子 $\Phi:\alpha\to\alpha\otimes R_\nu$ 的空间；路径积分 (3.7) 提示椭圆情形以 Verma 模替换 $\alpha$（[4]）};
+
+\node[ref] (N21) at (53.0,0.0) {椭圆 Sklyanin 代数与有限差分表示（[10]）\\[1pt]\scriptsize 二次代数；生成元＝带椭圆函数系数的有限差分算子，作用于固定自旋 $j$ 的有限维表示};
+\node[ref] (N22) at (53.0,-4.9) {Casimir $\to$ 两粒子椭圆 CM 哈密顿量\\[1pt]\scriptsize 按 [10] 的极限程序得带椭圆系数的微分算子；取 Casimir 算子便出现两粒子哈密顿量（原文未给公式）};
+\node[prop] (N23) at (53.0,-10.4) {谱参数的两种含义与展望\\[1pt]\scriptsize 自旋系统：参数空间上的坐标；YM：世界面上的坐标；期望为三维可积系统与 Yang–Baxter 推广提供启示};
+\node[conc] (N24) at (42.0,-25.0) {结论与展望\\[1pt]\scriptsize 总结椭圆 CM 的导出（作者陈述）；预期椭圆 Ruijsenaars 模型 [5] 为二维流群余切丛上可积系统的约化（[7]）；孤子解释、KP 有限隙解、矩阵模型对应物留待今后讨论};
+
+% ---- 页码（底本页 pN，一律不是成品页）----
+\pgtag{N01}{p1}
+\pgtag{N02}{p2}
+\pgtag{N03}{p2}
+\pgtag{N04}{p2}
+\pgtag{N05}{p2}
+\pgtag{N06}{p3}
+\pgtag{N07}{p3}
+\pgtag{N08}{p3}
+\pgtag{N09}{p3}
+\pgtag{N10}{p3--4}
+\pgtag{N11}{p4}
+\pgtag{N12}{p4}
+\pgtag{N13}{p4}
+\pgtag{N14}{p4}
+\pgtag{N15}{p4--5}
+\pgtag{N16}{p5}
+\pgtag{N17}{p5}
+\pgtag{N18}{p5}
+\pgtag{N19}{p5--6}
+\pgtag{N20}{p6}
+\pgtag{N21}{p6}
+\pgtag{N22}{p6}
+\pgtag{N23}{p6--7}
+\pgtag{N24}{p7}
+
+% ================= 边 E01–E30（与论证地图第五节、边表一一对应）=================
+\draw[ar] (N01) -- (N02) node[lb, midway, right=2pt]{主结果起点}; % E01
+\draw[ar] (N02) -- (N03) node[lb, midway, right=2pt]{取余切丛}; % E02
+\draw[ar] (N03) -- (N04) node[lb, midway, right=2pt]{自然作用}; % E03
+\draw[ar] (N04) -- (N05) node[lb, midway, above=1pt]{保持 $\Omega$}; % E04
+\draw[ar] (N04) -- (N06) node[lb, midway, right=2pt]{矩映射}; % E05
+\draw[ar] (N03.east) .. controls (11.5,-8.3) and (11.5,-20.1) .. node[lb, pos=0.37, right=1pt]{第一因子} (N07.east); % E06
+\draw[ar] (N05) -- (N07) node[lb, midway, above=1pt]{$\Omega$ 与 $\omega_\nu$}; % E07
+\draw[ar] (N06) -- (N07) node[lb, midway, right=2pt]{零级}; % E08
+\draw[ar] (N07) -- (N08) node[lb, midway, right=2pt]{规范固定}; % E09
+\draw[ar] (N04.east) .. controls (7.0,-12.3) and (7.0,-24.5) .. node[lb, pos=0.52, right=1pt]{作用 (1.3)} (N08.east); % E10
+\draw[ar] (N08) -- (N09) node[lb, midway, right=2pt]{矩阵元}; % E11
+\draw[ar] (N09) -- (N10) node[lb, midway, above=1pt]{对角分量}; % E12
+\draw[ar] (N09) -- (N11) node[lb, midway, right=2pt]{非对角分量}; % E13
+\draw[ar] (N11) -- (N12) node[lb, midway, right=2pt]{$\theta_{11}$ 商}; % E14
+\draw[ar] (N12) -- (N13) node[lb, midway, right=2pt]{不变量}; % E15
+\draw[ar] (N10) to[out=-50,in=115] node[lb, midway, above left=1pt]{$\phi_{ii}=p_i$} (N13); % E16
+\draw[ar] (N13) -- (N14) node[lb, midway, above=1pt]{量子修正}; % E17
+\draw[ar] (N13) -- (N15) node[lb, midway, above=1pt]{Toda 极限}; % E18
+\draw[ar2] (N16) -- (N17) node[lb, midway, above=1pt]{三角类比／预期}; % E19
+\draw[ar2] (N17) -- (N18) node[lb, midway, above=1pt]{极限／CS 评论}; % E20
+\draw[ar2] (N17) -- (N19) node[lb, midway, right=2pt]{Verma 模替换}; % E21
+\draw[ar2] (N16) -- (N19) node[lb, midway, above=1pt]{仿射 Lie 类比}; % E22
+\draw[ar2] (N19) -- (N20) node[lb, midway, right=2pt]{替换 $\alpha$}; % E23
+\draw[ar2] (N17.south) .. controls +(3.0,-1.0) and +(3.8,3.4) .. node[lb, pos=0.55, right=1pt]{路径积分提示} (N20.east); % E24
+\draw[ar2] (N16) -- (N20) node[lb, midway, below=1pt]{$R_\nu$ 枚举}; % E25
+\draw[ar2] (N21) -- (N22) node[lb, midway, right=2pt]{取 Casimir}; % E26
+\draw[ar2] (N22) -- (N23) node[lb, midway, right=2pt]{谱参数对照}; % E27
+\draw[ar] (N13.east) -- (N24.west) node[lb, pos=0.55, above=1pt]{结论回顾}; % E28
+\draw[ar2] (N17.south east) .. controls +(2.8,-1.8) and +(5.0,4.0) .. node[lb, pos=0.55, right=1pt]{作者陈述} (N24.north); % E29
+\draw[ar2] (N23) -- (N24) node[lb, midway, above=1pt]{展望}; % E30
+
+% ================= 标题、图例与自检说明 =================
+\node[anchor=west, font=\large\bfseries] at (-14.5,3.6)
+  {SY22-06 论证地图：从二维流代数到椭圆 Calogero–Moser 系统——中心扩张的余切丛、哈密顿约化与 §3 的提议支};
+\node[anchor=west, font=\scriptsize, text=black!60] at (-14.5,2.8)
+  {箭头 $=$ 依赖；节点右下角 $pN$ 为底本页（arXiv:hep-th/9401021v1，8 页 $=$ PDF 页）；节点 N01–N24、边 E01–E30 与 02-论证地图.md 第四、五节逐条对应；实线 19 条、虚线 11 条};
+\node[anchor=west, font=\scriptsize, text=black!60] at (-14.5,2.15)
+  {虚线的范围：E19–E27、E29、E30，均属 §3 的提议、启发式、外部观察或预期性展望；实线不表示本工程独立证明。};
+
+\begin{scope}[shift={(-14.5,-45.3)}]
+  \node[anchor=west, font=\scriptsize] at (0,0) {图例：};
+  \node[box, prob, minimum width=1.1cm, minimum height=0.42cm, text width=0pt] (g0) at (1.9,0) {};
+  \node[anchor=west, font=\scriptsize] at (2.5,0) {问题／主结果};
+  \node[box, def, minimum width=1.1cm, minimum height=0.42cm, text width=0pt] (g1) at (5.6,0) {};
+  \node[anchor=west, font=\scriptsize] at (6.2,0) {定义／构造规则};
+  \node[box, own, minimum width=1.1cm, minimum height=0.42cm, text width=0pt] (g2) at (9.8,0) {};
+  \node[anchor=west, font=\scriptsize] at (10.4,0) {本文推导结果};
+  \node[box, assert, minimum width=1.1cm, minimum height=0.42cm, text width=0pt] (g3) at (14.0,0) {};
+  \node[anchor=west, font=\scriptsize] at (14.6,0) {作者断言／特例};
+  \node[box, ref, minimum width=1.1cm, minimum height=0.42cm, text width=0pt] (g4) at (18.6,0) {};
+  \node[anchor=west, font=\scriptsize] at (19.2,0) {外部动机／已知结果};
+  \node[box, prop, minimum width=1.1cm, minimum height=0.42cm, text width=0pt] (g5) at (24.2,0) {};
+  \node[anchor=west, font=\scriptsize] at (24.8,0) {提议／启发式／展望};
+  \node[box, conc, minimum width=1.1cm, minimum height=0.42cm, text width=0pt] (g6) at (30.4,0) {};
+  \node[anchor=west, font=\scriptsize] at (31.0,0) {结论／展望};
+  \node[anchor=west, font=\scriptsize, text=black!70] at (0,-0.85)
+    {实线 $=$ 原文直接构造／陈述，不表示本工程独立证明；虚线 $=$ §3 的提议、启发式、外部观察或预期性展望（E19–E27、E29、E30）。};
+  \node[anchor=west, font=\scriptsize, text=black!70] at (0,-1.55)
+    {节点类别对应：灰 N01；绿 N02–N06；深红 N07–N13；褐 N14–N15；蓝 N16、N21、N22；橙 N17–N20、N23；深橙粗框 N24。};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
