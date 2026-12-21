@@ -2,6 +2,18 @@
 
 > **历史快照**（2026-11-21）：日志按日期如实保留，其中统计数字（工程数、段数、页数、体积）为当日口径，不再回改；引用请以 `_meta/stats.json` + `_meta/口径.md` 为准。
 
+## 2026-12-22 · SY02-224 Kapustin《四维规范理论中的 Wilson–'t Hooft 算符与 S 对偶》全译、资料卡与导读
+
+- 新增工程 `08_source_code/SY02-224_四维规范理论中的Wilson-tHooft算符与S对偶（Kapustin）/`，登记 `03_translations_meta/SY02-224/投稿信息.md` 与 `RELEASE_REGISTER.csv`（L2 公开·受限、成品随仓、合规）。底本 Anton Kapustin, *Wilson-'t Hooft operators in four-dimensional gauge theories and S-duality*, arXiv:hep-th/0501015v3（2006-05-14；v1 2005-01-04），Phys. Rev. D 74, 025005 (2006)，官方 v3 PDF **34 页**（arXiv Comments 写 32 pages，以实测 34 为准）。
+- **原始 arXiv LaTeX 源码已找到并随工程保存**：`工程文件/work/arXiv源.tex` 是 e-print gzip 解压所得 `wilson.tex` 原貌（74,590 字节，SHA-256 `a99ad08e…775994`）；`pdflatex` 两遍重建 34 页。官方底本 PDF/页图只留仓外，不入库。
+- **全文中文译注本**：`成品/…pdf` **26 页 A4**，500,394 字节，SHA-256 `ffdfa4bf3df6b72d5d60db54c776f3fbd57949b410ea922175b435102329b39f`；8/8 块全译（`源码/chunks/ch01–ch08.tex` + `main.tex`/`preamble.tex`/`refs.tex`），正文 12,874 汉字（含摘要与前置导读 15,742），21 条蓝色【译注】、34 个原页锚；`\label` 26/26、唯一 `\cite` key 34/34、equation 20/20、align 1/1、multline* 1/1；成品 22 个编号公式 (3.1)–(3.8)(4.1)–(4.13)(A.1)。从干净中间件三遍 XeLaTeX exit 0，**0 error / 0 Overfull / 0 Underfull / 0 Missing character / 0 Warning / 0 undefined**；`tools/qa_structure.py` → `[OK]`；成品与源码摘要见 `工程文件/reports/编译报告.md`、`结构核对.txt`。
+- **资料卡五件套**：`资料卡/00-速览.md`；`01-概念.tsv` 26 条；`02-命题.tsv` 19 条（P13–P14 的 $S$、$ST^qS$ 作用明确标为拟议/依赖 S 对偶猜想）；`03-条款索引.md`（按节、22 公式、label、34 条有效文献）；`04-术语文献勘误.md`（术语决定、文献说明、E01–E13、21 条译注索引）。
+- **导读笔记**：顶层 `导读笔记.md`（约 5,581 汉字，8 节、六道自测、十二个易错点）；其 LaTeX 版 `源码/front/导读.tex` 排入译本前置（p.1–5，p.6 目录后为正文）。`latex_look` 逐页目检 p.1/4/5/14/17/22/23/24/26，均无裁切重叠；详见编译报告。
+- **术语与疑点**：`glossary.tsv` 133 条（4 备用、129 使用）；`通读笔记.md`、`疑点清单.tsv` 16 条（已解 15、待核 1、未解 0）。原稿 `classifed`/`Mayorana` 拼写、§1 p.4 `τ` 漏 `i`、注释掉的 `\bibitem{WY}` 记入勘误；p.17 `Λ_mw∈t,Λ_cr∈t` 与附录 `Φ∈t^*` 的明显集合排误在译文改 `\subset` 并逐处出注（E11/E12/E13），原始 TeX 不动；`[A_0,B]=O(r)` 原文照录留待专家（D10）。
+- **论断边界**：$S$ 对偶仍是猜想；$S:(\mu,B)\mapsto(-B^*,\mu^*)$ 与 $ST^qS$ 作用是自洽证据，不是证明；非单边 $q=2$ 对 $\so,\sp,F_4$、$q=3$ 对 $G_2$；自由 Maxwell 的 $\hat g=2\pi/g$ 与 §4.6 非阿贝尔归一化的 $\hat g=4\pi/g$ 不可混代；弱耦合树图 $j(j+1)$ 对 $j^2$ 明示双方需高阶修正，混合 BPS 原文未完整处理。
+- **独立审校闭环**：审校给出 S=2（自由 Maxwell 的 $\hat g$ 误写、对偶群指数核与权格混淆）、G=4（§1 $\tau$ 漏 $i$ 未注、附录 Φ 的两处页码、§2 范围及未编号式页码、导读两处 $T$ 归一化表述）、A=3（摘要 We show 语气、导读两处用词、两处小笔误）；已全部修正并于终稿前回执 `工程文件/reports/独立审校报告.md` 第六节。G1 新增译注后重调上下边距与脚注断行并冷重编三遍，终稿仍 26 页、0 Warning/0 Overfull/0 Underfull。
+- **质量边界**：全库 `tools/check_compliance.py` 唯一报错为既有未登记工程 SY02-145（与本工程无关），本工程的登记行未产生新告警。全库统计 `_meta/stats.json` 因工作区有大量他人未提交改动未强推重算，本工程实测数字见 `reports/stats.json`。
+
 
 ## 2026-12-16 · SY02-51《规范场论与 Langlands 对偶》二校 v1.1（交换图修复 + 资料卡五件套）
 
