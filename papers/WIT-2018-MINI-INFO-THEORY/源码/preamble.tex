@@ -1,0 +1,178 @@
+% ============================================================
+%  preamble.tex — 《信息论小引》中文译注本
+%  Edward Witten, A Mini-Introduction To Information Theory
+%  数译 · WIT-2018-MINI-INFO-THEORY
+%
+%  编译：xelatex main.tex（建议连跑三遍）
+%  依赖：ctex、ctex 的 fandol 字体、amsmath、amssymb、mathtools、
+%        bm、tcolorbox、fancyhdr、hyperref、url、cite、enumitem
+% ============================================================
+
+\usepackage[UTF8,fontset=fandol,heading=true]{ctex}
+\usepackage{amsmath,amsthm,amssymb,mathtools,bm}
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2.8cm,bottom=2.8cm,
+  headheight=22pt,headsep=9pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage{cite}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+
+\hypersetup{
+  pdftitle={信息论小引：A Mini-Introduction To Information Theory（中文译注本）},
+  pdfauthor={Edward Witten},
+  pdfsubject={经典信息论与量子信息论；中文译注本},
+  pdfkeywords={信息论, Shannon 熵, von Neumann 熵, 相对熵, 互信息, 量子信道}
+}
+
+% ---------- 颜色 ----------
+\definecolor{shuyiBlue}{HTML}{1F4E79}
+\definecolor{shuyiGray}{HTML}{595959}
+\definecolor{shuyiLight}{HTML}{F5F7FA}
+\definecolor{noteFrame}{HTML}{B45F06}
+\definecolor{errFrame}{HTML}{2E6E8E}
+\definecolor{ruleGray}{HTML}{9A9A9A}
+
+% ---------- 版心、行距 ----------
+\linespread{1.22}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[3]
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt,leftmargin=2.2em}
+\setlist[enumerate]{topsep=2pt,itemsep=1pt,parsep=0pt,leftmargin=2.4em}
+
+% ---------- 标题层级 ----------
+\ctexset{
+  section/format={\Large\bfseries\raggedright},
+  section/beforeskip={2.0ex plus .3ex minus .2ex},
+  section/afterskip={1.4ex plus .2ex},
+  subsection/format={\large\bfseries\raggedright},
+  subsection/beforeskip={1.7ex plus .3ex minus .2ex},
+  subsection/afterskip={1.0ex plus .2ex},
+}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{目\quad 录}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{shuyiGray}信息论小引 · 中文译注本}
+\fancyhead[R]{\small\color{shuyiGray}Edward Witten}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleGray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- 底本页码锚 ----------
+% 这里的页码是 arXiv 版正文的印刷页码（原书 p.N），不是 PDF 页序；
+% 该 PDF 含无页码的封面与目录各一页，故 PDF 页序 = 原书页码 + 1。
+\newcommand{\srcp}[1]{\textsuperscript{\textcolor{shuyiGray!85}{\tiny〔原书 p.#1〕}}}
+
+% ---------- 译注 / 校记 ----------
+\newcounter{yizhu}[section]
+\renewcommand{\theyizhu}{\thesection.\arabic{yizhu}}
+\newenvironment{yizhu}[1]{%
+  \par\medskip\refstepcounter{yizhu}%
+  \begin{tcolorbox}[enhanced,breakable,colback=noteFrame!4,colframe=noteFrame!65!black,
+    boxrule=0.4pt,arc=1.2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,fontupper=\small]%
+  \noindent{\bfseries\color{noteFrame!55!black}译注 \theyizhu}\quad{\bfseries #1}\par\vspace{0.35em}%
+  \ignorespaces
+}{%
+  \end{tcolorbox}\par\medskip
+}
+
+\newcounter{jiaokan}[section]
+\renewcommand{\thejiaokan}{\thesection.\arabic{jiaokan}}
+\newenvironment{jiaokan}[1]{%
+  \par\medskip\refstepcounter{jiaokan}%
+  \begin{tcolorbox}[enhanced,breakable,colback=errFrame!4,colframe=errFrame!70!black,
+    boxrule=0.4pt,arc=1.2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,fontupper=\small]%
+  \noindent{\bfseries\color{errFrame!80!black}校记 \thejiaokan}\quad{\bfseries #1}\par\vspace{0.35em}%
+  \ignorespaces
+}{%
+  \end{tcolorbox}\par\medskip
+}
+
+% ============================================================
+%  原文记号（逐字保留原底本的宏定义，避免静默改记）
+% ============================================================
+\def\Bbb{\mathbb}
+\def\Tr{{\mathrm{Tr}}}
+\def\tr{{\mathrm{tr}}}
+\def\16{{\bf 16}}
+\def\1{{\bf 1}}
+\def\2{{\bf 2}}
+\def\3{{\bf 3}}
+\def\4{{\bf 4}}
+\def\c{{\sf c}}
+\def\x{{\bf x}}
+\def\y{{\bf y}}
+\def\z{{\bf z}}
+\def\I{{\mathrm I}}
+\def\II{{\mathrm {II}}}
+\def\III{{\mathrm{ III}}}
+\def\K{{\mathcal K}}
+\def\CPT{\sf{CPT}}
+\def\a{{\bf a}}
+\def\D{{\sf Y}}
+\def\b{{\sf b}}
+\def\nn{{[n]}}
+\def\kk{{[k]}}
+\def\oone{{[1]}}
+\def\ttwo{{[2]}}
+\def\dn{{\la n\ra}}
+\def\dk{{\la k \ra}}
+\def\done{{\la 1\ra}}
+\def\dtwo{{\la 2\ra}}
+\def\CRT{{\sf{CRT}}}
+\def\h{\widehat}
+\def\bar{\overline}
+\def\t{\widetilde}
+\def\ra{\rangle}
+\def\da{\dagger}
+\def\bp{\begin{pmatrix}}
+\def\ep{\end{pmatrix}}
+\def\la{\langle}
+\def\R{{\Bbb{R}}}
+\def\Z{{\Bbb{Z}}}
+\def\N{{\mathcal N}}
+\def\RR{{\sf R}}
+\def\S{{\mathcal S}}
+\def\neg{\negthinspace}
+\def\d{{\mathrm d}}
+\def\u{{\sf u}}
+\def\v{{\sf v}}
+\def\L{{\mathcal L}}
+\def\C{{\Bbb C}}
+\def\A{{\mathcal A}}
+\def\Hom{\mathrm{Hom}}
+\def\H{{\mathcal H}}
+\def\U{{\mathcal U}}
+\def\UU{{\mathrm U}}
+\def\V{{\mathcal V}}
+\def\st{{\sf t}}
+\def\O{{\mathcal O}}
+\def\i{{\mathrm i}}
+\def\be{\begin{equation}}
+\def\ee{\end{equation}}
+\def\aa{{\sf a}}
+\def\bb{{\sf b}}
+\def\sym{{\mathrm{sym}}}
+\def\zotimes{{\otimes N}}
+\def\cl{{\mathrm{cl}}}
+\def\CC{{\mathcal C}}
+\def\diag{{\mathrm{diag}}}
+\def\zut{{[N]}}
+
+\numberwithin{equation}{section}
+
+% 表格、附录排版的小工具
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\note}[1]{\par\smallskip\noindent{\small\color{shuyiGray}#1}\par}

@@ -1,0 +1,274 @@
+% ============================================================
+%  第 2 节  经典信息论（原书 pp. 2--9）
+% ============================================================
+\section{经典信息论}\label{classic}
+
+\subsection{Shannon 熵}\srcp{2}
+我们首先对经典信息论作一基础介绍。设想收到一条由符号 $a$ 或 $b$ 组成的消息，比如
+\begin{equation}\label{One} aababbaaaab \cdots \end{equation}
+并设 $a$ 出现的概率为 $p$，$b$ 出现的概率为 $1-p$。从这样一条含 $N$ 个字母的长消息中，
+可以提取多少比特的信息？
+
+当 $N$ 很大时，消息中将几乎恰好出现 $pN$ 个 $a$ 和 $(1-p)N$ 个 $b$。这样的消息数为
+\begin{align}\frac{N!}{(pN)!((1-p)N)!}&\sim \frac{N^N}{(pN)^{pN}((1-p)N)^{(1-p)N}}\cr &= \frac{1}{p^{pN}(1-p)^{(1-p)N}}=2^{NS}\end{align}
+其中 $S$ 是每字母的 {\bf Shannon 熵} \cite{Shannon}
+\begin{equation}\label{Two} S = -p \log p -(1-p) \log (1-p).\end{equation}
+（在信息论中，人们通常以比特为单位度量熵，并使用以 2 为底的对数。）
+
+在已知字母 $a$ 与 $b$ 的相对概率的前提下，长度为 $N$ 的消息总数约为
+\begin{equation}\label{Three} 2^{N S} \end{equation}
+因此，实际观察到这样一条消息所获得的信息量为
+\begin{equation}\label{Four} NS. \end{equation}
+这是关于大 $S$ 的渐近公式，因为我们在估计可能消息的数目时只用了 Stirling 公式的
+首项，并且忽略了字母频率的涨落。
+
+\begin{jiaokan}{“大 $S$”疑为“大 $N$”}
+底本此处作 “an asymptotic formula for large $S$”（原书 p.3）。但推导中用的是
+Stirling 公式的 $N\to\infty$ 首项，$S$ 是每字母的熵；紧随其后的式 (2.4)--(2.5)
+以及上下文讨论的大参数都是 $N$。疑原书把 $N$ 误写成了 $S$。译文照录原文的 $S$，
+不擅改；读者按上下文理解为“大 $N$”即可。\par
+{\small\color{shuyiGray}[依据：原书 p.3，式 (2.2)--(2.5) 及其上下文。]}
+\end{jiaokan}
+
+更一般地，设消息取自含 $k$ 个字母 $a_1,a_2,\cdots,a_k$ 的字母表，其中观察到
+$a_i$ 的概率为 $p_i$，$i=1,\cdots,k$。把这个概率分布记作 $A$。在含
+$N\gg 1$ 个字母的长消息中，符号 $a_i$ 将出现约 $Np_i$ 次，这类消息的数目渐近地为
+\begin{equation}\label{Five} \frac{N!}{(p_1N)!(p_2N)!\cdots (p_kN)!} \sim
+  \frac{N^N}{\prod_{i=1}^k(p_iN)^{p_iN}}=2^{NS_A} \end{equation}
+其中每字母的熵现在是
+\begin{equation}\label{Six}  S_A=-\sum_{i=1}^k p_i \log
+  p_i. \end{equation}
+
+这就是随机变量 $A$ 的概率分布的 Shannon 熵的一般定义；$A$ 以概率
+$p_1,\dots,p_k$ 取值 $a_1,\dots,a_k$。从含 $N$ 个符号的消息中可提取的
+信息量仍为
+\begin{equation}\label{Seven} NS_A .\end{equation}
+由推导可见，可能消息的数目 $2^{NS_A}$ 至少为 $1$，所以对任意概率分布都有
+\begin{equation}\label{Eight} S_A\geq 0. \end{equation}
+要使 $S_A=0$，只能有 $1$ 条可能消息，即某个字母的概率为 $1$，其余字母的概率为
+$0$。对含 $k$ 个字母的字母表，最大可能的熵在 $p_i$ 全为 $1/k$ 时达到，等于
+\begin{equation}\label{Nine} S_A=-\sum_{i=1}^k (1/k)\log (1/k)= \log
+    k. \end{equation}
+读者可以用拉格朗日乘子法，在约束 $\sum_i p_i=1$ 下最大化
+$S_A=-\sum_i p_i\log p_i$，来证明这一点。
+
+在工程应用中，$NS_A$ 是一条含 $N$ 个字母的消息可被压缩到的比特数。在这类应用里，
+消息通常并非真正随机，而是含有人们希望传达的信息。然而在“无损编码”中，
+编码程序并不理解消息的内容，只把它当作随机的。
+
+不难设想，把字母之间的短程关联纳入模型可以得到更好的模型。（例如，“字母”可以是
+英语消息中的单词，这时英语的语法和句法就决定了短程关联。Shannon 在其原始论文中
+实际上就考虑过这种情形。）纳入这类关联的模型，是某种具有短程相互作用的经典一维
+自旋链。估计含 $N$ 个字母的长消息的熵，将成为一个经典统计力学问题。但在理想气体
+极限下（忽略关联），长消息的熵就是 $NS$，其中 $S$ 是单字母消息的熵。
+
+即使在理想气体模型中，我们所作的陈述也只有在 $N$ 很大的极限下才自然。为了把与
+统计力学的类比形式化，可以引入经典哈密顿量 $H$，它在第 $i$ 个符号 $a_i$ 处的
+取值为 $-\log p_i$，于是热力学系综中第 $i$ 个符号的概率为
+$2^{-H(a_i)}=p_i$。请注意，估计大 $N$ 下可能消息的数目时，我们忽略了正则系综
+（由概率 $2^{-H}$ 定义）与微正则系综（指定不同字母的精确出现次数）之间的差别。
+正如统计力学中的通常情形，当 $N$ 很大时不同系综是等价的。不同系综之间的这种
+等价性在经典与量子信息论中都很重要。
+
+
+\subsection{条件熵}\srcp{4}
+现在考虑如下情形。Alice 试图与 Bob 通信，她发送一条由许多字母组成的消息，
+每个字母都是随机变量\footnote{通常用 $X,Y,Z$ 等表示随机变量。观察到 $X=x$
+的概率记作 $P_X(x)$，因此若 $x_i$，$i=1,\cdots,n$ 是 $X$ 的可能取值，则
+$\sum_i P_X(x_i)=1$。类似地，若 $X,Y$ 是随机变量，观察到 $X=x$、$Y=y$
+的概率记作 $P_{X,Y}(x,y)$。} $X$ 的一个取值，$X$ 的可能取值为
+$x_1,\cdots,x_k$。她通过有噪声的电话线路发送消息，Bob 收到的是随机变量 $Y$
+的许多份副本，$Y$ 取自字母表 $y_1,\cdots,y_r$。（Bob 可能把 Alice 的某些
+字母听混，也会听错另外一些。）Alice 发送一条含 $N$ 个字母的消息后，Bob 获得了
+多少比特的信息？
+
+为分析这一点，设 $P_{X,Y}(x_i,y_j)$ 是在某次出现中 Alice 发送 $X=x_i$、Bob 听到
+$Y=y_j$ 的概率。对所有 Alice 可能发送的字母求和，Bob 听到 $Y=y_j$ 的概率为
+\begin{equation}\label{Ten} P_Y(y_j)=\sum_i P_{X,Y}(x_i,y_j). \end{equation}
+如果 Bob 确实听到 $Y=y_j$，那么他对 Alice 发送 $x_i$ 的概率的估计就是
+{\bf 条件概率}
+\begin{equation}\label{Eleven} P_{X|Y}(x_i|y_j)=\frac{P_{X,Y}(x_i,y_j)}{P_Y(y_j)}. \end{equation}
+从 Bob 的角度看，一旦他听到 $Y=y_j$，他对 Alice 的信号中剩余熵的估计，就是这个
+条件概率分布的 Shannon 熵：
+\begin{equation}\label{Twelve}  S_{X|Y=y_j}=-\sum_i  P_{X|Y}(x_i|y_j)\log
+  (P_{X|Y}(x_i|y_j)).\end{equation}
+
+对所有可能的 $Y$ 取值作平均，Bob 听到 $Y$ 后平均剩余的熵为
+\begin{align}\label{number1} \sum_j P_Y(y_j)S_{X|Y=y_j}& =-\sum_j P_Y(y_j) \sum_i \frac{P_{X,Y}(x_i,y_j)}{P_Y(y_j)}\log \left( \frac{P_{X,Y}(x_i,y_j)}{P_Y(y_j)}\right)\cr
+&=-\sum_{i,j}P_{X,Y}(x_i,y_j)\log P_{X,Y}(x_i,y_j)+\sum_{i,j} P_{X,Y}(x_i,y_j)\log
+P_Y(y_j) \cr &= S_{XY}-S_Y. \end{align}
+这里 $S_{XY}$ 是联合分布 $P_{X,Y}(x_i,y_j)$（对应变量对 $X,Y$）的熵，而 $S_Y$
+是边缘分布 $P_Y(y_j)=\sum_i P_{X,Y}(x_i,y_j)$（只对应 $Y$）的熵。
+
+式 (\ref{number1}) 的左端等于 $S_{XY}-S_Y$，称为{\bf 条件熵} $S_{X|Y}$ 或
+$S(X|Y)$；它是已知 $Y$ 之后，概率分布 $X$ 中仍然剩余的熵。由于它是普通熵
+$S_{X|Y=y_j}$ 以正系数加权求和得到的，所以显然非负：
+\begin{equation}\label{Thirteen}  S_{XY}-S_Y\geq 0. \end{equation}
+（相应的陈述在量子力学中{\it 不}成立！）由于 $S_X$ 是 Alice 消息的总信息量，而
+$S_{XY}-S_Y$ 是 Bob 观察到 $Y$ 之后仍未拥有的信息量，因此 Bob 收到 $Y$ 时
+{\it 确实}获得的关于 $X$ 的信息，就是二者之差：
+\begin{equation}\label{Fourteen} I(X;Y)
+    =S_X-S_{XY}+S_Y. \end{equation}
+这里 $I(X;Y)$ 称为 $X$ 与 $Y$ 之间的{\bf 互信息}。它度量观察 $Y$ 能让我们了解
+多少关于 $X$ 的信息。
+
+这一解释使我们相信 $I(X;Y)$ 必须非负。可以直接证明这一点，但我想改为从另一个量
+——相对熵——的性质把它推出来。这样就凑齐了全部角色。
+
+
+\subsection{相对熵}\label{cre}\srcp{6}
+相对熵的定义可由如下考虑引出。设我们正在观察随机变量 $X$，例如放射性原子核
+衰变的终态。我们有一个理论，它预言终态的概率分布 $Q_X$；比如说，该理论预言观察到
+终态 $X=x_i$ 的概率为 $q_i=Q_X(x_i)$，其中 $i$ 遍历一组可能结果
+$\{1,2,\cdots,s\}$。但也许我们的理论是错的，衰变实际上由另一个概率分布 $P_X$
+描述，使得 $X=x_i$ 的概率为 $p_i=P_X(x_i)$。在观察了 $N$ 个原子的衰变之后，
+我们能在多大程度上确信原来的假设是错的？
+
+如果正确的概率分布是 $P_X$，那么观察 $N$ 次衰变后，我们将看到结果 $x_i$ 约
+$p_iN$ 次。若相信 $Q_X$ 是正确分布，我们对所见结果的概率的估计便是\footnote{这里
+$\frac{N!}{\prod_{j=1}^s(p_jN)!}$ 是结果 $x_i$ 出现 $p_iN$ 次的序列数，而
+$\prod_{i=1}^s q_i^{p_iN}$ 是在原假设 $Q_X$ 正确时，任一特定此类序列的概率。}
+\begin{equation}\label{Fifteen} {\mathcal P}=\prod_{i=1}^s
+  q_i^{p_iN}\frac{N!}{\prod_{j=1}^s(p_jN)!}. \end{equation}
+前面已经算过，当 $N$ 很大时
+\begin{equation}\label{Sixteen} \frac{N!}{\prod_{j=1}^s(p_jN)!}\sim
+  2^{-N\sum_i p_i\log p_i} \end{equation}
+于是
+\begin{equation}\label{Seventeen} {\mathcal P}\sim 2^{-N\sum_i
+    p_i(\log p_i -\log q_i)}. \end{equation}
+这正是 $2^{-N S(P||Q)}$，其中每次观察的相对熵，或称
+Kullback--Liebler 散度，定义为
+\begin{equation}\label{Eightteen} S(P_X||Q_X)=\sum_i p_i (\log p_i - \log q_i). \end{equation}
+
+\begin{yizhu}{Kullback--Liebler 的拼写}
+底本此处拼作 “Kullback--Liebler divergence”（原书 p.6）；该散度今日通行的拼法是
+Kullback--Leibler，即中文文献中常说的 KL 散度。译文正文照录底本拼写，仅在此说明，
+不改原文。\par
+{\small\color{shuyiGray}[依据：原书 p.6；术语的通行拼写。]}
+\end{yizhu}
+
+由推导可知，$S(P_X||Q_X)$ 显然非负，且仅当 $P_X=Q_X$（即原假设正确）时为零。
+如果原假设错了，那么一旦
+\begin{equation}\label{Nineteen} NS(P_X||Q_X)\gg 1,  \end{equation}
+我们就会对此确信不疑。
+
+一次大偏差涨落可能使数据看起来更符合 $P_X$ 而不是 $Q_X$，从而使我们错误地排除
+一个正确假设；当 $N$ 很大时，这种错误的概率按 $2^{-N S(P_X||Q_X)}$ 衰减。
+（后面我们会更宽松地说：排除错误假设的置信度由 $2^{-N S(P_X||Q_X)}$ 控制。）
+在这项分析中，我们忽略了观察中的噪声。前面关于条件熵所学到的内容，可以为把噪声
+效应纳入进来提供一个起点。
+
+$S(P_X||Q_X)$ 是衡量两个概率分布 $P_X$ 与 $Q_X$ 之间差异的重要量，但要注意它关于
+$P_X$ 与 $Q_X$ 是不对称的。我们打破对称性，是因为假定 $Q_X$ 是我们的初始假设，
+而 $P_X$ 是正确答案。
+
+现在利用相对熵的非负性来证明互信息的非负性。考虑一对随机变量 $X,Y$，并考虑两个
+不同的概率分布。其一记作 $P_{X,Y}$，由可能有相关性的联合概率分布
+\begin{equation}\label{Twenty} P_{X,Y}(x_i,y_j) \end{equation}
+定义。给定这样的联合概率分布，$X$ 与 $Y$ 各自的边缘分布可通过“积掉”另一变量
+（即对另一变量求和）得到：
+\begin{equation}\label{Twenty1}P_X(x_i)=\sum_j P_{X,Y}(x_i,y_j),~~~~~
+  P_Y(y_j)=\sum_i P_{X,Y}(x_i,y_j). \end{equation}
+这是一个重要的操作，以后会经常出现。我们通过忽略 $X,Y$ 之间的相关性，定义它们的
+第二个概率分布：
+\begin{equation}\label{Twenty2}
+  Q_{X,Y}(x_i,y_j)=P_X(x_i)P_Y(y_j). \end{equation}
+
+现在计算这两个分布之间的相对熵：
+\begin{align}\label{Number3} S(P_{X,Y}||Q_{X,Y})=&\sum_{i,j}P_{X,Y}(x_i,y_j)(\log P_{X,Y}(x_i,y_j) -\log(P_X(x_i) P_Y(y_j)))\cr=&\sum_{i,j}P_{X,Y}(x_i,y_j)(\log P_{X,Y}(x_i,y_j) -\log P_X(x_i)-\log  P_Y(y_j))\cr=
+&S_X+S_Y-S_{XY}=I(X;Y).\end{align}
+因此 $I(X;Y)\geq 0$，等号成立仅当两个分布相同，也就是说 $X$ 与 $Y$ 一开始就不相关。
+
+性质
+\begin{equation}\label{Twenty3} S_X+S_Y-S_{XY}\geq 0 \end{equation}
+称为熵的{\bf 次可加性}。
+
+
+\subsection{相对熵的单调性}\srcp{7}
+现在我还想说明相对熵的另一个非常重要的性质；介绍完它，经典信息论的入门也大体结束。
+设 $X$ 与 $Y$ 是两个随机变量，$P_{X,Y}$ 与 $Q_{X,Y}$ 是两个概率分布，分别由函数
+$P_{X,Y}(x_i,y_j)$ 与 $Q_{X,Y}(x_i,y_j)$ 描述。如果我们从关于联合概率的假设
+$Q_{X,Y}$ 出发，那么在观察到 $X$ 与 $Y$ 的多次试验之后，我们确信自己错了
+（假定 $P_{X,Y}$ 是正确答案）的程度，由 $S(P_{X,Y}||Q_{X,Y})$ 决定。但假设我们
+只观察 $X$，不观察 $Y$。只关于 $X$ 的边缘分布 $P_X$ 与 $Q_X$ 由函数
+\begin{equation}\label{Twenty4} P_X(x_i)=\sum_j P_{X,Y}(x_i,y_j), ~~~~~
+  Q_X(x_i)=\sum_j Q_{X,Y}(x_i,y_j). \end{equation}
+描述。如果我们只观察 $X$，那么经过多次试验后，对初始假设错误的置信度由
+$S(P_X||Q_X)$ 控制。
+
+只观察 $X$ 时更难推翻初始假设，因此
+\begin{equation}\label{Twenty5} S(P_{X,Y}||Q_{X,Y})\geq S(P_X||Q_X). \end{equation}
+这称为{\bf 相对熵的单调性}。
+
+具体地说，如果在 $N$ 次试验中观察到序列 $x_{i_1},x_{i_2},\dots,x_{i_N}$，
+为估计它有多不可能，我们会设想一个 $y$ 序列，使联合序列
+\be\label{pop}(x_{i_1},y_{i_1}),(x_{i_2},y_{i_2}),\cdots
+,(x_{i_N},y_{i_N})\ee
+的不可能性达到最小。实际可能观察到的任何一个 $y$ 序列，只能比这个极小情形更不可能。
+所以，在已知 $x$ 序列的前提下，同时观察 $Y$ 与 $X$ 只会增加我们对结果有多不可能的
+估计。因此，把某些变量“积掉”而不去观察它们，只会使相对熵下降。
+
+希望读者已经觉得这一解释有说服力；不过用公式给出证明也并不困难。不等式
+\[ S(P_{X,Y}||Q_{X,Y})- S(P_X||Q_X)\geq 0 \]
+可以写成
+\begin{equation}\label{Twenty6}
+  \sum_{i,j}P_{X,Y}(x_i,y_j)\left(\log\left(\frac{
+        P_{X,Y}(x_i,y_j)}{Q_{X,Y}(x_i,y_j)}\right)-\log
+    \left(\frac{P_X(x_i)}{Q_X(x_i)}\right)   \right)\geq 0. \end{equation}
+等价地，
+\begin{equation}\label{Twenty7} \sum_i P_X(x_i)
+  \sum_j\frac{P_{X,Y}(x_i,y_j)}{P_X(x_i)}\log
+  \left(\frac{P_{X,Y}(x_i,y_j)/P_X(x_i)}{Q_{X,Y}(x_i,y_j)/Q_X(x_i)}  \right)\geq
+  0. \end{equation}
+左端是若干正项之和，因为它等于
+\begin{equation}\label{Twenty8} \sum_i P_X(x_i)
+  S(P_{Y|X=x_i}||Q_{Y|{X=x_i}}), \end{equation}
+其中我们定义观察 $X=x_i$ 条件下的概率分布 $P_{Y|{X=x_i}}$、$Q_{Y|{X=x_i}}$：
+\begin{equation}\label{Twenty9}
+  P_{Y|X=x_i}(y_j)={P_{X,Y}(x_i,y_j)}/{P_X(x_i)},~~~
+  Q_{Y|X=x_i}(y_j)={Q_{X,Y}(x_i,y_j)}/{Q_X(x_i)}. \end{equation}
+
+这就确立了相对熵的单调性。\footnote{这里所述并不是经典信息论中相对熵单调性的
+最一般陈述。更一般地，相对熵在任意随机映射下单调。此处不展开，但后文会解释
+量子类比：量子相对熵在任意量子信道下单调。}一个重要的特例是熵的
+{\bf 强次可加性}。为此考虑三个随机变量 $X,Y,Z$。复合系统的联合概率分布为
+$P_{X,Y,Z}(x_i,y_j,z_k)$。另一方面，我们可以忽略 $X$ 与 $YZ$ 之间的相关性，
+为系统 $XYZ$ 定义概率分布 $Q_{X,Y,Z}$：
+\begin{equation}\label{Thirty}
+  Q_{X,Y,Z}(x_i,y_j,z_k)=P_X(x_i)P_{Y,Z}(y_j,z_k) \end{equation}
+其中照常
+\begin{equation}\label{Thirty1}  P_X(x_i)=\sum_{j,k}P_{X,Y,Z}(x_i,y_j,z_k),~~~~
+  P_{Y,Z}(y_j,z_k)=\sum_i P_{X,Y,Z}(x_i,y_j,z_k). \end{equation}
+相对熵就是 $S(P_{X,Y,Z}||Q_{X,Y,Z})$。但如果我们只观察子系统 $XY$ 呢？这时要
+把 $P_{X,Y,Z}$ 与 $Q_{X,Y,Z}$ 换成概率分布 $P_{X,Y}$、$Q_{X,Y}$：
+\begin{equation}\label{Thirty2} P_{X,Y}(x_i,y_j)=\sum_k P_{X,Y,Z}(x_i,y_j,z_k),
+  ~~~~~~ Q_{X,Y}(x_i,y_j)=\sum_k Q_{X,Y,Z}(x_i,y_j,z_k) =P_X(x_i)P_Y(y_j) \end{equation}
+并可定义相对熵 $S(P_{X,Y}||Q_{X,Y})$。相对熵的单调性告诉我们
+\begin{equation}\label{Thirty3} S(P_{X,Y,Z}||Q_{X,Y,Z})\geq
+  S(P_{X,Y}||Q_{X,Y}).  \end{equation}
+
+而刚才讨论的相对熵与互信息的关系给出
+\begin{equation}\label{Thirty4}
+  S(P_{X,Y,Z}||Q_{X,Y,Z})=I(X;YZ)=S_X-S_{XYZ}+S_{YZ} \end{equation}
+以及
+\begin{equation}\label{Thirty5}
+  S(P_{X,Y}||Q_{X,Y})=I(X;Y)=S_X-S_{XY}+S_Y. \end{equation}
+
+所以
+\begin{equation}\label{Thirty6} S_X-S_{XYZ}+S_{YZ}\geq
+  S_X-S_{XY}+S_Y \end{equation}
+即
+\begin{equation}\label{Thirty7} S_{XY}+S_{YZ}\geq
+  S_Y+S_{XYZ}, \end{equation}
+这称为{\bf 强次可加性}。值得注意的是，同样的陈述在量子力学中也成立，而且在量子
+情形下它既强大又出人意料。
+
+等价地，比较式 (\ref{Thirty4}) 与 (\ref{Thirty5}) 得到
+\be\label{modo} I(X;YZ)\geq I(X;Y), \ee
+这称为互信息的单调性。其直觉是：同时观察 $Y$ 与 $Z$ 所得到的关于随机变量 $X$
+的信息，至少与只观察 $Y$ 所得到的一样多。
+
+最后再作一点说明，结束这段经典信息论的迷你引论。我们多次用到在给定某观测下定义
+条件概率分布的能力。这在量子情形中没有真正接近的类比\footnote{不过，参见
+\cite{Subs} 中的一个部分替代物。}；然而许多结论仍有量子力学类比，这多少算个奇迹。
+最大的奇迹是量子熵的强次可加性。
