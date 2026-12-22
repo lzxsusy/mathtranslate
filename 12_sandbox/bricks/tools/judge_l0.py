@@ -66,7 +66,7 @@ def judge(task, sub, bricks):
             if cid not in bricks:
                 errs.append(f"step{idx}: 卡片不存在 {cid}")
                 continue
-            if cid in goals:
+            if cid in goals and task.get("type") != "recall":
                 errs.append(f"step{idx}: 不能直接 use 目标卡 {cid}（目标要由 conclude 建立）")
                 continue
             if cid not in usable:
