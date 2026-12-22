@@ -18,8 +18,8 @@
   **但 §3.1--3.2 中依赖箭图/共形块的 10 个公式位置暂以“公式见原书 p.N”占位，
   另有 4 处图占位；属明确标记的未定稿项。**
 - 合并阶段稿 `deliverables/LEF-2015-AGT-SURFACE_第1-3章阶段稿_v0.3.pdf`：
-  **110 页 / 912,670 字节**，SHA-256
-  `41420960b249c1e85998899de527edf38b1e9c93c6a0d2b26a549b595909aa1c`；
+  **110 页 / 912,696 字节**，SHA-256
+  `8f94a1f3886a7f73a33c7210407c5841b286fc0cda1247e9d98e5b9438579e7d`；
   XeLaTeX ×3 exit 0；Overfull hbox 0、Missing char 0、Undefined 0、LaTeX warning 0；
   Underfull：3 个 vbox（排版松页），均非阻断。
 - 合计初译 **约 65,270 汉字**，覆盖原 PDF 152 页（Ch1--3）；共 **17 处图占位、
