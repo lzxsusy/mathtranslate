@@ -1,0 +1,32 @@
+"""路径约定（playbook 24 §7：脚本里不写死本机绝对路径）。
+
+环境变量覆盖：
+  VLN_REPO   仓库根（默认由本目录位置推导：tools/ → VLN-021 → 13_lecture_notes/ → 仓根）
+  VLN_WORK   工作区（默认 <条目>/_local）：录像、音频、抽帧、ASR、模型都放这里
+  VLN_MODEL  ASR 模型目录（默认 <工作区>/models/large-v3；不存在时用环境变量指到的现成模型）
+  VLN_VIDEO  本讲视频文件名（默认 2023.10.26.mp4，PACM 陈麟 2023 秋上传第 7 条）
+"""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VLN = os.path.abspath(os.path.join(HERE, '..'))
+REPO = os.environ.get('VLN_REPO') or os.path.abspath(os.path.join(VLN, '..', '..'))
+WORK = os.environ.get('VLN_WORK') or os.path.join(VLN, '_local')
+
+GLOSSARY = os.path.join(REPO, '01_corpus_zh', '数语规范', 'TERMS.tsv')
+TERMBASE = os.path.join(REPO, '01_corpus_zh', '数语规范', 'termbase.jsonl')
+
+# 陈麟 2023 秋《Introduction to Geometric Langlands Theory》上传第 7 条（2023-10-26），队列 V20
+VIDEO_NAME = os.environ.get('VLN_VIDEO', '2023.10.26.mp4')
+VIDEO = os.path.join(WORK, 'media', VIDEO_NAME)
+FRAMES = os.path.join(WORK, 'frames')
+ASR_DIR = os.path.join(WORK, 'asr')
+ASR_PREFIX = os.path.join(ASR_DIR, 'l1')
+DECK = os.path.join(WORK, 'deck')
+MODEL_DIR = (os.environ.get('VLN_MODEL')
+             or os.path.join(WORK, 'models', 'large-v3'))
+MODEL = MODEL_DIR if os.path.isdir(MODEL_DIR) else 'large-v3'
+
+SOURCE = os.path.join(VLN, 'source')
+TIMELINE = os.path.join(SOURCE, 'timeline.jsonl')
+TERMS = os.path.join(SOURCE, 'terms.tsv')

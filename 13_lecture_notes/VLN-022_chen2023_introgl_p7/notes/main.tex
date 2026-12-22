@@ -1,0 +1,480 @@
+% !TEX program = xelatex
+% VLN-022 讲义导读：Introduction to Geometric Langlands Theory（陈麟 2023 秋，2023-10-26 录像，课堂第 8 讲 Laumon's sheaf II）
+% 规范见 04_playbook/24_视频讲义提取与笔记规范_v1.md；PACM 权利口径：只出自撰中文导读，不出逐字稿。
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=0.2em,topsep=0.3em,leftmargin=1.6em}
+\linespread{1.12}
+\setlength{\emergencystretch}{3.5em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tv}[1]{{\small\textcolor{black!60}{[t=#1]}}}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small 整理者按：#1}\par\smallskip}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Perv}{\operatorname{Perv}}
+\newcommand{\Wh}{\operatorname{Wh}}
+\newcommand{\LocSys}{\operatorname{LocSys}}
+\newcommand{\QCoh}{\operatorname{QCoh}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Spr}{\operatorname{Spr}}
+\newcommand{\Quot}{\operatorname{Quot}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Irrep}{\operatorname{Irr}}
+\newcommand{\triv}{\mathrm{triv}}
+\newcommand{\rss}{\mathrm{rss}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\Gch}{\check G}
+\newcommand{\nlam}{n(\lambda)}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Ql}{\mathbb{Q}_{\ell}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathbb N}
+
+\title{\bfseries 视频讲义导读\\[2pt]
+\large Introduction to Geometric Langlands Theory\\[2pt]
+\normalsize 第 8 讲：Laumon 的层 II（2023-10-26，PACM 上传第 7 条）\\[2pt]
+\normalsize 局部 IC 分解、Springer 理论证明与因子化图景\\[2pt]
+\normalsize 陈麟（Lin Chen，清华大学丘成桐数学科学中心）}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+
+\section*{0\quad 元数据摘要}
+\begin{center}\small
+\begin{tabular}{@{}lp{12.1cm}@{}}
+\toprule
+编号 & VLN-022（视频语料队列 V20，seq 26；PACM 上传第 7 条）\\
+题名 & Introduction to Geometric Langlands Theory；课堂第 8 讲（黑板开场自题 \mbox{\emph{Laumon's sheaf II}}）\\
+讲者/单位 & 陈麟（Lin Chen）／清华大学丘成桐数学科学中心（YMSC）\\
+日期/场合 & 2023-10-26（录像右下日期戳与首帧黑板；2023 秋清华课程）\\
+来源 & PACM 课程录像页 \url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}；文件 \texttt{2023.10.26.mp4}（294{,}016{,}309 B）\\
+时长 & \textbf{01:44:55}（PyAV 实测 6{,}295.16 s $\approx$ 104.92 min；整数时间轴 0--6{,}295；含约 00:51:27--00:58:17 的课间短休）\\
+视频规格 & H.264 640$\times$360，25 fps，157{,}379 帧；AAC 单声道 32 kHz\\
+形式/语言 & \textbf{实体黑板手写、固定机位、无投屏幻灯片}；英语讲授；本导读为自撰中文，不发布逐字稿或英中对照\\
+提取日期 & 2026-12-22（PACM 取流、全片 GPU 转写、抽帧、整理与闸门）\\
+工具链 & Python 3.12 / PyAV / faster-whisper large-v3（CTranslate2，CUDA float16，4 块：1800+1800+1800+895.16 s，断点续跑）$\to$ 53 帧抽读与只读修订讲义对照 $\to$ XeLaTeX 两遍 $\to$ \texttt{verify\_delivery.py}\\
+质量等级 & \textbf{B（可用待校）}：970 个原始 ASR 片段、10{,}245 词只用于定位；远场 ASR 对人名、术语、符号误听很多，数学内容按 53 帧与 2025-08-08 修订讲义 \S4.7--4.11（印刷 pp.30--32）互证后重述；未逐句回听、未做 A 级 30 处逐符号核对\\
+权利 & PACM 页声明不得商用、未经许可不得转载。仅自撰中文导读、术语、章节时间轴与带时间戳的短小转述；\textbf{不出逐字稿／英中对照，不转载板书截图}。录像、抽帧、ASR、参考讲义只在 \texttt{\_local/}（不入仓）\\
+复核 & 2026-12-22：两遍 XeLaTeX 与条目交付自检；抽读 8 张探针帧与 45 张时刻帧（共 53 帧，部分放大），并只读对照修订讲义第 4 章 \S4.7--4.11；仍为 B 级，引用前回录像或原讲义\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{导读}
+上一讲把 \textbf{Laumon 的层} $L_E\in\Perv(\Tor)$ 定义完毕；本讲兑现“下一讲计算它的茎/纤维”的承诺。固定光滑射影连通曲线 $X$ 上秩 $n$ 的局部系统 $E$，先把问题局部化到只支撑在一个几何点 $x$ 的长度 $d$ 挠层叠 $\Tor_x^d$。由于 $\Tor_x^d$ 在对称幂方向余维为 $d$，真正反常的是平移后的 $L_{E,x}^d[-d]$。讲者给出的主命题是 \tv{00:28:40}，\tv{00:28:21}：
+\[
+\boxed{\;
+L_{E,x}^d[-d]\ \simeq\
+\bigoplus_{\substack{\lambda\vdash d\\ \ell(\lambda)\le n}}
+B_{\lambda,x}\otimes E_x^\lambda\bigl(-\nlam\bigr)
+\qquad\text{于 }\Perv(\Tor_x^d),\qquad
+\nlam=\sum_{i\ge1}(i-1)\lambda_i .
+\;}
+\]
+这里 $B_{\lambda,x}=\IC_{\overline{\Tor_x^\lambda}}$ 是幂零轨道对应分拆 $\lambda$ 的相交上同调层；$E_x^\lambda$ 是 $\GL(E_x)\simeq\GL_n$ 的最高权不可约表示，可用 Schur--Weyl 对偶实现为 $(E_x^{\otimes d}\otimes\chi^\lambda)^{S_d}$；$(-\nlam)$ 是 Tate twist，不是上同调移位 \tv{00:32:12}，\tv{00:33:27}，\tv{01:04:19}。系数不是单一的 $\Sym^dE_x$：平凡表示给出的 $\lambda=(d)$ 才贡献对称幂，符号表示给出的 $\lambda=(1^d)$ 贡献外幂并带 twist；全部 $\ell(\lambda)\le n$ 的项合起来，才在无重支撑的开轨迹上恢复秩 $n^d$ 的局部系统。
+
+讲者从两个方向解释公式为何重要。其一，几何 Satake 一侧的 Schubert IC 层对应最高权表示；局部公式把每个最高权表示挂到相应 $\IC$ 层上，正是对偶群\textbf{正则表示被 $E$ 扭曲}的局部缩影 \tv{00:41:43}，\tv{00:42:24}，\tv{00:43:43}。其二，把 $\Tor_x^d$ 与 $\GL_n$ 在 $x$ 的仿射 Grassmannian 的正修改空间比较：取商给出光滑映射，光滑拉回使 IC 层产生 $[-dn]$ 移位，而 twist 的指数 $-\nlam$ 属于 Whittaker/Casselman--Shalika 归一化，两者不可混同 \tv{00:39:06}，\tv{00:40:27}，\tv{00:41:04}。$X$ 为 $\A^1$ 时，局部模型就是幂零锥 $\mathcal N_d$ 的伴随商 $\mathcal N_d/\GL_d$；旗标挠层叠变成 Springer 消解，于是普通 Springer 理论、$S_d$ 的不可约表示与 Schur--Weyl 对偶给出全部系数 \tv{00:59:44}，\tv{01:00:48}。Tate twist 则按 Whittaker 归一化恢复 \tv{01:04:25}，\tv{01:08:00}。
+
+课间短休后，讲者用约半小时完成这个证明 \tv{00:58:17}，\tv{01:09:25}。随后在问答中强调：$\GL_n$ 的有限 Schubert 胞腔、行列式中心权可逆、分拆与幂零轨道的特殊组合使这条路线可行，对 $\SL_n$ 或其他约化群不能照搬 \tv{00:44:49}，\tv{00:47:26}，\tv{01:10:53}。约 01:15:10 起，下半场转向研究展望：让点 $x$ 移动得到带联络的范畴族，把对偶群正则表示扭曲成 $R_{\check G,E}$，再以因子化代数/因子化模的语言讨论局部与整体 Langlands 的猜想 \tv{01:15:10}，\tv{01:20:36}，\tv{01:25:13}。这部分多为开放的设想；本文把它与已证局部公式严格分开，不把猜想写成定理。
+
+\section{论证线：十二步看懂本讲}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{回顾：$L_E^d$ 是 Springer--Laumon 层取平凡同型分量。} 对旗标挠层叠 $\widetilde{\Tor}_d$，忘旗映射 $\pi$ 推前 $o_d^*(E^{\boxtimes d})[d]$ 得 $\Spr_d^E$；它带 $S_d$ 的 Springer 单值作用，$L_E^d=(\Spr_d^E)^{S_d}=\Hom_{S_d}(\triv,\Spr_d^E)$ \tv{00:02:44}，\tv{00:08:40}，\tv{00:11:27}，\tv{00:12:05}。
+\item \textbf{目标：计算 $L_E$ 在各分拆轨迹上的局部行为。} 选定几何点 $x$，写 $i_x:\Tor_x^d\hookrightarrow\Tor_d$ 为支撑映射 $s_d$ 在 $d\cdot x$ 上的纤维，令 $L_{E,x}^d=i_x^*L_E^d$ \tv{00:13:54}，\tv{00:14:26}，\tv{00:17:42}。互不相交支撑上的直和和外张力积使只需理解这些单点局部对象 \tv{00:16:37}，\tv{00:19:04}。
+\item \textbf{局部按分拆分层。} 对 $\lambda=(\lambda_1\ge\cdots\ge\lambda_s>0)\vdash d$，局部轨迹由 $T_{\lambda,x}=\bigoplus_i\cO_X/\cO_X(-\lambda_i x)$ 给出；$B_{\lambda,x}:=\IC_{\overline{\Tor_x^\lambda}}$ \tv{00:20:49}，\tv{00:22:26}，\tv{00:28:21}。最开的 $(d)$ 是正则幂零轨道，最闭的 $(1^d)$ 是零轨道 \tv{00:27:05}，\tv{00:27:17}。
+\item \textbf{主公式。} $L_{E,x}^d[-d]\simeq\bigoplus_{\lambda:\ell(\lambda)\le n}B_{\lambda,x}\otimes E_x^\lambda(-\nlam)$，其中 $E_x^\lambda$ 是 $\GL(E_x)$ 的最高权不可约表示 \tv{00:28:40}，\tv{00:29:50}，\tv{00:31:45}。
+\item \textbf{$E_x^\lambda$ 的组合实现与极端项。} 特征零下 $E_x^\lambda\simeq(E_x^{\otimes d}\otimes\chi^\lambda)^{S_d}$；$\lambda=(d)$ 给 $\Sym^dE_x$、twist 指数 $0$；$\lambda=(1^d)$ 给 $\bigwedge^dE_x$、twist 指数 $-\binom d2$；$\ell(\lambda)>n$ 的项为零 \tv{00:32:12}，\tv{00:33:50}，\tv{00:34:03}，\tv{00:34:08}，\tv{01:08:22}。
+\item \textbf{意义一：被 $E$ 扭曲的正则表示。} 几何 Satake 把最高权表示对应到 Schubert IC 层 $A_\lambda$；讲者把局部公式视为正则表示 $O(\Gch)$ 沿 $x$ 被局部系统 $E$ 扭曲的局部版本，希望整体上得到同样的正则表示型对象 \tv{00:41:43}，\tv{00:42:24}，\tv{00:43:43}。
+\item \textbf{意义二：与仿射 Grassmannian 比较。} 次数 $d$ 的正修改 $\cO_x^n\twoheadrightarrow Q$ 映到挠层 $Q$；在像（$\le n$ 个生成元）上映射 $f$ 光滑、相对维数 $dn$，并满足 $f^*B_{\lambda,x}\simeq A_\lambda[-dn]$ \tv{00:39:06}，\tv{00:40:27}，\tv{00:41:04}。光滑拉回只有 $[-dn]$；$(-\nlam)$ 是另一项 Whittaker twist，见修订讲义 \S4.10。
+\item \textbf{为何只对 $\GL_n$ 走通。} 每个次数分支只有有限多个分拆/Schubert 胞腔；行列式中心权可逆，可平移覆盖整个仿射 Grassmannian。$\SL_n$ 无此可逆权，截断到正则部分会丢信息；其他群也缺少同样的 Tor--幂零轨道组合 \tv{00:44:49}，\tv{00:46:17}，\tv{00:47:26}，\tv{00:48:02}，\tv{01:10:53}。
+\item \textbf{证明第一步：局部幂零模型。} 支撑在 $x$ 的长度 $d$ 挠层由 $d$ 维向量空间上的幂零自同态给出，$\Tor_x^d\simeq\mathcal N_d/\GL_d$；旗标问题化为 Springer 消解，常值系数的 Springer 层按 $\Irrep(S_d)$ 分解 \tv{00:59:44}，\tv{01:00:48}，\tv{01:01:44}，\tv{01:02:31}。
+\item \textbf{证明第二步：让 $S_d$ 同时作用在局部系统上。} 限制到全对角线后 $E^{\boxtimes d}$ 变为 $E_x^{\otimes d}$，$S_d$ 既标号 Springer 的不可约分量，又置换 $d$ 个张量因子；取不变量后每个 $\chi^\lambda$ 给 $(E_x^{\otimes d}\otimes\chi^\lambda)^{S_d}$ \tv{01:05:12}，\tv{01:06:26}，\tv{01:06:59}。
+\item \textbf{证明第三步：Schur--Weyl 与恢复 twist。} 由 Schur--Weyl 对偶 $(E_x^{\otimes d}\otimes\chi^\lambda)^{S_d}\simeq E_x^\lambda$，$\ell(\lambda)>n$ 时为零；再用 $\IC_{\overline{\mathcal O_\lambda}}=B_{\lambda,x}$，最后恢复归一化 Tate twist $(-\nlam)$ \tv{01:07:39}，\tv{01:08:22}，\tv{01:08:34}，\tv{01:09:25}。twist 的指数不是 Springer 分解自动产生的，而是按 Whittaker 约定补回，见修订讲义 \S4.11。
+\item \textbf{下半场：从已证公式走向研究展望。} 点 $x$ 移动产生带联络的范畴族，扭曲后记 $R_{\check G,E}$；讲者把它类比为带对偶群作用的因子化/顶点代数，讨论因子化模、两条猜想，并明说第一条目前只在 $\GL_n$ 用 Fourier 变换做到，末半小时是说明该对象重要性的“研究宣言” \tv{01:15:10}，\tv{01:20:36}，\tv{01:25:13}，\tv{01:39:53}，\tv{01:41:21}。这些是展望，不是今晚已证的定理。
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{复习与目标：从 Laumon 层到它的局部茎}
+\textbf{本节要回答的问题：} 上一讲已经构造了什么对象？本讲为什么突然只研究支撑在单点的挠层？
+
+讲者先说“今天继续研究 Laumon 的层”，并把上周二的定义重抄为 $L_E\in\Perv(\Tor)$：$X$ 光滑射影连通，$E$ 是其上秩 $n$ 的局部系统，$\Tor$ 分类 $X$ 上的挠层 \tv{00:02:29}，\tv{00:02:34}，\tv{00:02:44}，\tv{00:02:50}。按长度有连通分支 $\Tor=\bigsqcup_{d\ge0}\Tor_d$；$\Tor_d$ 被完全旗的挠层叠 $\widetilde{\Tor}_d$ 消解：
+\[
+\widetilde{\Tor}_d=\{0=M_0\subset M_1\subset\cdots\subset M_d=M\mid \ell(M_i/M_{i-1})=1\ \forall i\}.
+\]
+忘掉旗的映射 $\pi:\widetilde{\Tor}_d\to\Tor_d$ 与记录有序支撑的映射 $o_d:\widetilde{\Tor}_d\to X^d$、支撑映射 $s_d:\Tor_d\to X^{(d)}$、对称化 $r_d:X^d\to X^{(d)}$ 构成与 Grothendieck--Springer 图并行的交换图 \tv{00:03:12}，\tv{00:03:24}，\tv{00:03:34}，\tv{00:03:37}，\tv{00:04:03}。讲者提醒：一般这个图\textbf{不是}笛卡尔图；但限制到正则轨迹（对 $X=\A^1$ 即 $\mathfrak{gl}_d^{\reg}$，曲线情形即最开的正则半单/单块轨迹）时外图成为笛卡尔，此时 $X^d$ 到 $X^{(d)}$ 的 $S_d$-覆盖（在刚性化标量自同构后）控制 $\Tor_d$ 的相应开部分 \tv{00:05:01}，\tv{00:06:33}，\tv{00:07:44}。
+
+定义用六函子写成
+\[
+\Spr_d^E:=\pi_!\,o_d^*\bigl(E^{\boxtimes d}\bigr)[d]\in\D_c^b(\Tor_d).
+\]
+它不是普通常值层的推前，而是把 $d$ 份局部系统 $E$ 沿有序支撑拉回再沿忘旗映射紧支前推并平移 $[d]$ \tv{00:08:25}，\tv{00:08:40}，\tv{00:08:59}。讲者回顾了 Laumon 的延拓定理：$\Spr_d^E$ 是正则半单轨迹上某局部系统的中间延拓，因此是反常层；$S_d$ 的单值作用（更准确说 Springer 单值作用，而非把任意嵌套旗随意重排）也由中间延拓延到整个 $\Tor_d$ \tv{00:09:15}，\tv{00:09:30}，\tv{00:10:20}，\tv{00:11:09}。于是定义
+\[
+L_E^d:=\Hom_{S_d}(\triv,\Spr_d^E)=(\Spr_d^E)^{S_d}\in\Perv(\Tor_d),\qquad L_E|_{\Tor_d}=L_E^d .
+\]
+这里取的是\textbf{平凡同型分量}；讲者反复确认不是某个别的同型部分 \tv{00:11:27}，\tv{00:11:39}，\tv{00:12:05}，\tv{00:12:32}。等价地，可以先把局部系统的外张量积取 $S_d$-不变，得到 $X^{(d)}$ 正则半单部分上的局部系统，再沿支撑映射拉回并取中间延拓 \tv{00:12:52}，\tv{00:13:08}，\tv{00:13:21}。
+
+\zm{这里“外张量积取 $S_d$-不变”的秩是 $n^d$（当 $d>0$），不是 $\Sym^dE$ 的秩 $\binom{n+d-1}{d}$。这一点直到本讲主公式才显出组合意义：$\Sym^dE_x$ 只是平凡表示对应的那一项。}
+
+本讲的问题不是再定义一次 $L_E$，而是\textbf{计算 $\Spr_d^E$ 与 $L_E^d$ 在各分拆分层上的限制}，再解释这个计算为何说明 Laumon 层重要 \tv{00:13:54}，\tv{00:14:05}，\tv{00:14:18}。
+
+\subsection{局部化：只看支撑在一个点的纤维}
+\textbf{本节要回答的问题：} 为什么逐点的局部计算足以决定整个 $L_E$？
+
+取几何点 $x$。记 $\Tor_x^d$（讲者口述也写 $\Tor^x$）为分类“长度 $d$、支撑只在 $x$”的挠层的叠。严格地说它是支撑映射 $s_d:\Tor_d\to X^{(d)}$ 沿 $d\cdot x$ 的纤维，而不是 $\Tor_d$ 的开子叠：把 $i_x:\Tor_x^d\hookrightarrow\Tor_d$ 记作包含，定义
+\[
+L_{E,x}^d:=i_x^*L_E|_{\Tor_d}=i_x^*L_{E}^d .
+\]
+由于 $\Tor_x^d$ 在对称幂方向的余维是 $d$，拉回后要平移 $[-d]$ 才是反常的局部对象：$L_{E,x}^d[-d]\in\Perv(\Tor_x^d)$ \tv{00:14:26}，\tv{00:17:42}，\tv{00:18:16}，\tv{00:18:34}，\tv{00:28:21}，\tv{00:28:30}。讲者说 $\Tor_x^d$ 的叠维数是 $-d$，并不因为“只有一个点”而变成零维概形；它有非平凡的自同构与负维现象 \tv{00:18:38}，\tv{00:28:30}。
+
+关键的局部化引理（讲者称 factorization property）是：若 $x\ne y$，则把两个支撑互不相交的挠层直和给出等价
+\[
+\Tor_a^x\times\Tor_b^y\xrightarrow{\ \sim\ }\Tor_{a+b}^{ax+by},\qquad
+L_{E,x}^{a}\boxtimes L_{E,y}^{b}\xrightarrow{\ \sim\ }L_{E,ax+by}^{a+b}.
+\]
+更一般地，对有效除子 $D=\sum_x d_xx$，有 $\prod_x\Tor_{d_x}^x\simeq\Tor_D$，且各点局部对象的外张量积等于 $L_{E,D}$ \tv{00:15:36}，\tv{00:16:15}，\tv{00:16:37}。讲者说证明不难，留作练习：两个支撑离得很远，在整个构造中可以把挠层直和分解成两块，分别追踪 $E$ 的局部因子与中间延拓 \tv{00:16:44}，\tv{00:17:09}。因此研究完整 $L_E$ 归结为研究所有单点 $L_{E,x}^d$ \tv{00:19:04}，\tv{00:19:41}。
+
+\zm{几何上 $d\cdot x$ 是 $x$ 的重数为 $d$ 的除子；$\Tor_x^d$ 可看成长度 $d$、支撑在形式圆盘 $\operatorname{Spec}k[[t]]$ 的有限生成 $k[[t]]$-模叠。这里 $\Tor_x^d$ 是闭纤维，所以用导出/上同调拉回 $i_x^*$ 并按余维移位；不要把“局部”误读成取某个开邻域。}
+
+\subsection{局部按分拆分层：幂零轨道、$B_{\lambda,x}$ 与支配序}
+\textbf{本节要回答的问题：} $\Tor_x^d$ 上的层论分层是什么？为什么最开分拆对应正则幂零轨道，而最细分拆对应零轨道？
+
+先回顾全曲线的形状图。对 $d$ 的分拆 $\lambda=(\lambda_1\ge\cdots\ge\lambda_s>0)$，约定 $\lambda_{s+1}=0$，令 $X^{(m)}$ 为对称幂。$\Tor_d$ 的轨迹 $\Tor_\lambda$ 是映射
+\[
+X^{(\lambda_1-\lambda_2)}\times X^{(\lambda_2-\lambda_3)}\times\cdots\times X^{(\lambda_{s-1}-\lambda_s)}\times X^{(\lambda_s)}
+\longrightarrow\Tor_d,
+\]
+\[
+(D_1,\ldots,D_s)\longmapsto
+\cO_{D_1+\cdots+D_s}\oplus\cO_{D_2+\cdots+D_s}\oplus\cdots\oplus\cO_{D_s}
+\]
+的像 \tv{00:20:39}，\tv{00:20:49}，\tv{00:21:26}，\tv{00:22:07}，\tv{00:22:26}。轨迹是局部闭的；像点对应“若干幂零 Jordan 块的直和”，分拆记录块的大小。讲者特地把 $d_i$（这里写 $\lambda_i$）重新记成像 $\GL_d$ 的权，因为后面要与最高权对照 \tv{00:20:57}，\tv{00:21:33}。
+
+把支撑全部压到同一点 $x$，即取 $D_i=m_i x$（$m_i\ge0$，$\sum m_i=d$），则每项成为 $\cO_{m_i x}=\cO_X/\cO_X(-m_i x)$，而 $\cO_X/\cO_X(-a x)\supset\cO_X/\cO_X(-b x)$ 当 $a>b$；极限下局部层
+\[
+T_{\lambda,x}:=\bigoplus_{i=1}^{s}\cO_X/\cO_X(-\lambda_i x)
+\quad\leadsto\quad
+\bigoplus_{i=1}^{s}k[[t]]/(t^{\lambda_i})
+\]
+就是由 Jordan 块大小 $\lambda_i$ 决定的最大幂零轨道所对应的模 \tv{00:22:47}，\tv{00:23:04}，\tv{00:25:02}，\tv{00:25:16}。记 $\Tor_x^\lambda$ 为其轨迹，定义
+\[
+B_{\lambda,x}:=\IC_{\overline{\Tor_x^\lambda}}\in\Perv(\Tor_x^d).
+\]
+按本文约定 IC 含反常层所需的移位，但不含 Tate twist \tv{00:28:21}，\tv{00:29:08}。
+
+分拆还给出闭包序。讲者说：$\Tor_x^\lambda$ 落在 $\overline{\Tor_x^\mu}$ 中，当且仅当对每个部分和
+\[
+\mu_1+\cdots+\mu_j\ \ge\ \lambda_1+\cdots+\lambda_j\quad(j\ge1),
+\qquad
+\sum_i\mu_i=\sum_i\lambda_i=d,
+\]
+即 $\mu$ 在支配序下大于等于 $\lambda$ \tv{00:23:15}，\tv{00:23:46}，\tv{00:24:07}。因此主导、较“正则”的分拆给出较大的闭包：最粗分拆 $(d)$ 给出最开、最正则的轨迹，最细分拆 $(1^d)$ 给出闭的零轨迹 \tv{00:26:59}，\tv{00:27:05}，\tv{00:27:17}。
+
+\zm{在 $\GL_d$ 的幂零锥里，Jordan 型 $(d)$ 是正则幂零轨道，$(1^d)=0$ 是零轨道；中间各分拆是其余幂零轨道。讲者选用 $\lambda_i$ 而非 $d_i$，正是为了把它们读成 $\GL_d$ 的支配权/最高权；但“正则幂零”与旗标映射的“正则半单轨迹”不是一回事。}
+
+\subsection{主命题：局部 IC 分解的逐项读法}
+\textbf{本节要回答的问题：} $L_{E,x}^d[-d]$ 究竟分解成哪些 IC 层与哪些系数？每个符号是什么？
+
+固定 $d\ge0$、$n=\dim E_x$。讲者在黑板右侧写下并逐项解释如下命题（与修订讲义命题 4.9.1 对照）：
+\[
+\boxed{\ L_{E,x}^d[-d]\simeq
+\bigoplus_{\substack{\lambda\vdash d\\ \ell(\lambda)\le n}}
+B_{\lambda,x}\otimes E_x^\lambda\bigl(-\nlam\bigr)\ }
+\tag{4.9.1}
+\]
+其中：
+\begin{itemize}
+\item $\lambda=(\lambda_1\ge\cdots\ge\lambda_s>0)$ 遍历 $d$ 的分拆，$s=\ell(\lambda)$ 为长度（非零部分个数），且只保留 $s\le n$ 的项 \tv{00:28:40}，\tv{00:28:49}，\tv{00:29:08}；等价地 $\ell(\lambda)>n$ 的项为 $0$。
+\item $B_{\lambda,x}=\IC_{\overline{\Tor_x^\lambda}}$ 是轨道闭包的相交上同调层 \tv{00:29:08}，\tv{00:29:18}，\tv{00:32:12}。
+\item $\lambda$ 同时看成 $\GL(E_x)\simeq\GL_n$ 的支配权：若 $s\le n$，在末尾补 $n-s$ 个零，$\lambda=(\lambda_1,\ldots,\lambda_s,0,\ldots,0)$。$E_x^\lambda$ 是 $\GL(E_x)$ 的最高权不可约表示，最高权为这个补零后的 $\lambda$ \tv{00:29:50}，\tv{00:30:00}，\tv{00:30:30}，\tv{00:31:04}，\tv{00:31:12}，\tv{00:31:45}。它依赖纤维 $E_x$：当 $x$ 沿曲线移动时，$\GL(E_x)$ 不是一个常值群，所以讲者坚持保留 $E_x$ 而不只写一个抽象 $V^\lambda$ \tv{00:30:00}，\tv{00:30:30}，\tv{00:30:45}。
+\item $(-\nlam)$ 是 Tate twist，指数为非负整数
+\[
+\nlam:=\sum_{i\ge1}(i-1)\lambda_i=\langle\lambda,(0,1,\ldots,n-1)\rangle
+=\sum_{j\ge1}\binom{\lambda_j'}{2},
+\]
+其中 $\lambda'$ 是转置分拆；$(-\nlam)$ 只改 Tate 方向，不改上同调次数 \tv{00:29:24}，\tv{01:04:19}。修订讲义把 $-\nlam$ 的来源归于 Whittaker/Casselman--Shalika 归一化。
+\end{itemize}
+
+\paragraph{最高权表示怎样从对称群造出来．} 讲者说不用回避典型群的表示论：令 $V:=E_x$，考虑 $d$ 次张量幂 $V^{\otimes d}$，它既是 $\GL(V)$ 的表示，又被对称群 $S_d$ 置换 $d$ 个张量因子。对每个分拆 $\lambda\vdash d$，令 $\chi^\lambda$ 为 $S_d$ 的 Specht 不可约表示，则
+\[
+E_x^\lambda\simeq\Hom_{S_d}\bigl(\chi^\lambda,V^{\otimes d}\bigr)
+\simeq\bigl(V^{\otimes d}\otimes\chi^\lambda\bigr)^{S_d},
+\]
+右式取对角 $S_d$-作用的不变量；因 Specht 模自对偶，两种写法一致。讲者说这就是 Schur--Weyl 对偶/Young 对称化的标准构造，并把它作为 $E_x^\lambda$ 的定义 \tv{00:32:12}，\tv{00:32:21}，\tv{00:32:24}，\tv{00:32:34}，\tv{00:32:53}，\tv{00:33:27}，\tv{00:33:50}。Schur--Weyl 分解
+\[
+V^{\otimes d}\simeq\bigoplus_{\substack{\mu\vdash d\\ \ell(\mu)\le n}}
+E_x^\mu\otimes\chi^\mu
+\]
+也说明为什么只留 $\ell(\lambda)\le n$：$S_d$ 的 Specht 模 $\chi^\mu$ 在 $V^{\otimes d}$ 中出现当且仅当 $\mu$ 的 Young 图形不超过 $n$ 行，即 $\ell(\mu)\le\dim V=n$；否则对应的 Schur 函子为零，见 \tv{01:08:22}。
+
+\paragraph{三个最能校验符号的特例．}
+\begin{itemize}
+\item $\lambda=(d)$：$\nlam=0$，$\chi^{(d)}$ 是平凡表示，故 $E_x^{(d)}=(V^{\otimes d})^{S_d}=\Sym^dE_x$，对应正则幂零轨道 $(d)$ \tv{00:27:05}，\tv{00:34:03}，\tv{00:34:21}。
+\item $\lambda=(1^d)$（当 $d\le n$）：$\nlam=0+1+\cdots+(d-1)=\binom d2$，$\chi^{(1^d)}$ 是符号表示，$(V^{\otimes d}\otimes\mathrm{sgn})^{S_d}\simeq\bigwedge^d E_x$，对应零轨道 \tv{00:27:17}，\tv{00:34:08}，\tv{00:34:31}，\tv{00:34:36}。因此该一般项确实是 $B_{(1^d),x}\otimes\bigwedge^dE_x\bigl(-\binom d2\bigr)$，不是没有 twist 的外幂。
+\item 例 $n=d=2$ 时只有两个分拆：
+\[
+L_{E,x}^2[-2]\simeq
+B_{(2),x}\otimes\Sym^2E_x\ \oplus\
+B_{(1,1),x}\otimes\Bigl(\bigwedge\nolimits^2E_x\Bigr)(-1).
+\]
+第一项系数维数 $3$，第二项维数 $1$；在无重支撑开轨迹上，两项的局部系统秩相加为 $3+1=4=2^2=n^d$。这正是“整个不变量局部系统秩 $n^d$”，而不是把整层写成秩 $3$ 的 $\Sym^2E$。
+\end{itemize}
+
+\paragraph{为什么整个公式不是 $\Sym^dE$．} Laumon 层取的是 Springer 层的 $S_d$-\textbf{不变量}，但 $S_d$ 同时在两个因子上对角作用：一个是 Springer 分解出的不可约表示 $\chi^\mu$，另一个是 $E_x^{\otimes d}$ 中置换张量因子的作用。Schur--Weyl 分解后，$\chi^\lambda$ 与 $\chi^\mu$ 的配对只有 $\lambda=\mu$ 才含平凡表示，故最后每一种分拆都留下一个不同的最高权表示 $E_x^\mu$ \tv{01:06:26}，\tv{01:06:59}，\tv{01:07:39}。$\Sym^dE_x$ 只对应 $\lambda=(d)$ 一项；若把其他项也丢掉，就既不对应公式，也会在高阶 $d$ 丢维数。讲者在提几何 Satake 和正则表示时也强调对偶约定不能把整组最高权表示误认成单个对称幂 \tv{00:42:24}，\tv{00:42:32}。
+
+\subsection{两条验证直觉：正则表示与仿射 Grassmannian}
+\textbf{本节要回答的问题：} 为什么这组 IC 层的系数恰好是“最高权表示”？为什么公式含有 $[-d]$、$[-dn]$ 与 Tate twist 三种不同因子？
+
+\paragraph{视角一：把最高权表示拼成正则表示．} 对 $\GL_n$ 的几何 Satake 把局部球反常层范畴与 $\Rep(\GL_n)$ 幺半等价，Schubert 层 $\IC_{\overline{\Gr^\lambda}}$ 对应最高权不可约表示 $V^\lambda$；整个函数代数 $O(\GL_n)=\bigoplus_\lambda (V^\lambda)^*\otimes V^\lambda$ 是其上的正则表示型 ind-对象。讲者说在公式 (4.9.1) 中，$B_{\lambda,x}$ 是几何侧的 IC，$E_x^\lambda$ 是谱侧的最高权表示：把公式翻译到谱侧，就是在每个 $\lambda$ 块上看到两个最高权表示的配对；她口述里 $\check G$ 与 $G$ 的对偶、上/下修改的约定使一个对偶看起来消失了，但对象仍是正则表示 \tv{00:41:43}，\tv{00:41:52}，\tv{00:42:06}，\tv{00:42:24}，\tv{00:42:32}，\tv{00:42:41}。
+
+她随后解释符号约定：通常几何 Satake 的权/余权与 Whittaker 用的上修改方向可能相反；上修改变成下修改相当于在对偶群侧取逆权，正则表示分解重新索引后仍只是同一个正则表示，不应被表面上的对偶差异吓到 \tv{00:42:46}，\tv{00:43:00}，\tv{00:43:14}，\tv{00:43:28}。她说这正是上次想要的：从对偶群正则表示出发，用局部系统 $E$ 做某种扭曲，再通过整体化/chiral homology 作用于真空得到的对象；公式 (4.9.1) 给出它在\textbf{有限维（负维）叠} $\Tor_d$ 上的可控几何模型，而非只放在无限维仿射 Grassmannian 上 \tv{00:43:43}，\tv{00:43:56}，\tv{00:44:06}，\tv{00:44:17}，\tv{00:44:22}。
+
+\paragraph{视角二：正修改映射与光滑拉回．} 固定 $x$，记 $\Gr_{n,x}:=\GL_n(K_x)/\GL_n(O_x)$，$K_x=k((t))$，$O_x=k[[t]]$。长度为 $d$ 的正修改为满射商 $\cO_x^n\twoheadrightarrow Q$、$\operatorname{length}Q=d$；它们由余权/分拆 $\lambda\vdash d$ 的 Schubert 层 $\Gr_{n,x}^\lambda$ 并成次数 $d$ 部分。取商 $\cO_x^n\twoheadrightarrow Q$ 给出映射
+\[
+f:\coprod_{\substack{\lambda\vdash d\\ \ell(\lambda)\le n}}\Gr_{n,x}^\lambda
+\longrightarrow\Tor_x^d,\qquad (\cO_x^n\twoheadrightarrow Q)\longmapsto Q .
+\]
+讲者口述把它叫 $q$ 或正修改映射 \tv{00:36:31}，\tv{00:37:20}，\tv{00:38:12}，\tv{00:39:00}，\tv{00:39:06}。它的像正是可由至多 $n$ 个 $k[[t]]$-模元素生成的挠层，即 $\bigcup_{\ell(\lambda)\le n}\Tor_x^\lambda$，是 $\Tor_x^d$ 的开子叠；$f$ 在该像上光滑 \tv{00:39:18}，\tv{00:39:31}。每个 Schubert 层 $\Gr_{n,x}^\lambda$ 落在对应 $\Tor_x^\lambda$ 上，因此 $\lambda$ 匹配的方块是笛卡尔图；记
+\[
+A_\lambda:=\IC_{\overline{\Gr_{n,x}^\lambda}}.
+\]
+IC 的光滑拉回公式给出修订讲义 \S4.10 的核心比较
+\[
+\boxed{\ f^*B_{\lambda,x}\simeq A_\lambda[-dn]\,,\qquad
+f^*B_{\lambda,x}[dn]\simeq A_\lambda\ }
+\tag{4.10}
+\]
+\tv{00:39:54}，\tv{00:40:04}，\tv{00:40:19}，\tv{00:40:27}，\tv{00:40:36}，\tv{00:40:45}，\tv{00:40:55}，\tv{00:41:04}。常数 $dn$ 是相对维数：对 $\lambda$，若 $\lambda'$ 是转置分拆，则
+\[
+\dim\Tor_x^\lambda=-\sum_i(\lambda_i')^2,\qquad
+\dim\Gr_{n,x}^{\lambda}=\sum_{i<j}(\lambda_i-\lambda_j),
+\]
+二者之差恒为 $dn$，与原轨迹无关。因此 $B_{\lambda,x}$ 可看作 Schubert IC 层 $A_\lambda$ 沿光滑映射 $f$ 的归一化下降：拉回恢复 $A_\lambda$ 必须补上正向移位 $[dn]$，即 $f^*B_{\lambda,x}=A_\lambda[-dn]$ \tv{00:41:04}。
+
+\paragraph{三种因子不能混．} 公式 (4.9.1) 左边的 $[-d]$ 来自取余维 $d$ 的局部纤维；$(-\nlam)$ 是 Tate twist，改的是 Tate 方向；$f^*$ 产生的 $[-dn]$ 只是上同调移位，与 twist 无关。修订讲义特别指出：在 $f^*B_{\lambda,x}\simeq A_\lambda[-dn]$ 中\textbf{没有} $(-\nlam)$，Tate 因子属于 Whittaker 归一化，而不是光滑拉回；例如 $\lambda=(d)$ 时 $\nlam=0$ 但 $dn\ne0$。讲者口述中对 twist 的精确指数没有在每一步都重复，板书先把系数旁的 twist 写成记号，在局部公式与证明附近才写出具体指数；本文以修订讲义规范化为准，不把口述的 shift/twist 混写。
+
+\subsection{为什么 $\GL_n$ 可行：有限性、行列式与上半场问答}
+\textbf{本节要回答的问题：} 哪些结构只对 $\GL_n$ 成立？一般群的困难在哪里？
+
+讲者说 $\GL_n$ 有两大便利。第一，固定在次数 $d$ 的连通分支，仿射 Grassmannian 上只出现有限多个分拆型的 Schubert 胞腔，因为 $d$ 只有有限多个分拆；因此可用局部公式逐块计算，后半场证明也直接 \tv{00:46:17}，\tv{00:46:31}，\tv{00:46:48}。第二，$\GL_n$ 有行列式这一非平凡的一维表示/可逆的中心余权，可以把任意余权整体平移 $(1,\ldots,1)$ 而不改变分拆型；于是只证“正部分/正则部分”就足以覆盖整个仿射 Grassmannian，因为可逆平移不丢信息 \tv{00:47:26}，\tv{00:47:41}，\tv{00:48:02}。对 $\SL_n$ 没有这样的可逆一维中心权，截断到正则部分会丢不可恢复的信息；一般约化群更难 \tv{00:48:10}，\tv{00:48:14}。她并以 $G=\GL_n$ 的公式为入口：对一般 $G$ 仍想从对偶群正则表示 $O(\Gch)$ 出发，但扭曲后的对象没有这样具体的有限计算模型，这正是后续问题 \tv{00:44:49}，\tv{00:44:57}，\tv{00:45:04}，\tv{00:45:11}，\tv{00:46:56}，\tv{00:47:03}。
+
+\paragraph{上半场问答（约 00:48:30--00:51:27）．} 有听众追问这套构造与既有工作的关系、为何必须用 $\GL_n$、能不能推广到一般约化群；讲者回答说证明用到 Springer 理论是有意为之，并和一些既有构造可比，但后者很多只适用于特殊群；她认为把整套论证推广到一般群可能很有价值，并提到曾有人尝试但未必成功 \tv{00:48:30}，\tv{00:48:57}，\tv{00:49:29}，\tv{00:50:50}。这些回答多为研究背景，非本讲定理。随后讲者于约 00:51:27 宣布休息，约 00:58:17 回来说“继续，还剩四十分钟” \tv{00:51:27}，\tv{00:58:17}，\tv{00:58:23}。
+
+\zm{讲者口述中若干人名、旧构造缩写与“一般群截断是否丢信息”的细节被远场 ASR 写坏，以上只保留可辨的论证功能，不把听不清的名字写成本文史料结论。}
+
+\subsection{证明：幂零模型、Springer 分解与 Schur--Weyl}
+\textbf{本节要回答的问题：} 为什么局部 IC 的系数恰为最高权表示？哪些来自 Springer 理论，哪些必须另行补回？
+
+\paragraph{第一步：局部模型把问题变成幂零自同态的伴随商．} 命题 (4.9.1) 是局部陈述，故可取 $x$ 为域点、甚至只写形式圆盘 $k[[t]]$（几何上取代数闭包，代数闭包的 Galois 作用/Tate twist 暂时放到一边）\tv{00:58:51}，\tv{00:59:09}，\tv{00:59:19}。长度 $d$ 且支撑于 $x$ 的有限生成挠 $k[[t]]$-模，底层是 $d$ 维向量空间，$t$ 的作用是自同态 $T$，且被 $t^d$ 杀死。若层支撑在 $t=0$（即 $x$），$T$ 的所有广义特征值为零，等价于 $T$ 幂零 \tv{01:00:00}，\tv{01:00:30}。选择基后自同构是 $\GL_d$ 的共轭，故
+\[
+\Tor_x^d\simeq\mathcal N_d/\GL_d,\qquad
+\mathcal N_d=\{T\in\mathfrak{gl}_d:T\ \text{幂零}\},
+\]
+而 $X=\A^1$ 时全局 $\Tor_d\simeq\mathfrak{gl}_d/\GL_d$ 是字面成立；对一般曲线，$\mathcal N_d/\GL_d$ 只是局部模型 \tv{00:59:32}，\tv{00:59:39}，\tv{00:59:44}。讲者说全局旗标映射 $\widetilde{\Tor}_d\to\Tor_d$ 在 $\A^1$ 上对应 Grothendieck--Springer 消解，限制到幂零锥上就是 Springer 消解 $\widetilde{\mathcal N}_d\to\mathcal N_d$：旗标成为被 $T$ 稳定的完全旗 \tv{01:00:41}，\tv{01:00:48}，\tv{01:00:55}，\tv{01:01:02}。
+
+\paragraph{第二步：常值系数的 Springer 层分解．} 先把 $E$ 换成常值层 $\Ql$，考察推前 $\pi_*\Ql$（按规范移位）。Springer 理论给出
+\[
+\Spr_{\bar x}^d[-d]\simeq
+\bigoplus_{\chi\in\Irrep(S_d)}
+\chi\otimes\IC_{\overline{\mathcal O_\chi}},
+\tag{Springer 分解}
+\]
+其中 $\Spr^d=\pi_*\Ql$ 的 $S_d$-作用即 Springer 单值作用；每个不可约表示 $\chi$ 出现一次 \tv{01:01:22}，\tv{01:01:44}，\tv{01:02:03}，\tv{01:02:15}，\tv{01:02:31}。不可约表示与分拆一一对应，分拆又给 $\mathfrak{gl}_d$ 的幂零轨道 $\mathcal O_\lambda$；讲者固定\textbf{无转置}约定
+\[
+\lambda\longleftrightarrow\chi^\lambda\longleftrightarrow\mathcal O_\lambda,\qquad
+\triv\leftrightarrow\text{正则幂零轨道 }(d),\qquad
+\mathrm{sgn}\leftrightarrow\text{零轨道 }(1^d).
+\tag{标签}
+\]
+其中平凡表示在 Springer 对应下配到正则幂零轨道，是标准约定 \tv{01:03:07}，\tv{01:03:28}，\tv{01:03:46}，\tv{01:03:56}，\tv{01:04:03}。
+
+\zm{为什么平凡对应正则幂零：正则幂零元 $T$ 被旗标稳定的唯一完全旗是它自身的 Jordan 旗，Springer 纤维是一个点，其最高上同调只有平凡表示；零元的稳定旗是整个旗簇，顶阶上同调带符号表示。这解释了两个极端项的标签，也提醒“正则幂零轨道 $(d)$”是开轨道而非正则半单轨迹。}
+
+\paragraph{第三步：加入 $E_x^{\otimes d}$，对角取不变量．} 回到 $L_E^d=(\Spr_d^E)^{S_d}$。修订讲义说明证明中先暂时忽略 Tate twist，考虑幂零轨道侧；原证明的关键是把 $\Spr_{E,x}^d$ 看成“Springer 层的每个不可约分量 $\chi$ 再张量 $E_x^{\otimes d}$”：
+\[
+\Spr_{E,x}^d[-d]\simeq
+\bigoplus_{\chi\in\Irrep(S_d)}
+\chi\otimes E_x^{\otimes d}\otimes\IC_{\overline{\mathcal O_\chi}} .
+\]
+这里 $E_x^{\otimes d}$ 的出现来自：$\Spr_d^E=\pi_!\,o_d^*(E^{\boxtimes d})[d]$，把 $d$ 个有序支撑点都限制到对角线 $x$ 后，外张量积的纤维就是 $E_x^{\otimes d}$；而 $S_d$ 对其作用正是置换 $d$ 个张量因子。它和 $\chi$ 上的 Springer $S_d$-作用作对角作用，不是额外再乘一个符号或 twist \tv{01:05:12}，\tv{01:05:24}，\tv{01:05:30}，\tv{01:06:08}，\tv{01:06:17}，\tv{01:06:26}，\tv{01:06:47}，\tv{01:06:59}。特征零下取不变量正合，故
+\[
+\begin{aligned}
+L_{E,x}^d[-d]
+&=(\Spr_{E,x}^d[-d])^{S_d}\\
+&\simeq\bigoplus_{\chi\in\Irrep(S_d)}
+\bigl(\chi\otimes E_x^{\otimes d}\bigr)^{S_d}
+\otimes\IC_{\overline{\mathcal O_\chi}} .
+\end{aligned}
+\tag{证明核心}
+\]
+再把 $\chi$ 写作 $\chi^\mu$（$\mu\vdash d$），利用 Schur--Weyl 分解 $E_x^{\otimes d}\simeq\bigoplus_{\lambda:\ell(\lambda)\le n}E_x^\lambda\otimes\chi^\lambda$，并对 $S_d$ 取不变量。由于 $\Hom_{S_d}(\triv,\chi^\mu\otimes\chi^\lambda)=\delta_{\mu\lambda}$（不可约表示正交、特征零），只有 $\lambda=\mu$ 留下，得到系数 $E_x^\lambda$；若 $\ell(\lambda)>n$ 则无此不可约表示，系数为零 \tv{01:07:39}，\tv{01:08:00}，\tv{01:08:22}，\tv{01:08:34}，\tv{01:08:45}。最后在局部模型 $\Tor_x^d\simeq\mathcal N_d/\GL_d$ 下 $\IC_{\overline{\mathcal O_\lambda}}$ 即 $B_{\lambda,x}$ \tv{01:09:02}，\tv{01:09:09}，\tv{01:09:25}。
+
+\paragraph{第四步：恢复 Tate twist．} 修订讲义在证明开头明确“暂时忽略 Tate twist”，结尾写“恢复 Tate twist 给出命题公式”。因此准确的归属是：Springer 分解 + 对角 $S_d$-不变量 + Schur--Weyl 对偶给出除 twist 外的全部 IC 系数与最高权表示；指数 $-\nlam$ 是 Whittaker/Casselman--Shalika 归一化中既定的 Tate 因子，最后补回，不是从 Springer 分解或 $f^*$ 的维数移位自动推出。讲者在这一段确实说“有一个 shift 和一个 twist，我现在讲”，并说相对维数的 shift 可由维数计算 \tv{01:04:19}，\tv{01:04:25}，\tv{01:04:37}。本文不声称录像逐字给出了恢复 twist 的完整技术证明；B 级规范化陈述以 2025 修订讲义为准。
+
+\subsection{下半场展望：$R_{\check G,E}$、因子化与两条猜想}
+\textbf{本节要回答的问题：} 局部公式证完后，讲者为什么还要用近半小时讲一个尚未证明的对象？它和 Laumon 层、几何 Langlands 有什么关系？
+
+\zm{本节是课堂口述的路线性展望，术语被远场 ASR 大量误写，板书又有反光。以下只整理反复出现、可由上下文互证的主线，并明确标出“讲者期望/猜想”。我们不把不可辨的黑板公式写成定理；它也不等于修订讲义第 5 章以 Fourier 变换为主的叙述。}
+
+\paragraph{从固定点 $x$ 到沿曲线移动的范畴族．} 在刚证明的局部公式里，$\Spr^d$ 被拉回仿射 Grassmannian 后对应最高权表示；固定 $x$ 时几何 Satake 说 $\Gr_G$ 上的反常层范畴等价于 $\Rep(\Gch)$（适当 $\GL_n$ 情形）。讲者问：如果让 $x$ 沿曲线连续移动，右侧怎么整体化？在形式穿孔圆盘上，$\Gch$-局部系统由单值参数 $\Gch$ 决定，故范畴仍像 $\Rep(\Gch)$；把 $x$ 移动时，把它看成带联络的范畴族，她称之为“范畴晶体”（crystal of categories）\tv{01:15:10}，\tv{01:15:21}，\tv{01:15:35}，\tv{01:15:41}，\tv{01:16:15}，\tv{01:16:23}，\tv{01:17:52}，\tv{01:18:00}，\tv{01:18:15}，\tv{01:18:24}。
+
+\paragraph{$R_{\check G,E}$ 的来历与点态形象．} 谱侧考虑 $X$ 上的整体 $\Gch$-局部系统（叠 $\LocSys_{\Gch}$），限制到点/圆盘，再沿某映射推前；把一个点推到分类叠 $B\Gch$，得到的是对偶群的正则表示。再叠加/扭曲一个局部系统 $E$，讲者记所得对象为
+\[
+R_{\check G,E}\qquad(\text{也简写 }R_{E}\text{ 或 }R_x\text{，视强调的变量而定}),
+\]
+并称它是“被 $E$ 扭曲/拾取的正则表示”\tv{01:16:54}，\tv{01:17:07}，\tv{01:17:12}，\tv{01:17:27}，\tv{01:18:56}，\tv{01:19:13}，\tv{01:20:36}，\tv{01:20:51}，\tv{01:21:10}，\tv{01:21:26}，\tv{01:21:31}，\tv{01:22:03}，\tv{01:22:31}。点态看，$E$ 固定时它就是 $\Gch$ 的正则表示，不该只当成一个普通的常值函数代数：它随 $x$ 带联络/局部系统性质，讲者说这正是“扭曲”的几何所在 \tv{01:21:58}，\tv{01:22:54}，\tv{01:32:19}，\tv{01:32:27}。
+
+\paragraph{因子化代数与顶点代数类比．} 考察 $X\times X$（讲者写 $X^2$）上的范畴：在对角线外两点 $x\ne y$ 时，应为两份 $\Gch$ 局部范畴的张量积；当两个点碰撞到对角线时，应融合成一份 $\Rep(\Gch)$。这种“离开对角线张量积、在对角线上有融合”的相容结构就是因子化性质 \tv{01:23:03}，\tv{01:23:13}，\tv{01:23:20}，\tv{01:23:27}，\tv{01:23:45}，\tv{01:24:03}，\tv{01:24:09}。讲者提到多圆盘上的定义，并说 $R_{\check G,E}$ 满足这些相容性，是一个\textbf{因子化代数}；在 Ben-Zvi--Francis--Nadler 的词典下因子化代数与顶点代数同类，所以可以把 $R_{\check G,E}$ 想象成“$\Rep(\Gch)$ 中带 $\Gch$-作用的顶点代数”，其模是顶点/因子化模 \tv{01:24:29}，\tv{01:24:45}，\tv{01:25:13}，\tv{01:25:29}，\tv{01:25:49}，\tv{01:26:21}，\tv{01:26:32}，\tv{01:26:40}，\tv{01:26:56}，\tv{01:27:02}，\tv{01:27:09}。
+
+\paragraph{局部图景：因子化模为何有助于理解带分歧对象．} 讲者以局部 Langlands 为例：若某范畴被环路群作用、想找其谱侧对象，在“任意局部系统可延拓”等假设下，可以用 $R_{\check G,E}$ 的因子化模来组织。其直觉是：知道一个带分歧的局部对象，应等价于知道如何把无分歧对象不断融合进去 \tv{01:27:32}，\tv{01:28:41}，\tv{01:29:08}，\tv{01:30:00}，\tv{01:30:30}，\tv{01:30:47}。她给了一个启发性例子：若范畴 $C$ 由无分歧球对象生成（如某些真空/Whittaker 型对象），则当局部系统 $E$ 不是正则时，球生成对象对应的谱侧范畴应消失；她希望证明这归结为某个因子化模/右模或向量代数为零，或归结为 $E$ 能否延拓到整条曲线上的消失陈述 \tv{01:31:07}，\tv{01:31:12}，\tv{01:31:18}，\tv{01:31:23}，\tv{01:31:31}，\tv{01:31:42}。但讲者马上说：这些对一般群\textbf{没有被证明}，普通几何 Langlands 也仍有未知；把一切 $E$ 的范畴放一起应能恢复局部几何 Langlands，可第一步就不会做 \tv{01:31:47}，\tv{01:31:53}，\tv{01:32:06}。点态上 $R_{\check G,E}$ 像熟悉的函数代数，扭曲却使它成为复杂几何 \tv{01:32:19}，\tv{01:32:27}，\tv{01:32:35}。
+
+\paragraph{回到整体：猜想性的 $W_E$ 与自守层．} 讲者说整体图景已多次出现：把 $R_{\check G,E}$ 看成沿曲线移动的因子化代数，取 chiral homology/扭曲后与 Whittaker 侧结合。她提到 $\Bun_N\to\Bun_G$ 的整体化、从 $\Bun_N\to\G_a$ 的 Whittaker 特征拉回 Artin--Schreier 型层并作扭曲积；这样形式地得到候选对象 $W_E$，希望它正是可由谱侧整体局部系统对应的几何 Whittaker/自守输入 \tv{01:33:15}，\tv{01:33:43}，\tv{01:35:01}，\tv{01:35:12}，\tv{01:35:30}，\tv{01:35:46}，\tv{01:36:10}。她坦言直接证明其来自 $\Bun_G$ 上的某个几何平均/Hecke 对象并不知怎么做 \tv{01:36:25}，\tv{01:36:49}，\tv{01:36:59}。
+
+她随后列出两条猜想（讲者说有几条相应陈述，这里只记功能，不猜写模糊公式）\tv{01:37:03}，\tv{01:37:21}：
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{谱侧/整体实现的第一条：} 相应的谱侧对象（例如与 $\Bun_G$ 上的层/尖点系数有关的构造）应满足某个整体刻画或消失；具体公式在录像 ASR 中多处不可辨，讲者说第一条目前只在 $\GL_n$ 借助 Fourier 变换得到 \tv{01:37:31}，\tv{01:39:53}。
+\item \textbf{Hecke 特征性质的一条：} 某扭曲版本的 $R_{\check G,E}$ 应落在平均/谱侧构造的本质像中。若此成立，就把与之对应的自守侧对象定义为 $Aut_E$；它的 Hecke 特征性质由 $R_{\check G,E}$ 的构造继承，因为 Hecke 卷积在谱侧只作用于正则表示那个因子，而 $R$ 正是按设计来与它配对 \tv{01:38:05}，\tv{01:38:29}，\tv{01:38:43}，\tv{01:38:56}，\tv{01:39:06}，\tv{01:39:13}。
+\end{enumerate}
+
+\paragraph{现状与讲者的定位．} 讲者说两条都不容易：第一条目前只在 $\GL_n$ 用 Fourier 变换（对应修订讲义第 5 章起的路线）做到；另一条已有工作采用某种特殊技巧，并不能对一般约化群照搬，通常只能先限制到正则部分再 bootstrap \tv{01:39:34}，\tv{01:39:53}，\tv{01:40:00}，\tv{01:40:07}。在约 01:41:21，她给了下半场最坦率的一句定位：\textbf{可以把这场讲座最后半小时当作一篇研究宣言}，说明 $R_{\check G,E}$ 这种因子化对象的研究为何重要，也正解释了 Laumon 层为何对几何 Langlands 理论重要 \tv{01:41:21}，\tv{01:41:33}，\tv{01:41:42}。其后是收尾问答：听众问从单圆盘上的局部系统到去掉点后的曲线/局部化如何处理，讲者答要去点圆盘与去点曲线要区分，带分歧的版本类似但复杂得多，一般尚不清楚 \tv{01:42:09}，\tv{01:43:12}，\tv{01:44:02}，\tv{01:44:08}，\tv{01:44:18}，\tv{01:44:22}。录像在问答仍在继续时结束，没有正式总结段 \tv{01:44:40}。
+
+\section{讲者留下的伏笔、问答与方法警戒}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{已证与展望的边界。} 到约 01:09:25 讲者说“这就给出了证明”并进入问答 \tv{01:09:25}，\tv{01:09:32}；下半场从 01:15:10 才重新开始，且她自称末半小时是研究宣言 \tv{01:41:21}。因此可把 (4.9.1)、(4.10) 与修订讲义 \S4.11 证明链作为本讲核心；$R_{\check G,E}$ 的局部/整体猜想只作路线图。不要把后面的开放问题误写成已完成定理。
+\item \textbf{Tate twist 的归属。} 主公式的 $(-\nlam)$ 和 $[-d]$、$[-dn]$ 是三种不同因子；修订讲义明说 $f^*$ 比较中无 $(-\nlam)$，该 twist 属于 Whittaker/Casselman--Shalika 归一化，证明中先 suppress 后 restore。课堂口述没有逐步重复指数；不要凭 ASR 的“trace/twist”猜值。
+\item \textbf{不要误读 $S_d$ 作用与 $\Sym^dE$。} $S_d$ 不是任意重排嵌套旗；它是 Springer 单值作用，正则半单处经刚性化的有序支撑覆盖看得见，再经中间延拓延到整个层。局部公式取不变量后同时作用在 $\chi^\mu$ 与 $E_x^{\otimes d}$ 上，故保留全部 Schur 函子 $E_x^\lambda$。$\Sym^dE_x$ 只是平凡表示项；整个 $L_E^d$ 在无重支撑处秩 $n^d$。
+\item \textbf{$\GL_n$ 的特殊性不等于一般群平凡。} 问答中讲者说：$\GL_n$ 的幂零轨道/分拆/Specht 表示好组合很特殊；一般群没有同一 Tor 栈模型 \tv{01:10:53}，\tv{01:11:14}。对 $\SL_n$ 她猜测可用导出商/复形或“由 $n$ 个元素生成”的导出版本，但明说没试过 \tv{01:12:07}，\tv{01:12:25}，\tv{01:12:50}，\tv{01:14:03}；这是研究猜测，不是定理。关于有限群字符与共轭类“是否同一巧合”的听众问题，她回答不确定、只是准备讲稿时的感受 \tv{01:11:28}，\tv{01:12:00}。
+\item \textbf{远场 ASR 的坑。} 模型把 Laumon 写成 Mammoth、Springer 写成 stringer、nilpotent 写成 neoproton、positive modification 写成 regular modification、Fourier 写成 flow 等；休息期间的低语还有明显的无上下文重复幻觉 \tv{00:52:57}。本条目所有逐字短句都避开这些乱码；引用以黑板公式与修订讲义为准。
+\end{enumerate}
+
+\section{术语与记号简表}
+\small
+\begin{longtable}{@{}p{1.5cm}p{5.0cm}p{4.5cm}p{0.65cm}p{2.75cm}@{}}
+\toprule
+编号 & 英文 & 中文 & 级 & 库内状态\\
+\midrule
+\endhead
+VL22-01 & Hecke eigensheaf & Hecke 特征层 & A & confirmed\\
+VL22-02 & local system & 局部系统 & A & confirmed\\
+VL22-03 & perverse sheaf & 反常层 & A & confirmed\\
+VL22-04 & intermediate extension & 中间延拓 & A & confirmed\\
+VL22-05 & geometric Satake & 几何 Satake & A & confirmed\\
+VL22-06 & affine Grassmannian & 仿射 Grassmann 形 & A & confirmed\\
+VL22-07 & coweight & 余权 & A & confirmed\\
+VL22-08 & quotient stack & 商叠 & A & confirmed\\
+VL22-09 & Springer resolution & Springer 消解 & A & confirmed\\
+VL22-10 & nilpotent cone & 幂零锥 & A & confirmed\\
+VL22-11 & Grothendieck--Springer & Grothendieck--Springer & B & candidate\\
+VL22-12 & flag variety & 旗簇 & B & frozen\\
+VL22-13 & monodromy & 单值性 & A & confirmed\\
+VL22-14 & symmetric power & 对称幂 & B & frozen\\
+VL22-15 & regular representation & 正则表示 & D & candidate\\
+VL22-16 & highest weight representation & 最高权表示 & D & candidate\\
+VL22-17 & Tate twist & Tate扭转 & I & frozen\\
+VL22-18 & Fourier transform & Fourier 变换 & A & confirmed\\
+VL22-19 & torsion sheaf & 挠层 & B & 新词待裁定\\
+VL22-20 & stack of torsion sheaves & 挠层叠 & B & 新词待裁定\\
+VL22-21 & partition & 分拆 & B & 新词待裁定\\
+VL22-22 & regular nilpotent orbit & 正则幂零轨道 & B & 新词待裁定\\
+VL22-23 & regular semisimple locus & 正则半单轨迹 & B & 新词待裁定\\
+VL22-24 & Springer--Laumon sheaf & Springer--Laumon 层 & B & 新词待裁定\\
+VL22-25 & Laumon sheaf & Laumon 层 & B & 新词待裁定\\
+VL22-26 & trivial isotypic summand & 平凡同型分量 & B & 新词待裁定\\
+VL22-27 & symmetric group & 对称群 & B & 新词待裁定\\
+VL22-28 & sign representation & 符号表示 & B & 新词待裁定\\
+VL22-29 & positive part of the affine Grassmannian & 仿射 Grassmann 形的正部分 & B & 新词待裁定\\
+VL22-30 & flag of torsion sheaves & 挠层的旗 & B & 新词待裁定\\
+VL22-31 & Schur--Weyl duality & Schur--Weyl 对偶 & B & 新词待裁定\\
+VL22-32 & Specht module & Specht 模 & B & 新词待裁定\\
+VL22-33 & factorization algebra & 因子化代数 & B & 新词待裁定\\
+VL22-34 & factorization module & 因子化模 & B & 新词待裁定\\
+VL22-35 & vertex algebra & 顶点代数 & B & 新词待裁定\\
+VL22-36 & factorization category & 因子化范畴 & B & 新词待裁定\\
+VL22-37 & crystal of categories & 范畴晶体 & B & 新词待裁定\\
+VL22-38 & twisted regular representation & 扭曲正则表示 & B & 新词待裁定\\
+VL22-39 & zero orbit & 零轨道 & B & 新词待裁定\\
+VL22-40 & Springer theory & Springer 理论 & B & 新词待裁定\\
+\bottomrule
+\end{longtable}
+\normalsize
+说明：前 18 条为 \texttt{01\_corpus\_zh/数语规范/TERMS.tsv} 既有条目，中文、等级与状态逐行照录（含 frozen/candidate，未擅自升级）；后 22 条在本库无同外文/中文配对，只在本条 \texttt{source/terms.tsv} 登记为“新词待裁定”，不回写全局表。每条的依据、首现时间与来源见该 TSV。
+
+\paragraph{常用记号．} $X$ 光滑射影连通曲线，$E$ 秩 $n$ 局部系统，$d\ge0$，$x\in X$ 几何点；$\Tor_d$ 长度 $d$ 挠层叠，$\Tor_x^d=s_d^{-1}(d x)$；$\widetilde{\Tor}_d$ 完全旗的挠层叠；$\pi$ 忘旗，$o_d$ 有序支撑，$s_d$ 支撑，$r_d$ 对称化；$E_x$ 纤维；$S_d$ 对称群，$\triv$ 平凡表示，$\chi^\lambda$ Specht 模，$\mathrm{sgn}$ 符号表示；$\nlam=\sum_i(i-1)\lambda_i$；$\mathcal N_d\subset\mathfrak{gl}_d$ 幂零锥，$\mathcal O_\lambda$ 对应幂零轨道，$B_{\lambda,x}=\IC_{\overline{\Tor_x^\lambda}}$；$\Gr_{n,x}$ 仿射 Grassmannian，$A_\lambda=\IC_{\overline{\Gr_{n,x}^\lambda}}$；$R_{\check G,E}$ 仅为下半场展望记号，精确结构未在本讲证明。
+
+\section{时间轴}
+\small
+\begin{longtable}{@{}p{0.65cm}p{3.05cm}p{1.35cm}L{9.9cm}@{}}
+\toprule
+序 & 时间 & 类型 & 主题\\
+\midrule
+\endhead
+1 & 00:00:00--00:02:14 & 开场 & 课前调麦与开场准备\\
+2 & 00:02:14--00:08:45 & 复习 & 复习：Laumon 层的整体图与旧构造\\
+3 & 00:08:45--00:13:57 & 复习 & 复习：S\_d 单值作用、取不变量与中间延拓\\
+4 & 00:13:57--00:19:21 & 讲授 & 局部化策略：只研究单点支撑的纤维\\
+5 & 00:19:21--00:25:02 & 讲授 & 局部按分拆分层与支配序闭包\\
+6 & 00:25:02--00:28:36 & 讲授 & 限制到对角线：局部轨迹与两类极端分拆\\
+7 & 00:28:36--00:35:39 & 讲授 & 主命题：局部公式与最高权表示的 Schur--Weyl 实现\\
+8 & 00:35:39--00:39:01 & 讲授 & 局部公式的意义（上）：与对偶群正则表示比较\\
+9 & 00:39:01--00:44:00 & 讲授 & 局部公式的意义（下）：正修改、光滑拉回与 Tate twist\\
+10 & 00:44:00--00:48:30 & 讲授 & 为何 $\GL_n$ 可行：有限 Schubert 胞腔与可逆的中心权\\
+11 & 00:48:30--00:51:27 & 问答 & 上半场问答：与既有构造的关系及一般群障碍\\
+12 & 00:51:27--00:58:17 & 休息 & 课间短休\\
+13 & 00:58:17--01:04:50 & 讲授 & 证明第一段：幂零局部模型与 Springer 层分解\\
+14 & 01:04:50--01:09:32 & 讲授 & 证明第二段：张量局部系统、取 S\_d-不变量与恢复 twist\\
+15 & 01:09:32--01:15:10 & 问答 & 课中问答：GL\_n 的组合特殊性、SL\_n/导出替代及其他群\\
+16 & 01:15:10--01:19:00 & 展望 & 下半场开场：让 x 移动，得到带联络的范畴族\\
+17 & 01:19:00--01:23:20 & 展望 & 被 E 扭曲的正则表示型对象 $R_{\check G,E}$\\
+18 & 01:23:20--01:26:30 & 展望 & 在 $X^2$ 上的因子化与顶点代数类比\\
+19 & 01:26:30--01:30:00 & 展望 & 局部 Langlands 的因子化模图景\\
+20 & 01:30:00--01:33:15 & 展望 & 局部猜想的困难：正则性、支撑与全局可延拓性\\
+21 & 01:33:15--01:36:10 & 展望 & 回到整体：扭曲正则对象、Whittaker 型构造与 $W_E$\\
+22 & 01:36:10--01:39:10 & 展望 & 两条猜想：谱侧实现与 Hecke 特征性质\\
+23 & 01:39:10--01:41:30 & 展望 & 已知进展与困难；把后半小时定位为研究宣言\\
+24 & 01:41:30--01:44:55 & 问答 & 收尾问答：局部系统在去点曲线上的取法与更复杂的分歧图景\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{方法与可信度}
+\paragraph{取流、完整性与隔离．} 按队列 V20 取 PACM 公开课程录像页所列陈麟 2023 秋《Introduction to Geometric Langlands Theory》下一条上传 \texttt{2023.10.26.mp4}。仅用标准库 HTTP HEAD/GET：HEAD 200，\texttt{Content-Length: 294016309}，\texttt{ETag: "11865535-60899ed35abc0"}，Accept-Ranges bytes；下载到本条目 \texttt{\_local/media/}（gitignore），实收 294{,}016{,}309 B，SHA-256 \texttt{61113A8749AF24C47D4E94335E15B0DC47F90D52A6CB33EF577E9B80A3D1250B}。PyAV 实测 H.264 640$\times$360、25 fps、157{,}379 帧；AAC 单声道 32{,}000 Hz；容器时长 6{,}295.16 s $=$ 01:44:55.16 $\approx$ 104.92 min。因本讲超过 100 分钟，按队列规则在 90 分钟即 5{,}400 s $=$ 01:30:00 切成两段：第一段 0--5{,}400 s，第二段 5{,}400--6{,}295.16 s（ASR 第四块、时间轴后段与展望正落在这里）；两段本晚均完成，但只计一个单元。录像、抽帧、ASR 原件、只读参考讲义及任何模型均只在 \texttt{\_local/}，不入仓、不发布；本条目没有写 \texttt{datasets/}、\texttt{08\_source\_code/}、\texttt{01\_corpus\_zh/} 或相邻条目。
+
+\paragraph{抽帧与形态判断．} \texttt{tools/probe.py} 等距抽 8 张探针帧到 \texttt{\_local/frames/probe/}；\texttt{tools/grab.py} 按约四分钟节奏抽 27 张、在局部公式与下半场板面书写间隙补抽 18 张，共 45 张到 \texttt{\_local/frames/grab/}。8+45$=$53 张均逐张查看（部分用 2 倍 LANCZOS 放大，少量裁切局部 5--6 倍核对符号；放大图仍只在 \texttt{\_local/frames/up/}）。所有帧为固定机位实拍：绿色实体黑板、粉笔手写、上下推拉与多块板面，讲者常入镜遮挡或擦改；全程无投屏幻灯片，判为黑板类，按规程 24 \S1.1 与 PACM 仅导读口径处理。首帧黑板 \emph{Laumon's sheaf II}、录像日期戳 2023-10-26 可核；45 张时刻帧覆盖 00:00:09--01:44:09，并含公式命题、局部分层、张量幂/Specht、下半场 $R_{\check G,E}$ 板面。只读参考 PDF 由上一条目 \texttt{\_local/ref/} 复制到本条目 \texttt{\_local/ref/}，不入库。
+
+\paragraph{转写．} faster-whisper large-v3 在 RTX 3060 Laptop 6 GiB 上以 CTranslate2 CUDA float16、beam 5、不条件化上文、4 块（0--1800、1800--3600、3600--5400、5400--6295.16 s）运行，四块墙钟约 106、123、104、47 s，输出 \texttt{\_local/asr/l1.json/.srt/\_transcript.txt}：970 个原始片段、10{,}245 词，最后段止于 6{,}292.0 s。所有时间轴与正文锚点均截在容器内、且不超过转写覆盖。ASR 只用于定位和核对口述主题，不发布原文，不将其当作逐字稿；远场误听极多（见上节），故数学公式逐条改由黑板关键帧与修订讲义核对。
+
+\paragraph{只读对照与归属．} 课程讲义 \emph{Introduction to Geometric Langlands Theory}（戴文晗记录，2025-08-08 修订，85 页）第 4 章 \S4.7--4.11（印刷 pp.30--32）与录像主命题、局部分层、Springer 证明逐段对应；\S4.1--4.6（pp.26--29）用于复核复习部分的记号、图与旧定理。讲义扉页只写 2023 原稿/2025 重大修订/最后更新 2025-08-08，未印本讲日期与录像编号；日期由录像日期戳，课堂次序由黑板题名与 V19 的衔接确定。讲义的规范化移位 $[d]$、无转置约定、IC 不含 Tate twist、Tate 因子归 Whittaker 及“不是任意置换旗”的警告属 2025 修订表述，不能冒充录像逐字。修订讲义后半及第 5 章起的 Fourier 塔不是本讲录像实际讲授；本文对下半场只据录像口述与可辨板书，并明确标为展望。
+
+\paragraph{可能错在哪里与等级．} \textbf{B（可用待校）}。未逐句回听，未做 A 级 30 处系统逐符号核对。具体风险：(i) ASR 对下半场术语错得最多，$R_{\check G,E}$ 的某些修饰、两条猜想的精确函子名与公式无法从录像稳定恢复，本文故意只写结构性描述；(ii) 板书受反光、低清（640$\times$360）与讲者遮挡影响，个别下标/上划线需用修订讲义校正；(iii) 证明明细（如 Tate twist 的恢复、相对维数的完整计算）部分是讲义规范化补充，讲者课堂只说要点。引用或作研究依据前请回原录像相应时刻与原讲义。
+
+\paragraph{闸门与复现．} 在条目根目录运行 \texttt{python tools/verify\_delivery.py}：核对 README 元数据、24 段时间轴连续覆盖 0--6{,}295、术语 40 条与全局库一致性、正文时间锚点数量/范围、八个主题小节、\texttt{\_local/} 未跟踪且命中 ignore、工具不含本机绝对路径、PDF 页数与 XeLaTeX 日志。复现取流/判形/抽帧/ASR/编译命令见 \texttt{tools/README.md}；所有脚本路径走环境变量或相对位置。仓库级 \texttt{make\_stats.py --check}、\texttt{tools/check\_numbers.py}、清单重建等的实测结果见条目 \texttt{README.md} 与本轮值班记录；共享工作树若含他人未提交改动，只如实记录，不替他人重写。
+
+\begin{thebibliography}{9}
+\bibitem{notes} 陈麟讲授，戴文晗记录，\emph{Introduction to Geometric Langlands Theory}，课程讲义，2025-08-08 修订，85 页（只读核对第 4 章 \S4.1--4.11，印刷 pp.26--32；下半场录像展望未据此冒充书面定理）。
+\bibitem{pacm} 清华大学丘成桐数学科学中心 PACM 课程录像，Introduction to Geometric Langlands Theory，陈麟，2023-10-26，文件 \texttt{2023.10.26.mp4}，\url{https://archive.ymsc.tsinghua.edu.cn/pacm_course?html=Introduction_to_Geometric_Langlands_Theory.html}。
+\bibitem{springer} Springer 理论、Grothendieck--Springer 消解、对称群的 Specht 表示与 Schur--Weyl 对偶的标准教材内容；本讲只按讲者使用的 $\GL_n$、幂零锥、旗簇和 IC 记号整理，不新增文献结论。
+\end{thebibliography}
+
+\end{document}
