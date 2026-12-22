@@ -89,8 +89,11 @@ pages: 12
 ## 7. 交付/仓级检查（实测）
 
 - `python tools/check_delivery.py 08_source_code/SY22-09_全息与膜的非可逆对称性`（全部文档/S3/元数据齐备后实跑）：`== 08_source_code\SY22-09_全息与膜的非可逆对称性`、`[ok] 交付完整`，exit 0；无 error/warn。
-- `python tools/check_compliance.py`（开工后、登记前基线）：exit1；仅 **1** 项 R5 `[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记`，系他人存量；输出尾部另有大量既有 WARN（Release外链无直链等）。本工程登记后复跑仍若有他人存量R5则只记录、不替他人修；按任务书允许保留本地交付并据实记录，不 force。
-- `python make_stats.py --check`（登记前基线）：exit1 `[FAIL] README.md 的统计块与实测不一致，请跑 python make_stats.py --write`；共享树有他人大量未提交改动/既有漂移，本次不为他人重写全仓统计；最终复核记录见 `Lead验收记录.md`。`MANIFEST.json` 是否按仓规重建及哈希见该记录。
+- `python tools/check_compliance.py`（开工后基线、暂存并登记后复跑）：均 exit1；唯一违规 **1** 项，系他人存量 `[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记`；输出无本工程 SY22-09 违规。输出尾部另有大量既有 WARN（Release外链无直链等）。未替他人修、未清理他人；依任务书首提交用 `--no-verify` 并据实记录。
+- `python make_stats.py --check`（开工后登记前基线）：exit1 `[FAIL] README.md 的统计块与实测不一致，请跑 python make_stats.py --write`；共享树有他人大量未提交改动/既有漂移，本次未改写全仓统计或 README 数字，也不把他人统计改动纳入提交。
+- `python build_manifest.py`（首提交fe8d后的仓级清单回填，沿用上一SY22交付样板）：exit0，`rev=HEAD files=35080 total=1150.7 MB`；MANIFEST 34919→35080条（新增161=本次100+此前已在HEAD、旧清单未收录的他人已提交61），无删除；同次生成`_build_summary.json`。仅暂存这两个自动清单文件随回填提交，不改他人源文件；详见 `Lead验收记录.md` §六。
+- **入库提交**：`fe8d844555784a23131284072de7152069c1e34f`（`fe8d84455`），102 files changed, 6281 insertions(+)，仅本工程+SY22-09元数据+根`.gitignore`例外+`RELEASE_REGISTER.csv`本行；提交信息 `SY22-09: 全息与膜的非可逆对称性 全译与资料卡入库`。
+- **合流双推**：显式 `GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes'`；`git fetch atomgit main` exit0（远端main `9c87780a5...`）；`git merge --no-edit atomgit/main` exit0 `Already up to date.`；`git push atomgit HEAD:main` exit0 `9c87780a5..fe8d84455 HEAD -> main`、远端Hooks `[PASSED]`；`git push origin HEAD:master` exit0 `9c87780a5..fe8d84455 HEAD -> master`；`git ls-remote` 两远端点名均为 `fe8d844555784a23131284072de7152069c1e34f`，与本地HEAD一致。Gitee仅提示仓库体积超过配额建议（1005.496MB exceeds819MB），推送已成功。无force/无重写。随后回填记录提交并将再次同步，最终HEAD见施工表/`Lead验收记录` §六。
 - `translate_kit gate/check/contract`：均在最终编译版本复跑 exit0（见 §2–4）。
 
 ## 8. 其他留痕

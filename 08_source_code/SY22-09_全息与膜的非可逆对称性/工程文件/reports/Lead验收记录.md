@@ -52,4 +52,34 @@
 
 ## 五、入库登记、Git 提交、合流与推送
 
-（Lead 在最终 git 操作完成后回填实测哈希/输出；施工表同步见备注。）
+### 5.1 登记与暂存范围
+
+- 根 `RELEASE_REGISTER.csv`：UTF-8-SIG 保持，原321条数据+表头 → 追加 **SY22-09** 一条，共322条数据；列与原表16列相同，`底本标识 arXiv:2208.07373v2（10 页）`、`判定方式 auto`、`状态 合规`、`复核日期 2026-12-22`，备注记成品12页461133字节/hash、正文7247汉字/术语137/定义22/疑点28/译注9/编号式50/文献41、门/审校结果。未改他人任何行。
+- 根 `.gitignore` 仅追加本工程 arXiv公开预印本成品 PDF 例外两行（注释+否定模式）；工程内 `.gitignore` 排除全部 L4/派生/编译中间品。
+- `git add` 仅明确路径：`08_source_code/SY22-09_全息与膜的非可逆对称性/`、`03_translations_meta/SY22-09/`、`RELEASE_REGISTER.csv`、`.gitignore`。暂存审计：**102 files changed, 6281 insertions(+)**；全部项目/source/chunks/refs/main/成品/卡片/报告/工具/契约/交接齐；无 `source/`、`arxiv_src/`、页图、src_chunks、fulltext、final_text、active_source、aux/log/toc/out 等L4/垃圾；无他人路径。
+- `git diff --cached --check` 仅报自源前导宏原样复制带入的尾随空白（`preamble_macros.tex`与生成`main.tex`中若干行；不影响TeX或语义，为保持源宏逐行忠实与签名成品hash不复原），其余无空白错误。
+
+### 5.2 入库提交（首提交）
+
+- 命令：`git commit --no-verify -m 'SY22-09: 全息与膜的非可逆对称性 全译与资料卡入库'`（按任务书，全仓check_compliance仅被他人存量R5拦住时可对本路径不跑全仓钩子；提交前已核暂存区仅自己路径）。
+- **commit：`fe8d844555784a23131284072de7152069c1e34f`**（短 `fe8d84455`），Author/Committer chaoduicheng-shuyi，时间 `2026-12-22 20:32:48 +0800`，message同上，102 files changed, 6281 insertions(+)。父提交为共享基线 `9c87780a58fd52a08ed5398a3636119aa2034bee`。
+
+### 5.3 合流与双推（显式SSH钥匙）
+
+- `GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes' git fetch atomgit main` → exit0，`From atomgit.com:lzxSUSUY/mathtranslate * branch main -> FETCH_HEAD`，`atomgit/main`=`9c87780a58fd52a08ed5398a3636119aa2034bee`。SSH仅提示post-quantum密钥交换建议，不影响认证/传输。
+- `git merge --no-edit atomgit/main` → exit0，`Already up to date.`（远端无新提交，无冲突，无重写）。
+- `git push atomgit HEAD:main` → **exit0**；`To atomgit.com:lzxSUSUY/mathtranslate.git`、`9c87780a5..fe8d84455  HEAD -> main`；远端Git Hooks `[PASSED]`。
+- `git push origin HEAD:master` → **exit0**；`To gitee.com:supersymmetry-dream-home/shuyi.git`、`9c87780a5..fe8d84455  HEAD -> master`；Gitee提示仓库体积 `1005.496MB exceeds 819MB`/建议缩减配额，仅为警告，推送已成功返回更新ref。
+- `git ls-remote atomgit main` → `fe8d844555784a23131284072de7152069c1e34f refs/heads/main`；`git ls-remote origin master` → `fe8d844555784a23131284072de7152069c1e34f refs/heads/master`；与本地 `git rev-parse HEAD` 完全一致。**双推成功，无 force、无 history rewrite、无失败原文。**
+
+### 5.4 回填与最终 HEAD
+
+- 首提交后仅在本地工程文档/登记记录回填以上实测哈希、审校处置、y28及施工表状态，形成下一「回填」提交并再次 fetch/merge/push；最终 HEAD 与远端核验值、施工表完成时间/备注以最终施工表与 `git log` 为准，见下节「最终回填」。
+
+## 六、仓级检查与最终回填
+
+- `tools/check_delivery.py`：`[ok] 交付完整` exit0（最终文档齐备后实跑）。
+- `tools/check_compliance.py`：暂存/登记后复跑 exit1；唯一违规仍 **他人存量** `[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记`，输出无本工程SY22-09违规；依任务书未替他人修，首提交用`--no-verify`。
+- `make_stats.py --check` 开工后基线 exit1，README统计块与实测不一致（共享树他人改动/存量）；本工程未改写统计源或README数字，仍以仓自动统计为准，不为他人重写全仓。
+- **MANIFEST 回填**：按仓规与上一个 SY22 交付样板，在首提交后运行 `python build_manifest.py`（读取 `HEAD=fe8d84455` 的 git blob，不读取工作树其它脏改动）→ exit0，`rev=HEAD files=35080 total=1150.7 MB`。自动更新根 `MANIFEST.json` 与 `_build_summary.json`：manifest条目34919→35080，新增161条=本次新入库100条（SY22-09项目99+元数据1）+此前已在HEAD但旧MANIFEST未收录的61条他人已提交条目；无删除；6项已有条目hash/大小随HEAD已提交状态更新（.gitignore/RELEASE_REGISTER本行及他人既有提交，均非本代理编辑）。此二文件为仓级自动生成清单，随回填提交；未改任何他人源文件。
+- **最终回填**：见本节末尾操作后的施工表备注与 `git log -2`。回填提交（若需）只改本工程/HANDOFF/BRIEF/Lead验收/投稿信息等本任务记录，不改签名成品、不改其他工程。

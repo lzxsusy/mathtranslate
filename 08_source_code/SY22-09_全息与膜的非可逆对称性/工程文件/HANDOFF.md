@@ -63,6 +63,7 @@ $env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'
 
 - 施工表：本行由待译→进行中（2026-12-22 20:00）→已完成（最终完成时间/实测备注见施工表与 `reports/Lead验收记录.md`）。
 - `RELEASE_REGISTER.csv` 本行、根 `.gitignore` 例外、MANIFEST/stats 的结果与 commit 哈希/双推 hash 详见 `reports/Lead验收记录.md` 与施工表备注。推送无 force、无 rewrites；如远端失败原文照留。
+- 实测：入库首提交 **`fe8d844555784a23131284072de7152069c1e34f`**（`fe8d84455`，20:32:48 +08，102 files/6281 insertions，仅本工程/SY22-09元数据/根`.gitignore`/RELEASE本行）；显式SSH fetch atomgit main→merge `Already up to date.`→push atomgit、origin 均 exit0，`git ls-remote` 两远端点名均首提交 hash。之后按仓规重建 MANIFEST（35080 files/1150.7 MB）与回填记录，回填提交及最终双推 HEAD 见施工表备注与`reports/Lead验收记录.md`。Gitee仅提示体积配额警告，推送成功。
 - 仓级合规/统计若被他人未提交存量拦住，只在记录中写明（开工后基线 R5 为他人 SY02-145；`make_stats --check` README 既有漂移），不替他人改、不清理共享树。
 - 队列：开工前实际 8 已完成、0 进行中、107 待译（6129页）；本班完成 SY22-09 后为 **9 已完成、0 进行中、106 待译**，待译页数 **6119**（6129−10；以最终施工表实测为准）。下一篇 SY22-10（P2022-1066，arXiv:hep-th/9608111，13页，§9.1）按「最早待译」由下一班重新读表接续，从 S1 开工；本班未开始 SY22-10。
 - 独立只读审校 review09：**签收；严重0、一般0、可选建议6（R09-01–06，不阻断）**。Lead采纳R09-03记录侧，新增y28/04；其余可选不改签名成品。最终PDF hash与审校基线一致；报告 `reports/独立审校_review09.md`、处置 `reports/Lead验收记录.md`。
