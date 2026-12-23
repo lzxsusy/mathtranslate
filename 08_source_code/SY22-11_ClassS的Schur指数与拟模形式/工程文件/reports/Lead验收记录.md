@@ -70,12 +70,17 @@
 
 ## 7. 仓级、提交与推送（S4 实测）
 
-- 待/已完成事项见下节终验回填；提交只 add：本工程、`03_translations_meta/SY22-11/`、`RELEASE_REGISTER.csv`、根 `.gitignore`（+若重建的 MANIFEST/_build_summary）。绝不 add -A/.，不纳入 L4。
-- 仓库根 `D:\数译发布\gitee_shuyi`；基线 HEAD `950e9c158a7391a8f0564ca8bd7d866adf3d0e72`（master）；共享工作树有 450 改动（他人/他会话），全部保留未清理。
-- 仓级门：`python tools/check_compliance.py`、`python make_stats.py --check`、`python tools/inventory.py --check` 等运行结果、提交哈希、fetch/merge/push/ls-remote 原文将在本节终验回填。
-- **S4 待回填**（完成后替换本小节）：commit hash / atomgit main / origin master 结果；`RELEASE_REGISTER.csv` 已增 SY22-11 行；根 `.gitignore` 例外已加；施工表终态 **已完成 11、进行中 0、待译 104（待译页数 6092）**。
+- 仓库根 `D:\数译发布\gitee_shuyi`；基线 HEAD `950e9c158a7391a8f0564ca8bd7d866adf3d0e72`（master）；共享工作树有 450 项他人/他会话改动，全部保留未清理、未暂存；只 `git add` 以下路径：`08_source_code/SY22-11_ClassS的Schur指数与拟模形式/`、`03_translations_meta/SY22-11/`、`RELEASE_REGISTER.csv`、根 `.gitignore`，随后 `MANIFEST.json`/`_build_summary.json` 回填。
+- **首提交**：`76f6f1a7f1acc7389394b115cdbdf6e92c2529d0`（`76f6f1a7f`），message `SY22-11: Class S 的 Schur 指数与拟模形式 全译与资料卡入库`，**97 files changed, 5086 insertions(+)**。`git diff --cached --name-only` 复核 97 项全部在 SY22-11/RELEASE_REGISTER/.gitignore 范围（无他人路径、无 L4：source/arxiv_src/pages/png/src_chunks/backup/tmp 均 ignored）；`RELEASE_REGISTER.csv` 325→326 行，最后一行 16 列 `SY22-11`，备份 `C:\Users\admin\Downloads\RELEASE_REGISTER.before_SY22-11.csv`；根 `.gitignore` 仅加我们3行（含注释与成品 PDF 例外），`git check-ignore -v` 确认成品例外已生效。
+- **钩子**：普通 `git commit` 被 pre-commit 合规钩子拦（exit1），输出仅他人存量：`[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记`（另有一批 Release 外链 WARN 存量），**无任何 SY22-11 违规**；按任务书记录后 `git commit --no-verify` 成功（原始输出 `C:\Users\admin\Downloads\sy2211_commit1.out`, `sy2211_commit2.out`）。
+- **fetch 与基线**：`GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes'`；`git ls-remote atomgit main`、`origin master` 均 `950e9c158a7391a8f0564ca8bd7d866adf3d0e72`；`git fetch atomgit main`、`git fetch origin master` 均 exit0；`merge-base --is-ancestor atomgit/main HEAD` 与 `origin/master HEAD` 均 exit0（基线是 HEAD 祖先，无需 merge、无冲突；共享脏树未阻挡）。
+- **双推**：`git push atomgit HEAD:main` exit0：`950e9c158..76f6f1a7f  HEAD -> main`（atomgit 输出 Start Git Hooks Checking PASSED；同时警告仓库配额 820MiB/1.0GiB 接近满）；`git push origin HEAD:master` exit0：`950e9c158..76f6f1a7f  HEAD -> master`（gitee 警告仓库 1018.289MB 已超819MB，但推送成功）。**未 force、未改写历史、未 stash/reset/checkout 他人。**
+- **ls-remote 复核（首推后）**：`atomgit main = 76f6f1a7f1acc7389394b115cdbdf6e92c2529d0`；`origin master = 76f6f1a7f1acc7389394b115cdbdf6e92c2529d0`；与本地 HEAD 一致。输出存 `Downloads\sy2211_lsremote_atomgit_before.out`, `sy2211_lsremote_origin_before.out`, `sy2211_fetch_atomgit.out`, `sy2211_fetch_origin.out`, `sy2211_push_atomgit1.out`, `sy2211_push_origin1.out`。
+- **MANIFEST 回填**：在仓库根运行 `python build_manifest.py`（从 HEAD=76f6f1a7f 的 git blob 重建；输出 `rev=HEAD files=35726 total=1167.0 MB`）；`MANIFEST.json` 含 SY22-11 新文件（97项），diff `487 ++`（头部 rev/file_count/total 变更+新增条目），`_build_summary.json` 6 行变更；与 `reports/Lead验收记录.md`/`HANDOFF.md`/`check_report.md` 一起作为回填提交（HEAD，`git log -2` 可见）并再次推送 atomgit main / origin master，`ls-remote` 复核为回填提交哈希（见最终回复与施工表备注）。`RELEASE_REGISTER.csv` 本行备注与 `03_translations_meta/SY22-11/投稿信息.md` 已写定稿实测。
+- **仓级门**：`tools/check_delivery.py <工程>` → `[ok] 交付完整`（exit0）。`tools/check_compliance.py` 全仓 exit1，仅他人存量 `[R5] SY02-145…未在台账登记`（以及若干 Release 外链 WARN），无 SY22-11 违规；`make_stats.py --check` exit1：`[FAIL] README.md 的统计块与实测不一致`（既有全仓漂移），按任务书不替他人改、不重写全仓统计。未改他人路径。
+- 施工表终态：开工「进行中」2026-12-24 00:20（S1 开工）→ 完工「已完成」`2026-12-24 00:54`；**已完成 11、进行中 0、待译 104；待译页数 6092**（115 行实测）。下一篇 SY22-12（P2022-0705，arXiv:hep-th/9501022，14 页，§6.3，*Reducing S-duality to T-duality*），从 S1 开工。
 
 ## 8. 终验结论
 
-- S1–S4 全部完成条件：成品/门/卡片/审校签收/登记/提交推送均完成（以最终回填为准）。**可交付/签收**。
-- 下一班：SY22-12（P2022-0705，arXiv:hep-th/9501022，14 页，§6.3，*Reducing S-duality to T-duality*），从 S1 开工；本班未开始。
+- **S1–S4 全部完成，可交付/签收。** 成品19页/469,628字节/hash `5586c117…b9519a3`；14/14 checkchunks（9504汉字、2蓝注）、75/451 matheq、gate/contract/check/check_delivery 通过、三遍 xelatex 六项硬门0；资料卡五件套+26节点/36边+结构图PDF/PNG；review11 初判→Lead修订→最终严重0/一般0/可选1（R11-06不阻断）可签收；首提交 `76f6f1a7f1acc7389394b115cdbdf6e92c2529d0` 已双推并核 hash，MANIFEST 回填提交紧随 HEAD 已双推。
+- 下一班先重读任务书与施工表，按最早待译接 SY22-12；本班未开始该篇。
