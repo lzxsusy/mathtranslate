@@ -5,9 +5,9 @@
 `HuberPair.exists_ideal_of_definition`，不声称任何几何 Langlands 定理的证明。
 四个对象对应 adic 空间/perfectoid 这一层最靠前的类型：
 
-* `HuberPair`：拓扑环 + 开子环，且 `A⁺` 的诱导拓扑是某个有限生成理想的
-  adic 拓扑，并且 `A⁺` 是 `I`-adic 完备的（Huber 对的 adic 条件 + `A⁺` 的
-  `I`-adic 完备性；`A` 自身的完备性未要求）；
+* `HuberPair`：拓扑环 + 开子环，且 `A⁺` 在 `A` 中整闭、`A⁺` 的诱导拓扑是某个
+  有限生成理想的 adic 拓扑，并且 `A⁺` 是 `I`-adic 完备的（Huber 对的 adic 条件 +
+  `A⁺` 的 `I`-adic 完备性；`A⁺ ⊆ A°` 的幂有界条件与 `A` 自身的完备性仍未要求）；
 * `Spa`：Huber 对的 adic 谱的赋值层——所有 `A⁺` 上有界、且关于 `A` 的给定拓扑
   Wedhorn 连续（《Adic Spaces》定义 7.7，取值层形式）的赋值，模 Wedhorn 的等价关系
   `IsEquiv`；`IsEquiv` 保持连续性，无需对取值集合加序连通条件；
@@ -24,6 +24,7 @@ import Mathlib.Algebra.CharP.Subring
 import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Topology.Basic
 import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
@@ -37,13 +38,15 @@ universe u
 
 namespace ShuyiFormal.GeomLanglands
 
-/-- Huber 对：`A` 是拓扑交换环，`A⁺` 是开子环，且存在有限生成理想 `I`
-（ideal of definition），使 `A⁺` 的诱导拓扑是 `I`-adic 拓扑，并且 `A⁺`
+/-- Huber 对：`A` 是拓扑交换环，`A⁺` 是开子环且在 `A` 中整闭，并且存在有限生成
+理想 `I`（ideal of definition），使 `A⁺` 的诱导拓扑是 `I`-adic 拓扑，且 `A⁺`
 是 `I`-adic 完备的（mathlib `IsAdicComplete I Aplus`：Hausdorff + precomplete）。
 
-`Ideal.adicTopology` / `Ideal.FG` / `IsAdicComplete` 都是 mathlib 定义，
-同一个理想 `I` 同时见证拓扑与完备性；本结构不写自造占位，也不写空 `Prop` 字段。
-这里只要求开子环 `A⁺` 完备，不要求 `A` 自身完备，也不声称已有具体实例。 -/
+`IsIntegrallyClosedIn Aplus A` 是 mathlib 的「`A` 中整于 `A⁺` 的元素都属于 `A⁺`」
+谓词（`IsIntegralClosure Aplus Aplus A`）。`Ideal.adicTopology` / `Ideal.FG` /
+`IsAdicComplete` 也都是 mathlib 定义，同一个理想 `I` 同时见证拓扑与完备性；
+本结构不写自造占位，也不写空 `Prop` 字段。这里不要求 `A⁺ ⊆ A°`（幂有界）或
+`A` 自身完备，也不声称已有具体实例。 -/
 structure HuberPair where
   A : Type u
   [commRing : CommRing A]
@@ -51,9 +54,15 @@ structure HuberPair where
   [isTopologicalRing : IsTopologicalRing A]
   Aplus : Subring A
   isOpen : IsOpen (Aplus : Set A)
+  isIntegrallyClosed : IsIntegrallyClosedIn Aplus A
   isAdic : ∃ I : Ideal Aplus, I.FG ∧ IsAdic I ∧ IsAdicComplete I Aplus
 
 attribute [instance] HuberPair.commRing HuberPair.topology HuberPair.isTopologicalRing
+
+/-- `A⁺` 在 `A` 中整闭：`A` 里整于 `A⁺` 的元素都属于 `A⁺`。 -/
+theorem HuberPair.mem_of_isIntegral {P : HuberPair.{u}} {x : P.A}
+    (hx : IsIntegral P.Aplus x) : x ∈ P.Aplus :=
+  (Subring.isIntegrallyClosedIn_iff.mp P.isIntegrallyClosed) hx
 
 /-- 取出 `HuberPair` 的定义理想：有限生成、拓扑为 `I`-adic、`A⁺` 为 `I`-adic 完备。 -/
 theorem HuberPair.exists_ideal_of_definition (P : HuberPair.{u}) :
@@ -146,12 +155,13 @@ def valuationSetoid (P : HuberPair.{u}) : Setoid (ValuationPoint P) where
 
 /-- Huber 对的 adic 谱，赋值层。
 
-对满足 `HuberPair` 结构的对，`Spa P` 就是 Wedhorn《Adic Spaces》里 `Spa(A, A⁺)` 的
-赋值层定义：`A⁺` 上取值 `≤ 1`、关于 `A` 的给定拓扑连续（定义 7.7，取值层形式见
+对满足 `HuberPair` 结构的对，`Spa P` 按 Wedhorn《Adic Spaces》里 `Spa(A, A⁺)` 的
+赋值层定义取点：`A⁺` 上取值 `≤ 1`、关于 `A` 的给定拓扑连续（定义 7.7，取值层形式见
 `ValuationPoint.continuous_iff_forall_isOpen_lt_div`）的赋值，模 `IsEquiv`（Wedhorn 1.27）。
 `IsEquiv` 保持连续性（`ValuationPoint.continuous_iff_of_isEquiv`），所以商是连续赋值的
-等价类，不再需要取值集合序连通。`A⁺` 的 adic 拓扑与 `I`-adic 完备性由 `HuberPair.isAdic`
-携带。这里只给定义层，不声称任何几何 Langlands 定理。 -/
+等价类，不再需要取值集合序连通。`A⁺` 的开性、在 `A` 中的整闭性、adic 拓扑与 `I`-adic
+完备性分别由 `HuberPair.isOpen`、`HuberPair.isIntegrallyClosed`、`HuberPair.isAdic`
+携带；`A⁺ ⊆ A°` 的幂有界条件尚未接入。这里只给定义层，不声称任何几何 Langlands 定理。 -/
 def Spa (P : HuberPair.{u}) : Type (u + 1) := Quotient (valuationSetoid P)
 
 /-- `Spa` 的商映射。 -/
