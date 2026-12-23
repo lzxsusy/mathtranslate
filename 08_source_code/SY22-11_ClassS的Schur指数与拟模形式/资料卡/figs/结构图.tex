@@ -1,0 +1,255 @@
+% 结构图.tex —— SY22-11 论证地图（TikZ standalone 自绘，非底本图）
+% 底本：Christopher Beem, Palash Singh, Shlomo S. Razamat,
+%       arXiv:2112.10715v1 [hep-th]，14 页（2021-12-20）。
+% 节点 N01--N26、边 E01--E36 与 资料卡/02-论证地图.md 第三节节点表、第四节边表一一对应。
+% 节点右下灰字 pN 为底本 PDF 页序 p1--p14。
+% 颜色：灰=问题/主命题（根）；绿=定义/模形式与 VOA 工具；
+%       红=精确/经验结果与证据；紫（虚线框）=猜想性 Ansatz (13)；
+%       蓝=结构理论/模向量与 MLDE 维数计数；金=高秩猜想（§2.4）；青=展望/开放问题（§3）。
+% 线型：实线 18 条 = 正文直接定义、推导、精确/经验证据、数据读出或一致性；
+%       虚线 18 条 = 猜想性 Ansatz 与阶数预测、高秩猜想的外推、以及 §3 展望。
+% 编译（在 figs 目录）：xelatex -interaction=nonstopmode -halt-on-error 结构图.tex（两遍）；
+%       mutool draw -r 200 -o 结构图.png 结构图.pdf。
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{FandolHei-Regular}
+\setCJKsansfont{FandolHei-Regular}
+\setCJKmonofont{FandolHei-Regular}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pagecolor{white}
+
+\definecolor{cProb}{HTML}{444444}
+\definecolor{cDef}{HTML}{2E6B3E}
+\definecolor{cExact}{HTML}{A32A2A}
+\definecolor{cAns}{HTML}{6A3D9A}
+\definecolor{cStruct}{HTML}{1F5C99}
+\definecolor{cGold}{HTML}{8A6400}
+\definecolor{cOut}{HTML}{0B7A7A}
+
+\tikzset{
+  box/.style={draw, rounded corners=2.2pt, align=center, inner sep=2pt,
+              text width=4.08cm, minimum height=1.94cm, line width=0.62pt},
+  prob/.style={box, draw=cProb, fill=cProb!4, font=\small},
+  defn/.style={box, draw=cDef, fill=cDef!5, font=\small},
+  exact/.style={box, draw=cExact, fill=cExact!5, font=\small},
+  ansatz/.style={box, draw=cAns, fill=cAns!6, font=\small,
+                 dash pattern=on 2.6pt off 1.7pt},
+  struct/.style={box, draw=cStruct, fill=cStruct!5, font=\small},
+  gold/.style={box, draw=cGold, fill=cGold!7, font=\small},
+  future/.style={box, draw=cOut, fill=cOut!6, font=\small},
+  pg/.style={font=\scriptsize, text=black!55, inner sep=0pt, anchor=south east},
+  elabel/.style={font=\scriptsize, text=black!78, fill=white, rounded corners=1pt,
+                 inner sep=0.7pt, outer sep=1pt},
+  ar/.style={-{Latex[length=1.65mm,width=1.05mm]}, draw=black!65, line width=0.55pt},
+  ar2/.style={-{Latex[length=1.65mm,width=1.05mm]}, draw=black!60, line width=0.55pt,
+              dash pattern=on 3.2pt off 2.1pt},
+}
+
+\newcommand{\mtbE}{\mathbf{E}}
+\newcommand{\ntitle}[1]{{\small\textbf{#1}}}
+\newcommand{\ndetail}[1]{{\footnotesize #1}}
+% 右下灰字页标（置于节点框内右下角）
+\newcommand{\nodepage}[2]{%
+  \node[pg] at ([shift={(-2.2pt,1.6pt)}]#1.south east) {#2};}
+\newcommand{\sw}[2]{\tikz[baseline=-0.55ex]{\fill[#1] (0,0) rectangle (0.24,0.24);}\;#2}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ============ 节点 N01--N26（与 02-论证地图 第三节节点表一一对应）============
+% 列心 x = 2.40, 7.25, 12.10, 16.95, 21.80, 26.65
+% 行心 y = 0, -2.88, -5.76, -8.64, -11.52
+
+% ---- 第 1 行：问题与工具 ----
+\node[prob] (N01) at (2.40,0) {\ntitle{N01 问题与主命题}\\[0.3pt]
+  \ndetail{Schur 指数：$\eta$ 剥离后的模性}\\[-0.2pt]
+  \ndetail{混合权拟模形式 $\Rightarrow$ MLDE 阶数}};
+\nodepage{N01}{p1--p2}
+\node[defn] (N02) at (7.25,0) {\ntitle{N02 背景：VOA 与秩一例}\\[0.3pt]
+  \ndetail{Schur＝拟 Lisse VOA 特征标}\\[-0.2pt]
+  \ndetail{权零 MLDE；秩一例 $(1)$--$(2)$}};
+\nodepage{N02}{p1--p2}
+\node[defn] (N03) at (12.10,0) {\ntitle{N03 模形式工具箱}\\[0.3pt]
+  \ndetail{$\Gamma_1,\ \Gamma^0(2)$；$\mtbE_{2k}$、$\Theta_{r,s}$}\\[-0.2pt]
+  \ndetail{扭艾森斯坦；$\Delta,\eta$ $(A8)$--$(A14)$}};
+\nodepage{N03}{p12--p13}
+\node[defn] (N04) at (16.95,0) {\ntitle{N04 RS 导数与 MLDE}\\[0.3pt]
+  \ndetail{$\mtbE_2$ 反常 $(A15)$；$\partial_{(k)}$ $(A16,17)$}\\[-0.2pt]
+  \ndetail{向量值模形式 $\leftrightarrow$ MLDE $(A18)$}};
+\nodepage{N04}{p13}
+
+% ---- 第 2 行：§1 精确/经验结果与猜想 Ansatz ----
+\node[exact] (N05) at (2.40,-2.88) {\ntitle{N05 $\mathfrak a_1$：TQFT 与 $\eta$ 剥离}\\[0.3pt]
+  \ndetail{TQFT $(3)$--$(6)$；$\mathfrak d_4$ $(7)$}\\[-0.2pt]
+  \ndetail{无穿刺 $(8)$--$(11)$：$\mtbE_{2i}$ 之和}};
+\nodepage{N05}{p2--p3}
+\node[exact] (N06) at (7.25,-2.88) {\ntitle{N06 $\mathfrak a_1$：有穿刺精确例}\\[0.3pt]
+  \ndetail{$(12)$：$\mtbE_{2j+2}$、扭 $\mtbE$ 的导数}\\[-0.2pt]
+  \ndetail{混合权；正则性提示猜想 $(13)$}};
+\nodepage{N06}{p3}
+\node[ansatz] (N07) at (12.10,-2.88) {\ntitle{N07 $\mathfrak a_1$ 猜想拟设 $(13)$}\\[0.3pt]
+  \ndetail{$s$ 阶导数块 + $(s{-}2j{-}1)$ 阶导数}\\[-0.2pt]
+  \ndetail{前 $g{-}1{+}s/2$ 项为零，唯一解系数}};
+\nodepage{N07}{p3}
+\node[exact] (N08) at (16.95,-2.88) {\ntitle{N08 $\mathfrak a_2$：TQFT 与精确例}\\[0.3pt]
+  \ndetail{$(14)$--$(16)$：$\eta(\tau),\eta(\tau/2)$ 剥离}\\[-0.2pt]
+  \ndetail{$(17)$：$\Theta_{r,s}$、$\Delta$；例外 $(18)$}};
+\nodepage{N08}{p3--p4}
+\node[exact] (N09) at (21.80,-2.88) {\ntitle{N09 $\mathfrak a_3$：全极大穿刺}\\[0.3pt]
+  \ndetail{$(19)$--$(20)$：$\eta^{6(g-1)-12s}P^{(3)}$}\\[-0.2pt]
+  \ndetail{$(21)$ 混合权；trinion 已混合权}};
+\nodepage{N09}{p4--p5}
+\node[exact] (N10) at (26.65,-2.88) {\ntitle{N10 $SU(N)$ $\mathcal N=4$ SYM}\\[0.3pt]
+  \ndetail{$(22)$--$(24)$：椭圆积分 $\leftrightarrow$ $\theta,\mtbE_2$}\\[-0.2pt]
+  \ndetail{$(25)$--$(27)$：偶 $n$ $\Gamma_1$，奇 $n$ $\Gamma^0(2)$}};
+\nodepage{N10}{p5--p6}
+
+% ---- 第 3 行：结构理论（蓝）与 a2 全极大穿刺、a3/N=4 阶数（金） ----
+\node[struct] (N12) at (2.40,-5.76) {\ntitle{N12 核心例：亏格二 $\mathfrak a_1$}\\[0.3pt]
+  \ndetail{$(31)$：$P_{2,0}^{(1)}=\frac1{24}+\frac{\mtbE_2}{2}$}\\[-0.2pt]
+  \ndetail{六维 $\leftrightarrow$ 六阶 MLDE $(33)$}};
+\nodepage{N12}{p7}
+\node[struct] (N11) at (7.25,-5.76) {\ntitle{N11 拟模形式结构与模向量}\\[0.3pt]
+  \ndetail{$(28)$--$(30)$：$\mtbE_2,\mtbE_4,\mtbE_6$ 滤过；$D$}\\[-0.2pt]
+  \ndetail{$\eta^{2(p-k)}\phi$：$p{+}1$ 维；$d$ 维 $\Rightarrow$ $d$ 阶}};
+\nodepage{N11}{p6--p7}
+\node[struct] (N13) at (12.10,-5.76) {\ntitle{N13 一般 $\eta$ 幂约束}\\[0.3pt]
+  \ndetail{$(34)$：$\mathcal I=\eta^{2\rho}P(\{\mtbE\})$}\\[-0.2pt]
+  \ndetail{$\rho<0$：须 $k{-}p{+}\rho\ge0$}};
+\nodepage{N13}{p7--p8}
+\node[gold] (N15) at (16.95,-5.76) {\ntitle{N15 $\mathfrak a_2$：例子与无穿刺 $g$}\\[0.3pt]
+  \ndetail{$(38)$--$(40)$：九例、$\eta^{4(g-1)}$}\\[-0.2pt]
+  \ndetail{最大深度 / 深度一 / 深度零}};
+\nodepage{N15}{p8--p9}
+\node[gold] (N21) at (21.80,-5.76) {\ntitle{N21 $\mathfrak a_3$ 空间与阶数预测}\\[0.3pt]
+  \ndetail{$(53)$：$P^{(3)}_{2,0}$、$P^{(3)}_{0,3}$、$P^{(3)}_{3,0}$}\\[-0.2pt]
+  \ndetail{预测阶数 $70,\;6,\;247$}};
+\nodepage{N21}{p10}
+\node[gold] (N22) at (26.65,-5.76) {\ntitle{N22 $\mathcal N=4$：一般分解与阶数}\\[0.3pt]
+  \ndetail{$(54)$：偶 $n$ 用 $\Gamma_1$、奇 $n$ 用 $\Gamma^0(2)$}\\[-0.2pt]
+  \ndetail{$(55)$：$\frac{(n+2)^2}{4}$ 或 $\frac{(n+1)(n+3)}{4}$}};
+\nodepage{N22}{p10}
+
+% ---- 第 4 行：展望（青）与阶数预测/更多 a2 猜想（金），N14 为蓝 ----
+\node[future] (N24) at (2.40,-8.64) {\ntitle{N24 轮廓积分与拉格朗日}\\[0.3pt]
+  \ndetail{例：AD $(1)$、$\mathfrak e_6$ $(2)$、$\mathfrak a_3$ $(21)$}\\[-0.2pt]
+  \ndetail{如何看出拟模性？开放}};
+\nodepage{N24}{p11}
+\node[future] (N23) at (7.25,-8.64) {\ntitle{N23 mock 模形式视角}\\[0.3pt]
+  \ndetail{$(56)$--$(57)$：$SU(2)$、$N_f$ 轮廓积分}\\[-0.2pt]
+  \ndetail{$\varphi$：权 1、指标 $4{-}N_f$；预期 mock}};
+\nodepage{N23}{p10--p11}
+\node[struct] (N14) at (12.10,-8.64) {\ntitle{N14 $\mathfrak a_1$ 空间与阶数预测}\\[0.3pt]
+  \ndetail{$(35)$--$(36)$：由猜想 $(13)$ 定空间}\\[-0.2pt]
+  \ndetail{预测 $(37)$；八穿刺 12 阶、$\ell=18$}};
+\nodepage{N14}{p8}
+\node[gold] (N16) at (16.95,-8.64) {\ntitle{N16 全极大穿刺球面}\\[0.3pt]
+  \ndetail{$(41)$：$s=3,4,5,6$；深度 $k-3s-2$}\\[-0.2pt]
+  \ndetail{猜想直和 $(42)$：权步长 2、深 $+2$}};
+\nodepage{N16}{p9}
+\node[gold] (N17) at (21.80,-8.64) {\ntitle{N17 加入极小穿刺}\\[0.3pt]
+  \ndetail{$(43)$：每加一个 $t$，下一个权}\\[-0.2pt]
+  \ndetail{$t=0$ 缺权 $3s+2$；$(44)$--$(45)$}};
+\nodepage{N17}{p9}
+\node[gold] (N18) at (26.65,-8.64) {\ntitle{N18 任意亏格、无极大穿刺}\\[0.3pt]
+  \ndetail{$(46)$ 例；$s=0$ 的直和 $(47)$}\\[-0.2pt]
+  \ndetail{特化到 $(40)$、$(44)$；$\lfloor t/2\rfloor$}};
+\nodepage{N18}{p9}
+
+% ---- 第 5 行：展望（青）与 a2 一般猜想/阶数（金） ----
+\node[future] (N25) at (2.40,-11.52) {\ntitle{N25 2d/4d 对应与拓扑弦}\\[0.3pt]
+  \ndetail{零面积 $q$YM 关联 $(3)/(14)$}\\[-0.2pt]
+  \ndetail{A-模型拓扑弦实现；模结构待探}};
+\nodepage{N25}{p11}
+\node[future] (N26) at (7.25,-11.52) {\ntitle{N26 适用边界与开放问题}\\[0.3pt]
+  \ndetail{或属未扭 class $\mathcal S$（正则穿刺）}\\[-0.2pt]
+  \ndetail{不规则 $(1)$、扭折、$\mathcal N=3$}};
+\nodepage{N26}{p10--p11}
+\node[gold] (N19) at (16.95,-11.52) {\ntitle{N19 $\mathfrak a_2$ 一般大猜想}\\[0.3pt]
+  \ndetail{$(48)$ 最大深三项；$\Lambda_g$ $(49)$}\\[-0.2pt]
+  \ndetail{$\beta_{g,s,t}$ $(50)$；大直和 $(51)$}};
+\nodepage{N19}{p9--p10}
+\node[gold] (N20) at (21.80,-11.52) {\ntitle{N20 $\mathfrak a_2$ 阶数预测}\\[0.3pt]
+  \ndetail{$(51)$ 各空间维数求和}\\[-0.2pt]
+  \ndetail{得 $\mathrm{Ord}^{\mathfrak a_2}_{g,s,t}$ $(52)$}};
+\nodepage{N20}{p10}
+
+% ============ 图例（底部横条，不占节点）============
+\node[draw=black!30, fill=black!2, rounded corners=2pt, inner sep=3pt, align=center,
+      font=\footnotesize] at (14.15,-13.86) {%
+  \makebox[27.9cm][c]{\textbf{图例}\quad
+  \sw{cProb}{灰：问题/主命题（根）}\quad
+  \sw{cDef}{绿：定义/模形式与 VOA 工具}\quad
+  \sw{cExact}{红：§1 精确/经验结果}\quad
+  \sw{cAns}{紫（虚线框）：猜想 Ansatz $(13)$}\quad
+  \sw{cStruct}{蓝：§2 结构/模向量与阶数计数}\quad
+  \sw{cGold}{金：§2.4 高秩猜想}\quad
+  \sw{cOut}{青：§3 展望/开放}}\\[1pt]
+  \makebox[27.9cm][c]{\textcolor{cExact}{\textbf{实线 18 条}}：直接定义/推导/精确或经验证据/数据读出}\\[1pt]
+  \makebox[27.9cm][c]{\textcolor{cStruct}{\textbf{虚线 18 条}}：猜想性 Ansatz 与阶数预测、§2.4 猜想空间的外推与阶数预测（E19--E26、E28、E30）、§3 展望/开放（E31--E36）}\\[1pt]
+  \makebox[27.9cm][c]{灰字 pN：底本 PDF 页序\quad Nxx 对应 \texttt{\textbackslash node (Nxx)}，Exx 对应 \texttt{\% Exx}\quad 与《02-论证地图》节点表/边表逐项一致}};
+
+% ============ 边 E01--E36（与论证地图第四节边表一一对应）============
+
+% ---- 工具链与 §1 a1 证据 ----
+\draw[ar] (N01) -- node[midway, above=1pt, elabel] {E01} (N02); % E01
+\draw[ar] (N02) -- node[midway, above=1pt, elabel] {E02} (N03); % E02
+\draw[ar] (N03) -- node[midway, above=1pt, elabel] {E03} (N04); % E03
+\draw[ar] (N02) -- node[midway, above left=0.3pt, elabel] {E04} (N05); % E04
+\draw[ar] ([xshift=-0.85cm]N03.south) -- node[midway, above left=0.3pt, elabel] {E05} ([xshift=0.95cm]N05.north); % E05
+\draw[ar] (N05) -- node[midway, above=1pt, elabel] {E06} (N06); % E06
+\draw[ar2] (N06) -- node[midway, above=1pt, elabel] {E07} (N07); % E07
+\draw[ar2, rounded corners=3pt] (N07.west) -- (9.87,-2.88) -- node[pos=0.55, left=0.4pt, elabel] {E08} (9.87,-8.64) -- (N14.west); % E08
+
+% ---- 工具箱 -> 结构理论，以及结构理论内部 ----
+\draw[ar, rounded corners=3pt] ([xshift=-1.15cm]N03.south) -- (9.66,-1.44) -- (9.66,-4.25) -- (7.25,-4.25) -- (N11.north); % E09
+\node[elabel] at (8.55,-4.06) {E09}; % label E09
+\draw[ar, rounded corners=3pt] (N04.west) -- (14.72,0) -- (14.72,-4.55) -- (8.30,-4.55) -- ([xshift=1.05cm]N11.north); % E10
+\node[elabel] at (14.42,-2.25) {E10}; % label E10
+\draw[ar, rounded corners=3pt] ([xshift=-1.20cm]N11.north) -- (6.05,-4.02) -- (3.10,-4.02) -- ([xshift=0.70cm]N12.north); % E11
+\node[elabel] at (3.95,-4.17) {E11}; % label E11
+\draw[ar] (N05) -- node[midway, right=1pt, elabel] {E12} (N12); % E12
+\draw[ar] (N11) -- node[midway, above=1pt, elabel] {E13} (N13); % E13
+\draw[ar, rounded corners=3pt] ([xshift=0.75cm]N11.south) -- (8.00,-7.02) -- (10.90,-7.02) -- ([xshift=-1.20cm]N14.north); % E14
+\node[elabel] at (9.25,-7.25) {E14}; % label E14
+
+% ---- 工具箱 -> a2 / a3 / N=4；a2 -> 第一组猜想；a3/N=4 数据 ----
+\draw[ar] ([xshift=0.55cm]N03.south) -- node[midway, above right=0.3pt, elabel] {E15} ([xshift=-1.0cm]N08.north); % E15
+\draw[ar] (N08) -- node[midway, right=1pt, elabel] {E16} (N15); % E16
+\draw[ar] ([xshift=1.25cm]N03.south) -- node[midway, above right=0.4pt, elabel] {E17} ([xshift=-1.55cm]N09.north); % E17
+\draw[ar] ([xshift=1.50cm]N03.south) -- node[midway, above right=0.4pt, elabel] {E18} ([xshift=-1.55cm]N10.north); % E18
+
+% ---- a2 高秩猜想链（金，虚线）----
+\draw[ar2] (N15) -- (N16); % E19
+\node[elabel] at (17.30,-7.43) {E19}; % label E19
+\draw[ar2] (N16) -- node[midway, above=1pt, elabel] {E20} (N17); % E20
+\draw[ar2] ([xshift=1.45cm]N15.south) -- ([xshift=-1.0cm]N18.north); % E21
+\node[elabel] at (21.00,-7.25) {E21}; % label E21
+\draw[ar2] (N17) -- node[midway, above=1pt, elabel] {E22} (N18); % E22
+\draw[ar2] (N16) -- node[midway, right=1pt, elabel] {E23} (N19); % E23
+\draw[ar2] (N17) -- node[midway, above left=0.3pt, elabel] {E24} (N19); % E24
+\draw[ar2] (N19) -- node[midway, above=1pt, elabel] {E25} (N20); % E25
+\draw[ar2, rounded corners=3pt] ([xshift=3.40cm]N14.south) -- node[pos=0.55, below=0.5pt, elabel] {E26} ([xshift=-1.80cm]N20.north); % E26
+
+% ---- a3 与 N=4 空间 -> 阶数预测 ----
+\draw[ar] (N09) -- node[midway, right=1pt, elabel] {E27} (N21); % E27
+\draw[ar2, rounded corners=3pt] ([xshift=1.10cm]N14.north) -- (13.20,-7.05) -- (20.40,-7.05) -- ([xshift=-1.40cm]N21.south); % E28
+\node[elabel] at (15.10,-7.25) {E28}; % label E28
+\draw[ar] (N10) -- node[midway, right=1pt, elabel] {E29} (N22); % E29
+\draw[ar2, rounded corners=3pt] ([xshift=1.40cm]N14.north) -- (13.50,-6.88) -- (25.40,-6.88) -- ([xshift=-1.25cm]N22.south); % E30
+\node[elabel] at (24.35,-7.11) {E30}; % label E30
+
+% ---- 结构理论 -> 展望，以及 §3 展望/开放（青，虚线）----
+\draw[ar2] ([xshift=-0.65cm]N11.south) -- node[midway, right=1pt, elabel] {E31} ([xshift=-0.65cm]N23.north); % E31
+\draw[ar2, rounded corners=3pt] ([xshift=-1.55cm]N02.south) -- (4.90,-1.44) -- (4.90,-8.64) -- (N24.east); % E32
+\node[elabel] at (4.90,-4.36) {E32}; % label E32
+\draw[ar2, rounded corners=3pt] (N05.west) -- (-0.20,-2.88) -- node[pos=0.56, left=0.4pt, elabel] {E33} (-0.20,-11.52) -- (N25.west); % E33
+\draw[ar2, rounded corners=3pt] ([xshift=-1.90cm]N02.south) -- (4.65,-1.44) -- (4.65,-11.52) -- (N26.west); % E34
+\node[elabel] at (4.65,-7.15) {E34}; % label E34
+\draw[ar2] (N23) -- node[midway, right=1pt, elabel] {E35} (N26); % E35
+\draw[ar2] (N24) -- node[midway, above left=0.3pt, elabel] {E36} (N26); % E36
+
+\end{tikzpicture}
+\end{document}
