@@ -1,0 +1,332 @@
+% !TEX program = xelatex
+% BLK-016 · Yale Georgetown? No: Geometric Langlands course, p01 (blackboard) · B-level unverified notes.
+% Source: public Bilibili BV1CpQPByE9d p1; large-v3 ASR 170 raw utterances -> 170 aligned blocks.
+% Every attributed view carries a real video timestamp [t=hh:mm:ss].
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.65em}
+\linespread{1.13}
+\setlength{\parskip}{0.16em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\setlength{\LTpre}{0.30em}
+\setlength{\LTpost}{0.30em}
+\newcommand{\tv}[1]{{\small\textcolor{black!58}{[t=#1]}}\allowbreak}
+\newcommand{\zm}[1]{\par\smallskip\noindent{\color{black!58}\small\textbf{整理者按：}#1}\par\smallskip}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Loc}{\operatorname{LocSys}}
+\newcommand{\Coh}{\operatorname{QCoh}}
+\newcommand{\Ind}{\operatorname{IndCoh}}
+\newcommand{\Dmod}{\operatorname{D\!-\!mod}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Nilp}{\operatorname{Nilp}}
+\newcommand{\triv}{\operatorname{triv}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\coh}{\mathcal O}
+\title{\bfseries 谱作用、Whittaker 系数与几何 Langlands 函子的构造\\[4pt]
+\large Spectral Actions, Whittaker Coefficients, and the Construction of the Geometric Langlands Functor\\[8pt]
+\normalsize BLK-016 · Yale《几何对应理论》第 1/6 讲 · 中译讲记 v1.0 · 质量等级 B（可用待校）}
+\author{\small 讲者（间接核对，待人工复核）：Sam Raskin，Yale University\\[2pt]
+\small 整理：数译 · 视频语料队列值班代理（据公开录像的 ASR 与黑板探针帧整理）}
+\date{上传日 2026-04-10 \quad 整理日期 2026-12-23 \quad 版本 v1.0}
+
+\begin{document}
+\maketitle
+
+\section{元数据摘要}
+
+\begin{center}\small
+\begin{longtable}{@{}p{0.145\linewidth}p{0.81\linewidth}@{}}
+\toprule
+编号 & BLK-016（黑板课；实体绿黑板手写，非投屏幻灯片） \\
+题名 & B 站合集题名 “Yale《几何对应理论》| Geometric Langlands”；本 P 标题 “代数曲线平直丛与伽罗瓦表示”（上传者所加）。本讲实际主线是谱作用、Whittaker 系数与 Langlands 函子的构造 \\
+讲者/机构 & Sam Raskin / Yale University（\textbf{待人工复核}：B 站页面未署讲者；Yale 2025--2026 研究生课程表列 MATH 7450a \emph{Introduction to Geometric Langlands} 由 Sam Raskin 讲授，讲者 CV 列 2023 年起在 Yale；这是外部间接对应，不是从录像中听得的自我介绍） \\
+场合 & Yale 的几何 Langlands 课程；本讲是 6 P 转载的第 1 P，内容承接“上次”的课 \\
+日期 & 页面 \texttt{pubdate}=2026-04-10 23:02:44（Asia/Shanghai，上传日）；录像/授课日页面未载 \\
+来源 & Bilibili 公开转载 \texttt{BV1CpQPByE9d}，p=1，cid \texttt{37395957316}，aid \texttt{116380946993573}；UP 主“science中英课程资源”，\texttt{copyright=3}，API 的 \texttt{no\_reprint=0} \\
+时长 & 页面 6454 s（01:47:34）；PyAV 实测视频流 6453.733 s；音轨实测 6453.74 s \\
+形态与画质 & 1280$\times$720、25 fps 级公开 DASH，H.264 视频 468 kbps + AAC 音轨约 137 kbps。抽 14 张探针帧（分散 00:00:30--01:43:00），整理者目检其中 8 张：全程多块绿色实体黑板，讲师在板前书写，无投屏讲义。画面有 “science中英课程资源\,bilibili” 水印和录制源自带的双语硬字幕；硬字幕不在本条目权利范围，也未被采用为底本 \\
+语言 & 音轨英语；讲记、译文为简体中文；每块保留 \texttt{en\_raw}（原始 ASR）、\texttt{en}（语境轻校）、\texttt{zh}（全译）三层 \\
+语料规模 & large-v3 原始 ASR 170 段、约 10184 词（仅计原始输出）$\to$ 170 个时间连续块；15 个主题时间段；术语 72 条（仓内可复用 ID 53 条、本条目新增 19 条）；1 份全量英中 JSONL；1 份中文全译；本讲记 8 节 \\
+提取日期 & 2026-12-23 \\
+工具链 & 匿名公开 Bilibili playurl $\to$ 自写可断点 \texttt{fetch.py}（\texttt{pip.\_vendor.requests} 备选，CDN 回退）$\to$ PyAV 抽帧 / 解码 $\to$ faster-whisper large-v3（CUDA float16，\texttt{BLK\_BATCH=2}，4 段 $\times$ 1800 s，beam 5，VAD，带术语提示，逐段落盘）$\to$ \texttt{segment.py} $\to$ 8 组人工/模型逐块轻校与中译 $\to$ \texttt{export\_corpus.py} $\to$ XeLaTeX/ctexart $\to$ \texttt{check\_all.py} \\
+质量等级 & \textbf{B（可用待校，未达 A）}：ASR 原始段未经回听；英文为最小必要语境轻校，中文为逐块模型全译；亲看 8 张探针帧判形态并读少量黑板字；未逐句听校、未做 30 处逐符号板书核对 \\
+权利与边界 & 原录像、黑板书与画面硬字幕版权归原作者/权利人，B 站为公开转载而非开放许可；本条目只发布自产中文讲记、同义整理时间轴、术语表、轻校英文/中译语料及脚本。录像、音轨、探针帧、原始 ASR 工作文件只留本条目 \texttt{\_local/}（已 gitignore）；不转载帧图，不改 \texttt{datasets/}、\texttt{08\_source\_code/} \\
+复核 & 自动闸门与计数见 \texttt{source/verification.txt}、\texttt{source/metadata.json}。B 级只宜作检索线索；引用讲者原话、公式或定理前须回原录像相应时间；讲者身份与若干记号仍需人工复核 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\zm{这是根据公开录像音轨的机器转写与少量黑板抽帧整理的\textbf{上课讲记}，不是讲者审定的逐字稿，也不是官方讲义。全文 \texttt{[t=hh:mm:ss]} 均指向 \texttt{BV1CpQPByE9d} 的 p=1。凡“讲者指出/说/提醒”均是据录音转写的转述；凡“整理者按/示意”是整理者的结构说明或编排，不归给讲者。ASR 对专名和范畴记号误识较多（例如 de Rham、étale、QCoh、IndCoh、$\mathrm{Rep}(G^{\vee})^{\mathrm{Ran}}$、$\rho^{\vee}$ 等）；轻校以逐块可检的英文和译注为准，拿不准处保留 ``[?]''，不把猜测写成讲者的公式。}
+
+\section{导读}
+
+\noindent 本讲从回顾几何 Langlands 的三种实现（de Rham、Betti、étale）与 Hecke 对称出发，把“同时对角化 Hecke 算子”的直觉提升为范畴问题：点上的局部系统给出取值映射，进而产生评估向量丛与谱作用；核心谱问题问 Hecke 作用是否经谱侧的拟凝聚层分解。讲者比较 de Rham、Betti、étale 三种答案及幂零奇异支撑的角色，引入 Whittaker 系数与正规化，用自对偶和首 Whittaker 系数造出粗 Langlands 函子，再讨论它到带幂零支撑的归纳凝聚层范畴的精细提升；最后把几何 Langlands 猜想表述为三种设定下所得函子是等价。\tv{00:00:32}\tv{00:20:14}\tv{00:57:27}\tv{01:25:42}\tv{01:46:38}
+
+\section{论证线：八步}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 回顾：de Rham、Betti、étale 三种世界分别以 D-模、复拓扑层、étale 层为“层”的载体；在每个点贴表示得到 Hecke 函子，重合点处张量，权重层积分后得到 $\Rep(G^{\vee})^{\Ran}$ 的作用。\tv{00:00:32}\tv{00:01:40}\tv{00:03:20}
+\item 引入对称幺半函子 $\mathrm{LocSpec}$（音形待核）到 $\Coh(\Loc_{G^{\vee}}(X))$；点 $x$ 给出取值映射，表示 $V$ 给出评估向量丛，三种世界各有 Tannakian 或拉回描述。\tv{00:04:50}\tv{00:07:18}\tv{00:11:08}
+\item 取表示组与 $X^I$ 上的权重层，张量评估丛并配对取上同调，构造谱作用；随后问它是否经 $\Coh(\Loc_{G^{\vee}}(X))$ 分解，也就是把 Hecke 作用谱化。\tv{00:17:30}\tv{00:20:14}\tv{00:21:28}
+\item de Rham 的答案是 Drinfeld--Gaitsgory 定理的“是”；Betti/étale 须限制到幂零奇异支撑的层 $\operatorname{Shv}_{\Nilp}$，它是谱分解成立的最大子范畴，也是 LocSpec 核的零化子；Nadler--Yun 给一方向，本讲提另一方向。\tv{00:28:17}\tv{00:30:00}\tv{00:32:15}
+\item de Rham 的 $\Dmod_{\Nilp}(\Bun_G)$ 可由扩域 $k'/k$ 上局部系统 $\sigma$ 的摩天层 Hecke 算子 $P_\sigma$ 的像生成；遗忘到 $k$ 可能失去 holonomic 性。讲者据此阐明特征零下三种几何 Langlands 猜想的“等价原则”。\tv{00:37:32}\tv{00:44:54}\tv{00:50:54}
+\item Whittaker 系数 $\mathrm{coef}$ 是模形式首 Fourier 系数 $a_1$ 的几何类比：用 $\Bun_N$、扭 $T$-丛、Borel/幂幺根基、余根和 $\rho^\vee$、Dynkin 图的 $\psi_i$ 与指数 D-模把“沿指数函数积分”实现为取上同调；在 Betti/étale 则用 $G_m$ 商与 Kirillov 模型。\tv{00:57:27}\tv{00:58:06}\tv{00:59:38}\tv{01:05:36}\tv{01:08:31}
+\item Whittaker 正规化令系数函子对应谱侧整体截面，像经典 $a_1=1$ 固定 Hecke 本征形式；$G_m$ 玩具例中范畴化 Fourier 变换取平凡局部系统的纤维、对偶于谱侧整体截面。de Rham 的 Poincaré/Whittaker 层可显式写，Betti/étale 由左右伴随得到，后者难直接计算。\tv{01:12:09}\tv{01:15:21}\tv{01:19:28}\tv{01:20:04}
+\item 用 $\Coh(Y)$ 自对偶、内积 $R\Gamma(Y,F\otimes G)$ 与 $\Delta_*\coh_Y$，把粗 Langlands 函子 $\mathrm{LG}_{\mathrm{coarse}}$ 等价地定义为“先谱作用、再取第一 Whittaker 系数”；它唯一提升为 $\mathrm{LG}:\Dmod(\Bun_G)\to\Ind_{\Nilp}(\Loc_{G^\vee})$ 并把紧对象送到有界下方对象。讲者以紧生成、$D^+$ 和 Whitaker 重建解释其内容，并猜想 Betti/étale 的对应函子也是等价。\tv{01:25:42}\tv{01:29:18}\tv{01:30:05}\tv{01:39:15}\tv{01:46:38}
+\end{enumerate}
+
+\section{主题小节}
+
+\subsection{三种世界与 Hecke 对称：上次课的回顾}
+
+\textbf{本节要回答的问题：}本课程讨论哪一种几何 Langlands 对应？上次已经给出哪些结构，今天为什么从“谱作用”继续？\tv{00:00:00}
+
+讲者说这次要继续讨论几何 Langlands 纲领的“设置”，先问大家有无问题；有人不在场，所以他只回顾一部分昨天的内容，另一部分当时很技术，他不打算全部重讲。\tv{00:00:00} 他回顾的是\textbf{整体、非分歧}几何 Langlands 对应的三种设定。\tv{00:00:32} 第一种是 \textbf{de Rham 世界}，其中“层”取 D-模（ASR 把 de Rham 写成 Doram/Durham 等，以下统一）；第二种是 \textbf{Betti 世界}，层取复拓扑下的层，他提到有时写作 all sheaves，也会加奇异支撑条件；第三种是 \textbf{étale 世界}，即以平展拓扑的层为对象。\tv{00:00:32}\tv{00:01:05}
+
+接着他回顾上次末尾已引入的 \textbf{Hecke 对称}：朴素地说，对每个点 $x$ 与对偶群 $G^{\vee}$ 的每个表示，有一个把 $\Bun_G$ 上层层送回同一范畴的 Hecke 函子；若拿多个点及按点标号的表示，这些操作可以复合。讲者说在点上重合的情形，两个表示可以“塌缩”为张量积；还可用 $X^n$ 上关于变量 $x_1,\dots,x_n$ 的可构造层（或任意层）给构造加权并积分掉这些变量。\tv{00:01:40}\tv{00:02:13}\tv{00:02:51}\tv{00:03:20} 这种加强版可概括为：有源范畴 $\Rep(G^{\vee})^{\Ran}$ 作用在 $\Bun_G$ 上的层范畴。\tv{00:03:20}
+
+\noindent\textbf{这一节留下的东西：}三种可实现“层”的世界；Hecke 函子的点—表示标号及其可复合、张量化、积分化；作用源为 $\Rep(G^{\vee})^{\Ran}$，今天的主角是这一作用如何被谱侧解释。
+
+\subsection{局部—整体图景：LocSpec 与评估向量丛}
+
+\textbf{本节要回答的问题：}一个整体局部系统怎样在点上取值？这个取值过程如何变成一个对称幺半函子，并给出谱侧的评估丛？\tv{00:03:54}
+
+简短问答后，讲者宣布今天从 \textbf{谱作用}（spectral actions）开始。\tv{00:03:54} 在三种语境里都有相应的局部系统空间；有一个起重要作用的对称幺半函子，讲者读作近似 “LocSpec”（ASR 音形，记号的准确拼写待核），从上标 Ran 的表示范畴
+\[
+\mathrm{LocSpec}:\ \Rep(G^{\vee})^{\Ran}\longrightarrow \Coh\bigl(\Loc_{G^{\vee}}(X)\bigr)
+\]
+出发。\tv{00:04:50} 讲者先讲直观：给定点 $x_1,\dots,x_n\in X$ 与相应表示，把这些表示在 $\Rep(G^{\vee})^{\Ran}$ 中张量，便得到上次写下的 Hecke 函子背后的对象；再问它对应的谱侧拟凝聚层是什么。\tv{00:05:26}\tv{00:06:04}\tv{00:06:46}
+
+关键观察是：每个点 $x\in X$ 给一个映射，把 $X$ 上局部系统送到该点处的局部系统；在一点取局部系统看似“全都平凡”，但并非典范平凡，实际上该点是分类叠 $BG^{\vee}$。\tv{00:07:18} 讲者用 $G=GL_n$ 解释：$BGL_n$ 的一个点就是一个给定维数的向量空间；若 $\mathcal E$ 是 $X$ 上秩 $n$ 的局部系统，则每个点取纤维得到一个 $n$ 维向量空间。这是非常朴素的构造，却给出函子
+\[
+\Rep(G^{\vee})\longrightarrow\Coh\bigl(\Loc_{G^{\vee}}(X)\times X\bigr),\qquad V\longmapsto \mathcal E_{V,x},
+\]
+讲者称之为在点 $x$ 的\textbf{评估向量丛}（evaluation bundle）。\tv{00:07:55}\tv{00:08:23}\tv{00:09:04}
+
+为什么会从 $\Rep(G^{\vee})^{\Ran}$ 出发？讲者提醒，这个范畴被设计成接收对每个有限集 $I$ 的函子 $\Rep(G^{\vee})^{\otimes I}\to\text{层}$，这些基本函子之间还要有随标记点移动/合并的相容性；严格的相容性他这次略过。\tv{00:09:04}\tv{00:09:45}\tv{00:10:20} 于是可以先有一个\textbf{ tautological 对称幺半函子}，把 $G^{\vee}$ 的表示送到 $X$ 上相应的层。具体有三种情形：\tv{00:11:08}
+
+\begin{itemize}
+\item \textbf{de Rham：}取 $X_{\mathrm{dR}}\to BG^{\vee}$ 的拉回；$X_{\mathrm{dR}}$ 把无限接近的点等同，使其上的拟凝聚层就是 $D$-模。表示先被送到 $X$ 上的层，再扭局部系统并在标记点取纤维；用公式说，先把表示与局部系统组合、扭成 $X$ 上局部系统再取点上的纤维。\tv{00:11:44}\tv{00:12:20}\tv{00:13:07}
+\item \textbf{Betti 与 étale：}有函子 $\Rep(G^{\vee})\to\Coh(\Loc_{G^{\vee}})\otimes\text{局部系统}(X)$ 一类的 Tannakian 描述；尤其在 étale 世界，$\Loc$ 本来就是接收这种右正合对称幺半函子的普适对象。\tv{00:13:45}
+\end{itemize}
+
+有人问能否把 QCoh 换成 IndCoh。讲者说构造本身没有问题：$\Coh$ 落在 $\Ind$ 里，用 IndCoh 语言做也会落回 $\Coh$。\tv{00:14:33} 随后的讨论把这一构造的哲学说得很清楚：评估丛是“局部”的，不知道曲线的整体信息；$\Loc(X)$ 是整体对象，构造是在做某种\textbf{局部到整体的积分/局部化}。讲者说，用局部手段得到 $\Coh(\Loc)$ 较容易，难的是用局部手段得到 $\Ind$；这是学科里反复出现的困难。\tv{00:15:09}\tv{00:15:46}\tv{00:16:19}\tv{00:16:48}
+
+接下来是更正式的装配：把同一评估函子对表示组用多次，在 $X^I$ 上形成若干评估丛的张量；一部分因子用来编码“沿什么积分”的权重层，另一部分与权重层配对，再沿 $X^I$ 的上同调积分掉。\tv{00:17:30}\tv{00:18:05}\tv{00:18:51}\tv{00:19:22} 这样就得到 $\Coh(\Loc_{G^\vee}(X))$ 对 $\Bun_G$ 上层的作用。有人问显式紧生成元，讲者说可取有限组表示、作上述局部化得到 $\Loc$ 上的层、再与 $X^I$ 上紧的可构造层（或 D-模）张量并积分；所得是相当显式的紧生成元。他说不必真的用“手征代数”语言；这里出现的是交换手征代数，并不神秘，只是他习惯那样想。\tv{00:25:02}\tv{00:25:45}\tv{00:26:04}\tv{00:26:33}
+
+\noindent\textbf{这一节留下的东西：}点取值 $\rightsquigarrow$ 评估丛 $\rightsquigarrow$ 沿 $X^I$ 张量—配对—积分 $\rightsquigarrow$ 谱作用；“局部构造、整体目标”的张力，以及为何 $\Coh$ 比 $\Ind$ 容易用局部手段到达。
+
+\subsection{谱问题与三种答案：从 Drinfeld--Gaitsgory 到幂零奇异支撑}
+
+\textbf{本节要回答的问题：}$\Rep(G^{\vee})^{\Ran}$ 的作用能否下降为谱侧拟凝聚层的作用？三种世界各自成立的范围是什么？\tv{00:20:13}
+
+讲者把第一个谱问题写成是非题：$\Rep(G^{\vee})^{\Ran}$ 在 $\Bun_G$ 上层范畴的作用，是否经 $\Coh(\Loc_{G^{\vee}})$ 的作用分解（factor through）？\tv{00:20:13}\tv{00:20:58} 直觉是在某种意义下同时对角化这套作用，就像自守理论中同时对角化所有 Hecke 算子；Langlands 哲学说每个 Hecke 本征值应来自 $\Loc_{G^{\vee}}$ 的一个点。\tv{00:21:28}
+
+一个使问题良定的注记：LocSpec 是\textbf{商函子}（quotient functor）；在 Betti 与 de Rham 世界它甚至有全忠实伴随。\tv{00:22:25} 讲者说证明的难度不在深度；你可以模仿 D-模设定里已有的构造，这个断言里还没有用 Langlands 对偶。他只是觉得不用手征代数很难把证明说出口。\tv{00:23:51}\tv{00:24:21} 在 étale 世界它仍是商函子，但\textbf{没有}伴随：一个原因是单位对象紧，它的像 $\coh$ 在通常代数叠上紧，却在带形式方向的受限/形式化空间上不紧。\tv{00:26:33}\tv{00:27:15}\tv{00:27:39}
+
+\textbf{例一（de Rham）：}答案是肯定的 Drinfeld--Gaitsgory 定理：相应的作用经 $\Coh(\Loc_{G^{\vee}}^{\mathrm{dR}}(X))$ 分解；讲者说这就是 Hecke 本征值的某种互反性。\tv{00:28:17}\tv{00:29:32}
+
+\textbf{例二、三（Betti、étale）：}不是全范畴，而是把 $\operatorname{Shv}_{\Nilp}(\Bun_G)$ 取为 $\operatorname{Shv}(\Bun_G)$ 中由谱作用稳定的最大子范畴；等价地，把 $\Rep(G^{\vee})^{\Ran}\to\Coh(\Loc_{G^{\vee}})$ 的核看作理想，取被该核零化的子范畴，恰好得到 $\operatorname{Shv}_{\Nilp}$。\tv{00:30:00}\tv{00:31:08} 讲者说这是该范畴最方便、拓扑意味很强的描述，不是所有人都喜欢奇异支撑语言。\tv{00:32:15} 这条定理的方向之一是 Nadler--Yun 所证：从奇异支撑定义的 $\operatorname{Shv}_{\Nilp}$ 出发，Hecke 函子送到 $\Bun_G\times X$ 后的对象由 $\Bun_G$ 上层与 $X$ 上局部系统的盒积搭建；这里讲的是大致相反的蕴含：Hecke 函子下具该性质就已在 $\operatorname{Shv}_{\Nilp}$。\tv{00:32:41}\tv{00:33:15}\tv{00:33:45}
+
+随后是听众问答。讲者提醒 étale 情形需要剩余特征 $p$ 足够大，对 $GL_n$ 通常 $p>n$ 即可；界的存在是因为很小特征下幂零锥的坏行为（例如 $\mathfrak{sl}_2$、特征 2 时不知道幂零锥是否 Lagrangian，连维数界也不清楚——他强调这是自己此刻记不清/没准备，不是精确的公开问题综述，并说记得 Faltings 有讨论小素数的文章，可能提到 $SL_2$、$p\ge 3$ 时维数正确）。\tv{00:34:08}\tv{00:34:36}\tv{00:35:17}\tv{00:35:58}\tv{00:36:37} 这些是技术边界的插话，不改变三种设定的主线。
+
+\noindent\textbf{这一节留下的东西：}谱问题；LocSpec 的商性/伴随性；de Rham 的全答案与 Betti/étale 的 $\operatorname{Shv}_{\Nilp}$ 截断。下一节拆解 de Rham 的 $\Dmod_{\Nilp}$。
+
+\subsection{D-mod 的幂零子范畴、扩域局部系统与“等价原则”}
+
+\textbf{本节要回答的问题：}de Rham 的 $\Dmod_{\Nilp}(\Bun_G)$ 怎样刻画与生成？为什么需要允许超越扩域？这与 Betti/étale 的难度比较有什么后果？\tv{00:37:32}
+
+讲者说进一步，de Rham 情形中“带幂零奇异支撑的 D-模”是使 $\Coh(\Loc_{G^{\vee}}^{\mathrm{dR}})$ 经带限制的谱侧作用分解的\textbf{最大子范畴}。\tv{00:37:32}\tv{00:38:36} 他说一个推论是 D-模范畴可由某些来自更小/更大基域的对象生成；随后应听众要求解释“把基域从 $k$ 扩到扩域 $k'/k$”的范畴含义。\tv{00:39:13}\tv{00:39:51} 一个 D-模局部看是 Weyl 代数上的模；从 $k'$ 上的对象可限制成 $k$ 上的对象。反过来，把 $\Dmod(Y)$ 中每个 hom-向量空间张量到 $k'$，相当于把 $k$-线性范畴标量扩张为 $k'$-线性的；这也可看成 $\Vect_{k'}\otimes_{\Vect_k}\Dmod(Y)$。\tv{00:40:33}\tv{00:40:56}\tv{00:41:25} 忘掉 $k'$-线性结构（讲者戏称 oblivion，纪念 Dennis）\textbf{不保持 holonomic}；他说 $b$-function 引理的一个证明机制正是先作超越扩域再在其上操作，有些现象在主域上看不出来。\tv{00:41:26}\tv{00:42:05}\tv{00:43:13}
+
+生成元的来源是谱侧：$\Coh(\Loc_{G^{\vee}}^{\mathrm{dR}})$ 由域值点的摩天层生成，允许超越扩域后，一般点的 $\delta$-层也算域值点。\tv{00:43:47}\tv{00:44:22} 对 $\sigma\in\Loc_{G^{\vee}}(k')$，令 $P_\sigma$ 为对应摩天层 $\delta_\sigma$ 的 Hecke 作用；由于这类摩天层生成谱侧，所有 $P_\sigma$ 的像生成 $\Dmod(\Bun_G)$。\tv{00:44:54}\tv{00:46:03} 构造先在 $k'$ 上进行，再遗忘到 $k$；按设计它落入 $\sigma$ 的 Hecke 特征层。\tv{00:46:03}\tv{00:46:39} 注意 $\sigma$ 只在 $k'$ 上是受限/有限秩局部系统（如 $GL_n$ 时是 $X_{k'}$ 上带联络向量丛），遗忘到 $k$ 后得到的层可能大幅地\textbf{非 holonomic}，未必还是受限谱空间的一个点。\tv{00:47:21} 讲者接着说，刚才的定理保证这些像其实落在 $\Dmod_{\Nilp}$ 中。\tv{00:47:49} 但它们\textbf{不紧}：一般点的摩天层不紧，所以这不能证明紧生成；他将此称为有点奇异的程序。\tv{00:48:45}
+
+同样的想法在 \textbf{Betti} 世界成立：允许系数域 $E'/E$ 的局部系统，从而允许无限秩局部系统但要求幂零奇异支撑（更准确说允许带幂零奇异支撑的弱可构造层）；这些由 $\Bun_G$ 上通常可构造且带幂零奇异支撑的层生成。\tv{00:48:45}\tv{00:49:23}\tv{00:49:56} 一个有限秩的 $E'$-局部系统忘成 $E$-向量空间上的局部系统后可能不再可构造，只弱可构造。\tv{00:50:54}
+
+由此讲者提出他的\textbf{等价原则}（他强调下面不是精确定理陈述，而是从上面的技术提取出的相对难度）：在特征零下，de Rham、Betti 与受限版本的几何 Langlands 猜想大致同样难；若以够用的深度理解三者之一，就理解另外两者。\tv{00:50:54}\tv{00:51:31}\tv{00:52:01}\tv{00:52:44}\tv{00:53:13}\tv{00:53:43}\tv{00:54:17} 中间桥梁正是“允许无限秩”的受限对应：非 holonomic D-模可化到扩域上的有限秩局部系统；而 Betti 的无限秩版本又可化为扩域上的有限秩系统；$k'$ 点基域扩张后在谱侧常成为闭点。\tv{00:54:17}\tv{00:55:16} étale 情形被他放在 Betti 之内（étale 局部系统比 Betti 局部系统少）；他承认这些比较需要一些核查，略超出目前细节。\tv{00:55:49}\tv{00:56:27}\tv{00:56:30}
+
+\noindent\textbf{这一节留下的东西：}$\Dmod_{\Nilp}$ 的局部谱刻画与 $P_\sigma$ 生成；扩域—遗忘带来的弱可构造/非 holonomic；特征零下三种猜想的等价原则。下一节转入 Whittaker 系数。
+
+\subsection{Whittaker 系数：从首 Fourier 系数到指数 D-模}
+
+\textbf{本节要回答的问题：}怎样把经典模形式取第一 Fourier 系数的操作几何化，得到从 $\Bun_G$ 上对象到向量空间的函子？\tv{00:57:27}
+
+讲者先在 de Rham 设定陈述：存在构造出的函子 $\mathrm{coef}:\text{层}(\Bun_G)\to\Vect$。\tv{00:57:27}\tv{00:58:05} 他的类比是全纯模形式 $f=\sum a_n q^n$ 到其第一 Fourier 系数：对 $f$ 沿周期作积分，乘以指数因子 $e^{-2\pi i\tau}$；几何设定中，上半平面由 $\Bun_G$ 类比，指数特征由适当的 Borel Whittaker 数据类比，所谓“系数”就是把函数限制/拉回到某个圆筒上再沿指数特征积分。\tv{00:58:06}\tv{00:59:02}\tv{00:59:38}\tv{01:00:00}\tv{01:00:27}\tv{01:00:56}
+
+具体构件如下（按 ASR 轻校；精确上标和公式以黑板与原文重看为准）。\tv{01:01:25}
+\begin{itemize}
+\item $B$ 是 Borel，$N$ 为其幂幺根基，$T=B/N$。无扭曲的 $\Bun_N$ 可看作诱导 $T$-丛平凡的 $B$-丛；带扭的 $\Bun_{N,\omega}$ 还要乘上由 $\rho^{\vee}(\omega)$ 给出的扭。\tv{01:01:25}\tv{01:02:02}
+\item $\rho^{\vee}:G_m\to T^{\vee}$ 由正余根之和给出；因为 $\omega$ 次数为偶，讲者说可秘密先选一个平方根 $\omega^{1/2}$，并令 $\rho^{\vee}(\omega):=\rho^{\vee}(\omega^{1/2})$（ASR 的 “row check” 即 rho-check；精确的权/丛记法仍需核板书）。\tv{01:02:02}\tv{01:02:38}\tv{01:03:15}
+\item 对 $SL_2$，$\Bun_N$ 是形如 $0\to\coh\to E\to K^{-1}\to0$ 的扩张栈（按讲者所述扩展记号；ASR 的短句不全），带扭版本由同一复形的平移得到，其上同调可用 Serre 对偶化为 $\mathbb A^1$。\tv{01:03:15}\tv{01:03:45}\tv{01:04:11}
+\item 一般地，Dynkin 图的每个简单根 $\alpha_i$ 给出 $N\to\mathbb G_a$，进而给出从 $\Bun_{N,\omega}$ 到带相应扭的 $\Bun_{\mathbb G_a,\omega}\simeq R\Gamma(\omega^{?})[1]$ 的映射，再映到 $\mathbb A^1$ 得特征 $\psi_i$；讲者令 $\psi=\sum_i\psi_i$（ASR 把 Dynkin 写成 Dinkin；具体平移下标待核）。这就是标准的 \textbf{Whittaker 构造}。\tv{01:04:11}\tv{01:05:06}\tv{01:05:36}\tv{01:06:09}
+\item $\mathrm{coef}(F)$ 由 $\Bun_{N,\omega}$ 上适当的拉回 $F$、指数 D-模与沿指数表示的上同调给出；讲者说这是非交换群 Fourier 理论/“第一 Fourier 系数”的类比：对 $\mathbb G_a$ 就是沿“圆”$R/\mathbb Z$ 积分，一般情形要求 $\psi$ 极大非退化。\tv{01:05:36}\tv{01:06:09}\tv{01:06:40}\tv{01:00:27}\tv{01:00:56}
+\item de Rham 的指数 D-模记作 $\mathcal E$（或 $\exp$）：作为 $\coh_{\mathbb A^1}$，联络为 $d-dt$，水平方程即 $f'=f$；讲者说这正是指数函数的代数微分方程，不需要解析定义。\tv{01:07:14}\tv{01:07:47}
+\end{itemize}
+
+问答中有人说另一个（层论）定义有微局部支撑解释；讲者答是，但这次不展开。\tv{01:07:47}\tv{01:08:30} 他补充 Betti/étale 也能做：把 $\Bun_{N,\omega}$ 再商去经 $\rho^\vee$ 作用的 $\mathbb G_m$，得到映到 $\Bun_G$ 与 $\mathbb G_m$-方向的图；用 pull--push、$j_!$ 常值层与 $\operatorname{Hom}$ 等操作，取相应群上的上同调。由于一般没有指数局部系统，这种 \textbf{Kirillov 模型} 是绕开“指数层不存在”的办法；相关细节被提问打断，讲者说他之前也曾在别处讲混，会想清楚再答。\tv{01:08:31}\tv{01:09:16}\tv{01:09:57}\tv{01:10:20}\tv{01:10:55}\tv{01:12:09}
+
+\noindent\textbf{这一节留下的东西：}$\mathrm{coef}$ 的模形式动机；$\Bun_N$、$\Bun_{N,\omega}$、$\rho^\vee$、$\psi_i$ 与指数 D-模的几何 Whittaker 数据；Betti/étale 的 Kirillov 描述。具体公式多处是 ASR 破碎处，本讲记只给结构，不冒充逐符号板书。
+
+\subsection{Whittaker 正规化、谱侧整体截面与 \texorpdfstring{$G_m$}{G\_m} 玩具例}
+
+\textbf{本节要回答的问题：}Whittaker 系数在几何 Langlands 猜想的表述中起什么规范作用？为什么取“第一系数”能固定线丛歧义？\tv{01:12:09}
+
+讲者说学科的一个基本期待是：在某设定下，带适当装饰的 $\Bun_G$ 上层等价于谱侧某种凝聚/拟凝聚层；系数函子 $\mathrm{coef}$ 对应谱侧的\textbf{整体截面}函子。这就是几何 Langlands 的 \textbf{Whittaker 正规化}。\tv{01:12:09}\tv{01:12:46}\tv{01:13:13} 经典类比是：Hecke 本征形式先只确定到标量，人们用 $a_1=1$ 固定每个本征空间中的代表；几何中选出一个 Hecke 本征层时也有张量线丛（或整体截面/平移）的歧义，系数函子的规范把它消掉。\tv{01:12:46}\tv{01:13:13}\tv{01:13:41}\tv{01:14:16}
+
+听众问：谱侧范畴的自同构是否正是张量线丛？讲者说 $\Coh$-线性自同构把紧/完美对象送到紧/完美对象，因而由张量某个线丛给出；de Rham/Betti 较温和，受限世界较严重。\tv{01:14:18}\tv{01:14:48}\tv{01:15:20} 更精确地，若把线丛张量也看作自同构，它可由“谁被送到 $\coh$”来固定；把 $\mathrm{coef}$ 作为附加数据后，$\Coh$ 线性自同构必须固定 $\coh$，于是自同构群平凡，甚至可缩。\tv{01:17:03}\tv{01:17:31}\tv{01:17:38}\tv{01:18:14}
+
+\textbf{$G=G_m$ 玩具例：}这时 $\Bun_{G_m}$ 上层对应 $G_m$ 的局部系统的拟凝聚层；实际上是一个\textbf{范畴化 Fourier 变换}。系数函子取“在平凡局部系统处的纤维”；此时 $\Bun_N$ 是一点，特征为零映射，因此构造没有额外扭曲，系数函子就是到 $\Vect$ 的映射；谱侧对偶是取整体截面。换言之，Fourier 变换下“在单位处取值”对偶于“在对偶群上求和”；正是它正规化谱问题，并且讲者强调这实质地推广到非交换群。\tv{01:15:21}\tv{01:15:51}\tv{01:16:15}\tv{01:16:35}\tv{01:17:03}\tv{01:17:31}\tv{01:18:14}
+
+\noindent\textbf{这一节留下的东西：}“正规化”不只是记号选择，而是用谱侧整体截面对偶地固定线丛歧义；$G_m$ 例子显示为何单位取值/整体截面是 Fourier 对偶的一对。
+
+\subsection{Poincaré/Whittaker 层与粗 Langlands 函子}
+
+\textbf{本节要回答的问题：}怎样不靠抽象猜测定出满足指定性质的谱侧层？粗 Langlands 函子如何在自对偶形式下由谱作用与 Whittaker 系数造出？\tv{01:18:16}
+
+de Rham 设定中，讲者把 \textbf{Poincaré 层}定义为前述系数函子的上表示对象：取指数 D-模及适当的对偶运算（ASR 作 “upper star, exponential”；精确的 $!$/$*$ 与上标公式待核），使 $\operatorname{Hom}(\mathcal P,\,-)$ 表示 $\mathrm{coef}$。\tv{01:19:28}\tv{01:20:03} 他说 Poincaré 层有时也叫 \textbf{Whittaker 层}，只是术语的归一化不同。\tv{01:20:04}
+
+在 Betti 世界，把 $\operatorname{Shv}_{\Nilp}(\Bun_G)$ 嵌入到 $\operatorname{Shv}(\Bun_G)$；先作出“大 Poincaré 层”（讲者临时叫法），该嵌入有左伴随，把左伴随作用于大对象得到所需的 Whittaker 对象（讲者称也可理解为对偶地取另一个伴随方向；Betti 是左伴随、étale 是右伴随，他打趣说“规则不是我定的”）。\tv{01:20:04}\tv{01:20:39}\tv{01:21:15}\tv{01:21:23}\tv{01:22:07} 在几何 Langlands 等价下，这个 Whittaker 对象对应谱侧的 $\coh$，正如对偶地 $\coh$ 上表示谱侧整体截面。\tv{01:22:07}
+
+一个重要的技术提醒：de Rham 的 Poincaré 层可写得很简单，从公式一眼能看出是指数 D-模与对偶；但 Betti/étale 中经过伴随得到的对应物非常复杂。\tv{01:22:07}\tv{01:22:39}\tv{01:22:40}\tv{01:23:04} 听众追问：在 $GL_2$、$SL_2$ 等小秩群难道不能直接算吗？讲者说他只是在抱怨，不是精确命题；即便这些群也存在他知道如何表述、却不知道如何直接证明的 $A=B$ 型陈述，没有令他满意的直接计算/简单刻画；当然也有相当显式的描述，只是仍复杂。\tv{01:23:31}\tv{01:23:58}\tv{01:24:26}\tv{01:24:42}\tv{01:25:42}
+
+接着进入构造。讲者先讲 de Rham：要造一个函子，他称其为\textbf{粗 Langlands 函子}
+\[
+\mathrm{LG}_{\mathrm{coarse}}:\ \Dmod(\Bun_G)\longrightarrow\Coh\bigl(\Loc_{G^\vee}^{\mathrm{dR}}(X)\bigr).
+\]
+“粗”是因为它不应该是等价，而应有核；这正是 QCoh 与 IndCoh 的区别。\tv{01:25:42}\tv{01:26:17}
+
+工具是范畴对偶。对合适的代数叠 $Y$，$\Coh(Y)$ 自对偶：内积把 $(F,G)$ 送到 $R\Gamma(Y,F\otimes G)$；为验证非退化给余求值，即给出 $(F,G)$ 的配对核。因 $\Coh(Y\times Y)$ 的对象可见于张量，余求值取对角层的 $\Delta_*\coh_Y$（$\Delta_*$ 或 $\Delta^!$ 的归一化在口述中未逐一区分）。讲者用有限集情形类比：把 $\Coh(Y)$ 换成函数代数，配对就是逐点乘再求和，$\delta$ 给出点积公式。\tv{01:26:17}\tv{01:26:58}\tv{01:27:34}\tv{01:28:00}\tv{01:28:31}\tv{01:28:31}\tv{01:29:16}
+
+由自对偶，给 $\mathrm{LG}_{\mathrm{coarse}}$ 等价于给一个双函子
+\[
+\Coh\bigl(\Loc_{G^\vee}^{\mathrm{dR}}(X)\bigr)\otimes\Dmod(\Bun_G)\longrightarrow\Vect .
+\]
+讲者选择的是：先作已构造的\textbf{谱作用}，再取\textbf{第一 Whittaker 系数}；这样得到一个配对，因此得到 LG 粗函子。\tv{01:29:18}\tv{01:29:56}
+
+\noindent\textbf{这一节留下的东西：}两个显式/半显式的 Whittaker 对象（de Rham 由指数公式，Betti/étale 由伴随）；粗 LG 的“自对偶 + 配对”构造，以及它的两个输入正是谱作用与第一 Whittaker 系数。
+
+\subsection{精细 Langlands 函子、紧生成与 Whitaker 重建}
+
+\textbf{本节要回答的问题：}为什么粗函子的两个输入已经唯一决定它？到 IndCoh 的提升需要什么额外内容？讲者为何说 Whittaker 模型在几何范畴中承载了更多信息？\tv{01:30:05}
+
+讲者说展开定义后，LG 粗函子是唯一满足交换图的 $\Coh(\Loc_{G^\vee}^{\mathrm{dR}})$-线性函子；图的两条路分别由谱作用与第一 Whittaker 系数给出。换言之，几何 Langlands 目前讲到的\textbf{两个 ingredient 已足以刻画粗函子}。\tv{01:30:05}\tv{01:31:20}\tv{01:31:56} 接着给更精确的存在性：存在唯一的函子 $\mathrm{LG}$ 取值于 $\Ind_{\Nilp}$，它投影/映到粗函子，并具有如下性质：$\Dmod(\Bun_G)$ 的紧对象被送到有界下方（$D^+$）的对象。具体到 $\Ind$ 还是 $\Coh$ 的归一化是口述，精确上标待核；他说的实质是唯一提升。\tv{01:32:40}\tv{01:33:09}\tv{01:33:57}
+
+听众问是否需要显式假设 $\Coh(\Loc)$-线性，讲者说线性自动：只需检查完美复形，不能失败。\tv{01:34:40}\tv{01:35:03} 他的“更强的废话”是：即便事先不知道紧对象被送到紧对象（那会自动有界下方），仅知道这个函子也把问题良定；每个紧对象在谱侧的像要等于相应的幂零子范畴，就是几何 Langlands 的陈述。但存在性并非形式：要证函子延拓到大范畴，仍需对 $\operatorname{Hom}$/上同调以及层的第一 Whittaker 系数作真正估计；只是一旦知道在紧对象上的行为，延拓方式由紧生成唯一确定。\tv{01:35:03}\tv{01:35:24}\tv{01:35:58}\tv{01:36:33}\tv{01:36:34}\tv{01:37:07}
+
+讲者说这里有两个层次：(i) 若几何 Langlands 只当作\textbf{小对象（紧对象）上的等价}，则 $\mathrm{LG}_{\mathrm{coarse}}$ 单独已足以刻画，不需其他输入；(ii) 但他不想只处理小对象，否则不能自由作各种函子、证各种定理，所以要把大范畴的函子写出来。\tv{01:38:15}\tv{01:38:42}\tv{01:39:13} 所用的紧生成性归功于 \textbf{Drinfeld--Gaitsgory}：$\Dmod(\Bun_G)$ 紧生成，这比听起来更深刻。紧生成范畴的泛性质说，给 $\mathrm{LG}$ 等价于给它在一组紧生成元上的限制；$\Ind_{\Nilp}$ 中若干有界对偶/完美对象的知识在这里用到。\tv{01:39:15}\tv{01:39:59}\tv{01:40:33}\tv{01:41:04}\tv{01:41:31}
+
+接下来讲者提出他特别看重的点：与经典自守形式相比，这里的函子记录了 D-模的\textbf{所有 Whittaker 系数}；这些数据实质上是“用各种 sheaf/Hecke 函子作用后再取基本 Whittaker 系数”得到的。他能把这一过程与 \textbf{Kazhdan--Lusztig 理论}对仿射 Hecke 代数/表示的解释联系起来，并提到 \textbf{Bezrukavnikov} 及其合作者把它大幅推进；其中重建的起点正是 Whitaker 模型。\tv{01:41:31}\tv{01:41:57}\tv{01:42:14}\tv{01:42:42}\tv{01:43:10}\tv{01:43:43} 注意：ASR 把 Kazhdan--Lusztig 等名字严重误听（出现 Kesselman--Schleicher、Kashtan Lustig、Bezir Kovnikov 等音形），以上人名为据数学语境的轻校，具体那句话的措辞带不确定性；$T$-结构、“大对象 vs 小对象”的机制他描述为\textbf{本质上同类}，但说“大概没有按那个方式写下来”，并非定理的直接引用。\tv{01:43:43}\tv{01:44:01}\tv{01:44:54}\tv{01:45:41}\tv{01:46:04}\tv{01:46:38}
+
+他补充：存在性实际上还表明紧对象映到\textbf{有界}导出范畴，而不只是有界下方；区别在于是否允许无限余连通对象。听众确认 $D^+$ 是通常的（终将余连通、下方有界）含义。\tv{01:44:01}\tv{01:45:41}\tv{01:46:38} 对 $p$-adic 群专家，他指出这种从 Whittaker 模型重建一切的现象在几何范畴里比经典理论承载更多信息；经典 Langlands 中人们熟知 Whitaker 模型并不能做所有事（例如系数函子可能把常数层等送到零，滤掉非 tempered/反 tempered，只穿过 tempered 部分），但这里的范畴机制不需要以那种方式受此限制。\tv{01:41:57}\tv{01:42:14}\tv{01:42:42}\tv{01:43:10}\tv{01:45:41}\tv{01:46:04}\tv{01:46:38}
+
+最后，他说 \textbf{étale 与 Betti 情形同样}得到这些 Langlands 函子；几何 Langlands 猜想说这些函子分别是等价。\tv{01:46:38}\tv{01:47:18} 他提前约十分钟下课，约定下次继续。\tv{01:47:18}\tv{01:47:26}
+
+\noindent\textbf{这一节留下的东西：}粗函子由两输入唯一决定；精细 LG 的存在唯一提升与紧/有界下方性；紧生成使问题可降到紧对象；所有 Whittaker 系数构成可重建对象的丰富数据；三种设定下的等价猜想。严格的三角/上标公式不在 B 级笔记的可靠范围内。
+
+\section{讲者留下的问题与明确的不确定处}
+
+讲者这一讲以综述与构造为主，没有一个“今后待办列表”式的结尾；以下是他在问答中\textbf{明确表示自己此刻不知道/不记得或认为没有直接证明}的点，均按录像时间给出，不把它们扩大成学术界的公开问题清单。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{很小特征下的幂零锥：}在特征 2 的 $SL_2$ 等情形，讲者说他不知道幂零锥是否 Lagrangian、连维数界也不清楚；他明确说此刻记不清、未为报告核查，并仅凭记忆提到 Faltings 讨论过小素数，可能知道 $SL_2$、$p\ge3$ 的维数情况，但不确定该文是否回答了所问问题。\tv{00:34:08}\tv{00:34:36}\tv{00:35:17}\tv{00:35:58}\tv{00:36:37}
+\item \textbf{Whittaker 对象的直接计算：}对 Betti/étale 中Poincaré/Whittaker 层，讲者说即使小秩 $GL_2$/$SL_2$ 也有他知道陈述、却不知道如何直接证明的“$A=B$”型结论；没有让他满意的简单/显式刻画。他强调这是关于“我不知如何直接算”的抱怨，不是严格数学命题。\tv{01:23:04}\tv{01:23:31}\tv{01:23:58}\tv{01:24:26}\tv{01:24:42}\tv{01:25:42}
+\item \textbf{更显式的描述/更简单的结构：}有人问是否存在更显式的陈述，讲者说“当然不知道任何这类断言”，也不认为那个方向就是合适的问题框架。\tv{01:35:58}\tv{01:36:33}\tv{01:36:34}\tv{01:37:07}
+\end{enumerate}
+
+\section{关键术语与记号（节选；全表见 \texttt{source/terms.tsv}）}
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.250\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.185\linewidth}@{}}
+\toprule
+英文/原文 & 中文 & 仓内术语号 & 本讲位置/备注 \\
+\midrule
+\endhead
+de Rham / Betti / étale & 不译；三种实现 & 新增 / 新增 / T2213 & \tv{00:00:32} \\
+local system & 局部系统 & T1180 & \tv{00:04:50} \\
+symmetric monoidal functor & 对称幺半函子 & T1947 & LocSpec \tv{00:04:50} \\
+evaluation bundle & 评估丛 & 新增 & \tv{00:08:23} \\
+singular support & 奇异支撑 & T1784 & \tv{00:30:00} \\
+nilpotent singular support & 幂零奇异支撑 & T1332 & Shv$_{\Nilp}$ \tv{00:30:00} \\
+nilpotent cone & 幂零锥 & T1328 & \tv{00:34:36} \\
+non-holonomic & 非完整 & 新增 & 遗忘函子 \tv{00:41:26} \\
+D-module & D-模 & T0454 & 三种世界之一 \tv{00:00:32} \\
+quasi-coherent sheaves / QCoh & 拟凝聚层 & T1564 & 谱侧 \tv{00:04:50} \\
+ind-coherent sheaves / IndCoh & 归纳凝聚层 & T0997 & \tv{00:14:33} \\
+compact object / compactly generated & 紧对象 / 紧生成 & T0338 / T0343 & \tv{01:39:15} \\
+perfect complex & 完美复形 & T1436 & \tv{01:34:40} \\
+Hecke operator / functor & Hecke 算子 / 函子 & T0903 / T0901 & \tv{00:01:40} \\
+Hecke eigensheaf & Hecke 特征层 & T0898 & \tv{00:46:39} \\
+Hecke eigenform & Hecke 本征形式 & 新增 & 经典类比 \tv{01:12:46} \\
+Ran space & Ran 空间 & 新增 & $(-)^{\Ran}$ \tv{00:03:20} \\
+Whittaker coefficient & Whittaker 系数 & 新增 & \tv{00:57:27} \\
+Whittaker sheaf / Poincaré sheaf & Whittaker 层 / Poincaré 层 & T2180 / 新增 & \tv{01:19:28} \\
+Kirillov model & Kirillov 模型 & 新增 & \tv{01:10:55} \\
+exponential D-module & 指数 D-模 & 新增 & $(\coh_{\mathbb A^1},d-dt)$ \tv{01:07:14} \\
+skyscraper sheaf & 摩天层 & T1792 & \tv{00:44:22} \\
+Fourier transform / coefficient & Fourier 变换 / Fourier 系数 & T0707 / 新增 & \tv{00:58:06}, \tv{01:15:21} \\
+t-structure & t-结构 & T1974 & \tv{01:46:04} \\
+Tannakian category / fiber functor & Tannakian 范畴 / 纤维函子 & T1987 / T0660 & \tv{00:13:45} \\
+\bottomrule
+\end{longtable}
+\end{center}
+\zm{术语号均指向仓库 \texttt{01\_corpus\_zh/数语规范/TERMS.tsv} 的现行行；标“新增”的 19 条只登记在本条目的 \texttt{source/terms.tsv} 并注明待回填，本次值班未改脏的共享规范表。个别旧表译名（如 holonomic 作“完整”、Lagrangian 作“Lagrange 的”）照原号保留，同时在本表说明本讲语境。}
+
+\section{主题时间轴（15 段，连续覆盖 00:00:00--01:47:34）}
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.045\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.665\linewidth}@{}}
+\toprule
+\# & 时间（起--止） & 主题 \\
+\midrule
+\endhead
+01 & 00:00:00--00:03:54 & 回顾：三种世界与 Hecke 对称，$\Rep(G^\vee)^{\Ran}$ 作用 \tv{00:00:00} \\
+02 & 00:03:54--00:11:08 & 局部—整体图景：LocSpec（音）、取值映射、评估向量丛 \tv{00:03:54} \\
+03 & 00:11:08--00:20:14 & 谱作用的构造：三种对称幺半函子、权重层、张量积分 \tv{00:11:08} \\
+04 & 00:20:14--00:30:00 & 谱问题、商函子与伴随；de Rham 的 Drinfeld--Gaitsgory 定理 \tv{00:20:14} \\
+05 & 00:30:00--00:37:32 & Betti/étale：$\operatorname{Shv}_{\Nilp}$ 最大性、Nadler--Yun、小特征边界 \tv{00:30:00} \\
+06 & 00:37:32--00:43:47 & de Rham：$\Dmod_{\Nilp}$、扩域 $k'/k$、遗忘与 holonomic 性 \tv{00:37:32} \\
+07 & 00:43:47--00:48:45 & $P_\sigma$：域值点摩天层生成、Hecke 特征层、非紧性 \tv{00:43:47} \\
+08 & 00:48:45--00:57:28 & Betti 的弱可构造/扩域与 de Rham--Betti--étale 等价原则 \tv{00:48:45} \\
+09 & 00:57:28--01:10:56 & Whittaker 系数：模形式首 Fourier 系数类比、$\Bun_{N,\omega}$、$\psi$、指数 D-模、Kirillov \tv{00:57:28} \\
+10 & 01:10:56--01:18:16 & Whittaker 正规化、线丛/整体截面、$G_m$ 的 Fourier 对偶玩具例 \tv{01:10:56} \\
+11 & 01:18:16--01:25:42 & Poincaré/Whittaker 层：de Rham 公式、Betti 左伴随、étale 右伴随、计算之难 \tv{01:18:16} \\
+12 & 01:25:42--01:30:05 & 粗 Langlands 函子：$\Coh(Y)$ 自对偶、内积与 $\Delta_*\coh$、配对定义 \tv{01:25:42} \\
+13 & 01:30:05--01:39:15 & 两输入唯一刻画、精细 LG 提升到 $\Ind_{\Nilp}$、$D^+$、存在性的内容 \tv{01:30:05} \\
+14 & 01:39:15--01:46:38 & 紧生成、紧对象限制、Whitaker 重建、Kazhdan--Lusztig/Bezrukavnikov、$p$-adic 类比 \tv{01:39:15} \\
+15 & 01:46:38--01:47:34 & 收尾：三种设定下的 Langlands 函子猜想为等价 \tv{01:46:38} \\
+\bottomrule
+\end{longtable}
+\end{center}
+\zm{时间断点取各新主题首个 ASR 块的起始秒；源 \texttt{source/timeline.jsonl} 另有每段中文提要。相邻 ASR 段之间的静默已并入前/后主题，使检索区间无洞。}
+
+\section{方法与可信度}
+
+\textbf{取流与形态。}2026-12-23 通过 Bilibili 公开 view/playurl 接口核实 \texttt{BV1CpQPByE9d} 的 6 P 元数据；本条目只处理 p=1（cid \texttt{37395957316}，页面 6454 s）。匿名取得 720p AVC 视频与 AAC 音轨，直写本条目 \texttt{\_local/media/}；PyAV 实测视频 6453.733 s、1280$\times$720。用 \texttt{tools/grab.py} 在 00:00:30、00:01:30、00:03:00、00:08:00、00:15:00、00:25:00、00:35:00、00:45:00、00:55:00、01:05:00、01:15:00、01:25:00、01:35:00、01:43:00 取 14 张原始帧；整理者目检其中 8 张（00:00:30、00:01:30、00:08:00、00:15:00、00:45:00、00:55:00、01:05:00、01:15:00）。所见为实体绿黑板、讲师在板前书写、多块板轮换，无投影幻灯片；判为 \textbf{BLK}，按规程 24 §1.1 走语音底本 + 少量可读板书，\textbf{不}逐页转写。帧与媒体只在 \texttt{\_local/}。\tv{00:00:30}\tv{00:01:30}\tv{00:15:00}\tv{01:05:00}
+
+\textbf{语音。}对整段音轨跑 faster-whisper large-v3（本地 CTranslate2 模型；CUDA float16；batched 推理 \texttt{BLK\_BATCH=2}，beam 5，silence VAD，\texttt{initial\_prompt} 仅作术语提示，不发布为文本），按 1800 s 分 4 块、每块完成即写 \texttt{\_local/asr/p01\_v3.json/.jsonl/.srt}，总墙钟约 4 分钟；原始输出 \textbf{170 段、10184 词}，首段 0.00 s，末段止 6446.13 s（片尾约 7.6 s 是结束致谢后的静默）。\texttt{tools/segment.py} \textbf{不修改任何词}，把每个 VAD 段定为一个块；仅把 1800/3600 s 切点的约 1 s 解码重叠按下一块起点夹紧，原始 JSON 未动。\tv{00:00:00}\tv{01:47:26}
+
+\textbf{轻校与全译。}170 块按约等词数分 8 组，每组约 19--23 块、1115--1319 原始词；逐块读原始转写后给 \texttt{en}（最小必要校订：de Rham、étale、$G^\vee$、QCoh、D-mod、Whittaker、Hecke、Drinfeld--Gaitsgory、Nadler--Yun、Kazhdan--Lusztig、Bezrukavnikov 等；保留犹豫、自我修正、提问）与 \texttt{zh}（逐块完整简体中文）。不把论文/教科书内容补进讲者的话；原话难辨处加 ``[?]'' 并在 \texttt{uncertainty} 记疑点。所有 170 行经结构/对齐检查；各组输出是模型草稿，未经独立人工逐句回听。置信分布与汉字计数见 \texttt{source/verification.json}。
+
+\textbf{黑板。}只在探针帧上核读了极少数清楚字样：例如 00:00:30 空板开场；00:01:30 左上写 “Last time: discussed 3 settings”，列出 dR、Betti、étale；00:08:00 写 “Intuitive idea: Each $x_i$ … $LS_{G}(X)\to LS_G(x_i)=B\check G$” 之类取值图；00:15:00 写 “Input: … tautological … Rep $\check G\to\cdots$ Example 1: dR”；00:45:00 写 “$QCoh(LS_G^{dR})$ is generated by skyscraper sheaves at field-valued pts. Say $\sigma\in LS_G^{dR}(k')$”；00:55:00 板书已擦；01:05:00 写每个 simple root 给 $N\to G_a$ 及“因此指向地图”的硬字幕；01:15:00 写 “Expectations in the subject: Sheaves(Bun$_G$)$\simeq$IndCoh…” 等。以上读法受反光、手写、遮挡与视频强压缩硬字幕影响，只作形态证据和少量直观核对；\textbf{不能}当作逐符号转写，也不把画中文字当作讲者逐字原话。\tv{00:01:30}\tv{00:08:00}\tv{00:15:00}\tv{00:45:00}\tv{01:15:00}
+
+\textbf{已知 B 级风险。}(i) ASR 对高度专业词、缩写和上标极不可靠：de Rham 被听成 Doram/Durham/Dharam，$\rho^\vee$ 变 row check，QCoh/LocSys/IndCoh 变成 quasico/luxus/code，Kazhdan--Lusztig 变成 Kesselman--Schleicher 等；轻校只到“可读且不添内容”的程度，若干记号（LocSpec、$\mathrm{LG}$ 的归纳/拟凝聚归一化、Poincaré 层的对偶上标、$\rho^\vee(\omega)$ 的精确线丛）仍待回看黑板或公开讲义核实。(ii) 片源自带中英硬字幕显然有误（如“局部常数”“intco 世界”“此类别线性自同构除以quasico”），本条目\textbf{没有}用它来润色或补全。(iii) 未逐句听音频，未数公式，未做 A 级 30 处符号核对；引文和定理以讲者原录像为准。(iv) 讲者名为间接核对，尚未人工确认；若需正式署名请先复核。(v) 英文 \texttt{en\_raw} 是原始 ASR（含误识），可机读但不可当准确数学文本；中文 \texttt{zh} 与轻校 \texttt{en} 均为 B 级草稿，不保证每个术语/语气词无误。\tv{00:00:30}\tv{01:05:00}\tv{01:47:26}
+
+\subsection*{可复现与外部核对}
+
+条目工具在 \texttt{tools/}，命令见 \texttt{tools/README.md}；路径仅由 \texttt{paths.py} 的环境变量覆盖（\texttt{BLK\_REPO}, \texttt{BLK\_WORK}, \texttt{BLK\_MODEL}, \texttt{BLK\_PART} 等），没有个人绝对路径写进已提交脚本。讲者归属的外部线索（仅元数据辅助，不是本讲内容来源）：Yale Graduate School of Arts and Sciences 2025--2026 Bulletin，Mathematics，MATH 7450a \emph{Introduction to Geometric Langlands}, Sam Raskin；\url{https://bulletin.yale.edu/sites/default/files/graduate-2025-2026.pdf}；Sam Raskin 的 Yale 主页/CV，\url{https://gauss.math.yale.edu/~sr2532/CV.pdf}。这些线索说明“Yale、Sam Raskin、几何 Langlands”相符，但 B 站转载页的标题、讲者署名和课程编号不完全一致，仍需人工看原课程页确认；本讲记不声称录像日期为 2026 年。
+
+\subsection*{引用}
+
+本条目为自产 B 级中文讲记与语料。引用请以录像为准，例如：\emph{Yale《几何对应理论》/Geometric Langlands，第 1 P（Bilibili BV1CpQPByE9d，2026-04-10 转载），讲者据课程表核为 Sam Raskin（待复核）；数译 BLK-016 整理，B 级未核。} 讲者观点、公式、黑板内容归讲者/权利人；转载、引用请署名并回原录像。若权利人要求撤下，按仓库规程撤回本条目。
+
+\end{document}
