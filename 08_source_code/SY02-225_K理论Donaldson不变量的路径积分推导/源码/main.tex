@@ -1,0 +1,270 @@
+﻿\documentclass[a4paper,11pt]{amsart}
+% 兼容性说明（Lead 2026-12-23）：先以 no-math 载入 fontspec，阻止其在 begin document 时把 legacymaths
+% 塞进数学字族（该字族在 amsart 摘要的小字号下没有 script/text 尺寸，xelatex 会报
+% \scriptfont N / \textfont N undefined 而 exit 1）。中文与西文字族仍由 ctex+xeCJK 正常选择，数学字体保持标准 Computer Modern。
+\usepackage[no-math]{fontspec}
+% 字体（Lead 2026-12-23）：本机 MiKTeX 的 fandol OTF 经 fontspec 载入后不出汉字（PDF 内无 CJK 字族），
+% 改用 ctex 的 windows 字集（宋体/黑体/楷体等系统字体），中文可嵌入、可检索、可渲染。
+\usepackage[UTF8,fontset=windows,scheme=chinese]{ctex}
+\usepackage{amsfonts,amsthm,textcomp,dsfont,array,multirow,mathtools,bbm,slashed,xcolor,tikz}
+% 兼容性说明（Lead 2026-12-23）：作者源加载的 esint、mathrsfs 与 ctex/xeTeX 调用的 fontspec 在 mathgroup 编号上冲突：
+% fontspec 的 legacymaths 只在正文尺寸建立，amsart 摘要的小字号数学报 \scriptfont 7/8 与 \textfont 7/8 undefined，
+% xelatex 因此 exit 1。经逐包排查并实测，去掉 esint 与 mathrsfs 后该类错误清零。
+% 全文未使用 esint 的专用积分号（只用标准 \int、\oint），也未使用 \mathscr/\mathcal 的 rsfs 字体（已 grep 全文为 0），
+% 故只影响已未使用的字族，不改公式内容与作者宏。euscript[mathscr] 亦未加载。
+\usepackage[all,2cell]{xy}
+\usepackage{graphicx}
+\usepackage{tikz-cd}
+\usetikzlibrary{shapes.geometric,positioning,bending,shapes,calc,arrows.meta}
+\usepackage{enumerate}
+\usepackage[unicode,hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\allowdisplaybreaks
+\setcounter{tocdepth}{3}
+%%%%%%%%%%%%% Double line letters using amssymb 
+
+\def\IB{\mathbb{B}}\def\IC{\mathbb{C}}\def\ID{\mathbb{D}}
+\def\IH{\mathbb{H}}\def\IN{\mathbb{N}}\def\IP{\mathbb{CP}}
+\def\IR{\mathbb{R}}\def\IZ{\mathbb{Z}}
+
+%%%%%%%%%%%%%%%% Caligraphic letters %%%%%%%%%%%%%%%%%%
+
+\def\CA{{\cal A}}\def\CB{{\cal B}}\def\CD{{\cal D}}
+\def\CE{{\cal E}}\def\CF{{\cal F}}\def\CG{{\cal G}}
+\def\CH{{\cal H}}\def\CI{{\cal I}}\def\CJ{{\cal J}}
+\def\CK{{\cal K}}\def\CL{{\cal L}}\def\CM{{\cal M}}
+\def\CN{{\cal N}}\def\CO{{\cal O}}\def\CP{{\cal P}}
+\def\CQ{{\cal Q}}\def\CR{{\cal R}}\def\CS{{\cal S}}
+\def\CT{{\cal T}}\def\CU{{\cal U}}\def\CV{{\cal V}}
+\def\CW{{\cal W}}\def\CX{{\cal X}}\def\CY{{\cal Y}}
+\def\CZ{{\cal Z}}\def\CC{{\cal C}}
+
+\def\bA{{\mathbf A}}
+\def\bB{{\mathbf B}}
+\def\bE{{\mathbf E}}
+\def\NA{{\mathbf \nabla}}
+
+%%%%%%%%%%%%%%%%%% Greek letters %%%%%%%%%%%%%%%%%%%%%%
+
+\def\a{\alpha}\def\b{\beta}\def\g{\gamma}
+\def\d{\delta}\def\e{\epsilon}\def\ve{\varepsilon}
+\def\z{\zeta}\def\th{\theta}\def\vth{\vartheta}
+\def\i{\iota}\def\k{\kappa}\def\l{\lambda}
+\def\m{\frak m}\def\n{\frak n}\def\vp{\varpi}
+\def\r{\rho}\def\vr{\varrho}\def\s{\sigma}
+\def\vs{\varsigma}\def\t{\widetilde}\def\u{\upsilon}
+\def\vph{\varphi}\def\w{\omega}\def\G{\Gamma}
+\def\D{\Delta}\def\Th{\Theta}\def\L{\Lambda}
+\def\S{\Sigma}\def\Y{\Upsilon}\def\O{\Omega}
+\def\vare{\varepsilon}
+
+\def\fM{{\frak M}}
+\def\fN{{\frak N}}
+
+%%%%%%%%%%%%%%%%% Mathematical Symbols %%%%%%%%%%%%%%%%%%%%
+
+\def\half{\frac{1}{2}}
+\def\thalf{{\textstyle \frac{1}{2}}}
+\def\imp{\Longrightarrow}
+\def\iff{\Longtrightarrow}
+\def\goto{\rightarrow}
+\def\para{\parallel}
+\def\del{\nabla}
+\def\grad{\nabla}
+\def\curl{\nabla\times}
+\def\div{\nabla\cdot}
+\def\p{\partial}
+\def\tr{{\rm tr}}
+
+%%%%%%%%%%% Symbols %%%%%%%%%%%%%
+
+\def\identity{{\rlap{1} \hskip 1.6pt \hbox{1}}}
+\def\iden{\identity}
+\def\Ds{D \hskip -7pt / \hskip 2pt}
+\def\vol{\mbox{vol}}\def\Vol{\mbox{Vol}}
+
+%%%%%%%%%%% Letters %%%%%%%%%%%%%
+
+\def\dd{\rm d}\def\rmd{\rm d}
+
+\def\ao{{\alpha_1}}\def\bo{{\beta_1}}
+\def\at{{\alpha_2}}\def\bt{{\beta_2}}
+\def\aod{{\dot{\alpha_1}}}\def\bod{{\dot{\beta_1}}}
+\def\atd{{\dot{\alpha_2}}}\def\btd{{\dot{\beta_2}}}
+
+\def\bz{\bar{z}}\def\bw{\bar{w}}\def\bw{\bar{w}}
+\def\tw{\tilde{w}}\def\tq{{\tilde{q}}}\def\tps{{\tilde{\psi}}}
+
+\def\da{{\dot{\a}}}\def\db{{\dot{\b}}}
+\def\dg{{\dot{\g}}}\def\dd{{\dot{\d}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\HK}[1]{{\bf[HK: #1]}}
+\newcommand{\RT}[1]{{\bf[RT: #1]}}
+
+\newcommand{\sla}[1]{{/\!\!\!\!{#1}}}
+\newcommand{\ket}[1]{\vert  #1\rangle}
+\newcommand{\bra}[1]{\langle #1 \vert}
+\newcommand{\vev}[1]{\left\langle{#1}\right\rangle}
+
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\bea}{\begin{equation} \begin{aligned}} \newcommand{\eea}{\end{aligned} \end{equation}}
+\newcommand{\ba}{\begin{array}}
+\newcommand{\nn}{\nonumber \\}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\smashlastub}[1]{%
+  \sbox0{\let\smash\relax$#1$}
+  \vphantom{\usebox0}
+  \sbox2{$#1$}
+  \raisebox{\dimexpr(\ht0-\ht2)}{\usebox2}
+}
+
+% fonts % 
+\newcommand{\BA}{\mathbb{A}}
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\BG}{\mathbb{G}}
+\newcommand{\BF}{\mathbb{F}}
+\newcommand{\BE}{\mathbb{E}}
+\newcommand{\BR}{\mathbb{R}}
+\newcommand{\BM}{\mathbb{M}}
+\newcommand{\BJ}{\mathbb{J}}
+\newcommand{\BC}{\mathbb{C}}
+\newcommand{\BH}{\mathbb{H}}
+\newcommand{\BT}{\mathbb{T}}
+\newcommand{\BP}{\mathbb{CP}}
+\newcommand{\BZ}{\mathbb{Z}}
+\newcommand{\BQ}{\mathbb{Q}}
+\newcommand{\FRG}{\mathfrak{g}}
+\newcommand{\FRO}{\mathfrak{o}}
+\newcommand{\FRP}{\mathfrak{p}} 
+\newcommand{\FRS}{\mathfrak{s}} 
+\newcommand{\FRU}{\mathfrak{u}}
+\newcommand{\FRQ}{\mathfrak{Q}}
+\newcommand{\SFQ}{\mathsf{q}}
+\newcommand{\EE}{\epsilon}
+\newcommand{\eps}{\epsilon}
+\newcommand{\VE}{\varepsilon}
+\newcommand{\bfa}{{\boldsymbol a}}
+\newcommand{\bfb}{{\boldsymbol b}}
+\newcommand{\bfC}{{\boldsymbol C}}
+\newcommand{\bff}{{\boldsymbol f}} 
+\newcommand{\bfm}{{\boldsymbol m}} 
+\newcommand{\bfn}{{\boldsymbol n}} 
+\newcommand{\bfv}{{\boldsymbol v}} 
+\newcommand{\bfx}{{\boldsymbol x}}
+\newcommand{\bfy}{{\boldsymbol y}}
+\newcommand{\bfrho}{{\boldsymbol \rho}}
+\newcommand{\bfnu}{{\boldsymbol \nu}}
+\newcommand{\bfdelta}{{\boldsymbol \delta}}
+\newcommand{\bfk}{{\boldsymbol k}}
+\newcommand{\bfz}{{\boldsymbol z}}
+\newcommand{\bfmu}{{\boldsymbol \mu}}
+\newcommand{\bfkappa}{{\boldsymbol \kappa}}
+\newcommand{\bsa}{{\boldsymbol a}}
+\newcommand{\TB}{\bar{\tau}}
+\newcommand{\TT}{\tau}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Tr}{\text{Tr}}
+\newcommand{\ttu}{\mathtt{u}}
+\newcommand{\SUT}{\text{SU(2)}}
+\newcommand{\SUO}{\text{U(1)}}
+\newcommand{\SL}{\text{SL}(2,\BZ)}
+\newcommand{\SLUV}{\text{SL}^{(0)}(2,\BZ)}
+
+\newcommand{\fa}{\mathfrak{a}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% SY02-225 中译本主文件（据 arXiv:2509.23042v1 作者源改造；宏与公式照录）
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 旧式 \cal 字体开关在 amsart 下显式给等价别名。
+\providecommand{\cal}[1]{\mathcal{#1}}
+\providecommand{\acknowledgments}{\section*{致谢}}
+% 原 JHEP 的 \paragraph 是段首粗体小标题；amsart 的实现依赖未定义的 toc 缩进计数器。
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\makeatletter
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\makeatother
+\setlength{\emergencystretch}{6em}
+\tolerance=5000
+\allowdisplaybreaks[3]
+\numberwithin{equation}{section} % JHEP3 原文按节编号；amsart 下显式恢复
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\raggedbottom
+\AtBeginEnvironment{thebibliography}{\raggedright}
+\linespread{1.2}
+% 版式（Lead 2026-12-23）：windows 字集下正文块与脚注同页时 p.59(=底本 p.55)、p.104、p.111 三页
+% 纵向只超出 1.3–2.9pt（Overfull \vbox while \output active）。仅将版心高度加宽 6pt，不改字宽/字号/阈值；
+% 使满页有正常伸缩余量，消除不可见的底部溢出。
+\addtolength{\textheight}{12pt}
+
+\title{K 理论 Donaldson 不变量的路径积分推导}
+\author{Heeyeon Kim, Jan Manschot, Gregory W. Moore, Runkai Tao, Xinyu Zhang}
+\address{韩国科学技术院（KAIST）物理系，大田；都柏林圣三一学院数学系与 Hamilton 数学研究所；罗格斯大学 NHETC 与物理和天文学系；浙江大学物理学院浙江近代物理中心}
+\date{}
+
+\begin{document}
+\raggedright
+\maketitle
+\begin{abstract}
+\input{front/摘要}
+\end{abstract}
+\input{front/导读}
+\tableofcontents
+\input{chunks/ch01}
+\input{chunks/ch02}
+\input{chunks/ch03}
+\input{chunks/ch04}
+\input{chunks/ch05}
+\input{chunks/ch06}
+\input{chunks/ch07}
+\input{chunks/ch08}
+\input{chunks/ch09}
+\input{chunks/ch10}
+\input{chunks/ch11}
+\input{chunks/ch12}
+\input{chunks/ch13}
+\input{chunks/ch14}
+\input{chunks/ch15}
+\input{chunks/ch16}
+\input{chunks/ch17}
+\input{chunks/ch18}
+\input{chunks/ch19}
+\input{chunks/ch20}
+\input{chunks/ch21}
+\input{chunks/ch22}
+\input{chunks/ch23}
+\input{chunks/ch24}
+\input{chunks/ch25}
+\input{chunks/ch26}
+\input{chunks/ch27}
+\input{chunks/ch28}
+\input{chunks/ch29}
+\input{chunks/ch30}
+\input{chunks/ch31}
+\input{chunks/ch32}
+\input{chunks/ch33}
+\input{chunks/ch34}
+\input{chunks/ch35}
+\input{chunks/ch36}
+\input{chunks/ch37}
+\input{chunks/ch38}
+\input{chunks/ch39}
+\input{chunks/ch40}
+\input{chunks/ch41}
+\input{chunks/ch42}
+\input{chunks/ch43}
+\input{chunks/ch44}
+\input{chunks/ch45}
+\input{chunks/ch46}
+\input{chunks/ch47}
+\input{chunks/ch48}
+\input{chunks/ch49}
+\input{refs}
+\end{document}

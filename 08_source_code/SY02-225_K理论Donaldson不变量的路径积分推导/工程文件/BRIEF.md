@@ -1,0 +1,9 @@
+# SY02-225 BRIEF — K 理论 Donaldson 不变量的路径积分推导（Kim–Manschot–Moore–Tao–Zhang）
+
+- 底本：Heeyeon Kim, Jan Manschot, Gregory W. Moore, Runkai Tao, Xinyu Zhang, *Path Integral Derivations Of K-Theoretic Donaldson Invariants*, arXiv:2509.23042v1 [hep-th]（底本载 2025-09-27），201 个 PDF 页（PDF 页即本工程 `p.N` 口径；印刷页脚 = PDF 页 − 4；p.1 题名摘要，p.2–4 目录，p.5 起 §1，p.135 附录 A，p.189 参考文献）。
+- 工程根：`08_source_code/SY02-225_K理论Donaldson不变量的路径积分推导`；作者源 `K-DW.tex` 9,320 行、原图 6 幅、逐页文本、fulltext、pages/excerpts 位于 `工程文件/work/` 的 L4 区，不入仓。
+- 目标：按仓库标准全文译为中文译注本 + 资料卡五件套 + 独立语义 QA + 机械对账 + gate/contract/check_delivery + RELEASE_REGISTER + 仅本任务路径提交推送；宁少勿虚报。
+- 结构：49 块，按作者源自然节界/行数切分，覆盖 §1–§10、附录 A–M；范围见 `_meta/并行翻译批次_2026-12-22_Moore_SY02-225.md` 与 `work/chunks.json`。参考文献 203 条保持英文原貌转存 `源码/refs.tex`，不译。
+- 译法：原 JHEP3 作者源改 amsart+A4+ctex，沿用作者数学宏（`\CN,\CR,\CO,\CZ,\CF,\BF,\bfmu,\bfn,\SU` 等不改名）；`\numberwithin{equation}{section}` 等按节编号保持。只译自然语言；全部公式、上下标、编号、label/ref/eqref/cite、表格/图结构照源；原图 6 幅入 `源码/figures/`。为让本机 xelatex 输出可渲染中文，Lead 以 `fontspec[no-math]`+`ctex fontset=windows` 替代不出字的 fandol，并去掉未使用的 esint/mathrsfs；属字体/版式兼容，不改数学。
+- 关键术语：K 理论 Donaldson 不变量；部分拓扑扭曲；穿墙；U-平面/U-平面积分；瞬子；Witten 指标/$L^2$-指标；整体反常；Seiberg–Witten（正文沿用源文标准缩写 SW）；单值变换/单值性；预势；库仑分支；拟模/mock 模形式；等变局域化；不动点轨迹；Hilbert 概形；Nekrasov 配分函数；深奥对偶（Abstruse Duality）；留数约化；Heaviside 阶跃函数；环面 Kähler 曲面；扇/锥；Donaldson μ-映射。详见 `work/术语冻结.md`、`glossary.tsv`（409 条）与资料卡 04。
+- 质量与状态：正文 58,244 汉字（去 `%` 注释 U+4E00–9FFF）；成品 186 页/1,557,479 字节/sha256 `a76f37b28c2c509efc6986737445cacc6854616dec1f14b40f067b41c2e7c7cf`；稳定 xelatex 门 0 error/0 Overfull/0 Underfull/0 Missing/0 undefined；mech_check 49/49 OK；独立 QA 7 组 S=0、G=32（30 回改关闭、2 裁决留档）、A=70（7 采纳、63 记录）；资料卡五件套 52 概念/42 命题/170 款目/E01–E64；详见 `STATUS.md`、`HANDOFF.md`、`work/qa/qa_final_layout.md`、`work/qa/qa_report_*.md`、`work/qa/qa_disposition_lead.md`。`translate_kit gate` 与 `check` 两处机械红旗如实披露为 mtime/文本启发式误报（详见 README/STATUS）。
