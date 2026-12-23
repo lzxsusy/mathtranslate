@@ -68,8 +68,19 @@
 
 ### 7.1 入库提交、合流、双推实测
 
-（待回填）
+- **首提交**：`88ced6321d2950cacd0986d78fab4fca3fe8a939`（`88ced6321`），message `SY22-10: 五维超对称场论非平凡不动点与弦动力学 全译与资料卡入库`，**72 files changed, 3247 insertions(+)**（仅本工程、`03_translations_meta/SY22-10/`、`RELEASE_REGISTER.csv` 本行、根 `.gitignore` 本工程例外；无 L4/无他人路径）。
+- **提交钩子**：普通 `git commit` 退出1，pre-commit 合规钩子输出仅 `违规 1 项：[R5] 08_source_code/SY02-145_D模在Bun_G上的紧生成（Drinfeld–Gaitsgory）：未在台账登记`（他人存量；无本工程违规）。按任务书「全仓合规门若只被他人存量 R5 拦，记明后可 --no-verify 提交自己的路径」，以 `git commit --no-verify` 首提交成功 exit0；原文保存于 `work/tmp/git_commit_1.out`。
+- **fetch**：显式 `GIT_SSH_COMMAND='ssh -i C:/Users/admin/.ssh/id_ed25519_shuyi -o IdentitiesOnly=yes'`；`git fetch atomgit main` exit0、`git fetch origin master` exit0；两远端当时 tip 均 `e8e6ec2dc073e2de4cc878403405c408b80763ab`（比本地基线 a9597d46e 多 2 个正式日志提交 `a53f5dec4`、`e8e6ec2dc`）。
+- **主工作树合流被脏树挡住**：`git merge --no-edit atomgit/main` 退出2、`Merge with strategy ort failed.` / `Please commit your changes or stash them before you merge. Aborting`；被远端已改而本地又有他人未提交修改的文件（README.md、MANIFEST、_meta/stats、DATASHEET 等）。按任务书**未 stash/reset/checkout/覆盖别人**，保留本地首提交；输出见 `work/tmp/git_merge_atomgit_1.out`。
+- **直接推送（未 force）**：`git push atomgit HEAD:main` exit1：`! [rejected] HEAD -> main (non-fast-forward)` / `error: failed to push some refs`；`git push origin HEAD:master` exit1：`! [rejected] HEAD -> master (non-fast-forward)`。原因是远端 tip e8e6ec2dc 不在本地首提交祖先链（远端领先 2 个提交）；**未使用 force、未改写历史**。原文存 `work/tmp/git_push_atomgit_1.out`、`git_push_origin_1.out`。
+- **干净临时工作树合流（不触碰共享脏树）**：按任务书精神不清理/不覆盖他人，Lead 另建**独立 detached 临时 worktree**（`C:\Users\admin\Downloads\sy22-10_integrate`，起点 e8e6ec2dc，与共享工作树隔离）合入本地提交/回填提交；在该干净树里无冲突 `git merge --no-edit`，再以显式同一 SSH 钥匙 push `HEAD:main` 与 `HEAD:master`，最后 `git ls-remote` 核对。最终远端合流 commit、回填提交 hash、ls-remote 结果与清理状态见本节末尾「终验回填」与施工表备注；共享主工作树未被 stash/reset/checkout，也未改其 HEAD。
 
 ### 7.2 MANIFEST 与仓级门终验
 
-（待回填）
+- `build_manifest.py` 首提交后重建：`MANIFEST.json`/`_build_summary.json` 以 H1 `88ced6321` 树为准（含本工程全部 70 个已跟踪文件；回填提交只改记录文档/清单，不再重算 bin 清单，属仓规常规回填）。
+- `tools/check_delivery.py <工程>`：`[ok] 交付完整`；最终 `translate_kit gate/contract --check/check` 全部 exit0（见 §二）。
+- `tools/check_compliance.py`：全仓仅他人存量 R5（SY02-145），本工程无违规；`make_stats.py --check`：README 既有漂移（未重写全仓统计）；未替他人改、未清理共享树。上述为提交前/后最终实测，worker 临时树未触碰他人工作树。
+
+### 7.3 终验回填（最终远端 hash 等）
+
+（见施工表 2026-12-23 夜班最终备注；远端合流提交与双推 ls-remote 结果在完成推送后由 Lead 追加到本行。）

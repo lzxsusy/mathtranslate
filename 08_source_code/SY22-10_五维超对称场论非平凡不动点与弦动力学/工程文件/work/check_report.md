@@ -53,4 +53,9 @@
 
 ## 7. S3/S4 与终验回填
 
-（待终验在文末与 `Lead验收记录.md` 回填：check_delivery、最终 git add/commit/push、MANIFEST、施工表最终行。）
+- `tools/check_delivery.py <工程>` → `[ok] 交付完整`（最终）。
+- 首提交 `88ced6321d2950cacd0986d78fab4fca3fe8a939`（72 files changed, 3247 insertions(+)；仅本工程/元数据/RELEASE 本行/`.gitignore` 例外；普通 commit 被他人存量 R5 合规钩子拦，按任务书记录后 `--no-verify` 成功）。
+- 显式 SSH fetch atomgit main、origin master 成功；两远端 tip 均 `e8e6ec2dc…`，比本地基线领先 2 个正式日志提交。共享主工作树 `git merge --no-edit atomgit/main` 被他人未提交脏文件挡住退出2（未 stash/reset/checkout）；直接非 force push 两远端均 `non-fast-forward` 被拒（exit1）。原文见 `work/tmp/git_*_1.out`。
+- 干净 detached 临时 worktree 合流/回填/双推与 ls-remote 实测见 `reports/Lead验收记录.md` §7 与施工表最终备注。
+- MANIFEST：`build_manifest.py` 首提交后重建（含本工程）；全仓 `check_compliance.py` 仅他人存量 R5（SY02-145）；`make_stats.py --check` README 既有漂移，如实记录未重写全仓统计。
+- 施工表终态：**已完成 10、进行中 0、待译 105**；待译页数 **6106**；下一篇 SY22-11（P2022-0688，arXiv:2112.10715，14 页，§6.3）下一班从 S1 开工。
