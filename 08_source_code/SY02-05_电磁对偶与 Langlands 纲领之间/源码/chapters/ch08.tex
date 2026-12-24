@@ -4,7 +4,7 @@
 \chapter{谱分解 2.0：Tannakian 重构}\label{ch:08}
 
 \begin{keytakeaways}
-本章把“见交换性即见几何”这一格言提升一个范畴层级。核心想法是：把交换环$R$的模范畴$R$-mod 连同$\otimes_R$看成一个“范畴化的交换环”，于是可以问它的“谱”是什么。由此得到一个函子$\QC\colon\mathrm{Stacks}\to(\otimes\text{-}\mathrm{Cat})^{\mathrm{op}}$的右伴随$\Spec$，即\term{Tannakian 重构}{Tannakian reconstruction}；对 1-仿射叠有$X\simeq\Spec\QC(X)$，一般几何叠只有典范映射$X\to\Spec\QC(X)$（见 (8.20)）。
+本章把“见交换性即见几何”这一格言提升一个范畴层级。核心想法是：把交换环$R$的模范畴$R$-mod 连同$\otimes_R$看成一个“范畴化的交换环”，于是可以问它的“谱”是什么。由此得到一个函子$\QC\colon\mathrm{Stacks}\to(\otimes\text{-}\mathrm{Cat})^{\mathrm{op}}$的右伴随$\Spec$，即\term{Tannakian 重构}{Tannakian reconstruction}；对几何叠（即拟紧且对角为仿射的叠），典范映射$X\to\Spec\QC(X)$是同构（见 (8.27) 与定理 4），而更一般的叠或前叠不一定在这一适用范围内。
 作为另一类来源，群表示范畴带有\term{纤维函子}{fiber functor}，其自同构群把$\Spec\Rep(G)$还原为$BG$及其 pro-代数完备化；$\Z$-分次向量空间、局部系统、域扩张都是其例。
 把 Pontrjagin 对偶范畴化即得\term{Fourier--Mukai 对偶}{Fourier--Mukai duality}：$\Shv(G)$上的卷积给出 1-移位 Cartier 对偶$G^{\vee}[1]$；对 Abel 簇它退化为 Mukai 的导出等价，并给出秩 1 的 Betti 与 de Rham 几何类域论。de Rham 空间把平坦联络翻译成$\QC(X_{dR})$，最终得到$\mathcal D_{\mathrm{Jac}}$-mod$\simeq\QC(\mathrm{Conn}^{\flat}_1 C)$以及 Hitchin 系统的秩 1 自对偶——这正是第 9 章非阿贝尔推广的起点。
 \end{keytakeaways}
@@ -25,7 +25,13 @@
 若交换两次就回到恒等：
 % 校订注：原裁件左右各被切掉一段（读成「N≅N⊗M≅M」，并丢掉下方 id 弧）。
 % 2026-11-19 由原 PDF p.95 以 400 dpi 重裁整幅。
-\diageq{8.4}{0.42\textwidth}{p095_d1.png}
+% D2 回炉：此处旧版为 \diageq{8.4} 位图，现按原 PDF p.95 改为 tikzcd 矢量源码；
+% 旧裁件 figures/inline/p095_d1.png 保留备查，不再被本文引用。
+\begin{equation}\tag{8.4}
+\begin{tikzcd}
+M\otimes N \arrow[r,"\sim"] \arrow[rr, bend right=35,"\mathrm{id}"'] & N\otimes M \arrow[r,"\sim"] & M\otimes N,
+\end{tikzcd}
+\end{equation}
 此外还有关于$\otimes$的结合性（五边形公理）与交换性（六边形公理）条件。
 
 此前我们只是用$R$-模来做谱分解。现在我们则把$R$-mod 本身看成某种（范畴化的）交换环。对仿射概形$X=\Spec R$，基本上可以定义
@@ -140,6 +146,14 @@ X\xrightarrow{\ \sim\ }\Spec\QC(X)
 \end{equation}
 是同构。也就是说，$X$是 Tannakian 的/范畴仿射的。
 \end{srcthm}
+
+\begin{reforgenote}{定理 4 并不只说 1-仿射叠}
+这里“几何叠”指拟紧且对角为仿射的叠；原文定理 4 断言，对任何
+这样的 $X$，典范映射 (8.27) 都是同构，即 $X$ 是 Tannakian/
+范畴仿射的，不能把适用范围缩成某个专门子类。更一般的叠或
+前叠才有待另论；“对任意 $X$ 有典范映射 (8.20)”与“该映射在几何
+叠上为同构”是两句不同的话。
+\end{reforgenote}
 
 几何叠的概念包含我们在实践中遇到的一切，特别地包含任何拟紧概形。我们将采用的定义是：\term{几何叠}{geometric stack}是具有仿射对角的拟紧叠。在实践中这意味着我们可以把$X$显式地写成某个仿射$U$的商，即模去某个仿射群胚$G$的作用。其想法是：只要我们允许来自群胚$G$的某些关系，就能用仿射概形把它拼出来。
 
@@ -379,13 +393,11 @@ G^{\vee}[1]&=\mathrm{Ext}^{1}_{\mathrm{GrpAb}}(G,\GG_m)\tag{8.64}\\
 有了这套设置，我们现在可以写出一个版本的 Fourier 变换。在乘积$G\times G^{\vee}[1]$上存在一个万有线丛$\mathcal L$，因为$G^{\vee}[1]$中的一个点指定了$G$上的一个线丛：
 % 注：原文此处有裁剪图 figures/inline/p102_d1.png（仅含中间对象与箭头，两端对象被裁掉）；为信息完整起见，本处按原版面以 LaTeX 重排该交换图。
 \begin{equation}\tag{8.66}
-\begin{array}{ccc}
- & \mathcal L &\\[-4pt]
- & \downarrow &\\[-6pt]
- & G\times G^{\vee}[1] &\\[-2pt]
- \pi_1\swarrow & & \searrow\pi_2\\[-2pt]
- G & & G^{\vee}[1].
-\end{array}
+\begin{tikzcd}
+& \mathcal L \arrow[d] & \\
+& G\times G^{\vee}[1] \arrow[dl,"\pi_1"] \arrow[dr,"\pi_2"] & \\
+G & & G^{\vee}[1].
+\end{tikzcd}
 \end{equation}
 现在，对合宜的\footnote{见注 36。}$G$，我们可以写出 \term{Fourier--Mukai 变换}{Fourier--Mukai transform}：
 \begin{equation}\tag{8.67}
@@ -480,13 +492,11 @@ Betti 几何类域论研究$\mathrm{Pic}$的拓扑：带卷积的局部系统范
 我们可以更富启发性地写出如下。在$\mathrm{Pic}\times\Loc_1$上存在万有特征局部系统$\chi$：
 % 注：原文此处有裁剪图 figures/inline/p104_d2.png（仅含中间对象与箭头）；本处按原版面以 LaTeX 重排该交换图。另，同页的橙色批注框 p104_d1.png 已译入脚注。
 \begin{equation}\tag{8.79}
-\begin{array}{ccc}
- & \chi &\\[-4pt]
- & \downarrow &\\[-6pt]
- & \mathrm{Pic}\times\Loc_1 &\\[-2pt]
- \swarrow & & \searrow\\[-2pt]
- \mathrm{Pic} & & \Loc_1.
-\end{array}
+\begin{tikzcd}
+& \chi \arrow[d] & \\
+& \mathrm{Pic}\times\Loc_1 \arrow[dl] \arrow[dr] & \\
+\mathrm{Pic} & & \Loc_1.
+\end{tikzcd}
 \end{equation}
 
 % ---------------------------------------------------------------- 原文 p.105
@@ -776,13 +786,11 @@ de Rham 故事是 \term{Mellin 变换}{Mellin transform} 的一个版本。经�
 
 有一个公共部分，由有限秩局部系统与点处摩天层组成：
 \begin{equation}\tag{8.131}
-\begin{array}{ccc}
+\begin{tikzcd}
 \mathcal D_{\C^{\times}}\text{-mod} & \simeq & \QC(\C/\Z)\\
-\uparrow & & \uparrow\\
-\text{有限秩} & & \text{点}\\
-\downarrow & & \downarrow\\
+\text{有限秩} \arrow[u] \arrow[d] & & \text{点} \arrow[u] \arrow[d]\\
 \Loc(\C^{\times}) & \simeq & \QC(\C^{\times}).
-\end{array}
+\end{tikzcd}
 \end{equation}
 我们在 Betti 版本中见过这个对应，现在认定它的 de Rham 版本。对$\lambda\in\C^{\times}$，可以试着解微分方程$(t\partial-\lambda)f=0$。从 D-模的观点，这定义了
 \begin{equation}\tag{8.132}
@@ -874,18 +882,31 @@ $\mathrm{Conn}^{\flat}_1 C$不是仿射的，而$\mathcal D_{\mathrm{Pic}}$-mod 
 于是我们有映射$\mathrm{Conn}^{\flat}_1 C\to\mathrm{Jac}$，其纤维为$\Gamma(\mathrm{Jac},\Omega^{1})$：
 % 注：原文此处有裁剪图 figures/inline/p113_d1.png（仅为遗忘函子箭头的一小段，无法独立成图）；本处按原版面以 LaTeX 重排该三角图。
 \begin{equation}\tag{8.146}
-\begin{array}{ccc}
-\Gamma(\mathrm{Jac},\Omega^{1}) & \longrightarrow & \mathrm{Conn}^{\flat}_1 C\\[2pt]
-& \downarrow{\scriptstyle\text{Forget}} &\\[2pt]
-& \mathrm{Jac}\simeq(S^{1})^{2g}, &
-\end{array}
+\begin{tikzcd}
+\Gamma(\mathrm{Jac},\Omega^{1}) \arrow[r] & \mathrm{Conn}^{\flat}_{1} C \arrow[d,"\text{Forget}"] \\
+& \mathrm{Jac}\simeq(S^{1})^{2g},
+\end{tikzcd}
 \end{equation}
 以及
 \begin{equation}\tag{8.147}
 \Gamma(\mathrm{Jac},\Omega^{1})=T^{*}_e\mathrm{Jac}\simeq H^{0}\bigl(C,\Omega^{1}\bigr),
 \end{equation}
-所以这是纤维维数为$g$（$C$的亏格）的仿射丛。这与$\Loc_1(C)\simeq(\C^{\times})^{g}$看起来非常不同。这里$\mathrm{Conn}^{\flat}_1$是$\mathrm{Jac}\simeq(S^{1})^{2g}$上的仿射丛，纤维看起来像$\C^{g}$，即环面上的仿射丛；而$\Loc_1(C)\simeq(\C^{\times})^{g}$是仿射簇。
-% [Tutor Note: 注意$\mathrm{Conn}^{\flat}_1 C$与$\Loc_1(C)$虽然作为实流形都同胚于$(S^1)^{2g}\times$纤维，但前者是$\C^g$上的仿射丛（复结构、代数几何对象），后者是$(\C^\times)^g$（仿射簇）。作者借此说明 de Rham 与 Betti 两侧的几何性质相反。]
+所以这是纤维维数为$g$（$C$的亏格）的仿射丛。这与$\Loc_1(C)\simeq(\C^{\times})^{2g}$看起来非常不同。这里$\mathrm{Conn}^{\flat}_1$是$\mathrm{Jac}\simeq(S^{1})^{2g}$上的仿射丛，纤维看起来像$\C^{g}$，即环面上的仿射丛；而$\Loc_1(C)\simeq(\C^{\times})^{2g}$是仿射簇。
+
+\begin{reforgenote}{$(\mathbb C^\times)^{2g}$，不是 $(\mathbb C^\times)^g$}
+原文此段两处把 $\Loc_1(C)$ 写成 $(\C^\times)^g$；由 (8.140)，
+$\Loc_1(C)=H^1(C,\Z)\otimes\C^\times\simeq(\C^\times)^{2g}$，因为
+$H^1(C,\Z)\simeq\Z^{2g}$。故原文的指数 $g$ 应校正为 $2g$。
+de Rham 侧的仿射丛纤维复维数为 $g$，底 $\mathrm{Jac}$ 的复维数为 $g$，
+总复维数同为 $2g$，不能据此把 Betti 侧环面的复维数降成 $g$。
+\end{reforgenote}
+
+% [Tutor Note（回炉更正）：原文此处两处把 $\Loc_1(C)$ 写成 $(\C^\times)^g$；按 (8.140)，
+%  $\Loc_1(C)\simeq H^1(C,\Z)\otimes\C^\times\simeq(\C^\times)^{2g}$，故指数应为 $2g$，旧注据此更正。
+%  原文与旧注的误写保留于校勘记录。de Rham 侧的 $\mathrm{Conn}^{\flat}_1 C\to\mathrm{Jac}$ 是仿射丛，
+%  纤维复维数为 $g$，底 $\mathrm{Jac}$ 复维数为 $g$，总复维数同为 $2g$；它是 $\C^g$ 上的仿射丛
+%  （复结构、代数几何对象），而 $\Loc_1(C)\simeq(\C^\times)^{2g}$ 是仿射簇。
+%  作者借此说明 de Rham 与 Betti 两侧的几何性质相反。]
 
 \begin{srcrem}{42}
 Betti 故事在某些方面更初等，例如它是 Abel 等价，但你会失去 de Rham 故事中的美妙之处：两侧都处于代数几何的世界。
@@ -908,12 +929,12 @@ H^{0}(C,\Omega)=\mathrm{Hitch}_1
 \QC(T^{*}\mathrm{Jac})\simeq\QC(T^{*}\mathrm{Jac}).
 \end{equation}
 从此出发，我们可以用保持对偶的方式形变两侧。在左边，我们将作形变量子化。有一个从$T^{*}X$上的函数到$X$上微分算子的自然形变：
+\usetikzlibrary{decorations.pathmorphing}
 \begin{equation}\tag{8.152}
-\begin{array}{rcl}
-\hbar=0 & & \cO(T^{*}X)=\C[x_i,\xi_i]\\[2pt]
-& \downarrow &\\[2pt]
-\hbar=1 & & \mathcal D_X=\C\langle x_i,\partial_{x_i}\rangle/(\partial_{x_i}x_i-x_i\partial_{x_i}=\delta_{ij}\hbar).
-\end{array}
+\begin{tikzcd}
+\hbar=0 & \cO(T^{*}X)=\C[x_i,\xi_i] \arrow[d,squiggly] \\
+\hbar=1 & \mathcal D_X=\C\langle x_i,\partial_{x_i}\rangle/(\partial_{x_i}x_i-x_i\partial_{x_i}=\delta_{ij}\hbar).
+\end{tikzcd}
 \end{equation}
 % [Tutor Note: (8.152) 的交换关系指标不自洽：左边只有$x_i,\partial_{x_i}$，右边却出现$\delta_{ij}$。正确写法应为$\partial_{x_i}x_j-x_j\partial_{x_i}=\delta_{ij}\hbar$（$i,j$独立取值），这是 Weyl 代数的标准关系；照译并加注。]
 
@@ -928,11 +949,10 @@ H^{0}(C,\Omega)=\mathrm{Hitch}_1
 \end{equation}
 过渡。所以我们从$\QC(T^{*}\mathrm{Jac})$出发，可以用两种不同方式形变它：
 \begin{equation}\tag{8.155}
-\begin{array}{ccc}
-\QC(T^{*}\mathrm{Jac}) & \simeq & \QC(T^{*}\mathrm{Jac})\\[2pt]
-\downarrow{\scriptstyle\text{形变量子化}} & & \downarrow{\scriptstyle\text{形变空间}}\\[2pt]
+\begin{tikzcd}
+\QC(T^{*}\mathrm{Jac}) \arrow[d,squiggly,"\text{形变量子化}"] & \simeq & \QC(T^{*}\mathrm{Jac}) \arrow[d,squiggly,"\text{形变空间}"] \\
 \mathcal D_{\mathrm{Jac}}\text{-mod} & & \QC\bigl(\mathrm{Conn}^{\flat}_1\bigr).
-\end{array}
+\end{tikzcd}
 \end{equation}
 
 \begin{srcrem}{43}

@@ -4,6 +4,76 @@
 % ============================================================================
 \chapter{拓扑场论中的算子与缺陷}\label{ch:10}
 
+% ==== D3 本章局部样式（只供 ch10 使用，不改 preamble） ====
+\definecolor{DIIIlight}{gray}{0.847}
+\definecolor{DIIIdark}{gray}{0.698}
+\definecolor{DIIIblue}{RGB}{178,178,255}
+\definecolor{DIIIred}{RGB}{255,178,178}
+% 灰色彩裤：两个白色入口（左上、左下）、一个灰色出口（右）
+\newcommand{\DIIIpantsdraw}{%
+  \fill[DIIIdark]
+    (0.32,1.67) .. controls (0.78,1.72) and (0.95,1.50) .. (1.28,1.18)
+    .. controls (1.62,0.86) and (2.05,0.54) .. (2.85,0.48)
+    -- (2.85,-0.48)
+    .. controls (2.05,-0.54) and (1.62,-0.86) .. (1.28,-1.18)
+    .. controls (0.95,-1.50) and (0.78,-1.72) .. (0.32,-1.85) -- cycle;
+  \draw[line width=0.9pt] (0.32,1.67) .. controls (0.78,1.72) and (0.95,1.50) .. (1.28,1.18)
+    .. controls (1.62,0.86) and (2.05,0.54) .. (2.85,0.48);
+  \draw[line width=0.9pt] (2.85,-0.48)
+    .. controls (2.05,-0.54) and (1.62,-0.86) .. (1.28,-1.18)
+    .. controls (0.95,-1.50) and (0.78,-1.72) .. (0.32,-1.85);
+  \fill[white] (0.32,0.63) .. controls (0.82,0.55) and (1.02,0.28) .. (1.02,-0.11)
+    .. controls (1.02,-0.50) and (0.82,-0.77) .. (0.32,-0.85) -- cycle;
+  \draw[line width=0.9pt] (0.32,0.63) .. controls (0.82,0.55) and (1.02,0.28) .. (1.02,-0.11)
+    .. controls (1.02,-0.50) and (0.82,-0.77) .. (0.32,-0.85);
+  \filldraw[fill=DIIIdark,draw=black,line width=0.9pt] (2.85,0) ellipse[x radius=0.30,y radius=0.48];
+  \filldraw[fill=white,draw=black,line width=0.9pt] (0.32,1.15) ellipse[x radius=0.32,y radius=0.52];
+  \filldraw[fill=white,draw=black,line width=0.9pt] (0.32,-1.35) ellipse[x radius=0.32,y radius=0.50];
+}
+% 灰色杯/锥体：白色椭圆口在左（原点），灰色尖端在右；用 xscale=-1 镜像
+\newcommand{\DIIIcupdraw}{%
+  \fill[DIIIdark] (0,0.62) .. controls (0.45,0.62) and (0.85,0.24) .. (1.25,0)
+    .. controls (0.85,-0.24) and (0.45,-0.62) .. (0,-0.62) -- cycle;
+  \draw[line width=0.9pt] (0,0.62) .. controls (0.45,0.62) and (0.85,0.24) .. (1.25,0)
+    .. controls (0.85,-0.24) and (0.45,-0.62) .. (0,-0.62);
+  \filldraw[fill=white,draw=black,line width=0.9pt] (0,0) ellipse[x radius=0.36,y radius=0.62];
+}
+% 意大利饺图标：浅灰椭圆 + 中央鼓包及虚线环
+\newcommand{\DIIIraviolidraw}{%
+  \filldraw[fill=DIIIlight,draw=black,line width=0.9pt] (0,0) ellipse[x radius=1.30,y radius=0.56];
+  \draw[line width=1pt] (-0.85,0) -- (-0.29,0) .. controls (-0.14,0.01) and (-0.15,0.16) .. (-0.08,0.25)
+    .. controls (-0.03,0.32) and (0.03,0.32) .. (0.08,0.25)
+    .. controls (0.15,0.16) and (0.14,0.01) .. (0.29,0) -- (0.85,0);
+  \draw[line width=0.8pt,dashed] (-0.235,0) .. controls (-0.30,-0.12) and (-0.27,-0.26) .. (-0.08,-0.33)
+    .. controls (0.08,-0.38) and (0.22,-0.30) .. (0.235,0);
+  \fill (0,0.03) circle (0.012); \fill (-0.05,-0.08) circle (0.009); \fill (0.05,-0.08) circle (0.009);
+}
+% 挖去两个圆孔的灰色圆盘
+\newcommand{\DIIIDiskTwo}{%
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=1pt]
+  \filldraw[fill=DIIIdark,draw=black] (0,0) circle (0.85);
+  \filldraw[fill=white,draw=black] (-0.42,-0.03) circle (0.215);
+  \filldraw[fill=white,draw=black] (0.42,-0.03) circle (0.215);
+\end{tikzpicture}}
+% “马裤对”/chaps：四条左边界点、两条右边界点；上红、下蓝、中绿
+\newcommand{\DIIIchapsdraw}{%
+  \fill[DIIIlight] (0,1.2) .. controls (0.75,1.2) and (1.15,1.05) .. (1.45,0.82)
+    .. controls (1.75,0.58) and (2.0,0.40) .. (2.4,0.395) -- (2.4,-0.395)
+    .. controls (2.0,-0.40) and (1.75,-0.58) .. (1.45,-0.82)
+    .. controls (1.15,-1.05) and (0.75,-1.2) .. (0,-1.2) -- cycle;
+  \fill[white] (0,0.395) .. controls (0.22,0.395) and (0.42,0.17) .. (0.42,0)
+    .. controls (0.42,-0.17) and (0.22,-0.395) .. (0,-0.395) -- cycle;
+  \draw[red,line width=1.15pt] (0,1.2) .. controls (0.75,1.2) and (1.15,1.05) .. (1.45,0.82)
+    .. controls (1.75,0.58) and (2.0,0.40) .. (2.4,0.395);
+  \draw[blue,line width=1.15pt] (2.4,-0.395) .. controls (2.0,-0.40) and (1.75,-0.58) .. (1.45,-0.82)
+    .. controls (1.15,-1.05) and (0.75,-1.2) .. (0,-1.2);
+  \draw[green,line width=1.25pt] (0,0.395) .. controls (0.22,0.395) and (0.42,0.17) .. (0.42,0)
+    .. controls (0.42,-0.17) and (0.22,-0.395) .. (0,-0.395);
+  \fill (0,1.2) circle (0.075); \fill (0,0.395) circle (0.075);
+  \fill (0,-0.395) circle (0.075); \fill (0,-1.2) circle (0.075);
+  \fill (2.4,0.395) circle (0.075); \fill (2.4,-0.395) circle (0.075);
+}
+
 \begin{keytakeaways}
 本章把“态—算子—缺陷”的量子力学直觉提升为拓扑场论的范畴语言。核心观点是：一个 $n$ 维 TFT 就是从配边范畴到对称幺半范畴的函子 $\mathcal{Z}$——$(n-1)$-维流形给出对象（态空间），$n$ 维配边给出态射；正定向点给 $V$，负定向点给对偶 $V'$，而 1 维 TFT 的公理（求值与余求值满足的“Zorro 之痕”关系）自动蕴含 $V$ 可对偶且有限维。于是“算子”被解释为把正点与负点并置的配边，或等价地解释为两个一维理论之间的界面；界面的复合由“碰撞”配边给出，这为 Hecke 代数、Bernstein 中心与谱分解提供了统一的物理来源。二维 Yang--Mills 理论（有限群）是贯穿全章的模型：边界条件对应表示，局部算子给出交换代数、真空模空间与 B-模型。最后用带奇点的配边假设处理线算子与曲面缺陷，说明高维时局部算子交换、线算子在 3 维为辫状、4 维及以上为对称；并把这套结构落到四维拓扑 Maxwell 理论与几何 Langlands 的 Hecke 对应上。
 \end{keytakeaways}
@@ -17,9 +87,13 @@
 
 一维量子场论就是量子力学。于是我们有一个态空间，即 Hilbert 空间 $H$，并且它被一个可观测量的结合代数 $A$ 所作用。通常 $A$ 由 $H$ 上的全部算子组成。示意性的图像是：$H$ 由某一确定时刻的全部态组成。于是，若有一个态 $\psi\in H_{t_0}$，我们可以在 $t_0$ 之后的某个时刻放置一个算子 $\mathcal{O}$，而经过该算子之后我们得到一个新态 $\mathcal{O}*\psi\in H_{t_1}$。心中要有的图像是：
 \begin{equation}\tag{10.1}
-\begin{array}{ccc}
-\psi_0\in H_{t_0} & \xrightarrow{\ \ \mathcal{O}\ \ } & \mathcal{O}*\psi_0\in H_{t_1}
-\end{array}
+\begin{tikzpicture}[baseline=(current bounding box.center),>={Straight Barb[angle=70:2.4mm]},line width=0.8pt]
+  \draw[->] (-2.25,0) -- (2.25,0);
+  \fill (-1.30,0) circle (0.065); \fill (0,0) circle (0.065); \fill (1.30,0) circle (0.065);
+  \node[above=3pt,text=red] at (-0.03,0.02) {$\mathcal{O}$};
+  \node[below=4pt] at (-1.15,-0.02) {$\psi_0\in H_{t_0}$};
+  \node[below=4pt] at (1.34,-0.02) {$\mathcal{O}*\psi_0\in H_{t_1}$};
+\end{tikzpicture}
 \end{equation}
 
 这一切在\term{拓扑量子力学}{topological quantum mechanics}中都变得容易得多。
@@ -47,24 +121,59 @@ $V$ 最终将是我们的态空间。
 \big(\bullet\!\!\longrightarrow\big)\;\sqcup\;\big(\longleftarrow\!\!\bullet\big)\;\longrightarrow\;\varnothing_0,
 \end{equation}
 也就是说，它是：
-\diageq{10.6}{0.09\textwidth}{p134_d1.png}
+\begin{equation}\tag{10.6}
+\begin{tikzpicture}[baseline=(current bounding box.center),x=0.8cm,y=0.9cm,>={Straight Barb[angle=70:2.6mm]},line width=1pt]
+  \draw[->] (-0.85,0.9) -- (0.32,0.9);
+  \draw[->] (0.32,0.9) .. controls (1.0,0.9) and (1.35,0.55) .. (1.35,0)
+    .. controls (1.35,-0.55) and (1.0,-0.9) .. (0,-0.9) -- (-0.85,-0.9);
+  \fill (0,0.9) circle (0.105); \fill (0,-0.9) circle (0.105);
+\end{tikzpicture}
+\end{equation}
 函子 $\mathcal{Z}$ 是对称幺半的，因此它把这个配边送到一个函子，我们称之为求值：
 \begin{equation}\tag{10.7}
 \mathrm{ev}\colon V\otimes V'\longrightarrow \mathcal{Z}(\varnothing_0)=\C.
 \end{equation}
 我们还有相反的配边：
-\diageq{10.8}{0.09\textwidth}{p134_d2.png}
+\begin{equation}\tag{10.8}
+\begin{tikzpicture}[baseline=(current bounding box.center),x=0.8cm,y=0.9cm,>={Straight Barb[angle=70:2.6mm]},line width=1pt]
+  \draw[->] (1.0,-0.9) -- (0.10,-0.9);
+  \draw (0.10,-0.9) .. controls (-0.9,-0.9) and (-1.35,-0.55) .. (-1.35,0)
+    .. controls (-1.35,0.55) and (-0.9,0.9) .. (0.10,0.9);
+  \draw[->] (0.10,0.9) -- (1.0,0.9);
+  \fill (0.55,0.9) circle (0.105); \fill (0.55,-0.9) circle (0.105);
+\end{tikzpicture}
+\end{equation}
 它给出余求值：
 \begin{equation}\tag{10.9}
 \mathrm{coev}\colon \C\longrightarrow V\otimes V'.
 \end{equation}
 这些映射满足一个很好的关系，称为\term{Zorro 之痕}{Mark of Zorro}，因为它来自如下配边：
-\diageq{10.10}{0.20\textwidth}{p134_d3.png}
+\begin{equation}\tag{10.10}
+\begin{tikzpicture}[baseline=(current bounding box.center),x=0.92cm,y=0.92cm,>={Straight Barb[angle=70:2.6mm]},line width=1pt]
+  \draw[->] (0,1.50) -- (0.62,1.50);
+  \draw (0.62,1.50) -- (1.30,1.50);
+  \draw (1.30,1.50) .. controls (1.66,1.50) and (1.66,0.85) .. (1.30,0.85)
+    .. controls (0.94,0.85) and (0.94,0.20) .. (1.30,0.20) -- (2.60,0.20);
+  \draw[postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Straight Barb[angle=70:2.6mm]}}} ] (1.30,0.20) -- (2.62,0.20);
+  \fill (0,1.50) circle (0.085); \fill (1.30,1.50) circle (0.085); \fill (1.30,0.85) circle (0.085);
+  \fill (1.30,0.20) circle (0.085); \fill (2.62,0.20) circle (0.085);
+  \node[above=2pt] at (0,1.56) {$V$};
+  \node[above=2pt] at (1.30,1.56) {$V$};
+  \node at (1.03,1.02) {$V'$};
+  \node[above=3pt] at (1.54,0.27) {$V$};
+  \node[above=3pt] at (2.62,0.26) {$V$};
+\end{tikzpicture}
+\end{equation}
 分解这个配边，我们看到函子 $\mathcal{Z}$ 把它送到如下复合：
 \begin{equation}\tag{10.11}
 V\;\xrightarrow{\ 1\otimes\mathrm{coev}\ }\;V\otimes V'\otimes V\;\xrightarrow{\ \mathrm{ev}\otimes 1\ }\;V,
 \end{equation}
-\diagram[0.13\textwidth]{p134_d4.png}
+\begin{equation*}
+\begin{tikzpicture}[baseline=(current bounding box.center),>={Straight Barb[angle=70:2.6mm]},line width=1pt]
+  \draw[->] (-1.25,0.22) .. controls (-0.45,-0.34) and (0.45,-0.34) .. (1.25,0.22);
+  \node at (0,-0.29) {$\mathrm{id}$};
+\end{tikzpicture}
+\end{equation*}
 其中下图满足交换，即这些映射复合成恒等，因为我们可以把那个配边拉直，而它必须诱导 $V$ 上的恒等映射。
 
 % [Tutor Note: 这里（10.11）下方的小弧箭头即 $\mathrm{id}$；Zorro 关系就是“拉直配边”给出的复合等于恒等。方向务必核对：求值 $V\otimes V'\to\C$、余求值 $\C\to V\otimes V'$，两者顺序不能交换，否则得到的不是对偶公理而是它的转置。]
@@ -73,14 +182,39 @@ V\;\xrightarrow{\ 1\otimes\mathrm{coev}\ }\;V\otimes V'\otimes V\;\xrightarrow{\
 
 我们可以这样总结：有一个自然的求值映射 $V\otimes V^{*}\to\C$，以及一个自然的恒等映射 $\C\to\End(V)$。而对有限维的 $V$ 有 $V\otimes V^{*}\simeq\End(V)$，于是我们有：
 \begin{equation}\tag{10.12}
-\begin{array}{ccc}
-V\otimes V^{*} & \xrightarrow{\ \ \mathrm{ev}\ \ } & \C\\[5pt]
-{\scriptstyle \mathrm{Tr}}\Big\downarrow & & \Big\downarrow{\scriptstyle \mathrm{id}}\\[5pt]
-\C & \xrightarrow{\ \ \underset{\mathrm{Tr}(\mathrm{id})=\dim(V)}{\sum e_i\otimes e^i}\ \ } & \End(V)
-\end{array}
+\begin{tikzpicture}[baseline=(current bounding box.center),>={Straight Barb[angle=70:2.4mm]},line width=0.85pt]
+  \node (A) at (1.85,1.55) {$V\otimes V^{*}$};
+  \node (B) at (4.25,1.55) {$\C$};
+  \node (C0) at (0,0) {$\C$};
+  \node (D) at (1.85,0) {$\End(V)$};
+  \draw[->] (A.east) -- (B.west) node[midway,above] {$\mathrm{ev}$};
+  \draw[->] (C0.east) -- (D.west) node[midway,above] {$\mathrm{id}$};
+  \draw[double,double distance=1.6pt] (A.south) -- (D.north);
+  \draw[->] (C0.north east) -- (A.south west) node[pos=0.48,above left=-2pt and 0pt] {$\sum e_i\otimes e^{i}$};
+  \draw[->] (D.north east) -- (B.south west) node[pos=0.30,above left=0pt and 2pt] {$\mathrm{Tr}$};
+  \draw[->] (C0.south) .. controls (0.10,-1.20) and (3.35,-1.25) .. (3.55,-0.40)
+    .. controls (3.75,-0.10) and (3.95,0.55) .. (B.south);
+  \node at (2.85,-1.50) {$\mathrm{Tr}(\mathrm{id})=\dim(V)$};
+\end{tikzpicture}
 \end{equation}
 
-% [Tutor Note: （10.12）的四个箭头分别是：上边 $\mathrm{ev}$、左边 $\mathrm{Tr}$（从 $V\otimes V^{*}$ 到 $\C$）、右边 $\mathrm{id}$（从 $\C$ 到 $\End(V)$）、下边 $\sum_i e_i\otimes e^{i}$。注意左右两条竖边的方向不同，容易画反；这里 $e_i$ 与 $e^{i}$ 是对偶基，$\mathrm{Tr}(\mathrm{id})=\dim V$ 正是“对偶配对 + 缩并”给出的维数。]
+\begin{reforgenote}{迹的两种算账}
+原文 (10.12) 是一张三角化简图，不是把 $\mathrm{Tr}$ 与 $\mathrm{ev}$
+硬拼成的交换方块：上边是 $\mathrm{ev}\colon V\otimes V^*\to\C$，
+左边是余求值 $1\mapsto\sum_i e_i\otimes e^i$，右边是
+$\mathrm{Tr}\colon\End(V)\to\C$，下边是 $1\mapsto\mathrm{id}_V$，
+中间用 $V\otimes V^*\simeq\End(V)$。两条从 $\C$ 到 $\C$ 的复合
+因此都等于 $\dim V$：
+$\mathrm{ev}\circ\mathrm{coev}=\dim V=\mathrm{Tr}(\mathrm{id}_V)$。
+可与式 (12.26) 的排法互校。
+\end{reforgenote}
+
+% [Tutor Note（回炉更正）：原文 (10.12) 是三角/绕行弧的维数恒等图，不是旧注所说的“四个箭头”方块。
+%  上边 $\mathrm{ev}:V\otimes V^*\to\C$；下边 $\mathrm{id}:\C\to\End(V)$，$1\mapsto\mathrm{id}_V$；
+%  左下 $\C$ 斜升到 $V\otimes V^*$ 标 $\sum_i e_i\otimes e^i$；$\End(V)$ 斜升到右上 $\C$ 标 $\mathrm{Tr}$；
+%  $V\otimes V^*$ 与 $\End(V)$ 之间是恒等同构（双线）；下方绕行弧是复合
+%  $\C\to\End(V)\to\C$，其值为 $\mathrm{Tr}(\mathrm{id})=\dim V=\mathrm{ev}\circ\mathrm{coev}$。
+%  D3 已按原图重绘；旧注“左 Tr 向下、右 id 向下”的读法有误，回炉版据此更正。]
 
 % ============================================================================
 \section{算子}\label{sec:10-2}
@@ -99,13 +233,48 @@ V\otimes V^{*} & \xrightarrow{\ \ \mathrm{ev}\ \ } & \C\\[5pt]
 \end{srcrem}
 
 代数结构来自如下配边：
-\diageq{10.14}{0.20\textwidth}{p135_d3.png}
+\begin{equation}\tag{10.14}
+\begin{tikzpicture}[baseline=(current bounding box.center),x=0.86cm,y=0.86cm,>={Straight Barb[angle=70:2.6mm]},line width=1pt]
+  % top strand: left -> right, with two dots
+  \draw[->] (-0.60,3.05) -- (0.08,3.05);
+  \draw (0.08,3.05) .. controls (1.55,3.05) and (2.35,2.15) .. (3.35,2.05)
+    .. controls (4.15,1.99) and (5.1,2.02) .. (6.10,2.02);
+  \fill (0,3.05) circle (0.105); \fill (6.15,2.02) circle (0.105);
+  \draw[->] (6.15,2.02) -- (6.72,2.02);
+  % middle cup strand: third left dot -> bends up -> second left dot -> exits left
+  \draw[->] (0.02,2.05) -- (-0.60,2.05);
+  \draw (0,2.05) .. controls (0.9,2.05) and (1.50,1.55) .. (1.50,1.03)
+    .. controls (1.50,0.50) and (0.9,0.02) .. (0,0.02);
+  \fill (0,2.05) circle (0.105); \fill (0,0.02) circle (0.105);
+  \draw[->] (-0.60,0.02) -- (0.08,0.02);
+  % bottom strand: right -> left, with two dots
+  \draw[->] (6.72,0.05) -- (6.12,0.05);
+  \draw (6.15,0.05) .. controls (5.1,0.05) and (4.15,0.02) .. (3.35,-0.06)
+    .. controls (2.35,-0.16) and (1.55,-1.05) .. (0.08,-1.05) -- (-0.60,-1.05);
+  \draw[->] (-0.60,-1.05) -- (0.0,-1.05);
+  \fill (0,-1.05) circle (0.105); \fill (6.15,0.05) circle (0.105);
+\end{tikzpicture}
+\end{equation}
 因为 $A$ 把它送到一个乘法映射：
 \begin{equation}\tag{10.15}
 \End(V)\otimes\End(V)\longrightarrow \End(V).
 \end{equation}
 $\End(V)$ 在 $V$ 上的作用来自如下配边：
-\diageq{10.16}{0.19\textwidth}{p135_d4.png}
+\begin{equation}\tag{10.16}
+\begin{tikzpicture}[baseline=(current bounding box.center),x=0.86cm,y=0.86cm,>={Straight Barb[angle=70:2.6mm]},line width=1pt]
+  % upper U-shaped strand
+  \draw[->] (-0.75,2.30) -- (0.12,2.30);
+  \draw (0.12,2.30) .. controls (1.10,2.30) and (1.95,1.80) .. (1.95,1.15)
+    .. controls (1.95,0.50) and (1.10,0.02) .. (0.12,0.02);
+  \fill (0,2.30) circle (0.105); \fill (0,0.02) circle (0.105);
+  \draw[->] (-0.75,0.02) -- (0.0,0.02);
+  % lower straight strand
+  \draw[->] (-0.75,-1.25) -- (0.18,-1.25);
+  \draw (0,-1.25) -- (4.55,-1.25);
+  \fill (0,-1.25) circle (0.105); \fill (4.55,-1.25) circle (0.105);
+  \draw[->] (4.55,-1.25) -- (5.18,-1.25);
+\end{tikzpicture}
+\end{equation}
 因为 $\mathcal{Z}$ 把它送到一个映射：
 \begin{equation}\tag{10.17}
 \End(V)\otimes V\longrightarrow V.
@@ -163,10 +332,22 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 \subsection{基本设定}\label{sec:10-4-1}
 
 设 $\Bord_2^{\mathrm{or}}$ 为定向配边 2-范畴。其对象可以看作带 2 维切空间的 $0$-流形。1-态射是 $0$-流形之间的 $1$-流形配边，我们仍把它视为带有 2 维切空间。我们给配边装备的这个切空间，既是一种记录维数的方式，也是一种指定定向、标架以及其他切向结构的方式。例如，我们可以把一个 $1$-态射画成：
-\diageq{10.22}{0.18\textwidth}{p136_d2.png}
+\begin{equation}\tag{10.22}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (-1.25,0.42) .. controls (-0.4,0.49) and (0.4,0.49) .. (1.25,0.42)
+    -- (1.05,-0.38) .. controls (0.35,-0.33) and (-0.35,-0.33) .. (-1.05,-0.38) -- cycle;
+  \draw (-0.88,0.06) .. controls (-0.30,0.27) and (0.30,0.27) .. (0.88,0.06);
+  \fill (-0.88,0.06) circle (0.105); \fill (0.88,0.06) circle (0.105);
+\end{tikzpicture}
+\end{equation}
 
 2-态射是带角的 $2$-流形。例如，下面是上述 $1$-态射到自身的一个 $2$-态射：
-\diageq{10.23}{0.18\textwidth}{p137_d1.png}
+\begin{equation}\tag{10.23}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \filldraw[fill=DIIIdark,draw=black] (0,0) ellipse[x radius=1.15,y radius=0.55];
+  \fill (-1.15,0) circle (0.09); \fill (1.15,0) circle (0.09);
+\end{tikzpicture}
+\end{equation}
 我们不久前在图~6.3 中见过同一个配边。
 
 这个 $2$-范畴的重要之处在于：它关于不交并运算是\term{对称幺半}{symmetric monoidal}的，单位由空集 $\varnothing$ 给出。
@@ -197,11 +378,10 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 \end{equation}
 我们在一个 $2$-范畴中，所以这确实构成一个范畴；它是 $\C$-线性的，因为可以与单位的自同态作前复合。于是若你有一个函子 $\mathcal{Z}\colon\Bord_2\to\mathcal{C}$，它就提升为：
 \begin{equation}\tag{10.29}
-\begin{array}{ccc}
-\Bord_2 & \longrightarrow & \mathcal{C}\\[3pt]
-& \searrow & \Big\downarrow\\[3pt]
-& & \mathrm{Cat}_{\C}
-\end{array}
+\begin{tikzcd}[row sep=1.15cm,column sep=2.6cm]
+  \Bord_2 \arrow[r] \arrow[dr] & \mathcal{C} \arrow[d] \\
+  & \mathrm{Cat}_{\C}
+\end{tikzcd}
 \end{equation}
 实践中 $\mathcal{C}\to\mathrm{Cat}_{\C}$ 要么是等价，要么是全嵌入。
 
@@ -221,7 +401,15 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.26\textwidth]{figure10-1.png}
+  \begin{tikzpicture}[baseline=(current bounding box.center),line width=0.8pt]
+  \filldraw[fill=DIIIblue,draw=black] (-0.80,0) circle (1.0);
+  \filldraw[fill=DIIIred,draw=black] (0.80,0) circle (1.0);
+  \draw[dashed,line width=0.8pt] (0.05,0.57) .. controls (0.25,0.30) and (0.25,-0.30) .. (0.05,-0.57);
+  \draw[line width=0.7pt] (-1.13,0) .. controls (-0.98,0.16) and (-0.62,0.16) .. (-0.47,0);
+  \draw[line width=0.7pt] (-1.13,0) .. controls (-0.98,-0.16) and (-0.62,-0.16) .. (-0.47,0);
+  \draw[line width=0.7pt] (0.52,0) .. controls (0.67,0.16) and (1.03,0.16) .. (1.18,0);
+  \draw[line width=0.7pt] (0.52,0) .. controls (0.67,-0.16) and (1.03,-0.16) .. (1.18,0);
+\end{tikzpicture}
   \caption{一个闭的双色 $2$-流形。（原文 p.~138，Figure 10.1）}
   \label{fig:10-1}
 \end{figure}
@@ -232,13 +420,24 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 \end{equation}
 这个态射来自双色配边：
 \begin{equation}\tag{10.32}
-\text{\includegraphics[width=0.045\textwidth]{p138_d2.png}}\;=\;
+\text{\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.85pt]
+  \fill[DIIIblue] (0,0) circle (0.42);
+  \begin{scope}\clip (0,0) circle (0.42); \fill[red] (0,-0.42) rectangle (0.42,0.42);\end{scope}
+  \draw (0,0) circle (0.42);
+  \draw[line width=1.2pt] (0,-0.42) -- (0,0.42);
+\end{tikzpicture}}\;=\;
 \textcolor{blue}{\rule[0.55ex]{1.6em}{1.1pt}}\!\!\bullet\!\!\textcolor{red}{\rule[0.55ex]{1.6em}{1.1pt}},
 \end{equation}
 于是整个结构由 $\mathcal{Z}$、$\mathcal{W}$ 以及理论赋予这个配边的值决定。
 
 设 $C=\mathcal{Z}(\mathrm{pt})$。则 $\Hom(1,C)$ 对应于与 $1$ 相伴的平凡理论和理论 $\mathcal{Z}$ 之间的界面。我们可以把它们画成 $\mathcal{Z}$ 与“空”之间的界面：
-\diageq{10.33}{0.16\textwidth}{p138_d3.png}
+\begin{equation}\tag{10.33}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,1.05) arc[start angle=90,end angle=-90,radius=1.05] -- cycle;
+  \draw[line width=1.15pt] (0,-1.05) -- (0,1.05);
+  \node at (0.50,0) {$\mathcal{Z}$};
+\end{tikzpicture}
+\end{equation}
 这就是所谓的 $\mathcal{Z}$ 的\term{边界条件}{boundary condition}或边界理论。
 
 所谓“$\mathcal{C}$ 的对象”（其中 $C\in\mathcal{C}$），按定义指的是底范畴 $\Hom(1,C)$ 的对象。它们等同于态射 $1\to\mathcal{Z}_C$，而后者等同于 $\mathcal{Z}_C$ 的边界理论。$\mathcal{Z}_C$ 的边界理论实际上意味着：我们把函子 $\mathcal{Z}$ 延拓到带一个标记边界分支的 $2$-流形上。也就是说，我仍然看 $2$-流形，但其中一个边界分支标以 $B$，而流形内部标以 $\mathcal{Z}$。
@@ -249,7 +448,15 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.24\textwidth]{figure10-2.png}
+  \begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,1.05) arc[start angle=90,end angle=-90,radius=1.05] -- cycle;
+  \draw[blue,line width=1.25pt] (0,1.05) -- (0,0.065);
+  \draw[red,line width=1.25pt] (0,-0.065) -- (0,-1.05);
+  \fill (0,0) circle (0.075);
+  \node[anchor=east] at (-0.22,0.80) {$\mathcal{B}$};
+  \node[anchor=east] at (-0.27,0.0) {$\varphi$};
+  \node[anchor=east] at (-0.22,-0.80) {$\mathcal{R}$};
+\end{tikzpicture}
   \caption{两个界面之间的界面。这是一个带角配边，对应于边界条件 $\mathcal{B},\mathcal{R}\in\Hom(1,\mathcal{Z}(\mathrm{pt}))$ 之间的映射 $\varphi\colon\mathcal{B}\to\mathcal{R}$。（原文 p.~139，Figure 10.2）}
   \label{fig:10-2}
 \end{figure}
@@ -269,9 +476,23 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 \mathcal{Z}\big(\textcolor{blue}{\bullet}\!\!\longrightarrow\!\textcolor{red}{\bullet}\big).
 \end{equation}
 我们可以把这个区间看成奇点的\term{链环}{link}。这些向量空间就是 $\Hom(\mathcal{B},\mathcal{R})$。配边：
-\diageq{10.36}{0.17\textwidth}{p139_d2.png}
+\begin{equation}\tag{10.36}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,-1.2) rectangle (1.7,1.2);
+  \draw[red,line width=1.25pt] (0,1.2) -- (0,0.43);
+  \draw[green,line width=1.25pt] (0,0.43) -- (0,-0.43);
+  \draw[blue,line width=1.25pt] (0,-0.43) -- (0,-1.2);
+  \draw[red,line width=1.25pt] (1.7,1.2) -- (1.7,0);
+  \draw[blue,line width=1.25pt] (1.7,0) -- (1.7,-1.2);
+  \fill (0,0.43) circle (0.08); \fill (0,-0.43) circle (0.08); \fill (1.7,0) circle (0.08);
+\end{tikzpicture}
+\end{equation}
 或等价的“马裤对”（pair of chaps）配边：
-\diageq{10.37}{0.20\textwidth}{p140_d1.png}
+\begin{equation}\tag{10.37}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=1.08]
+  \DIIIchapsdraw
+\end{tikzpicture}
+\end{equation}
 二者都诱导复合映射：
 \begin{equation}\tag{10.38}
 \Hom(\mathcal{B},\mathcal{G})\otimes\Hom(\mathcal{G},\mathcal{R})\longrightarrow\Hom(\mathcal{B},\mathcal{R}).
@@ -292,11 +513,9 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 
 这将是一个\term{拉格朗日场论}{Lagrangian field theory}，意思如下。我们有这个配边范畴 $\Bord_2^{\mathrm{or}}$，然后从它出发有一个场的构造，取值落在某种几何对象（如群胚）中，然后我们再线性化（例如取层），落到 $\mathrm{Cat}_{\C}$ 中：
 \begin{equation}\tag{10.40}
-\begin{array}{ccccc}
-\Bord_2^{\mathrm{or}} & \xrightarrow{\ F\ } & \mathrm{Grpd} & \xrightarrow{\ \mathrm{Shv}\ } & \mathrm{Cat}_{\C}\\[4pt]
-& \searrow & & \swarrow & \\
-& & \scriptstyle \mathcal{Z}=\mathrm{Shv}(F(-)) & &
-\end{array}
+\begin{tikzcd}[row sep=1.9cm,column sep=2.1cm]
+  \Bord_2^{\mathrm{or}} \arrow[r,"F"] \arrow[rr,bend right=24,"\mathcal{Z}=\mathrm{Shv}(F(-))"'] & \mathrm{Grpd} \arrow[r,"\mathrm{Shv}"] & \mathrm{Cat}_{\C}
+\end{tikzcd}
 \end{equation}
 若 $\Sigma$ 是闭的 $2$-流形，则 $\mathcal{Z}_G(\Sigma)$ 是 $\Sigma$ 上 $G$-局部系统的个数。回忆 $G$-局部系统由下式给出：
 \begin{equation}\tag{10.41}
@@ -327,11 +546,10 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 \end{align}
 设 $M$ 是从 $N_{\mathrm{in}}$ 到 $N_{\mathrm{out}}$ 的配边。取 $\Loc_G$ 给出群胚的对应（span，即双拉回图）：
 \begin{equation}\tag{10.49}
-\begin{array}{ccc}
-& \Loc_G M &\\[4pt]
-\swarrow & & \searrow\\[4pt]
-\Loc_G N_{\mathrm{in}} & & \Loc_G N_{\mathrm{out}}
-\end{array}
+\begin{tikzcd}[row sep=1.35cm,column sep=2.6cm]
+  & \Loc_G M \arrow[dl] \arrow[dr] & \\
+  \Loc_G N_{\mathrm{in}} & & \Loc_G N_{\mathrm{out}}
+\end{tikzcd}
 \end{equation}
 在这些群胚上取函数给出：
 \begin{equation}\tag{10.50}
@@ -358,7 +576,16 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 \end{srcex}
 
 我们对这些边界条件能做的主要事情，是讨论它们之间的界面。于是，如果我有一个表示 $V$，以及一个蓝色的表示 $W$，那么一个界面：
-\diageq{10.52}{0.15\textwidth}{p142_d1.png}
+\begin{equation}\tag{10.52}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,1.05) arc[start angle=90,end angle=-90,radius=1.05] -- cycle;
+  \draw[blue,line width=1.25pt] (0,1.05) -- (0,0.065);
+  \draw[red,line width=1.25pt] (0,-0.065) -- (0,-1.05);
+  \fill (0,0) circle (0.075);
+  \node[anchor=east,text=blue] at (-0.22,0.80) {$W$};
+  \node[anchor=east,text=red] at (-0.22,-0.80) {$V$};
+\end{tikzpicture}
+\end{equation}
 是 $\mathcal{Z}_G$ 赋予该奇点的链环的那个向量空间的一个元素：
 \begin{equation}\tag{10.53}
 \mathcal{Z}\big(\textcolor{red}{\bullet}\!\!-\!\!-\!\!-\!\textcolor{blue}{\bullet}\big)=\Hom_{\Rep(G)}(V,W).
@@ -367,11 +594,10 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 
 现在我们将用场的语言来写边界条件的范畴。带有 $G$ 作用的集合是 $G$ 的表示的一个简单来源，因为 $G\curvearrowright X$ 蕴含 $\C[X]$ 是 $G$-表示。于是我们可以认为边界条件由 $G\curvearrowright X$ 指定，而这里我们暗中把它与表示 $\C[X]$ 联系起来。在体内部我们有 $\Loc_G$，所以总的场空间由 $G$-局部系统连同边界上相伴 $X$-丛的一个截面组成。也就是说，我们把整个曲面映射到 $\mathrm{pt}/G$（这就是为什么得到 $\Loc_G$），然后在标以 $X$ 的边界上，把这个映射提升到 $X/G$：
 \begin{equation}\tag{10.54}
-\begin{array}{ccc}
-& & X/G\\[4pt]
-& \nearrow & \Big\downarrow\\[4pt]
-\partial\Sigma & \xrightarrow{\qquad} & \mathrm{pt}/G
-\end{array}
+\begin{tikzcd}[row sep=1.15cm,column sep=2.6cm]
+  & X/G \arrow[d] \\
+  \partial\Sigma \arrow[ur] \arrow[r] & \mathrm{pt}/G
+\end{tikzcd}
 \end{equation}
 
 \begin{srcex}{53}
@@ -399,11 +625,10 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 \begin{srcrem}{53}
 为了表述这个问题，我们并不需要 $Z$ 是子流形。我们可以只取某个映射 $Z\to Y$，并要求到 $Y$ 的映射在边界上提升到 $Z$：
 \begin{equation}\tag{10.56}
-\begin{array}{ccc}
-\partial\Sigma & \longrightarrow & Z\\[4pt]
-\downarrow & & \downarrow\\[4pt]
-\Sigma & \xrightarrow{\ \ \varphi\ \ } & Y
-\end{array}
+\begin{tikzcd}[row sep=1.15cm,column sep=2.3cm]
+  \partial\Sigma \arrow[r] \arrow[d] & Z \arrow[d] \\
+  \Sigma \arrow[r,"\varphi"] & Y
+\end{tikzcd}
 \end{equation}
 \end{srcrem}
 
@@ -418,27 +643,24 @@ $\End(V)$ 在 $V$ 上的作用来自如下配边：
 
 给出一个映射 $Z\to Y=\mathrm{pt}/G$，等价于给出空间 $G\curvearrowright X$。具体地说，对于一个映射：
 \begin{equation}\tag{10.58}
-\begin{array}{c}
-Z\\[-2pt]
-\downarrow\\[-2pt]
-Y=\mathrm{pt}/G
-\end{array}
+\begin{tikzcd}[row sep=1.25cm]
+  Z \arrow[d] \\
+  Y=\mathrm{pt}/G
+\end{tikzcd}
 \end{equation}
 我们可以把 $G$-空间 $G\curvearrowright X$ 构造为纤维积：
 \begin{equation}\tag{10.59}
-\begin{array}{ccc}
-X & \longrightarrow & Z\\[4pt]
-\downarrow & & \downarrow\\[4pt]
-\mathrm{pt} & \longrightarrow & Y=\mathrm{pt}/G
-\end{array}
+\begin{tikzcd}[row sep=1.15cm,column sep=2.4cm]
+  X \arrow[r] \arrow[d] & Z \arrow[d] \\
+  \mathrm{pt} \arrow[r] & Y=\mathrm{pt}/G
+\end{tikzcd}
 \end{equation}
 反之，从一个 $G$-空间 $G\curvearrowright X$ 出发，我们可以构造：
 \begin{equation}\tag{10.60}
-\begin{array}{c}
-Z=X/G\\[-2pt]
-\downarrow\\[-2pt]
-Y=\mathrm{pt}/G
-\end{array}
+\begin{tikzcd}[row sep=1.25cm]
+  Z=X/G \arrow[d] \\
+  Y=\mathrm{pt}/G
+\end{tikzcd}
 \end{equation}
 因此，一个 $G$-空间 $G\curvearrowright X$ 给出一个边界理论。在此之前我们有
 \begin{equation}\tag{10.61}
@@ -446,11 +668,10 @@ Y=\mathrm{pt}/G
 \end{equation}
 当 $\Sigma$ 有边界时，我们就可以要求提升到：
 \begin{equation}\tag{10.62}
-\begin{array}{ccc}
-\partial\Sigma & \xrightarrow{\ \ \widetilde{\varphi}_{\partial}\ \ } & X/G\\[4pt]
-\downarrow & & \downarrow\\[4pt]
-\Sigma & \xrightarrow{\ \ \varphi\ \ } & \mathrm{pt}/G
-\end{array}
+\begin{tikzcd}[row sep=1.2cm,column sep=2.6cm]
+  \partial\Sigma \arrow[r,"\widetilde{\varphi}_{\partial}"] \arrow[d] & X/G \arrow[d] \\
+  \Sigma \arrow[r,"\varphi"] & \mathrm{pt}/G
+\end{tikzcd}
 \end{equation}
 这些构成：
 \begin{equation}\tag{10.63}
@@ -458,19 +679,17 @@ Y=\mathrm{pt}/G
 \end{equation}
 具体地说，$\varphi$ 对应于一个 $G$-丛：
 \begin{equation}\tag{10.64}
-\begin{array}{c}
-\mathcal{P}\\[2pt]
-{\scriptstyle G}\downarrow\\[2pt]
-\Sigma
-\end{array}
+\begin{tikzcd}[row sep=1.3cm]
+  \mathcal{P} \arrow[d,"G"] \\
+  \Sigma
+\end{tikzcd}
 \end{equation}
 而提升 $\widetilde{\varphi}_{\partial}$ 的数据等价于相伴 $X$-丛的一个截面：
 \begin{equation}\tag{10.65}
-\begin{array}{c}
-P|_{\partial\Sigma}\times^{G}X\\[2pt]
-\downarrow\\[2pt]
-\partial\Sigma
-\end{array}
+\begin{tikzcd}[row sep=1.3cm]
+  P|_{\partial\Sigma}\times^{G}X \arrow[d] \\
+  \partial\Sigma
+\end{tikzcd}
 \end{equation}
 其纤维看起来像 $X$，而过渡数据由作用 $G\curvearrowright X$ 给出。
 
@@ -495,39 +714,58 @@ P|_{\partial\Sigma}\times^{G}X\\[2pt]
 \subsection{边界条件之间的界面}\label{sec:10-5-1}
 
 现在我们来考虑边界条件之间的界面，在线性化之后它们将对应于表示之间的映射。考虑由表示 $V$ 与 $W$ 给出的两个边界条件。假设 $V$ 来自 $G$-空间 $X_1$，而 $W$ 来自 $G$-空间 $X_2$。那么考虑它们之间的一个界面：
-\diageq{10.66}{0.13\textwidth}{p144_d1.png}
+\begin{equation}\tag{10.66}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,1.05) arc[start angle=90,end angle=-90,radius=1.05] -- cycle;
+  \draw[blue,line width=1.25pt] (0,1.05) -- (0,0.065);
+  \draw[red,line width=1.25pt] (0,-0.065) -- (0,-1.05);
+  \fill (0,0) circle (0.075);
+  \node[anchor=east] at (-0.22,0.80) {$X_1$};
+  \node[anchor=east] at (-0.22,-0.80) {$X_2$};
+\end{tikzpicture}
+\end{equation}
 这个界面被什么标记？我们已经看到它对应于表示的一个映射；但用 $G$-空间 $X_i$ 来说，我们构造纤维积：
 \begin{equation}\tag{10.67}
-\begin{array}{ccc}
-T & \longrightarrow & X_2/G\\[4pt]
-\downarrow & & \downarrow\\[4pt]
-X_1/G & \longrightarrow & \mathrm{pt}/G
-\end{array}
+\begin{tikzcd}[row sep=1.15cm,column sep=2.6cm]
+  T \arrow[r] \arrow[d] & X_2/G \arrow[d] \\
+  X_1/G \arrow[r] & \mathrm{pt}/G
+\end{tikzcd}
 \end{equation}
 而这个界面由如下东西标记：
-\diageq{10.68}{0.13\textwidth}{p144_d3.png}
+\begin{equation}\tag{10.68}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,1.05) arc[start angle=90,end angle=-90,radius=1.05] -- cycle;
+  \draw[blue,line width=1.25pt] (0,1.05) -- (0,0.065);
+  \draw[red,line width=1.25pt] (0,-0.065) -- (0,-1.05);
+  \fill (0,0) circle (0.075);
+  \node[anchor=east] at (-0.22,0.80) {$X_1$};
+  \node[anchor=east] at (-0.22,0.0) {$T$};
+  \node[anchor=east] at (-0.22,-0.80) {$X_2$};
+\end{tikzpicture}
+\end{equation}
 
 这正是放在这里的自然之物：如果我们在边界的一部分上有一个到 $X_1$ 的提升，在边界的另一部分上有一个到 $X_2$ 的提升，那么在重叠处我们应当提升到某个映射到 $T$ 的东西。
 
 \begin{srcex}{55}
 若 $X_1=G/H$ 且 $X_2=G/K$，则 $X/G=\mathrm{pt}/H$ 且 $X_2/G=\mathrm{pt}/K$，于是纤维积为：
 \begin{equation}\tag{10.69}
-\begin{array}{ccc}
-H\backslash G/K & \longrightarrow & \mathrm{pt}/K\\[4pt]
-\downarrow & & \downarrow\\[4pt]
-\mathrm{pt}/H & \longrightarrow & \mathrm{pt}/G
-\end{array}
+\begin{tikzcd}[row sep=1.15cm,column sep=2.9cm]
+  H\backslash G/K \arrow[r] \arrow[d] & \mathrm{pt}/K \arrow[d] \\
+  \mathrm{pt}/H \arrow[r] & \mathrm{pt}/G
+\end{tikzcd}
 \end{equation}
 也就是说：如果我们在 $\Sigma$ 上有一个 $G$-丛，它在边界的一部分上把结构群从 $G$ 约化到 $H$，在边界的另一部分上从 $G$ 约化到 $K$，那么在重叠处我们就同时约化到 $H$ 和 $K$，而这些由到 $H\backslash G/K$ 的映射给出。也就是说，$\mathrm{pt}/H$ 与 $\mathrm{pt}/K$ 之间的几何/拉格朗日界面由 $H\backslash G/K$ 给出。自界面由 $K\backslash G/K$ 给出。
 
 形象地说我们有：
 \begin{equation}\tag{10.70}
-H\backslash G/K=\begin{array}{ccc}
-& \mathrm{pt}/G &\\[-5pt]
-& \bullet &\\[3pt]
-\bullet & \longrightarrow & \bullet\\[-6pt]
-\mathrm{pt}/H & & \mathrm{pt}/K
-\end{array}
+\begin{tikzpicture}[baseline=(current bounding box.center),>={Straight Barb[angle=70:2.2mm]},line width=0.9pt]
+  \node[anchor=east] at (0,0) {$H\backslash G/K=$};
+  \draw (2.0,0) -- (3.5,0);
+  \fill (2.0,0) circle (0.07); \fill (3.5,0) circle (0.07);
+  \node at (2.75,0.32) {$\mathrm{pt}/G$};
+  \node at (2.0,-0.34) {$\mathrm{pt}/H$};
+  \node at (3.5,-0.34) {$\mathrm{pt}/K$};
+\end{tikzpicture}.
 \end{equation}
 也就是说，我们在内部有一个 $G$-丛，它在一个端点约化为 $H$-丛、在另一个端点约化为 $K$-丛。所有这类丛构成的空间就是 $H\backslash G/K$。
 \end{srcex}
@@ -537,7 +775,27 @@ H\backslash G/K=\begin{array}{ccc}
 我们此前已经稍微看到了这一点，基本想法是：它们通过“从奇点过渡到其链环”联系起来。链环是奇点的一个小管状邻域的边界。所以在这个例子里，我们研究的是 $\mathrm{pt}/H$ 与 $\mathrm{pt}/K$ 之间的界面，而链环是那个绿色区间：
 % 校订注：原译文只嵌左侧半圆盘裁件、以中文括注代替右侧绿色区间，且裁件右缘把 pt/G 截成 pt。
 % 2026-11-19 由原 PDF p.145 以 400 dpi 重裁整幅（左盘 ≃ 右区间），改为单张图示方程。
-\diageq{10.71}{0.46\textwidth}{p145_d2.png}
+\begin{equation}\tag{10.71}
+\begin{tikzpicture}[baseline=(current bounding box.center),x=0.95cm,y=0.95cm,line width=0.9pt]
+  % left: punctured half-disk and its coloured boundary
+  \fill[DIIIlight] (1.30,1.0) arc[start angle=90,end angle=-90,radius=1.0] -- cycle;
+  \draw[blue,line width=1.25pt] (1.30,1.0) -- (1.30,0.0);
+  \draw[red,line width=1.25pt] (1.30,0.0) -- (1.30,-1.0);
+  \draw[green,line width=1.3pt] (1.30,0.506) .. controls (1.78,0.45) and (1.97,0.25) .. (1.97,0)
+    .. controls (1.97,-0.25) and (1.78,-0.45) .. (1.30,-0.502);
+  \fill (1.30,0.506) circle (0.075); \fill (1.30,0) circle (0.075); \fill (1.30,-0.502) circle (0.075);
+  \node[anchor=east] at (1.15,0.63) {$\mathrm{pt}/K$};
+  \node[anchor=east] at (1.15,-0.72) {$\mathrm{pt}/H$};
+  \node[anchor=west] at (2.02,0) {$\mathrm{pt}/G$};
+  \node at (4.15,0) {$\rightsquigarrow$};
+  % right: the green link interval
+  \draw[green,line width=1.4pt] (6.25,1.0) -- (6.25,-1.0);
+  \fill (6.25,1.0) circle (0.075); \fill (6.25,0) circle (0.075); \fill (6.25,-1.0) circle (0.075);
+  \node[anchor=east] at (6.10,1.10) {$\mathrm{pt}/K$};
+  \node[anchor=west] at (6.42,0) {$\mathrm{pt}/G$};
+  \node[anchor=east] at (6.10,-1.10) {$\mathrm{pt}/H$};
+\end{tikzpicture}
+\end{equation}
 
 \subsection{边界条件之间界面的复合}\label{sec:10-5-2}
 
@@ -545,22 +803,57 @@ H\backslash G/K=\begin{array}{ccc}
 
 物理的图像（称为\term{算子乘积展开}{operator product expansion}，简称 OPE）是：我们有两个界面，但从远处看它看起来像两个界面：
 \begin{equation}\tag{10.72}
-\text{\includegraphics[width=0.11\textwidth]{p146_d1.png}}\quad\simeq\quad
-\text{\includegraphics[width=0.11\textwidth]{p146_d2.png}},
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.8pt]
+  % left rectangle: X3 / X2 / X1
+  \fill[DIIIlight] (0,-0.775) rectangle (1.1,0.775);
+  \draw[red,line width=1.2pt] (0,0.775) -- (0,0.26);
+  \draw[green,line width=1.2pt] (0,0.26) -- (0,-0.26);
+  \draw[blue,line width=1.2pt] (0,-0.26) -- (0,-0.775);
+  \fill (0,0.26) circle (0.07); \fill (0,-0.26) circle (0.07);
+  \node[anchor=east] at (-0.08,0.62) {$X_3$};
+  \node[anchor=east] at (-0.08,0.0) {$X_2$};
+  \node[anchor=east] at (-0.08,-0.62) {$X_1$};
+  \node at (1.70,0) {$\simeq$};
+  % right rectangle: X3 / X1 and one boundary changing point
+  \fill[DIIIlight] (2.3,-0.775) rectangle (3.4,0.775);
+  \draw[red,line width=1.2pt] (2.3,0.775) -- (2.3,0);
+  \draw[blue,line width=1.2pt] (2.3,0) -- (2.3,-0.775);
+  \fill (2.3,0) circle (0.07);
+  \node[anchor=east] at (2.22,0.62) {$X_3$};
+  \node[anchor=east] at (2.22,-0.62) {$X_1$};
+\end{tikzpicture}
 \end{equation}
 形式上我们可以按 (10.71) 附近的讨论取奇点的链环，得到：
 \begin{equation}\tag{10.73}
-\text{\includegraphics[width=0.22\textwidth]{p146_d3.png}}\;=\;\Hom(X_1,X_2).
+\mathcal{Z}\Biggl(
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=1pt]
+  \fill[blue] (-0.35,0.22) circle (0.075); \fill[red] (0.35,0.22) circle (0.075);
+  \draw (-0.267,0.22) -- (0.267,0.22);
+  \node at (-0.35,-0.14) {$X_1$}; \node at (0.35,-0.14) {$X_2$};
+\end{tikzpicture}
+\Biggr)=\Hom(X_1,X_2).
 \end{equation}
 然后“马裤对”配边：
-\diageq{10.74}{0.17\textwidth}{p146_d4.png}
+\begin{equation}\tag{10.74}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=1.12]
+  \DIIIchapsdraw
+  \node at (1.62,1.02) {$X_3$};
+  \node at (0.13,0.0) {$X_2$};
+  \node at (1.68,-1.02) {$X_1$};
+\end{tikzpicture}
+\end{equation}
 诱导出复合映射：
 \begin{equation}\tag{10.75}
 \Hom(X_1,X_2)\otimes\Hom(X_2,X_3)\longrightarrow\Hom(X_1,X_3).
 \end{equation}
 Hecke 代数出现在我们考虑三个边界上都约化到 $K$ 的 $G$-丛时：
 \begin{equation}\tag{10.76}
-\text{（与 (10.74) 相同的“马裤对”配边，只是三个边界 }K,K,K\text{ 都被标以 }K\text{）}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=1.12]
+  \DIIIchapsdraw
+  \node at (1.62,1.02) {$K$};
+  \node at (0.13,0.0) {$K$};
+  \node at (1.68,-1.02) {$K$};
+\end{tikzpicture}
 \end{equation}
 这幅图给出乘法映射：
 \begin{equation}\tag{10.77}
@@ -588,19 +881,35 @@ Hecke 代数出现在我们考虑三个边界上都约化到 $K$ 的 $G$-丛时�
 \end{align}
 我们可以把它写成：
 \begin{equation}\tag{10.81}
-\mathcal{H}_{G\times G,G}=\mathcal{Z}_{G\times G}\!\left(\begin{array}{ccc}
-& G\times G &\\[-3pt]
-& \bullet\!\!-\!\!-\!\!-\!\!-\!\!\bullet &\\[-3pt]
-G & & G
-\end{array}\right),
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \node[anchor=east] at (0,0) {$\mathcal{H}_{G\times G,G}=\mathcal{Z}_{G\times G}\Biggl($};
+  \draw (0.08,0) -- (1.85,0);
+  \fill (0.17,0) circle (0.07); \fill (1.85,0) circle (0.07);
+  \node at (1.10,0.52) {$G\times G$};
+  \node at (0.12,-0.47) {$G$};
+  \node at (1.96,-0.47) {$G$};
+  \node[anchor=west] at (2.03,0) {$\Biggr),$};
+\end{tikzpicture}
 \end{equation}
 也就是说，我们看的是区间上的 $G\times G$-丛，端点上约化到 $G$。这等同于区间上的两个 $G$-丛，再加上边界上的一个等同。更诗意地说，我们在研究\emph{意大利饺}（ravioli）上的 $G$-丛：
 \begin{equation}\tag{10.82}
-I\sqcup_{I\backslash\mathrm{pt}}I\;=\;\text{\includegraphics[width=0.10\textwidth]{p147_d1.png}}.
+I\sqcup_{I\backslash\mathrm{pt}}I\;=\;
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=1pt]
+  \draw (-1.60,0) -- (-0.35,0) .. controls (-0.18,0.02) and (-0.20,0.21) .. (-0.02,0.24)
+    .. controls (0.10,0.26) and (0.20,0.12) .. (0.35,0) -- (1.60,0);
+  \draw (-0.35,0) -- (0.35,0) .. controls (0.20,-0.12) and (0.10,-0.26) .. (-0.02,-0.24)
+    .. controls (-0.20,-0.21) and (-0.18,-0.02) .. (-0.35,0);
+\end{tikzpicture}.
 \end{equation}
 既然我们只是在做拓扑，就可以稍微松一口气，把它看成圆周上的 $G$-局部系统：
 \begin{equation}\tag{10.83}
-\Loc_G\!\left(\begin{array}{c}G\\[1pt] \text{\includegraphics[width=0.05\textwidth]{p147_d2.png}}\\[1pt] G\end{array}\right).
+\Loc_G\!\left(
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=1pt]
+  \draw (0,0) circle (0.38);
+  \fill (-0.38,0) circle (0.075); \fill (0.38,0) circle (0.075);
+  \node at (0,0.62) {$G$}; \node at (0,-0.62) {$G$};
+\end{tikzpicture}
+\right).
 \end{equation}
 换句话说，我们看的是圆周上的 $G$-理论，而不是区间上带这些特定边界条件的 $G\times G$-理论。
 
@@ -609,10 +918,36 @@ I\sqcup_{I\backslash\mathrm{pt}}I\;=\;\text{\includegraphics[width=0.10\textwidt
 \end{srcrem}
 
 另一种写法如下。我们考虑 Yang--Mills 理论 $\mathcal{Z}_{G\times G}$，并考虑对角边界条件的自界面：
-\diageq{10.84}{0.15\textwidth}{p147_d3.png}
+\begin{equation}\tag{10.84}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.95pt]
+  \fill[DIIIlight] (0,-1.25) rectangle (1.75,1.25);
+  \draw[line width=1.15pt] (0,-1.25) -- (0,1.25);
+  \fill (0,0) circle (0.085);
+  \node at (0.88,0.0) {$G\times G$};
+  \node[anchor=east] at (-0.14,0.88) {$G$};
+  \node[anchor=east] at (-0.14,0.0) {$\dfrac{G}{G}$};
+  \node[anchor=east] at (-0.14,-0.88) {$G$};
+\end{tikzpicture}.
+\end{equation}
 现在我们可以想象把体上的 $G\times G$-理论拆成两份，每一份都标以 $G$-理论：
 \begin{equation}\tag{10.85}
-\text{\includegraphics[width=0.10\textwidth]{p148_d1.png}}\;=\;\text{\includegraphics[width=0.17\textwidth]{p148_d2.png}}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.95pt]
+  % left figure: boundary condition of the G x G theory
+  \fill[DIIIlight] (0,-1.15) rectangle (1.55,1.15);
+  \draw[line width=1.15pt] (0,-1.15) -- (0,1.15);
+  \fill (0,0) circle (0.085);
+  \node at (0.790,0) {$G\times G$};
+  \node[anchor=east] at (-0.14,0.80) {$G$};
+  \node[anchor=east] at (-0.14,-0.80) {$G$};
+  \node at (2.16,0) {$=$};
+  % right figure: self-interface of the G theory
+  \fill[DIIIlight] (2.75,-1.15) rectangle (5.75,1.15);
+  \draw[line width=1.15pt] (4.25,-1.15) -- (4.25,1.15);
+  \fill (4.25,0) circle (0.085);
+  \node at (3.12,0) {$G$};
+  \node at (5.40,0) {$G$};
+  \node at (3.92,-0.78) {$G$};
+\end{tikzpicture}
 \end{equation}
 这就是说：$G\times G$-理论的边界条件等同于 $G$-理论的自界面。我们可以把它推广到群的乘积：$G\times H$ 的边界条件等同于 $G$-理论与 $H$-理论之间的界面。
 
@@ -688,7 +1023,7 @@ I\sqcup_{I\backslash\mathrm{pt}}I\;=\;\text{\includegraphics[width=0.10\textwidt
 \end{equation}
 其中我们在 $M\setminus x$ 上对场 $\varphi$ 积分。更一般地，我们有不同点处算子之间的关联函数：
 \begin{equation}\tag{10.99}
-\big\langle\mathcal{O}_x\mathcal{O}'_y\mathcal{O}''_z\big\rangle=\int \mathcal{O}_x(\varphi)\,\mathcal{O}_y(\varphi)\,\mathcal{O}''_z(\varphi)\,e^{-S(\varphi)}\,D\varphi.
+\big\langle\mathcal{O}_x\mathcal{O}'_y\mathcal{O}''_z\big\rangle=\int \mathcal{O}_x(\varphi)\,\mathcal{O}'_y(\varphi)\,\mathcal{O}''_z(\varphi)\,e^{-S(\varphi)}\,D\varphi.
 \end{equation}
 物理学家还会告诉你的另一件事是\term{算子乘积展开}{operator product expansion}（OPE）：我们尝试取这些点碰撞的极限。于是若从远处看，这些点看起来彼此很近，处于同一个小球内，因此看起来像一个新的复合算子。
 
@@ -720,7 +1055,15 @@ I\sqcup_{I\backslash\mathrm{pt}}I\;=\;\text{\includegraphics[width=0.10\textwidt
 
 关键点是：$\mathcal{H}_{G\times G,G}$ 正好是 $\mathcal{Z}_G$ 中局部算子的代数，而通过画如下图形：
 \begin{equation}\tag{10.105}
-\text{\includegraphics[width=0.12\textwidth]{p150_d1.png}}\;=\;\text{\includegraphics[width=0.11\textwidth]{p150_d2.png}}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.82]
+  \DIIIpantsdraw
+  \node at (3.58,0) {$=$};
+  \begin{scope}[shift={(4.95,0)}]
+    \filldraw[fill=DIIIdark,draw=black,line width=1pt] (0,0) circle (0.85);
+    \filldraw[fill=white,draw=black,line width=1pt] (-0.42,-0.03) circle (0.215);
+    \filldraw[fill=white,draw=black,line width=1pt] (0.42,-0.03) circle (0.215);
+  \end{scope}
+\end{tikzpicture}
 \end{equation}
 我们得到一个交换的代数结构，因为我们可以让 $x$ 与 $y$ 互相绕行。所以 TFT 中的局部算子（维数 $\ge2$）构成交换代数。
 
@@ -739,7 +1082,20 @@ TFT 中的局部算子是 $Z(S^{n-1})$，而把两点处的球面“挤”到一
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.30\textwidth]{figure10-3.png}
+  \begin{tikzpicture}[baseline=(current bounding box.center),line width=0.75pt,scale=1.0]
+  % outer 3-ball
+  \draw (0,0) circle (1.55);
+  % equator: back half dashed, front half solid
+  \draw[dashed] (-1.48,-0.12) arc[start angle=180,end angle=0,x radius=1.48,y radius=0.34];
+  \draw (-1.48,-0.12) arc[start angle=180,end angle=360,x radius=1.48,y radius=0.34];
+  % two excised small 3-balls, each with its own equator
+  \filldraw[fill=white,draw=black,line width=0.75pt] (-0.62,-0.10) circle (0.29);
+  \draw[dashed] (-0.91,-0.10) arc[start angle=180,end angle=0,x radius=0.29,y radius=0.085];
+  \draw (-0.91,-0.10) arc[start angle=180,end angle=360,x radius=0.29,y radius=0.085];
+  \filldraw[fill=white,draw=black,line width=0.75pt] (0.62,-0.10) circle (0.29);
+  \draw[dashed] (0.33,-0.10) arc[start angle=180,end angle=0,x radius=0.29,y radius=0.085];
+  \draw (0.33,-0.10) arc[start angle=180,end angle=360,x radius=0.29,y radius=0.085];
+\end{tikzpicture}
   \caption{挖去两个小 $3$-球之后的 $3$-球。这是从 $S^2\sqcup S^2$ 到 $S^2$ 的配边。（原文 p.~151，Figure 10.3）}
   \label{fig:10-3}
 \end{figure}
@@ -770,22 +1126,40 @@ TFT $\mathcal{Z}$ 把它送到映射：
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.34\textwidth]{figure10-5.png}
+  \begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \DIIIpantsdraw
+  \node at (3.58,0) {$=$};
+  \begin{scope}[shift={(4.95,0)}]
+    \filldraw[fill=DIIIdark,draw=black,line width=1pt] (0,0) circle (0.85);
+    \filldraw[fill=white,draw=black,line width=1pt] (-0.42,-0.03) circle (0.215);
+    \filldraw[fill=white,draw=black,line width=1pt] (0.42,-0.03) circle (0.215);
+  \end{scope}
+\end{tikzpicture}
   \caption{“马裤”配边。这是从 $S^1\sqcup S^1$ 到 $S^1$ 的配边。（原文 p.~152，Figure 10.5）}
   \label{fig:10-5}
 \end{figure}
 
 于是复合对应于：
-\diagram[0.16\textwidth]{p152_d3.png}
 即 (10.108)（上方第一幅：两个“马裤”沿中间的管复合）、(10.109)（中间一幅：它同伦于一个挖去三个小圆盘的圆盘）与 (10.110)（下方一幅：它又同伦于先右后左的另一种复合），这就证明了结合性。
 \begin{equation}\tag{10.108}
-\text{两副“马裤”沿中间管道复合}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.93]
+  \begin{scope}[scale=0.72]\DIIIpantsdraw\end{scope}
+  \begin{scope}[shift={(3.561,1.511)}]\begin{scope}[rotate=-135,scale=0.75]\DIIIpantsdraw\end{scope}\end{scope}
+\end{tikzpicture}
 \end{equation}
 \begin{equation}\tag{10.109}
-\text{同伦于：一个圆盘挖去三个小圆盘}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=1pt]
+  \filldraw[fill=DIIIdark,draw=black] (0,0) circle (0.85);
+  \filldraw[fill=white,draw=black] (-0.42,-0.02) circle (0.17);
+  \filldraw[fill=white,draw=black] (0,-0.02) circle (0.17);
+  \filldraw[fill=white,draw=black] (0.42,-0.02) circle (0.17);
+\end{tikzpicture}
 \end{equation}
 \begin{equation}\tag{10.110}
-\text{又同伦于：交换左右顺序后的复合}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.93]
+  \begin{scope}[scale=0.72]\DIIIpantsdraw\end{scope}
+  \begin{scope}[shift={(3.561,-1.511)}]\begin{scope}[rotate=135,scale=0.75]\DIIIpantsdraw\end{scope}\end{scope}
+\end{tikzpicture}
 \end{equation}
 若 $n>1$，则圆盘中一对圆盘（或同伦地，一对点）的构型空间是连通的。这告诉我们：
 \begin{equation}\tag{10.111}
@@ -885,7 +1259,17 @@ V\simeq\bigoplus_{\lambda\in\widehat{G}}V_\lambda^{\oplus m_\lambda}.
 \textcolor{red}{\bullet}\!\!-\!\!-\!\!-\!\!-\!\!\textcolor{blue}{\bullet},
 \end{equation}
 其中 $V,W\in\Rep(G)$。然后我们有从这个流形到自身、并挖去一个小圆盘的配边：
-\diageq{10.127}{0.17\textwidth}{p155_d1.png}
+\begin{equation}\tag{10.127}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,-1.0) rectangle (2.1,1.0);
+  \draw[blue,line width=1.25pt] (0,1.0) -- (2.1,1.0);
+  \draw[red,line width=1.25pt] (0,-1.0) -- (2.1,-1.0);
+  \fill[blue] (0,1.0) circle (0.085); \fill[red] (0,-1.0) circle (0.085);
+  \filldraw[fill=white,draw=black,line width=1pt] (1.08,0) circle (0.30);
+  \node[anchor=east] at (-0.13,0.64) {$V$};
+  \node[anchor=east] at (-0.13,-0.80) {$W$};
+\end{tikzpicture}
+\end{equation}
 因此 $\mathcal{Z}\big(S^1\big)$ 作用在：
 \begin{equation}\tag{10.128}
 \mathcal{Z}\big(S^1\big)\curvearrowright
@@ -967,7 +1351,19 @@ Mednykh 公式告诉我们：
 \item $\mathcal{Z}\big(N^{n-2}\big)$ 自然地在 $\mathcal{Z}\big(S^{n-1}\big)$ 上线性。
 \end{itemize}
 我们只对二维 TFT 看到了最后一点，但它在一般情形也成立。要看到这一点，考虑从 $N^{n-2}\times I$ 到自身的恒等配边，即 $(N^{n-2}\times I)\times I$。然后我们挖去一个小圆盘，得到如下配边：
-\diageq{10.138}{0.17\textwidth}{p157_d2.png}
+\begin{equation}\tag{10.138}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,-1.0) rectangle (2.1,1.0);
+  \draw[blue,line width=1.25pt] (0,1.0) -- (2.1,1.0);
+  \draw[red,line width=1.25pt] (0,-1.0) -- (2.1,-1.0);
+  \fill[blue] (0,1.0) circle (0.085); \fill[red] (0,-1.0) circle (0.085);
+  \filldraw[fill=white,draw=black,line width=1pt] (0.96,0) circle (0.30);
+  \node[anchor=west] at (1.38,0) {$S^{1}$};
+  \node[above=3pt] at (0.64,1.0) {$N^{n-2}\times I$};
+  \node[anchor=east] at (-0.12,0.55) {$\scriptstyle\times$};
+  \node[anchor=east] at (-0.12,0.20) {$\scriptstyle I$};
+\end{tikzpicture}
+\end{equation}
 这里我们把那个点看成 $N^{n-2}$，也就是说，我们暗中把整幅图与 $N^{n-2}$ 作乘积。于是我们有
 \begin{equation}\tag{10.139}
 \mathcal{Z}\big(\textcolor{red}{\bullet}\!\!-\!\!-\!\!-\!\!\textcolor{blue}{\bullet}\big),
@@ -1015,11 +1411,10 @@ B_X^{n}\big(N^{n-2}\big)=\QC\big(\mathrm{Map}(N,X)\big)=\big(R\otimes\pi_0(N)\bi
 \end{equation}
 然后可以由如下对应（span，即双拉回图）定义你想要的任何推拉运算：
 \begin{equation}\tag{10.146}
-\begin{array}{ccc}
-& \mathrm{Map}(M,X) &\\[4pt]
-\swarrow & & \searrow\\[4pt]
-\mathrm{Map}(\partial_{\mathrm{in}},X) & & \mathrm{Map}(\partial_{\mathrm{out}},X)
-\end{array}
+\begin{tikzcd}[row sep=1.35cm,column sep=2.2cm]
+  & \mathrm{Map}(M,X) \arrow[dl] \arrow[dr] & \\
+  \mathrm{Map}(\partial_{\mathrm{in}},X) & & \mathrm{Map}(\partial_{\mathrm{out}},X)
+\end{tikzcd}
 \end{equation}
 
 这与谱分解有什么关系？我们从一个 $n$ 维 TFT $\mathcal{Z}$ 出发，然后构造了这个环 $\big(\mathcal{Z}(S^{n-1}),*\big)$，并由它定义 B-模型
@@ -1067,8 +1462,26 @@ B_{\mathcal{M}_{\mathcal{Z}}^{0}}^{n}.
 \begin{equation}\tag{10.154}
 \mathcal{Z}(-)\in B_{\mathcal{M}_{\mathcal{Z}}^{0}}^{n+1}(-).
 \end{equation}
+
+\begin{reforgenote}{$\mathcal Z$ 是高一维 B-模型的边界}
+式 (10.154) 的方向要读准：由局部算子环 $R=\mathcal Z(S^{n-1})$
+造出的 B-模型 $B^n_{\Spec R}$ 只是“朴素近似”；一般 $\mathcal Z$
+并不等于该体理论，而是高一维理论 $B^{n+1}_{\Spec R}$ 的一个
+边界条件（等价地，取值落在其上的模范畴）。这也解释了为什么
+取 $\Spec$ 后只得到作用在 $\mathcal Z(M)$ 上的模，而不是把
+$\mathcal Z(M)$ 本身变成 $R$。
+\end{reforgenote}
+
 等价地说，理论 $\mathcal{Z}$ 是这个高一维的 B-模 $B_{\mathcal{M}_{\mathcal{Z}}^{0}}^{n+1}$ 的边界条件。也就是说，我们把 $M\times I$ 带一个红色（标以 $\mathcal{Z}$ 的）边界：
-\diageq{10.155}{0.15\textwidth}{p159_d2.png}
+\begin{equation}\tag{10.155}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIlight] (0,-1.0) rectangle (2.0,1.0);
+  \draw[red,line width=1.4pt] (0,-1.0) -- (0,1.0);
+  \node at (1.0,0) {$\mathcal{B}^{n+1}$};
+  \node[anchor=east,text=red] at (-0.15,0) {$\mathcal{Z}$};
+  \node at (1.0,-1.30) {$M\times I$};
+\end{tikzpicture}
+\end{equation}
 我们最初把边界条件想成群表示，或一般地，想成范畴的对象。我们这里所做的只是同一想法的更精致版本。
 
 回忆我们当时正走向这些四维 A-模型。我们只讨论了群 $G=\mathrm{GL}_1$ 的情形，其中我们得到拓扑 Maxwell 理论 $\mathcal{A}_{\mathrm{GL}_1}$。这个理论赋予三维流形 $M^3$ 的向量空间 $\mathcal{A}_{\mathrm{GL}_1}(M^3)$，是 $\mathrm{Pic}(M^3)$ 上的局部常值函数。回忆 $\mathrm{Pic}(M^3)$ 是 $U(1)$-联络模规范等价的空间。现在我们可以问局部算子是什么，并尝试像上面那样玩谱分解的游戏。
@@ -1089,7 +1502,7 @@ H^{*}\big(BU(1)\big)=\C[u],
 \section{缺陷}\label{sec:10-8}
 
 \begin{sectionkey}
-把“标记点”换成“嵌入子流形”，局部算子的故事就推广为缺陷：余维 $k$ 缺陷由 $Z(S^{k-1})$ 标记。线算子（$k=2$）随维数升高依次得到 $E_1$、$E_2$、$E_\infty$ 结构；四维时线算子的谱给出 $\mathcal{M}^1_Z$，它是 $\mathcal{M}^0_Z$ 的仿射化。
+把“标记点”换成“嵌入子流形”，局部算子的故事就推广为缺陷：在 $n$ 维理论中，嵌入的 $(k-1)$-维缺陷的链环是 $S^{n-k}$，由 $Z(S^{n-k})$ 标记。线算子随维数升高依次得到 $E_1$、$E_2$、$E_\infty$ 结构；四维时线算子的谱给出 $\mathcal{M}^1_Z$，它是 $\mathcal{M}^0_Z$ 的仿射化。
 \end{sectionkey}
 
 现在我们要把关于局部算子的故事推广到线算子。为此我们将引入一般的缺陷算子，而这又需要讨论配边假设。
@@ -1117,7 +1530,25 @@ H^{*}\big(BU(1)\big)=\C[u],
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.42\textwidth]{figure10-7.png}
+  \begin{tikzpicture}[baseline=(current bounding box.center),scale=1.12,line width=0.7pt]
+  % cone of M: red is the original manifold
+  \draw[red,line width=1.1pt] (-1.60,1.45) .. controls (-1.65,1.72) and (-1.30,1.86) .. (-0.70,1.88)
+    .. controls (-0.20,1.88) and (0.40,1.90) .. (0.95,1.82)
+    .. controls (1.40,1.76) and (1.62,1.62) .. (1.60,1.42)
+    .. controls (1.57,1.25) and (1.35,1.15) .. (1.05,1.18)
+    .. controls (0.75,1.20) and (0.65,1.28) .. (0.35,1.30)
+    .. controls (0.00,1.32) and (-0.30,1.15) .. (-0.75,1.12)
+    .. controls (-1.20,1.10) and (-1.55,1.20) .. (-1.60,1.45) -- cycle;
+  \draw (0,-1.62) -- (-1.57,1.27);
+  \draw (0,-1.62) -- (-0.75,1.12);
+  \draw (0,-1.62) -- (0.35,1.30);
+  \draw (0,-1.62) -- (0.72,1.18);
+  \draw (0,-1.62) -- (1.02,1.18);
+  \draw (0,-1.62) -- (1.45,1.23);
+  \draw (0,1.88) -- (0,1.30);
+  \draw[dotted,line width=0.8pt] (0,1.30) -- (0,-1.55);
+  \fill (0,-1.62) circle (0.075);
+\end{tikzpicture}
   \caption{流形 $M$ 的锥：先把 $M$ 与一个区间作乘积，然后把一端上整个 $M$ 的拷贝商掉。原来的流形用红色标出。（原文 p.~161，Figure 10.7）}
   \label{fig:10-7}
 \end{figure}
@@ -1169,7 +1600,9 @@ L\in\mathcal{Z}\big(S^{n-2}\big).
 
 \begin{srcex}{65}
 在三维中我们有“马裤”：
-\diageq{10.164}{0.13\textwidth}{p163_d1.png}
+\begin{equation}\tag{10.164}
+\DIIIDiskTwo
+\end{equation}
 它是从 $S^1\sqcup S^1$ 到 $S^1$ 的配边，因此告诉我们 $\mathcal{Z}\big(S^1\big)$ 有一个运算 $*$，它局部常值地依赖于圆盘内两点的构型空间。更精确地说，我们是指：给定构型之间的一条路径，我们就得到相应乘法之间的一个同构。也就是说，我们得到从基本群胚出发的映射：
 \begin{equation}\tag{10.165}
 \pi_{\le1}\big(\mathrm{Conf}_2 D^2\big)\otimes\mathcal{Z}\big(S^1\big)^{\otimes2}\longrightarrow\mathcal{Z}\big(S^1\big).
@@ -1181,7 +1614,19 @@ L_1*L_2\xrightarrow{\ \sim\ }L_2*L_1\xrightarrow{\ \sim\ }L_1*L_2
 \qquad\big(\text{复合是否为 }\mathrm{id}?\big)
 \end{equation}
 于是我们发现：$\mathcal{Z}\big(S^1\big)$ 仍是幺半的，但现在它甚至是\term{辫状幺半}{braided monoidal}的，即这个乘法运算满足辫关系。我们可以想象圆盘中多个点的构型通过一个辫变成另一个构型：
-\diageq{10.167}{0.16\textwidth}{p163_d3.png}
+\begin{equation}\tag{10.167}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=1pt,scale=1.05]
+  \draw (0,1.25) ellipse[x radius=1.65,y radius=0.33];
+  \draw (0,-1.25) ellipse[x radius=1.65,y radius=0.33];
+  % strand B (under at the first crossing), vertical at left below it
+  \draw (0,1.25) .. controls (0,1.02) and (-0.42,0.72) .. (-0.8,0.42) -- (-0.8,-1.25);
+  % strand C (under at the second crossing)
+  \draw (0.8,1.25) -- (0.8,0.42) .. controls (0.55,0.10) and (0.25,-0.22) .. (0,-0.42) -- (0,-1.25);
+  % strand A goes over both crossings (white halo = over-passing strand)
+  \draw[preaction={draw=white,line width=4.2pt}] (-0.8,1.25) .. controls (-0.8,0.96) and (-0.42,0.72) .. (0,0.42)
+    .. controls (0.25,0.22) and (0.55,-0.10) .. (0.8,-0.42) -- (0.8,-1.25);
+\end{tikzpicture}
+\end{equation}
 这给出一个同构：
 \begin{equation}\tag{10.168}
 L_1*L_2*L_3\longrightarrow L_3*L_2*L_1,
@@ -1225,8 +1670,16 @@ L_1*L_2\xrightarrow{\ \sim\ }L_2*L_1\xrightarrow{\ \sim\ }L_1*L_2
 \subsection{局部算子与线算子}\label{sec:10-8-3}
 
 \begin{sectionkey}
-缺陷就是“流形上的标记子流形”，其余维为 $k$ 时由 $Z(S^{k-1})$ 标记。四维时线算子（余维 2）构成张量范畴，其谱 $\mathcal{M}^1_Z$ 是 $\mathcal{M}^0_Z$ 的仿射化；因此线算子严格比局部算子知道得更多。
+缺陷就是“流形上的标记子流形”：嵌入的 $(k-1)$-维缺陷由链环 $Z(S^{n-k})$ 标记。四维时线算子是一维、余维 $3$，由 $Z(S^2)$ 标记并构成张量范畴；其谱 $\mathcal{M}^1_Z$ 是 $\mathcal{M}^0_Z$ 的仿射化，因此线算子严格比局部算子知道得更多。
 \end{sectionkey}
+
+\begin{reforgenote}{四维的线算子余维是 3}
+不要把 (10.161) 附近的 $k$ 当成“链环的维数”：若缺陷是嵌入的
+$(k-1)$-维子流形，其链环为 $S^{n-k}$，赋值是 $\mathcal Z(S^{n-k})$。
+四维时空里线算子是一维、余维 $3$，链环 $S^2$，故由
+$\mathcal Z(S^2)$ 标记；余维 $2$ 的对象在四维里是曲面算子。
+因此四维线算子的正确口径是余维 $3$，不是余维 $2$。
+\end{reforgenote}
 
 回忆 TFT 中的缺陷算子是我们的 TFT 在各维球面上的值：
 \begin{itemize}
@@ -1248,10 +1701,21 @@ L_1*L_2\xrightarrow{\ \sim\ }L_2*L_1\xrightarrow{\ \sim\ }L_1*L_2
 \textbf{问题 7.} $\mathcal{M}_{\mathcal{Z}}^{1}$ 与 $\mathcal{M}_{\mathcal{Z}}^{0}$ 之间的关系是什么？也就是说，线算子与局部算子之间的关系是什么？
 
 看这个关系的一种方式是用下面这幅漫画。考虑一个局部算子，即大片的“空无一物”中间的一个蓝色小点：
-\diageq{10.176}{0.12\textwidth}{p164_d2.png}
+\begin{equation}\tag{10.176}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \fill[DIIIlight] (-0.9,-0.9) rectangle (0.9,0.9);
+  \fill[blue] (0,0) circle (0.09);
+\end{tikzpicture}
+\end{equation}
 
 我们可以把它解释为：它其实坐在一条透明的、画成红色的线上：
-\diageq{10.177}{0.12\textwidth}{p165_d1.png}
+\begin{equation}\tag{10.177}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \fill[DIIIlight] (-0.9,-0.9) rectangle (0.9,0.9);
+  \draw[red,line width=1.1pt] (0,-0.9) -- (0,0.9);
+  \fill[blue] (0,0) circle (0.09);
+\end{tikzpicture}
+\end{equation}
 也就是说，我们把局部算子看成坐在一条\emph{平凡}的 $1$ 维缺陷上。这个平凡缺陷是线算子上卷积结构的单位。也就是说，\textbf{局部算子等同于平凡线算子的自界面}。
 
 \paragraph{悬垂}
@@ -1261,22 +1725,53 @@ L_1*L_2\xrightarrow{\ \sim\ }L_2*L_1\xrightarrow{\ \sim\ }L_1*L_2
 \mathcal{Z}\big(D^{n-1}\big)\in\mathcal{Z}\big(S^{n-2}\big),
 \end{equation}
 因为我们可以把圆盘看成一个配边：
-\diageq{10.179}{0.21\textwidth}{p165_d2.png}
+\begin{equation}\tag{10.179}
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \filldraw[fill=DIIIdark,draw=black] (-0.82,0) circle (0.68);
+  \node at (-0.01,0) {$\simeq$};
+  \begin{scope}[shift={(0.78,0)}]\DIIIcupdraw\end{scope}
+\end{tikzpicture}
+\end{equation}
 即从 $S^{n-2}\to\varnothing$ 的配边。
 
 断言是：这个 特殊的对象就是单位。回忆我们的乘法来自“马裤”配边：
-\diageq{10.180}{0.12\textwidth}{p165_d3.png}
+\begin{equation}\tag{10.180}
+\DIIIDiskTwo
+\end{equation}
 于是用圆盘作乘法就是恒等，因为一旦把“马裤”与圆盘复合起来，我们就得到：
 \begin{equation}\tag{10.181}
-\text{\includegraphics[width=0.10\textwidth]{p165_d4.png}}\;\simeq\;
-\text{\includegraphics[width=0.10\textwidth]{p165_d5.png}}\;\simeq\;S^{n-2}\times I,
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=1pt]
+  \filldraw[fill=DIIIdark,draw=black] (0,0) circle (0.85);
+  \filldraw[fill=white,draw=black] (-0.32,-0.02) circle (0.25);
+  \draw[dotted,line width=1pt] (0.34,0.02) circle (0.24);
+\end{tikzpicture}
+\;\simeq\;
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \fill[DIIIdark] (0,-0.32) rectangle (2.0,0.32);
+  \fill[DIIIdark] (0,0) ellipse[x radius=0.24,y radius=0.32];
+  \filldraw[fill=white,draw=black,line width=0.9pt] (2.0,0) ellipse[x radius=0.20,y radius=0.32];
+  \draw (0,0.32) -- (2.0,0.32);
+  \draw (0,-0.32) -- (2.0,-0.32);
+  \draw (0,0.32) arc[start angle=90,end angle=270,x radius=0.24,y radius=0.32];
+  \draw[dashed,line width=0.8pt] (0.10,0.29) arc[start angle=90,end angle=270,x radius=0.18,y radius=0.28];
+\end{tikzpicture}
+\;\simeq\;S^{n-2}\times I,
 \end{equation}
 而这是恒等配边。
 
 我们也可以把圆盘与自身复合，形成一个球面：
 \begin{equation}\tag{10.182}
-\text{\includegraphics[width=0.15\textwidth]{p166_d1.png}}\;=\;
-\text{\includegraphics[width=0.09\textwidth]{p166_d2.png}}\;=\;S^{n-1}.
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  \begin{scope}[shift={(-1.55,0)},xscale=-1]\DIIIcupdraw\end{scope}
+  \node at (-0.88,0) {$\sqcup_{S^{n-2}}$};
+  \begin{scope}[shift={(0.0,0)}]\DIIIcupdraw\end{scope}
+  \node at (1.56,0) {$=$};
+  \filldraw[fill=DIIIdark,draw=black,line width=1pt] (2.28,0) circle (0.62);
+  \draw (2.28,0.62) arc[start angle=90,end angle=-90,x radius=0.34,y radius=0.62];
+  \draw[dashed] (2.28,0.62) arc[start angle=90,end angle=270,x radius=0.34,y radius=0.62];
+  \node at (3.28,0) {$=$};
+  \node at (3.98,0) {$S^{n-1}$};
+\end{tikzpicture}.
 \end{equation}
 这恰好就是把 $S^{n-2}$ 悬垂得到 $S^{n-1}$ 的过程。要点是：这幅图给出
 \begin{equation}\tag{10.183}
@@ -1288,9 +1783,14 @@ L_1*L_2\xrightarrow{\ \sim\ }L_2*L_1\xrightarrow{\ \sim\ }L_1*L_2
 \begin{srcrem}{62}
 如果我们更小心地处理标架等等，圆盘的两份复合起来给出的是\emph{意大利饺}（ravioli）/UFO：
 \begin{equation}\tag{10.184}
-\text{\includegraphics[width=0.15\textwidth]{p166_d3.png}}\;=\;
-D^{n-1}\sqcup_{D^{n-1}\backslash\mathrm{pt}}D^{n-1}\;=\;
-\text{\includegraphics[width=0.12\textwidth]{p166_d4.png}}.
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.80,line width=0.9pt]
+  \filldraw[fill=DIIIlight,draw=black] (0,0) ellipse[x radius=1.35,y radius=0.58];
+  \draw[dashed,line width=0.8pt] (0,0.02) ellipse[x radius=1.05,y radius=0.46];
+  \draw[line width=1pt] (-0.88,0.02) arc[start angle=180,end angle=0,x radius=0.88,y radius=0.50];
+  \draw[dotted,line width=0.8pt] (-0.62,0.02) arc[start angle=180,end angle=360,x radius=0.62,y radius=0.22];
+\end{tikzpicture}
+\;=\;D^{n-1}\sqcup_{D^{n-1}\backslash\mathrm{pt}}D^{n-1}\;=\;
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.73]\DIIIraviolidraw\end{tikzpicture}.
 \end{equation}
 \end{srcrem}
 
@@ -1418,11 +1918,10 @@ B_{\mathcal{M}_{\mathcal{Z}}^{1}}^{n}(N)=\QC\big(\mathrm{Map}_{\mathrm{slc}}(N,\
 
 现在我们将看到 $\mathrm{Map}_{\mathrm{slc}}(N,\mathcal{M}_{\mathcal{Z}}^{1})$ 具有恰当类型的结构。对一点 $x\in N$ 我们得到求值映射：
 \begin{equation}\tag{10.210}
-\begin{array}{c}
-\mathrm{Map}_{\mathrm{lc}}(N,\mathcal{M}_{\mathcal{Z}}^{1})\\[2pt]
-\downarrow{\scriptstyle \mathrm{ev}_x}\\[2pt]
-\mathcal{M}_{\mathcal{Z}}^{1}
-\end{array}
+\begin{tikzcd}[row sep=1.35cm]
+  \mathrm{Map}_{\mathrm{lc}}(N,\mathcal{M}_{\mathcal{Z}}^{1}) \arrow[d,"\mathrm{ev}_x"] \\
+  \mathcal{M}_{\mathcal{Z}}^{1}
+\end{tikzcd}
 \end{equation}
 于是我们得到拉回映射：
 \begin{equation}\tag{10.211}
@@ -1581,11 +2080,10 @@ i\colon\{\mathcal{O}\}\hookrightarrow\mathrm{Pic},
 \end{equation}
 然后我们可以取 $\mathrm{Pic}$ 的万有覆盖（关于基点 $\mathcal{O}$），它给出一个可缩空间 $\widetilde{\mathrm{Pic}}$ 映射到 $\mathrm{Pic}$：
 \begin{equation}\tag{10.238}
-\begin{array}{ccc}
-\{\mathcal{O}\} & \xrightarrow{\ i\ } & \mathrm{Pic}\\[4pt]
-& \searrow{\scriptstyle \widetilde{\pi}} & \uparrow{\scriptstyle \widetilde{\pi}}\\[4pt]
-& & \widetilde{\mathrm{Pic}}
-\end{array}
+\begin{tikzcd}[row sep=1.25cm,column sep=2.6cm]
+  \{\mathcal{O}\} \arrow[r,"i"] \arrow[dr,"\widetilde{\pi}"'] & \mathrm{Pic} \\
+  & \widetilde{\mathrm{Pic}} \arrow[u,"\widetilde{\pi}"]
+\end{tikzcd}
 \end{equation}
 % [Tutor Note: 图中 $\{\mathcal{O}\}\to\mathrm{Pic}$ 是包含 $i$；两条标作 $\widetilde{\pi}$ 的箭头分别是基点的提升 $\{\mathcal{O}\}\to\widetilde{\mathrm{Pic}}$ 与覆盖投影 $\widetilde{\mathrm{Pic}}\to\mathrm{Pic}$，二者复合即 $i$。正因为 $\widetilde{\mathrm{Pic}}$ 可缩，常层 $k$ 在它上面就是“平凡数据”，沿 $\widetilde{\pi}$ 前推（(10.239) 的 $\widetilde{\pi}_*(k)$）便得到 $\Loc(\mathrm{Pic})$ 中一个并非有限秩的局部系统——它是 de Rham 版本中单位处摩天层层的替身。[译者按（无外部依据）：由本章 (10.237)--(10.241) 与 Example 67 的 $p_*k$ 构造推得]]
 然后我们把常层前推，得到单位：
@@ -1649,8 +2147,28 @@ V\simeq L_1\oplus L_2\oplus\cdots\oplus L_n,
 
 我们想用代数几何来写这个，但问题在于我们把曲面 $C$ 与时间区间 $I$ 作乘积，而从代数几何的角度这并不真的说得通。所以我们将通过坍缩时间维来重新解释这幅图：
 \begin{equation}\tag{10.248}
-\text{\includegraphics[width=0.10\textwidth]{p174_d1.png}}\quad;\quad
-\text{\includegraphics[width=0.055\textwidth]{p174_d2.png}}.
+\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.9pt]
+  % left: C x I with a small excised ball (dashed hidden rim)
+  \fill[DIIIlight] (-0.72,-0.80) rectangle (0.72,0.80);
+  \fill[DIIIlight] (-0.72,0) ellipse[x radius=0.24,y radius=0.80];
+  \fill[DIIIlight] (0.72,0) ellipse[x radius=0.24,y radius=0.78];
+  \draw (-0.72,0.80) -- (0.72,0.78);
+  \draw (-0.72,-0.80) -- (0.72,-0.78);
+  \draw (-0.72,0) ellipse[x radius=0.24,y radius=0.80];
+  \draw (0.72,0) ellipse[x radius=0.24,y radius=0.78];
+  \filldraw[fill=DIIIlight,draw=black!65,line width=0.7pt] (0,0) circle (0.20);
+  \draw[dashed,line width=0.65pt,black!65] (-0.20,0) arc[start angle=180,end angle=0,x radius=0.20,y radius=0.055];
+  \draw[line width=0.65pt,black!65] (-0.20,0) arc[start angle=180,end angle=360,x radius=0.20,y radius=0.055];
+  \node at (1.05,0) {$\rightsquigarrow$};
+  % right: time-collapsed surface with the line defect
+  \filldraw[fill=DIIIlight,draw=black,line width=1pt] (1.75,0) ellipse[x radius=0.42,y radius=1.0];
+  \draw[line width=0.9pt] (1.75,0.40) -- (1.75,0.09) .. controls (1.79,0.08) and (1.81,0.06) .. (1.85,0.04)
+    .. controls (1.93,0.01) and (1.93,-0.01) .. (1.85,-0.04)
+    .. controls (1.81,-0.06) and (1.79,-0.08) .. (1.75,-0.09) -- (1.75,-0.40);
+  \draw[dashed,line width=0.8pt] (1.75,0.09) .. controls (1.67,0.08) and (1.57,0.04) .. (1.57,0)
+    .. controls (1.57,-0.04) and (1.67,-0.08) .. (1.75,-0.09);
+  \draw[dotted,line width=0.6pt] (1.75,0.03) ellipse[x radius=0.05,y radius=0.085];
+\end{tikzpicture}.
 \end{equation}
 形式上，当我们坍缩时间时，我们从
 \begin{equation}\tag{10.249}
@@ -1671,11 +2189,10 @@ V\simeq L_1\oplus L_2\oplus\cdots\oplus L_n,
 \end{align}
 即这样的丛由 $C$ 上的一对丛以及在 $x$ 之外的同构组成。有一个 $G$-丛空间（即我们理论的场）的对应：
 \begin{equation}\tag{10.253}
-\begin{array}{ccc}
-& \mathrm{Hecke}_x=\Bun_G\big(C\sqcup_{C\setminus x}C\big) &\\[4pt]
-\swarrow & & \searrow\\[4pt]
-\Bun_G(C) & & \Bun_G(C).
-\end{array}
+\begin{tikzcd}[row sep=1.35cm,column sep=2.3cm]
+  & \mathrm{Hecke}_x=\Bun_G\big(C\sqcup_{C\setminus x}C\big) \arrow[dl] \arrow[dr] & \\
+  \Bun_G(C) & & \Bun_G(C)
+\end{tikzcd}
 \end{equation}
 于是我们可以把这个对应看成通过对 $\Bun_G$ 的任何线性化作推—拉来定义其上的算子。这就是我们解释线算子作用的方式。显式地
 \begin{equation}\tag{10.254}
@@ -1685,12 +2202,30 @@ V\simeq L_1\oplus L_2\oplus\cdots\oplus L_n,
 
 我们可以把从 $C$ 到 $C\sqcup_{C\setminus x}C$ 的过渡看成粘一个气泡：
 \begin{equation}\tag{10.255}
-D\sqcup_{D\setminus x}D\;=\;\text{\includegraphics[width=0.075\textwidth]{p175_d3.png}}
+D\sqcup_{D\setminus x}D\;=\;\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.46]\DIIIraviolidraw\end{tikzpicture}
 \end{equation}
 粘到 $C$ 上、沿 $x\in C$ 周围的某个圆盘 $D$：
 \begin{equation}\tag{10.256}
 C\sqcup_{C\setminus x}C=C\sqcup_D\big(D\sqcup_{D\setminus x}D\big)
-\;=\;\text{\includegraphics[width=0.22\textwidth]{p175_d4.png}}.
+\;=\;
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.67,line width=0.9pt]
+  \filldraw[fill=white,draw=black,line width=1pt]
+    (-1.35,0) .. controls (-1.35,0.42) and (-1.05,0.72) .. (-0.55,0.72)
+    .. controls (-0.25,0.72) and (-0.05,0.58) .. (0,0.52)
+    .. controls (0.05,0.58) and (0.25,0.72) .. (0.55,0.72)
+    .. controls (1.05,0.72) and (1.35,0.42) .. (1.35,0)
+    .. controls (1.35,-0.42) and (1.05,-0.72) .. (0.55,-0.72)
+    .. controls (0.25,-0.72) and (0.05,-0.58) .. (0,-0.52)
+    .. controls (-0.05,-0.58) and (-0.25,-0.72) .. (-0.55,-0.72)
+    .. controls (-1.05,-0.72) and (-1.35,-0.42) .. (-1.35,0) -- cycle;
+  \draw[line width=0.8pt] (-0.92,0) .. controls (-0.77,0.12) and (-0.47,0.12) .. (-0.32,0);
+  \draw[line width=0.8pt] (-0.92,0) .. controls (-0.77,-0.12) and (-0.47,-0.12) .. (-0.32,0);
+  \draw[line width=0.8pt] (0.32,0) .. controls (0.47,0.12) and (0.77,0.12) .. (0.92,0);
+  \draw[line width=0.8pt] (0.32,0) .. controls (0.47,-0.12) and (0.77,-0.12) .. (0.92,0);
+  \filldraw[fill=DIIIdark,draw=black,line width=0.8pt] (0,0) circle (0.22);
+  \node at (1.92,0) {$\sqcup_{\circ}$};
+  \begin{scope}[shift={(3.35,0)},scale=0.62]\DIIIraviolidraw\end{scope}
+\end{tikzpicture}.
 \end{equation}
 用 $G$-丛来说，这意味着我们可以写：
 \begin{align}
@@ -1714,11 +2249,10 @@ C\sqcup_{C\setminus x}C=C\sqcup_D\big(D\sqcup_{D\setminus x}D\big)
 \end{equation}
 于是这个空间带有整个环路群 $G(K_x)$ 的作用。所以我们有 $\Bun_G(C)$，它带有群 $G(\mathcal{O}_x)$ 的主丛：
 \begin{equation}\tag{10.263}
-\begin{array}{c}
-\Bun_G(C,x)\\[2pt]
-\downarrow{\scriptstyle G(\mathcal{O}_x)}\\[2pt]
-\Bun_G(C)
-\end{array}
+\begin{tikzcd}[row sep=1.35cm]
+  \Bun_G(C,x) \arrow[d,"G(\mathcal{O}_x)"] \\
+  \Bun_G(C)
+\end{tikzcd}
 \end{equation}
 而全空间有大群 $G(K_x)$ 的作用。换言之，$\Bun_G(C)$ 是 $G(K_x)$-空间对子群 $G(\mathcal{O}_x)\subset G(K_x)$ 的商，而 Hecke 修改一般正是从这里来的。于是我们有：
 \begin{equation}\tag{10.264}
@@ -1728,11 +2262,10 @@ C\sqcup_{C\setminus x}C=C\sqcup_D\big(D\sqcup_{D\setminus x}D\big)
 
 所以我们有：
 \begin{equation}\tag{10.265}
-\begin{array}{ccc}
-\Bun_G(C,x) & \longrightarrow & G(K_x)\\[4pt]
-\downarrow{\scriptstyle G(\mathcal{O}_x)} & & \\[4pt]
-\Bun_G(C) & &
-\end{array}
+\begin{tikzcd}[row sep=1.35cm,column sep=2.6cm]
+  \Bun_G(C,x) \arrow[r] \arrow[d,"G(\mathcal{O}_x)"] & G(K_x) \\
+  \Bun_G(C) &
+\end{tikzcd}
 \end{equation}
 这给出 Hecke 群胚的作用：
 \begin{align}
@@ -1748,7 +2281,7 @@ G(\mathcal{O}_x)\backslash G(K_x)/G(\mathcal{O}_x)&=\Bun_G\big(D\sqcup_{D\setmin
 被线算子作用。在群论图像中，我们有这个 Hecke 东西的作用，即意大利饺上 $G$-丛的层：
 \begin{equation}\tag{10.270}
 \Shv\big(G(\mathcal{O})\backslash G(K)/G(\mathcal{O})\big)=
-\Shv\Big(\Bun_G\big(\text{\includegraphics[width=0.07\textwidth]{p177_d1.png}}\big)\Big).
+\Shv\Big(\Bun_G\big(\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.45]\DIIIraviolidraw\end{tikzpicture}\big)\Big).
 \end{equation}
 但想法是：一旦我们给意大利饺填上足够的馅，这两者相距不远。
 
@@ -1757,6 +2290,15 @@ G(\mathcal{O}_x)\backslash G(K_x)/G(\mathcal{O}_x)&=\Bun_G\big(D\sqcup_{D\setmin
 \Sph:=\Shv\big(G(\mathcal{O})\backslash G(K)/G(\mathcal{O})\big).
 \end{equation}
 这是几何 Langlands 纲领中的中心对象。它通过 Hecke 算子作用在 $\Shv(\Bun_G C)$ 上。所以我们看到了来自数论的阿黛尔描述，它说 $\Bun_G$ 有很多由对应实现的对称性：它不是群，但它是一个带群作用的空间的商。这正是我们得到这种由 Hecke 算子实现的剩余对称性的时候。然后我们可以把这些 Hecke 算子看成理论的线算子，而线算子是交换的。所以 $\Sph$ 是一个交换张量范畴，尽管 Hecke 代数/范畴一般并不交换。（原稿批注：move example?——此例是否移位待定。）
+
+\begin{reforgenote}{是哪一个 Hecke 代数在交换？}
+这里“$\Sph$ 是交换张量范畴”专指球面（不带水平约化）的
+$G(\cO)\backslash G(K)/G(\cO)$；它是无限维局部环群的双陪集，
+交换性来自因子化/几何 Satake，而不是任意双陪集代数都交换。
+有限群情形 $\mathcal H_{G(\mathbb F_q),B(\mathbb F_q)}
+=\C[B\backslash G/B]$ 一般非交换；把它当作“点处 Hecke 代数”
+的普通例子，就会与这里的球面结论冲突。
+\end{reforgenote}
 
 \begin{srcex}{70}（经典 Hecke 对应）
 设 $V$ 是 $C$ 上秩 $n$ 的向量丛，$x\in C$。现在我们要“在 $x$ 处修改 $V$”。最容易的做法是看：
@@ -1777,11 +2319,10 @@ W\in\Gr_k\big(V|_x\big).
 \end{equation}
 因此我们有一个对应：
 \begin{equation}\tag{10.275}
-\begin{array}{ccc}
-& \mathrm{Hecke}^{k}_x &\\[4pt]
-\swarrow & & \searrow\\[4pt]
-\Bun_n(C) & & \Bun_n(C)
-\end{array}
+\begin{tikzcd}[row sep=1.35cm,column sep=2.6cm]
+  & \mathrm{Hecke}^{k}_x \arrow[dl] \arrow[dr] & \\
+  \Bun_n(C) & & \Bun_n(C)
+\end{tikzcd}
 \end{equation}
 其中
 \begin{equation}\tag{10.276}
@@ -1796,4 +2337,3 @@ W\in\Gr_k\big(V|_x\big).
 于是 $\Bun_n(C)$ 回到自身的映射并没有那么多（若它是一个群我们可能会期待很多），但它是 $G$-空间的商，所以带有大量有意思的自对应；例如这里对任意非负整数 $k\le n$ 我们都得到一个。这些是基本的 Hecke 修改，它们将生成所有 Hecke 算子的格。
 
 % [Tutor Note: 本节的记号是全书最密的：$F_x$ 是 $x$ 处的局部域、$\mathcal{O}_x$ 是其整数环、$K_x$ 是分式域（“环路群”$G(K_x)$ 即 $G$ 在局部域上的点）；$\prod'$ 表示阿黛尔意义下的受限乘积。(10.261) 中 $\Bun_G$ 与 $\Bun_G(C)$ 混用是原文写法（前者指整体模叠）。(10.262) 原文分母印作 $\prod_{y\ne x}G(\mathcal{O}_x)$，按意义应为 $G(\mathcal{O}_y)$，这是原稿的下标笔误，照译并指出。(10.273) 原文在两个集合之间漏印了关系符号，本译本按意义补为 $=$。最后要记住：几何 Langlands 的“自守侧”是 $\Shv(\Bun_G(C))$，“谱侧”由 Hecke 范畴 $\Sph$ 作用；Hecke 算子就是物理上的线算子，而线算子交换，这正是 $\Sph$ 虽是 Hecke 范畴却交换的原因。]
-
