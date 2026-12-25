@@ -237,6 +237,17 @@
    要么换更小的目标，要么补更多可引用卡（例如把证明里的中间断言也抽成卡）。
 4. 判词存 `l1_results/T-0025.attempt.*`；任务总数 34（10 recall + 11 L1 + 1 L2 + 12 wide）；积木 3,863 条，`validate.py` 0 error。
 
+## 2026-12-25（D14：DAG 证明积木 285 条）
+
+1. **新增 `tools/extract_proofs.py`**：把 DAG 两卷的 `\\begin{proof}…\\end{proof}` 抽成 `kind=proof` 积木：
+   `data/dag01.proofs.jsonl` **136 条**、`data/dag02.proofs.jsonl` **149 条**，共 **285 条**（status=raw）。
+   - 编号：证明块之前最近的 `\\begin{env}[N]` 或 `\\pnum{N}` → `brick_id = {pkg}:{block}:pf{N}`；
+   - 锚：`orig_page` 取文件头 `% source … p.N`（285/285 命中）；`translation_anchor = tex::行`；成品页先留 0（两锚即可，validate 0 error）。
+2. **schema**：`kind` 枚举加入 `proof`。
+3. 累计 **4,148 条**（3,863 + 285）；status：raw 2,755 / reviewed 995 / 已核 286 / published 57 / draft 55。
+4. 用途（下一批）：这些证明文本是「缺口填空 / 证明装配」任务的中间步骤来源——把证明里的断言拆成可用卡，
+   才能让 T-0025 这类目标有真正的桥接引理可用。
+
 ## 已知问题（下一批修）
 
 1. **类型靠关键词猜**：`definition` 里混有「本章定义…」的叙述段落；人审时必须逐条改。
@@ -260,6 +271,7 @@
 - D8（已完成）：SY02-76 依赖边核查（0 条陈述引用）+ judge_l1 脚手架 + l1_packets。
 - D9（已完成）：L1 双裁判实跑 T-0001/T-0003，κ=1.0；任务 12 个（1 L2 + 11 L1）。
 - D10（部分完成）：正例不能靠「重述对」；已加 recall 类任务拿到首个 L1 正例（T-0013）。
+- D14（完成）：DAG 证明积木 285 条入库（kind=proof）。
 - D11（完成）：pymupdf 已装回；SY02-76 重跑 review（33 reviewed / 9 draft）。
 - D12（完成）：recall 任务 + 首个 L1 正例 T-0013。
 - D13（完成）：宽可用集任务 12 个 + T-0025 装配尝试（L0 过、L1 拒）。
