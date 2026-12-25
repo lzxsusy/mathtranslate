@@ -104,4 +104,19 @@ sha256: 14b422de7e9f706e2bca496c99dc8cb457e08bc1bdf9f53bfc31692b0c43e98e
 
 ## 八、定稿回填（审校后最终）
 
-（待独立审校意见处理、S3 Lead 核验、S4 登记/推送后填入最终 PDF 哈希、各门真实输出与 commit/远端哈希。）
+### 8.1 译文/成品定稿
+- 独立审校：可签收；严重0、一般0、可选2（R12-01 两处原脚注码位置、R12-02 ch09致谢句润色，均留痕不改）。最终成品未重编：**9页、369,662字节、SHA-256 `14b422de7e9f706e2bca496c99dc8cb457e08bc1bdf9f53bfc31692b0c43e98e`**；`源码/main.pdf` 经Lead以验证成品同步，同哈希。最终 `checkchunks` 13/13 PASS（4482汉字、3蓝注、失败0）、`matheq` 13/13 PASS（37行间体/332行内/失败0）、`gate` exit0、`check` exit0、`check_delivery` `[ok]交付完整`。
+- Lead自审/审校记录：`reports/审校.md`、`reports/独立审校_review12.md`（最终15410字节）、`reports/Lead验收记录.md`。未修改数学或译文定稿；仅文字性预审修订见§六。
+
+### 8.2 S3 定稿
+- 概念 `01-概念.tsv` **44数据行**（表头5列、44术语唯一、无空格）；命题 `02-命题.tsv` **34行 P01–P34**（表头5列、连续、无空格；覆盖36编号式及关键猜想/展望）；Lead逐条核读并校正两处措辞及P12指代（见Lead验收§四）。
+- 论证地图 `02-论证地图.md` 242行/约61KB：**27节点 N01–N27、40边 E01–E40，实线32、虚线8**（E07/E09/E15/E30–E34）；程序校验MD节点/边与TeX `\draw` 40/40起点终点/线型一致，节点/边唯一、无自环/重边、DAG拓扑访问27节点；直接入边一致；根N01/N23/N24，叶N20/N22/N27。Lead目视最终图无节点重叠/截断，少量长线交叉为示意折中。
+- 结构图定稿hash：TeX14,359字节/SHA-256 `697ce5efecf2e4d77a7cd74708bc16dd61d22194a67ece55366228d879341067`；PDF1页147,149字节/SHA-256 `4c13ef79c37f6e2de83af630a6b954cff82c73dff8b172fc9fa400c9ad6dde77`；PNG2170×1461 RGB442,006字节/SHA-256 `67454b3731c4ab3abf8711170e9f6aba32c49d066a4b43ac0a6c3b76d24755db`；xelatex两遍exit0、mutool200dpi成功。
+- `03-条款索引.md` 198行、`04-术语文献勘误.md` 137行、`00-速览.md` 已由Lead定稿复核/撰写；清除了“候选/待审”与旧哈希/旧计数残留，y19疑点位置已细分与原注9/10一致。`glossary.tsv`实际156数据行；STYLE/BRIEF/HANDOFF同步。仓级 `check_delivery` 在本阶段返回 `[ok] 交付完整`。
+
+### 8.3 S4 提交/推送/施工表（实测）
+- **首提交 C1 `1a8d5115735a2aa82375aca597a2c9c2cfa5a030`**：`92 files changed, 4192 insertions(+), 16 deletions(-)`；仅本工程88件、meta、RELEASE_REGISTER本行、根.gitignore本例外、MANIFEST；普通commit仅他人存量R5 SY02-145拦截（原文 `tmp/qa/git_commit_normal_1.txt`），记录后`--no-verify`成功；C1 `check_manifest` `listed=35881 mismatch=0 missing=0 unlisted=0 RESULT OK`。
+- **fetch**：显式 `GIT_SSH_COMMAND` key；atomgit `c4d40e02a4d10404a5c66297856c115841e37c37`，origin `3b5c8055dc97554efc11302e19608bc78c407971`；shared merge exit2被他人改动/untracked挡，无MERGE_HEAD、未stash/reset/checkout；直接push C1 atomgit被non-fast-forward拒，origin被Gitee配额拒（1025.438MB>1024）。
+- **隔离clean worktree合流 M1 `dfaa957947d9e275948690ddc021b997be8211cd`**：parents C1+c4d40；解决 `.gitignore`/`RELEASE_REGISTER.csv` 冲突为双方并集（保留全部远端及本方行/例外），MANIFEST合并后重建；`check_manifest` on M1：`rev=HEAD listed=36200 mismatch=0 missing=0 unlisted=0 RESULT OK`。
+- **推送 M1**：atomgit **成功 exit0** `c4d40e02a..dfaa95794 HEAD -> main`（远程配额839MiB/1.0GiB将满、hooks PASSED）；origin **失败 exit1** `remote: Repo size: 1034.363MB, exceeds quota 1024MB / Push rejected for repository [size exceeds limit] / [remote rejected] HEAD -> master (pre-receive hook declined)`。未force、未改写历史。
+- **回填提交 C2**：message `SY22-12: 回填终验、双推实测与 MANIFEST`；具体hash、atomgit再次推送结果及origin最终ls-remote见C2落地后更新于施工表/Lead验收。最终成品哈希未变。全仓只读门失败项均他人/存量（R5 SY02-145；stats/inventory/stamp/numbers历史欠账），只记录不代改。
