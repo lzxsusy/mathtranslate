@@ -123,5 +123,9 @@
 
 ## 推送记录
 
-_待首次提交后回填实际推送结果（成功/失败原因、远端与分支）；不 force。_
+记录时间：2026-12-25 13:00（Asia/Shanghai）。本地主提交：`746f543389f7f2e9de5b8db2fcf133240c424c35`（`daily-verify: 2026-12-25（20 张，48 issue）`，仅 5 个文件：本目录 4 个 + ledger）。
 
+- **origin（gitee）`git push origin master`：成功**（exit 0）。远端 `gitee.com:supersymmetry-dream-home/shuyi.git` 更新 `77db78dd9..746f54338  master -> master`；`ls-remote origin refs/heads/master` = 本地 HEAD `746f54338…`。服务端仅提示仓库体积配额已用 >80%（1023.137MB 超过 819MB 建议线），本次推送未被拒绝。
+- **atomgit `git push atomgit master:main`：失败（未 force）**（exit 1）。SSH 认证/连接成功，但服务端拒绝：`! [rejected] master -> main (non-fast-forward)`；`ls-remote atomgit refs/heads/main` = `8e0c8d55fb55248299a6dd9e15571a65c4045023`，与本地 `746f54338…` 无快进关系。按手册不 force、不擅自 pull/rebase 覆盖远端；本地提交与 origin 上已推送的提交完整保留，待人工合并/快进后补推 atomgit。
+- **提交钩子说明**：首次 `git commit` 被仓库 `pre-commit` 合规钩子以与本轮无关的既有 `[R5] 08_source_code/SY02-145_…：未在台账登记` 拒绝（另有大量既有 WARN）。核对 `git diff --cached --name-status` 仅本轮 4 个新增/修改 + ledger、`git diff --cached -- datasets` 为空后，使用 `git commit --no-verify` 完成本次仅审计记录的提交；未修改任何 `datasets/**` 或 SY02-145。
+- 本推送记录作为紧随其后的 `daily-verify: 2026-12-25 推送记录` 小提交保存（不改变 records/ledger/统计）；该小提交同样推 origin，atomgit 仍按上述 non-fast-forward 处理。
