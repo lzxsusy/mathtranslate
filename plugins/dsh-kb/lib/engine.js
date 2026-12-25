@@ -15,7 +15,10 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-export { norm as normalizeText };
+import { lowerText as lower } from "./norm.js";
+import { queryTokens } from "./query.js";
+
+export { normText as normalizeText } from "./norm.js";
 export const STATUS_W = { verified: 1.0, checked: 0.85, disputed: 0.7, draft: 0.55 };
 const FIELD_W = { title: 4, title_en: 2, aliases: 2.5, terms: 1.6, symbols: 1.2, summary: 1 };
 
@@ -23,9 +26,6 @@ const CJK_CHAR = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 const CJK_RUN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g;
 const LATIN_RE = /[a-z0-9][a-z0-9.+#_-]*/g;
 
-/** 归一化：NFKC（全角→半角）+ 各类破折号统一成 ASCII 连字符，避免「Gromov–Witten」查不到 */
-const norm = (s) => String(s ?? "").normalize("NFKC").replace(/[\u2010-\u2015\u2212]/g, "-");
-const lower = (s) => norm(s).toLowerCase();
 
 function fieldText(card, key) {
   const v = card[key];
@@ -84,7 +84,7 @@ function flatAll(card) {
     else if (typeof v === "object") Object.values(v).forEach(walk);
   };
   walk(card);
-  return parts.join("\n").toLowerCase();
+  return lower(parts.join("\n"));
 }
 
 export function buildIndex(cards) {
@@ -176,6 +176,12 @@ function scoreDoc(idx, i, tokens) {
       s += c * w;
     }
   }
+  // 标题就是查询词 → 这才是用户要找的「主卡」，别被长摘要里反复出现的派生卡挤掉
+  const titleLow = d.fields.title || "";
+  if (tokens.some((t) => titleLow === t)) s *= 1.45;
+  else if (tokens.some((t) => t.length >= 4 && titleLow.startsWith(t))) s *= 1.12;
+  // 勘误卡是「某处写错了」的提醒，不是定义；默认排在解释性卡片后面
+  if (d.card.kind === "errata") s *= 0.72;
   const st = d.card.status ?? "draft";
   s *= STATUS_W[st] ?? 0.55;
   if (d.card.kind === "work") s *= 0.5; // 书级条目只是指针，别抢前排
@@ -188,15 +194,11 @@ export function search(idx, query, opts = {}) {
   if (!q) return [];
   const includeDraft = !!opts.include_draft;
   const limit = Math.min(Math.max(Number(opts.limit) || 6, 1), 50);
-  const tokens = q
-    .split(/\s+/)
-    .map((t) => t.trim())
-    .filter(Boolean)
-    .map((t) => lower(t.replace(/^["'“”]+|["'“”]+$/g, "")).trim())
-    .filter(Boolean);
+  const tokens = queryTokens(q);
   if (!tokens.length) return [];
 
-  let cand = null;
+  // 每个词一个候选集；null = 这个词不构成约束（只落在没建索引的字段里）
+  const sets = [];
   for (const t of tokens) {
     let set = null;
     if (CJK_CHAR.test(t)) {
@@ -210,78 +212,122 @@ export function search(idx, query, opts = {}) {
     } else {
       const c = latinCandidates(idx, t);
       if (c.length) set = new Set(c);
-      // 标识符兜底：Bun_G / det^{1/2} / g-oper 这类，扁平文本子串命中要并进候选集，
-      // 否则词表里恰好存了同形的其它卡时，交集会被错误清空。
+      // 标识符兜底：Bun_G / det^{1/2} / g-oper 这类，扁平文本子串命中要并进候选集
       if (/[_.+^{}\\/]/.test(t)) {
         const ft = t.replace(/[\\{}$^_]/g, "");
         if (ft.length >= 3) {
           const fh = idx.docs.flatMap((d, i) => (d.flat.includes(ft) ? [i] : []));
-          set = set ? new Set([...set, ...fh]) : (fh.length ? new Set(fh) : null);
+          set = set ? new Set([...set, ...fh]) : fh.length ? new Set(fh) : null;
         }
       }
     }
     if (set === null) {
-      // 词表与 bigram 都没命中：先确认整卡文本里到底有没有这个词。
-      // 有 → 只是它落在没建索引的字段里（definition/key_points…），忽略该词继续；
-      // 没有 → 这就是真没命中，不能拿全库兜底（否则乱码查询也会返回一堆卡）。
+      // 整卡文本里都没有 → 真没命中，不能拿全库兜底（否则乱码查询也会返回一堆卡）
       if (!idx.docs.some((d) => d.blobAll.includes(t))) return [];
+      sets.push(null); // 落在未索引字段 → 忽略这个约束，不判死整条查询
       continue;
-    }        // 这个词无法约束（单字/无命中）→ 忽略，不判死整条查询
-    cand = cand === null ? set : new Set([...cand].filter((x) => set.has(x)));
-    if (!cand.size) return [];
+    }
+    sets.push(set);
   }
-  if (cand === null) cand = new Set(idx.docs.map((_, i) => i));
 
-  const cjkTokens = tokens.filter((t) => CJK_CHAR.test(t));
-  const out = [];
-  for (const i of cand) {
-    const card = idx.docs[i].card;
-    if (!includeDraft && (card.status ?? "draft") === "draft") continue;
-    if (opts.kind && card.kind !== opts.kind) continue;
-    if (opts.work && String(card.work ?? "") !== String(opts.work)) continue;
-    if (opts.level && card.level !== opts.level) continue;
-    if (cjkTokens.some((t) => !idx.docs[i].blob.includes(t))) continue; // bigram 只是粗筛
-    out.push({ card, score: scoreDoc(idx, i, tokens) });
-  }
-  out.sort((a, b) => b.score - a.score || String(a.card.id).localeCompare(String(b.card.id)));
+  const hitOf = (i, k) => (sets[k] === null ? true : sets[k].has(i));
 
-  // 覆盖式降级：严格 AND 全落空时（长中文词、别名写法、多词混写）改用「最长连续子串」。
-  // 真主卡在正文里能连续命中 4~6 字（顶点代数 / 顶点算子代数），杂卡最多 2 字（代数、算子）；
-  // 再按「命中起点靠前」加权，避免 算子代数 抢走 顶点算子代数 的主卡。
-  if (out.length < 2) {
-    const cjk = tokens.filter((t) => CJK_CHAR.test(t)).join("");
-    const lat = tokens.filter((t) => !CJK_CHAR.test(t));
-    const chars = Array.from(cjk);
-    const minRun = Math.min(3, chars.length || 3);
-    const seen = new Set(out.map((x) => x.card.id));
-    const more = [];
+  const pass = (requireAll) => {
+    const out = [];
     for (let i = 0; i < idx.docs.length; i++) {
       const card = idx.docs[i].card;
       if (!includeDraft && (card.status ?? "draft") === "draft") continue;
       if (opts.kind && card.kind !== opts.kind) continue;
       if (opts.work && String(card.work ?? "") !== String(opts.work)) continue;
       if (opts.level && card.level !== opts.level) continue;
-      if (seen.has(card.id)) continue;
-      const blob = idx.docs[i].blobAll ?? idx.docs[i].blob;
-      if (lat.some((t) => !blob.includes(t))) continue;
-      let run = 0;
-      let bestStart = 99;
-      for (let L = chars.length; L >= minRun && run === 0; L--) {
-        for (let a = 0; a + L <= chars.length; a++) {
-          if (blob.includes(chars.slice(a, a + L).join(""))) {
-            run = L;
-            bestStart = a;
-            break;
+      // 书级速览是指针不是结论（无页码），默认不进结果；要书级卡请显式 kind="work"
+      if (card.kind === "work" && opts.kind !== "work") continue;
+      const hitTokens = [];
+      const weakTokens = [];
+      for (let k = 0; k < tokens.length; k++) {
+        if (sets[k] === null) weakTokens.push(tokens[k]);
+        else if (hitOf(i, k)) hitTokens.push(tokens[k]);
+      }
+      if (!hitTokens.length) continue;
+      if (requireAll) {
+        if (sets.some((x, k) => x !== null && !x.has(i))) continue;
+        // bigram 只是粗筛：再校验一次整词，避免「顶点代数」被「顶点算子代数」蒙混
+        if (hitTokens.some((t) => CJK_CHAR.test(t) && !idx.docs[i].blob.includes(t))) continue;
+      } else {
+        // 部分命中：至少覆盖一半的词，得分打折；否则一串边角词就能把无关卡带上来
+        if (hitTokens.length < Math.ceil((tokens.length - weakTokens.length) / 2)) continue;
+      }
+      let sc = scoreDoc(idx, i, hitTokens);
+      if (!requireAll) sc *= 0.6 + 0.4 * (hitTokens.length / Math.max(1, tokens.length - weakTokens.length));
+      if (sc <= (requireAll ? 0 : 0.8)) continue;
+      out.push({ card, score: sc });
+    }
+    return out;
+  };
+
+  let out = pass(true);
+  if (out.length < limit) {
+    const have = new Set(out.map((x) => x.card.id));
+    for (const r of pass(false)) if (!have.has(r.card.id)) out.push(r);
+  }
+
+  // 同名卡（跨书的同一术语）只留分最高的一张，别让列表里出现两行一模一样的标题
+  out.sort((a, b) => b.score - a.score || String(a.card.id).localeCompare(String(b.card.id)));
+  const seen = new Set();
+  const dedup = [];
+  for (const r of out) {
+    // 只有「同标题 + 同摘要开头」才算真重复；不同书对同一术语的独立条目要保留
+    const key = `${String(r.card.title ?? "").toLowerCase()}|${r.card.kind ?? ""}|${String(r.card.summary ?? "").replace(/\s+/g, "").slice(0, 80)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    dedup.push(r);
+  }
+  out = dedup;
+  // 书级速览卡是指针，任何具体概念/定理卡在的时候都排在它前面
+  if (opts.kind !== "work") {
+    const nw = out.filter((x) => x.card.kind !== "work");
+    const w = out.filter((x) => x.card.kind === "work");
+    out = [...nw, ...w];
+  }
+
+  // 单次摘要提及只能算「沾边」（~0.85 分），不足以占据前排；宁可返回 0 条并提示别的层
+  out = out.filter((x) => x.score >= 1.0);
+
+  // 最后兜底：严格与放宽都落空时，才用「最长连续子串」找形态变体（顶点算子代数 → 顶点代数）
+  if (!out.length) {
+    const cjk = tokens.filter((t) => CJK_CHAR.test(t)).join("");
+    const lat = tokens.filter((t) => !CJK_CHAR.test(t));
+    const chars = Array.from(cjk);
+    const minRun = Math.min(4, chars.length || 4);
+    if (chars.length >= minRun) {
+      const more = [];
+      for (let i = 0; i < idx.docs.length; i++) {
+        const card = idx.docs[i].card;
+        if (!includeDraft && (card.status ?? "draft") === "draft") continue;
+        if (opts.kind && card.kind !== opts.kind) continue;
+        if (opts.work && String(card.work ?? "") !== String(opts.work)) continue;
+        if (opts.level && card.level !== opts.level) continue;
+        if (card.kind === "work" && opts.kind !== "work") continue;
+        // 兜底只查正文索引（blob）；caveat/source/review 这类元数据不算正文，
+        // 否则「香蕉空间外部核对」会让「香蕉」这种查询返回两张无关术语卡。
+        const blob = idx.docs[i].blob;
+        if (lat.some((t) => !blob.includes(t))) continue;
+        let run = 0;
+        let bestStart = 99;
+        for (let L = chars.length; L >= minRun && run === 0; L--) {
+          for (let a = 0; a + L <= chars.length; a++) {
+            if (blob.includes(chars.slice(a, a + L).join(""))) {
+              run = L;
+              bestStart = a;
+              break;
+            }
           }
         }
+        if (run < minRun) continue;
+        more.push({ card, score: run * 2 - bestStart * 3 + scoreDoc(idx, i, tokens) });
       }
-      if (run < minRun) continue;
-      more.push({ card, score: run * 2 - bestStart * 3 + scoreDoc(idx, i, tokens) });
-    }
-    more.sort((a, b) => b.score - a.score || String(a.card.id).localeCompare(String(b.card.id)));
-    for (const r of more) {
-      out.push(r);
-      if (out.length >= limit) break;
+      more.sort((a, b) => b.score - a.score || String(a.card.id).localeCompare(String(b.card.id)));
+      out = more;
     }
   }
   return out.slice(0, limit);

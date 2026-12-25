@@ -12,7 +12,11 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
-const norm = (s) => String(s ?? "").toLowerCase();
+import { lowerText } from "./norm.js";
+import { queryTokens } from "./query.js";
+
+// 三层共用同一套归一化（NFKC + 破折号统一）
+const norm = lowerText;
 
 /** 数据戳：目录里最新 mtime + 文件数，用来判断缓存是否失效 */
 export function sourceStamp(dir) {
@@ -111,10 +115,7 @@ export function searchSource(idx, query, opts = {}) {
   const q = String(query ?? "").trim();
   if (!q) return [];
   const limit = Math.min(Math.max(Number(opts.limit) || 6, 1), 20);
-  const tokens = q
-    .split(/\s+/)
-    .map((t) => norm(t).replace(/^["'“”]+|["'“”]+$/g, "").trim())
-    .filter((t) => t.length >= 2);
+  const tokens = queryTokens(q).filter((t) => t.length >= 2);
   if (!tokens.length) return [];
 
   let cands = null;
@@ -135,17 +136,17 @@ export function searchSource(idx, query, opts = {}) {
     if (opts.lang && r.lang !== opts.lang) continue;
     const hay = idx.low[i];
     let score = 0;
-    let ok = true;
+    let matched = 0;
     for (const t of tokens) {
       const c = countOf(hay, t);
-      if (!c) {
-        ok = false;
-        break;
-      }
+      if (!c) continue;
+      matched++;
       // 词越长越可信；短词（2–3 字符）容易遍地都是，压一点权重
       score += c * (1 + Math.min(t.length, 8) * 0.18) * (t.length <= 3 ? 0.55 : 1);
     }
-    if (!ok) continue;
+    if (!matched) continue;
+    if (matched < tokens.length && matched < Math.ceil(tokens.length / 2)) continue;
+    if (matched < tokens.length) score *= 0.5 * (matched / tokens.length);
     // 段落越短、命中越密，越可能是"就是这一段"
     score *= 1 + Math.min(r.text.length, 1200) / 2400;
     out.push({ row: r, score, snippet: snippet(r.text, tokens) });

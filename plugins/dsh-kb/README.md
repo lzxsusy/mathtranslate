@@ -1,109 +1,186 @@
-# dsh-kb — 数译知识库插件
+# dsh-kb v1.1 — 数译知识库：从「高亮器」到「定位器」
 
-把一座「带页码、带来源、带可信度」的数学文献资料卡库，接成 DSH 里 **任何 agent 都能直接调用**的检索工具。
+DSH 插件。把一句关于数学文献的困惑，定位到**某书 · 某节 · 某定理 · 原书某页**，并给出可直接引用的 `cite`、原文摘录、依据和读它之前缺的预备知识。
 
-它不是一个通用 RAG：检索单位是**一张结构化的卡**（谁、在什么书、第几页、什么等级的来源、
-核对到哪一步），而不是切碎的文本块。所以每条结果都能回源核对，而不是给出一个无法追责的答案。
+> 兼容性（v1.1.0，2026-12-25）：在 DSH Desktop **`0.4.0-alpha.1`** 上热加载并实测 10 个工具；
+> `engines.dsh` 声明为 `^0.4.0-alpha.1`。验收脚本 PASS 18 · FAIL 0 · SKIP 2；41 项单元测试全过。
 
-**装好即用，自带三层数据**：
+## v1.1 更新（2026-12-25）
 
-- **资料卡层** `data/cards/*.jsonl`：**2,782 张卡 / 46 部作品**（几何朗兰兹、镜像对称、D-模、辛几何、GGL 研讨班等）；
-- **译文层** `data/zh/zh_paragraphs.jsonl.gz`：**47,802 段中文译文 / 82 个工程 / 389.8 万汉字**，覆盖最全——
-  卡片还没做到的地方，这里多半有；
-- **原文层** `data/src/src_paragraphs.jsonl.gz`：**7,644 段底本原文抽文 / 33 个工程 / 5.2M 字符**（英/日为主），
-  想直接读作者原话、核对译法时用它。
+- **适配 DSH 0.4.0-alpha.1**：`engines.dsh` 从 `^0.3.0-rc.4` 更新到 `^0.4.0-alpha.1`。旧声明在 DSH 0.4 启动时被判为 `incompatible-version`，插件不会注册；更新后实测热加载成功，10 个 `kb_*` 工具全部可用。
+- **知识单元层重建**：从 AtomGit `main` 最新提交 `797809640` 的干净快照重跑全库构建。
+  **110,316 → 188,221 个单元（+77,905，+70.6%）**、**135 → 253 部作品（+118）**；
+  带编号陈述 31,884 → 45,882（+13,998），带原书页单元 72,465 → 80,360（+7,895）。
+- **译文层刷新**：48,765 → **50,130 段**、84 → **86 个工程**、395.4 → **406.5 万汉字**（+1,365 段）。
+- **资料卡层合并**：保留原包 5,675 张并合入最新提交导出的新增卡，去重后 **5,681 张 / 76 部作品**（默认不检索 `draft`，已核可检索 2,101 张）。
+- **原文层**：仍是 **7,644 段 / 33 个工程**；这次没有新增公开原文抽文。
+- 检索边界、性能与构建告警见下文；**体量变大不等于每条新作品都有页码**。
 
-纯 JS 检索：不依赖 Python、不依赖 SQLite、零配置。
+## 先分清：定位器 vs 高亮器
 
-## 安装
-
-```powershell
-# 一条命令（从数译仓库直接装）
-dsh plugin --profile desktop add https://atomgit.com/api/v5/repos/lzxSUSUY/mathtranslate/raw/plugins/dsh-kb-0.3.3.tgz
-```
-
-或在 DSH 会话里：
-
-```
-plugin_manager({ action: "install_bundle",
-                 target: "https://atomgit.com/api/v5/repos/lzxSUSUY/mathtranslate/raw/plugins/dsh-kb-0.3.3.tgz" })
-```
-
-本地 tarball：`install_bundle({ target: "file:C:/…/dsh-kb-0.3.3.tgz" })`。
-装完重启 DSH 桌面端，工具出现在会话里。
-
-## 五个工具
-
-| 工具 | 用途 | 典型问法 |
+| | 高亮器（v0.4 的 `kb_search`，保留） | 定位器（v1.0 新增 `kb_locate`） |
 |---|---|---|
-| `kb_search` | 检索，`layer` 选层：`cards`（默认）/ `zh` / `source` / `both` / `all` | 「Hecke 特征层 的定义在哪本书第几页？」「原文里怎么写的？」 |
-| `kb_source` | 读底本原文整页（默认前后各 2 段） | 「把 SY02-15 p.30 原文调出来」 |
-| `kb_zh` | 读中文译文某段及前后文（默认前后各 2 段） | 「SY01-07 第 47 段前后怎么译的？」 |
-| `kb_card` | 读单卡全文（依赖/来源/证据引文） | 「展开 glc.concept.hecke-eigensheaf-oper」 |
-| `kb_brief` | 阅读前置包：动笔前的“已知内容地图” | 「我要译顶点代数，先给我相关卡」 |
-| `kb_stats` | 库现状 + 三层覆盖度 | 「哪些书的卡最全、哪些还是 draft、哪些有译文/原文？」 |
+| 检索单位 | 资料卡 / 译文段 / 原文段 | **知识单元 unit**：书、章、节、类型、编号、原书页、TeX 行号 |
+| 回答什么 | 「哪段文字提到了这个词」 | 「**哪个定理**、在**哪本书哪一节哪一页**、凭什么」 |
+| 引用 | 卡片 id + 页码 | 一句 `SY08-02《凝聚层的导出范畴》§3.2 定理 3.2.1（原书 p.548）` |
+| 词不达意时 | 按词频凑几条 | `located:false` + 低置信候选，并说明缺什么 |
+| 适合 | 已知术语，找材料 | 不知道自己不知道什么，先定位 |
 
-检索用统一归一化（NFKC、各种破折号/连字符统一为 `-`）+ 中文 bigram + 拉丁词表：`顶点`（两个字）能查，`Gromov-Witten` 无论写 `–`、`--` 还是单 `-` 都能命中；中拉混写（`Hitchin模空间`）会自动拆词。
+一句话：**`kb_search` 告诉你「哪段话提到了它」，`kb_locate` 告诉你「它到底是什么、在哪、凭什么、读之前还缺什么」。**
 
-0.4.0 起：中文问句（`什么是几何朗兰兹对应`）会先剥掉「什么是/请解释」这类套话再检索；词间 AND 不再一票否决，命中过半即按比例放宽并标注来源；纯疑问词查询直接提示换词；默认不返回 `work`（书级速览）卡，只有 `kind:"work"` 才返回；结果空或只是边角提及时，会跨层提示译文层/原文层有多少段、有多少张未复核卡可加 `include_draft`。
+一次定位返回的每条 locator 都带：
 
-**读者自选读哪一层**——这是三层并存的理由：卡片是「我们读出来的结论」（省事，但 1,250 张卡不可能覆盖
-全部译文），译文是「我们自己译的中文」（覆盖 82 个工程，最全），原文是「作者自己说的话」（33 个工程）。
-同一句话可以只查卡片：
+- `cite`：固定格式的引用，可直接写进笔记；
+- `excerpt`：原书那句话（不是摘要）；
+- `why`：命中了哪些概念/性质，为什么排这里；
+- `needs`：读懂它之前应先看的定义（带 cite 和 uid）；
+- `confidence`：`high / medium / low`。
 
-```
-kb_search({ query: "Hecke eigensheaf", layer: "cards" })
-```
+## 工具（10 个）
 
-也可以几层一起看，卡片先给结论、译文给中文说法、原文给证据：
+| 工具 | 用途 |
+|---|---|
+| `kb_locate(question, work?, kind?, limit?)` | **定位**：问题 → 可引用的单元列表（新） |
+| `kb_get_unit(uid \| work+number \| work+section)` | 取单元全文、引用关系、前后单元、对齐译文（新） |
+| `kb_outline(work, depth?, numbers_only?)` | 看一部书的章节目录与编号（新） |
+| `kb_neighbors(uid, dir?)` | 先修 / 被引用 / 证明 / 相邻编号陈述（新） |
+| `kb_search(query, layer?, ...)` | 原来的三层检索（cards / zh / source） |
+| `kb_card(id)` | 单张资料卡全文 |
+| `kb_brief(work? \| query?)` | 阅读前置包（跨书线索） |
+| `kb_source(pkg, page?, query?)` | 底本原文整页 |
+| `kb_zh(pkg, para?, query?)` | 中文译文前后文 |
+| `kb_stats()` | 卡片层 + 原文层 + 译文层 + 知识单元层现状 |
 
-```
-kb_search({ query: "affine Grassmannian", layer: "all" })    # 三层都查
-kb_search({ query: "几何内窥", layer: "zh" })                 # 只在中文译文里找
-kb_zh({ pkg: "SY01-07", para: 47 })                          # 读某段译文的前后文
-kb_source({ pkg: "SY02-15", page: 30 })        # 把那一页原文整页读出来
-kb_source({ pkg: "SY01-13", query: "ミラー対称性" })  # 只给工程+关键词，自动选最相关页
-```
+所有工具返回 `{ ok, text, value? }`：`text` 是给人/Agent 读的 markdown，`value` 是同一结果的结构化对象。
 
-原文层按 `pkg`（工程编号）+ `page`（底本 PDF 页）组织，段落里的页标记已在建库时剥掉，页码单独存字段。
-译文层按 `pkg` + `para`（段号）+ `page_orig`（有锚点的工程才有原书页）组织，重复段落已按文本去重。
+## 安装（本地）
 
-## 行为契约（写在工具描述里，模型可见）
+```bash
+# 1) 知识单元数据（A 的构建产物）已随包放在 data/kb；若刚重建过，刷新它：
+node -e "require('fs').cpSync('out/kb','data/kb',{recursive:true})"
 
-1. 结果必带 `status`（verified/checked/disputed/draft）、`pages`、`sources`、`caveat`。
-2. 默认不返回 `draft`（未复核）；显式 `include_draft` 才返回，且标注“未复核”。
-3. 命中只代表「某部作品可能讲过」，**不构成结论**；引用前用页码回原文核对。
-4. 书级条目（`kind=work`）只是指针，排序上被压到后面。
+# 2) 看会装什么（不写文件）
+python install.py --dry-run
 
-## 配置（可选）
-
-```yaml
-- id: dsh-kb
-  name: dsh-kb
-  config:
-    repo: ""              # 留空=用包内数据；填仓库根=用外部更新的 kb/cards
-    pageRoots:            # 可选：work → 页图目录，用于回源
-      glc: "C:\\…\\pages"
+# 3) 安装（会先备份 node_modules/dsh-kb → dsh-kb.bak-<时间戳>）
+python install.py
 ```
 
-## 数据与许可
+装完**完全退出 DSH 桌面端再打开**（或在命令面板 Reload）生效。安装脚本不会碰 profile 里的其他文件；失败会自动回滚。
 
-- 卡片数据 `data/cards/*.jsonl`、原文层 `data/src/*`：CC BY 4.0 —— 欢迎研究、教学、检索、**模型预训练/微调/蒸馏**。
-- 插件代码：CC BY 4.0。
-- 卡片内引文来自各作品原文，仅作学术引用与核对线索；上游译文另按 CC BY-NC-SA 4.0 发布。
+## 三个真实调用
 
-## 数据从哪来
+### 1. 定位：`kb_locate`
 
-上游仓库 `mathtranslate` 的 `kb/` 目录：`ingest.py`（三种卡源 → 统一 schema）→ `build_kb.py`
-（JSONL + 索引）→ 卡数据同时打进插件包。
+```json
+{ "question": "什么是全忠实函子？" }
+```
 
-原文层来自 `tools/build_src_corpus.py`：扫仓库里**已公开**的原文文本
-（`08_source_code/*/工程文件/work/full.txt`、`work/split/pNNN.txt`、`05_seminar_witten/**/source/text/pNNN.txt`），
-按页标记切页、按空行切段、去页眉页脚与页码行，输出 `01_corpus_src/src_paragraphs.jsonl`，
-并同时写一份 gz 进 `plugins/dsh-kb/data/src/`。上游更新后重跑脚本 → 重新打包即可发新版本。
+示例输出（v1.0 历史示例，仅用于说明字段结构；扩充语料后的排序与候选数以当前数据为准）：
 
-## 与市场的关系
+```markdown
+# 定位：什么是全忠实函子？
 
-已准备好上架条目（`MARKET-SUBMIT.md`）。插件市场（dshmarket）的收录清单由
-[awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 维护，
-条目需要 GitHub 仓库 + 图床图片；当前只能在 AtomGit 分发——不影响使用，一条命令就能装。
+意图：概念 全忠实 / 函子 · 性质 全忠实 · 问法 definition
+
+## 结论
+
+[1] **SY08-02《凝聚层的导出范畴》§1.1 定义 1.3（原书 p.521）**
+  它说：若自然映射 Hom(X,Y)→Hom(FX,FY) 对任意两个对象 X,Y∈C 都是双射，
+  则称函子 F:C→D 为全忠实的。
+  为什么是它：命中概念「全忠实」「函子」（statement）+ 困惑点「全忠实」（statement）；§1.1 本节定义
+  去读：kb_get_unit(uid="SY08-02:1.1:definition:1.3")
+  置信度：high
+
+[2] **SY07-05《圏論（梶浦宏成）》§4.1 定义 4.12（原书 p.66）**
+  它说：……若对任意对象 X,Y，映射 Hom_C(X,Y)→Hom_C'(FX,FY) 都是单射，
+  则称 F 为忠实函子；若还是全单射，则称 F 为全忠实函子。
+  为什么是它：命中概念「全忠实」「函子」（statement）+ 困惑点「全忠实」（statement）；§4.1 本节定义
+  缺预备：§3.8 定义 3.34（单射）
+  去读：kb_get_unit(uid="SY07-05:4.1:definition:4.12")
+  置信度：high
+```
+
+### 2. 取全文：`kb_get_unit`
+
+```json
+{ "uid": "SY08-02:3.2:theorem:3.2.1" }
+```
+
+示例输出（v1.0 历史示例；同一 uid 的字段结构不变）：
+
+```markdown
+# SY08-02:3.2:theorem:3.2.1
+
+- 作品：SY08-02《凝聚层的导出范畴》
+- 类型：theorem · 编号 3.2.1
+- 章：§3 导出范畴之间的全忠实函子
+- 节：§3.2 凝聚层导出范畴之间的全忠实函子
+- 原书页：p.548
+- 源码：chunks/ch03a.tex:173–175
+- 置信度：exact
+
+## 陈述
+
+设 F 是从范畴 D^b(M) 到范畴 D^b(X) 的正合函子……假设 F 全忠实，并且有右（或左）伴随函子。
+则存在对象 E∈D^b(M×X)，使得 F 同构于由 (30) 定义的函子 Φ_E，且对象 E 在同构意义下唯一确定。
+
+## 前后单元
+← SY08-02:3.2:section:3.2
+→ SY08-02:3.2:theorem:3.2.2
+```
+
+### 3. 旧检索照旧：`kb_search`
+
+```json
+{ "query": "Hecke 特征层", "limit": 3 }
+```
+
+示例输出（v1.0 历史示例；当前 `kb_search("Hecke 特征层")` 首条仍是同 id 的卡片）：
+
+```markdown
+[1] Beilinson-Drinfeld 定理：Aut_σ 是 Hecke 特征层  (glc.concept.hecke-eigensheaf-oper)
+   已核（≥2 轮） · concept · glc · p.70–71
+   对每个 V∈Rep(Ǧ)，H_{V,x} 在 Aut_σ 上等于张量 V_{σ,x}，故它是 Hecke 特征层。…
+```
+
+## 数据与探测顺序
+
+```
+data/kb/          # 知识单元层：188,221 units / 253 部作品（units.jsonl.gz + works/sections/terms + build_report.json）
+data/cards/       # 5,681 张资料卡 / 76 部作品（已验证+已核 2,101 张；draft 仅显式请求时参与）
+data/zh/          # 50,130 段可检索中文译文 / 86 个工程（压缩存放：zh_paragraphs.jsonl.gz）
+data/src/         # 7,644 段底本原文抽文 / 33 个工程（src_paragraphs.jsonl.gz）
+```
+
+> 知识单元、译文和原文三个大层都以确定性 gzip 随包发布；解包后包体约 **54 MiB**（`units.jsonl.gz` 约 36 MB，原 315 MB 的 `units.jsonl` 压缩到 11.4%），避免仓库单文件超过 100 MiB。运行时在内存中解压。DSH `0.4.0-alpha.1` 本机实测：知识单元首次按需加载约 **4.6 s**，之后 warm p50 约 **0.17–0.24 s**。更大的索引换来更广的定位范围，也意味着首次加载与内存占用增加。
+
+运行时按 `repo/data/kb → repo/kb → 包内 data/kb → out/kb → out` 探测。`repo` 配置项语义与旧版一致：给了外部仓库就优先用外部数据；没有 `units.jsonl` 时 6 个旧工具照常工作，4 个新工具明确报「引擎未就绪」，不会硬凑。
+
+## 验收
+
+```bash
+node tests/acceptance.mjs        # PASS / FAIL / SKIP
+node tests/acceptance.mjs --json # 机器可读
+```
+
+覆盖设计 §5 的 A1–A10（定位准确性、拒答、确定性、目录、取全文、源码行号）、旧工具回归（含与 v0.4.0 逐字对比）、`kb_stats` v2 字段、冷启动 < 5 s、warm p50 < 500 ms。
+
+**SKIP 不等于通过**：没有 A 的产物或 B 的模块时明确打印 SKIP；只有真实断言失败才返回非 0 退出码。
+
+升级前 v1.0.1 在旧数据（110,316 units / 135 works）上复跑同为 **PASS 18 · FAIL 0 · SKIP 2**，warm p50 约 140 ms；升级后的结果如下。
+
+2026-12-25 在 **188,221 units / 253 works** 上复验：`node tests/acceptance.mjs` **PASS 18 · FAIL 0 · SKIP 2**（C4 缺少旧版包可对照、C6 引擎缺失降级不适用）；`node --test tests/` **41 pass / 0 fail**；独立金标 `qa/run_gold.mjs` **13 PASS / 0 FAIL**；独立结构 QA `ERRORS 0 / WARNINGS 1`。在运行中的 DSH `0.4.0-alpha.1` 里，`kb_stats / kb_outline / kb_locate / kb_search` 均实际返回了新数据的结果（例如新增作品 `SY22-12` 可查目录并定位到 §1.2）。
+
+## 边界
+
+- 纯 JS、零外部依赖、不联网、不调模型；只做索引与检索，不生成数学内容。
+- 定位质量取决于构建产物的结构还原（A）与打分（B）；`build_report.json` 里的告警会汇总到 `kb_stats`。
+- 译文对齐只有单元带 `zh_para_ids` 时才精确；没有时如实提示用 `kb_zh` 查同书译文，不假装对齐。
+- 卡片/原文/译文三层数据沿用旧包的证据与可信度标记；`draft` 卡默认不参与检索。
+- **新索引的覆盖并不均匀**：253 部作品中 239 部有 TeX、14 部走中文兜底；虽然带页单元从 72,465 增至 80,360，但新收录的 118 部里相当一部分源文件没有原书页标记，所以带页率从 65.7% 降到 42.7%。没有页码的单元仍可定位，但引用时须回原文核页。本次构建记录 244 条告警（主要为未解析的 `\ref`、空公式文本）；独立结构 QA 另提示 `SY02-94` 有陈述但未识别到编号/页码，这些限制未隐藏。
+- `data/kb/units.jsonl.gz` 是新的压缩发布形态，`loadKb` 仍兼容原来的 `units.jsonl` 与 `*.units.jsonl`；源码/构建输出保持明文，随包分发时压缩。
+
+## License
+
+CC-BY-4.0。数据来源与校对记录见 `data/cards` 各卡的 `sources` / `review` 字段。

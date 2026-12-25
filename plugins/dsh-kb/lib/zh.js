@@ -16,7 +16,11 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
-const norm = (s) => String(s ?? "").toLowerCase();
+import { lowerText, normText } from "./norm.js";
+import { queryTokens } from "./query.js";
+
+// 与卡片层/原文层共用同一套归一化（NFKC + 破折号统一），否则 Gromov-Witten 在译文层 0 命中
+const norm = lowerText;
 
 /** 数据戳：目录里最新 mtime + 文件数，用来判断缓存是否失效 */
 export function zhStamp(dir) {
@@ -89,18 +93,42 @@ export function loadZhRows(dir) {
   return rows;
 }
 
-/** 建索引：只预存小写文本与按工程/段号的反查表 */
+/** 建索引：预存小写文本、按工程/段号/para_id/文件的四张反查表。
+ *
+ * 为什么不能只按 `${pkg}#${para}`：para 是每讲（每个 .tex 文件）里的局部编号，
+ * 同一本书跨讲会重复（SY02-09 的 para=16 有 16 段，para=1 有 25 段）。
+ * 旧索引后写覆盖前写，于是 kb_zh(para=16) 永远拿到最后一讲 p.197 那段。
+ * 唯一键是 para_id；para 只作为「人读的段号」和同文件内的前后文锚点。
+ */
 export function buildZhIndex(rows) {
   const low = rows.map((r) => norm(r.text));
   const byPkg = new Map();
-  const byKey = new Map();
+  const byKey = new Map(); // pkg#para_id -> i
+  const byPara = new Map(); // pkg#para -> [i, ...]（可能跨讲重复）
+  const byFile = new Map(); // pkg#file -> [i, ...]（文件内顺序）
   rows.forEach((r, i) => {
     let arr = byPkg.get(r.pkg);
     if (!arr) byPkg.set(r.pkg, (arr = []));
     arr.push(i);
-    if (r.para != null) byKey.set(`${r.pkg}#${r.para}`, i);
+    if (r.paraId) byKey.set(`${r.pkg}#${r.paraId}`, i);
+    if (r.para != null) {
+      const k = `${r.pkg}#${r.para}`;
+      let ps = byPara.get(k);
+      if (!ps) byPara.set(k, (ps = []));
+      ps.push(i);
+    }
+    if (r.file) {
+      const k = `${r.pkg}#${r.file}`;
+      let fs = byFile.get(k);
+      if (!fs) byFile.set(k, (fs = []));
+      fs.push(i);
+    }
   });
-  return { rows, low, byPkg, byKey };
+  // 同一 para 的行数要等全部行扫完才知道；逐行 +=1 会把「第一段」记成 1。
+  for (const ps of byPara.values()) {
+    for (const i of ps) rows[i].paraDup = ps.length;
+  }
+  return { rows, low, byPkg, byKey, byPara, byFile };
 }
 
 /** 段落里命中的词数（上限 6 次/词），用于排序 */
@@ -126,11 +154,7 @@ export function searchZh(idx, query, opts = {}) {
   const q = String(query ?? "").trim();
   if (!q) return [];
   const limit = Math.min(Math.max(Number(opts.limit) || 6, 1), 20);
-  const tokens = q
-    .toLowerCase()
-    .split(/\s+/)
-    .map((t) => t.trim())
-    .filter(Boolean);
+  const tokens = queryTokens(q);
   if (!tokens.length) return [];
 
   let pool = null;
@@ -143,17 +167,15 @@ export function searchZh(idx, query, opts = {}) {
     if (opts.env && r.env !== String(opts.env)) continue;
     if (opts.tier && r.tier !== String(opts.tier)) continue;
     const lowText = idx.low[i];
-    let ok = true;
-    for (const t of tokens) {
-      if (!lowText.includes(t)) {
-        ok = false;
-        break;
-      }
-    }
-    if (!ok) continue;
+    let matched = 0;
+    for (const t of tokens) if (lowText.includes(t)) matched++;
+    if (!matched) continue;
+    // 全词命中优先；只覆盖部分词时打折，避免「多写一个词就整条查不到」
+    if (matched < tokens.length && matched < Math.ceil(tokens.length / 2)) continue;
     const h = hitsOf(lowText, tokens);
     const bonus = ENV_BONUS[r.env] ?? 1.0;
-    const score = (h * bonus) / Math.sqrt(Math.max(r.chars, 40) / 200);
+    const cover = matched === tokens.length ? 1 : 0.55 * (matched / tokens.length);
+    const score = (h * bonus * cover) / Math.sqrt(Math.max(r.chars, 40) / 200);
     out.push({ row: r, score });
   }
   out.sort((a, b) => {
@@ -200,12 +222,34 @@ export function zhStats(idx) {
   return { paragraphs: rows.length, projects: byPkg.size, chars, pages: pages.size, envs, tiers, top };
 }
 
-/** 取某段的中文译文 + 前后文 */
-export function paraContext(idx, pkg, para, around = 2) {
-  const key = `${pkg}#${para}`;
-  let i = idx.byKey.get(key);
-  if (i == null) {
-    // 该工程所有段里挑最接近的段号
+/** 取某段的中文译文 + 前后文。
+ *
+ * 传 paraId 时按唯一键精确取；只传 para 且本书同号多段时**不猜**，
+ * 返回 { ambiguous:true, candidates:[...] } 让调用方列出候选、提示改用 para_id。
+ * 前后文限定在同一 file（同一讲）内，避免跨讲串段。
+ */
+export function paraContext(idx, pkg, para, around = 2, paraId = null) {
+  const pid = paraId == null ? "" : String(paraId).trim();
+  let center = null;
+
+  if (pid) {
+    center = idx.byKey.get(`${pkg}#${pid}`);
+    if (center == null) return null;
+    para = idx.rows[center].para;
+  }
+
+  const candidates = [];
+  if (center == null && para != null) {
+    const list = idx.byPara.get(`${pkg}#${para}`) ?? [];
+    for (const i of list) candidates.push(i);
+    if (list.length === 1) center = list[0];
+    else if (list.length > 1) {
+      return { ambiguous: true, pkg, para, candidates, span: [], lo: 0, hi: 0, center: null };
+    }
+  }
+
+  if (center == null) {
+    // 该工程所有段里挑最接近的段号（保留旧行为：para 不存在时给最近段）
     const pool = idx.byPkg.get(String(pkg)) ?? [];
     let best = -1;
     for (const j of pool) {
@@ -214,11 +258,42 @@ export function paraContext(idx, pkg, para, around = 2) {
       if (best === -1 || Math.abs(p - para) < Math.abs(idx.rows[best].para - para)) best = j;
     }
     if (best === -1) return null;
-    i = best;
+    center = best;
   }
-  const lo = Math.max(0, i - around);
-  const hi = Math.min(idx.rows.length, i + around + 1);
-  return { center: i, span: idx.rows.slice(lo, hi), lo, hi };
+
+  const r = idx.rows[center];
+  if (r.file) {
+    const arr = idx.byFile.get(`${pkg}#${r.file}`);
+    if (arr && arr.length) {
+      const pos = arr.indexOf(center);
+      const a = Math.max(0, pos - around);
+      const b = Math.min(arr.length, pos + around + 1);
+      const ids = arr.slice(a, b);
+      return {
+        ambiguous: false,
+        candidates: [],
+        center,
+        centerOffset: ids.indexOf(center),
+        span: ids.map((i) => idx.rows[i]),
+        lo: ids[0],
+        hi: ids[ids.length - 1] + 1,
+        file: r.file,
+      };
+    }
+  }
+
+  const lo = Math.max(0, center - around);
+  const hi = Math.min(idx.rows.length, center + around + 1);
+  return {
+    ambiguous: false,
+    candidates: [],
+    center,
+    centerOffset: center - lo,
+    span: idx.rows.slice(lo, hi),
+    lo,
+    hi,
+    file: r.file || "",
+  };
 }
 
 /** 只给 pkg + query：在这一部里找最相关的一段 */
