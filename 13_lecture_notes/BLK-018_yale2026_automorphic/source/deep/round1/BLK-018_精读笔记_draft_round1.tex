@@ -1,0 +1,942 @@
+% !TeX program = xelatex
+% BLK-018 / YL03 精读笔记 v1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\allowdisplaybreaks
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.62em}
+\linespread{1.16}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\definecolor{evgray}{gray}{0.45}
+\newcommand{\ev}[4]{{\color{evgray}\small〔#1\,·\,#2\,·\,#3\,·\,\texttt{\detokenize{#4}}〕}}
+\newcommand{\zb}[1]{\par\smallskip\noindent\textbf{整理者按：}#1\par\smallskip}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\LS}{\operatorname{LS}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\IndCoh}{\operatorname{IndCoh}}
+\newcommand{\Nilp}{\mathrm{Nilp}}
+\newcommand{\DM}{\operatorname{D\mkern-2mu-\mkern-2mu mod}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Eis}{\operatorname{Eis}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\spec}{\mathrm{spec}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\Poinc}{\mathrm{Poinc}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\evx}{\operatorname{ev}}
+
+\title{\bfseries 从 Eisenstein 级数到 $a_G$：\\[2pt]
+几何 Langlands 的一条证明路线\\[8pt]
+\large BLK-018 · 公开黑板课第 3 部分 · 精读笔记 v1 · 质量等级 B（未核）}
+\author{\small 整理：数译 · 视频精读整理}
+\date{2026-12-25}
+
+\begin{document}
+\maketitle
+
+\section*{读前须知：来源、权利与证据标记}
+\addcontentsline{toc}{section}{读前须知：来源、权利与证据标记}
+
+这是一份据公开转载的黑板课录像整理的中文精读笔记。录像为 Bilibili \texttt{BV1CpQPByE9d} 第 3 部分（p=3，cid 37396418298），实测时长 02:06:58.933（7618.933 s），画面 1280$\times$720、码率约 149 kbps，实体绿板上白粉笔手写，底部有烧录的英中字幕，讲者频繁遮住板书。\textbf{讲者身份与所属机构待核，本稿不写实名。} 录像、画面、字幕的权利归原权利人；本稿只发布自撰中文笔记与极短引语，不转载录像、原帧或字幕，也不含任何本机路径。
+
+本稿是 B 级整理：口述部分依据机器转写的文字校读，\textbf{没有回听}，不是逐字稿；板书只在画面可读处采用，并受压缩、倾斜与遮挡的限制。全文的论证组织、推导补链、低维算例与自测都是整理者所作，凡属这一类都标“整理者按”。因此本稿可供对读、检索与学习使用，引用前请回原片相应时间；它不是讲者审定的讲义。
+
+{\small
+\noindent\begin{longtable}{@{}p{0.21\linewidth}p{0.74\linewidth}@{}}
+\toprule
+\textbf{标记} & \textbf{含义} \\
+\midrule
+\texttt{board\_read} & 从录像像素读出的板书；随附时点、证据号与置信（high/medium/low） \\
+\texttt{speaker\_stated} & 讲者口述明确说出的内容（据仅文本校读的转写；未回听） \\
+\texttt{speaker\_speculation} & 讲者明说自己是在作猜想、期待或类比，不是已证定理 \\
+\texttt{editor\_derived} & 整理者补的标准连接步骤、定义级/低维核对与自测；正文以“整理者按”标出 \\
+\texttt{external\_standard} & 外部标准事实；本稿只在 Riemann--Roch、Serre 对偶、六函子伴随、Barr--Beck 这些标准结果的名字上使用，不引入外部文献的专门结论 \\
+\bottomrule
+\end{longtable}}
+
+\noindent 时间写作 \texttt{[t=hh:mm:ss]}，是相应画面时点或口述块起点的\textbf{向下取整到秒}的真实时刻。板书证据号为 \texttt{YL03-Bnnn}（对应录像时点）；口述块号为 \texttt{b} 加三位数字（对应文字校读账本的固定块）。\texttt{high/medium/low} 是\textbf{证据本身的置信}，不是“真理程度”：high 只说明读得清或字面明确；medium 的存疑下标、箭头本稿照着保留疑问；low 只用来定位，不用来支撑定理、公式或归属。
+
+\noindent 本讲的文字转写有三处 chunk 边界的时间重叠（b099/b100、b151/b152、b197/b198），只作一次逻辑过渡处理，不重复计数。大缺口（b049$\to$b050 的 37.41 s、b205$\to$b206 的 10.02 s）没有依据补写任何内容。
+
+\tableofcontents
+
+\section{导读：从 Langlands 函子到抛物结构}
+
+上一讲回顾了 Langlands 函子。板书的回顾行写作
+\[
+L_G\colon \DM(\Bun_G)\longrightarrow \IndCoh(\LS_{\check G}),
+\]
+旁边注明 Betti 与 restricted 设定下也有类似的对象
+\ev{t=00:01:20}{YL03-B004}{medium}{board_read}。
+这条回顾的目标下标在原帧上笔画不足，账本没有把它读成 $\IndCoh_{\Nilp}$ 版本；本讲的主定理则明确在 $\IndCoh_{\Nilp}$ 中陈述。两处记号的关系见 \S\ref{sec:tfdc}。本讲不重讲 $L_G$ 的构造，而把它当作已有的函子，在它周围加上抛物结构。
+
+全场的枢纽是一个相容性问题：\textbf{自守侧的抛物归纳是否与谱侧的相应操作相容？} 讲者先把两边各用一个“Eisenstein 级数”函子写出来（\S\ref{sec:eis}--\S\ref{sec:spec}），再陈述它们与 $L_G$ 组成的交换方块（讲者把它称作 TFDC，\S\ref{sec:tfdc}），然后花大部分时间给出证明的骨架（\S\ref{sec:proof1}--\S\ref{sec:proof2}），最后用一个 $R\Gamma(a_G)\cong k$ 的样本计算收束（\S\ref{sec:sample}）。全讲的重心不是把整个证明的每条细节做完，而是展示：只要若干结构性输入就位，几何 Langlands 归结为一个单位映射 $\eta\colon\mathcal O\to a_G$ 是否为同构的问题。
+
+\paragraph{先修与记号.}
+读者需要知道：光滑射影曲线 $X$、$X$ 上的向量丛与 $G$-丛、模空间（模叠）$\Bun_G$ 的基本含义；层论与 D-模六函子的记号及伴随关系（$f_*\dashv f^*$、$f_!\dashv f^!$）；Langlands 对偶群 $\check G$ 与 $\check G$-局部系统模空间 $\LS_{\check G}$ 的记号。$\IndCoh$ 与 $\IndCoh_{\Nilp}$ 在本讲中作为已经就位的技术对象使用：读者只需知道它们住在谱侧，并会读本讲给出的函子箭头；本稿不重述它们的技术定义。$X$ 的亏格记 $g$，样本计算中的系数域记 $k$。全文以 de Rham 设定为主；Betti 与 restricted 只在讲者明确说“同理”的场合出现。
+
+\paragraph{三条边界.}
+(i) 讲者说本讲只想 outline TFDC 的证明；“定理”是讲者陈述的，证明不是本讲完成的，也不是本稿完成的。(ii) “证明 $\eta$ 是同构”是讲者点出的主要工作，本讲并没有证明它；“若 $\eta$ 是同构，则几何 Langlands 猜想成立”只能作为条件句读。(iii) “TFDC”的全称、若干下标、个别公式（例如 Step 1 的第二行交换式与样本计算中的精确延拓公式）没有读定，本稿在相应处明写“未核”，不拿它们参与推理。
+
+\paragraph{阅读路线.}
+第一次读可先抓 \S\ref{sec:eis}--\S\ref{sec:tfdc} 的三个定义和主定理，再读 \S\ref{sec:proof2} 的 $a_G$ 与 $\eta$ 条件链，最后看 \S\ref{sec:sample} 的 GL$_2$、PGL$_2$ 算例；\S\ref{sec:proof1} 的几何输入可以第二遍再读。每节末尾的“证据状态”只为说明核到何处，与正文的证明无关。
+
+\paragraph{三个等号.}
+若只带走三行式子，就是
+\[
+\Eis_!\dashv\CT_*,
+\qquad
+L_G\circ\Eis_!\simeq\Eis^{\spec}\circ L_M,
+\qquad
+\eta\ \text{是同构}\ \Longrightarrow\ 
+L_G\text{ 是等价}.
+\]
+第一行是形式的伴随推演（不证明存在）；第二行是讲者陈述的主定理 TFDC（只给证明路线）；第三行是讲者的条件路线（$\eta$ 的同构本讲未证）。每条的分量与限定，分别在 \S\ref{sec:eis}、\S\ref{sec:tfdc}、\S\ref{sec:proof2} 中给出。
+
+%======================================================================
+\section{自守侧的 Eisenstein 级数：定义、伴随与存在性}\label{sec:eis}
+
+\subsection{抛物数据与对应}
+
+设 $G$ 为约化群，$M$ 为 $G$ 的 Levi 子群，$P$ 为以 $M$ 为 Levi 商的抛物子群。讲者在黑板上写的 setting 是
+\[
+M\ \text{Levi subgp of }G,\qquad M\leftarrow P\subseteq G\ \text{parabolic}
+\]
+\ev{t=00:02:40}{YL03-B008}{high}{board_read}。
+记相应的模空间对应为
+\[
+\Bun_M\xleftarrow{\ q\ }\Bun_P\xrightarrow{\ p\ }\Bun_G,
+\]
+其中 $q$ 取 $P$-丛的 Levi 商，$p$ 忘掉抛物结构。这里 $\Bun_G$ 是 $X$ 上 $G$-丛的模叠；在 de Rham 设定中，$\Shv(\Bun_G)$ 指 $\Bun_G$ 上的 D-模（层）范畴。讲者随后写下
+\begin{equation}\label{eq:eis-def}
+  \Eis_!:=p_!\,q^*\colon \Shv(\Bun_M)\longrightarrow\Shv(\Bun_G)
+\end{equation}
+\ev{t=00:08:30}{YL03-B013}{high}{board_read}。
+读图先看方向：$q^*$ 先把 $M$ 上的层沿 $q$ 拉回，$p_!$ 再把它沿 $p$ 推前；因此 $\Eis_!$ 先把 $M$ 上的对象送到 $P$ 上，再送到 $G$ 上。讲者把 $\Eis_!$ 的角色比作几何 Langlands 中的\textbf{抛物归纳}：从 Levi 诱导上来，剩下不能由这种诱导得到的部分就是通常所谓“尖点”的部分
+\ev{t=00:09:39}{b017}{high}{speaker_stated}。
+
+这是通常表示论里“从 Levi 抛物诱导到 $G$”的几何对应物：在函数／表示的语境中，抛物归纳是一类从 $M$ 的表示造出 $G$ 的表示的标准操作；在几何设定中，对应的操作就是 $\Eis_!$。讲者说，明白 $G$ 上的对象时，总想先看哪些来自 Levi 的抛物诱导，剩下的“尖点”部分才是难以分拆的（\S\ref{sec:spec} 会看到谱侧怎样用提升来对应这件事）。本稿只使用这个类比作为动机，不在此定义尖点范畴。
+
+\subsection{常项函子与一次形式伴随}
+
+同一块板的注记给出
+\begin{equation}\label{eq:ct-def}
+  \CT_*:=q_*p^!\colon \Shv(\Bun_G)\longrightarrow\Shv(\Bun_M)
+\end{equation}
+并说 $\Eis_!$ 左伴随于它
+\ev{t=00:05:30}{YL03-B010}{medium}{board_read}。
+这里 $^*$ 是上星号（拉回），$!$ 是下叹号（紧支撑推前／上叹号拉回，随位置而定）；$\CT_*$ 的记号用 $q_*$ 与 $p^!$，与 $\Eis_!$ 的 $p_!q^*$ 正好对偶。
+
+\paragraph{把定义读懂：六函子中的位置.}
+对
+\[
+\Bun_M\xleftarrow{\ q\ }\Bun_P\xrightarrow{\ p\ }\Bun_G
+\]
+这两个映射，$q^*$ 是上星号拉回，$p_!$ 是下叹号推前；$\CT_*$ 反过来用 $p^!$（上叹号拉回）与 $q_*$（下星号推前）。六函子的标准伴随是 $p_!\dashv p^!$ 与 $q^*\dashv q_*$。于是定义 \eqref{eq:eis-def} 是“先拉再推”，而常项 \eqref{eq:ct-def} 是“先拉回再推前”的反向版本。定义看似只是一行字，真正的难点在：当 $p$ 不是 proper 时，$p_!$ 并不自动是一个性质良好的函子（\S1.3）。这一点在 de Rham 的 D-模语境中尤其要讲清，因为 $p^!$、$q_*$ 是形式上现成的，而 $p_!$、$q^*$ 未必。
+
+\zb{把 $p_!\dashv p^!$ 与 $q^*\dashv q_*$ 各用一次，可以逐项验证上述左伴随。对任一 $\mathcal F\in\Shv(\Bun_M)$、$\mathcal G\in\Shv(\Bun_G)$，有
+\begin{equation}\label{eq:adjunction}
+\Hom(p_!q^*\mathcal F,\mathcal G)
+\cong\Hom(q^*\mathcal F,p^!\mathcal G)
+\cong\Hom(\mathcal F,q_*p^!\mathcal G).
+\end{equation}
+第一步用 $p_!\dashv p^!$，第二步用 $q^*\dashv q_*$。右端正是 $\Hom(\mathcal F,\CT_*\mathcal G)$，所以 $\Eis_!$ 的右伴随是 $\CT_*$。这只是一次形式的 Hom 集计算：它没有证明 \eqref{eq:eis-def} 中的 $p_!$ 或 $q^*$ 各自对一切层都有定义，也没有把“左伴随存在”当成自动的结论。}
+
+讲者在问答中特别澄清了这一点：需要的是复合函子 $\Eis_!$ 作为左伴随存在，并不是逐个断言 $p_!$ 与 $q^*$ 对一切层都定义
+\ev{t=00:05:30}{b008}{high}{speaker_stated}。
+因此 \eqref{eq:adjunction} 是“若这些函子存在则伴随如何”的形式推导；存在性本身是下一小节的障碍。
+
+\subsection{存在性：讲者在 de Rham 语境中的解释}
+
+在 de Rham 设定中，$\CT_*$ 的公式 $q_*p^!$ 用的是六函子形式里现成的下星与上叹，因此讲者说它“显然”有定义
+\ev{t=00:04:08}{b006}{high}{speaker_stated}；
+相反，$\Eis_!$ 的左伴随是否存在是一个真正的 yes/no 问题。讲者把 Braverman--Gaitsgory 对 Eisenstein 级数的分析看作“左伴随确实存在”的来源
+\ev{t=00:04:53}{b007}{high}{speaker_stated}；
+板书也把这一句写在 Rmk 2
+\ev{t=00:05:30}{YL03-B010}{medium}{board_read}。
+
+下面几句是讲者在 de Rham／D-模语境中的解释（按其口述置信 high/medium），不是本笔记声称的普遍定理。讲者说，要使 $p_!$ 成为性质良好的函子，需要 $p$ 具有 proper 性之类的好条件；于是想到把 $p$ 紧化，所用的是 Drinfeld 紧化
+\ev{t=00:06:28}{b010}{high}{speaker_stated}。
+他接着描述：取 $\Bun_P$ 上的常值层，推到 Drinfeld 紧化上；所得对象沿 $\Bun_M$ 是 ULA（universally locally acyclic，普遍局部无环）的；有了这个性质，就可以把“下叹拉回—张量—星推前”的推拉改写成另一种写法，使 $\Eis_!$ 所指的复合由另一个明显有定义的公式计算
+\ev{t=00:06:53}{b011}{medium}{speaker_stated}。
+讲者把这一改写说成：若有一个沿 $\Bun_M$ 的 ULA 对象，则“先下叹拉回、张量该对象、再星推前”与“先上星拉回、张量、再下叹推前”结果相同；后者明显有定义，于是前者也被定义。这个说法只在讲者所设的 de Rham/D-模情形中使用。
+
+\zb{以上只是讲者给出的存在性路线。本稿没有把它改写成“非 proper 的 $p_!$ 一定不存在”或“ULA 自动成立”的普遍命题：精确的 ULA 陈述、紧化上的层及其验证都不在板面上，也没有被本稿核过。可核的只有：这是一个 de Rham 语境里的障碍，解决它要经过 Drinfeld 紧化与 ULA；存在性结论被讲者归给 Braverman--Gaitsgory 的分析。}
+
+讲者还把这一点与 Betti、étale 的平行现象并提：在那些设定中，同一个函子也可以同时写成“上星—下叹”的核与“上叹—下星”的核
+\ev{t=00:08:36}{b015}{high}{speaker_stated}。
+此句同样只在讲者的 de Rham/Betti 对照语境中读。
+
+\zb{在通常的核函子形式中，一个由核给出的函子常有“上星—下叹”与“上叹—下星”两种写法；讲者说在 Betti、étale 设定下可以模仿上述现象，使得同一个 $\Eis_!$ 也同时具有两种核的写法。他并没有在本讲给出这两个设定下的证明；本稿也不把 de Rham 的 ULA 论证照搬到别的层论。}
+
+\paragraph{紧化是陈述所需还是证明所需？}
+在问答中讲者作了区分：如果已经接受 $\Eis_!$ 的左伴随存在，那么陈述 $\Eis_!\dashv\CT_*$ 这张图并不需要 Drinfeld 紧化；紧化是用来\textbf{证明}左伴随存在的
+\ev{t=00:24:00}{b040}{high}{speaker_stated}
+\ev{t=00:24:32}{b041}{high}{speaker_stated}。
+他还说，这类证明在几何表示论中很多都经过紧化；这种存在性是几何表示论的特征，而不是 D-模的一般理论里“说出来就自动成立”的事
+\ev{t=00:08:08}{b014}{high}{speaker_stated}。
+这正说明 \S\ref{sec:eis} 里的形式伴随与存在性是两个不同层次的问题。
+
+\subsection{低维检查：$\GL_2$ 的旗为什么任意负次数都有}
+
+取 $G=\GL_2$、$M=T$（对角环面）、$P=B$（上三角 Borel）。此时 $\Bun_P\to\Bun_G$ 的几何是：一个 $B$-结构就是秩 $2$ 向量丛 $E$ 的一条线子丛 $L\subset E$ 的旗。讲者说，每个向量丛都有“很多很多”旗；在 $\GL_2$ 情形，子丛的次数可以任意负
+\ev{t=00:11:14}{b020}{high}{speaker_stated}。
+下面对这一句话给出一个可复算的版本。
+
+\zb{固定光滑射影曲线 $X$ 上秩 $2$ 的向量丛 $E$，设 $g$ 为 $X$ 的亏格。对每个足够负的整数 $d$，取次数 $d$ 的线丛 $L$，令 $Q=L^{-1}$，则 $\deg Q=-d\to+\infty$。对任意闭点 $x\in X$，由 Serre 对偶，
+\[
+H^1(E\otimes Q(-x))\cong H^0(K_X\otimes E^\vee\otimes L(x))^\vee .
+\]
+右边那个线丛的次数是 $d+(2g-2-\deg E)+1$；当 $d$ 足够负时它（对所有 $x$ 都）为负，故 $H^0=0$，也就是 $H^1(E\otimes Q(-x))=0$。由短正合列
+\[
+0\to E\otimes Q(-x)\to E\otimes Q\to (E\otimes Q)_x\to 0
+\]
+所得的长正合列给出：求值映射 $H^0(E\otimes Q)\to(E\otimes Q)_x$ 对所有 $x$ 满射，因此 $E\otimes Q$ 由整体截面生成。}
+
+\zb{再取一般截面 $s\in H^0(E\otimes Q)$。因为 $\evx_x$ 对每个 $x$ 都满射且 $E$ 的秩为 $2$，条件 $s(x)=0$ 在 $s$ 的参数空间上是余维 $2$ 的线性条件；等价地，在关联簇 $\{(x,s):s(x)=0\}\subset X\times H^0(E\otimes Q)$ 中，坏参数是整个参数空间的维数严格更低的闭子集的投影。因此一般（特别地，存在）截面 $s$ 无处为零。这样的 $s$ 给出从线丛 $L$ 到 $E$ 的映射；处处非零即 $L\hookrightarrow E$ 是子线丛。于是对固定的 $E$，子线丛的次数可以取到任意负。}
+
+\zb{一个最简的具体例是 $X=\mathbb P^1$、$E=\mathcal O^{\oplus2}$。对每个 $d\ge0$，齐次多项式对 $(x^d,y^d)$ 在 $\mathbb P^1$ 上没有公共零点，因而给出 $\mathcal O(-d)\hookrightarrow\mathcal O^{\oplus2}$。这说明即使最简单的丛也有任意负次数的子线丛。它只是上述论证的一个特例，并不需要 $g\ge2$；这个例子也提醒我们，$G=\GL_2$ 的旗空间比 $\GL_2$ 的 Borel–Weil 有限维旗簇大得多。}
+
+这就是讲者所说 $\Bun_P\to\Bun_G$ “高度满（highly surjective）”在 $\GL_2$ 情形的一个定量版本
+\ev{t=00:11:48}{b021}{high}{speaker_stated}。
+
+\zb{这一检查只对 $G=\GL_2$、秩 $2$ 的 $E$、线子丛 $L$ 以及光滑射影曲线 $X$ 成立；它不是对一般 $G$ 或一般抛物子群的命题，也不涉及 $p_!$ 的存在性。}
+
+\paragraph{证据状态.}
+设定与 $\Eis_!$ 的定义是 high 板读；$\CT_*$ 的公式、左伴随注记是 medium 板读，其一般形式由整理者的 \eqref{eq:adjunction} 补出。$\CT_*$ “显然有定义”与存在性讨论是 high/medium 的讲者口述；$p_!$ 的 proper 障碍、Drinfeld 紧化与 ULA 只是讲者的 de Rham 语境解释。$\GL_2$ 的旗与“高度满”有 high 口述支持，上面的定量证明是整理者所补（Riemann--Roch、Serre 对偶与求值满射），没有借助不可约局部系统的存在性。
+
+%======================================================================
+\section{谱侧的 Eisenstein：拟光滑拉回与另一套几何}\label{sec:spec}
+
+\subsection{谱侧对应与 $\IndCoh_{\Nilp}$}
+
+谱侧有相应的局部系统对应
+\[
+\LS_{\check P}\longrightarrow \LS_{\check M},\ \LS_{\check G}.
+\]
+讲者在黑板上写下
+\begin{equation}\label{eq:eis-spec}
+  \Eis^{\spec}\colon \IndCoh_{\Nilp}(\LS_{\check M})\longrightarrow \IndCoh_{\Nilp}(\LS_{\check G})
+\end{equation}
+\ev{t=00:14:30}{YL03-B016}{medium}{board_read}。
+同一帧还写：$\check q$ 拟光滑，因此 $\check q^*$ 在 IndCoh 世界存在。讲者口述补出：上星号拉回在 IndCoh 中可用，当映射有有限的 Tor 振幅；本题中的 $\check q$ 是拟光滑的
+\ev{t=00:13:03}{b023}{medium}{speaker_stated}。
+同一帧的旁注把斜箭头上的复合标作 $\check p_*\check q^*$（medium）
+\ev{t=00:14:30}{YL03-B016}{medium}{board_read}；
+讲者口述也说公式“几乎一样：先拉回、再推前”
+\ev{t=00:12:18}{b022}{medium}{speaker_stated}。
+合起来，本稿把谱侧主式读作
+\[
+\Eis^{\spec}\simeq\check p_*\check q^* \quad\text{（斜箭头旁的读法，medium）}.
+\]
+此外，讲者说 $\check q$ 的纤维是 Lie $N_P$ 的扭曲版本，其中 $N_P$ 是 $P$ 的幂幺根基
+\ev{t=00:13:37}{b024}{medium}{speaker_stated}。
+这给出拟光滑性的几何直觉；本稿不把它当作已证明的纤维公式。
+
+\zb{这里“有限 Tor 振幅”是 IndCoh 里需要的一个条件：讲者说，上星号拉回 $f^*$ 在 IndCoh 中可用，当 $f$ 有有限 Tor 振幅；他称本题的 $\check q$ 拟光滑，于是满足这个条件。本稿不展开其定义，只把它当作讲者所用标准判据的名字。$\check p_*\check q^*$ 的星号与叹号次序，以及 $\check p$ 所需的条件，都按 B016 note 的 medium 读法保留，不补成更精确的公式。}
+
+\subsection{谱侧操作是什么意思}
+
+讲者对 $\Eis^{\spec}$ 的读法是：取一个 $M^\vee$-局部系统（想成半单的、块对角的），考虑所有把它提升为 $P^\vee$-局部系统的方法——也就是凡能填成上三角矩阵而保持对角块不变者——再取相应的 $G^\vee$-局部系统
+\ev{t=00:16:56}{b028}{medium}{speaker_stated}
+\ev{t=00:17:25}{b029}{medium}{speaker_stated}。
+这里的“提升”不是把 $M^\vee$-局部系统原样看作 $G^\vee$-局部系统，而是先选一个带给定 Levi 商的 $P^\vee$-结构；选不同提升，得到不同的 $G^\vee$-局部系统。对“半单”二字，讲者说的是把 $M^\vee$-局部系统想成块对角的这种情形；本稿不把它推广成一般不可约参数的断言。
+
+讲者提醒：这种操作在经典 Langlands 里几乎看不见，因为 Hecke 本征值分不出一个一般参数与它的半单化
+\ev{t=00:18:24}{b031}{high}{speaker_stated}。
+换句话说，谱侧“选一个提升”所携带的信息，正是在只看半单化时丢掉的那部分。
+
+\zb{用 $\GL_2$ 的话说，一个不分裂扩张 $0\to L_1\to E\to L_2\to0$ 与它的半单化 $L_1\oplus L_2$ 有同样的对角块（也就是同样的 Hecke 本征值信息），但 $E$ 与 $L_1\oplus L_2$ 是不同的局部系统。经典 Langlands 的参数只记半单化，因而把这两者混同；谱侧 $\Eis^{\spec}$ 把“所有提升”一并记入，所以能保留这些扩张信息。这正是讲者说“这类操作在经典 Langlands 中不可见”的一个具体含义。}
+
+\zb{这里的“半单化”可以按通常的线性代数来理解：取表示（或瓶颈点处的局部单值化）的 Jordan--Hölder 分次，或取半单部分给出的参数；它丢掉的正是上三角的扩张信息。对 $\GL_2$，一个不可分裂的扩张与 $L_1\oplus L_2$ 有相同的半单化。}
+
+\subsection{$\GL_2$ 的谱侧对照：可约性}
+
+现在取与 \S\ref{sec:eis} 的 $\GL_2$ 检查相同的 $G=\GL_2$、$M=T$、$P=B$。此时 $\check G=\GL_2$、$\check T=\mathbb G_m^2$，$\check B$ 是上三角 Borel。把 $\check T$-局部系统看成 $\check G$ 中的半单对角局部系统 $L_1\oplus L_2$。提升到 $\check B$ 等价于给秩 $2$ 局部系统 $E$ 配一条线子局部系统 $L_1$，使商为 $L_2$；即取一个扩张
+\begin{equation}\label{eq:gl2-ext}
+  0\longrightarrow L_1\longrightarrow E\longrightarrow L_2\longrightarrow 0 .
+\end{equation}
+凡有这样一个提升的 $E$，按定义都含有真子局部系统 $L_1$，从而是可约的。于是讲者所说“这个映射根本不是满的；落在像里的东西都是可约局部系统”
+\ev{t=00:11:48}{b021}{high}{speaker_stated}
+在 $\GL_2$ 这一对照里有直接的线性代数解释。
+
+\zb{这里只用 $\GL_2$ 的例子。不能把“$\Eis^{\spec}$ 的像全由可约局部系统组成”当作对一般 $G$ 的定理；本稿只把可约性结论用于讲者的 $\GL_2$ 对照，不借不可约局部系统的存在性作任何论证。}
+
+于是两侧的“多”十分不同：自守侧是“每个向量丛都有许多旗”（\S\ref{sec:eis}），谱侧是“提升必须是上三角，因而给出的对象可约”。讲者把它概括为“两幅图在形式上非常相似，几何却相当不同”
+\ev{t=00:11:14}{b020}{high}{speaker_stated}。
+这个对照解释了为什么谱侧函子不是自守侧的字面翻译：自守侧的 $\Bun_P\to\Bun_G$ 很“胖”，谱侧的 $\LS_{\check P}\to\LS_{\check G}$ 却远非满。
+
+\zb{把两侧放在一起看：它们用的是同形的三角图（左下 $\leftarrow$ 顶 $\to$ 右下），箭头方向也相同，但一侧是 $M$ 上的层经 $\Bun_P$ 到 $G$，另一侧是 $M^\vee$-局部系统经 $\check P$ 到 $G^\vee$；一侧对应“取所有 $P$-结构”，另一侧对应“取所有 $P^\vee$-提升”。讲者所谓“形式相似、几何不同”，说的正是这个差别，而不是说两个函子的构造步骤完全相同。}
+
+\paragraph{证据状态.}
+式 \eqref{eq:eis-spec} 与拟光滑注记是 medium 板读；同帧右端另有一行不带 $\Nilp$ 的 $\IndCoh(\LS_{\check G})$，从属关系未读定，本稿不以它为公式。$\check p_*\check q^*$、纤维为 Lie $N_P$ 的扭曲版本、有限 Tor 振幅判据都是 medium 的口述/旁注。$\GL_2$ 的可约像有 high 口述支持，但只限这个例；经典 Langlands 只看半单化有 high 口述支持。
+
+%======================================================================
+\section{主定理：TFDC 交换方块}\label{sec:tfdc}
+
+\subsection{板面上的定理}
+
+讲者在本讲的中心定理处写下 “Thm: TFDC:”，并在黑板上画出一个方块。把 B023 的高置信板读与同板较早的注记（B018、B019、B024，均为 medium）合起来，方块是
+\begin{equation}\label{eq:tfdc}
+\begin{array}{ccc}
+\DM(\Bun_M) & \xrightarrow{\ \Eis_!\ } & \DM(\Bun_G)\\ [1mm]
+{\scriptstyle L_M}\big\downarrow & & \big\downarrow{\scriptstyle L_G}\\ [-2mm]
+\IndCoh_{\Nilp}(\LS_{\check M}) & \xrightarrow{\ \Eis^{\spec}\ } & \IndCoh_{\Nilp}(\LS_{\check G})
+\end{array}
+\end{equation}
+\ev{t=00:27:30}{YL03-B023}{high}{board_read}。
+同板下方还写着：Betti 与 restricted 设定下也有同样的方块。本稿只展开 de Rham 版本；那两个设定只在讲者说“同理”的范围内出现。
+
+\zb{板书右上的目标原样是 $D(\Bun_G)$，同一板左端写的却是 $D\text{-}mod$。本稿按 B023 的注记把右上读作 $\DM(\Bun_G)$ 的可能简写，但这只是读法，不是逐字板文。用原文引用时请把这一处保留为未定。}
+
+\zb{板面只写 “Thm: TFDC:”，讲者在本讲没有展开这个缩写的全称；本稿不替他猜。式 \eqref{eq:tfdc} 的左端目标用的是本讲主定理中的 $\IndCoh_{\Nilp}$，而本稿开头的回顾板读只有 $\IndCoh$（下标未读定）；两者不要在没有说明的情况下互相替换。}
+
+\subsection{怎么读：两个复合的自然同构}
+
+把图读成等式，它说的是存在一个自然同构
+\[
+L_G\circ\Eis_!\ \simeq\ \Eis^{\spec}\circ L_M .
+\]
+（归一化问题见下：本稿把它列为未核限定。）这就是“抛物归纳与 Langlands 函子相容”的精确内容：先沿抛物线把 $M$ 的对象送到 $G$ 再取 Langlands 函子，和先取 $L_M$ 再作谱侧 Eisenstein，是同一件事。
+
+讲者提醒：只说“图交换”是略嫌 sloppy 的说法；真正要构造的是一个自然同构的\textbf{数据}
+\ev{t=00:16:01}{b027}{high}{speaker_stated}。
+因此 \eqref{eq:tfdc} 不是一条纯存在性的等式，而是要求两函子之间相容的同构。至于证明，讲者说本讲只打算 outline
+\ev{t=00:10:07}{b018}{high}{speaker_stated}。
+
+把自然同构逐对象写开，就是对每个 $\mathcal F\in\DM(\Bun_M)$ 给出
+\[
+L_G\bigl(\Eis_!\mathcal F\bigr)\simeq \Eis^{\spec}\bigl(L_M\mathcal F\bigr),
+\]
+且这个同构与 $\mathcal F$ 的映射相容。本稿写成这行只是把“自然同构”四个字展开；它不是另一条更强的定理。讲者强调的是两边的构造是自然给出的，不是为每个对象随意选一个同构。
+
+\subsection{两个必须带上的限定}
+
+\paragraph{归一化的限定.}
+一段低置信转写（b039，low）在此处提到：方块要“up to cohomological shifts and tensoring by line bundles”才交换。按本稿的证据规则，这句话不能单独当作定理的精确限定，它只提示我们不要把 \eqref{eq:tfdc} 读成未经任何归一化的字面等式。可以相对放心引用的是讲者被追问归一化时的口述：他说自己没有准备 normalization；他希望若干张图同时交换（例如 Whittaker 系数、Eisenstein 级数、Kac--Moody 局部化各有一张），但把其中一张归一化得简单，另外的就会带上一些麻烦
+\ev{t=00:52:20}{b086}{high}{speaker_stated}
+\ev{t=00:54:06}{b090}{high}{speaker_stated}。
+因此本稿保留“归一化未核”的限定，不把低置信的 shift／twist 措辞写成已核公式。
+
+\paragraph{定理的范围.}
+讲者说的是 de Rham 版方块；Betti 与 restricted 的平行版本在板上有注记但没有展开。$L_M,L_G$ 是这套定理中给定的 Langlands 函子。式 \eqref{eq:tfdc} 不是在说某个别的图或某个粗化的版本。
+
+\zb{这里所谓“相容”，只是两个复合函子之间的关系，并不把 $L_G$ 或 $\Eis^{\spec}$ 变简单；它也没有说 $L_G$ 对每一个对象的刻画已知。整个证明路线仍要另外使用紧生成、$a_G$ 等输入（\S\ref{sec:proof2}）。}
+
+\paragraph{抛物线的选择不能随意换.}
+有听众问到 $\Eis$ 是否与抛物线的选择无关。讲者说这是“极其诱人但不对”的说法：这个函子依赖 $P$；另有一个与 $P$ 无关的操作（他提到 compactified Eisenstein 级数），但不是这里的 $\Eis_!$
+\ev{t=00:19:39}{b033}{high}{speaker_stated}。
+这与后文为了计算只取 $P=B$ 并不矛盾：定理本身对给定的 $M\subset P\subset G$ 陈述，取 Borel 是证明路线中的一个简化，不是把不同 $P$ 的函子等同起来。本稿不把 compactified Eisenstein 写成与 $\Eis_!$ 相同的对象。
+
+\subsection{最低维的核对：$G=T$}
+
+\zb{令 $G=M=T$、$P=G$。此时 $\Bun_M=\Bun_P=\Bun_G$，$q=p=\mathrm{id}$。由 \eqref{eq:eis-def} 与 \eqref{eq:ct-def}，$\Eis_!=\mathrm{id}$、$\CT_*=\mathrm{id}$；$\mathcal O$ 的每一步都不动，$\check G=\check M=\check T$ 时谱侧的 $\Eis^{\spec}$ 也退化为恒等。于是 \eqref{eq:tfdc} 的方块是两个恒等函子的交换，逐字成立。这个核对只检查函子方向与记号，不证明一般 $G$ 的定理。}
+
+\paragraph{证据状态.}
+主式 \eqref{eq:tfdc} 的块体、横向与竖向箭头是 high 板读；早期帧的右端与上标多处被讲者遮挡（B018、B019、B024 为 medium）。“自然同构的数据”“只 outline 证明”是 high 口述；移位／线丛的归一化只有低置信转写（b039）提及，本稿未把它写成已核的定理限定；high 口述能支持的是讲者明说没有准备归一化（b086、b090）。定理的全称未写出，右上的 $D(\Bun_G)$ 只作简写读法；本稿没有补任何 shift／twist 公式。
+
+%======================================================================
+\section{证明骨架（一）：约化到 Borel、对偶范畴与 Step 1／2}\label{sec:proof1}
+
+\subsection{先化到等秩情形 $B=T$}
+
+讲者说，他只想讲几句“这样的东西怎么证”，比原计划少；先取 $P=B$、$M=T$，并说这是为了简单，虽然这个简化在某些点上会有实质差别
+\ev{t=00:25:39}{b043}{high}{speaker_stated}。
+板书上也写着 “First, reduce to showing”
+\[
+\DM(\Bun_T)\longrightarrow\DM(\Bun_G)
+\]
+\ev{t=00:28:00}{YL03-B024}{medium}{board_read}。
+换言之，第一步不是直接证明 \eqref{eq:tfdc} 的一般 $M$，而是断言只需在 Borel 情形证明相应图交换。讲者没有在本讲展开从一般抛物子群到这个特殊情形的约化细节；本稿只记录“先化到 $B=T$”这一路线。
+
+\zb{“等秩情形”在这里只是取最小抛物子群 $B$：它的 Levi 是极大环面 $T$，所以 $M=T$ 不再有剩余的 Levi 结构。这个称呼是本稿为了行文方便加的，不是讲者的专门术语。}
+
+\paragraph{为什么不对常项函子照搬这个论证.}
+讲者提醒：若想对常项函子作平行的图交换论证，不能这么朴素。取常值层，它沿常项下降到 $\Bun_T$ 给出非零的常项；但若对它施加粗化的 Langlands 函子，却得到零。于是“常项函子的相容性”不能化成只在一张图上检查一个对象；本讲能够把问题降到“算 $\mathcal O$ 的去向”，利用的是 Eisenstein 方向
+\ev{t=00:28:15}{b048}{high}{speaker_stated}。
+这一段是讲者对两种方向差别的解释；本稿没有把它扩写成关于“常项函子永远不交换”的定理。
+
+\zb{讲者在“pass to dual categories”前说“到处取右伴随”，随后又说有些断言请听众信其为合理的；这些范畴对偶构造与取右伴随的细节在本讲没有展开。本稿只使用他最终给出的图 \eqref{eq:dual-diagram}，不把中间那一步当作已证命题。}
+
+\subsection{“对偶范畴”与作用在 Poincaré 对象上的图}
+
+接下来讲者说 pass to dual categories；精确的范畴对偶构造没有在板上展开。需要证明的图变为
+\begin{equation}\label{eq:dual-diagram}
+\begin{array}{ccc}
+\QC(\LS_{\check G}) & \xrightarrow{\ \CT^{\spec}\ } & \QC(\LS_{\check T})\\[1mm]
+\big\downarrow{\scriptstyle\text{act on }\Poinc} & & \big\downarrow{\scriptstyle\text{act on }\Poinc}\\[-1mm]
+\DM(\Bun_G) & \xrightarrow{\ \CT_*\ } & \DM(\Bun_T)
+\end{array}
+\end{equation}
+\ev{t=00:33:00}{YL03-B027}{medium}{board_read}。
+板书把顶行箭头写作 $\CT^{\spec}$，底行写作 $\CT_*$，并在两条竖箭头旁写“act on Poinc.”；这张图就是讲者说的 WTS（want to show）图形（B026、B027；WTS 的全称黑板上没有展开）。
+口述里，$\CT^{\spec}$ 是“右伴随公式给出的谱常项”，形如 $q_*p^*$ 的拟凝聚版本
+\ev{t=00:31:53}{b051}{medium}{speaker_stated}；
+精确的下标与归一化本稿不写。
+
+为什么会有这张图？讲者的说法是：对偶之后，问题从整个函子的交换变成“在 Poincaré 对象上的作用”计算；两条竖箭头都由 $\QC(\LS_{\check G})$ 作用在 $\DM(\Bun_G)$ 上、并把单位 $\mathcal O$ 送到 Poincaré 对象给出。这个“作用在 Poincaré 对象上”的读法有 high 口述支持
+\ev{t=00:32:31}{b052}{high}{speaker_stated}。
+
+\zb{讲者在“对偶范畴”这一步还提醒：把 $L_G$ 与粗化函子联系起来时，要展开一些同调代数的细节并检查所需的下有界性；这些不在板面上
+\ev{t=00:26:43}{b045}{medium}{speaker_stated}。
+本稿不补这些细节。}
+
+\subsection{Step 1：计算 $\mathcal O$ 的去向}
+
+讲者把事情分成两步；第一步是 “calculate where $\mathcal O$ goes”
+\ev{t=00:34:30}{YL03-B028}{medium}{board_read}
+\ev{t=00:35:30}{YL03-B029}{medium}{board_read}。
+图上从左上角的 $\mathcal O$ 出发有两条路：走下面一条，立刻得到 $\CT_*(\mathrm{Poinc})$；走另一条，讲者口述得到一个含谱侧拉回的表达式，但那里的上标、下标在转写里不稳（低置信块 b056，只作定位），本稿不写成公式。要证的正是两条路的结果相同。
+
+Step 1 的第一件工具是 Drinfeld--Gaitsgory 的第二伴随。板书写作
+\[
+\CT_*=\CT_! ,
+\qquad\text{板注括注为 (Drinfeld--Gaitsgory,\ \ldots)}
+\]
+\ev{t=00:37:30}{YL03-B030}{medium}{board_read}。
+讲者说这是 Bernstein 风格的第二伴随：一个常项函子的星版本等于其对面抛物子群的叹版本；在本讲里，它使 $\CT_*(\mathrm{Poinc})$ 可以改写成 $\CT_!(\mathrm{Poinc})$，从而可以用基变换计算
+\ev{t=00:36:42}{b058}{high}{speaker_stated}
+\ev{t=00:38:02}{b060}{medium}{speaker_stated}。
+板注中定理名后的括注没有读清，本稿不补写它。
+
+有听众问：其他 Weyl 群元素是否也有类似的第二伴随？讲者回答 “I would say no”，并说很高兴被纠正
+\ev{t=00:50:39}{b083}{high}{speaker_stated}。
+本稿只记下这个否定回答，未在本讲的任何主式中使用别的 Weyl 群元素。
+
+第二件工具是基变换。讲者口述要把计算放到纤维积
+\[
+\Bun_N^\omega\times_{\Bun_G}\Bun_B
+\]
+上做
+\ev{t=00:39:30}{YL03-B031}{medium}{board_read}。
+这里 $\Bun_N^\omega$ 的上标来自口述转写；相应的板书读法作 $\Bun_N^Q$（B031、B032 的 medium 读法），字形与含义未独立核清，本稿只在名称层面沿用口述记法 $\omega$，不把它当作精确公式的一部分。纤维积的图中还画有指向 $\mathbb A^1$ 的指数映射、到 $\Bun_G$ 的映射等，若干小箭头与记号在板面上未全部读定。
+
+讲者还以 $\mathrm{SL}_2$ 的纤维积为例描述这些数据：取一点 $\Bun_N^\omega$ 与一点 $\Bun_B$；两者都给出 $\det E$ 到 $\mathcal O$ 的同构，而这两个同构必须相同。两片旗相距多远，由相应的横截映射来量度；这些映射还是彼此对偶的（差一个 $\omega$ 的 twist）。在一般点两片旗横截，就给出 $Zastava$ 的开条件
+\ev{t=00:39:11}{b062}{medium}{speaker_stated}
+\ev{t=00:39:39}{b063}{medium}{speaker_stated}
+\ev{t=00:40:10}{b064}{high}{speaker_stated}。
+
+讲者给出的几何图像是：在
+\[
+\mathrm{Zast}\subset\Bun_N^\omega\times_{\Bun_G}\Bun_B
+\]
+这个开子空间上，两片旗在一般点横截；这给出一个显式的开条件
+\ev{t=00:44:30}{YL03-B032}{medium}{board_read}。
+讲者说这个 $\mathrm{Zast}$ 叫作 Zastava space（open Zastava space），并说在纤维积上作拉回—推前的计算与在 Zastava 上作的结果相同
+\ev{t=00:44:30}{YL03-B032}{medium}{board_read}
+\ev{t=00:43:20}{b068}{high}{speaker_stated}。
+
+再往下，讲者说 Zastava 映到一个“取正值于余权的除子”空间
+\ev{t=00:45:47}{b073}{high}{speaker_stated}：
+在 Borel 情形这些除子形如 $\sum n_i\alpha_i^\vee$（$n_i\ge 0$，$\alpha_i^\vee$ 是单余根），而该空间按 Dynkin 图的顶点分解为对称幂的乘积（口述 medium）
+\ev{t=00:45:22}{b072}{medium}{speaker_stated}。
+讲者还指出，这个除子就是相应映射的零点除子，故可以由除子读出相应的线丛（口述 medium）
+\ev{t=00:46:14}{b074}{medium}{speaker_stated}。
+由此，原本是全局对象的问题变成曲线上的局部问题：只需看有限多个点附近的小“气泡”
+\ev{t=00:46:47}{b075}{high}{speaker_stated}
+\ev{t=00:47:16}{b076}{high}{speaker_stated}。
+讲者提到，Zastava 空间上的显式计算是他的博士论文中做的；一般抛物子群情形后来也有相应推广
+\ev{t=00:47:49}{b077}{medium}{speaker_stated}
+\ev{t=01:00:59}{b101}{high}{speaker_stated}。
+
+\zb{讲者还提醒：对一般 Levi，Zastava 空间的基不再是简单的除子空间，而更像 $M$ 的正 Hecke 修改；他把这称为“稍微复杂”的故事
+\ev{t=01:01:50}{b103}{medium}{speaker_stated}
+\ev{t=01:02:16}{b104}{high}{speaker_stated}。
+本稿只展开 $B=T$ 情形的除子描述，不把一般 $M$ 的几何写成已核。}
+
+\paragraph{与 compactified Eisenstein 的关系.}
+讲者还提到计算中可以与 compactified Eisenstein 级数互相翻译：它给出 $\Bun_G$ 与 $\Bun_M$ 之间的对应，由拉回、张量 IC 层、再推前组成
+\ev{t=00:48:32}{b078}{medium}{speaker_stated}。
+在谱侧，它大致像从 $\LS_{\check M}$ 到 $\LS_{\check G}$ 的推前，但讲者自己提醒这是 “slightly a lie”，需要小心
+\ev{t=00:48:52}{b079}{medium}{speaker_stated}。
+在 torus 情形，compactified Eisenstein 给出比普通 Eisenstein 简单得多的对象；讲者用“难度的守恒”来形容两者之间的大致等价，并说这只是粗略的话
+\ev{t=00:49:16}{b080}{high}{speaker_stated}
+\ev{t=00:50:11}{b082}{high}{speaker_stated}。
+本稿没有把这些口述改写成精确的谱侧公式。
+
+\subsection{Step 2：部分增强与 Hecke 作用}
+
+讲者说，只把 \eqref{eq:dual-diagram} 当作单个对象上的交换还不够；第二步要把图“升级”为被 $\QC(\LS_{\check G})$ 处处作用的模范畴图，称作 partial enhancement
+\ev{t=00:55:57}{b093}{medium}{speaker_stated}
+\ev{t=00:56:30}{b094}{high}{speaker_stated}。
+讲者把这一步归给 Braverman--Gaitsgory：他们计算了 Eisenstein 级数上的 Hecke 作用，从而给出 Eisenstein 函子的规范增强
+\ev{t=00:56:30}{b094}{high}{speaker_stated}。
+直观上，常项函子的结果带有来自 $\LS_{\check B}$ 的额外对称性——函数代数在作用；这足以把有关函子升级为 $\QC(\LS_{\check G})$-线性的函子
+\ev{t=00:59:23}{b098}{medium}{speaker_stated}。
+完成这一步后，图变成 $\QC(\LS_{\check G})$-模范畴之间的图；因为所有函子都是线性的，只需在生成元 $\mathcal O$ 上核对，就得到整张图的交换
+\ev{t=01:00:00}{b100}{high}{speaker_stated}。
+
+讲者还补充：在 Step 1 与 Step 2 之后，还有一个“第三步”——要保证两条路得到的两种作用相同
+\ev{t=01:04:28}{b108}{medium}{speaker_stated}。
+这一点他没有在板上展开。
+
+\zb{还有一个与归一化有关的口头观察：讲者说 $\check q$ 的上星号与上叹号拉回只差张量一个线丛；这类“只差线丛张量”的现象提示了 \S\ref{sec:tfdc} 中归一化限制的一个来源（那个英文短语本身只在低置信块中出现）。本稿只记录这句话的定性内容，不写出那个线丛。\ev{t=00:51:14}{b084}{medium}{speaker_stated}}
+
+\paragraph{旁注：partial 与 fully enhanced.}
+讲者顺带提到一个“完全增强”的版本：它通往沿 $\LS_{\check B}$ 的、$\LS_{\check G}$ 的形式完备化
+\ev{t=01:05:29}{b110}{high}{speaker_stated}。
+他说“部分增强”在全局设定中较初等、且对所有应用已经足够；而在局部设定中两者一样难
+\ev{t=01:06:00}{b111}{high}{speaker_stated}。
+这一旁注不进入我们的主推导，只说明部分增强这个名字不是随意的。
+
+\paragraph{证据状态.}
+本章的可读板书只有 B024、B027、B030、B032、B034 等几条主式；步骤的讲述主要来自讲者口述（high/medium 混合）。Step 1 的第二行交换式、若干纤维积下标与小箭头、$\Bun_N^\omega$ 上标的字形都没有读定；本稿只保留它们的功能，不把低置信片段（如 b056、b065、b070、b089）当作公式依据。WTS 的全称未展开，“partially enhanced”的定义没有上板。整章是证明路线，不是完整证明。
+
+%======================================================================
+\section{证明骨架（二）：紧生成、$a_G$ 与单位映射 $\eta$}\label{sec:proof2}
+
+\subsection{两类紧生成元}
+
+讲者先插入一个紧生成定理（他称之为 coarse version，并归给自己与一位合作者）。他说 $\DM(\Bun_G)$ 由两类对象\textbf{紧生成}：第一类是 Poincaré sheaf 的 Hecke 平移 $T_\bullet(\Poinc)$；第二类是紧对象的 compactified Eisenstein 级数（也可说“对 proper 抛物子群的 Eisenstein 级数”作用于紧对象）
+\ev{t=01:10:12}{b118}{high}{speaker_stated}
+\ev{t=01:11:43}{b120}{high}{speaker_stated}。
+板书相应位置写的是
+\[
+T_\bullet(\Poinc),\qquad \Eis_!(\cdots)
+\]
+\ev{t=01:12:30}{YL03-B037}{medium}{board_read}；
+引文的括注、下标与量词在这块板上没有读全，本稿的类别描述以口述 high 的版本为准。
+
+讲者说，难的不是这些对象是紧的，难的是它们生成整个范畴；证明更自然地在 $\Shv_{\Nilp}$ 一类范畴中做，再借等价原理搬到 $\DM(\Bun_G)$
+\ev{t=01:12:56}{b122}{medium}{speaker_stated}。
+他还提到 Arinkin--Gaitsgory 的一个结果：$\IndCoh_{\Nilp}$ 由 $\Eis^{\spec}$ 作用于完美复形所得的对象紧生成
+\ev{t=01:14:42}{b125}{high}{speaker_stated}
+\ev{t=01:13:32}{b123}{medium}{speaker_stated}。
+这一条在后面的“像为何是 $\IndCoh_{\Nilp}$”中会用到。
+
+\zb{这里“紧生成”按标准含义读：若 $S$ 是一组紧对象，则含 $S$ 的最小局部化（对任意余极限封闭）等于整个范畴；“紧”指 $\Hom(S,-)$ 与有向余极限交换。讲者没有在黑板上写出完整命题（B037 只到 medium，量词未读全），本稿不把它当作可独立引用的定理原文；它在本讲中是被引用的输入。}
+
+讲者还把这个结果放回 Arinkin--Gaitsgory 的“相干奇异支撑”理论：他们证明 $\IndCoh_{\Nilp}$ 由 $\Eis^{\spec}$ 作用在完美复形上紧生成；一个幂零自同态总能给出一个旗，这是 nilpotent 条件的一个来源
+\ev{t=01:14:42}{b125}{high}{speaker_stated}。
+本稿不展开该理论的技术构造。
+
+\subsection{对象 $a_G$：粗化的 Langlands 像}
+
+讲者定义
+\begin{equation}\label{eq:aG}
+  a_G:=L_G^{\mathrm{coarse}}(\Poinc)\in\QC(\LS_{\check G}),
+\end{equation}
+其中 $L_G^{\mathrm{coarse}}$ 是落到 $\QC(\LS_{\check G})$ 的粗化 Langlands 函子；口述明确说 “按定义是 $L_G$ 作用在 Poincaré sheaf 上，或者用粗化版本”
+\ev{t=01:23:37}{b142}{high}{speaker_stated}。
+板书的一条 Def 行写作
+\[
+a_G\in\QC(\LS_{\check G}),\qquad a_G=L_{G,\mathrm{Ran}}(\Poinc),
+\]
+并把这个下标读作 “Ran” 但注明它与相邻笔画粘连
+\ev{t=01:24:00}{YL03-B038}{medium}{board_read}。
+\footnote{口述转写有时把同一对象写成大写 $A_G$；板读 B038 写小写 $a_G$。全文统一用 $a_G$，两者是同一对象的记号差异。}
+本稿的工作定义采用 \eqref{eq:aG}（口述 high）；板书下标究竟是不是 Ran，只能按 medium 保留为存疑，不能把它当作一个已核的附加构造。$L_{G,\mathrm{Ran}}$ 与 $L_G^{\mathrm{coarse}}$ 是否逐字同一个函子，讲者没有在可读板面上写出等式。
+
+\subsection{内自同态代数与单位映射 $\eta$}
+
+讲者先提醒：$\QC(\LS_{\check G})$ 作用在 $\DM(\Bun_G)$ 上，因此后者可以看成前者的一个模范畴；用伴随函子定理，这个范畴在 $\QC(\LS_{\check G})$ 上都有内自同态
+\ev{t=01:24:12}{b143}{high}{speaker_stated}。
+在这个意义下，$a_G$ 正是 Poincaré 对象的\textbf{内自同态}
+\ev{t=01:24:41}{b144}{high}{speaker_stated}
+\ev{t=01:25:11}{b145}{high}{speaker_stated}。
+于是 $a_G$ 是 $\QC(\LS_{\check G})$ 中的结合代数，并有单位映射
+\begin{equation}\label{eq:eta}
+  \eta\colon\mathcal O_{\LS_{\check G}}\longrightarrow a_G .
+\end{equation}
+板书也把这两点写成 “$a_G$ is an associative alg. in $\QC(\LS_{\check G})$” 与 “$\eta:\mathcal O_{\LS_{\check G}}\to a_G$ unit map”
+\ev{t=01:26:30}{YL03-B040}{medium}{board_read}；
+口述称它是代数的 unit map
+\ev{t=01:26:10}{b146}{high}{speaker_stated}。
+
+\zb{用富化范畴的语言说，$\underline{\End}(\Poinc)$ 是表示 $T\mapsto\Hom(T\otimes\Poinc,\Poinc)$ 的对象；局部上它就是一个自同态代数的层。单位映射 $\eta$ 就是代数的单位；若它是同构，那么 $a_G$ 就退化为单位代数 $\mathcal O$。这正是后面把“$\eta$ 是同构”看作主工作的原因。}
+
+\subsection{整体截面就是 Poincaré 的自同态}
+
+讲者说，他想算的是 $a_G$ 的整体截面；对他而言 global sections 总是 $R\Gamma$
+\ev{t=01:48:46}{b180}{high}{speaker_stated}。
+由内自同态的定义与张量—Hom 伴随，可以把这个截面改写成自同态空间：
+\begin{equation}\label{eq:sections-end}
+  R\Gamma(\LS_{\check G},a_G)
+  \ \cong\ R\Hom_{\QC(\LS_{\check G})}(\mathcal O,a_G)
+  \ \cong\ R\Hom_{\DM(\Bun_G)}(\Poinc,\Poinc).
+\end{equation}
+\zb{这是把两件事接起来的 Hom 集计算：对一个代数对象 $a_G=\underline{\End}(\Poinc)$，映射 $\mathcal O\to a_G$ 就是给 Poinc 一个自同态。讲者在口述中说，求整体截面就是求从 $\mathcal O$ 到内自同态的 Hom，也就是 Poincaré 的自同态
+\ev{t=01:26:55}{b147}{medium}{speaker_stated}；
+上式把这些话写成导出 Hom。这里的 $\Gamma$ 与 $R\Gamma$、$\Hom$ 与 $R\Hom$ 不能省掉导出版本。}
+
+\zb{不要把 $a_G$ 与通常的 $R\End(\Poinc)$ 混为一谈：$a_G$ 是 $\QC(\LS_{\check G})$ 中的内自同态对象，是一个代数层；$R\End(\Poinc)$ 是它的整体截面。式 \eqref{eq:sections-end} 恰好说明取整体截面后两者一致。}
+
+\subsection{为什么全部归结到“$\eta$ 是同构”}
+
+讲者接下来给出一个条件性的图景。令
+\begin{equation}\label{eq:temp-def}
+\DM(\Bun_G)_{\mathrm{temp}}
+:=\DM(\Bun_G)\big/\ker\big(L_G^{\mathrm{coarse}}\big)
+\end{equation}
+（口述：“模掉 $L_G^{\mathrm{coarse}}$ 的核”）
+\ev{t=01:33:06}{b156}{high}{speaker_stated}。
+他说这个 “tempered” 范畴有更局部的描述（点处的 derived Hecke 范畴作用），而由 Barr--Beck 有
+\begin{equation}\label{eq:temp-mod}
+\DM(\Bun_G)_{\mathrm{temp}}\simeq a_G\text{-模}\big(\QC(\LS_{\check G})\big)
+\end{equation}
+\ev{t=01:40:28}{b167}{high}{speaker_stated}。
+不过，讲者只是在口述中提到 Barr--Beck，并没有在可读板面上逐条写出这个等价所需的假设；本稿不补那些假设，只把 \eqref{eq:temp-mod} 当作他口中的路线。
+
+\zb{标准的 Barr--Beck 型定理粗略地说：如果一个函子有左伴随、是 conservative，并且满足相应的极限保持／单子条件，那么这个范畴可以比作其单子所作用的模。在这里，这个单子／代数就是 $a_G$。本稿没有把这些条件逐条核对；读者不宜把 \eqref{eq:temp-mod} 当作已从第一原理证明的定理。}
+
+讲者还说，有一个更精细的版本把 $\DM(\Bun_G)_{\mathrm{temp}}$ 借一点处导出的 Hecke 范畴的作用来局部地描述，并称这个条件纯粹局部；他说这个商有左伴随，因此可看成一个全忠实子范畴，而 Poincaré sheaf 本身是 tempered 对象
+\ev{t=01:36:15}{b161}{high}{speaker_stated}
+\ev{t=01:36:58}{b162}{high}{speaker_stated}。
+这些局部描述的具体式子没有在板上写出，本稿只记其大意。
+
+\zb{把这个条件句翻成更朴素的对照：在通常的有限维代数—模里，若一个生成元的自同态代数就是基环，那么这个生成元没有多余的自同态，它生成的模范畴与基环上的模范畴相同。这里把“基环”换成对称幺半范畴 $\QC(\LS_{\check G})$、把“模”换成 tempered 范畴。这个类比只帮助理解为什么一个 $\eta$ 同构就够用，不能替代 Barr--Beck 所需的验证。}
+
+\zb{一个便于记住的代数玩具模型：取一个环 $R$ 与它的模范畴 $\mathrm{Mod}_R$，令 $P=R$。则 $\End_R(P)\cong R$，单位映射 $R\to\End_R(R)$ 是同构，而 $\mathrm{Mod}_R$ 由 $P$ 生成。若换成 $P=R\oplus R$，则 $\End_R(P)\cong M_2(R)$，单位映射 $R\to M_2(R)$ 显然不是同构。这个例子只说明“自同态为单位环”与“单个生成元”在一起时的含义，并不模拟 $\LS_{\check G}$ 的具体几何，也不是本讲定理的证明。}
+
+接着，讲者说 $L_G^{\mathrm{temp}}$ 有左伴随（作用在 Poinc 上），并且是 conservative（只把零对象送到零），后者归功于 FR 的结果
+\ev{t=01:41:00}{YL03-B043}{medium}{board_read}
+\ev{t=01:39:52}{b166}{high}{speaker_stated}。
+若 $\eta$ 是同构，则 $a_G\simeq\mathcal O_{\LS_{\check G}}$，\eqref{eq:temp-mod} 的右边就是 $\QC(\LS_{\check G})$；于是 $L_G^{\mathrm{temp}}$ 是等价。讲者说：“如果你知道 $\eta$ 是同构，那么几何 Langlands 猜想就随之成立”
+\ev{t=01:30:56}{b154}{high}{speaker_stated}。
+
+\zb{把这一步展开一点：由 \eqref{eq:temp-mod}，$L_G^{\mathrm{temp}}$ 是 $a_G$ 模范畴里的对象；若 $\eta$ 给出 $a_G\simeq\mathcal O$，则 $a_G$-模范畴与 $\QC(\LS_{\check G})$ 等同。再结合 $L_G^{temp}$ 有左伴随且 conservative，便得到它是等价。此后讲者说，从 $\DM(\Bun_G)$ 的紧对象出发，经过这个等价，所得本质像由两类紧生成元生成，合起来恰为 $\IndCoh_{\Nilp}(\LS_{\check G})$（口述 high/medium 的部分见下）；这才是完整的几何 Langlands 结论。}
+
+\zb{把这条条件链写成更规整的四步（每一步都只在“若 $\eta$ 同构”之下）：(i) 由假设 $a_G\simeq\mathcal O$；(ii) 相应地 $a_G$-模范畴与 $\QC(\LS_{\check G})$ 等同；(iii) 由 \eqref{eq:temp-mod} 与 $L_G^{\mathrm{temp}}$ 有左伴随、conservative，得 $L_G^{\mathrm{temp}}$ 是等价；(iv) 再由紧生成元与 Arinkin--Gaitsgory 的结果得 $L_G$ 本身的等价。讲者没有在本讲讨论反方向（从 GLC 能否推出 $\eta$ 同构），本稿也不声称它。}
+
+讲者在这个条件下的推导最后说：把 $\DM(\Bun_G)$ 的紧对象嵌进 tempered 范畴，$\DM(\Bun_G)_{\mathrm{temp}}$ 又与 $\QC(\LS_{\check G})$ 等价，于是得到一条全忠实嵌入；它的本质像由 $L_G^{\mathrm{coarse}}$ 作用得到的对象与 Eisenstein 作用得到的对象两类生成，按 Arinkin--Gaitsgory 的结果正是 $\IndCoh_{\Nilp}$
+\ev{t=01:41:15}{b168}{high}{speaker_stated}
+\ev{t=01:42:37}{b170}{high}{speaker_stated}
+\ev{t=01:43:44}{b172}{medium}{speaker_stated}。
+本稿没有把这些口述改写成一条独立定理；它只是讲者所说“若 $\eta$ 同构则 GLC 成立”的展开。
+
+讲者提到，这里还用到 Drinfeld--Gaitsgory 的 “miraculous duality”；它是使全忠实性成立的另一个输入
+\ev{t=01:36:15}{b161}{high}{speaker_stated}。
+该对偶的具体陈述与证明没有在本讲展开，本稿只把它列为路线的一部分。
+
+\paragraph{两条历史路线.}
+讲者最后给了一个对照：Arinkin--Gaitsgory 的做法是把目标从 $\QC$ 放大到 $\IndCoh_{\Nilp}$；也可以反过来把源限制到 tempered 对象，这时就与 $\QC(\LS_{\check G})$ “恰好”等价
+\ev{t=01:45:02}{b174}{high}{speaker_stated}。
+他还说，tempered 版的几何 Langlands 在证明时完全不需要提 Eisenstein 级数；但若要重建原来的全版猜想，就需要 tempered 版再加上与 Eisenstein 的相容性——这正是本讲第一小时在做的事
+\ev{t=01:45:31}{b175}{high}{speaker_stated}。
+
+\paragraph{本讲所说的几何 Langlands 猜想.}
+在本讲的用法里，de Rham 的几何 Langlands 猜想是要求 Langlands 函子
+\[
+L_G\colon\DM(\Bun_G)\longrightarrow\IndCoh_{\Nilp}(\LS_{\check G})
+\]
+成为等价；讲者明确说，Arinkin--Gaitsgory 的贡献之一就是把目标从 $\QC$ 换成这个更大的范畴
+\ev{t=01:45:02}{b174}{high}{speaker_stated}。
+这与“若 $\eta$ 同构则 GLC 成立”说的是同一个版本。讲者还比较了另一个版本：把源限制到 tempered 对象，目标可以取回 $\QC$
+\ev{t=01:45:02}{b174}{high}{speaker_stated}。
+本稿没有把这两种表述混同。
+
+\paragraph{条件，不是结论.}
+讲者把 “证明 $\eta$ 是同构” 称为 main work
+\ev{t=01:29:32}{b151}{high}{speaker_stated}；
+本讲没有证明它。以上整段是：“若 $\eta$ 是同构，则如何如何”。本稿不把 $\eta$ 的同构性、进而几何 Langlands 猜想，写成这一讲已证明的结论；Barr--Beck 的假设也没有被补写。
+
+\subsection{旁注：两类生成元的经典影子}
+
+讲者借紧生成定理解释了两个经典陈述。对 $\GL_n$，一个尖点自守形式有非零的 Whittaker 系数；讲者说这在一般约化群的经典情形并不成立，但在几何设定下仍然成立
+\ev{t=01:17:32}{b130}{high}{speaker_stated}。
+由此他说几何 Langlands 中“没有 $L$-packets”
+\ev{t=01:18:03}{b131}{high}{speaker_stated}；
+又提到 Fargues--Scholze 的 $p$-进设定中有额外的 Hecke 算子，它们能在 $L$-packet 内部移动，或许说明 $L$-packet 只是某种尚未被准确描述的对称造成的
+\ev{t=01:19:28}{b134}{high}{speaker_stated}
+\ev{t=01:19:52}{b135}{medium}{speaker_stated}。
+他进一步说，“恰有一个”才是一般断言；$L$-packets 本来也不是 $\GL_n$ 的现象
+\ev{t=01:19:04}{b133}{high}{speaker_stated}。
+
+他还提到：在 $\Shv_{\Nilp}$ 上，Whittaker 系数函子是 $t$-正合的、与 Verdier 对偶相容；对具体层，其维数等于某个点处的特征循环的重数，Nadler--Taylor 给了这一“微茎”解释的几何证明
+\ev{t=01:21:31}{b138}{medium}{speaker_stated}
+\ev{t=01:22:25}{b140}{high}{speaker_stated}。
+讲者说，这把“尖点层要有非零 Whittaker 系数”转成了一个几何问题：在 Hecke 作用之后，总可以把某点的特征循环弄得非零
+\ev{t=01:22:25}{b140}{high}{speaker_stated}。
+他还说，他们是在 $\Shv_{\Nilp}$ 设定中工作，用了拓扑与 Lie 代数（de Rham 理论）的输入，再用前一天的等价原理推出关于任意层的结论
+\ev{t=01:20:30}{b136}{medium}{speaker_stated}。
+
+\paragraph{旁注：Hitchin 纤维化的图像.}
+讲者还作了一个离题的类比。他提到 Hitchin 纤维化有一个截面；至少在 Hitchin base 的一般点上，纤维是阿贝尔簇，而那个截面的结构层对应的就是 Poincaré sheaf；Hecke 算子则对应沿这些阿贝尔簇的平移。于是“只从点 $1$ 处的 delta 出发，用群上的卷积来平移”就能得到许多对象——这隐去了 Eisenstein 的部分，但讲者提醒这是远离坏轨迹的一般图像
+\ev{t=01:15:57}{b127}{high}{speaker_stated}
+\ev{t=01:16:28}{b128}{high}{speaker_stated}。
+本稿把它只列为帮助理解的旁注，不用它替代本讲的生成定理或证明。
+
+这些是讲者把主线放到更大背景中的旁注，不进入本稿的推导链。
+
+\paragraph{证据状态.}
+紧生成定理没有可读的完整板式（B037 仅 medium 且括注、下标未清），其陈述主要依口述 high；$\eta$ 与结合代数结构有 B040 medium 加 b142--b146 high 的双重支持；$a_G$ 的板上下标存疑，口述的 $L_G^{\mathrm{coarse}}$ 与板上 $L_{G,\mathrm{Ran}}$ 未核为同一写法。tempered 商的定义、Barr--Beck、FR 的 conservative 与 “$\eta$ 同构则 GLC”是 high 口述，但证明全在“若”的后面。$\eta$ 同构本身未被证明。
+
+%======================================================================
+\section{代表计算：$R\Gamma(a_G)\cong k$ 与 de Rham 的特殊性}\label{sec:sample}
+
+\subsection{Claim：整体截面只有标量}
+
+讲者把最后一节说成是一个 sample calculation，并再次声明它完全在 de Rham 设定下进行；他提醒，自己所说的 global sections 总是指 $R\Gamma$
+\ev{t=01:48:46}{b180}{high}{speaker_stated}。
+板书写下 Claim：
+\begin{equation}\label{eq:claim}
+  \Gamma(a_G):=R\Gamma(\LS_{\check G},a_G)\cong k,
+  \qquad \text{若 } g\ge2 \text{ 且 } G \text{ 是 adjoint}.
+\end{equation}
+\ev{t=01:49:30}{YL03-B046}{medium}{board_read}
+\ev{t=01:59:00}{YL03-B050}{medium}{board_read}。
+讲者说：$G$ 为 adjoint 是一个化简，非 adjoint 情形也能算；$g\ge2$ 则是“serious”的假设——低亏格时不成立
+\ev{t=01:59:42}{b197}{high}{speaker_stated}。
+
+把 \eqref{eq:claim} 与 \eqref{eq:sections-end} 合起来，它也就是说
+\[
+R\Hom_{\DM(\Bun_G)}(\Poinc,\Poinc)\cong k:
+\]
+在这个导出意义下，$\Poinc$ 只有标量自同态。下面的证明纲要是讲者说明它为什么成立。
+
+\subsection{证明纲要：$T$ 作用与 Kirillov 模型}
+
+讲者先给出计算的纲要。第一步是 $T$ 的作用：任何扭曲版本的 $\Bun_N$ 都带有 $T$ 的作用，这是定义本身就有的；带圈的 $\Bun_N^\omega$ 是那个 character $\psi$ 非零的 locus
+\ev{t=01:49:59}{b182}{medium}{speaker_stated}
+\ev{t=01:50:34}{b183}{medium}{speaker_stated}。
+讲者说 $\psi$ 是一个映到 $\mathbb A^1$ 的 character；带圈就是取它非零的 locus
+\ev{t=01:50:34}{b183}{medium}{speaker_stated}。
+他说 Poincaré sheaf 在这个空间上有一种描述，来自指数层的标准性质——他称之为 Kirillov 模型：它可写成两个开嵌入的星延拓／下叹号推前之复合
+\ev{t=01:51:15}{b184}{medium}{speaker_stated}
+\ev{t=01:51:47}{b185}{high}{speaker_stated}。
+讲者还强调，这种“星延拓后的常值层”说法在 Betti 设定下同样成立
+\ev{t=01:51:47}{b185}{high}{speaker_stated}。
+可见这个公式本身并非 de Rham 特有；de Rham 的特殊性要到后面的 a posteriori 对比里才出现。
+然而这一段口述里讲者对“星”与“叹”的次序有自我更正，精确的公式没有读定；本稿不把它写成一条确定的范数。
+
+\zb{把已核的部分说清：记 $j_1,j_2$ 为相应的开嵌入，讲者口中的 Poincaré sheaf 是“先对一个开嵌入作星延拓、再对另一个作下叹号推前”（或类似的复合）的结果。他随后说，作这些推前时是在对环面作平均；所得是常值层的星延拓。精确的 $j_1,j_2$ 及其上下标不写在 \eqref{eq:claim} 的推导里；本稿只用到他后面的结论：计算 $\End(\Poinc)$ 时，第一步是开嵌入上的星延拓，故归结为 $\Bun_N^\omega/T$ 上常值层的自同态\ev{t=01:54:40}{b189}{medium}{speaker_stated}。}
+
+讲者还提到，如果不是 adjoint 群，还会看到别的有限阶单值化局部系统；adjoint 假设使情形简化
+\ev{t=01:52:29}{b186}{high}{speaker_stated}。
+
+\subsection{$\PGL_2$ 算例：为什么只剩一个点的上同调}
+
+讲者取 $G=\PGL_2$ 作例子。他说这时 $\Bun_N^\omega$ 是带一个移位的 $R\Gamma(X,\omega)$，乘上一个幂幺的 gerbe（$BG_a$ 的拷贝）；来自 $H^0$ 的那些 $BG_a$ 因子不影响对层自同态的计算，可以缩掉。缩掉后，$\psi$ 非零的 locus 恰好是 $\mathbb A^1\setminus\{0\}$
+\ev{t=01:55:15}{b190}{high}{speaker_stated}
+\ev{t=01:56:13}{b191}{medium}{speaker_stated}
+\ev{t=01:56:50}{b192}{medium}{speaker_stated}。
+\zb{这里 $G=\PGL_2$ 的对偶群是 $\check G=\mathrm{SL}_2$（单连通），与讲者后面 a posteriori 句中“对偶侧是单连通群”的话相合。}
+这里与 $\mathbb A^1$ 有关的部分可以这样看：
+\zb{由 Serre 对偶，$H^1(X,\omega_X)\cong H^0(X,\mathcal O_X)^\vee=k$（$X$ 光滑射影、连通），故 $R\Gamma(X,\omega_X)$ 的“一次”部分是一个 $\mathbb A^1$。这只是对有移位的上同调的一个核对，不改变讲者的论断。}
+
+\zb{在这里 “simply transitive” 可以直接核对：$\mathbb G_m$ 以乘法作用在 $\mathbb A^1\setminus\{0\}$ 上；给定任意两个非零数 $a,b$，恰有 $\lambda=b/a$ 使 $\lambda a=b$。于是只有一个轨道，商为点。}
+
+更重要的是环面作用：此时 $T\cong\mathbb G_m$，它在 $\mathbb A^1\setminus\{0\}$ 上是 simply transitive 的
+\ev{t=01:57:16}{b193}{medium}{speaker_stated}
+\ev{t=01:58:43}{b195}{high}{speaker_stated}。
+因此商 $\Bun_N^\omega/T$ 在这个例子里只是一个点；常值层在点上的自同态就是 $H^\bullet(\mathrm{pt};k)=k$。讲者的原话是：计算 Poincaré sheaf 的自同态时“进入的只是点的上同调”
+\ev{t=01:59:27}{b196}{high}{speaker_stated}。
+结合 \eqref{eq:sections-end}，这就是 \eqref{eq:claim} 在 $\PGL_2$ 情形的内容。
+
+\zb{这个算例用到了三件特殊事实：$G$ 是 adjoint、$g\ge2$、以及上述 Kirillov 模型描述。它们各自都有限制；本稿不从这一个例子推出全部 $G$ 的 Claim，也不把它称为完整证明。}
+
+\zb{读这一小节时要注意“自同态”的类别：在 $\Bun_N^\omega/T$ 这个退化后的空间上，考察的是常值层（或星延拓后的常值层）的自同态，而不是原空间上任意层的自同态。讲者说此时只剩“点的上同调”，是指经过这些开／闭嵌入与 $T$-作用之后，计算归结为常值层在点上的整体截面；不要把这句话读成“整个 $\DM(\Bun_G)$ 的自同态只有标量”。}
+
+\subsection{“de Rham 的奇迹”：条件性的对偶读法}
+
+讲者随后给出一个 a posteriori 的读法：经过几何 Langlands，\eqref{eq:claim} 对应地说
+\[
+R\Gamma\big(\LS_{\check G},\mathcal O_{\LS_{\check G}}\big)\cong k
+\]
+（在对偶的单连通群上、仍在 $g\ge2$ 时），也就是 de Rham 局部系统模空间上没有非常值的函数
+\ev{t=02:00:39}{b199}{high}{speaker_stated}。
+
+\zb{“a posteriori” 的用意是：要从 $R\Gamma(a_G)=k$ 转到 $\LS_{\check G}$ 上结构层的整体截面，讲者用了几何 Langlands 这个等价；它不是一条不依赖猜想的独立计算。}
+
+讲者强调这是 de Rham 设定特有的：在 Betti 设定里，取一个 loop、一个基本群元素以及一些表示，再取迹，就能造出许多函数；Betti 模空间在适当意义下几乎仿射（模一个约化群），因此函数很多
+\ev{t=02:01:07}{b200}{high}{speaker_stated}。
+
+\zb{把讲者的话写成一个具体的函数族：固定 $X$ 上一点 $x_0$、一个秩 $n$ 的局部系统（即表示 $\rho:\pi_1(X,x_0)\to\GL_n(k)$）和一个 loop $\gamma$。函数 $\mathcal E\mapsto\operatorname{tr}\rho(\gamma)$ 是 Betti 局部系统模空间上的函数；不同的 $\gamma$ 与 $\rho$ 一般给出许多非常值函数。这只是把“取 loop、取迹”具体写出来，并没有声称它们穷尽所有函数。}
+
+他还把这个简单性与 Fourier 反演——把所有特征积分后得到 $1$ 处的 Dirac delta——作类比，并说这只是一个“baby version”
+\ev{t=02:02:02}{b202}{high}{speaker_speculation}。
+
+\zb{最后这句是讲者的类比，不是一条已证的定理；按来源类型记作讲者明示的类比/猜想性说法（speaker\_speculation）。本稿没有把它写成 Fourier 反演的一个推论。}
+
+\subsection{$a_G$ 的纤维与重数问题}
+
+讲者最后解释这个标量结论的用处：$a_G$ 是 $\LS_{\check G}$ 上的一族代数；在每一个局部系统处它有一个纤维，这个纤维极难控制，通常正是控制该局部系统的 Hecke eigensheaves 的代数。可是把这些纤维整体地“积”起来，只得到一个一维的向量空间。这个“小”可以用来探测重数问题，最终说明每一点的纤维非零、而且一维
+\ev{t=02:02:50}{b203}{high}{speaker_stated}。
+
+\zb{这里“整体截面是一维”与“每点纤维一维”之间的桥梁，讲者只说成是把所有纤维“积起来”的直观；他没有在板上给出一个精确的积分或基变换定理，本稿也不补。可以确认的是：他把 $a_G$ 的纤维解释为控制该局部系统处 Hecke eigensheaves 的代数（b203 high）。}
+
+讲者说，一维当然蕴含非零；而每点纤维非零、维数一，正是几何 Langlands 想得到的结论；他还说下讲会继续谈这个问题
+\ev{t=02:03:08}{b204}{high}{speaker_stated}
+\ev{t=02:03:39}{b205}{high}{speaker_stated}。
+本稿不把这些“最终说明”当作已在这里完成的证明：它仍是讲者给出的计算纲要。
+
+\zb{用 Hecke eigensheaf 的语言说：讲者把 $a_G$ 的纤维看作控制给定局部系统处 Hecke eigensheaves 的代数；一维的纤维对应“重数为一”。这里“重数问题”大概指这个方向。本稿没有展开 Hecke eigensheaf 的严格定义，也没有把“整体截面为 $k$ 推出每点纤维一维”的论证当作已写出的定理。}
+
+\subsection{最后问答：tempered 的局部条件为何与点无关}
+
+有听众追问：怎样理解 tempered 的局部描述，它为什么与选哪一点无关？
+\ev{t=02:03:39}{b205}{high}{speaker_stated}。
+讲者说，最直观的解释是：在一点处可以定义某种 Hecke 函子来检验 temperedness；这个函子住在导出范畴里，所谓局部条件，是 derived Hecke 范畴的作用满足某个分解性质
+\ev{t=02:04:43}{b206}{high}{speaker_stated}。
+他还描述了这个条件的形状：取单位对象，先投到 $\QC$、再嵌回 $\IndCoh$；它映到单位对象，取这个映射的核；若该核作用为零，则另一个映射是同构，这正是所说的条件
+\ev{t=02:05:16}{b207}{high}{speaker_stated}。
+换句话说，导出的 Hecke 范畴里可以写出某个对象，它在给定对象上作用为零，当且仅当该对象 tempered
+\ev{t=02:05:49}{b208}{high}{speaker_stated}。
+至于“为什么可以任取一点”，后续转写质量低，只能辨出大意是把该对象放进沿 $X$ 的局部常值族、并归约到 $\Shv_{\Nilp}$；本稿不把这一段写成已核定理
+\ev{t=02:06:19}{b209}{low}{speaker_stated}。
+
+\paragraph{证据状态.}
+\eqref{eq:claim} 的两条板读都是 medium；概述这个 claim 的口述 b180--b181 是 high。Kirillov 模型的精确公式、$\PGL_2$ 的若干同调与 gerbe 细节来自 medium/high 混合的口述，精确下标不足以写成公式。B051 的 $\Gamma(L_{\check G}^{?}\otimes\Theta)=k$ 片段上标不清（low），本稿不采用。a posteriori 的 de Rham 对照与 Betti 比较有 high 口述支持，但它是条件性读法；Fourier 反演只是讲者的类比。最后关于点无关性的转写（b209）为 low，只作方向提示。
+
+%======================================================================
+\appendix
+
+\section{记号与术语小表}
+
+\begin{center}\small
+\begin{longtable}{@{}p{0.20\linewidth}p{0.735\linewidth}@{}}
+\toprule
+记号／术语 & 说明 \\
+\midrule
+$X,\ g$ & 光滑射影曲线及其亏格；样本计算要求 $g\ge2$。\\
+$G,M,P$ & 约化群、Levi 子群、以 $M$ 为 Levi 商的抛物子群；特例 $B=T$ 指 Borel 与其极大环面。\\
+$\Bun_G$ & $X$ 上 $G$-丛的模空间（模叠）；$\Bun_M\xleftarrow{q}\Bun_P\xrightarrow{p}\Bun_G$。\\
+$\LS_{\check G}$ & 对偶群 $\check G$ 的局部系统模空间；谱侧的几何对象。\\
+$\DM(\Bun_G)$ & $\Bun_G$ 上的 D-模（层）范畴；讲者在 de Rham 设定下也写 $\Shv(\Bun_G)$。\\
+$\IndCoh_{\Nilp}$ & 谱侧带幂零支撑条件的归纳凝聚层范畴；本稿按讲者用法使用，不重述其构造。\\
+$\Eis_!$ & 自守侧 Eisenstein 级数函子 $p_!q^*$（\eqref{eq:eis-def}）；下标“!”提醒它是下叹号推前。\\
+$\CT_*$ & 常项函子 $q_*p^!$；与 $\Eis_!$ 左伴随（\eqref{eq:ct-def}--\eqref{eq:adjunction}）。\\
+$\Eis^{\spec}$ & 谱侧 Eisenstein 函子；口述／旁注读作 $\check p_*\check q^*$（medium）。\\
+$L_M,L_G$ & Langlands 函子；本讲主式的左、右竖箭头。$L_G^{\mathrm{coarse}}$ 是粗化到 $\QC$ 的版本。\\
+$a_G$ & $L_G^{\mathrm{coarse}}(\Poinc)\in\QC(\LS_{\check G})$；也是 Poincaré 对象的内自同态代数。口述有大写 $A_G$ 写法，同一对象。\\
+$\eta$ & 单位映射 $\mathcal O_{\LS_{\check G}}\to a_G$；讲者称“证明它是同构”为主要工作。\\
+$\Poinc$ & Poincaré sheaf，在 $\Bun_G$ 上；$a_G$ 的定义与紧生成定理都用到它。\\
+$\Bun_N^\omega$ & 带扭的幂幺 $\Bun_N$ 空间；上标口述作 $\omega$、板读作 $Q$，字形未核；带圈版本表示 character $\psi$ 非零的 locus。\\
+$\mathrm{Zast}$ & Zastava space（开 Zastava 空间）；两旗一般横截的开条件。\\
+$\CT^{\spec}$ & 谱常项函子；在 \eqref{eq:dual-diagram} 的顶行出现。\\
+$\DM(\Bun_G)_{\mathrm{temp}}$ & $\DM(\Bun_G)/\ker L_G^{\mathrm{coarse}}$；口述的 tempered 范畴。\\
+FR & 讲者把 $L_G^{\mathrm{temp}}$ 的 conservative 性归功于“FR”的结果；全称本稿不补。\\
+TFDC & 讲者板上的定理标签；只作为标签引用，全称未展开。\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection*{术语补释}
+\begin{itemize}
+\item \textbf{Levi 子群与抛物子群。} 对 $G=\GL_2$、$P=B$，$M=T$ 是对角环面，$B$ 是上三角矩阵；$\Bun_B\to\Bun_G$ 的纤维记录 $E$ 中的线子丛。对一般 $G$，$P$ 的 Levi 商 $M$ 是 $P$ 的“重述部分”，幂幺根基 $N_P$ 是其中的幂幺部分；讲者在谱侧说 $\check q$ 的纤维是 $\mathrm{Lie}\,N_P$ 的扭曲版本，就是在这个意义上用的。
+\item \textbf{局部系统。} 在本讲中 $\LS_{\check G}$ 是 $\check G$-局部系统的模空间；在 Betti 语言里，它与基本群到 $\check G$ 的表示的模（GIT）商有关。对 $\check G=\GL_2$ 它是秩 $2$ 局部系统的空间；对 $\check T=\mathbb G_m^2$ 它是两个秩 $1$ 局部系统的数据。讲者把 $\check T$-局部系统看成“块对角”的 $\check G$-局部系统时，用的就是这一具体化。
+\item \textbf{拟光滑与有限 Tor 振幅。} 这两个词是让 $\check q^*$ 在 $\IndCoh$ 中可用的条件。讲者只作了最低限度的说明：拟光滑映射有有限的 Tor 振幅，于是可沿 $f$ 上星号拉回。本稿不展开它们的定义，也不把“拟光滑”当作光滑的同义词。 
+\item \textbf{ULA。} 全称 universally locally acyclic。讲者在 de Rham 语境里把它作为 Drinfeld 紧化上的对象所具有的性质来用；具体验证不在本讲的可读板面上。
+\item \textbf{Zastava 与除子。} 在 $B=T$ 的设定中，Zastava 是 $\Bun_N^\omega\times_{\Bun_G}\Bun_B$ 中两片旗一般横截的开子空间；它映到正余权值的除子空间，讲者说可以把这个除子看成某个映射的零点除子（\S\ref{sec:proof1}）。对一般 Levi 的版本更复杂。
+\item \textbf{Kirillov 模型。} 这里是讲者对 $\Poinc$ 在 $\Bun_N^\omega$ 上的一种显式描述所用的名字；他提到它来自指数层的性质，并把它与“前一天的公式”联系起来。精确公式没有读定；本稿只采用它推出的结论：$\End(\Poinc)$ 归到 $\Bun_N^\omega/T$ 上常值层的自同态。
+\item \textbf{粗化 Langlands 函子。} $L_G^{\mathrm{coarse}}$ 是落在 $\QC(\LS_{\check G})$ 的版本；口述用它定义 $a_G$。本稿没有把它与板上写过、但下标存疑的 $L_{G,\mathrm{Ran}}$ 合并成一条等式。
+\item \textbf{同调移位与线丛张量。} 这类“归一化”问题来自讲者的问答：不同图的归一化会互相牵制。除了一段低置信转写中的 shift／twist 短语，本稿不写任何具体归一化公式。
+\end{itemize}
+
+\paragraph{英文原词.}
+本讲口述与板上出现的一些英文术语可对照：parabolic induction（抛物归纳）、constant term（常项）、quasi-smooth（拟光滑）、finite Tor amplitude（有限 Tor 振幅）、universally locally acyclic（ULA）、Drinfeld compactification（Drinfeld 紧化）、Zastava space（Zastava 空间）、Kirillov model、Hecke eigensheaf、tempered、adjoint、simply connected。除 Zastava 外，这些词在正文都已有中文说明。
+
+\section{关键公式索引（只列已核／按限定保留的）}
+
+\begin{center}\small
+\begin{longtable}{@{}p{0.33\linewidth}p{0.30\linewidth}p{0.29\linewidth}@{}}
+\toprule
+公式 & 位置 & 证据强度 \\
+\midrule
+$\Eis_!=p_!q^*$，$\CT_*=q_*p^!$，$\Eis_!\dashv\CT_*$ & \eqref{eq:eis-def}--\eqref{eq:adjunction} & B013 high；B010 medium；伴随计算为整理者补 \\
+$\Eis^{\spec}=\check p_*\check q^*$，$\check q$ 拟光滑 & \eqref{eq:eis-spec} & B016 medium；斜箭头读法见 note \\
+TFDC 交换方块 \eqref{eq:tfdc} & \S\ref{sec:tfdc} & B023 high；早期 B018/B019 为 medium \\
+$a_G=L_G^{\mathrm{coarse}}(\Poinc)$，$\eta:\mathcal O\to a_G$ & \eqref{eq:aG}--\eqref{eq:eta} & 口述 high；B038/B040 medium；B038 下标存疑 \\
+$R\Gamma(a_G)\cong R\Hom(\Poinc,\Poinc)$ & \eqref{eq:sections-end} & 整理者补；前提 B040、b147 \\
+$\DM(\Bun_G)_{\mathrm{temp}}\simeq a_G$-模 & \eqref{eq:temp-mod} & b167 high；Barr--Beck 假设未给 \\
+$R\Gamma(a_G)\cong k$（$g\ge2$，$G$ adjoint） & \eqref{eq:claim} & B046、B050 medium；口述 high；纲要非完整证明 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{证明路线的依赖表}
+
+\begin{center}\small
+\begin{longtable}{@{}p{0.245\linewidth}p{0.385\linewidth}p{0.29\linewidth}@{}}
+\toprule
+输入或步骤 & 在本讲路线中的作用 & 证据 \\
+\midrule
+Drinfeld 紧化、ULA & 说明自守侧 $\Eis_!$ 的左伴随存在 & b010 high；b011 medium \\
+Drinfeld--Gaitsgory $\CT_*=\CT_!$ & Step 1 把常项换成可在纤维积上算的版本 & B030 medium；b058 high \\
+纤维积与 Zastava & 底变换、开子空间、零点除子与局部化 & B031、B032、B073 \\
+compactified Eisenstein & 另一种计算；难度的转换 & b078--b082 \\
+partial enhancement（B--G） & 算 Hecke 作用，升级为 $\QC(\LS_{\check G})$-线性 & b094 high \\
+紧生成定理 & 将图归于生成元 $\mathcal O$ 的检查 & B037；b118--b121 \\
+Arinkin--Gaitsgory $\IndCoh_{\Nilp}$ & 本质像的识别 & b125 high \\
+$\eta$ 为同构 & 条件：tempered 等价、进而 GLC & b154 high；b167 \\
+FR 的 conservative & $L_G^{\mathrm{temp}}$ 的单性 & B043；b166 \\
+Barr--Beck & temp 与 $a_G$-模等价 & b167 high；假设未给 \\
+miraculous duality & 全忠实性的输入 & b161 high \\
+Claim $\Gamma(a_G)=k$ & 样本计算（纲要） & B046、B050 medium \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{整理者补链索引（\texttt{editor\_derived}）}
+
+正文中带“整理者按”的推导可归为五条；这里只按编号索引，详细内容见各自位置。
+\begin{enumerate}[label=\textbf{E\arabic*.}]
+\item \textbf{形式伴随}（\eqref{eq:adjunction}）：由 $p_!\dashv p^!$ 与 $q^*\dashv q_*$ 两次得到 $\Eis_!\dashv\CT_*$；不证明函子存在。
+\item \textbf{$\GL_2$ 两侧检查}：Serre 对偶、Riemann--Roch 给出求值满射与一般截面无零点；谱侧提升即扩张 $0\to L_1\to E\to L_2\to0$，故可约。只在 $\GL_2$ 对照中使用。
+\item \textbf{截面＝自同态}（\eqref{eq:sections-end}）：用张量--Hom 伴随，把 $R\Gamma(a_G)$ 写成 $R\Hom(\Poinc,\Poinc)$；用导出 $\Hom$。
+\item \textbf{条件链的展开}：若 $\eta$ 是同构，则 $a_G\simeq\mathcal O$，故 temp $\simeq\QC(\LS_{\check G})$，进而 $L_G^{\mathrm{temp}}$ 为等价。不补 Barr--Beck 的假设，也不证明 $\eta$ 同构。
+\item \textbf{torus 核对}：$G=T$ 时 $\Eis_!=\CT_*=\mathrm{id}$，只检查方向与记号。
+\end{enumerate}
+另：本稿的八道自测全部是整理者编写，不是讲者原题。
+
+\section{自测（整理者编写，非讲者原题）}
+
+以下问题只考已核的定义与已标明的条件，答案要点仅作自检。
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 写出 $\Eis_!\dashv\CT_*$ 的 Hom 集推演，并指出它\textbf{没有}证明什么。\\
+\textit{答案要点}：用 $p_!\dashv p^!$ 与 $q^*\dashv q_*$ 两次；它不证明 $p_!,q^*$ 的各自存在，也不替代讲者所说的 Drinfeld 紧化／ULA 路线。
+\item 固定 $\GL_2$ 的秩 $2$ 向量丛 $E$，为什么存在任意负次数的子线丛？谱侧又把什么对象变成可约局部系统？\\
+\textit{答案要点}：取 $Q=L^{-1}$，检查 $H^1(E\otimes Q(-x))=0$（Serre 对偶，$d$ 足够负），得求值满射、一般截面无处零；谱侧 $\check T$-局部系统的 $\check B$ 提升给出扩张 $0\to L_1\to E\to L_2\to0$，故可约。后者仅限 $\GL_2$ 对照。
+\item 为什么“$\eta$ 是同构 $\Rightarrow$ 几何 Langlands 猜想”不能被读成“本讲证明了猜想”？\\
+\textit{答案要点}：这是讲者点出的条件链；$\eta$ 的同构性是主要工作、本讲未证。tempered 等价还用到 Barr--Beck 等前提，口述未逐条列出。
+\item 在 $G=T$、$P=T$ 时，$\Eis_!$ 与 $\CT_*$ 分别是什么？\\
+\textit{答案要点}：$q=p=\mathrm{id}$，两者都是恒等函子；这是检验记号方向的平凡核对，不是一般定理的证明。
+\item 讲者为什么说 $\Gamma(a_G)=k$ 的简单性是 de Rham 设定特有的？\\
+\textit{答案要点}：条件性对照是 $R\Gamma(\LS_{\check G},\mathcal O)=k$、de Rham 局部系统模空间无非常值函数；Betti 侧取 loop 的迹等可造出许多函数。Fourier 反演只是讲者的类比。
+\item 为什么讲者把 $g\ge2$ 称为“serious”的假设？他在本讲给了低亏格的反例吗？\\
+\textit{答案要点}：他说低亏格时不成立，但没有在本讲展开反例或细节；本稿只如实记录这一点，不替他补证明。
+\item 为什么 $\Eis_!$ 不能与“抛物线的选择无关”？取 $P=B$ 是否把这个函子换掉了？\\
+\textit{答案要点}：讲者明说 $\Eis_!$ 依赖 $P$；另有 compactified Eisenstein 等与选择无关的操作，但不是这个函子。取 $P=B$ 只是证明中先化到的特殊情形。
+\item 若 $\eta$ 是同构，为什么 tempered 范畴能与 $\QC(\LS_{\check G})$ 比较？\\
+\textit{答案要点}：此时 $a_G\simeq\mathcal O$，于是按讲者引用的 Barr--Beck，$a_G$-模与 $\QC$ 等同；再由 $L_G^{\mathrm{temp}}$ 有左伴随且 conservative，便得到等价。这一步仍在“若”之下。
+\end{enumerate}
+
+\section{证据与可信度说明}
+
+\paragraph{范围.}
+录像实测 0--7618.933 s。教学画面约到 02:06:50，之后为白场／黑场；本稿覆盖全程的论述型内容。口述来自机器转写的最小文本校读，209 块，未回听；高／中／低置信块数分别为 127／63／19。口述只用来转述讲者的话，不作逐字引用；本稿没有长段英文引文。
+
+\paragraph{板书.}
+板书证据 57 条：high 3 条（B008、B013、B023），medium 27 条，low 27 条。high 只用在这三条：$\Eis_!$ 的定义、setting、TFDC 方块主体。其他所有板上公式按 medium 的限定使用；low 只用于定位，不支撑定理、公式或归属。多处讲者遮挡、画面压缩、字幕覆盖，所以本稿宁可写“未核”也不补出公式。
+
+\paragraph{哪些东西没有采用.}
+“TFDC”的全称；Step 1 第二行的交换式；$a_G$ 的板上下标（Ran?）；$\CT^{\spec}$ 的精确定义式；$j_1,j_2$ 的精确下标与星／叹次序；B016 右端不带 $\Nilp$ 的那一行与带 $\Nilp$ 版本之间的关系；B051 的上标不清的公式——都未写进任何公式或结论。讲者的博士论文、Braverman--Gaitsgory、Drinfeld--Gaitsgory、Arinkin--Gaitsgory、FR 等名字只按讲者的归因出现，本稿没有查这些原文来补充定理内容。
+
+\paragraph{来源类型.}
+正文每一处带方括号的证据标记都给出 $\texttt{board\_read}$、$\texttt{speaker\_stated}$ 或 $\texttt{speaker\_speculation}$；整理者补的内容以“整理者按”开头，对应账本中的 $\texttt{editor\_derived}$；标准定理（Riemann--Roch、Serre 对偶、伴随、Barr--Beck）只在明确说明处按标准事实使用，没有借用外部文献的专门结论（$\texttt{external\_standard}$ 在本稿只作为通名）。完整逐条对应见同目录 \texttt{source/deep/claim\_evidence.tsv}。
+
+\paragraph{怎样把置信用在本稿的句子上.}
+带 high 的板读是像素清楚；带 medium 的板读是主式可读但个别箭头、下标或字迹存疑；不带证据标记而由整理者写的句子，是逻辑推导或定义，不是讲者原话。口述的 high/medium/low 只表示转写校读的置信，不是数学命题为真的置信。对同一个结论，若板读与口述冲突，本稿以板读为主并保留口述作线索；low 块只用于定位，从不用来补公式、定理或归属。
+
+\paragraph{书写约定.}
+本稿正文用中文写作；数学符号、缩写与必要术语保留原文。英文只出现在术语首次对照、极短引语、板读原词与证据标记（如 \texttt{board\_read}）中。凡带引号的短句是转述或板书原词，不构成逐字稿；除这些以外，所有论证文字均为整理者自撰。
+
+\paragraph{复核建议.}
+引用前回到同时间点的原片：先在 \texttt{claim\_evidence.tsv} 中按 \texttt{note\_locator} 找到相关行，读出 \texttt{t\_refs} 与 \texttt{evidence\_ids}；口述块号可在 \texttt{transcript\_audit.tsv} 中按 \texttt{block\_id} 查；板书证据号可在 \texttt{board\_evidence.jsonl} 中查其时间、置信与 note。所有时间均在 0--7618.933 s 内，且只取各证据的起点向下取整到秒。原帧只在本地，未随本稿发布。
+
+\end{document}
