@@ -88,3 +88,4 @@ cd D:\数译发布\gitee_shuyi
 - `check_manifest` on C1：`listed=36498 mismatch=0 missing=0 unlisted=0 RESULT: OK`。
 - `git push atomgit HEAD:main` exit0（`48bcf29a4..358263dc8`，hooks PASSED，912MiB/1GiB 警告）；`git push origin HEAD:master` exit1：`Repo size: 1100.703MB, exceeds quota 1024MB` / `pre-receive hook declined`（未 force）。ls-remote atomgit main=`358263dc8…`，origin master=`3b5c8055…`（旧 tip 未变）。
 - 原始记录：`工程文件/reports/s4/`；回填 C2 后最后 HEAD 以 `git log -1` 为准（仅文档回填，不改成品哈希）。
+- C2（回填终验）=`e92d9697f0b77db6ad51afc6d1334f68808a6bd6`：含 docs 修改＋s4 原始日志；build_manifest/amend 后 `listed=36507 mismatch=0 missing=0 unlisted=0 RESULT: OK`；atomgit push exit0 `358263dc8..e92d9697f`；origin重试 exit1 quota 1100.766MB>1024MB；ls-remote atomgit main=`e92d9697f…`，origin master=旧 3b5c8055…。C3 仅为把 C2 实测回填到文档，不改成品哈希；最终 HEAD 见 git log -1。
