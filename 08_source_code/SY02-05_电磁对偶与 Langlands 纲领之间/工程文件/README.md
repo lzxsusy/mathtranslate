@@ -1,108 +1,63 @@
-# 《电磁对偶与 Langlands 纲领之间》中译本 · 学术注疏版
+# SY02-05《电磁对偶与 Langlands 纲领之间》中译本 · 回炉讨论版
 
-**Between Electric-Magnetic Duality and the Langlands Program**
-David Ben-Zvi（UT Austin，2021 年春季课程）
-笔记：Jackson Van Dyke
+**Between Electric-Magnetic Duality and the Langlands Program**  
+David Ben-Zvi（UT Austin，2021 年春）　笔记：Jackson Van Dyke
 
----
+> 2026-12-25 回炉重校。原旧版校订记录保存在 [`../旧版校对记录/`](../旧版校对记录/)，仅作历史对照；本目录及其成品、源码、资料卡、批注、回炉记录是当前终稿。
 
-## 一、先说明文献事实
+## 一、文献事实与底本
 
-本书**不是 Edward Witten 的论文**。它是 **David Ben-Zvi** 教授 2021 年春季在德克萨斯大学
-奥斯汀分校（UT Austin）讲授的几何 Langlands 课程讲义，由 Jackson Van Dyke 现场记录，
-原文共 17 章、304 页。书名主题与 Kapustin–Witten 2007 年的长文
-*Electric-Magnetic Duality and the Geometric Langlands Program*（参考文献 `[KW07]`）
-直接相关，但作者、文体与内容均属 Ben-Zvi 的讲义传统。
+这不是 Witten 的论文，而是 David Ben-Zvi 的 17 章课程讲义，由 Jackson Van Dyke 现场记录；Kapustin–Witten 的 *Electric-Magnetic Duality and the Geometric Langlands Program*（参考文献 `[KW07]`）是主要灵感之一。
 
-中译本按“逐段全译 + 公式保留原编号 + 图表剥离 + 学术批注”的标准完成。
+- 底本：作者网页公开的 2021 版 PDF，共 **304 个物理页**（未出版课程讲义；原 PDF 权利归作者，**底本 PDF 不入本仓**）。
+- 公开位置：<https://web.ma.utexas.edu/users/vandyke/notes/langlands_sp21/langlands.pdf>；作者仓库 <https://github.com/jacksontvd/langlands_sp21>（正文相同，仅致谢页有异）。
+- **页码口径**：本书引用原文一律用 **PDF 物理页序号**（从 1 起）；印刷页一般比它小 1。17 章起页：9, 21, 29, 45, 61, 75, 89, 95, 115, 133, 179, 207, 222, 242, 251, 265, 280。
 
-## 二、交付内容
+## 二、2026-12-25 回炉做了什么
 
-| 文件/目录 | 说明 |
+| 项目 | 终稿结果 |
 |---|---|
-| `main.tex` | 主文件（封面、译者说明、目录、17 章、附录、参考文献） |
-| `preamble.tex` | 导言区：ctexbook + amsmath + graphicx + hyperref + 自定义环境/宏 |
-| `chapters/ch01.tex … ch17.tex` | 17 章中文译文源码 |
-| `figures/` | 27 幅编号图、7 张表、290 张正文内嵌交换图/配边图裁剪件 |
-| `appendix_notes.tex` | 附录 A：225 条 `% [Tutor Note: ...]` 审校批注汇编（自动生成；2026-11 校订新增的正文注未回填此附录） |
-| `appendix_glossary.tex` | 附录 B：术语对照表（77 条） |
-| `校对记录/` | 2026-11-19 全书对照校订的产物：校订报告、GAP 清单、术语仲裁、复核报告、17 章逐章日志 |
-| `bibliography.tex` | 参考文献（保留英文原条目） |
-| `Between electric-magnetic duality and the Langlands program_中译本.pdf` | 已编译成品（314 页） |
+| 编译成品 | **322 页**，2,910,566 bytes，SHA-256 `CB8362479FBBB0CD5B9DD7B368D8326EFEF11D6B091DB73CE42372C3ABD1AEB7`；旧版 314 页。 |
+| 交换图 | 旧版 149 个 `array` 中 141 个用于图式的对象被替换；最终 **132 个 `tikzcd` + 62 个 `tikzpicture` = 194 个可编辑 TikZ 环境**。 |
+| 旧图误排 | 不只换载体：修复悬空箭头、虚构节点、方向/线型错误、漏标签与不忠实原图的假方块；例 `(5.94)`、`(10.12)`、`(11.15)(11.17)`、`(12.9)(12.26)`、`(15.22)(15.57)`、`(16.87)(16.88)`、`(17.72)`。 |
+| 保留位图 | 仅 **27 处**仍在用的位图引用（24 显式 `includegraphics` + 2 `diageq` + 1 `diagram`），全部是几何示意/手写墨迹/普通表等**非交换图**，台账逐项登记。 |
+| 数学审读 | 三名高智能审读员逐页核对 17 章。旧译、失准旧概括、错误旧注直接改；原文高置信笔误在正文校正并紧邻注明“原文作 X → 校正 Y＋理由”；未决不硬猜。 |
+| 可见批注 | **41 条**蓝色 `reforgenote`（R1 12、R2 14、R3 15，其中含必要校记），PDF 内直接可见；另抽出独立 Markdown 汇编。 |
+| 附录旧注 | 原 256 条源内旧 `% Tutor Note` 保留作底稿，错误者改/撤；共享 `appendix_notes.tex` 对 **28 处**确定错误旧注原位替换/重写并加【回炉更正】，未决不升格。 |
+| 资料卡 | **57 张**独立卡（易错点16、论证桥14、概念13、结果10、猜想4）＋五件套＋**24 道讨论题**＋可重建索引。 |
+| 验证 | 干净副本 `latexmk -C` 后 xelatex/latexmk **exit 0**；Undefined control 0、Missing character 0、未解析引用 0；Overfull 2 均为旧附录原有段落，未新增。独立验收 **PASS，必须回修项 0**。 |
 
-## 三、编译方法
+## 三、交付入口
 
-需要 **XeLaTeX**（因使用 `ctexbook` 与中文字体）。在本目录下执行两遍：
+- **成品 PDF**：[`成品/SY02-05_电磁对偶与Langlands纲领之间_回炉讨论版_20261225.pdf`](../成品/SY02-05_电磁对偶与Langlands纲领之间_回炉讨论版_20261225.pdf)
+- **讨论备料**：[`资料卡/README.md`](../资料卡/README.md)、[`资料卡/00-速览.md`](../资料卡/00-速览.md)、[`资料卡/讨论题清单.md`](../资料卡/讨论题清单.md)、[`资料卡/index.json`](../资料卡/index.json)
+- **批注独立本**：[`批注/回炉批注汇编.md`](../批注/回炉批注汇编.md)、[`批注/回炉批注索引.csv`](../批注/回炉批注索引.csv)、[`批注/回炉批注源.json`](../批注/回炉批注源.json)（与源码 41 条同步）
+- **交换图台账**：[`回炉记录/diagrams_D1.md`](../回炉记录/diagrams_D1.md) … D5；逐对象列原 PDF 页、旧形式、新形式、核对要点、私有编译与保留项。
+- **审读数学证据**：[`review_R1.md`](../回炉记录/review_R1.md)、[`review_R2.md`](../回炉记录/review_R2.md)、[`review_R3_stage2.md`](../回炉记录/review_R3_stage2.md)；一阶段草案 [`review_R3.md`](../回炉记录/review_R3.md) 保留并标明以 stage2 为准；旧注附录更正稿 [`appendix_R1.md`](../回炉记录/appendix_R1.md)、[`appendix_R2.md`](../回炉记录/appendix_R2.md)、[`appendix_R3.md`](../回炉记录/appendix_R3.md)。
+- **验收**：[主控验收报告](../回炉记录/验收报告_主控.md)、[独立验收报告 V](../回炉记录/验收报告_V.md)、[最终静态审计 JSON](../回炉记录/final_static_audit.json)、[回炉作业规程](../回炉记录/回炉作业规程.md)。
+- **关键预览**：[旧版 p.134 位图与误方块](../回炉记录/before_preview/baseline-134.png) → [回炉版 PDF p.138 矢量配边图、正确三角恒等图与可见批注](../回炉记录/after_preview/final-p138-138.png)。更多 before/after 在 `回炉记录` 对应目录。
 
-```bash
-xelatex main.tex
-xelatex main.tex
-```
+## 四、源码与编译
 
-要求：TeX Live 2023 及以上（或 MiKTeX），含 `ctex`、`xecjk`、`fandol` 或 Windows 中文字体。
-当前 PDF 使用 `fontset=windows`（宋体/黑体）编译；若在无 Windows 字体的系统上编译，
-可把 `preamble.tex` 中的 `fontset=windows` 改为 `fontset=fandol`（需要安装 `fandol` 字体包）。
+- 入口：[`源码/main.tex`](../源码/main.tex)、[`源码/preamble.tex`](../源码/preamble.tex)、`源码/chapters/ch01.tex`…`ch17.tex`、`appendix_notes.tex`、`appendix_glossary.tex`、`bibliography.tex`。
+- 依赖：XeLaTeX、`ctexbook`、`tikz`、`tikz-cd`、`tcolorbox`（`enhanced jigsaw` 皮肤）、`amsmath`、`hyperref` 等。
+- 编译：在 `源码/` 下 `latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex`；或连续两遍 `xelatex main.tex`。
+- `figures/` 与 `figures/inline/` 保留旧版图资产供对照，其中未被新源码引用者只是档案，不是缺失依赖。交换图均为 TeX 矢量源码，不再以旧 PNG 充当交换图。
 
-图片路径已通过 `\graphicspath` 设为 `figures/` 与 `figures/inline/`，请保持相对路径。
+## 五、编辑体例
 
-## 四、规模统计
+1. 原书为 live notes，区分“原文如此/疑误/已校/未决”；不把物理启发写成已证定理。
+2. 旧译自身错误直接改；原文高置信笔误正文校正时必须紧邻可见校记并保留“原文作 X”的可追溯信息；证据不足者保留原式、只写审慎校记。
+3. 交换图以作者原 PDF 墨迹为准，不能用旧 `array` 的错误排法反过来覆盖原文。
+4. 原缺 Figure 10.4 不伪造；手写 Figure 10.6 保留位图并登记。少数纯拓扑示意为清晰矢量近似，并非逐像素复刻，D3 台账 §7 已列。
+5. 资料卡页码为原 PDF 物理页；终稿状态见 [`资料卡/04-术语文献勘误.md`](../资料卡/04-术语文献勘误.md) 与验收报告 WARN/未决表。
 
-- 17 章全部译出，正文约 **13.7 万汉字**；
-- **1848** 个编号公式，全部保留原书编号（如 `(10.13)`），多行公式逐行编号；
-- **27** 幅编号图（Figure 1.1–17.1）：其中 **Figure 10.4 原 PDF 只有图题、图形缺失**，
-  译本照译图题并以批注说明，未伪造图形；其余 26 幅均以 `figure` 环境插入裁剪图；
-- **7** 张表：表 1.1、1.2、3.1、4.1、14.1 已用 LaTeX 重排；表 1.3、12.1 以原图保留；
-- 正文内嵌交换图/配边图：提供 **290** 个原图裁剪件；对裁剪碎片不可用者，按原版面用
-  LaTeX 数组重排，并在源码注释中标注对应裁剪文件名；
-- **256** 条 `% [Tutor Note: ...]` 批注：易错预警、作者省略的证明、原文校勘、物理图像；
-- 附录 A 为批注汇编（收录 225 条），附录 B 为术语表（77 条）。
+## 六、投稿状态（2026-12-25）
 
-> **2026-11-19 全书对照校订**：13 个校订 agent 逐章对照原书 PDF、7 个复核/审计 agent 交叉检查，
-> 共修 P1 22 处、P2 19 处，统一 8 组术语，重裁 4 张编号公式的内嵌图，新增 30 条批注（226 → 256）。
-> 详见 [`校对记录/校订报告.md`](校对记录/校订报告.md) 与 [`校对记录/GAP清单.md`](校对记录/GAP清单.md)。
+回炉讨论版 v2 已在数译既有条目 [`translation 305`](https://mathtranslations.org/translations/305/) 下以「提交新版本」投稿，站内 **`version id 1303`，提交时间 2026-12-25 01:38（Asia/Shanghai），状态待审核**。简介已更新为 v2；审核期间公开默认仍是旧 v1（314 页），通过后 v2 自动成为默认。提交标题为“电磁对偶与 Langlands 纲领之间（回炉讨论版）”，主文件 2,910,566 bytes（SHA-256 `CB836247…AEB7`），公开附件 `SY02-05_回炉讨论版_源码与资料.zip` 10,862,541 bytes（SHA-256 `908F5BC2…2E77`）。证据与边界见 [`投稿回执.md`](../投稿回执.md)；投的是回炉版，底本权利仍归原作者。
 
-## 五、翻译与审校体例
+## 七、贡献与许可
 
-1. **术语**：以中文学界通行译法为准，首次出现给英文；人名、群名、定理名保留英文。
-2. **公式**：按原 PDF 页面逐符号核对；源文本中 `\x00/\x01` 等括号字形、上下标抽取伪影已还原。
-3. **图表**：图题译为中文，并标注“原文 p.~N”。**该页码指原 PDF 文件页码**
-   （含封面与目录，比书内印刷页码大 1–2 页），便于按 PDF 阅读器定位。
-4. **批注**：源码内为 LaTeX 注释；附录 A 以纯文本汇编，便于单独阅读。
-5. **原文错误**：一律照译并在紧邻处加批注，不擅自改动正文；重要校勘见附录 A。
+中译、回炉重校、可见批注、资料卡与工程文档由 **数译 · DeepSeek 生成（deepseek-flash，2026）** 起草；维护与发布：chaoduicheng（不主张生成内容著作权）。底本及作者原图权利归原作者；译文为底本演绎作品，不代原作者授权、不另设限制，权利人通知即撤。自产元数据、审读文档与脚本为 CC BY 4.0。详见 [`版权与署名.md`](../版权与署名.md)。
 
-## 六、原文主要缺陷（已在正文批注，摘录）
-
-- **Figure 10.4**（p.151）：只有图题、没有图形，疑为原稿遗漏。
-- 第 1 章：表 1.2 上方小表中 `Spec F_t[[t]]` 应为 `Spec F_q[[t]]`（笔误）；
-  p.19 “The B-wide” 应为 “The B-side”；p.17 有残句 “there is For p=1...”。
-- 第 2 章：(2.14) 末尾多印一个 `w`；(2.39) 应为 `C*(U)`；(2.43) 右端漏模长。
-- 第 3 章：(3.2) `Aut(X)` 应为 `Aut(V)`；(3.35) 积分变量不一致；(3.43) 应为 `L²(G∨)`；
-  (3.53)/(3.54) 同写 `T∨`。
-- 第 4 章：(4.13)/(4.14) 用 `#` 占位常数；(4.19) 积分域 σ 应为 Σ；(4.43) `B H¹(M,Z)` 记号未定义。
-- 第 5 章：(5.3) `Cℓ(f)` 应为 `Cℓ(F)`；(5.19) “pricipal” 拼写错误；(5.76) 排作 “=≃”。
-- 第 6 章：(6.18) 方框图残缺；(6.74) M/M₀ 混用；(6.81)–(6.86) 重复排版；(6.98) `Loc₁(C)` 应为 `Loc₁(D_x^×)`。
-- 第 7 章：(7.31) 以 `→` 代 `⊗`；(7.42) `S ⊂ σ` 应为 `S ⊂ C`；(7.2) `H¹` 应为 `H₁`。
-- 第 8 章：(8.106) 左右式不等；(8.109) `Jac / Â¹` 记号从简；(8.152) 指标不自洽。
-- 第 9 章：9.1.2 `Bun_g` 应为 `Bun_G`；(9.51) 多印 `⊗`；(9.128) `T_p n` 应为 `T_{p^n}`。
-- 第 10 章：多处 `A`↔`Z`、`∂σ`→`∂Σ`、`Σ^G`→`Σ^g`、`S^{m−1}`→`S^{n−1}`、`A(S¹)`→`A(S²)` 等。
-- 第 11 章：(11.14) `Hecke_X` 应为 `Hecke_x`；11.7.2 `Rep(G*)` 应为 `Rep(G∨)`。
-- 第 12 章：(12.17) 只写一条 zig-zag 恒等式；(12.22) `Hom(V,)` 缺第二变元。
-- 第 13 章：p.222 `S²×S²` 应为 `S²×S¹`；(13.21) `∏_{x∈S}` 应为 `∏_{x∉S}`；
-  (13.90)/(13.91) 缺指标；(13.107) character lattice 应为 cocharacter lattice。
-- 第 14 章：Theorem 15 “Hochschild-Konstant-Rosenburg” 应为 Rosenberg。
-- 第 15 章：`shifted sign symplectic`、`:et Z`、`automorphisms→endomorphisms`、
-  `automorphism forms→automorphic forms`、`T^*[1]` 漏底空间。
-- 第 17 章：(17.148) `X(O)` 应为 `G(O)`；(17.112) `π_{s/2}` 应为 `π^{s/2}`；
-  (17.124) 缺 `d*x`；(17.127) `F_v` 下标错位。
-
-## 七、已知限制
-
-- 原书是现场笔记，本身可能存在错误；译本只做校勘标注，不对数学内容作系统性重写。
-- 少数内嵌交换图（原 PDF 中由若干箭头碎片构成）采用 LaTeX 数组重排，未逐像素贴图；
-  原裁剪件仍保留在 `figures/inline/` 供对照。
-- 附录 A 以纯文本呈现公式片段（为保证任何 TeX 环境可编译）；完整 LaTeX 形式见各章注释。
-- 表 1.3、12.1 以原图保留，若需可编辑表格可据原图重排。
-
----
-
-*译者：DeepSeek 学术助手 · 2026 年 10 月*
+*回炉团队：10 个协作 Agent（机械重绘 D1–D5，精读审校 R1–R3，资料卡 C，独立验收 V）＋主控 lead。*
