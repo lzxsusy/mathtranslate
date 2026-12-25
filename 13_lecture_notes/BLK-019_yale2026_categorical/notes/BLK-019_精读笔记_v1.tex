@@ -1,0 +1,950 @@
+% !TeX program = xelatex
+% BLK-019 / YL04 精读笔记 v1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{xstring}
+\allowdisplaybreaks
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.62em}
+\linespread{1.16}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\definecolor{evgray}{gray}{0.45}
+\newcommand{\ev}[4]{{\color{evgray}\small〔\IfBeginWith{#2}{YL04-B}{\StrGobbleLeft{#2}{5}}{#2}〕}}
+\newcommand{\zb}[1]{\par\smallskip\noindent\textbf{整理者按：}#1\par\smallskip}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\LS}{\operatorname{LS}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\IndCoh}{\operatorname{IndCoh}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Dmod}{\operatorname{D\mkern-2mu-\mkern-2mu mod}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\Nilp}{\mathrm{Nilp}}
+\newcommand{\Poin}{\mathrm{Poin}}
+\newcommand{\Eis}{\operatorname{Eis}}
+\newcommand{\Hecke}{\mathrm{Hecke}}
+\newcommand{\kd}{\operatorname{K.dim}}
+\newcommand{\vd}{\operatorname{v.dim}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\irred}{\mathrm{irred}}
+\newcommand{\unip}{\operatorname{unip}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\ob}{\operatorname{oblv}}
+\newcommand{\coeff}{\operatorname{coeff}}
+
+\title{\bfseries de Rham 几何 Langlands 猜想：\\[2pt] 一份证明大纲\\[8pt]
+\large BLK-019 · 公开黑板课第 4 部分（YL04）· 精读笔记 v1 · 质量等级 B（未核）}
+\author{\small 整理：数译 · 视频精读整理}
+\date{2026-12-25}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\section*{读前须知：来源、权利与证据标记}
+\addcontentsline{toc}{section}{读前须知：来源、权利与证据标记}
+
+这是一份据公开转载的黑板课录像整理的中文精读笔记。录像为 Bilibili \texttt{BV1CpQPByE9d} 第 4 部分（p=4，cid 37446881084），实测容器时长 02:00:21.366（7221.366 s；最后可解码帧 PTS 为 7221.333 s）。画面 1280$\times$720、30 fps、低码率，实体绿板上白粉笔手写，底部有烧录的英中双语字幕，左上角有水印，讲者频繁遮挡板书；形态属于黑板课（BLK），不是投屏讲座。\textbf{讲者身份与所属机构待核，本稿不写实名。} 录像、画面、字幕的权利归原权利人；本稿只发布自撰中文笔记与极短引语，不转载录像、原帧或字幕，也不含本机路径。
+
+本稿是 B 级整理（未核）：口述部分依据机器转写的文字校读，\textbf{没有回听}，不是逐字稿，也不是讲者审定的讲义；板书只在画面可读处采用，并受压缩、倾斜与遮挡的限制。全文的论证组织、推导补链、低维算例与自测都是整理者所作，凡属这一类都以“整理者按”标出。引用前请回原片相应时间。
+
+{\small
+\noindent\begin{longtable}{@{}p{0.22\linewidth}p{0.73\linewidth}@{}}
+\toprule
+\textbf{标记} & \textbf{含义} \\
+\midrule
+\texttt{board\_read} & 从录像像素读出的板书；随附时点、证据号与置信（high/medium/low） \\
+\texttt{speaker\_stated} & 讲者口述明确说出的内容（据仅文本校读的转写；未回听） \\
+\texttt{speaker\_speculation} & 讲者明说自己是在作猜想、期待或类比，不是已证定理 \\
+\texttt{editor\_derived} & 整理者补的标准连接步骤、低维核对与自测；正文以“整理者按”标出 \\
+\texttt{external\_standard} & 外部标准事实，本稿只在 Riemann--Hilbert、Cohen--Macaulay、半连续性与 Nakayama 引理等标准结果的名字上使用 \\
+\bottomrule
+\end{longtable}}
+
+\noindent 正文在关键断言后只标\textbf{短证据号}：板书如 \texttt{B041}（完整号 \texttt{YL04-B041}），口述如 \texttt{b185}（\texttt{b} 加三位数字）。时间、\texttt{provenance} 与 \texttt{confidence} 的逐条明细集中在附录 \S\ref{sec:evidence} 与仓库的 \texttt{source/deep/claim\_evidence.tsv}：板书时点是账本 \texttt{t\_str}，口述时点是块首 \texttt{t\_start} 向下取整到秒。\texttt{high/medium/low} 是\textbf{证据本身的置信}，不是“真理程度”：high 只说明字读得清或字面明确，不代表数学已获独立证明；medium 的存疑下标、箭头照实保留疑问；low 只用来定位，不支撑定理、公式或归属。凡属整理者补的东西一律另有“整理者按”或 \texttt{editor\_derived} 的标记，不混入讲者陈述。
+
+\noindent 口述转写有四处 chunk 边界的时间与文字重叠（\texttt{b052/b053}、\texttt{b099/b100}、\texttt{b146/b147}、\texttt{b195/b196}），本稿按一次逻辑过渡计，不重复计数。转写文本止于 7213.07 s，此后约 8 s 属于片尾告别画面，没有依据补写任何内容。
+
+\noindent\textbf{记号约定.} 本稿按板书使用 $\mathcal L_H$ 表示 $H$-局部系统的 de Rham 模空间（$\mathcal L_H=\mathrm{LocSys}_H$ 的简写）。谱侧本来是 $\check G$ 的局部系统；板书常把它也写成 $\mathcal L_G$（此时字母 $G$ 指对偶群）。为了不让 $G$ 与 $\check G$ 混淆，本稿在 \S\ref{sec:intro}--\S\ref{sec:geom} 把谱侧写作 $\mathcal L_{\check G}$；\S\ref{sec:quasis} 以后讲者明确“switch from $\check G$ to $G$”并改谈 $P\subsetneq G$ 的抛物子群（$t=01:31:00$，YL04-B034），这时恢复写 $\mathcal L_G$；到 \S\ref{sec:c} 起回到谱侧写 $\check G$（板读 B044 仍写 $G$）。代数对象 $A_G$ 的下标 $G$ 按原文保留，不随这处记号切换改动。其余记号：$g=g(X)$ 为曲线亏格，$k$ 为系数域；$|H|:=\dim H$ 到 \S\ref{sec:quasis} 才由讲者定义。板书上的缩写 \texttt{red'ble}（reducible）与 \texttt{irred}（irreducible）照录。
+
+\noindent\textbf{三条阅读路线.} 初读可先抓 \S\ref{sec:intro} 的三条输入与 \S\ref{sec:geom} 的三角论证，这两节合起来就是主证明的主干；\S\ref{sec:tstruct} 的 $t$-结构细节可以在第二遍再读；\S\ref{sec:quasis}--\S\ref{sec:dimb} 是一条相对独立的维数计算，自成一脉，也是本稿最想带读者复算的一段；\S\ref{sec:c} 是输入 c) 的注记与全讲的收束。
+
+\tableofcontents
+
+\clearpage
+
+% ============================================================
+% §1 导读：已化约的命题、回顾与三条输入
+% ============================================================
+\section{导读：已化约的命题、回顾与三条输入}\label{sec:intro}
+
+\subsection{讲者的目标：一份带条件的 outline}
+
+黑板左上方，讲者写下本讲唯一的目标和唯一的“进料”来源：
+\[
+\text{Goal: Outline the proof of dR GLC.}\qquad
+\text{Uses some input from the theory of KM localization.}
+\]
+\ev{t=00:01:45}{YL04-B002}{high}{board_read}；稍后的更近取景逐词相同 \ev{t=00:02:30}{YL04-B003}{high}{board_read}。这里的 dR GLC 是 de Rham 设定下的几何 Langlands 猜想；KM localization 指 Kac--Moody localization。本稿不重述该猜想的完整陈述，只沿着讲者已经化约好的命题走。
+
+上一讲把猜想化成了下面这句关于一个代数的单位映射的话：
+\[
+\eta\colon\ \mathcal O_{\mathcal L_{\check G}}\longrightarrow A_G
+\quad\text{是同构.}
+\]
+\ev{t=00:07:30}{YL04-B004}{medium}{board_read}。讲者说，这就是“reduced GLC”。因此本稿的任务是解释：在一个结合代数 $A_G$ 上，为什么“单位映射 $\eta$ 是同构”这一句浓缩了 GLC 的 de Rham 情形，以及讲者怎样从三条称为“input”的事实把它推出来。
+
+必须一开始就把边界说清：这是一份 \emph{outline}。三条 input（\S\ref{subsec:inputs}）只被引用，本讲不证；它们“都由 Kac--Moody localization 证明” \ev{t=00:13:46}{b024}{high}{speaker_stated}；几何输入 a) 与 c)（\S\ref{sec:geom}）同样只被引用；Riemann--Hilbert 等属于标准事实（\texttt{external\_standard}）。讲者在讲内真正给出的是：从这些输入到“$\eta$ 是同构”的推导，以及输入 b)（可约 locus 的余维界）的证明。这不是一份无条件的 GLC 证明。
+
+\subsection{\texorpdfstring{回顾：谱作用、Poincaré 对象与 $A_G$}{回顾：谱作用、Poincaré 对象与 AG}}
+
+讲者先回忆上一次讲的内容。设 $X$ 是光滑射影曲线，$G$ 是约化群，$\check G$ 是其 Langlands 对偶群，$\Bun_G$ 是 $G$-丛的模叠。谱侧有 de Rham 局部系统的模空间 $\mathcal L_{\check G}$。上一次讲了二件事。
+
+第一，$\QC(\mathcal L_{\check G})$ 在 $\Dmod(\Bun_G)$ 上有“谱作用”（spectral action）。由此得到一个函子
+\[
+L_G^{\mathrm{coarse}}\colon\ \Dmod(\Bun_G)\longrightarrow \IndCoh_{\Nilp}(\mathcal L_{\check G}),
+\]
+讲者称之为粗 Langlands 函子；它可看作以 Poincaré 对象为“内部 Hom”的内自同态。这里的 $\IndCoh_{\Nilp}$ 不是装饰：它的下标 $\Nilp$ 会在 \S\ref{subsec:nilp} 的问答里被专门强调。
+
+第二，令 $\Poin_c$ 为 Poincaré 对象（讲者说它也叫 Whittaker sheaf），并令
+\[
+A_G\;:=\;L_G^{\mathrm{coarse}}(\Poin_c)\;=\;\underline{\End}(\Poin_c)
+\;\in\;\QC(\mathcal L_{\check G}).
+\]
+按构造，$A_G$ 是 $\QC(\mathcal L_{\check G})$ 中的结合代数；其上再取结合代数的单位映射 $\eta\colon\mathcal O\to A_G$。讲者说，$\Poin_c$ 的选取“最终在等价下应当对应 $\mathcal O$”；上一次讲的就是把 GLC 化到 $\eta$ 为同构这一句。
+
+一个记号上的诚实说明：板书把 $A_G$ 写成 $L_G(\Poin_c)=\underline{\End}(\Poin_c)$，但 $L_G$ 与 $\End$ 的上标、$\Poin$ 的下标写得毛糙，原帧并不稳定。本稿写作 $L_G^{\mathrm{coarse}}$ 与 $\Poin_c$ 是沿用讲者的口述叫法，不把那些上标当作已逐字读定的公式。凡此处仅作回顾的等式，都按 medium 对待。
+
+讲者顺带解释了“coarse”一词：这个函子落在 $\IndCoh_{\Nilp}(\mathcal L_{\check G})$ 里，而讲者说它“满射到 quasi-coherent sheaves 那一边”。这个“粗”字不是本稿要展开的技术点：读者只需知道 $L_G^{\mathrm{coarse}}$ 与 $A_G$ 是一组已经就位的对象，本讲不重复它们的构造。
+
+\subsection{化简假设与上次留下的标量截面}
+
+讲者接着说，他先加一些 simplifying assumptions，后面还会再加一条。前两条是
+\[
+G\ \text{adjoint}\iff\check G\ \text{s.c.};\qquad g=g(X)\ge2 .
+\]
+\ev{t=00:09:00}{YL04-B007}{high}{board_read}。同一块板上还写着
+\[
+\text{Then last time:}\quad \Gamma(A_G)=k .
+\]
+讲者说这是 de Rham 设定的一种 special feature：$A_G$ 的整体截面只有标量 \ev{t=00:08:03}{b015}{high}{speaker_stated}。他随即说，这在 Betti 世界不可能成立；讲者提到一篇非常接近这个结果的论文，但没有给出可核的精确出处，本稿不据此作任何归属。这个等式将在 \S\ref{sec:geom} 的 $n=1$ 处用到。
+
+讲者在本讲稍后又增添了一条看似孤立的假设：
+\[
+\text{if }g=2,\quad \check G\ \text{has no }\SL_2\text{ factors.}
+\]
+\ev{t=00:55:30}{YL04-B023}{high}{board_read}。他自己解释：$G$ adjoint 时 $G$ 是单群的乘积，这条就是不想 $G$ 恰为 $\PGL_2$ 的 $g=2$ 情形。它看起来像一个技术性的小例外，实则要在 \S\ref{sec:dimb} 的维数账里才真正咬住：$g=2$ 时，最后的不等式只留 $|N_P|=1$ 这一种可能，而板上写明 $|N_P|=1$ 会迫使 $G$ 有 $\SL_2$ 因子。讲者当时说“我总是觉得这很好笑，论证恰好在这个情形不 work”。
+
+\subsection{三条输入}\label{subsec:inputs}
+
+开场之后最重要的板书是三条 input。按原板读为
+\[
+\begin{aligned}
+\text{Input:}\quad
+1)&\quad \eta\big|_{\mathcal L_{\check G}^{\mathrm{red'ble}}}\ \text{is an isomorphism};\\
+2)&\quad A_{G,\irred}:=A_G\big|_{\mathcal L_{\check G}^{\irred}}\ \text{is a perfect cplx};\\
+3)&\quad A_{G,\irred}\ \text{admits a flat }\nabla\text{ with reg.\ sings.}
+\end{aligned}
+\]
+\ev{t=00:14:09}{YL04-B008}{high}{board_read}（同一板面的第二时点 \ev{t=00:14:18}{YL04-B009}{medium}{board_read} 互证）。逐项读：$\mathcal L_{\check G}^{\red}$（板写作 red'ble）是可约局部系统的闭子栈；$\mathcal L_{\check G}^{\irred}$ 是不可约局部系统；$A_{G,\irred}$ 是 $A_G$ 到不可约部分的限制；\texttt{cplx} 是 complex 的缩写，\texttt{w/ reg.\ sings.} 是 with regular singularities。三条都由 Kac--Moody localization 证明。
+
+这里要分清三种不同性质的话：第 1 条说的是“$\eta$ 在可约 locus 上已经同构”，这是我们最终要的全同构的一半；第 2 条是有限性（perfect complex）；第 3 条给这个 perfect complex 额外的微分方程结构（带正则奇点的平坦联络）。后面 \S\ref{sec:tstruct} 会只用 $1$--$3$ 里的 $2$ 与“逐点次数 0”推出向量丛；\S\ref{sec:geom} 会把 $1$ 与 $3$ 分别用在“$A_G$ 与 $\mathcal O$ 在可约 locus 上相等”和“$A_{G,\irred}$ 是若干个 $\mathcal O$ 的直和”这两步。哪个假设用在哪里，后文会一一交代。
+
+\subsection{这些输入从何而来：Kac--Moody localization 的“实际用法”}\label{subsec:km}
+
+讲者说，他不太愿意在讲台上展开这些输入的证明；但他花了几分钟说明它们各自的来路，因为“Kac--Moody localization 究竟给了我们什么”正是这场报告想澄清的事。
+
+\paragraph{第 1 条 = Eisenstein 级数的完整理论.}
+讲者说，第一条其实是在说“与 Eisenstein 级数相容的整套理论”：上回讲了 Langlands 函子为什么应当与 Eisenstein 级数相容（形式伴随）；但没有讲为何它与常数项也相容。“那是一个相当微妙的断言”；他们在文章里是通过在 Kac--Moody localized objects 上分别算两边，再从那里推广来证明的 \ev{t=00:14:34}{b025}{high}{speaker_stated}。换句话说：可约 locus 上的同构并不是形式推导直接掉下来的，它把关于 Eisenstein 级数的困难全装了进去。
+
+\paragraph{第 2 条：有限性与 Opers.}
+讲者说，第二条的大意是：从一个适当的范畴到 $\QC(\mathcal L_{\check G}^{\irred})$ 的函子保持紧对象；算它在 Kac--Moody localized objects 上的值，得到的公式牵涉到 Opers，而 Opers 在 $\mathcal L_{\check G}^{\irred}$ 上是 proper 的。讲者没有把这条的证明展开。
+
+\paragraph{第 3 条：奇怪几何上的相对同调.}
+讲者说，第三条来自某个把 $A_G$ 写成“巨大的 Opers 空间”上同调的公式；这个空间取在曲线的 generic point、系数取对偶化层，其几何“如此之怪”，以至于它的 pushforward 与 de Rham pushforward 恰好相同，于是得到的是相对同调，从而带上正则奇点的平坦联络。这些只作来路说明；公式本身本讲没有在黑板上写定，本稿也不拿它推理。
+
+\paragraph{讲者的态度.}
+讲者反复说，Kac--Moody localization 在这场证明里的用法比流行的口号要“idiosyncratic”得多，甚至与许多关于它“应当怎么用”的智慧正交。他半开玩笑地总结：不是“用 KM localization 造一个 Hecke eigensheaf，然后证明关于它的一堆事”，而是拿它的很粗的信息。他也提到有一个正在进行的项目试图绕开 KM localization；这属于口头评论，本稿不引具体人名。
+
+\subsection{第一轮问答：曲线上的群概形、de Rham 的特殊性、三条输入的关系}
+
+讲者列完三条输入后的问答里，有三个值得留下的澄清。
+
+\paragraph{能不能把 $G$ 换成曲线上的群概形.}
+有人问：能否把结论推广到 $G$ 是曲线上的 reductive group scheme？讲者说没有认真想过；他说在算术 Langlands 里，这种情形会出现不少有趣的现象，也可能有让人困惑的地方；但在代数闭域上的曲线上，每个 reductive group scheme 都是 quasi-split 的，所以他预期新现象不会太多，并笑说这会是一个好项目，但要“重写 2000 页”。他补了一句：他们这篇文章若要超出 adjoint 的情形，实际用的是 twisted 版本；那与这里简化的问题“稍微正交、但不完全简化”。这些都是讲者的看法，不是本讲的定理。
+
+\paragraph{$\Gamma(A_G)=k$ 要不要另证.}
+有人问这个标量截面是不是要另证。讲者说不用：它是上面化约的推论（a posteriori），不是额外的输入；他再次强调这是 de Rham 设定很特殊的一点，在 Betti 世界不可能成立；有人追问有没有先验的证明，他提到一篇非常接近的论文，但没有在黑板上给出出处。本稿只用 $\Gamma(A_G)=k$ 作为“上次留下的等式”，不在这一处替讲者补证明。
+
+\paragraph{3) 是否蕴含 2).}
+有人问 3)（带正则奇点的平坦联络）是否蕴含 2)（perfect complex）。讲者说不是：在经典意义下向量丛当然没有问题，但有正则奇点的 D-模不一定是向量丛。这三条输入是彼此独立的假设，不是一个能推出另一个的链条。
+
+\paragraph{不可约 locus 是不是“一堆点”.}
+有人问不可约局部系统是否只是离散的一堆点。讲者说不是：它是连通的，而且比连通更强，是（Betti 意义下）单连通的——这正是输入 c) 里要说的。他顺便澄清：$\mathcal L_{\check G}$ 本身有多个连通分支，例如 $\PGL_2$ 时有两个；对半单群，不可约分支、连通分支与 $\Bun_G$ 的连通分支是同一组（他归于 BD）；而一侧连通分支的分解对应另一侧中心的作用。这段问答是 c) 所需的直观，说明“单连通”不是一句空话。
+
+\subsection{\texorpdfstring{插问：为什么要 $\IndCoh_{\Nilp}$，以及“过滤还是直和”}{插问：为什么要 IndCoh-Nilp，以及“过滤还是直和”}}\label{subsec:nilp}
+
+讲者讲完三条输入后，问答持续了十多分钟，当中几个问题正好澄清了这套论证为什么长这个样。
+
+\paragraph{形式伴随做到哪一步.}
+有人问：上次不是用形式伴随把与 Eisenstein 级数的相容性“化掉”了吗，为何现在又说要算常数项？讲者说，形式操作确实可以把 $\Hom(\Poin,\Eis(-))$ 化到 $\Poin$ 的常数项等等；但真正要证的是那张图与常数项 functor 可交换。常数项 functor 按定义会杀掉 cuspidal 对象，所以只需在 Eisenstein 型对象上验证；到那时问题就变成“$\Eis$ 的常数项等于某物”，用他的话说就是“$A$ equals $A$”。在函数的世界这是 Weyl 群分层上的求和；到了层论的世界，Weyl 群分层只给一个 filtration，不能当作 direct sum，扩张问题立即出现。讲者说 Kac--Moody localized objects 的用处就在于绕开这个扩张问题：在那里不必操心了。他甚至说，从纯化论者看这也许是“wrong way to fix the problem, but it gets the job done”。
+
+\paragraph{为什么必须是 $\IndCoh_{\Nilp}$.}
+讲者解释：如果把常值层送到 $\QC$ 一侧再取 Whittaker 系数，你会得到 $0$，因为它没有非零的 Whittaker 系数；但若先取常数项再取 Whittaker 系数，得到的不是 $0$。所以不能把 $\IndCoh_{\Nilp}$ 换成 $\QC$。他又说，对环面 $\IndCoh_{\Nilp}$ 与 $\QC$ 没有区别——这也说明为什么这不是一个可以含糊过去的技术点。
+
+\paragraph{“三类构造”的经验法则.}
+讲者一边在板上画图，一边说他有一个没有概念解释的经验法则：一般理论擅长理解 Hecke 对称性与若干类构造的交互，也擅长算不同类对象之间的 Hom，并把它们化到局部计算加局部到整体的构造。板上这张图我们只读到了上半：顶行是 $\Dmod(\Bun_G)\supset\mathrm{Hecke}$，并有 $\Eis$、$\Poin$、KM-loc.\ 三支标签，以及 $\Dmod(\Bun_M)\xrightarrow{\Eis}\Dmod(\Bun_G)$ 这一段。下半部的函子、上下标和竖排小标签因擦改与连笔没有读全（\ev{t=00:21:30}{YL04-B012}{low}{board_read}，low，仅作定位）；本稿不重画一张“完整的图”，也不拿它作为证明的步骤。
+
+\subsection{路线图}
+
+把后面五节的分工一次说清：
+
+\begin{itemize}
+\item \S\ref{sec:tstruct}（证明 A）：用 $t$-结构与两条引用来的结果，逐点证明 $A_{G,\sigma}$ 集中在余次数 0；再用输入 2 的 perfect 性得 $A_{G,\irred}$ 是向量丛。
+\item \S\ref{sec:geom}（几何输入与主证明）：用输入 3 与 c) 得 $A_{G,\irred}\cong\mathcal O^{\oplus n}$；用三角、Cohen--Macaulay、codim $\ge2$ 得 $H^0$ 比较；用 $\Gamma(A_G)=k$ 推出 $n=1$，再逐点检验 $\eta$ 是同构。
+\item \S\ref{sec:quasis}--\S\ref{sec:dimb}（输入 b) 的证明）：先建立拟光滑导出概形的 Krull 维数与虚拟维数这套机器，再对 $\mathcal L_P\to\mathcal L_M$ 算纤维、分层、消项，得到 $2\le(2g-3)|N_P|$。$g=2$ 的例外正由那条额外假设排除。
+\item \S\ref{sec:c}（输入 c) 的注记与收束）：稳定丛的余维、$\pi_1$ 与单连通，以及全讲的依赖边界。
+\end{itemize}
+
+读完 \S\ref{sec:geom}，若接受三条输入与 a)、c)，就应能复述主证明；\S\ref{sec:quasis}--\S\ref{sec:dimb} 则是讲者在本讲里真正写出的计算，建议拿纸笔跟着算一次（\S\ref{sec:selftest} 留有整理者编写的自测）。
+
+% ============================================================
+% §2 证明 A：t-结构
+% ============================================================
+\section{\texorpdfstring{证明 A：$t$-结构、Whittaker 系数的正合性与向量丛}{证明 A：t-结构、Whittaker 系数的正合性与向量丛}}\label{sec:tstruct}
+
+\subsection{先化到逐点次数 0}
+
+讲者说，这一步要证明 $A_{G,\irred}$ “其实是一个向量丛”：不只是 perfect complex，而是货真价实的向量丛，没有余次数移位，也没有别的余调 \ev{t=00:31:33}{b056}{high}{speaker_stated}。做法是把它逐点化：
+
+\begin{align*}
+&\text{Outline of the argument: Enough to show}\\
+&\forall\sigma\in\mathcal L_{\check G}^{\irred}(k),\qquad
+A_{G,\sigma}:=i_\sigma^*(A_G)\ \text{is in cohomological degree }0.
+\end{align*}
+\ev{t=00:33:30}{YL04-B015}{medium}{board_read}；板书末尾还写了“Can do this via GRT”。这里 $\sigma$ 是一个 $k$-值不可约局部系统，$i_\sigma$ 是它在模空间中的取值点，$A_{G,\sigma}$ 就是 $A_G$ 在该点的纤维。原板上 $i_\sigma$ 的上标是星形还是叹形不完全确定（可能是 $i_\sigma^!$）；本稿按 $i_\sigma^*$ 写，并一律保留这个 medium 的疑点。
+
+为什么“逐点次数 0”足够？这用到输入 2) 的 perfect 性以及“perfect 且所有纤维集中在余次数 0 的复形就是向量丛”这一标准事实。讲者把它留作显然；本稿在 \S\ref{subsec:vbfiber} 把这一步单独写清楚（整理者按 E5）。目前只需知道：本节余下的全部力气，都花在证明 $A_{G,\sigma}$ 的余次数只能是 0。
+
+\subsection{\texorpdfstring{Hecke 本征层、Whittaker 系数与 $\Shv_{N,\mathrm{nilp}}$}{Hecke 本征层、Whittaker 系数与 Shv(N,nilp)}}\label{subsec:hecke}
+
+讲者用如下 $\QC(\mathcal L_{\check G})$-线性张量积来定义 $\sigma$ 处的“Hecke 本征层”范畴：
+\[
+\Hecke_\sigma\;:=\;\Dmod(\Bun_G)\otimes_{\QC(\mathcal L_{\check G})}\Vect
+\;=\;\Dmod(\Bun_G)\otimes^{\mathbb L}_{\QC(\mathcal L_{\check G})}\Vect .
+\]
+\ev{t=00:35:15}{YL04-B016}{medium}{board_read}；这里右端的 $\Vect$ 是经 $i_\sigma^*$ 拉回到 $\sigma$ 点的，等价地，“在 $\sigma$ 处张量”。讲者说这就是 last time 讨论过的 category of Hecke eigensheaves。
+
+按上一次的讨论（不可约的世界里可以忘掉 Eisenstein 型的对象），这个范畴“就是”$A_{G,\sigma}$-模范畴：
+\[
+A_{G,\sigma}\text{-}\mathrm{mod}\;\simeq\;\Hecke_\sigma,
+\qquad
+\ob\colon\Hecke_\sigma\to\Vect\ \text{等于 Whittaker 系数函子.}
+\]
+\ev{t=00:34:27}{b060}{high}{speaker_stated}。这里 $\ob$ 是忘记 $A_{G,\sigma}$-模结构到向量空间的函子。讲者特意指出：这里的等同不是抽象的，$\ob$ 就是 Whittaker 系数函子；这是后面“用 $t$-结构夹住次数”的入口。
+
+\paragraph{它不是字面上的“商范畴”.}
+有人在问答里问：这里 Hecke 本征层是不是 $\Dmod(\Bun_G)$ 的一个 quotient？讲者不愿意用这个字面说法。他给了一幅更准确的图像：$\Dmod(\Bun_G)$ 是一类“生活在 $\mathcal L_{\check G}$ 上”的范畴，而 Hecke 本征层就是它在点 $\sigma$ 处的纤维；在这个设定里既可以 restrict，也可以 induce。所以本稿只把 $\Hecke_\sigma$ 当作张量积定义出来的模型，不把它叫作 $\Dmod(\Bun_G)$ 的商。这个区分对后文没有技术影响，但能防止把“取纤维”误读成“模掉一个理想”。
+
+接下来，Hecke 本征层“落在幂零奇点支撑的层里”：
+\[
+\Hecke_\sigma\longrightarrow \Shv_{N,\mathrm{nilp}}\subset\Dmod(\Bun_G).
+\]
+\ev{t=00:36:00}{YL04-B017}{high}{board_read}。$\Shv_{N,\mathrm{nilp}}$ 是 singular support 落在幂零锥中的（D-模）层构成的子范畴，$\mathrm{nilp}$ 照板书下标写。讲者说：一个真实局部系统（一个 $k$-点）的 Hecke 本征层必定穿过这个子范畴。于是 Whittaker 系数函子也穿过它。
+
+\subsection{\texorpdfstring{两条引用结果：正合性与 $\Poin_!=\Poin_*$}{两条引用结果：正合性与 Poin! = Poin*}}
+
+现在讲者引两条（都是别人的）结果。
+
+\paragraph{（甲） Whittaker 系数在 $\Shv_{N,\mathrm{nilp}}$ 上正合.}
+板上写
+\[
+\Hecke_\sigma\to\Shv_{N,\mathrm{nilp}}\subset\Dmod(\Bun_G)
+\xrightarrow{\coeff_*}\Vect,
+\]
+并注“$\coeff_*$ is exact on $\Shv_{N,\mathrm{nilp}}$”且“$\coeff_*=\coeff_!$”，旁边还有小字“using upper $*$ lower $!$” \ev{t=00:38:00}{YL04-B018}{medium}{board_read}。讲者把它归于 Kevin Lin，并说这可以用 AGKRRV 的理论加上 Kevin 的论文很快地看出来；他又说这体现了“Whittaker coefficients are microlocal”，并提到另有他人的证明（Nadler--Taylor）。这一条我们记为 （甲）。
+
+\paragraph{（乙） $\Poin_!=\Poin_*$，差一个 Eisenstein error.}
+板上写
+\[
+\Poin_!=\Poin_*\quad\text{up to Eisenstein “error”}
+\;\Longrightarrow\;
+\ob^R=\ob^L
+\;\Longrightarrow\;
+A_{G,\sigma}\ \text{is in degs}\ge0\ \text{too}.
+\]
+\ev{t=00:45:15}{YL04-B021}{high}{board_read}（同一板的更早时点 \ev{t=00:45:15}{YL04-B020}{medium}{board_read} 互证）。这里是 $\Poin_!$ 与 $\Poin_*$：用 upper $*$ lower $!$ 定义的那一个与另一个定义，讲者口述说它的相等要在 cuspidal 世界里读，并带“Eisenstein error”这个带引号的词。这条我们记为 （乙）。
+
+\paragraph{移位与“error”的诚实说明.}
+（甲） 与 （乙） 的板上陈述都省去了一些余次数移位。讲者口述说：这些移位都是偶数的，可以在归一化时一次抹掉；而在写下来的论证里他一律按 shift 已归一化处理。（乙） 中的“Eisenstein error”没有在板上给出定义，本稿按原词照录，不把它扩写成一个新定理。下面用到的，是从 （甲）、（乙） 到结论的“方向”，不是上面这些没有读定的移位。
+
+\subsection{\texorpdfstring{用 $t$-结构把次数夹住}{用 t-结构把次数夹住}}
+
+\paragraph{先得“$\le0$”.}
+板上写：
+\[
+A_{G,\sigma}\text{-}\mathrm{mod}=\Hecke_\sigma;\qquad
+\ob\colon\Hecke_\sigma\to\Vect\ \text{is $t$-exact}
+\;\Longrightarrow\;
+A_{G,\sigma}\ \text{is in degs}\le0.
+\]
+\ev{t=00:43:30}{YL04-B019}{medium}{board_read}。讲者说：（甲） 的正合性给了 $\Hecke_\sigma$ 一个 $t$-结构，使得忘记函子 $\ob$ 是 $t$-恰当的 \ev{t=00:41:48}{b072}{high}{speaker_stated}。这说明为什么“正合”这三个字这样值钱：正合性把 $\ob$ 变成 $t$-正合，于是 $\ob$ 的左伴随的右正合性便把 $A_{G,\sigma}$ 推到非正次数。
+
+\zb{把这句话写成推导（E4）：在 $A_{G,\sigma}$-模范畴中，正则模 $A_{G,\sigma}$ 是自由模 $A_{G,\sigma}\otimes_k k$，也就是忘记函子 $\ob$ 的左伴随 $L$ 作用在 $k$ 上的像：$L(k)=A_{G,\sigma}$。若 $\ob$ 是 $t$-正合的，则其左伴随 $L$ 是右 $t$-正合的，于是 $L$ 保持 $\mathcal D^{\le0}$。而 $k$ 在余次数 0，故 $A_{G,\sigma}=L(k)\in\mathcal D^{\le0}$。这就是板上一行的完整内容。}
+
+\paragraph{再用 （乙） 得“$\ge0$”.}
+讲者口述展开 （乙） 的含义 \ev{t=00:43:34}{b075}{high}{speaker_stated}--\ev{t=00:44:21}{b077}{high}{speaker_stated}：$\coeff_*$ 有右伴随，由 $\Poin_*$ 给出；而 $\Poin_!$ 给出左伴随一侧。等式 $\Poin_!=\Poin_*$（在不可约的 $\sigma$ 上，up to Eisenstein error）说这两侧可以用同一个对象来算，换成板上的话就是 $\ob^R=\ob^L$。于是 $\ob$ 的左伴随 $L$ 同时也是右伴随，$L$ 便是左正合的；它保持 $\mathcal D^{\ge0}$。同样 $k\in\mathcal D^{\ge0}$，故 $A_{G,\sigma}=L(k)\in\mathcal D^{\ge0}$。
+
+两边合起来：$A_{G,\sigma}$ 的余调只允许在余次数 0。这里要再强调一次：这是“在把偶移位归一化之后”的结论，而“exact on $\Shv_{N,\mathrm{nilp}}$”与“$\Poin_!=\Poin_*$ up to Eisenstein error”都是引用结果，不是本讲给出的证明。本讲给的是从它们到“次数 0”的这两步 $t$-结构论证。
+
+\subsection{从逐点次数 0 到向量丛}\label{subsec:vbfiber}
+
+\zb{这一步讲者只用口述带过（“所以 $A_{G,\irred}$ 就是向量丛了”）；这里把标准的连接补出。设 $F=A_{G,\irred}$，它在 $\mathcal L_{\check G}^{\irred}$ 上 perfect（输入 2），且对每个几何点 $x$（$k$ 代数闭、$X$ 有限型），$F_x:=F\otimes^{\mathbb L}k(x)$ 的余调只在余次数 0。下面引理 B 的极小复形论证给出：$F$ 在每点局部拟同构于一个放在余次数 0 的有限自由模，因而是向量丛。}
+
+本段所需的背景是：$\mathcal L_{\check G}^{\irred}$ 光滑。讲者说这是变形理论给的 \ev{t=00:53:32}{b090}{high}{speaker_stated}；否则“perfect complex 在每点的纤维”这句话也要更小心。这里我们只需要那个光滑性，而不需要它的证明。于是 \S\ref{sec:geom} 的起点就绪：
+
+\medskip
+\noindent\textbf{结论（证明 A）.}\ $A_{G,\irred}$ 是 $\mathcal L_{\check G}^{\irred}$ 上的向量丛（集中在余次数 0）。
+\medskip
+
+\subsection{两个标准小引理（整理者补）}
+
+为使上面用到的两步有可以独立核对的形状，这里把它们写成标准陈述；它们都是 \texttt{editor\_derived}，不是讲者的新断言。
+
+\paragraph{引理 A（$t$-结构的夹逼，对应 E4）.}
+设 $\mathcal C$ 是 $k$-线性的稳定范畴，带有 $t$-结构；$F\colon\mathcal C\to\mathcal D(k)$ 是 $t$-正合函子，且有左伴随 $L$、右伴随 $R$。则 $L$ 右 $t$-正合、$R$ 左 $t$-正合。若又把 $R$ 与 $L$ 认同，则 $L$ 也左 $t$-正合；特别地 $L(k)$ 同时属于 $\mathcal D^{\le0}$ 与 $\mathcal D^{\ge0}$。
+
+这是 $t$-结构与伴随的标准事实：$t$-正合函子的左伴随必右 $t$-正合，右伴随必左 $t$-正合。在 \S\ref{subsec:hecke} 的设定里 $\mathcal C=A_{G,\sigma}\text{-}\mathrm{mod}\simeq\Hecke_\sigma$，$F=\ob$，$L(k)=A_{G,\sigma}$（正则模）。（甲） 的正合性给 $\ob$ 以 $t$-正合性，于是 $A_{G,\sigma}\in\mathcal D^{\le0}$；又 （乙）（$\Poin_!=\Poin_*$，up to Eisenstein error）把右伴随认成左伴随，于是 $A_{G,\sigma}\in\mathcal D^{\ge0}$。这就是 \S\ref{sec:tstruct} 里“夹住次数”的全部机制。
+
+\paragraph{引理 B（逐点次数 0 的 perfect complex，对应 E5）.}
+设 $X$ 是代数闭域 $k$ 上的有限型概形（或对本题这种光滑 DM 栈，在其光滑覆盖上逐块读），$F\in\mathrm{Perf}(X)$。若对每个几何点 $x$，$F_x:=F\otimes^{\mathbb L}k(x)$ 的余调都只集中在 0，则 $F$ 在 $\mathcal D(X)$ 中拟同构于一个放在余次数 0 的向量丛。
+
+证明：取 $x\in X$ 的局部环 $R=\mathcal O_{X,x}$。$F$ 在 $x$ 的 stalk 可由一个有界有限自由 $R$-复形 $E^\bullet$ 表示（perfect 的定义）；对这样的复形反复消去可缩直和项，可取到极小复形：其微分都落在极大理想 $\mathfrak m$ 中。此时 $E^\bullet\otimes_R k(x)$ 的微分全为 0，故
+\[
+H^i(F_x)\cong E^i\otimes_R k(x),\qquad \dim_{k(x)}H^i(F_x)=\operatorname{rank}_R E^i .
+\]
+按假设，右边对 $i\ne0$ 为 0，故 $E^i=0$（$i\ne0$）；于是 $F$ 在 $x$ 的局部拟同构于自由模 $E^0$ 放在余次数 0。对每点如此，便得到向量丛。等价的标准说法是：perfect complex 的 tor 振幅可由所有几何点的纤维检测；所有纤维都在 $[0,0]$ 即 tor 振幅 $[0,0]$（=\,$\operatorname{Perf}$ 中放在次数 0 的有限局部自由层）。这里用到的是 perfect、$X$ 有限型、$k$ 代数闭、所有几何点；只检查少数 $k$-点不够。$X$ 的光滑性不是引理的核心，但本题的 $X=\mathcal L_{\check G}^{\irred}$ 光滑。
+
+这两条引理是纯标准事实；讲者本人在黑板上只写了结论行。把它们写出来，是为了读者能把“$t$-exact $\Rightarrow$ 次数 0”与“逐点次数 0 $\Rightarrow$ 向量丛”两步当作可检查的推导，而不是当作气氛。
+
+% ============================================================
+% §3 几何输入与主证明
+% ============================================================
+\section{\texorpdfstring{几何输入与主证明：三角、Cohen--Macaulay 与 $n=1$}{几何输入与主证明：三角、Cohen-Macaulay 与 n=1}}\label{sec:geom}
+
+上一节把 $A_{G,\irred}$ 证成了向量丛。要把这个向量丛“认出来”并回到 $\eta$，讲者要再用三条关于 $\mathcal L_{\check G}$ 的几何输入，以及 $A_G$ 的整体截面。
+
+\subsection{几何输入 a)、b)、c)}
+
+进入主证明之前，讲者在黑板右栏写下“Geometry of $\mathcal L_G$”一组 statements（此处 $\mathcal L_G$ 仍是谱侧 $\mathcal L_{\check G}$ 的板书写法）：
+
+\begin{enumerate}
+\item[\textup{a)}] $\mathcal L_{\check G}$ is classical lci ($\Leftrightarrow$ classical quasi-smooth); $\mathcal O$ is in cohomological degree $0$;
+\item[\textup{b)}] $\mathcal L_{\check G}^{\red}\subset\mathcal L_{\check G}$ has codim $\ge2$ (uses our new hypothesis);
+\item[\textup{c)}] $\mathcal L_{\check G}^{\irred}$ is simply-connected (in Betti sense) (also uses our new hypothesis).
+\end{enumerate}
+
+a) 见 \ev{t=00:55:30}{YL04-B023}{high}{board_read}，b) 见 \ev{t=00:58:15}{YL04-B024}{high}{board_read}，c) 见 \ev{t=00:59:15}{YL04-B025}{high}{board_read}。这里 \emph{classical} 的意思，按讲者的口述，就是结构层 $\mathcal O$ 集中在余次数 0（没有导出结构）。c) 后面特意补了 “in Betti sense”；讲者说，这是因为要经由正则奇点与 Riemann--Hilbert 把 de Rham 的局部系统看成 Betti 的局部系统，再谈单连通；括号里的 “also uses our new hypothesis” 即 $g=2\Rightarrow\check G$ 无 $\SL_2$ 因子。
+
+这三条里，哪一条用在哪里，值得先摆出来：a) 用来把 $\mathcal L_{\check G}$ 变成 Cohen--Macaulay 的，从而可用局部上同调的次数下界；b) 给出那个下界里的 codimension $\ge2$；c) 用来把带正则奇点平坦联络的向量丛化成 $\mathcal O^{\oplus n}$。a) 与 c) 本讲只引用；b) 是本讲要证的（\S\ref{sec:quasis}--\S\ref{sec:dimb}）。
+
+讲者说，这个论证真正用到的是从 de Rham 到 Higgs 的退化，并说自己不知道 Betti 情形的直接证明。板底另有一行很小的署名注，提到 Hitchin 映射的平坦性与 Higgs 退化；但字太小、人名不可靠，未入逐字板读，本稿不引用它。讲者还说，a) 里的 quasi-smooth 是一个“很容易检查”的变形论条件；在这里它归结为曲线上 de Rham 上同调只出现在次数 0、1、2 \ev{t=00:54:10}{b091}{high}{speaker_stated}。这些只帮助理解 a) 为什么可信；本稿不把 a) 当作已经证明的事实使用到 b) 以外的任何地方。
+
+\subsection{局部上同调的三角}
+
+令 $j\colon\mathcal L_{\check G}^{\irred}\to\mathcal L_{\check G}$ 为不可约部分的嵌入，$\mathcal L_{\check G}^{\red}$ 为可约部分的闭子栈。讲者在板上写下一个三角：
+\[
+\underbrace{\text{local cohom.\ of }A_G\text{ along }\mathcal L_{\check G}^{\red}\subset\mathcal L_{\check G}}
+\longrightarrow A_G\longrightarrow j_*(A_{G,\irred}).
+\]
+\ev{t=01:01:45}{YL04-B026}{medium}{board_read}。最左边那一项在拍照时已被粉笔擦改，字形重叠，不能逐字读出；板上在它下面只写了说明语“local cohom.\ of $A_G$ along $\mathcal L_{\check G}^{\red}$”。本稿只用这句说明语，并给它一个自己的缩写 $C_{\red}$；不把它写成 $i^!i_*$ 或任何精确的函子式。读者应把 $C_{\red}$ 想成“沿可约 locus 取 $A_G$ 的局部上同调”得到的那个复形。三角本身是精确的（讲者口述；黑板两端箭头的画法比较随意，只按集合关系读）。
+
+接着讲者把前面几条输入接进来。由输入 1)，$\eta$ 在 $\mathcal L_{\check G}^{\red}$ 上已是同构，故 $A_G$ 与 $\mathcal O$ 在可约 locus 上相同；于是沿可约 locus 的局部上同调也相同。板上把这写成
+\[
+i^!A_G=i^!\mathcal O_{\mathcal L_{\check G}}\qquad(\text{by Eisenstein theory}),
+\]
+\ev{t=01:10:15}{YL04-B028}{medium}{board_read}。这里 $i^!$ 是板书用的对偶写法（上标叹号）；它与上面三角里局部上同调的最左项是同一回事的两个写法，原板没有给出精确的等同记号，本稿照录。讲者说这一步用的是“Eisenstein 的理论”，也就是输入 1) 的内容。
+
+\paragraph{Cohen--Macaulay 的次数下界.}
+板上接着写下一个标准事实：对 Cohen--Macaulay 簇 $Y$、闭子簇 $i\colon Z\hookrightarrow Y$，
+\[
+i^!\mathcal O_Y\ \text{is in cohomological degrees}\ \ge\operatorname{codim}Z.
+\]
+这里 $i^!\mathcal O_Y$ 正是沿 $Z$ 的局部上同调（的移置写法）。讲者说，对本讲的情形，a) 给出 $\mathcal L_{\check G}$ 是 Cohen--Macaulay（locally complete intersection 的经典交换代数事实），b) 给出 codimension $\ge2$，因此
+\[
+i^!\mathcal O_{\mathcal L_{\check G}}\ \text{is in degrees}\ \ge2.
+\]
+他特意说，这里用的是“老老实实的交换代数”，也许算是导出代数几何之外的东西。
+
+\zb{（E3，CM 次数界的二维核对。）取 $Y=\mathbb A^2$、$Z=\{0\}$。$Y$ 光滑故 Cohen--Macaulay，codim $=2$。用 $x,y$ 的 \v{C}ech 复形算局部上同调：$H^0_Z=H^1_Z=0$，而 $H^2_{(x,y)}(\mathcal O_Y)\cong R_{xy}/(R_x+R_y)\neq0$（类 $x^{-1}y^{-1}$ 给出非零元）。故 $i^!\mathcal O_Y$ 集中在余次数 2，正好等于 codim。注意：$H^2_Z(\mathcal O_Y)$ 作为 $k$-向量空间是无限维的，不能写成 $k$。这只是把标准界在 codim 2 处核一遍，不是证明 CM 定理。}
+
+\subsection{\texorpdfstring{从三角到 $H^0$ 的比较}{从三角到 H0 的比较}}
+
+现在把三角放在眼睛前面。最左项 $C_{\red}$ 的余调在余次数 $\ge2$ 上没有东西；三角的 long exact sequence 于是在低次数把 $A_G$ 与 $j_*(A_{G,\irred})$ 连起来：
+\[
+H^0(A_G)\;\cong\;H^0\bigl(j_*A_{G,\irred}\bigr).
+\]
+\ev{t=01:11:11}{b117}{high}{speaker_stated}、\ev{t=01:13:15}{YL04-B029}{medium}{board_read}。板书的下一行写
+\[
+H^0\Gamma(A_G)\;\cong\;H^0\Gamma(A_{G,\irred}),
+\]
+板上的 $H^0\Gamma$ 的 $\Gamma$ 字形与通常的 $R\Gamma$ 很难区分；本稿按可见字形照录，不擅自改写成 $R\Gamma$。要把这一步当真，须说明用哪种读法。若读作 $\Gamma\circ H^0$，就由上面层的 $H^0$ 同构直接取 $\Gamma$。若读作 $H^0R\Gamma$（下文采用这一读法），则不能只靠层的 $H^0$ 同构：$R\Gamma$ 左 $t$-正合（保持 $\mathcal D^{\ge0}$，从而保持各个 $\mathcal D^{\ge n}$），把 $R\Gamma$ 作用到三角 $C_{\red}\to A_G\to j_*A_{G,\irred}$ 上，由 $C_{\red}\in\mathcal D^{\ge2}$ 得 $R\Gamma(C_{\red})\in\mathcal D^{\ge2}$；于是长正合列给出 $H^0R\Gamma(A_G)\cong H^0R\Gamma(j_*A_{G,\irred})$。这一步的详细写法在 \S\ref{sec:geom} 末尾的“把长正合列写开”一小节。
+
+\subsection{\texorpdfstring{从 $c)$ 与 Riemann--Hilbert 得 $\mathcal O^{\oplus n}$}{从 c) 与 Riemann-Hilbert 得 O 的 n 次直和}}
+
+下一步是辨认 $A_{G,\irred}$。由输入 2)--3)，它是一个带正则奇点平坦联络的向量丛；由 c)，基 $\mathcal L_{\check G}^{\irred}$ 在 Betti 意义下单连通。在特征 0 的 de Rham 设定下（E8），Riemann--Hilbert 于是给出
+\[
+c)\ \Rightarrow\ A_{G,\irred}\cong\mathcal O_{\mathcal L_{\check G}^{\irred}}^{\oplus n}
+\qquad(\text{as quasi-coherent sheaves})
+\]
+\ev{t=01:03:30}{YL04-B027}{medium}{board_read}；板上的 “$+$Riemann--Hilbert” 小字指的正是这一步。讲者口述说：带正则奇点的平坦联络对应于基本群的表示；单连通时基本群平凡，因此向量丛只能是若干份 $\mathcal O$，联络也只能是平凡的。他只把这件事当作 \texttt{external\_standard} 的标准 RH 使用，没有在本讲证明 RH。
+
+\subsection{\texorpdfstring{用 $\Gamma(A_G)=k$ 定出 $n=1$}{用 Gamma(AG)=k 定出 n=1}}
+
+把上一段的直和代入整体截面的比较。板书写
+\[
+H^0\Gamma(A_G)\cong H^0\Gamma(A_{G,\irred})=k
+\quad(\text{last time}),\qquad
+H^0\bigl(\Gamma(\mathcal O^{\oplus n})\bigr)=k^n
+\ \Longrightarrow\ n=1.
+\]
+\ev{t=01:13:15}{YL04-B029}{medium}{board_read}；最后一步也见 \ev{t=01:12:12}{b119}{high}{speaker_stated}。理由是 $\Gamma(A_G)=k$ 是上一次留下的等式（\S\ref{sec:intro}），而 $\Gamma(\mathcal O^{\oplus n})=k^n$；$k\cong k^n$ 迫使 $n=1$。于是
+\[
+A_{G,\irred}\cong\mathcal O_{\mathcal L_{\check G}^{\irred}} .
+\]
+这一步只用到了“整体截面的数”，没有再回到可约 locus；讲者说，这正是“用可约 locus 的信息定出 $n$”的写照。他还给了一幅“谱理论”的直觉图：把 $\Hom(\Poin,\text{Hecke}\cdot\Poin)$ 看作某种内积，难以直接算；但把它在全部 Hecke functor 上“积分”，得到 1，并可按可约/不可约两块拆开，可约部分由 Eisenstein 理论管，剩下的就定出不可约部分。这是直觉，不是额外的一步证明。
+
+\subsection{\texorpdfstring{最后一步：$\eta$ 本身是同构}{最后一步：eta 本身是同构}}
+
+到这里还差一件事：$A_{G,\irred}\cong\mathcal O$ 只是拟凝聚层的抽象同构；真正要证的 $\eta\colon\mathcal O\to A_{G,\irred}$ 是给定映射，不能自动当作同构。讲者说 now what we need to show is that our actual map $\eta$ is an isomorphism。做法是逐点看：
+\[
+\text{restrict to any }\sigma\in\mathcal L_{\check G}^{\irred};\qquad
+\text{map of algebras }k\longrightarrow A_{G,\sigma}\ \text{(1-dim'l alg.) is iso.}
+\]
+\ev{t=01:13:45}{YL04-B030}{medium}{board_read}。由于 $A_{G,\irred}$ 是秩 $n=1$ 的向量丛，纤维 $A_{G,\sigma}$ 是一维的 $k$-代数；从 $k$ 出发的保单位 $k$-代数映射只有“乘以标量”这一种，而目标是一维的，因此它必为同构。于是 $\eta$ 在不可约 locus 的每一点都是同构；作为线丛之间的映射，它便是同构。再结合输入 1)（$\eta$ 在可约 locus 上同构），而 $\mathcal L_{\check G}=\mathcal L_{\check G}^{\red}\cup\mathcal L_{\check G}^{\irred}$，便得到全局的
+\[
+\eta\colon\mathcal O_{\mathcal L_{\check G}}\xrightarrow{\ \sim\ }A_G .
+\]
+这就是 reduced GLC 的结论；讲者说“一旦到了这里，基本上就做完了”。
+
+\zb{（E1）全局拼接是整理者补的标准一步：两个 locus 覆盖 $\mathcal L_{\check G}$，$\eta$ 在每一点（或在两个可检查的局部上）为同构，故 $\eta$ 作为拟凝聚层的映射为同构；不需要再额外假设。这一步用的输入 1) 只给可约 locus，不能省；没有它，可约一侧仍然未知。}
+
+\subsection{讲者的补充问答}
+
+\paragraph{平坦联络是从哪里来的.}
+有人问这个带正则奇点的平坦联络是否 canonical、还是构造出来的。讲者说这来自导出几何 Satake（derived geometric Satake）的一个解释：可以证明 Langlands 函子与它相容，然后读出 $A_G$ 上多出来的结构；他提到一些作者的结果，又说“还差一点不在文献里的工作”。从那个观点看，正则奇点并不显然；讲者说他们的证明用到了仿射空间单连通，而 de Rham 世界未必如此，所以他对这一点措辞谨慎。这些都是口头评论，不影响主证明把输入 3) 当引用使用。
+
+\paragraph{为什么 $n=1$ 可以由可约的信息推出.}
+讲者说，是的：上面的整体截面论证正是用可约一侧的局部上同调的信息把不可约一侧的数钉住。他又提醒，真正让论证走得通还需要“connection and blah blah blah”这些额外结构；也就是说，$\Gamma(A_G)=k$ 这一句并不单独足够，输入 3) 与 c) 的 RH 步骤不能省。
+
+\subsection{把长正合列写开（整理者补；E2）}
+
+三角 $C_{\red}\to A_G\to j_*A_{G,\irred}\to C_{\red}[1]$ 给出余调的长正合列
+\[
+\cdots\to H^{-1}(j_*A_{G,\irred})\to H^0(C_{\red})\to H^0(A_G)\to H^0(j_*A_{G,\irred})\to H^1(C_{\red})\to\cdots
+\]
+因为 $C_{\red}$ 的余调在余次数 $\ge2$，两端 $H^0(C_{\red})$ 与 $H^1(C_{\red})$ 都是 0，中间的 $H^0(A_G)\to H^0(j_*A_{G,\irred})$ 便是同构。这就是板上 $H^0(A_G)\cong H^0(j_*A_{G,\irred})$ 这一行（\texttt{B029}）背后的完整句子。
+
+\paragraph{$H^0\Gamma$ 的读法.} 板读字形是 $H^0\Gamma$。以下采用 $H^0R\Gamma$ 的读法：$R\Gamma$ 左 $t$-正合，故 $C_{\red}\in\mathcal D^{\ge2}\Rightarrow R\Gamma(C_{\red})\in\mathcal D^{\ge2}$；对三角取 $R\Gamma$ 得 $H^0R\Gamma(A_G)\cong H^0R\Gamma(j_*A_{G,\irred})$。若读成 $\Gamma\circ H^0$，则由层的 $H^0$ 同构直接取 $\Gamma$ 即可；两种读法不能混着用。（板读的 $\Gamma$ 字形也可能本来就是 $R\Gamma$，因此两种都保留。）
+
+\paragraph{$\Gamma(\mathcal O)=k$ 的出处.} 对 $A_{G,\irred}\cong\mathcal O^{\oplus n}$，板读给出 $H^0\Gamma(\mathcal O^{\oplus n})=k^n$，与“last time”的 $H^0\Gamma(A_G)=k$ 比较得 $n=1$。这里 $\Gamma(\mathcal O)=k$ 是 B029 的板书断言（含在“last time”的那一项里），本稿按 medium 直接引用，\textbf{不}从“不可约 locus 连通”推它：连通并不推出整体截面是常数，例如 $\mathbb A^1$ 连通而 $\Gamma(\mathcal O_{\mathbb A^1})=k[t]$。讲者在问答里确曾强调不可约 locus 连通（\ev{t=00:49:15}{b084}{medium}{speaker_stated}），但那是关于连通性的陈述，本稿不拿它作整体函数的理由。$\Gamma(\mathcal O^{\oplus n})=\Gamma(\mathcal O)^n=k^n$ 也照 B029 的板读。
+
+\subsection{关于 a)、b)、c) 的分工再补一句}
+
+把主证明的链条画成“用什么”，是：
+\[
+\underbrace{\text{(I1)}}_{\eta\text{ on }\red}\ \&\ 
+\underbrace{\text{(a)}}_{\text{LCI}\Rightarrow\mathrm{CM}}\ \&\ 
+\underbrace{\text{(b)}}_{\operatorname{codim}\ge2}\ \Longrightarrow\ 
+H^0(A_G)\cong H^0(j_*A_{G,\irred}),
+\]
+\[
+\underbrace{\text{(I2)}}_{\mathrm{perfect}}\ \&\ 
+\underbrace{\text{(I3)}}_{\nabla\text{ reg.\ sing.}}\ \&\ 
+\underbrace{\text{(c)}}_{\pi_1=0}\ \&\ \text{RH}\ \Longrightarrow\ 
+A_{G,\irred}\cong\mathcal O^{\oplus n},
+\]
+再用“上次的”$\Gamma(A_G)=k$ 得 $n=1$，最后逐点检验 $\eta$。读者可以把这张“输入 $\Rightarrow$ 输出”的图当作主证明的骨架；缺哪一个，链条断在哪里，是自测里会问的问题。a) 的“LCI $\Rightarrow$ CM”是标准交换代数（讲者口述），本稿不把它当作讲者的新定理；b) 的证明在 \S\ref{sec:quasis}--\S\ref{sec:dimb}；c) 的注记在 \S\ref{sec:c}。
+
+% ============================================================
+% §4 拟光滑与虚拟维数
+% ============================================================
+\section{输入 b) 的机器（一）：拟光滑、Krull 维数与虚拟维数}\label{sec:quasis}
+
+\subsection{为什么突然讲起交换代数}
+
+到此为止，主证明只欠输入 b) 的证明：$\mathcal L_{\check G}^{\red}$ 在 $\mathcal L_{\check G}$ 中的余维 $\ge2$。讲者说，这个计算“有点好玩”，而且与下一条 c) 的计算很像，所以愿意花时间讲它，也可以让人看清那些假设是从哪里来的。他先做一般准备：拟光滑推出概形的两个“维数”的一般比较；然后把它用到局部系统模空间的抛物子群纤维上。
+
+\subsection{拟光滑与两个维数}
+
+讲者说，设 $S$ 是域 $k$ 上有限型的派生概形（derived scheme）。“拟光滑”（quasi-smooth）是说它的切复形 $T_S$ 位于余次数 $[0,1]$ 之中：
+\[
+S/k\ \text{is quasi-smooth}\quad\Longleftrightarrow\quad T_S\ \text{is in degrees }[0,1].
+\]
+\ev{t=01:20:30}{YL04-B031}{high}{board_read}。讲者口述了等价说法：$T_S$ 有 tor 振幅 $[0,1]$，或者各点的纤维只在 0、1 两次有项。
+
+对这样的 $S$，讲者要定两个数。一个是 Krull 维数 $\kd(S)$：就是经典的 Krull 维数，最长嵌套不可约闭子概形的长度；它跟导出代数几何没有关系，只是“模空间实际有多大”的粗度量 \ev{t=01:23:10}{b136}{high}{speaker_stated}。对栈，取一个光滑覆盖，用覆盖的维数减去纤维的维数即可；讲者说性质都可立刻化到簇。另一个是虚拟维数：
+\[
+\vd(S):=\chi(T_S),
+\]
+即切复形的 Euler 特征。用讲者的比方：$\vd$ 是模空间的“期望维数”，由变形论容易算；$\kd$ 则是它的“实际维数”，知道它就要真正理解模空间里的对象。
+
+一般的事实是：拟光滑时
+\[
+S\ \text{classical}\iff\kd(S)=\vd(S),
+\]
+并且有两侧的不等式
+\[
+\vd(S)\ \le\ \kd(S)\ \le\ \vd(S)+\max_{s\in S}\dim H^1(T_{S,s}).
+\]
+\ev{t=01:28:45}{YL04-B032}{medium}{board_read}。第一条是说：结构层若集中在余次数 0（“经典”），两数就相等；第二条是说：二者相差多少，由 $H^1$ 的纤维维数控制。板上中的 max 下标及 $H^1(T_{S,s})$ 的末下标字很细，按可见字形读，属 medium。
+
+\zb{把 $\chi$ 写开，是因为 $T_S$ 只允许出现在余次数 0 与 1（拟光滑），故
+\[
+\vd(S)=\chi(T_S)=\dim H^0(T_S)-\dim H^1(T_S).
+\]
+右边的第二个不等号里的误差项正是 $\dim H^1(T_S)$ 的最大值。讲者拿双数 $k[\epsilon]/(\epsilon^2)$ 作比方说：即使 $S$ 是经典（非派生）的，这个误差项也可能非零，所以不能随手把它丢掉。这句话也解释了为什么“$\kd=\vd$”是一个有内容的等式：它说的是 $H^1$ 的误差项足够小。}
+
+\subsection{局部模型与 toy example}
+
+讲者给出了一个局部模型：拟光滑的派生概形局部上就是取一个多项式映射 $\mathbb A^m\to\mathbb A^n$、再取其 over $0$ 的纤维；这样的 $S$ “经典”大致相当于这个映射在 0 附近平坦，而平坦又可用纤维的 Krull 维数是否等于期望维数来检验。他说这就是老实的交换代数，只是用一种不提及坐标的内在说法讲出来。
+
+最短的 toy example 是
+\[
+S=0\times_{\mathbb A^n}0,\qquad \kd(S)=0,\qquad \vd(S)=-n,\qquad T_{S,0}=k^n\ [\text{移位字形不清}].
+\]
+\ev{t=01:29:45}{YL04-B033}{medium}{board_read}。前两项——$\kd=0$ 与 $\vd=-n$——读得清楚；$k^n$ 之后方括号里的移位字形太糊，本稿不猜正负号。讲者口述说这个切复形“集中在余次数 1”；这是口述线索，和板书合读可以理解 $n$ 为什么在虚拟维数里带负号：Euler 特征把负次数算进来。这个玩具例子把两数的差别赤裸裸地摆出来了：实际维数是 0，期望维数是 $-n$。
+
+\zb{把它拆开看：$0\times_{\mathbb A^n}0$ 的经典底层空间只是原点，所以 $\kd=0$；而切复形在 0 点只有一个 $k^n$（口述说它集中在余次数 1），Euler 特征为 $-n$，故 $\vd=-n$。这只是把定义代进去的核对，却把 $\kd$ 与 $\vd$ 的差别赤裸裸地摆出来了：实际维数是 0，期望维数是 $-n$。}
+
+\subsection{\texorpdfstring{热身：$H=\Gm$ 与 reductive 的最终公式}{热身：H=Gm 与 reductive 的最终公式}}
+
+现在回到局部系统模空间。讲者记 $|H|:=\dim H$，并说这个记号只是方便（“对群才这么写没有道理，只是我对 BD 书里的习惯有印象”）。他逐条写下：
+
+\begin{itemize}
+\item $H$ 半单时，$\dim\mathcal L_H=|H|(2g-2)$ \ev{t=01:36:30}{YL04-B035}{medium}{board_read}；
+\item $H=\Gm$ 时，$\mathcal L^{dR}_{\Gm}\to\Bun_{\Gm}$ 光滑，且 $\vd=\kd-1$；
+\item $H$ reductive 时，最终读法为
+\[
+\vd=\kd-|Z_H|,\qquad \vd=(2g-2)|H|.
+\]
+\ev{t=01:37:50}{YL04-B047}{high}{board_read}。
+\end{itemize}
+
+$H=\Gm$ 的情形讲者解释了几句：从 $\mathcal L_{\Gm}$ 到线丛模空间（本质上是 Jacobian）的映射光滑；纤维上会出现一个 $0\times_{\mathbb A^1}0$ 的因子，所以虚拟维数比 Krull 维数恰好小 1。中间方框里的 $R\Gamma(\Omega^1)$ 与 $0\times0$ 的计算因遮挡与字小没有逐字读全（\texttt{B035} 的 note），本稿只用“$\vd=\kd-1$”这一结论，不补那个中间式。
+
+对一般的 reductive $H$，讲者说“这很重要”：最后的公式里出现 center 项。取 $H=\Gm$，$|Z_H|=1$，$\vd=\kd-1$ 正是 B047 与 B035 的互检。虚拟维数永远是 $(2g-2)|H|$，这是变形论给的；Krull 维数则比它大出 center 的维数。
+
+\paragraph{一处要保留的改号史.}
+$t=01:37:04$ 的同一块黑板上，讲者先写的是 $\vd=\kd+|Z_H|$（\texttt{YL04-B036}，medium，\textbf{早期态}）；随后一位听者说 “minus”，讲者把这一行改成 $\vd=\kd-|Z_H|$（\texttt{YL04-B047}，$t=01:37:50$，high）。本稿的最终公式一律取 B047 的减号；B036 只作为“曾经写反、当场被改”的板书史，不作最终依据。这不是无关紧要的符号：后文 \S\ref{sec:dimb} 的代入 $\kd(\mathcal L_M)=(2g-2)|M|+\dim Z_M$ 与 B041 的 high 读出正是按 $\kd=\vd+\dim Z$ 才顺的。若把旧加号当作最终式，代进去会得到相反的符号。
+
+\subsection{把目标换成维数比较}
+
+在热身之后，讲者把群换回 $G$：
+\[
+\text{For us: Switch from }\check G\text{ to }G.\quad P\subsetneq G.\quad
+\mathrm{WTS:}\ \kd(\mathcal L_P)\le\kd(\mathcal L_G)-2;
+\]
+并旁注“equals the v.dim by BD” \ev{t=01:31:00}{YL04-B034}{high}{board_read}。也就是：$\kd(\mathcal L_G)=\vd(\mathcal L_G)=(2g-2)|G|$（BD 的结果）。从下一节起，$\mathcal L_G$ 就指 $G$ 的局部系统模空间，$\mathcal L_P$、$\mathcal L_M$ 指将结构群约化到 $P$、$M$ 的那些局部系统（即带 $P$-约化的 $G$-局部系统，或 $P$-局部系统）。目标是把 $\mathcal L_P$ 的 Krull 维数比 $\mathcal L_G$ 少 2 这件事算出来。
+
+% ============================================================
+% §5 输入 b) 收尾：纤维与维数账
+% ============================================================
+\section{输入 b) 的证明（二）：纤维上界、一般光滑与最后的维数账}\label{sec:dimb}
+
+余下要证的就是 \S\ref{sec:quasis} 末给出的维数比较：对任意真抛物子群 $P\subsetneq G$，
+\[
+\kd(\mathcal L_P)\;\le\;\kd(\mathcal L_G)-2.
+\]
+讲者换了记号：现在 $M=P/N_P$ 是 Levi 商，$N_P$ 是 $P$ 的幂幺根（unipotent radical）\ev{t=01:39:00}{YL04-B037}{high}{board_read}：
+\[
+M=P/N_P\ \text{(Levi quot.)},\qquad N_P=\unip.\mathrm{rad}(P),\qquad
+\mathcal L_P\to\mathcal L_M .
+\]
+我们要估的是 $\mathcal L_P\to\mathcal L_M$ 的纤维。整个过程分两半：先写下两条关于纤维的断言；再用“一般光滑”把它们变成一个比 $\kd\mathcal L_P$ 的界好一维的估计；最后是纯代数。
+
+（讲者在这里插了一句：$\mathcal L_M$ 可能有多个连通分支；他的做法是在每个分支上分别做，而且所用的余特征扭曲不会把人带出所在的分支。本稿下文的“按分支理解”即指此。）
+
+\subsection{两条关于纤维的断言}
+
+\paragraph{Claim 1（所有纤维的一致粗界）.}
+\[
+\forall\sigma\in\mathcal L_M,\qquad
+\kd(\text{fiber at }\sigma)\;\le\;(2g-1)\,|N_P|.
+\]
+\ev{t=01:40:00}{YL04-B038}{high}{board_read}。
+
+\paragraph{Claim 2（一般光滑）.}
+\[
+\mathcal L_P\to\mathcal L_M\ \text{is generically smooth.}
+\]
+\ev{t=01:46:00}{YL04-B040}{medium}{board_read}。板上还顺带写了它的证明思路：对 $\sigma\in\mathcal L_M$，映射在 $\sigma$ 处光滑的 obstacles 是 $H^2_{dR}\bigl((\mathfrak n_P)_\sigma\bigr)$；而“很容易看出：可以用某个秩 1 的局部系统扭曲 $\sigma$，使这个 $H^2$ 消失”。
+
+两条的置信不同：Claim 1 的板读是 high，Claim 2 是 medium。这是 \S\ref{sec:dimb} 余下论证的出发点，我们分别交代它们的来由。
+
+\subsection{\texorpdfstring{Claim 1 的来由：扭曲的 $\mathcal L_{N_P}$ 与 $H^2$ 的界}{Claim 1 的来由：扭曲的 L(NP) 与 H2 的界}}
+
+讲者在板上写了一个“Reason”（\ev{t=01:42:12}{YL04-B039}{medium}{board_read}）：$\sigma$ 处的纤维是 $\mathcal L_{N_P}$ 的一个 $\sigma$-扭曲版（twisted version，$\sigma$-twist）；对这个扭曲版有
+\[
+\begin{aligned}
+\kd\ &\le\ \vd+\dim H^1(\text{tangent complex})\\
+&=\ |N_P|(2g-2)+\dim H^2_{dR}\bigl(\text{local system of rank }|N_P|\bigr)\\
+&\le\ |N_P|(2g-2)+|N_P|.
+\end{aligned}
+\]
+这里第一个不等号就是 \S\ref{sec:quasis} 的一般不等式（\texttt{B032}，medium）；$\vd=(2g-2)|N_P|$ 是 \S\ref{sec:quasis} 的 $(2g-2)|H|$ 公式在 $N_P$ 上的应用。最后的 $\le|N_P|$ 讲者口述说明如下：所取的局部系统秩为 $|N_P|$；曲线上的 $H^2_{dR}$ 经 Poincaré 对偶是 $H^0_{dR}$ 的对偶，而 $H^0$ 的维数不超过局部系统的秩。于是
+\[
+\kd(\text{fiber at }\sigma)\le(2g-2)|N_P|+|N_P|=(2g-1)|N_P|,
+\]
+正是 Claim 1。
+
+这一段是讲者给“Reason”的全部：他没有在黑板上展开“纤维为什么正好是扭曲的 $\mathcal L_{N_P}$”，也没有展开其中 Poisson 对偶的细节。B039 的若干小字（$H^1$ 的括号、$H^2_{dR}$ 后的 local system of rank 字样）也是 medium 的。本稿把它按“讲者的证明要点”对待：足以看见 Claim 1 的样子和假设（$|N_P|$ 作秩界），不足以当作一条独立证明。
+
+\subsection{Claim 2 的来由：障碍与秩一扭曲}
+
+对 Claim 2，讲者给的口头证明更长一些 \ev{t=01:42:51}{b167}{high}{speaker_stated}。光滑性的障碍是 $H^2_{dR}\bigl((\mathfrak n_P)_\sigma\bigr)$；由对偶，它也可以看成某个 $H^0_{dR}$ 的项。接着讲者说，这里出现“某个余特征”（a cocharacter）$\Gm\to T$，它其实落在 $Z_M$ 的连通部分里；这个余特征给出 $\mathcal L_{\Gm}$ 对 $\mathcal L_M$ 的作用。用“以高度为权”的正根过滤，外加一个秩一的局部系统去扭曲 $\sigma$，可以让每个子商都变成非平凡的局部系统，于是相关的上同调消失。
+
+原板 B040 的那一行余特征写得很挤：它的首字母上似有勾形，是否带因子 2 无法确认，账本只承认“a cocharacter”这一层意思。口述中出现的 $2\check\rho_G-2\check\rho_M$ 的确切写法不写成公式；本稿只说“讲者口述给了某个余特征”，不把它当作板上读定的式子。Claim 2 的 proof 也只到此：它是一条 medium 的“generically smooth”，不是本稿得到的定理。
+
+\subsection{\texorpdfstring{两片分层：为什么是 $-1$}{两片分层：为什么是 -1}}
+
+有了 Claim 2，令 $\mathcal L_M^{\circ}\subset\mathcal L_M$ 为映射 $\mathcal L_P\to\mathcal L_M$ 光滑的某个非空开集，$Z=\mathcal L_M\setminus\mathcal L_M^{\circ}$ 为坏 locus（按各不可约分支理解）。由 Claim 2，$Z$ 的余维至少是 1（若 $Z$ 空则更简单）。讲者说，我们要把 $\mathcal L_M$ 分成这两片来数维数：
+
+\begin{itemize}
+\item 在 $\mathcal L_M^{\circ}$ 上映射光滑。光滑处纤维的维数就是相对维数；它等于（不超过）$N_P$ 的虚拟维数
+\[
+(2g-2)|N_P|.
+\]
+于是这一片的贡献是 $\kd\mathcal L_M+(2g-2)|N_P|$。
+\item 在 $Z$ 上不再光滑，只能搬出 Claim 1 的粗界 $(2g-1)|N_P|$。但因为 $Z$ 的余维 $\ge1$，基底在这一片少掉一维，其贡献至多
+\[
+\kd Z+(2g-1)|N_P|\le(\kd\mathcal L_M-1)+(2g-1)|N_P|.
+\]
+\end{itemize}
+
+两片合起来取最大：
+\[
+\kd\mathcal L_P\;\le\;\max\bigl\{\kd\mathcal L_M+(2g-2)|N_P|,\ \kd\mathcal L_M-1+(2g-1)|N_P|\bigr\}
+\]
+而 $|N_P|\ge1$ 时 $(2g-2)|N_P|\le(2g-1)|N_P|-1$。所以两片都 $\le\kd\mathcal L_M+(2g-1)|N_P|-1$，即得
+\[
+\kd(\mathcal L_P)\;\le\;\kd(\mathcal L_M)+|N_P|(2g-1)-1. \tag{5.1}
+\]
+\ev{t=01:53:00}{YL04-B041}{high}{board_read}。这一步的关键正是那个 $-1$：它来自“除一个余维 $\ge1$ 的坏 locus 外，映射光滑，纤维的维数就降到 $(2g-2)|N_P|$”。没有 Claim 2 的话，只能对整块基底用 Claim 1，就没有这个 $-1$。
+
+\subsection{代入 reductive 的维数公式}
+
+板书的下一行写的是
+\[
+\kd(\mathcal L_P)\le\kd(\mathcal L_M)+|N_P|(2g-1)-1
+=(2g-2)|M|+\dim Z_M+|N_P|\cdot(2g-2)-1,
+\]
+并紧接着写“WLOG $P\subsetneq G$ is a maximal parabolic $\iff\dim Z_M=1$”\ev{t=01:53:00}{YL04-B041}{high}{board_read}。这一步的中间项把 $\kd(\mathcal L_M)$ 代成了 \S\ref{sec:quasis} 的 reductive 公式 $(2g-2)|M|+\dim Z_M$；而“不妨设 $P$ 极大抛物”则是讲者的 WLOG 声明，板上没有展开归约的论证，本稿也不补。
+
+\paragraph{一个必须按原文照录的口误.}
+上面那个等号右边，原板写的是 $|N_P|\cdot(2g-2)-1$，而不是第一行的 $(2g-1)$。这是板书的笔误：讲者随即在 $t=01:54:54$ 停下来说“Wait, I'm off by. Sorry, this was $2g$ minus $1$”\ev{t=01:54:54}{b185}{high}{speaker_stated}；紧接着的消项也写成 $4g-4-(2g-1)$\ev{t=01:55:27}{b186}{high}{speaker_stated}，最后 B043 的方括号同样用 $(2g-1)$。本稿把 B041 的整行原板读照录如上，但\textbf{最终代数只用更正后的 $(2g-1)$}。把 $P$ 取成极大抛物（$\dim Z_M=1$）并采用口述更正，得到
+\[
+\kd(\mathcal L_P)\;\le\;(2g-2)|M|+\dim Z_M+(2g-1)|N_P|-1
+\;=\;(2g-2)|M|+(2g-1)|N_P|. \tag{5.2}
+\]
+这里 $\dim Z_M=1$ 与 $|N_P|\ge1$ 都是后文会用到的。改号后的 reductive 式 $\vd=\kd-|Z_H|$（B047）与这里的代入 $\kd\mathcal L_M=(2g-2)|M|+\dim Z_M$ 一致；见 \S\ref{sec:quasis} 对 B047 的说明。
+
+\subsection{\texorpdfstring{消项：得到 $2\le(2g-3)|N_P|$}{消项：得到 2 ≤ (2g-3)|NP|}}
+
+要证的是 (5.2) 的右边 $\le\kd(\mathcal L_G)-2$。板书写
+\[
+\kd(\mathcal L_G)-2=(2g-2)|G|-2=(2g-2)|M|+(2g-2)\cdot 2|N_P|-2,
+\]
+\ev{t=01:54:30}{YL04-B042}{high}{board_read}。这里用了标准等式 $|G|=|M|+2|N_P|$：它等价于说 $|G|-|M|=2\dim N_P$，是向量空间层面 $\mathfrak g=\mathfrak m\oplus\mathfrak n_P\oplus\mathfrak n_P^-$ 的维数分解。于是把 (5.2) 与这个目标比较，两边消去 $(2g-2)|M|$，移项：
+\[
+(2g-1)|N_P|\le 2(2g-2)|N_P|-2
+\quad\Longleftrightarrow\quad
+2\le\bigl[(4g-4)-(2g-1)\bigr]|N_P|=(2g-3)|N_P|. \tag{5.3}
+\]
+\ev{t=01:57:30}{YL04-B043}{medium}{board_read}。
+
+\subsection{\texorpdfstring{最后一个不等式何时成立：$g=2$ 的例外}{最后一个不等式何时成立：g=2 的例外}}
+
+现在读 (5.3) 的条件。$|N_P|$ 是非平凡幂幺群的维数，故 $|N_P|\ge1$（板书写了这一点）。
+
+\begin{itemize}
+\item 若 $g\ge3$，则 $2g-3\ge3$，而 $|N_P|\ge1$，故 $(2g-3)|N_P|\ge3\ge2$：自动成立。
+\item 若 $g=2$，则 $2g-3=1$，(5.3) 变成 $|N_P|\ge2$。这时候才需要真正控制 $|N_P|$ 的最小可能。
+\end{itemize}
+
+板上写：$|N_P|=1\Rightarrow G$ has a $\SL_2$-factor \ev{t=01:57:30}{YL04-B043}{medium}{board_read}。这里 $G$ 是 \S\ref{sec:quasis} 换号后的那个 adjoint 群；adjoint 群字面上不含 $\SL_2$ 因子，这句话应按讲者的 Dynkin 节点论证读作：$G$ 有 $A_1$ 型简单因子（adjoint 情形即 $\PGL_2$ 型因子）。讲者口述解释了为什么：极大抛物对应 Dynkin 图上的一个节点；那个节点本身给出 $\mathfrak n_P$ 里的一个根向量（一维），而只要它在图上有相邻节点，相邻节点也会给出 $N_P$ 中另一个不同的根向量，故 $|N_P|\ge2$。于是 $|N_P|=1$ 只可能发生在孤立节点，也就是 $A_1$ 这种情形 \ev{t=01:56:30}{b188}{medium}{speaker_stated}。而 $g=2$ 时的附加假设正是“$\check G$ 没有 $\SL_2$ 因子”\ev{t=00:55:30}{YL04-B023}{high}{board_read}；对 adjoint $G$，这等价于 $G$ 没有 $A_1$ 型（即 $\PGL_2$ 型）简单因子。两者合起来，把这个唯一的 $|N_P|=1$ 情形排掉了。于是 $g=2$ 时 (5.3) 也成立。这就完成了输入 b) 的证明。
+
+\subsection{\texorpdfstring{没有那个 $-1$ 会怎样：一个整理者对照}{没有那个 -1 会怎样：一个整理者对照}}
+
+\zb{（E6）只看 Claim 1 的话，把 $Z=\mathcal L_M$、不对光滑开集另作处理，会得到没有 $-1$ 的粗界 $\kd\mathcal L_P\le\kd\mathcal L_M+(2g-1)|N_P|$。代 $\kd\mathcal L_M=(2g-2)|M|+\dim Z_M$（$\dim Z_M=1$）并和目标 $(2g-2)(|M|+2|N_P|)-2$ 比较，要求的是
+\[
+3\;\le\;(2g-3)|N_P|,
+\]
+而不是 (5.3) 的 $2\le\dots$。$g=2$ 时它要求 $|N_P|\ge3$。取 $G=\PGL_3$（$A_2$ 型，adjoint）、$g=2$，其极大抛物对应的 Levi 是 $\GL_2$：$\dim G=8$、$\dim M=4$，于是 $2|N_P|=8-4=4$，$|N_P|=2$。对这个例子上面的粗界要求 $3\le2$，不成立。这不是说原命题在 $\PGL_3,g=2$ 时错；它只是说那条更粗的路线不够。正是 Claim 2 给出的 $-1$ 把门槛从 3 降到 2，才让 $A_2$ 这样的群被保住，而只把 $A_1$ 留给附加假设去排掉。}
+
+\subsection{\texorpdfstring{两个最低次数的核对：$\PGL_2$ 与 $\PGL_3$}{两个最低次数的核对：PGL2 与 PGL3}}
+
+\zb{（E7）把上面的代数放到最小的例子里验一遍，就能看到为什么那条关于 $g=2$ 的附加假设长成现在这样。取 $G$ 为 adjoint（所以 $\check G$ 单连通）、$g=2$。
+
+\paragraph{$G=\PGL_2$（被排除）.} 此时 $G=\PGL_2$ 是 $A_1$ 型，$\check G=\SL_2$ 有 $\SL_2$ 因子。取 $P=B$ 为 Borel，则 $M=\Gm$、$|M|=1$、$N_P=\GG_a$、$|N_P|=1$、$\dim Z_M=1$。$\kd\mathcal L_G=(2g-2)|G|=2\cdot3=6$，目标是 $\le4$；而 (5.2) 给出 $(2g-2)|M|+(2g-1)|N_P|=2+3=5$，即 $5\le4$，不成立。等价地，(5.3) 的 $2\le(2g-3)|N_P|$ 变成 $2\le1$。这正说明为什么要把这一种情形作为假设排除。这里说的是“这条估计路线失败”，不是断言 $\mathcal L_B$ 的真实维数。
+
+\paragraph{$G=\PGL_3$（被保住）.} 此时 $|G|=8$，取极大抛物使 $M\cong\GL_2$、$|M|=4$，于是 $|N_P|=(|G|-|M|)/2=2$。目标 $(2g-2)|G|-2=2\cdot8-2=14$；(5.2) 给出 $2\cdot4+3\cdot2=14$，正好取等号。这里没有 $\SL_2$ 因子（$A_2$ 型是单的），所以附加假设不排除它。若没有那个 $-1$，前面已算过这一例会卡在 $3\le2$ 的粗界上。}
+
+这两个例子都不含新的定理：它们只是把 (5.2)、(5.3) 在最低的两个 adjoint 群上代了一遍；$\dim\PGL_n=n^2-1$、$\dim\GL_2=4$、$|N_P|=(|G|-|M|)/2$ 都是标准的维数事实（\texttt{editor\_derived}）。
+
+\zb{更一般地，对 $G=\PGL_n$ 的极大抛物（Levi 约化到 $\GL_k\times\GL_{n-k}$ 型），$N_P$ 的维数是 $k(n-k)$：$n=2,k=1$ 给 1，$n=3,k=1$ 给 2，与上面两个数一致。这是标准的根空间计数。}
+
+\subsection{分层的一步用到了哪条维数理论（整理者补）}
+
+\zb{（E9）(5.1) 的推导用了一个标准的有限型态射的维数事实：若 $f\colon X\to Y$ 是有限型态射、$Y$ 不可约，则 $\dim X\le\dim Y+\sup_{y\in Y}\dim f^{-1}(y)$。把 $Y$ 分成光滑开集 $\mathcal L_M^\circ$ 与坏 locus $Z$，在开集上纤维的维数取 $\le(2g-2)|N_P|$，在 $Z$ 上取 $\le(2g-1)|N_P|$；由于 $Z$ 的每个分支的维数都 $\le\kd\mathcal L_M-1$，得到
+\begin{align*}
+\kd\mathcal L_P
+&\le\max\bigl\{\kd\mathcal L_M+(2g-2)|N_P|,\\
+&\hspace{3em}\kd\mathcal L_M-1+(2g-1)|N_P|\bigr\}\\
+&=\kd\mathcal L_M+(2g-1)|N_P|-1.
+\end{align*}
+最后一步用 $|N_P|\ge1$：事实上 $(2g-2)|N_P|\le(2g-1)|N_P|-1$。这里暗含 $\mathcal L_M$ 有限型、不可约分支有限；本题的模空间满足。若 $\mathcal L_M$ 有多个分支，就在每个分支上分别做，再取最大。}
+
+% ============================================================
+% §6 输入 c) 与收束（v2：回到谱侧 \check G）
+% ============================================================
+\section{输入 c) 的注记：回到谱侧、稳定丛与全讲的边界}\label{sec:c}
+
+讲者最后回到 c)：$\mathcal L_{\check G}^{\irred}$ 的单连通性（Betti 意义）。这里要先把物件认对。\S\ref{sec:quasis} 的“switch from $\check G$ to $G$”把局部系统模空间的群从 $\check G$ 换成了 $G$：\S\ref{sec:quasis}--\S\ref{sec:dimb} 的 $G$ 是原来那个 adjoint 群，$P\subsetneq G$、$N_P$ 都在它里面。到 c) 讲者谈的却是原设定的谱侧 $\mathcal L_{\check G}^{\irred}$。板上（\texttt{B044}）在换号后的写法里仍写 $\Bun_G$、$\mathcal L_G$；这是沿用记号，不等于“$G$ 又变成单连通”。本稿在 \S\ref{sec:c} 统一把这一组对象写回 $\check G$：$\mathcal L_{\check G}^{\irred}$、$\Bun_{\check G}$。由 \S\ref{sec:intro} 的 standing hypothesis，$G$ adjoint $\iff\check G$ 单连通 \ev{t=00:09:00}{YL04-B007}{high}{board_read}；下面“$\check G$ 单连通 $\Rightarrow\Bun_{\check G}$ 单连通”用的正是这一条。
+
+\subsection{稳定丛的余维}
+
+把上一段的约定代入板读（板读书写用 $G$）：
+\[
+\Bun_{\check G}^{\mathrm{stble}}\subseteq\Bun_{\check G}\ \text{has codim}\ \ge2\ \text{outside }\SL_2,\ g=2;
+\qquad
+\mathcal L_{\check G}\times_{\Bun_{\check G}}\Bun_{\check G}^{\mathrm{stble}}\subseteq\mathcal L_{\check G}^{\irred}.
+\]
+\ev{t=01:59:43}{YL04-B044}{medium}{board_read}。这里 $\Bun_{\check G}^{\mathrm{stble}}$ 是稳定 $\check G$-丛的开子栈；“outside $\SL_2,g=2$” 指把 $\SL_2$、$g=2$ 这个例外情形的谱侧（$\check G$）除外——正是 \S\ref{sec:intro} 那条附加假设（$g=2$ 时 $\check G$ 无 $\SL_2$ 因子）所排掉的情形。第二行说的是：一个 $\check G$-局部系统的底丛若稳定，则这个局部系统不可约。讲者说，第一行的余维估计是用和前面“很像”的论证做的：稳定丛就是不容许到某类抛物子群的约化；对相应的模空间算维数即可，不需要前面那套派生代数几何 \ev{t=01:57:32}{b190}{high}{speaker_stated}。他没有在板上把逐项的维数计算写出来。
+
+\zb{为什么“底丛稳定”能推出“局部系统不可约”？若一个 $\check G$-局部系统可约，则它带有到某个真抛物子群的约化；底 $\check G$-丛于是带上相应的抛物结构，不再是稳定丛。讲者把稳定丛说成“不容许到某类抛物子群的约化”，正是这句话（同上引 b190）。这里“稳定”指 $\Bun_{\check G}$ 里的稳定开子栈；它的精确稳定性定义本讲未展开，本稿只用到上面这条否定式的刻画。}
+
+\subsection{\texorpdfstring{从 $\mathcal L_{\check G}$ 到 $\Bun_{\check G}$：纤维与 $\pi_1$}{从 L(checkG) 到 Bun(checkG)：纤维与 pi1}}
+
+考虑取底丛的映射 $\mathcal L_{\check G}\to\Bun_{\check G}$。讲者说：纤维在稳定丛上是仿射空间（对 1-形式构成的向量空间是 pseudo-torsor，可能为空）\ev{t=01:58:32}{b192}{high}{speaker_stated}。他说稳定丛都确实容许联络，所以这些纤维在这里非空；这一点也使他断言：这个映射在基本群上给出同构 \ev{t=01:58:56}{b193}{high}{speaker_stated}。
+
+接下来是三件事的串联：
+\begin{enumerate}
+\item 嵌入 $\Bun_{\check G}^{\mathrm{stble}}\hookrightarrow\Bun_{\check G}$ 在 $\pi_1$ 上给出同构，因为补集的余维 $\ge2$；
+\item 当 $\check G$ 单连通时，$\Bun_{\check G}$ 单连通（这是已知的；$\check G$ 单连通来自 $G$ adjoint 的 standing hypothesis，B007）；
+\item 因而 $\mathcal L_{\check G}\times_{\Bun_{\check G}}\Bun_{\check G}^{\mathrm{stble}}$ 单连通。
+\end{enumerate}
+
+所以 $\mathcal L_{\check G}^{\irred}$ 里有一个稠密开子集（即 $\mathcal L_{\check G}\times_{\Bun_{\check G}}\Bun_{\check G}^{\mathrm{stble}}$）是单连通的。讲者说 $\mathcal L_{\check G}^{\irred}$ 是一个光滑的 Deligne--Mumford 栈（稳定局部系统的自同构群有限）；对一个光滑的正规簇，其稠密开子集的基本群会满射到整个簇的基本群；这是标准的代数几何 \ev{t=01:59:24}{b194}{medium}{speaker_stated}。于是 $\mathcal L_{\check G}^{\irred}$ 本身单连通，这就是 c)。
+
+\zb{如果硬按 \S\ref{sec:dimb} 的 adjoint $G$ 读“$G$ 单连通 $\Rightarrow\Bun_G$ 单连通”，前提一般不成立（例如 $G=\PGL_2$ 不单连通）。所以这里必须换回 $\check G$；板上仍写 $G$ 只是沿用记号。另：$g=2$ 的附加假设在 \S\ref{sec:dimb} 里写的是“$\check G$ 无 $\SL_2$ 因子”，与这里的谱侧对象一致。}
+
+\subsection{收束：哪些是引用，哪些是讲出来的}
+
+讲者以一句“那就是整个论证了”结束；他预告下一次会讲算术故事与自守函数的应用。把全讲的依赖关系摊开，边界如下。
+
+\paragraph{只被引用（本讲不证）.}
+\begin{itemize}
+\item 三条 Kac--Moody localization 输入 1)--3)（\texttt{B008}）；
+\item 几何 a)（$\mathcal L_{\check G}$ 是 classical lci）与 c)（$\mathcal L_{\check G}^{\irred}$ Betti 单连通）（\texttt{B023}、\texttt{B025}）；
+\item 若干标准或他人的结果：Riemann--Hilbert；Cohen--Macaulay 的局部上同调次数下界；$\vd=(2g-2)|H|$ 的变形论公式（讲者归于 BD）；$\Gamma(A_G)=k$（“last time”）；Whittaker 系数在 $\Shv_{N,\mathrm{nilp}}$ 上的正合性与 $\Poin_!=\Poin_*$（归于 Kevin Lin，up to shifts/Eisenstein error）。
+\end{itemize}
+
+\paragraph{本讲给出的.}
+\begin{itemize}
+\item 从“逐点余次数 0”到 $A_{G,\irred}$ 是向量丛（\S\ref{sec:tstruct}；其中“逐点次数 0”又是由引用结果经 $t$-结构推出的）；
+\item 三角 $\to$ 局部上同调次数 $\ge2$ $\to$ $H^0$ 比较 $\to$ $\Gamma$ 得 $n=1$ $\to$ $\eta$ 同构（\S\ref{sec:geom}）；
+\item 输入 b)：Claim 1、Claim 2 与两片分层得到的维数账（\S\ref{sec:quasis}--\S\ref{sec:dimb}）。其中 Claim 1、Claim 2 的证明也只给了要点（medium）；
+\item 输入 c) 的注记（\S\ref{sec:c}）。
+\end{itemize}
+
+\paragraph{结论的准确形式.}
+在 $G$ adjoint、$g\ge2$、$g=2$ 时 $\check G$ 无 $\SL_2$ 因子，并接受上述三条输入与几何 a)、c) 的前提下，讲者给出了 $\eta\colon\mathcal O_{\mathcal L_{\check G}}\to A_G$ 为同构的证明大纲，即 reduced de Rham GLC。\textbf{这不是无条件的 GLC 证明}；三条输入与 a)、c) 的证明在别的文章里，本讲没有给；若干关键板读还是 medium。写读书笔记时若把这份 outline 说成“证明了 GLC”，就把条件、引用与置信都丢掉了。
+
+\zb{本节的 $\Bun_{\check G}^{\mathrm{stble}}$ 等按谱侧记号写；板读 \texttt{B044} 的原读是 $\Bun_G$。这一换号只改记号不改命题。c) 的论证所依赖的“$\Bun_{\check G}$ 单连通”（$\check G$ s.c.）、“$\pi_1$ 满射”来自标准代数几何；两条都是引用，本讲未展开其证明。}
+
+% ============================================================
+% 附录（v2：术语 / 证据与置信一览 / 自测 / 时间轴）
+% ============================================================
+\appendix
+
+\section{记号与术语小表}\label{sec:terms}
+
+\begin{longtable}{@{}p{0.19\linewidth}p{0.37\linewidth}p{0.38\linewidth}@{}}
+\toprule
+记号/术语 & 简释 & 出处与注意 \\
+\midrule
+$\mathcal L_{\check G}$，$\mathcal L_G$ & de Rham 局部系统的模空间（栈） & \S\ref{sec:intro}--\S\ref{sec:geom} 的谱侧写 $\mathcal L_{\check G}$；\S\ref{sec:quasis} 起按讲者“switch to $G$”写 $\mathcal L_G$；\S\ref{sec:c} 先回到谱侧 $\mathcal L_{\check G}$ \\
+$\Bun_{\check G}$ & $\check G$-丛的模叠；\S\ref{sec:c} 的 $c)$ 讨论用它 & 板读（B044）写 $\Bun_G$；本稿 \S\ref{sec:c} 按谱侧写回 $\check G$ \\
+$G$ adjoint & 等价于 $\check G$ 单连通 & B007，high；\S\ref{sec:c} 的“$\Bun_{\check G}$ 单连通”用这一条 \\
+$\Poin_c$ & Poincaré 对象，又称 Whittaker sheaf & 下标 $c$ 的板读只是 medium；口述称 Whittaker sheaf \\
+$A_G$ & $L_G^{\mathrm{coarse}}(\Poin_c)=\underline{\End}(\Poin_c)$ & 结合代数，在 $\QC(\mathcal L_{\check G})$ 中；上标板读 medium \\
+$A_{G,\irred}$ & $A_G$ 限制到 $\mathcal L_{\check G}^{\irred}$ & 输入 2)、3) 的对象 \\
+$A_{G,\sigma}$ & $i_\sigma^*A_G$，$\sigma$ 处的纤维 & \S\ref{sec:tstruct}；$i_\sigma$ 上标存疑 \\
+$\eta$ & 单位映射 $\mathcal O\to A_G$ & reduced GLC 要证它是同构 \\
+red'ble, irred & 可约、不可约局部系统 & 板书写法照录 \\
+perfect cplx & perfect complex，有限性条件；局部可由有界有限自由复形表示 & 输入 2)；\S\ref{sec:tstruct} 的引理 B \\
+regular singularities & 正则奇点（平坦联络） & 输入 3)；经 Riemann--Hilbert 用 \\
+$\Hecke_\sigma$ & $\Dmod(\Bun_G)\otimes_{\QC(\mathcal L_{\check G})}\Vect$ & Hecke 本征层；\S\ref{subsec:hecke} \\
+$\Shv_{N,\mathrm{nilp}}$ & singular support 落在幂零锥中的层 & $\coeff_*$ 在其上正合（（甲），Kevin Lin 的引用结果；不是输入 1)） \\
+$\coeff_*,\coeff_!$ & Whittaker 系数函子 & 在 $\Shv_{N,\mathrm{nilp}}$ 上相等、正合（（甲），引用） \\
+$\ob$ & 忘记模结构的函子 $\Hecke_\sigma\to\Vect$ & 等于 Whittaker 系数函子 \\
+$t$-exact & $t$-正合 & 板读 $t$-exact（不是“T exact”） \\
+$\kd(S)$ & Krull 维数 & 最长不可约闭子概形链；\S\ref{sec:quasis} \\
+$\vd(S)$ & 虚拟维数，$\chi(T_S)$ & 切复形的 Euler 特征 \\
+$|H|$ & $\dim H$ & 讲者在 \S\ref{sec:quasis} 定义的简写 \\
+$M=P/N_P$，$N_P$ & Levi 商，$P$ 的幂幺根 & YL04-B037，high \\
+quasi-smooth & $T_S$ 位于余次数 $[0,1]$ & YL04-B031，high \\
+classical & 结构层集中在余次数 0 & 板读“$\mathcal O$ is in coh.\ deg.\ 0” \\
+BD, RH, KM loc., GRT & 讲者用的缩写 & BD 为 Beilinson--Drinfeld 的维数结果；RH=Riemann--Hilbert；GRT 板上未展开，照录 \\
+\bottomrule
+\end{longtable}
+
+\noindent 表中未附证据号者只是记号约定，不是独立的算式证据；带证据号的行见正文相应处与下一节。几个技术词的整理者短释：
+\begin{itemize}
+\item \emph{perfect complex}：局部拟同构于有界、每项有限秩局部自由的复形；在局部环上可消去可缩直和项取极小复形。输入 2) 就是这一条。
+\item \emph{$t$-结构 / $t$-正合}：在三角范畴里把对象分为“$\ge0$”与“$\le0$”两半并能取余调的一套装制；函子保持哪一半就叫哪一侧的 $t$-正合。\S\ref{sec:tstruct} 的“夹住次数”就是把 $A_{G,\sigma}$ 同时压进 $\le0$ 与 $\ge0$。
+\item \emph{singular support 落在幂零锥}：$\Shv_{N,\mathrm{nilp}}$ 的 $\mathrm{nilp}$ 条件。讲者说 Hecke 本征层落在其中；这是（甲）的正合性成立的地方。
+\item \emph{正则奇点}：平坦联络在边界点的受控行为。本稿只通过 Riemann--Hilbert 使用它：带正则奇点的平坦向量丛对应基本群的表示。
+\item \emph{quasi-smooth}：派生概形 $S$ 的切复形只在余次数 $0,1$ 有项；\S\ref{sec:quasis} 的 $K.\dim$ 与 $v.\dim$ 比较的前提。
+\end{itemize}
+
+\section{证据、置信与未决一览}\label{sec:evidence}
+
+\paragraph{短证据号怎么读.}
+正文的关键断言后跟灰色短号，例如 \texttt{B041}（板书）或 \texttt{b185}（口述）。板书的完整号是 \texttt{YL04-B041}，对应账本 \texttt{board\_evidence.jsonl} 的 \texttt{t\_str} 与同帧文件名；口述的 \texttt{b185} 对应 \texttt{transcript\_audit.tsv} 的 \texttt{block\_id}，时点是其 \texttt{t\_start} 向下取整到秒。逐条的时间、来源与置信见仓库 \texttt{source/deep/claim\_evidence.tsv}（128 行：122 条 \texttt{YL04-Cnnn} 加 6 条 \texttt{XS-nnn}）及其说明 \texttt{claim\_evidence\_README.md}；正文只为可读性留下短号，不再内联四元组。下表是读者用的核心一览。
+
+\paragraph{两种“置信”要分开.}
+\texttt{provenance} 只有五个取值：\texttt{board\_read}（从原帧读出）、\texttt{speaker\_stated}（讲者口述明确）、\texttt{speaker\_speculation}（讲者自称猜测）、\texttt{editor\_derived}（整理者补链）、\texttt{external\_standard}（标准事实）。\texttt{confidence} 是\textbf{证据的置信}：\texttt{high} 只说明字读得清或字面明确，不表示数学为真；\texttt{medium} 的存疑下标、箭头照实保留；\texttt{low} 只用于定位。claim 表的 $\texttt{confidence}=\texttt{source\_min\_confidence}=\min(\text{该行 evidence 的 confidence})$；整理者推导另记 \texttt{derivation\_confidence}（10 条 editor 行均为 high）。按此口径 v2 的 128 行为 high 75 / medium 52 / low 1；provenance 为 speaker 65 / board 47 / editor 10 / external 6。唯一 low 是 \texttt{YL04-B012}（图的下半未读全），只作定位。
+
+{\small
+\begin{longtable}{@{}p{0.30\linewidth}p{0.24\linewidth}p{0.17\linewidth}p{0.14\linewidth}@{}}
+\toprule
+核心断言（按节） & 主要证据 & provenance & 置信 \\
+\midrule
+目标：Outline the proof of dR GLC & B002, B003 & board\_read & high \\
+化到 $\eta\colon\mathcal O\to A_G$ 同构（板读） & B004, B006 & board\_read & medium \\
+上次化约命题（口述） & b014 & speaker\_stated & high \\
+化简假设；$\Gamma(A_G)=k$ & B007 & board\_read & high \\
+三条输入 1)--3) & B008 & board\_read & high \\
+a) LCI/quasi-smooth；b) codim$\ge2$；c) Betti 单连通 & B023, B024, B025 & board\_read & high \\
+几何输入来由（输入 1/2/3 的说明） & b024, b025, b026, b050, b051, b053, b054 & speaker\_stated & high \\
+$\Hecke_\sigma$ 的定义 & B016 & board\_read & medium \\
+$\Hecke_\sigma\to\Shv_{N,\mathrm{nilp}}$ & B017 & board\_read & high \\
+$\coeff_*$ 正合、$=\coeff_!$（甲） & B018 & board\_read & medium \\
+正合性的归属（Kevin Lin 等） & b063, b065 & speaker\_stated & high \\
+$\ob$ $t$-正合 $\Rightarrow$ 次数 $\le0$ & B019 & board\_read & medium \\
+$\Poin_!=\Poin_*$（乙）$\Rightarrow$ 次数 $\ge0$ & B020, B021 & board\_read & medium \\
+逐点次数 0 $\Rightarrow$ $A_{G,\irred}$ 向量丛（E5） & B008, B015, b090 & editor\_derived & medium \\
+$\mathcal L_{\check G}^{\irred}$ 光滑 & b090 & speaker\_stated & high \\
+三角；CM 次数界；$H^0$ 比较 & B026, B028, B029 & board\_read & medium \\
+$c)$+RH $\Rightarrow A_{G,\irred}\cong\mathcal O^{\oplus n}$（板读） & B027 & board\_read & medium \\
+RH 的用法（口述） & b104, b106 & speaker\_stated & high \\
+$\Gamma(A_G)=k\Rightarrow n=1$；$\eta$ 逐点同构 & B029, B030 & board\_read & medium \\
+quasi-smooth 定义 & B031 & board\_read & high \\
+$\vd\le\kd$、classical 判据、两侧不等式 & B032 & board\_read & medium \\
+toy $0\times_{\mathbb A^n}0$ & B033 & board\_read & medium \\
+$H=\Gm$ 的热身 & B035 & board\_read & medium \\
+reductive 的最终式（$\vd=\kd-|Z_H|$） & B047 & board\_read & high \\
+目标 $\kd\mathcal L_P\le\kd\mathcal L_G-2$ & B034 & board\_read & high \\
+Claim 1 & B038 & board\_read & high \\
+Claim 2 & B040 & board\_read & medium \\
+Claim 1 的 Reason & B039 & board\_read & medium \\
+(5.1)--(5.2) & B041 & board\_read & high \\
+B041 第二行口误的口述更正 & b185, b186 & speaker\_stated & high \\
+目标展开 & B042 & board\_read & high \\
+消项 (5.3) 与 $g=2$ 例外 & B043 & board\_read & medium \\
+$c)$ 的稳定丛余维（板读） & B044 & board\_read & medium \\
+$c)$ 的余维论证（口述） & b190 & speaker\_stated & high \\
+$c)$ 的仿射纤维 & b192 & speaker\_stated & high \\
+$c)$ 的 $\pi_1$ 同构 & b193 & speaker\_stated & high \\
+$c)$ 的稠密开集与自同构 & b194 & speaker\_stated & medium \\
+\bottomrule
+\end{longtable}}
+
+\paragraph{主要存疑（medium，照原限定使用）.}
+\texttt{B004/B006}：$L_G$ 与 $\End$ 的上标、$\Poin$ 的下标；\texttt{B010--B012}：三支构造图下半与竖排标签（\texttt{B012} 为 low）；\texttt{B015}：$i_\sigma$ 上标星/叹；\texttt{B016}：张量积下标小字；\texttt{B018}：$\coeff_*$ 与 $\coeff_!$ 的小注；\texttt{B019--B020}：图内箭头与遮挡；\texttt{B026}：三角最左项擦改字形；\texttt{B028}：$i^!$ 写法；\texttt{B029}：$H^0\Gamma$ 的 $\Gamma$；\texttt{B032}：$\max$ 的下标与 $H^1(T_{S,s})$ 的末下标；\texttt{B033}：$T_{S,0}=k^n$ 后的移位方括号；\texttt{B035}：$H=\Gm$ 的小框与 $R\Gamma(\Omega^1)$；\texttt{B039}：$H^1$/秩小字；\texttt{B040}：余特征的首符号；\texttt{B043}：括号拥挤的 $|N_P|\ge1$ 与 $2g-3\ge2$；\texttt{B044}：右下小字。
+
+\paragraph{明确没有在本讲证明的内容.}
+三条 input 1)--3)、a) 与 c)、Riemann--Hilbert、Cohen--Macaulay 的局部上同调下界、$\Gamma(A_G)=k$（last time）、$\vd=(2g-2)|H|$ 的变形论公式、Whittaker 系数正合性与 $\Poin_!=\Poin_*$（Kevin Lin，up to shifts/Eisenstein error）、Claim 1 与 Claim 2 的完整证明。本稿只给出由这些引用结果到结论的推理骨架与整理者补的标准连接（E1--E9）。
+
+\paragraph{两处板读更正的最终口径.}
+改号史与口误的来龙去脉分别只在 \S\ref{sec:quasis}（B036 的 $+|Z_H|$ 是早期态，最终用 B047 的 $-$）与 \S\ref{sec:dimb}（B041 第二行原板 $(2g-2)$ 是口误，口述 b185/b186 与 B043 用 $(2g-1)$）详述，这里只作指引：最终代数用 $\vd=\kd-|Z_H|$ 与 $(2g-1)$，不重复论证。
+
+\paragraph{取材与回原片.}
+口述转写 196 块（0.0--7213.07 s），自动检测英语，文字校读但\textbf{未回听}，不是逐字稿；板书账本 47 条（\texttt{YL04-B036} 已标早期态、被 \texttt{YL04-B047} 取代；final-use 46 条 $=$ high 19 / medium 26 / low 1）。录像 1280$\times$720、低码率、讲者频繁遮挡；讲者身份待核，不写实名；无讲稿、论文、别讲正文。正文短号 \texttt{B041} 的完整时点与证据号在 claim 表 \texttt{t\_refs}/\texttt{evidence\_ids}；板书号对应账本 \texttt{t\_str} 与同帧文件名，口述号对应块首 \texttt{t\_start}；全时点取整到秒。四组 chunk 边界重叠（b052/b053、b099/b100、b146/b147、b195/b196）只计一次。\texttt{external\_standard} 只用于 Riemann--Hilbert、Cohen--Macaulay 的次数下界、\S\ref{sec:tstruct} 的低阶标准事实等名字。
+
+\section{自测（整理者编写，非讲者原题）}\label{sec:selftest}
+
+以下问题为整理者据正文编写，供复习；不是讲者在课上出的题。
+
+\begin{enumerate}
+\item 讲者把 de Rham GLC 化到哪一句？其中的 $\eta$、$A_G$ 各是什么？\\[1pt]
+\textit{要点：}$\eta\colon\mathcal O_{\mathcal L_{\check G}}\to A_G$ 是同构；$A_G=L_G^{\mathrm{coarse}}(\Poin_c)=\underline{\End}(\Poin_c)$ 是 $\QC(\mathcal L_{\check G})$ 中的结合代数，$\eta$ 是单位映射。
+
+\item 写出三条 input，并各指出它在主证明中支撑哪一步。\\[1pt]
+\textit{要点：}1) $\eta$ 在 red locus 上同构——用来把 $i^!A_G$ 换成 $i^!\mathcal O$；2) $A_{G,\irred}$ perfect——用于向量丛；3) 带正则奇点平坦联络——配 c) 与 RH 得 $\mathcal O^{\oplus n}$。
+
+\item 为什么不能把 $\IndCoh_{\Nilp}$ 换成 $\QC$？\\[1pt]
+\textit{要点：}常值层先到 QC 再取 Whittaker 系数为 0，而先取常数项再取系数不为 0；对环面两者无区别，所以这个区分不能省。
+
+\item 在 $t$-结构论证里，$\le0$ 与 $\ge0$ 两个方向分别用了哪条引用结果？\\[1pt]
+\textit{要点：}$\le0$ 用正合性（甲）：$\ob$ $t$-正合，左伴随右 $t$-正合；$\ge0$ 用 $\Poin_!=\Poin_*$（乙）：把右伴随认成左伴随，左伴随也左 $t$-正合。最后要归一化偶次 shift。
+
+\item 如果把输入 1) 拿掉，主证明的哪一步会断？\\[1pt]
+\textit{要点：}不能把 $A_G$ 与 $\mathcal O$ 在可约 locus 上认同，$i^!A_G=i^!\mathcal O$ 这一步失去依据；CM 的次数下界只对 $\mathcal O$ 说，$H^0$ 比较随之悬空。
+
+\item 写出 reductive $H$ 的最终维数式，并说明 $H=\Gm$ 时它退化成什么；正负号为何要信 B047 而非 B036？\\[1pt]
+\textit{要点：}$\vd=\kd-|Z_H|$、$\vd=(2g-2)|H|$；$H=\Gm$ 时 $|Z_H|=1$，得 $\vd=\kd-1$，与 B035 吻合。历史帧 B036 的 $+|Z_H|$ 已被讲者改号，最终读法是 B047（high）。
+
+\item 计算 $G=\PGL_2$、$g=2$ 与 $G=\PGL_3$、$g=2$ 的 $|N_P|$（取极大抛物），并代入 (5.2) 比较目标值。\\[1pt]
+\textit{要点：}$\PGL_2$：$|G|=3$、$|M|=1$、$|N_P|=1$，左边 $2\cdot1+3\cdot1=5$，目标 $2\cdot3-2=4$，失败；(5.3) 为 $2\le1$。$\PGL_3$：$|G|=8$、$|M|=4$、$|N_P|=2$，左边 $2\cdot4+3\cdot2=14$，目标 $2\cdot8-2=14$，成立。前者恰好被“$g=2$ 时 $\check G$ 无 $\SL_2$ 因子”排除。
+
+\item 若只把 Claim 1 的粗界用到整个基底，会得到什么条件？它为什么不够？\\[1pt]
+\textit{要点：}会得到 $3\le(2g-3)|N_P|$；$g=2$ 时要求 $|N_P|\ge3$，而 $\PGL_3$ 的极大抛物 $|N_P|=2$ 过不去。Claim 2 的 $-1$ 才把门槛降到 $2\le(2g-3)|N_P|$，于是只排掉 $|N_P|=1$ 的 $A_1$。
+
+\item 已知 $A_{G,\irred}\cong\mathcal O$ 之后，为何还要再检查 $\eta$？\\[1pt]
+\textit{要点：}$A_{G,\irred}\cong\mathcal O$ 只是抽象的层同构；给定的 $\eta$ 可能不是那个同构。逐点看：$k\to A_{G,\sigma}$ 是一维代数的单位映射，必为同构；线丛映射逐点同构故同构。再与可约 locus 的同构（输入 1）拼成整体。
+
+\item 输入 c) 的论证用到哪三件事？\\[1pt]
+\textit{要点：}此节已回到谱侧 $\check G$（板书写 $G$ 是沿用记号）。稳定丛 $\Bun_{\check G}^{\mathrm{stble}}\subset\Bun_{\check G}$ 余维 $\ge2$；$\mathcal L_{\check G}\to\Bun_{\check G}$ 的纤维是仿射空间（pseudo-torsor）；$\check G$ 单连通（来自 $G$ adjoint，B007）使 $\Bun_{\check G}$ 单连通，且 $\Bun_{\check G}^{\mathrm{stble}}\subset\Bun_{\check G}$ 在 $\pi_1$ 上为同构。于是 $\mathcal L_{\check G}^{\irred}$ 有单连通稠密开集，用 $\pi_1$ 满射得整体单连通。
+\end{enumerate}
+
+\section{主题时间轴（只作导航）}\label{sec:timeline}
+
+时段按画面主题（全讲 0--7221.333 s）粗分；它不是逐句同步，只用来先建立整场的位置感。更细的时点见 claim 表 \texttt{t\_refs}。
+
+\begin{longtable}{@{}p{0.24\linewidth}p{0.48\linewidth}p{0.22\linewidth}@{}}
+\toprule
+时段 & 主题 & 本稿位置 \\
+\midrule
+00:00:00--00:03:30 & 开场：目标与路线（Goal: Outline the proof of dR GLC） & \S\ref{sec:intro} \\
+00:03:30--00:12:30 & 回顾谱作用、$A_G$、单位映射；化简假设 & \S\ref{sec:intro} \\
+00:12:30--00:16:50 & 三条输入（Kac--Moody localization） & \S\ref{subsec:inputs}，\S\ref{subsec:km} \\
+00:16:50--00:23:15 & 问答：Eisenstein 与常项、三类构造图 & \S\ref{subsec:nilp} \\
+00:23:15--00:30:50 & 问答：$\IndCoh_{\Nilp}$、filtration 与直和 & \S\ref{subsec:nilp} \\
+00:30:50--00:46:15 & 证明 A：$t$-结构、Whittaker 正合性、$\Hecke_\sigma$ & \S\ref{sec:tstruct} \\
+00:46:15--01:00:00 & 几何输入 a)、b)、c)；附加假设；连通性问答 & \S\ref{sec:geom}，\S\ref{sec:intro} \\
+01:00:00--01:19:00 & 主证明：三角、Cohen--Macaulay、$n=1$、$\eta$ & \S\ref{sec:geom} \\
+01:19:00--01:30:00 & 输入 b)：拟光滑、虚拟维数、toy example & \S\ref{sec:quasis} \\
+01:30:00--01:39:00 & $H=\Gm$ 与 reductive 热身；switch to $G$ & \S\ref{sec:quasis} \\
+01:39:00--01:59:00 & Claim 1、Claim 2、两片分层与最终维数账 & \S\ref{sec:dimb} \\
+01:59:00--02:00:21 & 输入 c) 的注记（回到谱侧）；结束与下次预告 & \S\ref{sec:c} \\
+\bottomrule
+\end{longtable}
+
+\end{document}
