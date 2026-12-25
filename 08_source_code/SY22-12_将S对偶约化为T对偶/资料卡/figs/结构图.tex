@@ -1,0 +1,231 @@
+% 结构图.tex —— SY22-12 论证地图（TikZ standalone 自绘，非底本图；底本无图）
+% 底本：J. A. Harvey, G. Moore, A. Strominger, Reducing S-Duality to T-Duality,
+%       arXiv:hep-th/9501022v2 [hep-th]，14 页（1995-03-02）。
+% 节点 N01--N27、边 E01--E40 与 资料卡/02-论证地图.md 第三、四节一一对应。
+% 节点右下灰字 pN 为底本 PDF 页序 p1--p14（印刷页 = PDF 页 - 1）。
+% 颜色：灰=问题/纲领；绿=定义/前提；红=核心推导（条件于猜想 N07）；
+%       橙=猜想/朴素论证/批评（N07 用虚线框）；紫=猜测/展望；青=附录基础。
+% 线型：实线 32 条=定义、推导、恒等式、一致性（由 N07 出发者仅条件成立）；
+%       虚线 8 条=猜想、启发性支持、外推与展望（E07、E09、E15、E30--E34）。
+% 编译（在 figs 目录）：xelatex -interaction=nonstopmode -halt-on-error 结构图.tex（两遍）；
+%       mutool draw -q -r 200 -o 结构图.png 结构图.pdf。
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{FandolHei-Regular}
+\setCJKsansfont{FandolHei-Regular}
+\setCJKmonofont{FandolHei-Regular}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagecolor{white}
+
+\definecolor{cProb}{HTML}{444444}
+\definecolor{cDef}{HTML}{2E6B3E}
+\definecolor{cDer}{HTML}{A32A2A}
+\definecolor{cConj}{HTML}{B36B00}
+\definecolor{cSpec}{HTML}{6B3FA0}
+\definecolor{cApp}{HTML}{1B6C74}
+
+\tikzset{
+  box/.style={draw, rounded corners=2.2pt, align=center, inner sep=1.5pt,
+              text width=3.62cm, minimum height=1.56cm, line width=0.62pt},
+  prob/.style={box, draw=cProb, fill=cProb!5, font=\small},
+  defn/.style={box, draw=cDef, fill=cDef!5, font=\small},
+  der/.style={box, draw=cDer, fill=cDer!5, font=\small},
+  conj/.style={box, draw=cConj, fill=cConj!8, font=\small},
+  conjd/.style={conj, dash pattern=on 3.2pt off 2pt, line width=0.95pt},
+  spec/.style={box, draw=cSpec, fill=cSpec!6, font=\small},
+  app/.style={box, draw=cApp, fill=cApp!5, font=\small},
+  elabel/.style={font=\scriptsize, text=black!78, fill=white, rounded corners=1pt,
+                 inner sep=0.7pt, outer sep=1pt},
+  ar/.style={-{Latex[length=1.65mm,width=1.05mm]}, draw=black!65, line width=0.55pt},
+  ar2/.style={-{Latex[length=1.65mm,width=1.05mm]}, draw=black!60, line width=0.55pt,
+              dash pattern=on 3.2pt off 2.1pt},
+}
+
+\newcommand{\ntitle}[1]{{\small\textbf{#1}}}
+\newcommand{\ndetail}[1]{{\footnotesize #1}}
+\newcommand{\npag}[1]{{\scriptsize\textcolor{black!55}{#1}}}
+\newcommand{\sw}[2]{\tikz[baseline=-0.55ex]{\fill[#1] (0,0) rectangle (0.24,0.24);}\;#2}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ================= 节点 N01--N27（与论证地图第三节节点表一一对应）=================
+% 列中心：2.00, 6.36, 10.72, 15.08, 19.44, 23.80；行中心：17.00, 13.55, 10.10, 6.65, 3.20。
+% 布局为蛇形：第 1 行左→右 N01--N06；第 2 行右→左 N07--N11,N14；
+%             第 3 行左→右 N12,N13,N15--N18；第 4 行右→左 N19--N24；第 5 行 N25--N27。
+
+% ---- 第 1 行：问题、四维作用量与约化 ----
+\node[prob] (N01) at (2.00,17.00) {\ntitle{N01 问题：有限动量检验}\\[0.5pt]
+  \ndetail{Montonen--Olive；缺有限动量证据}\\[0.5pt]\npag{p2--p3}};
+\node[defn] (N02) at (6.36,17.00) {\ntitle{N02 $\tau$ 与 $SL(2,\mathbb Z)$}\\[0.5pt]
+  \ndetail{$(1)$：$\tau=\theta/2\pi+i/\alpha$；$(2)$}\\[0.5pt]\npag{p2}};
+\node[prob] (N03) at (10.72,17.00) {\ntitle{N03 有限动量检验纲领}\\[0.5pt]
+  \ndetail{$T^2$ 紧致化；$S\leftrightarrow T$ 对偶}\\[0.5pt]\npag{p3}};
+\node[defn] (N04) at (15.08,17.00) {\ntitle{N04 四维作用量 $(3)$--$(4)$}\\[0.5pt]
+  \ndetail{$N=4$ 玻色部分；$\operatorname{Tr}$ 归一化}\\[0.5pt]\npag{p3}};
+\node[defn] (N05) at (19.44,17.00) {\ntitle{N05 内环面几何 $(5)$}\\[0.5pt]
+  \ndetail{$\Sigma\times T^2$；体积 $L^2$；模参数 $\rho$}\\[0.5pt]\npag{p4}};
+\node[defn] (N06) at (23.80,17.00) {\ntitle{N06 约化 $(6)$--$(8)$}\\[0.5pt]
+  \ndetail{$X^7=A_2,X^8=A_3$；$G_{IJ}$}\\[0.5pt]\npag{p4}};
+
+% ---- 第 2 行（右→左）：猜想、朴素论证、批评、大规范变换、平移识别、对偶群 ----
+\node[conjd] (N07) at (23.80,13.55) {\ntitle{N07 红外共形猜想 $(9)$}\\[0.5pt]
+  \ndetail{场取值 $\mathfrak t$；仅动能＋$\theta$ 项}\\[0.5pt]\npag{p4}};
+\node[conj] (N08) at (19.44,13.55) {\ntitle{N08 朴素 Cartan 论证}\\[0.5pt]
+  \ndetail{势项相关；限制到 $\mathfrak t$；解耦规范场}\\[0.5pt]\npag{p4}};
+\node[conj] (N09) at (15.08,13.55) {\ntitle{N09 批评：LG 与 $Y,Z$}\\[0.5pt]
+  \ndetail{LG 反例；$Y$ 在 $Z\sim0$ 处变轻}\\[0.5pt]\npag{p5}};
+\node[der] (N10) at (10.72,13.55) {\ntitle{N10 大规范变换}\\[0.5pt]
+  \ndetail{$(10)$--$(12)$：$\exp[2\pi x_2A+2\pi x_3B]$；余权格}\\[0.5pt]\npag{p6}};
+\node[der] (N11) at (6.36,13.55) {\ntitle{N11 平移识别 $(13)(14)$}\\[0.5pt]
+  \ndetail{$X^7\sim X^7+2\pi v$；$X^8\sim X^8+2\pi v'$}\\[0.5pt]\npag{p6}};
+\node[defn] (N14) at (2.00,13.55) {\ntitle{N14 对偶群 $G^v$ 与 $(19)$}\\[0.5pt]
+  \ndetail{GNO 磁对偶；$(19)$ 格对偶}\\[0.5pt]\npag{p7}};
+
+% ---- 第 3 行（左→右）：轨形、自由作用量、T-对偶、恒等式、SU(2) ----
+\node[der] (N12) at (2.00,10.10) {\ntitle{N12 Weyl 群轨形 $(15)$}\\[0.5pt]
+  \ndetail{靶空间 $(15)$；$(4,4)$ SCFT；$\hat c=8\,\mathrm{rank}(G)$}\\[0.5pt]\npag{p6--p7}};
+\node[der] (N13) at (6.36,10.10) {\ntitle{N13 自由作用量}\\[0.5pt]
+  \ndetail{$(16)$--$(18)$；$\theta=\rho_1=0,\rho_2=1$；$\mathfrak t\cong\mathbb R^{n-1}$}\\[0.5pt]\npag{p7}};
+\node[der] (N15) at (10.72,10.10) {\ntitle{N15 $T$-对偶与 $(20)$--$(22)$}\\[0.5pt]
+  \ndetail{$\Lambda\leftrightarrow\Lambda^*$；$(22)$ 两轨形比较}\\[0.5pt]\npag{p8}};
+\node[der] (N16) at (15.08,10.10) {\ntitle{N16 二次型 $E,q$ $(23)(24)$}\\[0.5pt]
+  \ndetail{$E=B+G$；$q(\tau,\rho)$ 见 $(24)$}\\[0.5pt]\npag{p8}};
+\node[der] (N17) at (19.44,10.10) {\ntitle{N17 恒等式 $(25)$ 与 $(26)$}\\[0.5pt]
+  \ndetail{$q(-1/\tau,\rho)=Jq^{-1}J^{-1}$；两场旋转}\\[0.5pt]\npag{p8--p9}};
+\node[defn] (N18) at (23.80,10.10) {\ntitle{N18 $SU(2)$ 例：$G^v=SO(3)$}\\[0.5pt]
+  \ndetail{余权格＝根格 $=\sqrt2\,\mathbb Z$；权格 $(1/\sqrt2)\mathbb Z$}\\[0.5pt]\npag{p9}};
+
+% ---- 第 4 行（右→左）：SU(2) 态、绕数、猜测、展望、附录基础 ----
+\node[der] (N19) at (23.80,6.65) {\ntitle{N19 动量态与绕态}\\[0.5pt]
+  \ndetail{$(27)(28)$：时间导数 $\to$ 电通量；磁通量}\\[0.5pt]\npag{p9}};
+\node[der] (N20) at (19.44,6.65) {\ntitle{N20 绕数、$\theta$ 项 $(29)(30)$}\\[0.5pt]
+  \ndetail{绕数 $(29)$；$\theta$ 项 $(30)$；'t Hooft 型边界}\\[0.5pt]\npag{p9}};
+\node[spec] (N21) at (15.08,6.65) {\ntitle{N21 类比与猜测}\\[0.5pt]
+  \ndetail{Frenkel--Kac 增强流代数；$\tau=i,e^{\pi i/3}$}\\[0.5pt]\npag{p10}};
+\node[spec] (N22) at (10.72,6.65) {\ntitle{N22 进一步问题与补记}\\[0.5pt]
+  \ndetail{红外极限、$L^2$ 修正、$N=2$ 推广}\\[0.5pt]\npag{p10}};
+\node[app] (N23) at (6.36,6.65) {\ntitle{N23 归一化 $(A.1)$}\\[0.5pt]
+  \ndetail{瞬子作用量 $2\pi ik\tau$；$\operatorname{Tr}=\frac12 B\Phi$}\\[0.5pt]\npag{p11}};
+\node[app] (N24) at (2.00,6.65) {\ntitle{N24 电/磁量子数 $(A.2)$}\\[0.5pt]
+  \ndetail{电：权格；磁：余权格；Dirac 量子化}\\[0.5pt]\npag{p12}};
+
+% ---- 第 5 行：附录群论与最终 T⇒S 结论 ----
+\node[app] (N25) at (2.00,3.20) {\ntitle{N25 根系对偶 $(A.3)$}\\[0.5pt]
+  \ndetail{$(A.4)$ 整体格对偶；Serre 呈报；$R\leftrightarrow R^v$}\\[0.5pt]\npag{p12}};
+\node[app] (N26) at (6.36,3.20) {\ntitle{N26 高斯三元组 $(A.5)$}\\[0.5pt]
+  \ndetail{$(V,Q,\Lambda)$；$T$：$(V^*,Q^*,\Lambda^*)$}\\[0.5pt]\npag{p13}};
+\node[app] (N27) at (10.72,3.20) {\ntitle{N27 度量 $(A.6)$：$T\Rightarrow S$}\\[0.5pt]
+  \ndetail{$(A.6)$ 度量互逆；$W(G)=W(G^v)$；$T\Rightarrow S$}\\[0.5pt]\npag{p13}};
+
+% ================= 图例 =================
+\node[draw=black!30, fill=black!2, rounded corners=2pt, align=center, inner sep=3pt,
+      text width=24.8cm, font=\footnotesize] (LEG) at (12.80,1.22) {%
+  \textbf{图例}\quad
+  \sw{cProb}{灰：问题/纲领}\quad
+  \sw{cDef}{绿：定义/前提}\quad
+  \sw{cDer}{红：核心推导（条件于 N07）}\quad
+  \sw{cConj}{橙：猜想与批评}\quad
+  \sw{cSpec}{紫：猜测/展望}\quad
+  \sw{cApp}{青：附录基础}\\[1pt]
+  \textbf{实线}（32）：定义、推导、恒等式、一致性（依赖 N07 者仅为条件结论）\quad
+  \textbf{虚线}（8）：猜想、启发性支持、外推与展望（E07、E09、E15、E30--E34）\\[1pt]
+  灰字 pN：底本 PDF 页序；N07 用虚线框标出猜想 $(9)$\quad
+  Nxx／Exx 与 \texttt{02-论证地图.md} 第三、四节逐项对应；自绘结构图，非底本图（底本无图）};
+
+% ================= 边 E01--E40（与论证地图第四节边表一一对应）=================
+
+% ---- 第 1 行局部：E01--E06 ----
+\draw[ar] (N01) -- node[midway, above=1pt, elabel] {E01} (N02); % E01
+\draw[ar, rounded corners=3pt] (N01.north) -- (2.00,18.10) --
+  node[above=1pt, elabel] {E02} (10.72,18.10) -- (N03.north); % E02
+\draw[ar] (N02) -- node[midway, above=1pt, elabel] {E03} (N03); % E03
+\draw[ar] (N03) -- node[midway, above=1pt, elabel] {E04} (N04); % E04
+\draw[ar] (N04) -- node[midway, above=1pt, elabel] {E05} (N05); % E05
+\draw[ar] (N05) -- node[midway, above=1pt, elabel] {E06} (N06); % E06
+
+% ---- 猜想与批评：E07--E10 ----
+\draw[ar2] (N06.south) -- node[midway, right=1pt, elabel] {E07} (N07.north); % E07（虚线：猜想）
+\draw[ar] ([xshift=-1.15cm]N06.south) -- node[midway, above right=0.5pt, elabel] {E08}
+  (N08.north); % E08
+\draw[ar2] (N08) -- node[midway, above=1pt, elabel] {E09} (N07); % E09（虚线：启发性支持）
+\draw[ar] (N08) -- node[midway, above=1pt, elabel] {E10} (N09); % E10
+
+% ---- 第 2 行：E12--E14（E11 在后）----
+\draw[ar] ([xshift=0.55cm]N07.south) -- (24.35,12.38) --
+  node[above=1pt, elabel] {E12} (10.72,12.38) -- (N10.south); % E12
+\draw[ar] (N10) -- node[midway, above=1pt, elabel] {E13} (N11); % E13
+\draw[ar] ([xshift=-0.70cm]N11.south) -- node[pos=0.25, above right=0.4pt, elabel] {E14}
+  ([xshift=1.15cm]N12.north); % E14
+% E11：N06 -> N10，经第 1/2 行间通道
+\draw[ar, rounded corners=3pt] ([xshift=-1.65cm]N06.south) -- (22.15,15.70) --
+  node[above=1pt, elabel] {E11} (10.72,15.70) -- (N10.north); % E11
+% E15：N07 -> N12，经第 2/3 行间通道
+\draw[ar2, rounded corners=3pt] ([xshift=-0.40cm]N07.south) -- (23.40,11.08) --
+  node[above=1pt, elabel] {E15} (1.65,11.08) -- (N12.north); % E15（虚线：依赖猜想）
+
+% ---- 第 3 行局部：E16、E20、E25 ----
+\draw[ar] (N12) -- node[midway, above=1pt, elabel] {E16} (N13); % E16
+\draw[ar] (N13) -- node[midway, above=1pt, elabel] {E20} (N15); % E20
+\draw[ar] (N16) -- node[midway, above=1pt, elabel] {E25} (N17); % E25
+
+% ---- 对偶群输入、E17--E19、E21、E22 ----
+\draw[ar] ([xshift=-0.75cm]N01.south) -- node[midway, right=1pt, elabel] {E17}
+  ([xshift=-0.75cm]N14.north); % E17
+\draw[ar] ([xshift=-1.15cm]N02.south) -- node[midway, above right=0.5pt, elabel] {E18}
+  ([xshift=1.20cm]N14.north); % E18
+\draw[ar, rounded corners=3pt] (N25.west) -- (-0.30,3.20) --
+  node[pos=0.65, left=1pt, elabel] {E19} (-0.30,13.55) -- (N14.west); % E19
+\draw[ar, rounded corners=3pt] ([xshift=0.55cm]N14.south) -- (2.55,11.92) --
+  node[above=1pt, elabel] {E21} (10.72,11.92) -- (N15.north); % E21
+\draw[ar, rounded corners=3pt] ([xshift=0.35cm]N14.north) -- (2.35,14.80) --
+  node[above=1pt, elabel] {E22} (25.95,14.80) -- (25.95,10.40) -- ([yshift=0.30cm]N18.east); % E22
+
+% ---- T-对偶、恒等式与 SU(2)：E23、E24、E26--E29 ----
+\draw[ar, rounded corners=3pt] ([xshift=0.60cm]N13.south) -- (6.96,8.98) --
+  node[above=1pt, elabel] {E23} (15.08,8.98) -- (N16.south); % E23
+\draw[ar, rounded corners=3pt] ([xshift=1.25cm]N15.south) -- (11.97,8.52) --
+  node[above=1pt, elabel] {E24} (19.44,8.52) -- (N17.south); % E24
+\draw[ar] (N17.east) -- node[pos=0.80, below left=0.4pt, elabel] {E26}
+  ([xshift=-1.20cm]N19.north); % E26
+\draw[ar] ([xshift=-0.45cm]N18.south) -- node[midway, right=1pt, elabel] {E27}
+  ([xshift=-0.45cm]N19.north); % E27
+\draw[ar] ([xshift=-1.25cm]N18.south) -- node[midway, above left=0.5pt, elabel] {E28}
+  ([xshift=0.60cm]N20.north); % E28
+\draw[ar] (N19) -- node[midway, above=1pt, elabel] {E29} (N20); % E29
+
+% ---- 猜测与展望的虚线边：E30--E34 ----
+\draw[ar2] (N21) -- node[midway, above=1pt, elabel] {E34} (N22); % E34
+
+% ---- 长程虚线：E30--E33 ----
+\draw[ar2, rounded corners=3pt] ([xshift=-0.65cm]N12.south) -- (1.35,7.68) --
+  node[above=1pt, elabel] {E30} (14.10,7.68) -- ([xshift=-0.98cm]N21.north); % E30
+\draw[ar2, rounded corners=3pt] ([yshift=-0.30cm]N18.east) -- (25.95,9.80) -- (25.95,5.52) --
+  node[above=1pt, elabel] {E31} (15.60,5.52) -- ([xshift=0.52cm]N21.south); % E31
+\draw[ar2, rounded corners=3pt] ([xshift=0.52cm]N09.south) -- (15.60,11.50) --
+  node[above=1pt, elabel] {E32} (12.74,11.50) -- (12.74,7.55) -- (10.22,7.55) --
+  ([xshift=-0.50cm]N22.north); % E32
+\draw[ar2, rounded corners=3pt] ([xshift=0.70cm]N12.south) -- (2.70,8.74) -- (4.18,8.74) --
+  (4.18,5.18) -- node[pos=0.72, above=1pt, elabel] {E33} (11.20,5.18) --
+  ([xshift=0.48cm]N22.south); % E33
+
+% ---- 第 4 行局部：E34 已上；E36--E40 ----
+\draw[ar] ([xshift=-0.45cm]N24.south) -- node[midway, right=1pt, elabel] {E36}
+  ([xshift=-0.45cm]N25.north); % E36
+\draw[ar] ([xshift=0.35cm]N23.south) -- node[pos=0.12, below left=0.4pt, elabel] {E37}
+  ([xshift=-0.45cm]N27.north); % E37
+\draw[ar, rounded corners=3pt] ([xshift=0.70cm]N25.north) -- (2.70,4.48) --
+  node[below=1pt, elabel] {E38} (11.40,4.48) -- ([xshift=0.68cm]N27.north); % E38
+\draw[ar] (N26) -- node[midway, above=1pt, elabel] {E39} (N27); % E39
+\draw[ar, rounded corners=3pt] ([xshift=0.90cm]N17.south) -- (20.34,8.08) --
+  node[below=1pt, elabel] {E40} (13.06,8.08) -- (13.06,3.20) -- (N27.east); % E40
+
+% ---- 附录奠基边：E35--E39 中 E35、E38 尚需画；E38 已上 ----
+\draw[ar, rounded corners=3pt] ([xshift=-1.00cm]N15.south) -- (9.72,8.75) -- (8.54,8.75) --
+  (8.54,4.85) -- node[below=1pt, elabel] {E35} (5.90,4.85) --
+  ([xshift=-0.46cm]N26.north); % E35
+
+\end{tikzpicture}
+\end{document}
