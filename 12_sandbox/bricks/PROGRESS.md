@@ -247,6 +247,9 @@
 3. 累计 **4,148 条**（3,863 + 285）；status：raw 2,755 / reviewed 995 / 已核 286 / published 57 / draft 55。
 4. 用途（下一批）：这些证明文本是「缺口填空 / 证明装配」任务的中间步骤来源——把证明里的断言拆成可用卡，
    才能让 T-0025 这类目标有真正的桥接引理可用。
+5. **validate.py 同步加 proof 到 KINDS**（否则 285 条报 kind 非法）；修后全量 4,148 条 0 error。
+6. **gitee 配额满**：推送被拒（Repo size 1033.32MB > quota 1024MB）。gitee master 停在 `3b5c8055d`（缺 validate 的 proof 一行修复）；
+   atomgit main = `7905510c9` 已含全部修复。需要清历史大文件后 gitee 才能继续推。
 
 ## 已知问题（下一批修）
 
