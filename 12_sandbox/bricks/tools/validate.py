@@ -11,7 +11,7 @@ import json
 import sys
 from collections import Counter
 
-KINDS = {"definition", "theorem", "lemma", "proposition", "corollary", "construction",
+KINDS = {"proof", "definition", "theorem", "lemma", "proposition", "corollary", "construction",
          "example", "conjecture", "notation", "remark", "exercise", "slogan", "paragraph"}
 STATUS = {"raw", "draft", "reviewed", "published", "已核"}
 
