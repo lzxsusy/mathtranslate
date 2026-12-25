@@ -2,7 +2,7 @@
 
 ## 0. 环境与边界
 
-- 实际仓库（`git rev-parse --show-toplevel`）：`D:/数译发布/gitee_shuyi`。日程中的 `C:/Users/admin/Desktop/数译发布/gitee_shuyi` 不存在；`C:/Users/admin/Desktop/02_数译出版/数译发布/gitee_shuyi` 的 git toplevel 解析为同一 `D:/数译发布/gitee_shuyi`。全程在仓库根运行脚本，只写本目录和 `ledger.jsonl`；`datasets/**` 的 git diff 为空。
+- 实际仓库（`git rev-parse --show-toplevel`）：`D:/数译发布/gitee_shuyi`。日程中的 `C:/Users/admin/Desktop/数译发布/gitee_shuyi` 不存在；`C:/Users/admin/Desktop/02_数译出版/数译发布/gitee_shuyi` 的 git toplevel 解析为同一 `D:/数译发布/gitee_shuyi`。全程在仓库根运行脚本，只写本目录和 `ledger.jsonl`。巡检开始时工作树已有大量与本轮无关的未提交改动（`git status --short -- datasets` 为 167 项，另有其他目录的既有改动）；本轮未触碰这些文件，`git diff --cached --name-status` 只有本目录 4 个新文件与 ledger。
 - 抽样：`python 11_card_audit/daily_verify/tools/sample_daily.py --n 20` → date=2026-12-25，n=20，pool=3384，library=3842，ledger 唯一 id=458；输出 `sample.json`。
 - 校验：`python 11_card_audit/daily_verify/tools/check_daily.py --file 11_card_audit/daily_verify/2026-12-25/records.jsonl --sample 11_card_audit/daily_verify/2026-12-25/sample.json --append-ledger` → checked 20 row(s): 0 error(s), 0 warning(s)；ledger appended 20 row(s)。
 - 取证只用一手 PDF/作者版/arXiv 或本地原书页图。卡自带 `verification` 只当定位线索，不作证据；未阅读/引用既往审计轮的结论文件。

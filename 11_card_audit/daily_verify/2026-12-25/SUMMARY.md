@@ -119,7 +119,7 @@
 - 产物目录：`11_card_audit/daily_verify/2026-12-25/`（`sample.json`、`records.jsonl`、`SUMMARY.md`、`notes/`）；台账 `11_card_audit/daily_verify/ledger.jsonl`。
 - 流程：`sample_daily.py --n 20`（系统日期即 2026-12-25）→ 按 set 的 META/README/NOTES 定位底本，优先本地原版；本地无者取作者公开版/arXiv 一手（Beuzart-Plessis arXiv:2509.18062v1 PDF+TeX、Fargues–Scholze 作者 IHES-2022 PDF、Si Li 作者主页 Nov/Dec-2025 PDF）。arXiv:1302.2506v3、1811.02468v6、0804.2902v2、0902.0948v2、2409.07051v1、math/0011041v2 等均直接读 PDF 页。
 - 证据规范：`card_says` 为卡原始 JSON 去空白后的逐字子串（由脚本验证）；`evidence.quote` 为来源文本层/TeX 的逐字片段，仅做空白折叠与 NFKC 等价（OCR 排印上下标摊平），未改词义。每条 issue 的 `card_says`、`evidence` 与页码由 lead 逐条复核；4 个只读子代理仅作并行取证，结论未直接入账。
-- 未修改 `datasets/**` 下任何文件；只写本日目录与 ledger。工作草稿 `_work/` 已在提交前删除，不随库发布。
+- 未修改 `datasets/**` 下任何文件；只写本日目录与 ledger。巡检开始时工作树已有大量与本轮无关的既有未提交改动（`git status --short -- datasets` 为 167 项，其他目录亦有），本轮未触碰；主提交的 `--name-only` 仅本日目录 4 个新文件＋ledger。工作草稿 `_work/` 已在提交前删除，不随库发布。
 
 ## 推送记录
 
