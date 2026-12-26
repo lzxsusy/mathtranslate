@@ -1,0 +1,203 @@
+% SY02-141 约化群的 chtoucas 与整体 Langlands 参数化
+% 底本：Vincent Lafforgue, Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale,
+%       arXiv:1209.5352v10 (2018-01-10), 184 pp., French.
+% 本阶段：引言 p1–p40（ch01–ch08）。xelatex 编译，ctex fontset=windows。
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsxtra}
+\usepackage{amscd}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{eucal}
+\usepackage[all]{xy}
+\usepackage{graphicx}
+\usepackage{mathrsfs}
+\usepackage{amsbsy}
+\usepackage{rotating}
+\usepackage{lscape}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage[UTF8,fontset=windows,scheme=chinese]{ctex}
+\usepackage[margin=2.6cm,marginparwidth=1.5cm,marginparsep=0.25cm]{geometry}
+
+\numberwithin{equation}{section}
+
+\AtBeginDocument{\renewcommand{\scshape}{}}
+\setlength{\emergencystretch}{3em}
+\tolerance=5000
+\raggedbottom
+\renewcommand{\proofname}{证明}
+
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\uppercasenonmath}[1]{}%
+  \renewcommand{\contentsname}{目录}%
+  \renewcommand{\abstractname}{摘要}%
+  \renewcommand{\refname}{参考文献}%
+}
+\makeatother
+
+% ---- 译注与页锚 ----
+\newcommand{\zhnote}[1]{\footnote{\textcolor{blue!50!black}{【译注】#1}}}
+\newcommand{\ysrc}[1]{\marginpar{\raggedright\scriptsize\color{gray}p.~#1}}
+
+% ---- 环境（按底本导言区：共享 [thm] 计数器，编号沿用原文的 [section]）----
+\theoremstyle{plain}
+\newtheorem{thm}{定理}[section]
+\newtheorem{prop}[thm]{命题}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{sous-lem}[thm]{子引理}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{conj}[thm]{猜想}
+\newtheorem{question}[thm]{问题}
+\newtheorem{def-prop}[thm]{定义--命题}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{定义}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{注}
+\newtheorem{rems}[thm]{注记}
+\newtheorem{exemple}[thm]{例}
+\newtheorem{construction}[thm]{构造}
+\newtheorem{notation}[thm]{记号}
+\newtheorem{observation}[thm]{观察}
+
+% ---- 原文宏（据 arXiv:1209.5352v10 导言区逐条移植；仅把定理引用名与 \dem 中文化）----
+\newcommand{\nc}{\newcommand}
+\nc{\renc}{\renewcommand}
+
+\nc\restr[2]{{ 
+  \left.\kern-\nulldelimiterspace    #1  
+  \vphantom{\big|}  
+  \right|_{#2}  
+  }}
+
+
+\nc{\ssec}{\subsection}
+\nc{\sssec}{\subsubsection}
+
+ 
+\nc{\thmref}[1]{定理~\ref{#1}}
+\nc{\secref}[1]{第~\ref{#1}~节}
+\nc{\lemref}[1]{引理~\ref{#1}}
+\nc{\defiref}[1]{定义~\ref{#1}}
+\nc{\propref}[1]{命题~\ref{#1}}
+\nc{\corref}[1]{推论~\ref{#1}}
+\nc{\constructionref}[1]{构造~\ref{#1}}
+\nc{\conjref}[1]{猜想~\ref{#1}}
+\nc{\remref}[1]{注~\ref{#1}}
+\nc{\questref}[1]{问题~\ref{#1}}
+\nc\Omegasour{\hbox{$\buildrel\smile\over{\vrule height 6pt depth 0pt width 0pt \smash \Omega}$}}
+
+\nc{\on}{\operatorname}
+
+\nc\wt{\widetilde}
+\nc\wh{\widehat}
+\nc\ol{\ov}
+\nc{\oc}[1]{{\overset{\circ}{#1}}}
+\nc{\ov}[1]{{\overline{#1}}}
+\nc{\isor}[1]{{\xrightarrow[\raisebox{0.25 em}{\smash{\ensuremath{\sim}}}]{#1}}}
+ \nc{\isol}[1]{{\xleftarrow[\raisebox{0.25 em}{\smash{\ensuremath{\sim}}}]{#1}}}
+\nc{\modmod}{/ \! \! /}
+
+
+\nc{\mc}{\mathcal}
+\nc{\mf}{\mathfrak}
+\nc{\mr}{\mathrm}
+\nc{\mb}{\mathbb}
+\nc{\mbf}{\mathbf}
+
+
+\nc{\R}{{\mathbb R}}
+\nc{\Z}{{\mathbb Z}}
+\nc{\N}{{\mathbb N}}
+\nc{\C}{{\mathbb C}}
+\nc{\Q}{{\mathbb Q}}
+
+\nc{\Fq}{{\mathbb F}_q}
+\nc{\Fl}{{\mathbb F}_\ell}
+\nc{\Fqbar}{\ol{{\mathbb F}_q}}
+\nc{\Flbar}{\ol{{\mathbb F}_\ell}}
+\nc{\Zl}{{\mathbb Z}_\ell}
+\nc{\Zlbar}{\ol{{\mathbb Z}_\ell}}
+\nc{\Ql}{{\mathbb Q}_\ell}
+\nc{\Qlbar}{\ol{{\mathbb Q}_\ell}}
+\nc{\hl}{\overset{\leftarrow}h{}}
+\nc{\hr}{\overset{\rightarrow}h{}}
+\nc{\Gr}{{\on{Gr}}}
+\nc{\Hecke}{\on{Hecke}}
+ \nc{\Hom}{\on{Hom}}
+ \nc{\Coker}{\on{Coker}}
+ \nc{\Ker}{\on{Ker}}
+ \nc{\Lie}{\on{Lie}}
+\nc{\Loc}{\on{Loc}}
+\nc{\Pic}{\on{Pic}}
+\nc{\Bun}{\on{Bun}}
+\nc{\IC}{\on{IC}}
+\nc{\Aut}{\on{Aut}}
+\nc{\Perv}{\on{Perv}}
+\nc{\pos}{{\on{pos}}}
+\nc{\Sym}{\on{Sym}}
+
+
+
+
+\nc{\ta} {{}^\tau}
+\nc {\tu}[1]{{}^{\tau^{#1}}\!}
+
+
+
+\nc{\Id}{\on{Id}}
+\nc{\Fil}{\on{Fil}}
+\nc{\pr}{\on{pr}}
+\nc{\Res}{\on{Res}}
+\nc{\cusp}{\on{cusp}}
+\nc{\Frob}{\on{Frob}}
+\nc{\diag}{\Delta}
+\nc{\gr}{\on{gr}}
+\nc{\Inj}{\on{Inj}}
+\nc{\Bl}{\on{Bl}}
+\nc{\dem}{\noindent {\bf 证明. }}
+\nc{\cqfd}{{\ }\hfill $\square$ \vskip 1mm}
+\nc{\s}[1]{\langle #1 \rangle}
+\nc{\Cht}{\on{Cht}}
+\nc{\isom}{\overset {\thicksim}{\to}}
+\nc{\sm}{\smallsetminus}
+
+
+\title[约化群的 chtoucas 与整体 Langlands 参数化]{约化群的 chtoucas 与整体 Langlands 参数化}
+\author{Vincent Lafforgue}
+\address{CNRS et Institut Fourier, UMR 5582, Universit\'e Grenoble Alpes,\\
+100 rue des Maths, 38610 Gi\`eres, France}
+\date{arXiv:1209.5352v10（2018 年 1 月 10 日）}
+
+\begin{document}
+
+\begin{abstract}
+\noindent 设 $G$ 为整体函数域上的任意约化群。我们利用带多重修正的 $G$-shtukas 的上同调与几何 Satake 等价，证明 $G$ 的整体 Langlands 对应中的「自守到 Galois」方向。此外，我们得到尖点自守形式空间的一个典范分解，以整体 Langlands 参数为指标。证明完全不依赖 Arthur--Selberg 迹公式。
+\end{abstract}
+
+\maketitle
+
+\noindent\textit{（摘要据 arXiv:1209.5352 的英文摘要译出；底本正文用法文，无独立摘要环境。）}
+
+\newpage
+\input{front/导读.tex}
+
+\newpage
+\tableofcontents
+
+\newpage
+\input{chunks/ch01.tex}
+\input{chunks/ch02.tex}
+\input{chunks/ch03.tex}
+\input{chunks/ch04.tex}
+\input{chunks/ch05.tex}
+\input{chunks/ch06.tex}
+\input{chunks/ch07.tex}
+\input{chunks/ch08.tex}
+
+\input{refs.tex}
+
+\end{document}
