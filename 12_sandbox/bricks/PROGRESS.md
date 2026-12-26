@@ -251,6 +251,16 @@
 6. **gitee 配额满**：推送被拒（Repo size 1033.32MB > quota 1024MB）。gitee master 停在 `3b5c8055d`（缺 validate 的 proof 一行修复）；
    atomgit main = `7905510c9` 已含全部修复。需要清历史大文件后 gitee 才能继续推。
 
+## 2026-12-26（D15：proof_step 积木 1,262 条）
+
+1. **新增 `tools/extract_proofsteps.py`**：把 285 条 proof 积木按句号切成 `kind=proof_step` 的中间断言积木
+   （`data/dag01.proofsteps.jsonl` 710 条、`data/dag02.proofsteps.jsonl` 552 条，共 **1,262 条**，status=raw）。
+   每条：`brick_id = <proof_id>-sNN`、`statement_zh` 为该句（保留句号）、`deps = [父 proof 积木]`、
+   `anchors` 继承父（`translation_anchor` 加 `#sNN`，`orig_page` 同父，成品页 0）。
+2. **schema / validate.py** 的 kind 枚举加入 `proof_step`。
+3. 累计 **5,410 条**（4,148 + 1,262）；status：raw 4,017 / reviewed 995 / 已核 286 / published 57 / draft 55；`validate.py` **0 error**。
+4. 下批：用 proof_step 造「缺口填空」任务——给目标+证明句池，抽掉其中一句让 solver 补回，再交双裁判。
+
 ## 已知问题（下一批修）
 
 1. **类型靠关键词猜**：`definition` 里混有「本章定义…」的叙述段落；人审时必须逐条改。
@@ -275,6 +285,7 @@
 - D9（已完成）：L1 双裁判实跑 T-0001/T-0003，κ=1.0；任务 12 个（1 L2 + 11 L1）。
 - D10（部分完成）：正例不能靠「重述对」；已加 recall 类任务拿到首个 L1 正例（T-0013）。
 - D14（完成）：DAG 证明积木 285 条入库（kind=proof）。
+- D15（完成）：proof 按句切 proof_step 1,262 条入库。
 - D11（完成）：pymupdf 已装回；SY02-76 重跑 review（33 reviewed / 9 draft）。
 - D12（完成）：recall 任务 + 首个 L1 正例 T-0013。
 - D13（完成）：宽可用集任务 12 个 + T-0025 装配尝试（L0 过、L1 拒）。
