@@ -97,6 +97,8 @@
 |---|---|---|---|---:|---|---|---|
 | [BLK-018](BLK-018_yale2026_automorphic/) | YL03 / seq66 | 待核 | 从 Eisenstein 级数到 a_G：几何 Langlands 的一条证明路线 | 02:06:58.933 | 实体绿板，1280×720 强压缩；R1 209块，R2 57条，claim 112；20页 | B / 精读v1；独立复核=通过 | [精读笔记 PDF](BLK-018_yale2026_automorphic/notes/BLK-018_精读笔记_v1.pdf) · [README/账本](BLK-018_yale2026_automorphic/README.md) |
 | [BLK-019](BLK-019_yale2026_categorical/) | YL04 / seq67 | 待核 | de Rham 几何 Langlands 猜想：一份证明大纲 | 02:00:21.366 | 实体绿板，1280×720 低码率；R1 196块，R2 47条(含勘误)，claim 128；25页 | B / 精读v1；独立复核=通过 | [精读笔记 PDF](BLK-019_yale2026_categorical/notes/BLK-019_精读笔记_v1.pdf) · [README/账本](BLK-019_yale2026_categorical/README.md) |
+| [BLK-020](BLK-020_yale2026_poisson/) | YL05 / seq68 | 待核 | 特征 p 的几何 Langlands：范畴的迹、Frobenius 迹定理与特殊化 | 02:13:52.133 | 实体绿板，1280×720 低码率；R1 220块，R2 58条(12主题)，claim 111；27页 | B / 精读v1；独立复核=通过 | [精读笔记 PDF](BLK-020_yale2026_poisson/notes/BLK-020_精读笔记_v1.pdf) · [README/账本](BLK-020_yale2026_poisson/README.md) |
+| [BLK-021](BLK-021_yale2026_poschar/) | YL06 / seq69 | 待核 | 正特征几何 Langlands 的谱侧：幂零滤过、Arthur 参数与 G_e-gerbe | 02:11:29.266 | 实体绿板，1280×720 极低码率；R1 220块，R2 48条(12主题，含补核)，claim 115；23页 | B / 精读v1；独立复核=通过 | [精读笔记 PDF](BLK-021_yale2026_poschar/notes/BLK-021_精读笔记_v1.pdf) · [README/账本](BLK-021_yale2026_poschar/README.md) |
 
 
 ## 排队与每日节拍

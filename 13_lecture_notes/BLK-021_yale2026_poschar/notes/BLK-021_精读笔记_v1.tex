@@ -1,0 +1,755 @@
+% !TeX program = xelatex
+% BLK-021 / YL06 精读笔记 v1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{xstring}
+\allowdisplaybreaks
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.62em}
+\linespread{1.16}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\definecolor{evgray}{gray}{0.45}
+\newcommand{\ev}[4]{{\color{evgray}\small〔\IfBeginWith{#2}{YL06-B}{\StrGobbleLeft{#2}{5}}{#2}〕}}
+\newcommand{\zb}[1]{\par\smallskip\noindent\textbf{整理者按：}#1\par\smallskip}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\LS}{\operatorname{LS}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\IndCoh}{\operatorname{IndCoh}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Dmod}{\operatorname{D\mkern-2mu-\mkern-2mu mod}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\Nilp}{\mathrm{Nilp}}
+\newcommand{\Poin}{\mathrm{Poin}}
+\newcommand{\Eis}{\operatorname{Eis}}
+\newcommand{\Hecke}{\mathrm{Hecke}}
+\newcommand{\kd}{\operatorname{K.dim}}
+\newcommand{\vd}{\operatorname{v.dim}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\irred}{\mathrm{irred}}
+\newcommand{\unip}{\operatorname{unip}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\ob}{\operatorname{oblv}}
+\newcommand{\coeff}{\operatorname{coeff}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Heis}{\operatorname{Heis}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\MF}{\mathrm{MF}}
+
+\title{\bfseries 正特征几何 Langlands 的谱侧：\\[2pt] 幂零滤过、Arthur 参数与 $G_e$-gerbe\\[8pt]
+\large BLK-021 · 公开黑板课第 6 部分（YL06）· 精读笔记 v1 · 质量等级 B（未核）}
+\author{\small 整理：数译 · 视频精读整理}
+\date{2026-12-26}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\section*{读前须知：来源、权利与证据标记}
+\addcontentsline{toc}{section}{读前须知：来源、权利与证据标记}
+
+这是一份据公开转载的黑板课录像整理的中文精读笔记。录像为 Bilibili \texttt{BV1CpQPByE9d} 第 6 部分（p=6，cid 37448777771），实测容器时长 02:11:29.266（7889.266 s；最后可解码帧 PTS 为 7889.233 s）。画面 1280$\times$720、30 fps、码率很低；实体绿板上白粉笔手写，没有投屏，底部有烧录的中英字幕与左上角水印，讲者频繁遮挡板书：形态属于黑板课（BLK），不是投影讲座。上传者分 P 标题为“几何朗兰兹：正特征、算术几何与应用”，是上传者的题名，不是官方议程信息。\textbf{讲者身份与所属机构待核，本稿不写实名。} 录像、画面与字幕的权利归原权利人；本稿只发布自撰中文笔记与极短转述，不转载录像、原帧或字幕，也不含本机路径。本稿是 B 级整理（未核）：口述依据机器转写后的文本校读，\textbf{没有回听}，不是逐字稿，也不是讲者审定的讲义；板书只取画面可读处，受压缩、倾斜、连笔与遮挡限制。
+
+证据标记分五类：\texttt{board\_read} 是原帧上读出的板书；\texttt{speaker\_stated} 是讲者口述明确说出的内容（仅文本校读）；\texttt{speaker\_speculation} 是讲者明说的猜想或期待；\texttt{editor\_derived} 是整理者补的标准连接、定义级小例与自测；\texttt{external\_standard} 是外部标准事实，只在明显处标明。正文在关键断言后只印短证据号：板书如〔B007〕（完整号 \texttt{YL06-B007}），口述如〔b019〕（\texttt{b} 加三位数字）。时间、置信与 provenance 的逐条明细在 \S\ref{sec:evidence} 及仓库的 \texttt{source/deep/claim\_evidence.tsv}：板书时间取该帧 PTS 向下取整到秒，口述时间取该块 \texttt{t\_start} 向下取整到秒。
+
+\texttt{high/medium/low} 是\textbf{证据的置信}（字读得清不清、口述转写稳不稳），不是“数学真值程度”，更不是独立证明。high 的板书也可能有连笔存疑的上标；medium/low 则只能按账本限定使用；low 在本稿只用于时间锚点，不支撑定理、公式或归属。凡属整理者补的一律以“整理者按”或 \texttt{editor\_derived} 另行标出，不混入讲者陈述。板书上的 $L^{\mathrm{arith}}$ 与 $L^{\mathrm{rest}}$ 的上标字形在全片都较连笔（账本按 arithmetic / restricted 的语境记，但注明字形存疑），正文沿用；读到这两个上标时请把它当作 medium 层的逐字转录。
+
+本稿的八章主题精读是正文；\S\ref{sec:cheat} 是供查阅的公式表，\S\ref{sec:workbench} 是整理者补的推导工作台，\S\ref{sec:terms} 是术语，\S\ref{sec:selftest} 是整理者编写的自测，\S\ref{sec:evidence} 说明证据范围与限制。后几处会重现正文的少量公式，只为复习，不承担新的论证。阅读时请把“讲者说/板书写作什么”与“整理者按标准步骤补了什么”分开看：前者是报告的证据，后者是帮助理解的脚手架。
+
+\tableofcontents
+
+\clearpage
+
+% ============================================================
+\section{一分钟结论与学习地图}\label{sec:map}
+
+\subsection{一句话结论}
+
+上一讲讲的是正特征几何 Langlands 的一个谱侧等价：紧支自守函数 $\Fun(\Bun_G(\mathbb F_q))$ 等同于 $L^{\mathrm{arith}}_{G^\vee}$ 上取值的 $\omega$-截面 $\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$。本讲要把这个右端“做得更显式”。先证明 $\Gamma(\mathcal O)=\Exc_{G^\vee}$ 的截面集中且约化、$\mathcal O\to\omega$ 单射、单位 $1$ 对应 Poincaré 函数，并在 E1 的 $A$-线性相容性假设下得到由 Poincaré 函数生成的自由秩 $1$ 的 excursion 子模；再按 $G^\vee$ 的幂零轨道闭包定义 $\IndCoh_{\Nilp}$ 的滤过，用 Frobenius 迹把它送到自守函数上；然后用 $e$ 的 Jacobson--Morozov $\SL_2$ 的中心化子 $H_e$ 与线丛 $L_e$ 描述 graded piece；把 graded piece 叫作 fake automorphic forms，并由 eigenfunction 读出 Arthur 参数的不可约性、由 Laurent Lafforgue 的纯性定理读出 Arthur 形式的 Ramanujan 猜想。最后三章的构造只是 outline：$G_e$-gerbe、Clifford 代数、Heisenberg 扩张与矩阵分解。
+
+要先把期待放准：本讲不是一篇自足的证明稿。Theorem 1 中“集中在 0 次、约化”那一块，讲者自己说用到了 Deligne 的权理论与 Laurent Lafforgue 的定理（b084，medium），本讲不重证；Theorem 2 里线丛 $L_e$ 的构造被推迟到最后，最后也只给 outline；不可约性一段的 flow 论证在口述里只有思路，没有可读的完整板书。\S\ref{sec:qa} 与 \S\ref{sec:evidence} 会逐条说明哪些是板书、哪些是口述、哪些是引用或未决。
+
+\subsection{读完应该能回答的问题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 为什么 $\QC(L^{\mathrm{rest}}_{G^\vee})\to\IndCoh_{\Nilp}(L^{\mathrm{rest}}_{G^\vee})$ 能经 Frobenius 迹给出映射 $\Gamma(L^{\mathrm{arith}},\mathcal O)\to\Gamma(L^{\mathrm{arith}},\omega)$，而反方向没有这样的映射？
+\item Theorem 1 的三条在额外假设 $j$ 为 $A$-模同态（E1 的相容性假设）之后，怎样给出 $\Gamma(L^{\mathrm{arith}},\mathcal O)\simeq\Exc_{G^\vee}\cdot v_{\mathrm{Poin}}$ 是自由秩 $1$ 的 $A$-模？这一步没有、也不能声称 $\Gamma(L^{\mathrm{arith}},\omega)$ 本身自由。
+\item 怎样定义 $\Fil_e\IndCoh_{\Nilp}$ 与 $\Nilp_{\le e}$？在 $G=\SL_2$、$e$ 为主幂零时，为什么 $\Fil_0$ 是积分为零的紧支函数、商是 $\bar{\mathbb Q}_\ell$？
+\item 给定 $e$，怎样得到 $H_e$、Arthur 型的限制映射 $W_X\to W_X\times\SL_2\to G^\vee$ 与线丛 $L_e$？Theorem 2 的两分支分解与两条推论分别说什么？
+\item 什么叫 fake automorphic forms 与 Exc-局部有限？为什么一个 eigenfunction 会给半单的 $\sigma^{\mathrm{Arth}}:W_X\to H_e$，而约化环引理与 flow 论证如何把它升级为不可约的 Arthur 参数？
+\item $G_e$-gerbe 是由什么给出的？Lie 分级、Heisenberg 扩张、正交丛的 Clifford 代数、Preygel 的矩阵分解解释分别在构造的哪一步？哪些地方仍是 outline？
+\end{enumerate}
+
+\subsection{学习地图与先修}
+
+若只读一遍主线，可沿 \S\ref{sec:goal}→\S\ref{sec:thm1}→\S\ref{sec:filt}→\S\ref{sec:sl2}→\S\ref{sec:arthur}→\S\ref{sec:fake} 走：这是从上一讲的等价到 Theorem 1、幂零滤过、$\SL_2$ 例、$H_e$ 与 $L_e$、Arthur 参数的链。\S\ref{sec:constr} 是 $G_e$-gerbe 的构造 outline，可在第二遍读；\S\ref{sec:qa} 把问答与未决归到相关主题；\S\ref{sec:workbench} 的整理者条目（E1--E6：前五条是条件推导与边界，E6 只是索引说明）可对照正文复算。
+
+先修大致是：几何 Langlands 的“函数 vs 截面”图景与上一讲的 $\IndCoh_{\Nilp}$、excursion algebra、Poincaré 对象；幂零轨道、Jacobson--Morozov $\SL_2$ 与中心化子；Weil 群、Frobenius 与 $\ell$-进局部系统的纯性；以及最基本的 Clifford 代数。前两项在正文中会随用随解释；后两项只按讲者的引用出现，不在这里展开教材。
+
+% ============================================================
+\section{全局论证线}\label{sec:line}
+
+把全讲压成一条线，公式与证据见后文：$\Fun(\Bun_G(\mathbb F_q))\simeq\Gamma(\omega)$ 经 Theorem 1 到 $A=\Gamma(\mathcal O)=\Exc_{G^\vee}$（在 E1 的相容性假设下 $A\simeq A\cdot v_{\mathrm{Poin}}$）；再按 $e$ 滤过 $\Fil_e=\IndCoh_{\Nilp_{\le e}}$，经 Theorem 2 到 $(H_e,L_e)$；然后到 fake forms 与 eigenfunction 给的半单 $\sigma^{\mathrm{Arth}}$，最后经纯性得权 $0$ 与 Arthur 型 Ramanujan。$G_e$-gerbe 的构造 outline 回答 $L_e$ 从何而来。两处非定理性要点：E1 的 $A$-线性是整理者补的相容性假设（\S\ref{sec:thm1}），E5 的 flow 是口述的条件化论证（\S\ref{sec:fake}）。
+
+% ============================================================
+\section{谱侧目标、迹形式与两条动机}\label{sec:goal}
+\subsection{上一讲留下的等价}
+
+设 $X$ 是 $\overline{\mathbb F}_q$ 上光滑射影曲线，$G$ 是约化群，$G^\vee$ 是 Langlands 对偶。走一条光滑曲线上的 $\ell$-进局部系统，系数域取 $\bar{\mathbb Q}_\ell$（特征 $0$）。上一讲留下两条板读；这里把两条写在一起：第一条是范畴层的 Langlands 型等价，第二条是它的“取函数”结果（把紧支自守函数写成谱侧的全局截面）：
+\begin{equation}
+\Shv_{\Nilp}(\Bun_G)\ \simeq\ \IndCoh_{\Nilp}(L^{\mathrm{rest}}_{G^\vee}),\qquad
+\Fun(\Bun_G(\mathbb F_q))\ \simeq\ \Gamma(L^{\mathrm{arith}}_{G^\vee},\omega).
+\label{eq:langlands-recap}
+\end{equation}
+\ev{t=00:02:15}{YL06-B002}{medium}{board_read}。这里 $L^{\mathrm{rest}}_{G^\vee}$ 是局部系统的模空间（板写作 $L_{G^\vee}$），$L^{\mathrm{arith}}_{G^\vee}$ 是它的算术版本；$\Fun(\Bun_G(\mathbb F_q))$ 在口述里是紧支自守函数的空间。板读还写着 $L^{\mathrm{arith}}_{G^\vee}=L^{\mathrm{arith}}_{G^\vee}\times_{L^{\mathrm{rest}}_{G^\vee}}L^{\mathrm{rest},\lambda}_{G^\vee}$，但 $\mathrm{rest},\lambda$ 这个上标在账本里注明存疑（medium），本稿只照录，不据此计算。
+
+讲者专门停下来强调：$L^{\mathrm{rest}}_{G^\vee}$ 与 $L^{\mathrm{arith}}_{G^\vee}$ 是两个\textbf{不同}的对象，前者是几何的、$\IndCoh$ 住在那里，后者是算术的、函数与截面住在那里；但 “prime / 不加 prime” 的差别今天可以忽略。\ev{t=00:15:04}{b024}{high}{speaker_stated}。开场还说了“I'm going to try to mostly ignore the primes”。还有一个容易混的字段：曲线所在域是 $\overline{\mathbb F}_q$，而所有 sheaf、局部系统的系数域是 $\bar{\mathbb Q}_\ell$；讲者说前者是为了谈 Frobenius，后者才是系数的域。下文“char $p$”总是指前者，不指系数域。
+
+\subsection{今日目标与 Mitya 之问}
+
+黑板上把今日目标写成一句话：\emph{Make the RHS more explicit.} 同一块板还写下一步 $Q$：从 $\QC(L^{\mathrm{rest}}_{G^\vee})$ 到 $\IndCoh_{\Nilp}(L^{\mathrm{rest}}_{G^\vee})$ 的函子，以及它经迹给出的 $\Gamma(L^{\mathrm{arith}}_{G^\vee},\mathcal O)\to\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$，问“它离同构有多远？这个映射有什么性质？”\ev{t=00:04:50}{YL06-B003}{high}{board_read}
+
+这个问题的来源是 Mitya 的一个提问：从 $\QC$ 到 $\IndCoh$ 的函子保持紧对象；把它与 Frobenius 迹合起来，就得到从算术局部系统上的 functions 到双对偶层 $\omega$ 的截面的映射。问题是这个映射“in practice”长什么样。\ev{t=00:03:47}{b007}{high}{speaker_stated}。讲者说这问题“staring us in the face”，显然把它是当作整个报告的入口。
+
+第二条动机是 Arthur 的重数猜想：讲者说 Arthur 在相当大的 generality 下猜想了一套重数公式来“描述自守形式”，而在这套形式里“这些重数在右端哪里？”\ev{t=00:05:52}{YL06-B004}{high}{board_read}；他随后说要“analyze the right-hand side to death”来搞清楚 \emph{what is really happening} \ev{t=00:05:16}{b009}{high}{speaker_stated}。所以本讲的两条线其实是同一个问题的两面：一条问映射长什么样，一条问 Arthur 的参数与重数在右端如何出现。
+
+\subsection{迹形式：为什么映射只有一个方向}
+
+讲者在黑板上单独画下一个“trace formalism”的模板：
+\begin{equation}
+\mathcal C\ \underset{G}{\overset{F}{\rightleftarrows}}\ \mathcal D,\qquad
+T:\mathcal C\to\mathcal C,\quad S:\mathcal D\to\mathcal D,\qquad
+FT\Rightarrow SF\quad\Longrightarrow\quad \operatorname{tr}_{\mathcal C}(T)\to\operatorname{tr}_{\mathcal D}(S).
+\label{eq:trace-formalism}
+\end{equation}
+\ev{t=00:07:30}{YL06-B005}{high}{board_read}。
+
+读法如下。$F:\mathcal C\rightleftarrows\mathcal D:G$ 是一对伴随；$T,S$ 是两边的自函子；若有一个自然变换 $FT\Rightarrow SF$，便得到一个从左边自函子的迹到右边自函子的迹的映射。讲者强调，$F$ 必须有连续的右伴随（实用上等价于 $F$ 保持紧对象），这是得到 trace 映射的绝对必要条件 \ev{t=00:06:40}{b011}{high}{speaker_stated}。有听者问：反方向 $\IndCoh\to\QC$ 是否也给出迹映射？讲者答“不”，因为要得到 trace 的映射必须保持紧对象；这个函子只有 $\QC\to\IndCoh$ 那一个方向满足。
+
+这就是为什么最终得到的是
+\begin{equation}
+\Gamma(L^{\mathrm{arith}}_{G^\vee},\mathcal O)\longrightarrow \Gamma(L^{\mathrm{arith}}_{G^\vee},\omega),
+\label{eq:trace-map}
+\end{equation}
+而不是反方向。它的几何输入是 $F=\QC(L^{\mathrm{rest}}_{G^\vee})\to\IndCoh_{\Nilp}(L^{\mathrm{rest}}_{G^\vee})$，Frobenius 迹把两边分别变成算术侧的函数与 $\omega$-截面。讲者在板书上没有写下 $T,S$ 在这具体情形是什么；他只用这个形式模板说明“方向从何而来”。更严格的定义与证明不在本讲范围内。
+
+% ============================================================
+\section{Theorem 1：约化、单射与 Poincaré 生成元}\label{sec:thm1}
+
+\subsection{三条陈述}
+
+记
+\begin{equation}
+A:=\Gamma(L^{\mathrm{arith}}_{G^\vee},\mathcal O).
+\label{eq:A-def}
+\end{equation}
+讲者提醒，这就是 excursion algebra：$\Gamma(L^{\mathrm{arith}}_{G^\vee},\mathcal O)=\Exc_{G^\vee}$ \ev{t=00:13:45}{YL06-B008}{high}{board_read}。Theorem 1 在板上有三条（原文的编号为 1)、2)、3)）\ev{t=00:12:00}{YL06-B007}{high}{board_read}：
+\begin{enumerate}[label=(\arabic*)]
+\item $A$ 集中在余同调次数 $0$，并且是一个约化的交换代数；
+\item 映射 $\Gamma(L^{\mathrm{arith}}_{G^\vee},\mathcal O)\to\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ 是单射；
+\item 在 Langlands 等价下，$1\in A$ 对应 Poincaré 函数（Poincaré sheaf 的函数）。
+\end{enumerate}
+
+讲者先解释“约化”与“0 次”的分量：$A$ 不在高次、没有余同调，是一个通常的代数，而且没有幂零元 \ev{t=00:09:54}{b016}{high}{speaker_stated}。又说这个同构给出“集中在次数 0”的方式非常绕（“an extremely roundabout proof”）；证明本身没有在这块板上展开。第 (2) 条是“从 $\mathcal O$ 到 $\omega$ 的基本映射实际上单射”。第 (3) 条把自守侧的 Poincaré 函数认成代数里的单位；这里的“Poincaré 函数”是讲者说的“Poincaré sheaf 的函数”，不是 sheaf 本身。
+
+有听者立刻问：不用任何额外假设，$\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ 是否已知集中在次数 $0$？讲者答：我们会证更细的陈述，那些蕴含这一点 \ev{t=00:10:50}{b018}{high}{speaker_stated}。所以不应把 (1) 的“集中在 0 次”从一个主语悄悄换到另一个主语：Theorem 1(1) 的主语是 $A=\Gamma(\mathcal O)$，不是 $\Gamma(\omega)$。讲者后来也明说“Theorem 1 的部分，就是取 $\mathcal O$ 系数的全局截面集中在次数 $0$”。
+
+\subsection{从三条到自由生成：E1}
+
+下面这一步把 (2)(3) 整理成一个关于 $A$-模的\textbf{条件命题}。它是整理者对标准 $A$-模读法的展开（\texttt{editor\_derived}，E1），不是讲者另证的定理。要特别指出：Theorem 1 的三条只给 $j$ 单射与 $j(1)=v_{\mathrm{Poin}}$，没有说 $j$ 与 $A=\Gamma(\mathcal O)$ 的作用相容；为得到自由生成，整理者\textbf{额外假设}下面的 $A$-线性相容性。
+
+首先，$A$ 通过张量作用在 $\Gamma(L^{\mathrm{arith}},\omega)$ 上（$\omega$ 是 $\mathcal O$-模），所以 $A$ 是截面的交换代数的作用。稍后讲者谈到滤过时也说：滤过被 $\QC(L^{\mathrm{rest}}_{G^\vee})$ 的作用保持，被完美复形张量后仍落在子范畴里，因此这是“excursion algebra 上的模”的滤过 \ev{t=00:26:47}{b044}{medium}{speaker_stated}。这从侧面印证了这里所用的 $A$-模结构是讲者的图景。
+
+记 (2) 的映射为
+\begin{equation}
+j\colon A\longrightarrow \Gamma(L^{\mathrm{arith}}_{G^\vee},\omega).
+\label{eq:j-def}
+\end{equation}
+\textbf{相容性假设（整理者补，非 Theorem 1 内容）}：设 $j$ 与 $A$ 的作用相容，即
+\begin{equation}
+j(ab)=a\cdot j(b)\qquad(a,b\in A).
+\label{eq:A-linear-assumption}
+\end{equation}
+等价地，$j$ 是 $A$-模同态。讲者在本段没有陈述、也没有证明这条；口述只给 $1\leftrightarrow$ Poincaré 与 free rank $1$ 的断言。这一条是结构性的相容性输入：它要求 Frobenius 迹映射尊重 excursion algebra 的作用；本讲没有给出其证明，因此 E1 只作为条件推导，不作为讲者的无条件结论。下面在此假设下进行。把 (3) 与 $\Fun(\Bun_G(\mathbb F_q))\simeq\Gamma(\omega)$ 并读，$j(1)$ 经该等价送回 $\Fun$ 正是 Poincaré 函数，记
+\begin{equation}
+v_{\mathrm{Poin}}:=j(1)\in\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega).
+\label{eq:vPoin-def}
+\end{equation}
+（$v_{\mathrm{Poin}}$ 是本稿记号；讲者板书只写“Poinc fn”。）于是对每个 $a\in A$，
+\begin{equation}
+j(a)=a\cdot j(1)=a\cdot v_{\mathrm{Poin}}.
+\label{eq:j-a}
+\end{equation}
+这说明 $j$ 就是乘法映射 $\mu:a\mapsto a\cdot v_{\mathrm{Poin}}$。由 (2) 的单射性，$\ker j=0$，所以 $\mu$ 是 $A$ 到自己像的同构：
+\begin{equation}
+A\xrightarrow{\ \sim\ }A\cdot v_{\mathrm{Poin}}=\Exc_{G^\vee}\cdot v_{\mathrm{Poin}},\qquad a\longmapsto a\cdot v_{\mathrm{Poin}}.
+\label{eq:free-rank1}
+\end{equation}
+反过来，若 $a\cdot v_{\mathrm{Poin}}=0$，则 $j(a)=0$，由 (2) 得 $a=0$：没有非零的湮灭元。每个 $a$ 给唯一的一个倍数，$A$ 与这个循环子模一一对应。这就是“自由秩 $1$”：$A$ 作为自身的模是秩 $1$ 的自由模，生成元是 $1$，它在 $j$ 下的像 $v_{\mathrm{Poin}}$ 生成 $A\cdot v_{\mathrm{Poin}}$。
+
+上式与板读
+\begin{equation}
+\big(\Exc_{G^\vee}\cdot\text{Poinc fn}\big)\ \simeq\ \Gamma(L_{G^\vee},\mathcal O)\ \subseteq\ \Gamma(L_{G^\vee},\omega)
+\label{eq:exc-poin}
+\end{equation}
+一致。讲者把前者称为“由 Poincaré 函数生成的 excursion 子模”，并且说它“其实是一个自由秩 $1$ 模”\ev{t=00:12:41}{b021}{high}{speaker_stated}。在这段推导里，(1) 没有被用到；它为后文把 $A$ 看成一个没有幂零元、没有高次余同调的坐标环提供了依据。整段结论是在 $A$-线性相容性假设下的条件命题；仅凭 (2)(3) 不能得到它。若读者不接受这条相容性输入，则应把 E1 只读作条件命题；本稿不会把它当作 Theorem 1 的推论，后文凡使用“自由秩 $1$”说法之处均带此前提。
+
+\subsection{边界与常见误读}
+
+\paragraph{“自由秩 $1$”不等于 $\Gamma(\omega)$ 秩 $1$.} 式 \eqref{eq:free-rank1} 说的是 $A$ 作为 $A$-模；它不是说 $\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ 秩 $1$，更没有说 $\Gamma(\omega)$ 中每个元素都是 $a\cdot v_{\mathrm{Poin}}$。B008 的图是把 $\Gamma(L_{G^\vee},\mathcal O)$ 与全空间 $\Gamma(L_{G^\vee},\omega)$ 画成沿箭头单射的两个对象；讲者把前者称作“子空间”。从 \eqref{eq:free-rank1} 只能读出“生成的子模同构于 $A$”这一句话。
+
+\paragraph{不要把 $L^{\mathrm{arith}}$ 与 $L^{\mathrm{rest}}$ 的上标读死.} 板上写的是 $L^{\mathrm{arith}}$ 还是 $L^{\mathrm{arth}}$，字迹介于两者之间；账本按 arithmetic 的语境记作 $\mathrm{arith}$ 并注明字形存疑（相关板读的整体置信仍是 high）。本稿沿用 $\mathrm{arith}$ 这个记号，但请读者知道连笔本身不是 high 的逐字证据。
+
+\paragraph{定理 1 的证明不在本段.} 讲者说 (1) 那类“集中在 0 次、约化”的结论，以及这些全局截面的结构，都重度使用 Deligne 的权理论与 Laurent Lafforgue 的定理（每个局部系统都是 $\iota$-mixed）\ev{t=00:51:27}{b084}{medium}{speaker_stated}。这是引用的重输入，不是本讲现场证明的。\S\ref{sec:qa} 还会回到权与纯性的问题。
+
+% ============================================================
+\section{幂零轨道滤过与 Frobenius 迹}\label{sec:filt}
+
+\subsection{定义：把 $\IndCoh_{\Nilp}$ 按轨道闭包滤过}
+
+Theorem 1 只处理了“单位 $1$”这一小片截面。接下来讲者要把整个 $\IndCoh_{\Nilp}(L^{\mathrm{rest}}_{G^\vee})$ 按 $G^\vee$ 的幂零轨道过滤。对 $e\in\mathfrak g^\vee$ 幂零，定义
+\begin{equation}
+\Fil_e\,\IndCoh_{\Nilp}\big(L^{\mathrm{rest}}_{G^\vee}\big)
+\ :=\ \IndCoh_{\Nilp_{\le e}}\big(L^{\mathrm{rest}}_{G^\vee}\big).
+\label{eq:Fil-def}
+\end{equation}
+板读书写为 $\Fil_e\,\IndCoh_{\Nilp}:=\IndCoh_{\Nilp_{\le e}}(L_{G^\vee})$，并注明“indexed by nilpotent orbits $e\in\mathfrak g^\vee$”\ev{t=00:16:15}{YL06-B011}{high}{board_read}。讲者说这就是“一个按对偶幂零元、按幂零轨道索引的嵌套子范畴序列”。这里 $\Fil_e$ 的上标、下标和 $\Nilp_{\le e}$ 的 $\le$ 都是板读的高置信部分。
+
+在问答里有人问：只按单个轨道排序是否足够？讲者回答说，更准确的说法是按下闭子集（downwardly closed subsets）索引；单个轨道的闭包链只是一条主链 \ev{t=00:22:03}{b037}{medium}{speaker_stated}。“filtration indexed by a poset”在讲者那里还有强含义，见 \S\ref{subsec:strong-filtration}。
+
+\subsection{Arinkin--Gaitsgory 的语言与 $\Nilp_{\le e}$}
+
+为什么这种子范畴存在？讲者引用 Arinkin--Gaitsgory 的理论：对拟光滑 $Y$ 与 $T^*[-1]Y$ 中闭的锥形子集 $\Lambda$，有子范畴 $\IndCoh_\Lambda(Y)\subset\IndCoh(Y)$；在本题中取 $Y=L^{\mathrm{rest}}_{G^\vee}$ 与 $\Lambda=\Nilp$（$\varphi$ 幂零的 locus）\ev{t=00:18:30}{YL06-B012}{medium}{board_read}。这里 $T^*[-1]Y$ 是 $(-1)$-shifted cotangent。讲者口述：在曲线情形，它的点是 $(\sigma,\varphi)$，其中 $\varphi$ 是伴随局部系统上同调中一个带 shift by $2$ 的截面；若小心处理，还可能带一个 Tate twist by one，但几何理论中暂时可以不管 \ev{t=00:17:22}{b028}{medium}{speaker_stated}。
+
+黑板在这里只写到 $\{(\sigma,\varphi)\mid \varphi\in\cdots\}$ 就被手指遮住；账本没有把后半补成一个确定的上同调群公式 \ev{t=00:19:45}{YL06-B013}{medium}{board_read}。本稿也不补写 $\varphi\in H^1(X,\check{\mathfrak g}_\sigma)$ 之类的精确式：那是口述可推想的方向，不是这块板上读出的字。
+
+真正被清楚读出的是下一个定义：
+\begin{equation}
+\Nilp_{\le e}=\big\{(\sigma,\varphi)\ \big|\ \varphi|_x\ \text{is in the orbit closure of }e\big\}.
+\label{eq:Nilp-le}
+\end{equation}
+\ev{t=00:21:30}{YL06-B014}{medium}{board_read}。口述把“at a point”说成“restricted to any point $x$”：$\varphi$ 在每个点的值都落在 $e$ 的轨道闭包内 \ev{t=00:20:12}{b033}{high}{speaker_stated}。由 $\varphi$ 的幂零性，$\Nilp$ 本身就是“$\varphi$ 幂零”的 locus。于是 $\Fil_e$ 的依赖关系由轨道闭包的包含关系给出：$e'\le e$（即 $e'\in\overline{\mathcal O_e}$）时 $\Fil_{e'}\subset\Fil_e$。
+
+边界要说清：B014 的下半还写有一些关于两端的话，其中 $\operatorname{Fil}_e=\QC(L^{\mathrm{rest}}_{G^\vee})$ 一行下标存疑，$\operatorname{Fil}_{e^{\min}}=\IndCoh_{\Nilp}$ 一行字迹很淡；同一段的口述 \texttt{b034} 的转写置信是 low、状态 uncertain（“Fill of the sort of principal nilpotent”等词未定）。因此本稿只把“零幂零元、主幂零元对应两端”的话当作导航，不把 $\Fil_e=\QC$ 或 $\Fil_{e^{\min}}=\IndCoh_{\Nilp}$ 写成确定公式。
+
+\subsection{Frobenius 迹把滤过送到函数上}\label{subsec:strong-filtration}
+
+讲者接着写：
+\emph{By trace of Frobenius this gives a filtration on $\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ (and on compactly supported functions).}
+\ev{t=00:23:15}{YL06-B015}{medium}{board_read}。也就是说，范畴层的子范畴链 \eqref{eq:Fil-def} 经 Frobenius 迹变成 $\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ 的一串子空间；在口述里他又说这同时给在 $\Fun_c(\Bun_G(\mathbb F_q))$ 上，并由 $\Nilp_{<e}$ 给出相邻的层次 \ev{t=00:22:31}{b038}{medium}{speaker_stated}。记第 $e$ 层的 graded piece 为 $\gr^e$：
+\begin{equation}
+\gr^e\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)
+:=\Fil_e\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)\Big/\operatorname*{colim}_{e'<e}\Fil_{e'}\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega).
+\label{eq:gr-def}
+\end{equation}
+这一步只是把“associated graded”写成商；未涉及新的定理。
+
+这里也要重申讲者对“poset-indexed filtration”的强要求（问答中的澄清）：如果某个 $e$ 下面有两个 immediate predecessors，则直和到 $\Fil_e$ 的映射是单射；若有三个成菱形，则相应的 pushout 真的坐在 $\Fil_e$ 里；并且 homotopy pushout 就是通常的 pushout。讲者说“这是绝对最强的意义”\ev{t=01:40:41}{b167}{high}{speaker_stated}。到后来 Theorem 2 的推论里，这个强意义正是“filtration in the usual sense”的来由之一。
+
+最后，讲者补了一句结构：滤过被 $\QC(L^{\mathrm{rest}}_{G^\vee})$ 的作用保持（用完美复形张量后仍在子范畴内），因此它还是“excursion algebra 上的模”的滤过。这为后文把 graded piece 当成 $A$-模来读做好了准备。
+
+% ============================================================
+\section{最小例子：$G=\SL_2$}\label{sec:sl2}
+
+\subsection{一条显式的正合列}
+
+讲者用 $G=\SL_2$ 把上一章的滤过写成一条能够手算的列。黑板上写（$G=\SL_2$，$e$ 为主幂零元）：
+\begin{equation}
+0\longrightarrow \Fil_0\,\Fun_c(\Bun_G(\mathbb F_q))\longrightarrow \Fun_c(\Bun_G(\mathbb F_q))
+\xrightarrow{\ \sum\ }\bar{\mathbb Q}_\ell\longrightarrow 0,
+\label{eq:sl2-seq}
+\end{equation}
+并且
+\begin{equation}
+\Fil_0=\Big\{f\ \Big|\ \textstyle\int f=0\Big\}.
+\label{eq:sl2-fil0}
+\end{equation}
+\ev{t=00:26:00}{YL06-B016}{medium}{board_read}。后一帧同一块板又添上：Poincaré 对应 $\Fil_0$，$1\in\Exc_{G^\vee}$，以及同一条正合列 \ev{t=00:53:00}{YL06-B026}{medium}{board_read}。口述把这条列读成“associated graded piece for the principal nilpotent element”：终端的 $\bar{\mathbb Q}_\ell$ 正是主幂零元的 graded piece，而映射 $\sum$ 就是积分紧支函数 \ev{t=00:24:11}{b040}{high}{speaker_stated}。板上的 $\sum$ 与 $\int$ 是同一个东西（讲者说“sum = integral”）；有听者提醒积分应按群胚的 $1/|\Aut|$ 加权（该句所在的 b041 转写置信 low、状态 uncertain，本稿只记其意，不当作公式）。
+
+\subsection{从正合列读出 $\Fil_0$ 与商：E3}
+
+由 \eqref{eq:sl2-seq} 的正合性，$\Sigma:=\sum$ 是满射，并且
+\begin{equation}
+\Fil_0\Fun_c(\Bun_G(\mathbb F_q))=\ker\Sigma,\qquad
+\Fun_c(\Bun_G(\mathbb F_q))\big/\Fil_0\ \simeq\ \bar{\mathbb Q}_\ell,
+\label{eq:sl2-kernel}
+\end{equation}
+后一个商就是主幂零元对应的 graded piece。这一步只用线性代数（\texttt{editor\_derived}，E3），不引入新假设；并且它不要求知道 $\Sigma$ 的显式值，只用到列末的 $\to0$ 所给的满射性。讲者另外说，Poincaré 函数恰有“其和为 $0$”的性质 \ev{t=00:26:10}{b043}{high}{speaker_stated}，因此
+\begin{equation}
+v_{\mathrm{Poin}}\in\Fil_0\Fun_c(\Bun_G(\mathbb F_q)).
+\label{eq:vpoin-in-fil0}
+\end{equation}
+这与 B026 中“Ponc.$\rightsquigarrow \Fil_0$”的写法一致。讲者还说，这个零项在这个例子里同构于 $G^\vee$ 的 excursion algebra，其中单位 $1$ 对应 Poincaré 函数；在问答里他把这一点说得更直白：滤过的零项（幂零元取 $0$）恰好是 Poincaré 函数张成的空间，这也是为什么在 Whittaker model 的情形下一向可以忽略 Arthur 的 $\SL_2$。
+
+\subsection{怎样读这个最小例子}
+
+第一，它把 $A=\Gamma(\mathcal O)$ 的自由生成元与自守函数空间里一个“可以被积分检测”的子空间对上了：$\Fil_0$ 是 $\Sigma$ 的核，而 $v_{\mathrm{Poin}}$ 在其中。第二，它说明“graded piece 是一维”不是空话：对 $G$ 单连通的情形，最高 graded piece 总是一维向量空间，映射总由求和给出；讲者说可以把它当作常值函数 $1$ 的化身 \ev{t=00:52:45}{b086}{high}{speaker_stated}。第三，在这一维空间上，excursion algebra 的本征值“和常值函数 $1$ 的本征值一样”，为后面把最高层与“常值函数的影子”联系起来埋下伏笔。
+
+不要把这个例子的结论过推到一般 $G$：这里“$\Fil_0=\ker\Sigma$、商一维”是 $G=\SL_2$ 的板书；一般的 $e$ 需要 $H_e$ 与 $L_e$ 才能把 graded piece 写出来（下一章）。这个例子的作用是把抽象滤过变成一条可核对的列：$0\to$ 积分为零的函数 $\to$ 紧支函数 $\to \bar{\mathbb Q}_\ell\to0$。
+
+% ============================================================
+\section{Arthur 的 $\SL_2$、中心化子 $H_e$ 与线丛 $L_e$}\label{sec:arthur}
+
+\subsection{Jacobson--Morozov 与 $H_e$}
+
+给定幂零元 $e\in\mathfrak g^\vee$， Jacobson--Morozov 定理给一个同态
+\begin{equation}
+\rho_e:\SL_2\longrightarrow G^\vee ,
+\label{eq:JM}
+\end{equation}
+它是与 $e$ 伴生的 $\SL_2$；存在性是外部标准事实，本讲只引用。讲者令
+\begin{equation}
+H_e:=\operatorname{Cent}_{G^\vee}(e)\subset G^\vee .
+\label{eq:He-def}
+\end{equation}
+\ev{t=00:28:30}{YL06-B017}{high}{board_read}。口述把 $H_e$ 称为“这个同态在 $G^\vee$ 中的中心化子”；板书把它写成 $\operatorname{Cent}_{G^\vee}(e)$，两者在本文语境下都指同一个线性重约群。讲者强调 $H_e$ 是\textbf{线性重约}（linearly reductive）的：可以是不连通的，但单位连通分支是 reductive 的 \ev{t=00:28:01}{b046}{high}{speaker_stated}。后来“集中在 0 次”的定理对线性重约群也成立，这正是把 Theorem 2 里定理 1 的部分用到 $H_e$ 的依据。
+
+\subsection{Arthur 的“略奇”映射}
+
+接下来讲者要考虑 $H_e$ 的局部系统如何给出 $G^\vee$ 的局部系统。他特意说，不是用 $H_e\hookrightarrow G^\vee$ 的显然映射，而是一个属于 Arthur 的、略奇（slightly funny）的映射 \ev{t=00:29:04}{b047}{medium}{speaker_stated}。在参数层面，先取
+\begin{equation}
+\sigma:W_X\longrightarrow H_e(\bar{\mathbb Q}_\ell)\subset G^\vee(\bar{\mathbb Q}_\ell),
+\label{eq:He-sigma}
+\end{equation}
+再沿
+\begin{equation}
+W_X\longrightarrow W_X\times\SL_2,\qquad
+g\longmapsto \bigl(g,\ |g|^{1/2},\ |g|^{-1/2}\bigr)
+\label{eq:sqrt-q-twist}
+\end{equation}
+把它与 $\rho_e$ 合起来，得到
+\begin{equation}
+(\sigma,\rho_e):\ W_X\times\SL_2\longrightarrow G^\vee(\bar{\mathbb Q}_\ell).
+\label{eq:arthur-param}
+\end{equation}
+\ev{t=00:30:45}{YL06-B018}{medium}{board_read}。这里 $|g|$ 是 $W_X$ 经整数商 $\mathbb Z$ 送到 $\mathbb Q$ 的绝对值的 $\ell$-进版本：$1\mapsto q$；要谈 $|g|^{1/2}$ 就得选好 $q$ 的平方根（讲者说“secretly I chose a square root of $q$”）。
+
+这就是 $(W_X\times\SL_2)$-参数版的 Arthur 参数。板书上把 $W_X\to H_e(\bar{\mathbb Q}_\ell)$ 记作 $\sigma^{\mathrm{Arth}}$、把 $\SL_2\times W_X\to G^\vee(\bar{\mathbb Q}_\ell)$ 的完整 Arthur 参数记作 $\sigma^{\mathrm{arth}}$（B042，\S\ref{sec:fake}）。注意这里用的是“与 $\rho_e$ 组合再沿 $g\mapsto|g|^{\pm1/2}$ 扭曲”，不是 $H_e\hookrightarrow G^\vee$ 的显然嵌入；这就是上面所说的“略奇”。
+
+问答里有人追问这个 $|g|^{\pm1/2}$ 是否就是 Tate twist。讲者澄清：若把余切空间的 Frobenius 等变结构写出来，确实会出现一个 Tate twist（来自曲线上的对偶），但本讲到目前为止没有认真使用过那个余切空间，因此今天的构造里可以不把它写进定义 \ev{t=00:33:46}{b055}{high}{speaker_stated}。这段话只是把记号说清，不是一条新的定理。
+
+\subsection{线丛 $L_e$ 与 Theorem 2}
+
+讲者说接下来要构造一个线丛
+\begin{equation}
+L_e\ \text{on}\ L^{\mathrm{arith}}_{H_e},\qquad
+L_e^{\otimes2}\simeq\mathcal O,\qquad
+e\ \text{为偶数时}\ L_e\simeq\mathcal O .
+\label{eq:Le}
+\end{equation}
+\ev{t=00:35:00}{YL06-B019}{high}{board_read}。注意“$e$ 为偶数”是指幂零元在 $\SL_2$-分级中属于偶次数分支（讲者的偶数 $e$；参见下一小节的 $\operatorname{Aut}\to\mathbb Z/2$ 判定）。这条线的具体构造被推迟到最后（\S\ref{sec:constr}），此时先把它的存在与性质当作黑箱。
+
+Theorem 2 的板读部分编号为 2)：存在 $L^{\mathrm{arith}}_{H_e}$ 的一个分解
+\begin{equation}
+L^{\mathrm{arith}}_{H_e}=L^{\mathrm{arith}}_{H_e,+}\ \sqcup\ L^{\mathrm{arith}}_{H_e,-},
+\label{eq:He-split}
+\end{equation}
+使得
+\begin{equation}
+\Gamma\big(L^{\mathrm{arith}}_{H_e,-},L_e\big)=0,\qquad
+\Gamma\big(L^{\mathrm{arith}}_{H_e,+},L_e\big)\simeq
+\Gamma\big(L^{\mathrm{arith}}_{H_e,+},\mathcal O\big)
+\quad(\text{non-canonically}).
+\label{eq:He-plus}
+\end{equation}
+\ev{t=00:38:00}{YL06-B020}{high}{board_read}。
+
+Theorem 2 还有第 (1) 条：把 $e$ 的 graded piece 与 $H_e$ 侧的截面相比，并且这个同构是 \emph{excursion algebra 模}的同构。讲者说“存在同构，存在典范同构”，并承诺当天结束前解释怎么构造 \ev{t=00:35:31}{b058}{high}{speaker_stated}。但这一条的精确转写块 b057 的置信是 low、状态 uncertain（账本注：“between the square $e$ of global sections”里的 “square $e$”无法确定），而 B020 只覆盖了编号 2)。所以本稿只记下“有这样一个 $H_e$ 侧的同构、且是 $\Exc$-模同构”这层口述，\textbf{不把第 (1) 条的精确公式当作确定式}；等读者读到白纸黑字的 $\operatorname{gr}^e$ 等式时，应把它当作口述方向的概括而不是板书原文。
+
+\subsection{两条推论、一个 Remark 与分支判定}
+
+在稍后的广角帧里，板书给出了两条推论与一条 Remark \ev{t=01:10:30}{YL06-B031}{medium}{board_read}：
+\begin{enumerate}[label=(\alph*)]
+\item $\Gamma(L^{\mathrm{arith}}_{H_e},L_e)$ 集中在余同调次数 $0$；
+\item 我们在 $\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ 上构造的滤过是通常意义（usual sense）的滤过：所有项都在 $\Vect^{\heartsuit}$ 中，所有映射都是单射；
+\item 存在一个论证说明 $L^{\mathrm{arith}}_{H_e,+}=L^{\mathrm{arith}}_{H_e}$。
+\end{enumerate}
+讲者口述 (a) 时说这正是把前面的“集中 0 次”定理用到线性重约的 $H_e$，再由归纳得到各 $\Fil_e$ 也都在 0 次 \ev{t=00:38:18}{b062}{high}{speaker_stated}；(b) 的“通常意义”由他口头重复为“所有项都在次数 0，所有映射都是单射”。这里 $\Vect^{\heartsuit}$ 的金心形上标来自广角帧，账本标 medium，本稿照录。
+
+Remark (c) 被讲者称为“非常后验（very a posteriori）”的：他说存在一个论证表明 plus 部分等于全部（等价地，负分支为空）\ev{t=00:48:19}{b078}{high}{speaker_stated}；论证的做法是先把我们由稳定子的 $\mu_2$-特征定义的 signed character 与 Arthur 用 $\varepsilon$-因子造的 character 比较（讲者说这不是 routine calculation），再用 $\varepsilon$-因子的局部乘积公式说明它总是 $1$。他说自己“想忘掉这个事实”，因为哲学上的故事不需要它。本稿把它记成“存在后验论证的 Remark”，不当成 Theorem 2 的主体。
+
+最后是判定一个局域系统落在哪个分支的 recipe：先把局部系统半单化；取 $L_e$ 在对应点的分类叠 $B\Aut(\sigma)$ 上的限制，得到一个 $\mu_2$-torsor，也就是同态
+\begin{equation}
+\Aut(\sigma)\longrightarrow \mathbb Z/2\mathbb Z .
+\label{eq:mu2-character}
+\end{equation}
+若它是平凡同态就在 even 分支，非平凡就在 odd 分支；当 $L_e\simeq\mathcal O$ 时 torsor 当然是平凡的，所有点都在 even \ev{t=00:42:50}{b069}{high}{speaker_stated}。这与上面 Remark (c) 里的 $\mu_2$-特征、$\varepsilon$-因子字符是同一个讨论里的两个侧面。
+
+% ============================================================
+\section{假自守形式、局部有限与 Arthur 参数}\label{sec:fake}
+
+\subsection{fake automorphic forms 与 fake discrete}
+
+把上一章的滤过取 associated graded，讲者给它起了一个名字：$\gr^e\Fun_c(\Bun_G(\mathbb F_q))$ 叫作 \emph{fake automorphic forms}（假自守形式）\ev{t=00:52:45}{YL06-B025}{high}{board_read}。这个“假”字是刻意的：它不是某一类真的自守函数，而是滤过的 graded piece；讲者说我宁愿把它“假装”成真正的函数来谈 \ev{t=00:47:01}{b076}{high}{speaker_stated}。板上的 Rem 1 还写着 $1_{\Bun_G(\mathbb F_q)}\in\gr^e\Fun(\Bun_G(\mathbb F_q))$（const fn.）。上一章已经说过：对单连通 $G$，最高 graded piece 是一维，映射由求和给出，所以把它想成常值函数 $1$ 的化身。
+
+接着定义离散版：\emph{fake discrete automorphic forms} 是那些在 $\Exc_{G^\vee}$-作用下局部有限的 fake automorphic forms，即
+\begin{equation}
+\dim_{\bar{\mathbb Q}_\ell}\big(\Exc_{G^\vee}\cdot f\big)<\infty .
+\label{eq:fake-discrete}
+\end{equation}
+\ev{t=01:01:45}{YL06-B027}{high}{board_read}。口述把同一个条件说成“取 $f$，把它的整个 Exc-轨道张成，得到的空间要有限维”\ev{t=01:00:42}{b101}{high}{speaker_stated}。这里 $\Exc_{G^\vee}$ 是作用在自守函数上的算子代数（经 Langlands 等价，就是 $\Gamma(\mathcal O)$ 的张量作用）。
+
+为什么“局部有限”是恰当的词？讲者引用 V. Lafforgue 的一个观察：当 $G$ 半单时，
+\begin{equation}
+\Fun_{\mathrm{cusp}}(\Bun_G(\mathbb F_q))
+=\big\{f\in\Fun_c(\Bun_G(\mathbb F_q))\ \big|\ f\ \text{在 Hecke（或 Exc）作用下局部有限}\big\}.
+\label{eq:lafforgue-observation}
+\end{equation}
+\ev{t=01:08:00}{YL06-B028}{high}{board_read}。也就是说，cuspidal 的“常数项为零”与“Exc-局部有限”是同一件事。讲者于是把应用写成：取 $f\in\gr^e\Fun_c(\Bun_G(\mathbb F_q))$，若它是 $\Exc_{G^\vee}$ 的 eigenfunction（更好是 $\Exc_{H_e}$ 的 eigenfunction），就能读出 Arthur 参数。
+
+讲者顺带交代了 Arthur 图景的位置：朴素的 Langlands 对应要加两项修正，一是 Arthur 的 $\SL_2$，二是 $\varepsilon$-因子带来的符号；重数公式在最简单情形告诉你要看参数的 automorphism 群到 $\mu_2$ 的一个特征，重数是 $1$ 还是 $0$ 由这个符号决定 \ev{t=01:04:25}{b106}{high}{speaker_stated}。本讲的 fake forms 与 graded pieces 正是这一图景的谱侧版本。
+
+\subsection{从 eigenfunction 到半单的 \texorpdfstring{$\sigma^{\mathrm{Arth}}$}{sigma Arth}}
+
+设 $f\in\gr^e\Fun_c(\Bun_G(\mathbb F_q))$ 是 $\Exc_{H_e}$ 的 eigenfunction。讲者在补核后清楚可读的一块板上写下得到的参数：
+\begin{equation}
+W_X\xrightarrow{\ \sigma^{\mathrm{Arth}}\ }H_e(\bar{\mathbb Q}_\ell)\ \subset\ G^\vee(\bar{\mathbb Q}_\ell),
+\qquad
+\SL_2\times W_X\xrightarrow{\ \sigma^{\mathrm{arth}}\ }G^\vee(\bar{\mathbb Q}_\ell).
+\label{eq:sigma-Arth}
+\end{equation}
+并注明 $\sigma^{\mathrm{Arth}}$ 是\textbf{半单}的；从 $W_X$ 到 $H_e$ 的箭头旁还画了来自 Lafforgue 的 Langlands 参数。\ev{t=01:09:10}{YL06-B042}{high}{board_read}。口述也说这一步得到“a semisimple homomorphism from the Weil group into $H_e(\bar{\mathbb Q}_\ell)$” \ev{t=01:07:58}{b111}{medium}{speaker_stated}。把 $\sigma^{\mathrm{Arth}}$ 与上一章的 $\rho_e$ 合起来，就是 $\sigma^{\mathrm{arth}}$ 这个 Arthur 参数；讲者说这本来是 Vincent Lafforgue 意义下的 Langlands 参数，他把它叫作 Arthur 参数。
+
+要强调两个条件：第一，$f$ 是 $\Exc_{H_e}$（不只是 $\Exc_{G^\vee}$）的 eigenfunction——讲者说“or even better $\Exc_{H_e}$”；第二，得到的 $\sigma^{\mathrm{Arth}}$ 是半单的。半单性也是讲者加在“孤立点 $\Rightarrow$ 不可约”这条论证上的前提（见下）。
+
+\subsection{约化环引理：一维子模给出孤立点}
+
+为了说明 $\sigma^{\mathrm{Arth}}$ 对应的点在 $\Spec\Exc_{H_e}$ 中是孤立的，讲者用了一个交换代数引理。补核后的板读为
+\begin{quote}
+$A=\Exc_{H_e}$（其实任意）约化交换 $e$-代数（$e=\bar{\mathbb Q}_\ell$ 为系数域）；设 $M\subset A$ 是一维子模；则 $M=e$，且作为代数 $A\simeq A_0\times e$。
+\end{quote}
+\ev{t=01:11:45}{YL06-B044}{medium}{board_read}。这里的 $e$ 是\textbf{系数域}（口述换用大写 $E$：$M$ 同构于 $E$，$A$ 同构于 $A_0\times E$ 作为代数，b115 medium）。$M=e$ 是说 $M$ 作为一维 $k$-空间就是系数域 $e$；$A\simeq A_0\times e$ 是以域 $e$ 为直因子的代数直积，\emph{不是}说 $e$ 是幂等元。幂等元在下面的证明中记作 $\varepsilon$。$\times$、over 与 $M=e$ 的字形按形读到 medium。
+
+把这句话读顺，需要补一个标准的交换代数证明（整理者按，E4；下面给出全部步骤）。设 $0\ne m\in M$，则对每个 $a\in A$ 有 $am\in M=km$，于是存在一个代数同态 $\chi:A\to\bar{\mathbb Q}_\ell$ 使 $am=\chi(a)m$。由 $A$ 约化，$m^2\ne0$，故 $\chi(m)\ne0$；令 $\varepsilon:=m/\chi(m)$，则 $\varepsilon^2=\varepsilon$、$M=\bar{\mathbb Q}_\ell\varepsilon$，且 $A\simeq A(1-\varepsilon)\times \bar{\mathbb Q}_\ell$。于是 $M$ 对应的拓扑点在 $\Spec A$ 中既开又闭，是孤立点。这个证明的每一步都只用定义与约化性，条件是 $A$ 约化、$k$ 代数闭、$M$ 一维。
+
+为什么一维子模会出现？讲者解释：$f$ 的 cyclic span $\Exc_{H_e}\cdot f$ 是 $1$ 维的，在 $\Exc_{G^\vee}$ 作用下的子模经等价的读法对应于 excursion algebra 里的 $1$ 维子模；对交换环来说，$1$ 维子模并不常见（商倒常见），它们要么来自环的一个直因子，要么来自一个“无穷小”的点 \ev{t=01:28:28}{b146}{high}{speaker_stated}。环约化时就只剩直因子，于是得到上面的一条结论：某个孤立点。讲者在图上把 $\sigma^{\mathrm{Arth}}$ 画成 $\Spec\Exc_{H_e}$ 中的一个孤立点（周围是点云），并说 $\Spec$ 的 $\bar{\mathbb Q}_\ell$-点是半单局部系统。
+
+非约化的假设不能去掉：补核后的同一块板上写了一个反例 \ev{t=01:12:30}{YL06-B045}{medium}{board_read}
+\begin{equation}
+e[x,y]/(xy,y^2)\ \supset\ e\cdot y .
+\label{eq:nonreduced-counterexample}
+\end{equation}
+按账本，$e$ 是系数字母（与前面“系数域”的记号一致），分母的下标小但可辨，$\supset$ 按形读。取 $m=y$：$x m=xy=0$、$y m=y^2=0$，所以 $M=k\cdot y$ 是 1 维子模；但环中有非零幂零元（$y^2=0$），$M$ 不能由幂等元生成。口述中相应片段“乘 $x$ 得 $0$、乘 $y$ 得 $0$，不分裂成代数”与此吻合 \ev{t=01:12:02}{b117}{medium}{speaker_stated}。这说明约化性在证明里确实删不得。
+
+\subsection{flow：非不可约就非孤立}
+
+现在是本讲“应用”的一个高点。补核后清楚可读的板书宣称：
+\begin{quote}
+Then $\sigma^{\mathrm{Arth}}$ is irreducible (it does not factor through a parabolic subgp.).
+\end{quote}
+\ev{t=01:09:42}{YL06-B043}{high}{board_read}。这里“irreducible”的口径是“不经过真抛物子群”；对不连通的 $H_e$，讲者在口述里补充说正确的适当版本是“特征对应的收缩子群” \ev{t=01:09:32}{b113}{medium}{speaker_stated}。
+
+证明在板上没有留下干净公式：B043 只给陈述，下一块可读的板书（B044、B045）已经是约化环引理与其反例；flow 的论证只存在于口述（置信 medium/high）与图示。以下 \emph{speaker\_stated} 的复述只按口述，不冒充板书。
+
+讲者做的是逆否命题：若一个半单的 $W_X\to H_e(\bar{\mathbb Q}_\ell)$ 不是不可约的，则对应的点不是孤立的 \ev{t=01:16:06}{b125}{high}{speaker_stated}。思路是：非不可约意味着存在中心化子里的 $\mathbb G_m$（口述说“some co-character from $\mathbb G_m$ into $H_e$”），$\sigma$ 经过它的中心化子分解。于是只改 Frobenius 的像：用这个 $\mathbb G_m$ 元素去乘 Frobenius，其余（除 Frobenius 外的 Weil 群生成元）保持不变，得到一族局部系统。合法性来自 Weil 群的整数商 $\mathbb Z$：只要一个元素中心化给定的局部系统，就能用它只改 Frobenius 的取值。这条 $\mathbb G_m$-族在 $\Spec\Exc_{H_e}$ 中非恒定，且 $t=1$ 时给出原来的 $\sigma^{\mathrm{Arth}}$；所以这个点不是孤立的，矛盾。
+
+把两件事合起来：eigenfunction 先给出\textbf{孤立}的点（\S8.3），而“非不可约 $\Rightarrow$ 非孤立”的逆否命题说孤立则不可约。于是得到 B043 的定理：由这类 eigenfunction 得到的 $\sigma^{\mathrm{Arth}}$ 不可约。请注意量词：被断言不可约的是这个构造产生的 $\sigma^{\mathrm{Arth}}$（半单、来自 eigenfunction），不是“所有半单参数”。
+
+\subsection{纯性、 Arthur 形式的 Ramanujan 与一个推论}
+
+由不可约性，讲者立刻得到关于尖点形式的推论：
+\begin{quote}
+$\forall$ cusp form $\exists$ irreducible Arthur parameter $\SL_2\times W_X\to G^\vee$.
+\end{quote}
+\ev{t=01:20:30}{YL06-B033}{high}{board_read}。讲者补充：即使对一般约化群的尖点形式，Arthur 参数在 $\SL_2$ 因子上也可能是非平凡的 \ev{t=01:20:03}{b132}{high}{speaker_stated}。
+
+再往下一步是纯性。黑板上的 Rem 用 L. Lafforgue 的定理：$X$ 上每个不可约局部系统在 Deligne 的意义下是某重（$\iota$-）纯的；于是我们的 $\sigma^{\mathrm{arth}}$ 是权 $0$ 纯的，从而得到 Arthur 形式的 Ramanujan 猜想 \ev{t=01:22:30}{YL06-B034}{medium}{board_read}。口述补足了推理的两端：Lafforgue 的定理经 Tannakian 形式推广到任意约化群 \ev{t=01:21:26}{b134}{high}{speaker_stated}，而“权 $0$”在 $\SL_2\times W_X$ 的参数上，是说限制到 $W_X$ 因子后每个表示都权 $0$ 纯。讲者特意提醒：若想从 Arthur 参数拿到真正的 Langlands 参数，还必须把 $\SL_2$ 贡献的 $q^{1/2}$ 扭曲算进去；只沿 $W_X$ 朴素限制得到的“纯”不是那个 Langlands 参数。
+
+讲者以通常的 Ramanujan 猜想作对比：通常的说法是尖点自守形式的 Hecke 本征值应当像酉矩阵的迹（对一般约化群的适当推广）；它已知对 $\mathrm{Sp}_4$ 不成立（讲者提到 Saito 与 Kurokawa 的工作），而 Arthur 建议把 $\SL_2$ 也放到参数里就可以修正这个失败 \ev{t=01:23:03}{b136}{high}{speaker_stated}。这一节的所有纯性结论都引用自 L. Lafforgue 与 Deligne 的定理，本讲没有证明它们。
+
+% ============================================================
+\section{构造 outline：$G_e$-gerbe、Clifford 与 Heisenberg}\label{sec:constr}
+
+\subsection{要构造什么：一条函子路线}
+
+讲者最后回到被推迟的问题：$L_e$ 从哪里来，为什么 graded piece 的截面可以用 $H_e$ 侧的截面来写。他说这只是一个 outline（“that was just some outline of the construction”），不是完整证明 \ev{t=02:03:21}{b204}{high}{speaker_stated}；构造部分讲者说与两位合作者合作——口述转写作 Ben-Zvi、Venkatesh（b205，medium、状态 uncertain），而 high 的 b206 只说“joint with them”。
+
+出发点是一个叠上的 gerbe，记作 $G_e$。讲者说 $G_e$ 是一个 gerbe，即一个到 $B^2\Gm$ 的点；也可以把它看成一类 twisted 的拟凝聚层；并且 $G_e^2$ 是平凡的，这是线丛 $L_e$ 的“范畴化”\ev{t=01:42:41}{b170}{medium}{speaker_stated}。这里“$G_e^2$ 平凡”与 $L_e^{\otimes2}\simeq\mathcal O$ 的对应，是讲者明确说的。
+
+在这之上要构造两条函子。补核后的板书把路线写成 \ev{t=01:45:00}{YL06-B036}{medium}{board_read}
+\begin{equation}
+\begin{aligned}
+&\IndCoh(L_{G^\vee})\longrightarrow \IndCoh_{G_e}(L_{H_e}),\\
+&\IndCoh_{\Nilp_{\le e}}\longrightarrow \QC_{G_e}(L_{H_e}),\\
+&\IndCoh_{\Nilp_{\le e}}\big/\IndCoh_{\Nilp_{<e}}\longrightarrow \QC_{G_e}(L_{H_e}),
+\end{aligned}
+\label{eq:gerbe-functor-route}
+\end{equation}
+并在下方注记 “Then trace of Frob.”。提醒读者：$G_e$ 的下标与 $\Nilp_{<e}$ 的写法在账本里按形读到 medium；本稿照录，不把它当成完全确定的逐字原文。口述补足了函子路线：先有从 $\IndCoh(L_{G^\vee})$ 到 gerbe-twisted 范畴的函子 \ev{t=01:43:10}{b171}{high}{speaker_stated}；限制到 $\Nilp_{\le e}$ 后它落进里面的 $\QC$ 部分，因此从商 $\IndCoh_{\Nilp_{\le e}}/\IndCoh_{\Nilp_{<e}}$ 出发也有函子。最后一步取 Frobenius 迹；需要证明它保持紧对象，于是得到 $\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ 到 $H_e$ 侧某个线丛的全局截面的映射，这条线丛“本身就是 gerbe 的迹”。这就是 Theorem 2 的 $L_e$ 从何而来。
+
+\subsection{Lie 分级、$V$ 与 Heisenberg 扩张}
+
+构造的 Lie 论输入从 Jacobson--Morozov $\SL_2$ 开始。$\SL_2\to G^\vee$ 给 $\mathfrak g^\vee$ 一个分级
+\begin{equation}
+\mathfrak g^\vee=\bigoplus_{j\in\mathbb Z}\mathfrak g^\vee_j,\qquad
+\mathfrak g^\vee_{\ge i}:=\bigoplus_{j\ge i}\mathfrak g^\vee_j .
+\label{eq:grading}
+\end{equation}
+板读写着“$\SL_2\to G^\vee\ \rightsquigarrow$ grading on $\mathfrak g^\vee$”，以及 $\mathfrak g^\vee_{\ge i}$ 对每个 $i>0$ 幂零、可积分成群 $G_{\ge i}$ \ev{t=01:50:00}{YL06-B037}{medium}{board_read}；口述重申 $\mathfrak g^\vee_{\ge1}$ 幂零并积分到 $G_{\ge1}$ \ev{t=01:46:19}{b176}{high}{speaker_stated}。讲者说这一构造是在谱侧“抽取某种 Whittaker 系数”，对一般幂零元而言。
+
+怎么在 $\mathfrak g^\vee_{\ge1}$ 上造出 Heisenberg 扩张？讲者解释：用 Killing 形式 $\kappa$ 直接给 $\mathfrak g^\vee_{\ge1}$ 一个同态到 $k$ 的想法不对，除非分级只有偶数次（因为 $\kappa$ 处在次数 $-2$）\ev{t=01:49:48}{b181}{high}{speaker_stated}。他改用两步：先用与 $f$ 配对得到一个到一维的特征 $\psi_f:\mathfrak g^\vee_{\ge2}\to k$，再把 $\mathfrak g^\vee_{\ge1}$ 沿它作 pushout，得到
+\begin{equation}
+\mathfrak{Heis}_v\ \longrightarrow\ v,\qquad
+\mathfrak{Heis}_v\ \text{是 $v$ 被 $k$ 的中心扩张}.
+\label{eq:heis-lie}
+\end{equation}
+底空间 $v$ 带由表示论给的非退化辛形式（讲者说“从 $\SL_2$ 的表示论可证非退化”）。。具体的配对公式所在的块 b183 是 low uncertain，本稿不写公式，只记“存在非退化辛形式”这个口述结论。
+
+\subsection{辛局部系统、正交丛与 Clifford gerbe}
+
+下一步把上述 Lie 论逐点搬到 $L^{\mathrm{arith}}_{H_e}$ 上。讲者说：在 $H_e$ 的局部系统模空间上有一个“辛丛”，它在 $\sigma$ 点的纤维是 $X$ 上以 $v_\sigma$ 为系数的上同调再 shift by $1$；随后又更正说，这其实是一个\textbf{正交}丛 \ev{t=01:52:17}{b186}{high}{speaker_stated}。口述解释 shift by $1$ 是 $H^1(X,v_\sigma)$ 的导出化版本，并且 $v$ 本身有辛内积。板书把它写成
+\begin{equation}
+C^\bullet(X,V_\sigma)[1]\quad \text{是 }L_{H_e}\text{ 上的正交丛，}
+\label{eq:orth-bundle}
+\end{equation}
+然后“Can form the corresponding Clifford algebra” $\rightsquigarrow$ gerbe \ev{t=01:54:30}{YL06-B038}{medium}{board_read}。账本把 B038 的上标读作存疑（写成 $C(X,V_\sigma)[?]$），但口述 b188 明确说 shift by $1$，所以这里的 $[1]$ 有口述 high 支撑。
+
+为什么是正交？讲者说：$v$ 是辛局部系统，取两个上同调类作杯积，符号是 $(-1)(-1)$，得到偶（对称）内积，于是得到正交丛；对正交丛可作 Clifford 代数，其模范畴就是一个 gerbe \ev{t=01:53:44}{b189}{high}{speaker_stated}。所以 $G_e$ 这个 gerbe 的“来源”就是 $H^\bullet(X,V_\sigma)[1]$ 的 Clifford 代数。本段全是口述的 outline；讲者没有声称在这里证完了 $G_e$ 的所有性质。
+
+\subsection{Preygel 的矩阵分解解释与 Heisenberg 叠图}
+
+接着讲者说，这个 gerbe 还有一个“nice interpretation”，归功于 Preygel；他是在 Preygel 的一篇文章里学到的，也可能建立在 Kapustin 等更早的工作上 \ev{t=01:54:43}{b190}{high}{speaker_stated}。补核后的板书（B046/B047，medium）写着
+\begin{equation}
+\IndCoh\!\big(q^{-1}(0)\big)^{\Gm}\longrightarrow
+\mathrm{MF}(q)^{\Gm}\;=\;\IndCoh_{G_e}(Y),
+\qquad
+k[\beta]\text{-}\mathrm{mod}\longrightarrow k[\beta^{\pm1}]\text{-}\mathrm{mod},
+\label{eq:preygel}
+\end{equation}
+并注 “MF is obtained by inverting $\beta$.”\ev{t=01:59:40}{YL06-B047}{medium}{board_read}。同一内容在 $t=7100$ 也读到了 \ev{t=01:58:20}{YL06-B046}{medium}{board_read}。账本特别注明：板书中间一行 $\IndCoh(0\times_{\mathbb A^1}0)\cdots\{q^{-1}(0)\}$ 的连接符与第二项没读清，本稿不补；$\IndCoh_{G_e}(Y)$ 里的下标也按形读 medium。能确认的是：讲者把 gerbe 扭转的范畴写成矩阵分解（矩阵分解把 $k[\beta]$ 变成 $k[\beta^{\pm1}]$，即将 $\beta$ 反演）的 $\Gm$-等变版本。
+
+要看清这个解释，需把上面几个对象串成叠图。B039 的板书上可读的节点有 \ev{t=02:02:30}{YL06-B039}{medium}{board_read}
+\begin{equation}
+\Gm\backslash L_{H_e\times G_{\ge1}}\longrightarrow
+\Gm\backslash L_{H_e\times\Heis_v}\longrightarrow\cdots,\qquad
+\Heis_v\to V\to BG_a,\qquad q^{-1}(0)/\Gm,
+\label{eq:heisenberg-diagram}
+\end{equation}
+以及 B048 开头的 $\downarrow$ 箭头 $L_{H_e\times G_{\ge1}}\to L_{G^\vee}$ \ev{t=02:00:20}{YL06-B048}{medium}{board_read}。口述把叠图说成：取 $L_{H_e}\ltimes G_{\ge1}$ 的局部系统，再商掉某个 $\Gm$，一路下降到 $L_{H_e}\ltimes\Heis_v$、$L_{H_e}\ltimes v$（这里 $v$ 带着二次型）、$L_{H_e}$；每个层都 mod $\Gm$ \ev{t=02:00:00}{b197}{high}{speaker_stated}。二次型给 $q:L_{H_e}\ltimes v\to\mathbb A^1$，上面那串最终落到 $q^{-1}(0)$ 上。于是在 $q^{-1}(0)$ 上取 coherent sheaf，做 pull-push，就得到 gerbe 扭转的范畴。
+
+为什么 $q$ 的值真的落在 $\mathbb A^1$ 上？讲者说这来自 Heisenberg 群：$v\to BG_a$ 使局部系统映射到 $L_{BG_a}$，后者是 $X$ 上系数为 $v$ 的上同调再 shift by $2$，特别地落到 $H^2(X)$ 这个“我们的 $\mathbb A^1$”副本上；这个图交换，二次型就是杯积再取 $H^2$ \ev{t=02:02:24}{b202}{high}{speaker_stated}。最后，讲者提醒对 Frobenius 等变的版本里不要真的把它当作普通的 $\mathbb A^1$：Frobenius 在它上面按乘以 $q$ 作用，前面那些 $q$ 最终就是从这里来的。
+
+关于 gerbe 的定义口径，问答中还澄清过：所谓 gerbe，大致是一类带 $\QC$ 可逆作用的范畴，而 $\Gm$-等变“吃掉”了二周期性；严格定义要求局部平凡 \ev{t=01:59:02}{b196}{high}{speaker_stated}。这些说法与 B046/B047 的矩阵分解图景相互印证，但都仍是 outline。
+
+% ============================================================
+\section{边界、问答与未决}\label{sec:qa}
+
+本讲的问答很多（约 5000--6250 s 几乎全是问答，7440 s 之后也是），其中不少是回到旧板或澄清记号。下面只收真正增加理解或标出边界的几组，不按时间流水帐记。
+
+\subsection{cuspidal、Hecke 局部有限与 Eisenstein}
+
+讲者对 cuspidal 的定义是常项（constant term）的消失：对所有真抛物子群，常项为零 \ev{t=01:26:25}{b142}{high}{speaker_stated}。他又说，在紧支函数上，cuspidal 函数也等价于 Hecke 局部有限的向量，并且是“诚实的 Hecke 本征函数”的张成。与 \S\ref{sec:fake} 引用的 V. Lafforgue 观察相比，这里多说的是“由本征函数张成”这一面：一个紧支的 Hecke 本征函数自动 cuspidal（讲者说这是 V. Lafforgue 的一个引理）。
+
+关于 Eisenstein 级数，讲者区分了 pseudo-Eisenstein 与真正的 Eisenstein。所谓 pseudo-Eisenstein，是从曲线上的线丛模空间（按抛物的 Levi）拉回、再推前一个有限支撑函数得到的；对固定度数只有有限多个扩张，所以这是一个有限和，很好操作。真正的 Eisenstein 则从没有紧支撑的特征开始（例如 $\mathbb G_m(\mathbb F_q)$ 的特征），于是会出现无穷和，需要更重的理论 \ev{t=01:33:50}{b157}{high}{speaker_stated}。这段问答里有些块（如 b155）转写状态是 uncertain，本稿只取能确认的区分，不引用其公式。
+
+此外，讲者说不要把“非紧支函数”当作正确的对象：正确的东西是 associated graded，再把 fake automorphic forms 当作函数来谈 \ev{t=00:54:17}{b089}{high}{speaker_stated}。至于把函数下到 $\mathbb Q$ 或 $\sqrt q$ 再作 $L^2$ 完备化能否把滤过分裂，只是期待和讨论，不是本讲的定理；本稿不把它写成结论。
+
+\subsection{广义 Whittaker 的谱侧：一条未决的对应}
+
+在问答里有人问这套构造与广义 Whittaker 模型、relative Langlands 的关系。讲者说构造函子那部分是他与两位合作者合作的（姓名转写见 \S\ref{sec:constr} 开头的 medium 注记），并且他们会把这看作某种“spectral relative Langlands” \ev{t=02:04:32}{b206}{high}{speaker_stated}。有听者问这是否就是广义 Whittaker 系数的谱类比；讲者的回答大意是“对”，但他紧接着强调：他并不是说这里的东西与什么对象 Langlands 对偶；一般的幂零元有广义 Whittaker 模型，它们在 Langlands 对偶下对应什么，他毫无概念。这正是一个未决问题：本讲把构造放在谱侧，几何意义那边还不清楚。
+
+\subsection{singular support 滤过与 Lusztig--Spaltenstein 对偶}
+
+讲者在末尾说，这个 $G_e$ 也可以与自守侧的某个滤过联系起来：最直接的构造经过导出几何 Satake（derived geometric Satake），从那里可以抽出滤过；另一种是奇异支撑（singular support）的滤过 \ev{t=02:08:40}{b215}{high}{speaker_stated}。后一种滤过由 $G$ 的幂零元给出，而本讲的滤过由 $G^\vee$ 的幂零元给出；两者之间可能应有反序的关系，也就是 Lusztig--Spaltenstein 对偶。
+
+讲者提醒这个对偶一般不是同构：它在 $\GL_N$ 是同构，一般只给到所谓 special nilpotent 的对应；最低的零幂零元与最高的主幂零元两端是已知的 \ev{t=02:09:04}{b216}{high}{speaker_stated}。他提到 Sergei Lysenko 的一篇文章正讨论这类问题：若问“自守 sheaf 的 singular support 非零的最大幂零元是否总是 special”，他说这很像一个合理的猜测，但自己没有任何反例，也没有办法检验。本稿不把这个猜测写成定理。
+
+\subsection{几张“不要误读”的边界}
+
+\begin{enumerate}[label=(\roman*)]
+\item 不可约定理只针对由 eigenfunction 得到的半单 $\sigma^{\mathrm{Arth}}$；不是“所有半单 $W_X\to H_e$ 都不可约”。后半句的逆否是 flow 论证的入口。
+\item flow 没有可读的完整板书。B043 只给 Theorem 的陈述（high）；证明的细节在口述 b125--b128（high/medium）与图示中，本稿把它记作口述论证而不是板书定理。
+\item $L_e$ 的构造在最后只给 outline；$G_e$、Clifford、Heisenberg、Preygel 的矩阵分解图景都是 medium 或口述。不要把这些当作已在本讲证明的定理。
+\item 非约化反例（B045）、约化环引理（B044）的板读是 medium；反例中的 $e$ 是系数字母，连接符与上标按形读；本稿给出的是整理者的标准代数证明（E4），不冒充板书原文。
+\item 纯性、$\varepsilon$-因子、广义 Whittaker、Lusztig--Spaltenstein 对偶都是引用或未决。讲者说“不知道”的地方，本稿不替他补答案。
+\end{enumerate}
+
+% ============================================================
+\section{关键公式与结论速查}\label{sec:cheat}
+
+本表只列正文中已经解释过、且在账本里有可靠依据的公式；条件一栏不能省。除另注外，假设同前：$X$ 是 $\overline{\mathbb F}_q$ 上光滑射影曲线，$G$ 约化，系数域 $\bar{\mathbb Q}_\ell$，忽略素点，所有 $L$ 的上下标按账本存疑的写法照录。表中“板/口”表示该行的主要依据来自板书还是口述；“整理”表示整理者的标准读法。逐条时间与置信见 \S\ref{sec:evidence} 与账本。
+
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}p{0.17\linewidth}p{0.56\linewidth}p{0.20\linewidth}@{}}
+\toprule
+\textbf{名称} & \textbf{陈述（含条件）} & \textbf{证据} \\
+\midrule
+\endhead
+谱侧等价 & $\Fun(\Bun_G(\mathbb F_q))\simeq\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ & B002 板/medium；B008 板/high，B003 口/high \\
+\midrule
+Theorem 1(1) & $A:=\Gamma(L^{\mathrm{arith}}_{G^\vee},\mathcal O)$ 集中在余同调次数 $0$，且为约化交换代数 & B007 板/high；b016 口/high \\
+Theorem 1(2) & $\Gamma(L^{\mathrm{arith}}_{G^\vee},\mathcal O)\to\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$ 单射 & B007 板/high \\
+Theorem 1(3) & 在 Langlands 等价下 $1\in A$ 对应 Poincaré 函数 $v_{\mathrm{Poin}}$ & B007 板/high；b019 口/high \\
+自由生成（E1 条件） & 额外假设 $j$ 为 $A$-模同态时，$A\simeq A\cdot v_{\mathrm{Poin}}$，$a\mapsto a\cdot v_{\mathrm{Poin}}$；仅 $A$-模 & B008 板/high；b021 口/high；E1 整理 \\
+\midrule
+滤过定义 & $\Fil_e\IndCoh_{\Nilp}:=\IndCoh_{\Nilp_{\le e}}(L^{\mathrm{rest}}_{G^\vee})$，$e\in\mathfrak g^\vee$ 幂零 & B011 板/high \\
+支撑条件 & $\Nilp_{\le e}=\{(\sigma,\varphi)\mid \varphi|_x$ 在 $e$ 的轨道闭包内，对所有 $x\}$ & B014 板/medium；b033 口/high \\
+Frobenius 迹 & 上式经迹给 $\Gamma(L^{\mathrm{arith}},\omega)$ 与 $\Fun_c$ 的滤过；$\gr^e$ 取商 & B015 板/medium；b038/b039 口/medium \\
+\midrule
+$\SL_2$ 例 & $G=\SL_2$：$0\to\Fil_0\Fun_c\to\Fun_c\xrightarrow{\Sigma}\bar{\mathbb Q}_\ell\to0$，$\Fil_0=\{\int f=0\}$ & B016、B026 板/medium；b040 口/high \\
+$\Fil_0$ 的元 & $v_{\mathrm{Poin}}\in\Fil_0$（因 $\int v_{\mathrm{Poin}}=0$）；主幂零 graded piece 为 $\bar{\mathbb Q}_\ell$ & b043 口/high；b040 口/high；E3 整理 \\
+\midrule
+$H_e$ & $\rho_e:\SL_2\to G^\vee$ 为 $e$ 的 JM；$H_e:=\operatorname{Cent}_{G^\vee}(e)$ 线性重约 & B017 板/high；b046 口/high \\
+Arthur 限制 & $g\mapsto(g,|g|^{1/2},|g|^{-1/2})$ 后与 $\rho_e$ 合成 $(\sigma,\rho_e):W_X\times\SL_2\to G^\vee$ & B018 板/medium；b050/b051 口/medium \\
+线丛 $L_e$ & $L_e^{\otimes2}\simeq\mathcal O$；$e$ 偶时 $L_e\simeq\mathcal O$ & B019 板/high \\
+Theorem 2(2) & $L^{\mathrm{arith}}_{H_e}=L^{\mathrm{arith}}_{H_e,+}\sqcup L^{\mathrm{arith}}_{H_e,-}$；负支截面 $0$；正支与 $\Gamma(\mathcal O)$ 非典范同构 & B020 板/high \\
+推论 & $\Gamma(L^{\mathrm{arith}}_{H_e},L_e)$ 集中 $0$ 次；$\Gamma(\omega)$ 的滤过是 usual sense（各项在 $\Vect^{\heartsuit}$、映射单射） & B031 板/medium；b062/b063 口 \\
+\midrule
+fake discrete & $f\in\gr^e\Fun_c$，要求 $\dim_{\bar{\mathbb Q}_\ell}\Exc_{G^\vee}\cdot f<\infty$ & B027 板/high；B025 板/high（fake 之名） \\
+V. Lafforgue & $G$ 半单时 $\Fun_{\mathrm{cusp}}=\{\text{Hecke（或 Exc）局部有限}\}$ & B028 板/high \\
+$\sigma^{\mathrm{Arth}}$ & eigenfunction for $\Exc_{H_e}$ 给出半单 $W_X\to H_e$ 与 Arthur $\sigma^{\mathrm{arth}}:\SL_2\times W_X\to G^\vee$ & B042 板/high；b111 口/medium \\
+不可约 & $\sigma^{\mathrm{Arth}}$ is irreducible（不经真抛物子群） & B043 板/high；b125--b128 口（proof 的 flow） \\
+约化环引理 & $k=\bar k$（$e$ 为系数域），$A$ 约化交换，$M\subset A$ 一维 $\Rightarrow M=k\varepsilon$，$\varepsilon^2=\varepsilon$，$A\simeq k\times A(1-\varepsilon)$ & B044 板/medium；E4 整理；反例 B045 medium \\
+纯性 $\Rightarrow$ Ramanujan & L. Lafforgue 的纯性使 $\sigma^{\mathrm{arth}}$ 权 $0$ 纯，得 Arthur 形式的 Ramanujan & B034 板/medium；b134/b135/b139 口/high \\
+Preygel & $\IndCoh(q^{-1}(0))^{\Gm}\to\MF(q)^{\Gm}=\IndCoh_{G_e}(Y)$；$k[\beta]$-mod $\to k[\beta^{\pm1}]$-mod & B046/B047 板/medium（连接符存疑） \\
+\bottomrule
+\end{longtable}}
+
+% ============================================================
+\section{推导工作台：条件、失败边界与小核对（整理者按）}\label{sec:workbench}
+
+本节只补正文没有展开的假设与失败边界；正文已给的推导不再重写。标 \texttt{editor\_derived} 的仍是标准线性代数或口述的条件化，不是新的讲者定理。
+
+\subsection{E1：相容性假设与失败边界}\label{subsec:E1}
+\S\ref{sec:thm1} 的 E1 是条件命题：设 $j:A\to V$ 是 $A$-模同态且 $j(1)=v_{\mathrm{Poin}}$，再由 Theorem 1(2) 的 $j$ 单射，才得 $A\simeq A\cdot v_{\mathrm{Poin}}$。$A$-线性（即 $j(ab)=a\cdot j(b)$）是整理者补的\textbf{相容性假设}；Theorem 1 的三条没有陈述它，讲者在本讲也没有证明它。没有它时，(2)(3) 只给 $j$ 单射与 $j(1)=v_{\mathrm{Poin}}$，不能得 $j(a)=a\cdot v_{\mathrm{Poin}}$。若只知满射，只得到 $A/\ker j\simeq Av_{\mathrm{Poin}}$；若 $j(1)\ne v_{\mathrm{Poin}}$，循环生成元应取 $j(1)$。Theorem 1(1) 在此步未用；故 E1 的 derivation\_confidence 是 medium，不是 high。
+
+\subsection{E2：迹形式的方向性}\label{subsec:E2}
+模板与特化见 \S\ref{sec:goal}。只需核方向：$F=\QC\to\IndCoh$ 保持紧对象（口述 b011--b012），反向不保持（b010），故套同一模板只得到 $\Gamma(\mathcal O)\to\Gamma(\omega)$。trace 的一般定义不在本讲范围内。
+
+\subsection{E3：一维商的小核对}\label{subsec:E3}
+正合列及 $\Fil_0=\ker\Sigma$、$H/\Fil_0\simeq\bar{\mathbb Q}_\ell$ 的论证见 \S\ref{sec:sl2} 的 \eqref{eq:sl2-seq}。仅补一个有限维玩具：$H=k^2$、$\Sigma(x,y)=y$ 时 $\ker\Sigma=ke_1$，$H/\ker\Sigma\simeq k$；它不是讲者的例子。
+
+\subsection{E4：系数域 $e$ 与幂等元 $\varepsilon$}\label{subsec:E4}
+\S\ref{sec:fake} 的证明用 $\varepsilon:=m/\chi(m)$ 作幂等元：$\varepsilon^2=\varepsilon$、$M=k\varepsilon$、$A\simeq k\times A(1-\varepsilon)$。B044 的 $e$ 是系数域（口述用 $E$；b115），$M=e$ 是说一维子模就是该域，$A\simeq A_0\times e$ 是以域 $e$ 为直因子，并非“$e$ 是幂等元”。证明中唯一用约化处是 $m^2=0\Rightarrow m=0$；非约化反例 $R=k[x,y]/(xy,y^2)$、$M=ky$ 见 B045（medium）与 b117。
+
+\subsection{E5：flow 的口述边界}\label{subsec:E5}
+\S\ref{sec:fake} 已把逆否论证写成条件命题：$\sigma^{\mathrm{Arth}}$ 半单、$W_X$ 有整数商、点孤立 $\Rightarrow$ 不可约。只强调：B043 只给“不可约”的结论（high）；余特征标的存在、“只改 Frobenius”、族的非恒定在口述（b125--b128，high/medium）与图示中，没有可读的完整板书。故 E5 的 derivation\_confidence 仅 medium，它不是本讲给出的严格证明。
+
+\subsection{E6：不是推导，只是索引}\label{subsec:E6}
+\S\ref{sec:filt} 中 B015（medium）那句话（“By trace of Frobenius this gives a filtration …”）只是讲者的陈述；本稿没有补滤过层面的迹函子构造，也不把它计入 \texttt{editor\_derived} 的补证。E6 只是索引说明。
+
+% ============================================================
+\section{术语、记号与前后讲联系}\label{sec:terms}
+
+\subsection{记号与术语}
+
+\begin{itemize}
+\item \textbf{$L^{\mathrm{rest}}_{G^\vee}$ 与 $L^{\mathrm{arith}}_{G^\vee}$.} 讲者把 $G^\vee$-局部系统的模空间写作 $L_{G^\vee}$（即 $\operatorname{LocSys}_{G^\vee}$）。带上标 $\mathrm{rest}$ 的是几何的、$\IndCoh$ 居住的版本；带上标 $\mathrm{arith}$ 的是算术的、函数与截面居住的版本（带 Frobenius）。讲者反复强调不能混（b024）；但“素点 prime”的区分今天可忽略（b004）。两上标的连笔字形在账本里存疑。
+\item \textbf{$\Exc_{G^\vee}$、$A$、$v_{\mathrm{Poin}}$.} $A:=\Gamma(L^{\mathrm{arith}}_{G^\vee},\mathcal O)$，讲者称之为 excursion algebra（记号见正文）。$v_{\mathrm{Poin}}$ 是本稿给 Poincaré 函数的记号（板书只写 Poinc fn）；“Poincaré 函数”是“Poincaré sheaf 的函数”，不是 sheaf 本身。
+\item \textbf{$\IndCoh_{\Nilp}$、$\Fil_e$、$\Nilp_{\le e}$、$\gr^e$.} $\IndCoh_{\Nilp}(L^{\mathrm{rest}}_{G^\vee})$ 是 $G^\vee$ 的幂零元支撑的（Arinkin--Gaitsgory）子范畴；$\Fil_e\IndCoh_{\Nilp}:=\IndCoh_{\Nilp_{\le e}}(L^{\mathrm{rest}}_{G^\vee})$，$\Nilp_{\le e}$ 是 $\varphi$ 落在 $e$ 的轨道闭包内的点；$\gr^e$ 是相邻两层的商。$\le$ 指轨道闭包的偏序。
+\item \textbf{$H_e$、$\rho_e$、$L_e$、$L^{\mathrm{arith}}_{H_e,\pm}$.} $\rho_e:\SL_2\to G^\vee$ 是与幂零元 $e$ 伴生的 Jacobson--Morozov 同态，$H_e:=\operatorname{Cent}_{G^\vee}(e)$（线性重约，可允许不连通）；$L_e$ 是 $L^{\mathrm{arith}}_{H_e}$ 上的线丛，$L_e^{\otimes2}\simeq\mathcal O$，$e$ 偶时 $L_e\simeq\mathcal O$；$L^{\mathrm{arith}}_{H_e}=L^{\mathrm{arith}}_{H_e,+}\sqcup L^{\mathrm{arith}}_{H_e,-}$ 是 Theorem 2(2) 的分解。
+\item \textbf{$\sigma^{\mathrm{Arth}}$ 与 $\sigma^{\mathrm{arth}}$.} 按补核后的板书 B042：前者是从半单参数 $W_X\to H_e(\bar{\mathbb Q}_\ell)$（eigenfunction 给的那个），后者是完整的 Arthur 参数 $\SL_2\times W_X\to G^\vee(\bar{\mathbb Q}_\ell)$。两个上标的大小写是板上的写法，本文沿用；不要把它们与 $\sigma$ 的其它出现混。
+\item \textbf{fake automorphic forms、fake discrete、Exc-局部有限.} $\gr^e\Fun_c(\Bun_G(\mathbb F_q))$ 叫 fake automorphic forms；其中满足 $\dim_{\bar{\mathbb Q}_\ell}\Exc_{G^\vee}\cdot f<\infty$ 的叫 fake discrete automorphic forms。它们是 graded piece，不是真的函数；讲者说“假装”它们是函数来谈。
+\item \textbf{$G_e$、$\mathrm{MF}(q)$、Clifford.} $G_e$ 是 $L^{\mathrm{rest}}$ 上的 gerbe（$G_e^2$ 平凡），不是群元；它的来源是正交丛 $C^\bullet(X,V_\sigma)[1]$ 的 Clifford 代数。$\mathrm{MF}(q)$ 是二次型 $q$ 的矩阵分解范畴；Preygel 的解释把它看作 $\IndCoh(q^{-1}(0))^{\Gm}$ 的版本，$k[\beta]\text{-mod}\to k[\beta^{\pm1}]\text{-mod}$ 是把 $\beta$ 反演。
+\item \textbf{$\mathfrak g^\vee_{\ge i}$、$v$、$\Heis_v$.} 由 $\rho_e$ 给 $\mathfrak g^\vee$ 的 $\SL_2$-分级；$\mathfrak g^\vee_{\ge i}=\oplus_{j\ge i}\mathfrak g^\vee_j$。讲者把相应的辛空间记为 $v$，其中心扩张记为 $\Heis_v$；$\Heis_v\to V\to BG_a$ 是 B039 的大图里的节点（板书在此处有若干上标、箭头不清）。
+\item \textbf{两个 Lafforgue.} Laurent Lafforgue 的纯性定理用于“$\sigma^{\mathrm{arth}}$ 权 $0$ 纯”的推理（B034，medium；b084 亦提到 Laurent Lafforgue）；Vincent Lafforgue 的观察用于“cuspidal $\Leftrightarrow$ Hecke（或 Exc）局部有限”（B028，high）。讲者口述里分别称 L. Lafforgue 与 V. Lafforgue；不要混为一人。
+\end{itemize}
+
+\subsection{前后讲联系}
+
+本讲是公开黑板课的第 6 部分（YL06），开场就说“Last time, I said …”，上一讲给出两条等价 $\Shv_{\Nilp}(\Bun_G)\simeq\IndCoh_{\Nilp}(L^{\mathrm{rest}}_{G^\vee})$ 与 $\Fun(\Bun_G(\mathbb F_q))\simeq\Gamma(L^{\mathrm{arith}}_{G^\vee},\omega)$（B001/B002，medium），并已经引入了 excursion algebra 与 Poincaré 对象。本讲把这条等价在谱侧展开：Theorem 1 处理 $1$ 与 Poincaré 函数；滤过与 Theorem 2 处理所有 graded piece；应用部分读出 Arthur 参数与纯性；最后给 $G_e$-gerbe 的 outline。
+
+本讲在致谢（“OK, thanks everyone.”，约 b204 之后）后进入约 8 分钟（02:03:21--02:11:29）的问答，末尾没有系统布置习题，也没有给出明确的下一讲内容；本稿不根据分 P 标题或系列名称臆测后续。若要与前后材料对照，最自然的接口是：上一讲的 $\Shv_{\Nilp}\simeq\IndCoh_{\Nilp}$ 与谱作用；本讲的 $\Fil_e$、$H_e$、$L_e$ 与 $\sigma^{\mathrm{Arth}}$；后续若讨论 generalized Whittaker 或 singular support 滤过，则从 \S\ref{sec:qa} 列出的未决问题进入。
+
+% ============================================================
+\section{自测复习（整理者编写，附答案要点）}\label{sec:selftest}
+
+以下题目全部由整理者编写，不是讲者的原题，也不构成对讲者证明的考核。答案要点只给核对用的短句；完整论证见正文相应小节。
+
+\subsection*{题目}
+\begin{enumerate}[label=\textbf{题 \arabic*.}]
+\item 为什么 Frobenius 迹给出的是 $\Gamma(L^{\mathrm{arith}},\mathcal O)\to\Gamma(L^{\mathrm{arith}},\omega)$，而不是反方向？请说出所用模板的两个前提。
+\item 写出 Theorem 1 的三条。要由此说明 $A:=\Gamma(L^{\mathrm{arith}},\mathcal O)\simeq A\cdot v_{\mathrm{Poin}}$，还缺哪一条整理者假设？这个同构断言了 $\Gamma(\omega)$ 自由吗？
+\item 定义 $\Fil_e\IndCoh_{\Nilp}$ 与 $\Nilp_{\le e}$。为什么讲者说更准确的指标是下闭子集而不是单个轨道？
+\item 对 $G=\SL_2$、$e$ 主幂零，写出显式正合列，并证明 $\Fil_0=\ker\Sigma$、商是 $\bar{\mathbb Q}_\ell$。为什么 $v_{\mathrm{Poin}}\in\Fil_0$？
+\item 给定 $e$，写出 $H_e$ 与 Arthur 型限制映射 $W_X\to W_X\times\SL_2\to G^\vee$ 中的 $W_X\times\SL_2$ 部分。为什么要选 $q$ 的平方根？
+\item 陈述 $L_e$ 的两条性质与 Theorem 2(2) 的分解；$\Gamma(L^{\mathrm{arith}}_{H_e,-},L_e)$ 是什么？正支的截面与 $\Gamma(\mathcal O)$ 的关系是典范的吗？
+\item 怎样由一个局部系统 $\sigma$ 的 stabilizer 判断它落在 $L_{H_e,+}$ 还是 $L_{H_e,-}$？用的是哪个同态？
+\item 写出 fake discrete automorphic forms 的定义；它在 $G$ 半单时与 cuspidal 函数有什么关系？
+\item 证明约化环引理：$k=\bar k$，$A$ 约化交换，$M\subset A$ 为 $1$ 维 $k$-子模 $\Rightarrow$ 对应的点是孤立点。若去掉“约化”，写出一个反例的环与子模。
+\item 陈述 $\sigma^{\mathrm{Arth}}$ 的不可约定理。证明用的是逆否命题的哪一句？为什么讲者要求 $\sigma^{\mathrm{Arth}}$ 半单？
+\item 在纯性论证中，为什么“沿 $W_X$ 朴素限制”得到的权 $0$ 纯性不是通常的 Langlands 参数？要补哪一步扭曲？
+\item 用自己的话说明 $G_e$-gerbe 的 Clifford 来源与 Preygel 的矩阵分解解释；这两句里哪些是 outline，不是本讲已证的定理？
+\end{enumerate}
+
+\subsection*{答案要点}
+\begin{enumerate}[label=\textbf{答 \arabic*.}]
+\item 模板是 $F:\mathcal C\rightleftarrows\mathcal D:G$、$F$ 保持紧对象（有连续右伴随）、$FT\Rightarrow SF\Rightarrow\operatorname{tr}_{\mathcal C}(T)\to\operatorname{tr}_{\mathcal D}(S)$。只有 $\QC\to\IndCoh$ 保持紧对象；反向不行。
+\item (1) $A$ 集中 $0$ 次且约化；(2) $\Gamma(\mathcal O)\to\Gamma(\omega)$ 单射；(3) $1\leftrightarrow v_{\mathrm{Poin}}$。还缺假设 $j$ 是 $A$-模同态（$j(ab)=a\cdot j(b)$）；在该相容性假设下 $j(a)=a\cdot v_{\mathrm{Poin}}$，单射给 $A\simeq A\cdot v_{\mathrm{Poin}}$。不：这是 $A$ 作为 $A$-模的秩 $1$ 自由，不是 $\Gamma(\omega)$ 一维。
+\item $\Fil_e\IndCoh_{\Nilp}:=\IndCoh_{\Nilp_{\le e}}(L^{\mathrm{rest}}_{G^\vee})$，$\Nilp_{\le e}=\{(\sigma,\varphi):\varphi|_x$ 在所有点落在 $e$ 轨道闭包$\}$。多个不可比轨道时要用下闭子集索引（b037，medium）。
+\item $0\to\Fil_0\Fun_c\to\Fun_c\xrightarrow{\sum}\bar{\mathbb Q}_\ell\to0$，$\Fil_0=\{\int f=0\}$。正合性：$\Sigma$ 满射、$H/\ker\Sigma\simeq\bar{\mathbb Q}_\ell$、$\Fil_0=\ker\Sigma$。讲者说 $\int v_{\mathrm{Poin}}=0$，故 $v_{\mathrm{Poin}}\in\Fil_0$。
+\item $H_e=\operatorname{Cent}_{G^\vee}(e)$；限制 $g\mapsto(g,|g|^{1/2},|g|^{-1/2})$ 后与 $\rho_e$ 合成。$|g|$ 经 $W_X\to\mathbb Z$ 送 $1\mapsto q$；要谈 $|g|^{1/2}$ 必须选 $q$ 的平方根。
+\item $L_e^{\otimes2}\simeq\mathcal O$；$e$ 偶时 $L_e\simeq\mathcal O$。Theorem 2(2)：$L^{\mathrm{arith}}_{H_e}=L^{\mathrm{arith}}_{H_e,+}\sqcup L^{\mathrm{arith}}_{H_e,-}$，$\Gamma(L^{\mathrm{arith}}_{H_e,-},L_e)=0$，$\Gamma(L^{\mathrm{arith}}_{H_e,+},L_e)\simeq\Gamma(L^{\mathrm{arith}}_{H_e,+},\mathcal O)$，但同构是 non-canonical。
+\item 把 $L_e$ 限制到 $B\Aut(\sigma)$ 得 $\mu_2$-torsor，即同态 $\Aut(\sigma)\to\mathbb Z/2\mathbb Z$；平凡在 $+$，非平凡在 $-$。$L_e=\mathcal O$ 时全在 $+$。
+\item fake discrete 是 $\gr^e\Fun_c$ 中被 $\Exc_{G^\vee}$ 作用的轨道张成有限维者（dim$<\infty$）。$G$ 半单时，cuspidal 函数 = Hecke（或 Exc）局部有限向量（B028，high）；eigenfunction 自动 cuspidal 的版本见 b098--b099。
+\item 取 $0\ne m\in M$，$am=\chi(a)m$，$\chi:A\to k$；$m^2=\chi(m)m\ne0$；$\varepsilon=m/\chi(m)$ 为幂等，$M=k\varepsilon$，$A\simeq k\times A(1-\varepsilon)$，点是开的。非约化反例 $R=k[x,y]/(xy,y^2)$、$M=ky$。
+\item 若半单的 $\sigma^{\mathrm{Arth}}$ 可约，存在中心化子里的 $\mathbb G_m$，用只改 Frobenius 的族 $\sigma_t$ 违反孤立性（逆否）。半单是“$\Spec\Exc_{H_e}$ 的点 = 半单局部系统”与论证的前提。
+\item L. Lafforgue 给的纯性在 $\SL_2\times W_X$ 参数上只说明限制到 $W_X$ 的权为 $0$；真正的 Langlands 参数还要乘上 $\SL_2$ 贡献的 $|g|^{\pm1/2}$ 型平方根 $q$ 扭曲（B034，medium；b139--b140）。
+\item Clifford 来源：$C^\bullet(X,V_\sigma)[1]$ 是正交丛，取 Clifford 代数、其模范畴给 gerbe。Preygel：$\IndCoh(q^{-1}(0))^{\Gm}\to\MF(q)^{\Gm}=\IndCoh_{G_e}(Y)$，$k[\beta]$-mod $\to k[\beta^{\pm1}]$-mod。二者都是 outline；连接符未清、证明未写。
+\end{enumerate}
+
+% ============================================================
+\section{证据与可信度说明}\label{sec:evidence}
+
+\subsection{取证范围与账本}
+
+本稿的口述依据是覆盖全场的 220 块校读账本（时间 $0$--$7882.93$ s）：原状态 retained 59、corrected 138、uncertain 23；置信 high 132、medium 68、low 20。它是机器转写后的\textbf{文本校读}，没有回听，不是逐字稿。原始 ASR 有 3 处 chunk 边界的时间与文字重叠（b048/b049、b099/b100、b149/b150），本稿不重复计词、不补 gap（>8 s 的 gap 有 3 处）；最后约 6.3 s 没有 raw 文本。口述时间一律按块首 \texttt{t\_start} 向下取整到秒。
+
+板书依据是 48 条原帧账本（时间 $60$--$7889.233$ s）：置信 high 15、medium 26、low 7。\\ 其中 41 条来自首轮，另有补核新增的 B042--B048（B042/B043 high；B044--B048 medium）；旧帧 B029/B030 被 B043 取代、B032 被 B035 取代，只作早期态，不引用其结论。板书时间按该帧 PTS 向下取整到秒；每条都可由账本里的本地帧路径回查（原帧不入公开层）。\S\ref{sec:workbench} 的整理者推导、自测与术语表不属于取证。
+
+\subsection{本稿的引用计数与限制}
+
+正文共有 86 处证据宏引用：\texttt{board\_read} 34 处、\texttt{speaker\_stated} 52 处；按证据置信分为 high 57、medium 29，无 low。它们涉及 86 个不同证据号（每个只内嵌一次）；claim 表共 115 行（\texttt{board\_read} 35、\texttt{speaker\_stated} 65、\texttt{editor\_derived} 11、\texttt{external\_standard} 4；confidence high 69、medium 46），另引 24 个正文未用 \texttt{ev} 内嵌的证据号（9 个在散文中直接点名、b115 与 b205 两处限定说明、13 个整理者行的同段补证）。每条引用到 claim 行的对应见 \texttt{claim\_evidence.tsv} 与下面的“机器核对”小节。阅读时请优先相信标明 confidence 的台账，而不是本稿叙述的流畅度。
+
+\paragraph{本稿的已知限制.} (i) 所有口述只是文本校读；high 也可能有同音词的残余，medium 的转写可能整句走形，low 只作锚点。(ii) $L^{\mathrm{arith}}/L^{\mathrm{rest}}$ 上标连笔、多处下标（$\Nilp_{\le e}$、$L^{\mathrm{arith}}_{H_e,\pm}$、$\mathfrak g^\vee_{\ge i}$）与“心形”上标在板读里是 medium；本稿按账本照录并保留疑问。(iii) B044 的“$M=e$”、B045 的 $\supset$、B046/B047 的 $\IndCoh(0\times_{\mathbb A^1}0)\cdots$ 连接符没有读清，未补；B047 的 $G_e$ 下标按形读 medium。(iv) flow 证明没有可读板书，只有口述；不能把本稿的 E5 当作一份严格证明。(v) 纯性、$\varepsilon$-因子、广义 Whittaker、Lusztig--Spaltenstein 对偶是引用或未决，不是本讲的定理。(vi) 讲者身份、机构待核；本稿不写实名，也不据上传者标题补充内容。(vii) 核对 B007 原帧时另见左上角一行 joint-work 署名；该栏不在当前冻结的 48 条板读账本中，本稿不把它当作已入账证据（也不凭转述补合作者姓名），待原账本补录后另行处理。
+
+\paragraph{机器核对.} 全部证据宏引用按账本逐条核对：证据号存在、时间等于 floor（板书用 PTS、口述用 \texttt{t\_start}）、置信等于该行、provenance 只为 \texttt{board\_read}/\texttt{speaker\_stated}。每个证据宏引用的证据号都被 \texttt{claim\_evidence.tsv} 的某行 \texttt{evidence\_ids} 覆盖；claim 表的每行 \texttt{t\_refs} 与 \texttt{evidence\_ids} 非空且真实。编译方面要求 xelatex 0 error、无未解析引用、无 Overfull。具体统计（页数、CJK、证据宏引用次数、claim 分布、哈希）随交付报告给出。
+
+\subsection{主题时间轴（只作导航）}
+
+{\small
+\begin{longtable}{@{}p{0.10\linewidth}p{0.80\linewidth}@{}}
+\toprule
+\textbf{时间} & \textbf{内容（只导航，不是结论）} \\
+\midrule
+\endhead
+00:01--00:07 & 回顾上一讲；今日目标与两条动机；迹形式 \\
+00:12 & Theorem 1 全板；00:13:45 excursion 与 Poincaré 图\\
+00:16--00:23 & $\Fil_e$ 定义、AG 语言、$\Nilp_{\le e}$、Frobenius 迹\\
+00:26--00:27 & $G=\SL_2$ 正合列、$\Fil_0=\ker\Sigma$、$v_{\mathrm{Poin}}$\\
+00:28--00:31 & Jacobson--Morozov、$H_e$、Arthur 限制映射\\
+00:35--00:39 & $L_e$、Theorem 2(2)、推论开写\\
+00:42--00:44 & plus/minus 的 $\mu_2$ 判定、Remark\\
+00:47--00:55 & fake forms 与 fake discrete 的定义；常值函数\\
+01:01--01:09 & V. Lafforgue 观察、Applications、eigenfunction→$\sigma^{\mathrm{Arth}}$\\
+01:08--01:20 & 补核的 B042/B043；约化环引理、反例、flow、不可约\\
+01:20--01:30 & cusp form 推论；纯性；Ramanujan；问答\\
+01:45--02:04 & 构造 outline：$G_e$-gerbe、grading、Clifford、Preygel、Heisenberg\\
+02:04--02:11 & 末尾问答：广义 Whittaker、singular support、Lusztig--Spaltenstein\\
+\bottomrule
+\end{longtable}}
+
+\noindent\textbf{引用与核对.} 回原片时，先按正文的短证据号（如 B043、b125）在本条目的 \texttt{source/deep/board\_evidence.jsonl} 或 \texttt{transcript\_audit.tsv} 查到 \texttt{t}，再用相应时间定位；原帧不随稿发布，只在私有工作区。正文说“板书未读清”“未入账”“低置信”处，请当作问题清单而不是结论。本稿的可信度目标不是“把讲者的话说得更确定”，而是让读者能区分：哪些是读到的字、哪些是听到的话、哪些是整理者为了走通逻辑补的标准步骤。
+
+
+\end{document}

@@ -1,0 +1,927 @@
+% !TeX program = xelatex
+% BLK-020 / YL05 精读笔记 v1
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{xstring}
+\allowdisplaybreaks
+\setlist{itemsep=0.18em,topsep=0.28em,leftmargin=1.62em}
+\linespread{1.16}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\definecolor{evgray}{gray}{0.45}
+\newcommand{\ev}[4]{{\color{evgray}\small〔\IfBeginWith{#2}{YL05-B}{\StrGobbleLeft{#2}{5}}{#2}〕}}
+\newcommand{\zb}[1]{\par\smallskip\noindent\textbf{整理者按：}#1\par\smallskip}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\Nilp}{\mathrm{Nilp}}
+\newcommand{\nilp}{\mathrm{nilp}}
+\newcommand{\LS}{\mathcal L\mathcal S}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\IndCoh}{\operatorname{IndCoh}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\emb}{\mathrm{emb}}
+\newcommand{\ULA}{\mathrm{ULA}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\Lisse}{\mathrm{Lisse}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bimod}{\text{-}\mathrm{bimod}}
+\newcommand{\AMod}{A\text{-}\mathrm{mod}}
+\newcommand{\Aopmod}{A^{\op}\text{-}\mathrm{mod}}
+\newcommand{\cG}{\check G}
+
+\title{\bfseries 特征 $p$ 的几何 Langlands：\\[2pt] 范畴的迹、Frobenius 迹定理与特殊化\\[8pt]
+\large BLK-020 · 公开黑板课第 5 部分（YL05）· 精读笔记 v1 · 质量等级 B（未核）}
+\author{\small 整理：数译 · 视频精读整理}
+\date{2026-12-26}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\section*{读前须知：来源、权利与证据标记}
+\addcontentsline{toc}{section}{读前须知：来源、权利与证据标记}
+
+这是一份据公开转载的黑板课录像整理的中文精读笔记。录像为 Bilibili \texttt{BV1CpQPByE9d} 第 5 部分（p=5，cid 37448517570），上传者的分 P 标题是「几何朗兰兹：非阿贝尔泊松求和与范畴化」——该标题非官方，也不是讲者对这场报告的命名，且与正文的实际重点不完全贴合，本稿按内容另拟题名。实测容器时长 02:13:52.133（8032.133 s；末次实际解码帧约 8032.100 s）；画面 1280$\times$720、30 fps、低码率，实体绿板上白粉笔手写，全程无投屏，底部有烧录英中字幕，左上有水印，讲者频繁遮挡板书。形态属黑板课（BLK）。\textbf{讲者身份与所属机构待核，本稿不写实名}。板书只写「w/ D. Gaitsgory」，那是合作者，不是讲者身份的依据。
+
+录像、画面、字幕、声音的权利归原权利人；本稿只发布自撰中文笔记与极短引语，不转载录像、原帧或字幕，也不含本机路径。
+
+本稿是 B 级整理（未核）。口述部分依据机器转写的文字校读，\textbf{没有回听}，不是逐字稿，也不是讲者审定的讲义；板书只在原帧可读处采用，受压缩、倾斜、反光与遮挡的限制。全文的论证组织、推导补链与自测由整理者所作，凡属这一类一律以「整理者按」标出。引用前请回原片相应时点。
+
+{\small
+\noindent\begin{longtable}{@{}p{0.23\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{标记} & \textbf{含义} \\
+\midrule
+\texttt{board\_read} & 从录像像素读出的板书；随附时点、证据号与置信（high/medium/low） \\
+\texttt{speaker\_stated} & 讲者口述明确说出的内容（据仅文本校读的转写；未回听） \\
+\texttt{speaker\_speculation} & 讲者明说自己是在作期待、猜想或类比，不是已证陈述 \\
+\texttt{editor\_derived} & 整理者补的标准连接步骤、定义级小例与自测；正文以「整理者按」标出 \\
+\texttt{external\_standard} & 外部标准结果，只在命名标准定理时使用，不冒充讲者现场论证 \\
+\bottomrule
+\end{longtable}}
+
+\noindent 正文的关键断言后只标\textbf{短证据号}：板书如 \texttt{B020}（完整号 \texttt{YL05-B020}），口述如 \texttt{b056}（\texttt{b} 加三位数字）。时间、\texttt{provenance} 与 \texttt{confidence} 的逐条明细集中在仓库的 \texttt{source/deep/claim\_evidence.tsv} 与本稿 \S\ref{sec:evidence}：板书时点是账本 \texttt{t\_str}，口述时点是块首 \texttt{t\_start} 向下取整到秒。\texttt{high/medium/low} 是\textbf{证据本身的置信}，不是「真理程度」：high 只说明字读得清或字面明确，不代表数学已获独立证明；medium 的存疑下标、箭头照实保留；low 只用来定位，不支撑定理、公式或归属。凡属整理者补的一律另有「整理者按」或 \texttt{editor\_derived} 的标记，不混入讲者陈述。
+
+\noindent 口述转写共 220 块（0.0--8028.21 s），其中 chunk 边界有一处 0.99 s 的文字重叠（\texttt{b100}$\to$\texttt{b101}，3600 s 接缝），本稿按一次逻辑过渡计，不重复计词；另有 7 处 $>8$ s 的空隙，本稿不以推测填空。板书账本共 58 条（\texttt{YL05-B001}--\texttt{B058}），覆盖 120--8032 s、12 个主题，其中 low 只用于定位。
+
+\tableofcontents
+
+\clearpage
+
+% ============================================================
+\section{导读：一分钟结论与阅读地图}\label{sec:intro}
+
+\subsection{一分钟结论}
+
+这场报告讲的是\textbf{特征 $p$ 的几何 Langlands 的 partial progress}（板书原话：「Want to explain some partial progress on GLC in char $p$」，并注明与 D. Gaitsgory 合作）\ev{t=01:07:00}{YL05-B034}{high}{board_read}。全讲分两段，中间由一个「迹」字串起来。
+
+第一段（约前 61 分钟）回答：在 $k=\overline{\mathbb F}_p$ 上，Frobenius 作用在 $\Shv_{N,\nilp}(\Bun_G)$ 这个范畴上的「迹」是什么？讲者的出发点是 AGKRRV 对 $\Shv_{N,\nilp}(\Bun_G)$ 的两条结构性定理——张量积公式与典范自对偶（\S\ref{sec:agrrv}）；有了它们，对任何自函子 $T$ 都可以定义范畴迹 $\operatorname{tr}_{\mathcal C}(T)\in\Vect$（\S\ref{sec:trace}）。对 $T=\Phi^*_{\Bun_G}$ 讲者陈述并「证明」：
+\[
+\operatorname{tr}_{\Shv_{N,\nilp}(\Bun_G)}(\Phi^*_{\Bun_G})\ \simeq\ \Fun_c(\Bun_G(\mathbb F_q)),
+\]
+\ev{t=00:30:30}{YL05-B020}{high}{board_read}、\ev{t=00:31:30}{YL05-B021}{high}{board_read}。证明骨架来自 Grothendieck 的迹形式；把最自然的 coev $\Delta_!e_{\Bun_G}$ 代进去会得到一个「显然」的紧支撑上同调计算 \ev{t=00:34:29}{b057}{high}{speaker_stated}，但范畴真正的 coev 是 $\emb^R(\Delta_!e_{\Bun_G})$ \ev{t=00:19:30}{YL05-B014}{medium}{board_read}，中间差一个由 C. Xue 的定理（shtuka 上同调局部常值）填补的缺口 \ev{t=00:36:30}{YL05-B023}{high}{board_read}。谱侧的对偶陈述是：特征 $\mathbb F_q$ 上的 restricted GLC 推出
+\[
+\Fun_c(\Bun_G(\mathbb F_q))\ \simeq\ \Gamma\!\left(\LS^{\mathrm{arith}}_{\cG},\,\omega_{\LS^{\mathrm{arith}}_{\cG}}\right),
+\]
+\ev{t=00:56:00}{YL05-B032}{high}{board_read}——左边是紧支撑函数，右边是算术局部系统叠上对偶化层的整体截面。
+
+第二段（从 1:07 起）把系数域从 $k$ 换成特征 0 的 $K$，用 Witt 向量环 $R_0=W(k)$ 上的整模型把两边连起来。讲者定义特殊化函子 $\Sp\colon\Shv(Y_K)\to\Shv(Y_k)$（本质上是 nearby cycles）\ev{t=01:17:30}{YL05-B039}{high}{board_read}，并写下一个带问号的「主定理」：$\Sp$ 在幂零奇异支撑的子范畴上「should be an equivalence?」\ev{t=01:31:45}{YL05-B042}{medium}{board_read}。他给出与特征 0 GLC 的交换图、全忠实性与本质像的推论，并用 Poincaré sheaf 的 ULA 性质说明证明思路（\S\ref{sec:spmain}--\S\ref{sec:proofidea}）。
+
+必须一开始说清三条边界：其一，这是 \textbf{partial progress}，不是特征 $p$ 的 GLC 的证明；$p$ 只被说成「mildly large」而没有定量 \ev{t=01:27:08}{b143}{high}{speaker_stated}。其二，$\Sp$ 的主定理原板带问号，本稿照问号读，绝不写成已证。其三，许多关键板书只有 medium，交换图与本质像的一些行是 low；本稿只用它们定位，不当作确定公式（详见 \S\ref{sec:boundary} 与 \S\ref{sec:evidence}）。
+
+\subsection{全局论证线}\label{subsec:line}
+
+把全讲压成一条有向链，可分六步：
+
+\begin{enumerate}
+\item \textbf{为什么需要范畴的迹}：$\Shv_{N,\nilp}(\Bun_G)$ 不是堆在一个点上的向量空间；要让「Frobenius 的迹」有定义，先得有可对偶性与 coev/evaluation（\S\ref{sec:trace}）。
+\item \textbf{AGKRRV 刚性}：$\Shv_{N,\nilp}(\Bun_G)^{\otimes 2}\simeq\Shv_{N,\nilp\times N,\nilp}(\Bun_G\times\Bun_G)$，以及典范自对偶；后者的 evaluation 是「张量后取紧支撑上同调」，coev 是 $\emb^R(\Delta_!e_{\Bun_G})$（\S\ref{sec:agrrv}）。
+\item \textbf{Frobenius 迹定理}：由 Grothendieck 的 Weil 层—函数字典，$\operatorname{tr}_{\Shv_{N,\nilp}(\Bun_G)}(\Phi^*)\simeq\Fun_c(\Bun_G(\mathbb F_q))$；真正的障碍是 coev 里那个 $\emb^R$，其缺口由 C. Xue 的局部常值定理承担（\S\ref{sec:frobenius}）。
+\item \textbf{谱侧改写}：$\LS^{\mathrm{arith}}_{\cG}$ 是 $\LS^{\mathrm{rest}}_{\cG}$ 的 Frobenius 不动点；QCoh 的迹是不动点上的函数，IndCoh 的迹是不动点上的对偶化层截面。由 restricted GLC 得 $\Fun_c(\Bun_G(\mathbb F_q))\simeq\Gamma(\LS^{\mathrm{arith}}_{\cG},\omega)$；$\mathcal O\to\omega$ 是「almost iso」，差正表达 Langlands 的微妙处（\S\ref{sec:spectral}）。
+\item \textbf{混合特征的特殊化}：取 $k$、$R_0=W(k)$、$K=\overline{\operatorname{Frac}(R_0)}$ 与 $R$ 的整数环；曲线形变；Grothendieck 特殊化给出 Lisse 范畴之间的关系；$\Sp$ 由有限系数的 nearby cycles 取直极限构造（\S\ref{sec:mixed}）。
+\item \textbf{主定理、推论与证明机制}：$\Sp$ 在 $\Shv_{\Nilp}$ 上「should be an equivalence?」；与 GLC 的交换图、全忠实性、本质像；证明落到 Poincaré sheaf 的 ULA 性质与一个伴随判据（\S\ref{sec:spmain}--\S\ref{sec:proofidea}）。
+\end{enumerate}
+
+一句话概括讲者的策略：先用 AGKRRV 把范畴的迹造出来，用 Grothendieck 迹形式把它算成函数；再用特征 0 的 GLC 与迹公式把函数改写成 $\omega$ 的整体截面；最后通过整模型上的 nearby cycles 把特征 0 与特征 $p$ 接起来。每一步都是「换一种语言」，但每一步都欠一笔需要引用的账。
+
+\subsection{学习地图、先修与边界}\label{subsec:map}
+
+\textbf{先修.} DG 范畴、可展示性、张量积与对偶（\S\ref{sec:trace} 会从定义写起）；$\overline{\mathbb Q}_\ell$-层与 six-functor 的形式语言、紧支上同调；$\Bun_G$、Hecke 函子与 Langlands 对偶 $\cG$；$\IndCoh$ 与对偶化层；Witt 向量与 nearby cycles 的基本图像（\S\ref{sec:mixed} 随文解释）。
+
+\textbf{三条阅读路线.}
+\begin{itemize}
+\item 想尽快抓到核心：先读 \S\ref{sec:intro} 的结论，再读 \S\ref{sec:frobenius} 的定理与「天真 vs 真 coev」论证，然后 \S\ref{sec:spmain}--\S\ref{sec:proofidea} 看第二段在期待什么；\S\ref{sec:trace}--\S\ref{sec:agrrv} 可按需回查。
+\item 想把范畴机器走通：\S\ref{sec:trace} $\to$ \S\ref{sec:agrrv} $\to$ \S\ref{sec:frobenius} $\to$ \S\ref{sec:spectral}，每一步的「为什么合法」都可在 \S\ref{sec:workbench} 的 W1--W8 复算。
+\item 想弄懂特征 $p$ 与特征 0 如何接：\S\ref{sec:mixed} $\to$ \S\ref{sec:spmain} $\to$ \S\ref{sec:proofidea}，再回到 \S\ref{sec:boundary} 的未决清单。
+\end{itemize}
+
+\textbf{读完能做到什么.} 你会写出 $\operatorname{tr}_{\mathcal C}(T)$ 的 coev–$(T\otimes\mathrm{id})$–ev 配方并在 $\Vect_{fd}$ 上算到底；能叙述 AGKRRV 的两条定理并区分「通常 Verdier 对偶」与「$\Shv_{N,\nilp}(\Bun_G)$ 的典范自对偶」；能说出 Frobenius 迹定理的准确陈述、证明中哪一步是黑箱、哪一步是整理者补；能定义 $\LS^{\mathrm{arith}}_{\cG}$ 并写出 $\Fun_c\simeq\Gamma(\omega)$；能说明 $\Sp$ 是什么、主定理为什么带问号、Poincaré sheaf 与 ULA 在证明中扮演什么角色。
+
+\textbf{三条边界.} 第一，本讲没有证明特征 $p$ 的 GLC，只给出 partial progress；$p$ 的范围没有定量。第二，$\Sp$ 的主定理在原板是带问号的「should be an equivalence?」，不能引用为定理。第三，若干关键结构（AGKRRV、C. Xue、Fontaine--Lafforgue excursion、BLV、Grothendieck 特殊化、Gabber Künneth、Saito 的混合特征 singular support、Schieder/Zastava 局部模型）都是引用或黑箱，本讲不证。
+
+\subsection{为什么不能一句话带过}
+
+有人会问：restricted GLC 在特征 0 已经是一个等价，为什么还要这一整讲？回答分两层。第一，(4.1) 并\emph{不}假设 GLC：它是 AGKRRV 的 $\Shv_{\Nilp}$ 结构、Grothendieck 迹形式与 C. Xue 的 shtuka 上同调局部常值三者合起来的关于范畴 $\Shv_{\Nilp}(\Bun_G)$ 自身的陈述——它给出 GLC 在「函数层面」应当留下的影子。第二，(5.6) 的板书开头明写「End up: restr.\ GLC$/\mathbb F_q\Rightarrow$」：它是\emph{假设}特征 $\mathbb F_q$ 上 restricted GLC 后得到的谱侧改写，不是与 (4.1) 同级的无条件定理。把两者混成一句「所以 GLC 成立」是误读。
+
+另一方面，没有 (4.1) 的「函数」语言，谱侧那条公式只是一个抽象的截面空间；是 (4.1) 把 $\Fun_c(\Bun_G(\mathbb F_q))$ 这个具体对象放到左边，才让 (5.6) 成为一条可检验的陈述。第二段再试图把特征 0 的 GLC 与特征 $p$ 的未知相比较：那正是「特殊化」与 ULA 进入的地方。所以三件事各司其职：范畴迹给定义，Frobenius 迹定理给函数解释，$\Sp$ 给两特征之间的桥。
+
+% ============================================================
+\section{范畴的迹：对偶、coev 与循环性}\label{sec:trace}
+
+这一节把后文反复使用的范畴机器备齐：可对偶、coev/evaluation、范畴迹、循环性与函子性。原则上都是对称幺半范畴里的标准话；讲者用它们，是因为 \S\ref{sec:agrrv} 的 AGKRRV 定理把 $\Shv_{N,\nilp}(\Bun_G)$ 变成了一个可对偶的对象。初读只需抓住三件事：$\mathcal C^\vee$ 是什么；$\operatorname{tr}_{\mathcal C}(T)$ 的定义式；循环性与紧对象给 trace 的元素这两个性质。
+
+\subsection{DG 范畴与对偶范畴}
+
+设 $k=\overline{\mathbb F}_p$，$\mathrm{Shv}$ 总指 $\overline{\mathbb Q}_\ell$-层；$e:=\overline{\mathbb Q}_\ell$ \ev{t=00:02:15}{YL05-B002}{high}{board_read}。讲者说，他考虑的导出范畴是定义在 $e$ 上的 DG 范畴，容许所有小余极限，并且是可展示的；这样的「大」DG 范畴有 Lurie 的方便张量积 \ev{t=00:04:00}{YL05-B004}{high}{board_read}。对紧生成的 $\mathcal C$，记 $\mathcal C^c$ 为紧对象全子范畴，则
+\[
+\mathcal C=\operatorname{Ind}(\mathcal C^c),\qquad
+\mathcal C^\vee=\operatorname{Ind}\bigl((\mathcal C^c)^{\op}\bigr);
+\]
+取 $\mathcal C=A\text{-}\mathrm{mod}$ 时，
+\[
+\mathcal C^\vee=A^{\op}\text{-}\mathrm{mod}=\mathrm{mod}\text{-}A.
+\]
+\ev{t=00:07:30}{YL05-B005}{medium}{board_read}。讲者强调，在小范畴世界取反范畴，在大范畴世界对应的构造就是取对偶范畴 （\texttt{b013}）。
+
+\subsection{\texorpdfstring{$A$-mod 例：Hochschild 配对}{A-mod 例：Hochschild 配对}}
+
+最具体的例子来自 $A$-模。把 $\Vect$ 送到 $A$-双模，把两个 $A$-模的配对送到 Hochschild 同调：
+\[
+\begin{aligned}
+&\Vect\longrightarrow \AMod\otimes\Aopmod=A\bimod,\\
+&\AMod\otimes\Aopmod\longrightarrow\Vect,\quad
+M\longmapsto M\otimes_{A\otimes A^{\op}}A=\HH_\bullet(A,M).
+\end{aligned}
+\]
+\ev{t=00:08:30}{YL05-B006}{medium}{board_read}。第一个箭头的像是作为 $A$-双模的 $A$——也就是这个配对的 coev；第二个箭头是 pairing （\texttt{b014}）、（\texttt{b015}）。取 $A=e$ 时，配对退化为普通的配对，这会给 \S\ref{sec:workbench} 的 W1--W2 两个核对。
+
+\subsection{迹的 coev--action--ev 配方}
+
+设 $\mathcal C$ 可对偶，$T\colon\mathcal C\to\mathcal C$ 是自函子。把下面的复合记成 $\operatorname{tr}_{\mathcal C}(T)$：
+\[
+\Vect\xrightarrow{\ \mathrm{coev}\ }\mathcal C\otimes\mathcal C^\vee
+\xrightarrow{\ T\otimes\operatorname{id}_{\mathcal C^\vee}\ }\mathcal C\otimes\mathcal C^\vee
+\xrightarrow{\ \mathrm{ev}\ }\Vect,
+\qquad \operatorname{tr}_{\mathcal C}(T)\in\Vect.
+\tag{2.1}
+\]
+\ev{t=00:09:30}{YL05-B007}{medium}{board_read}；较晚的同一板面逐字以 $\mathrm{coev}$、$T\otimes\mathrm{id}$、$\mathrm{ev}$ 标出 （\texttt{B008}）。讲者用矩阵作比：coev 是「恒等矩阵」，$(T\otimes\mathrm{id})$ 是「$T$ 的矩阵」，evaluation 是「沿对角线求和」；复合得到的自函子 $\Vect\to\Vect$ 只能是张量上某个向量空间，那个向量空间就是 $\operatorname{tr}_{\mathcal C}(T)$ \ev{t=00:08:53}{b017}{high}{speaker_stated}、\ev{t=00:09:29}{b018}{high}{speaker_stated}、（\texttt{b016}）。
+
+这不是「一个对象的矩阵迹」，而是「一个可对偶范畴上自函子的迹」。$\mathcal C=\Vect_{fd}$ 时它就是矩阵迹；这就是 \S\ref{sec:workbench} 的 W1。
+
+\subsection{循环性、函子性与紧对象}
+
+第一个标准性质是\textbf{循环性}（cyclicity）：
+\[
+\mathcal C\xrightarrow{T}\mathcal D\xrightarrow{S}\mathcal C
+\quad\Longrightarrow\quad
+\operatorname{tr}_{\mathcal C}(ST)\simeq\operatorname{tr}_{\mathcal D}(TS).
+\tag{2.2}
+\]
+\ev{t=00:40:00}{YL05-B024}{high}{board_read}。证明的骨架是 coev/evaluation 的「线图滑动」；在 $\mathcal C=\mathcal D=\Vect_{fd}$ 上它就是 $\Tr(ST)=\Tr(TS)$。
+
+第二个是\textbf{函子性}。设 $F\colon\mathcal C\to\mathcal D$ 有右伴随 $G$，且 $G$ 也保余极限 （\texttt{b069}）；设 $T\in\End(\mathcal C)$、$S\in\End(\mathcal D)$。若有一个自然变换 $FT\Rightarrow SF$（把 $F$ 与 $T$ 扭成 $S$ 与 $F$ 的 intertwiner），则有一条链
+\[
+\operatorname{tr}_{\mathcal C}(T)\longrightarrow
+\operatorname{tr}_{\mathcal C}(TGF)=
+\operatorname{tr}_{\mathcal D}(FTG)\longrightarrow
+\operatorname{tr}_{\mathcal D}(SFG)\longrightarrow
+\operatorname{tr}_{\mathcal D}(S).
+\tag{2.3}
+\]
+\ev{t=00:43:00}{YL05-B026}{medium}{board_read}、\ev{t=00:44:00}{YL05-B027}{medium}{board_read}。四个箭头依次来自：伴随的单位 $\operatorname{id}\to GF$；循环性；intertwiner $FT\Rightarrow SF$；伴随的 counit $FG\to\operatorname{id}$。逐箭头的假设与推导见 \S\ref{sec:workbench} 的 W3。板上另有一张 $F\dashv G$、纵向 $T,S$、底部看似 $FT\to SF$ 的图，但被手遮、只有 low，本稿不用它的公式 （\texttt{B025}）。
+
+第三个性质与\textbf{紧对象}有关。若 $F\in\mathcal C^c$，则模张量函子 $V\mapsto V\otimes F$ 有右伴随；给定 $\alpha\colon F\to T(F)$，讲者说可以造出
+\[
+\operatorname{tr}(\alpha)\in\operatorname{tr}_{\mathcal C}(T).
+\tag{2.4}
+\]
+\ev{t=00:34:00}{YL05-B022}{high}{board_read}；口述说明见 （\texttt{b053}）--（\texttt{b054}），以及 （\texttt{b055}）。它的具体机制是本稿的 W4。特别地，$\mathcal C=\Vect$ 时 $\operatorname{tr}_{\Vect}(\operatorname{id})=e$；这是后面把 $\alpha$ 对应到函数的入口。由 (2.1) 的复合，迹对直和可加：$\operatorname{tr}_{\mathcal C}(T\oplus T')\simeq\operatorname{tr}_{\mathcal C}(T)\oplus\operatorname{tr}_{\mathcal C}(T')$（在 $\Vect$ 上就是向量相加）；在 DG 情形它是复形，可以取 Euler 特征。这些形式性质讲者没有逐条展开，但都由定义直接读出。
+
+\subsection{小结：这一步究竟给了什么}
+
+把这一节的逻辑再顺一遍。范畴迹的定义只用两样东西：evaluation $\mathcal C\otimes\mathcal C^\vee\to\Vect$ 与 coev $\Vect\to\mathcal C\otimes\mathcal C^\vee$，外加 zig-zag 恒等式；在对称幺半的 DG 范畴里这些都可以对可对偶对象写出。它的价值是把「一个无穷维范畴上的自函子」压缩成一个复形（向量空间）。在 $\Vect_{fd}$ 上它是矩阵的迹；在 $\mathcal C=\Shv_{N,\nilp}(\Bun_G)$ 上，它将是 Frobenius 拉回的迹。
+
+这里有两处容易误解。第一，$\operatorname{tr}_{\mathcal C}(T)$ 一般是一个复形（或向量空间），不是一个数；说 (4.1) 是「迹公式」，说的是范畴之间的等价，不是某个行列式的等式。第二，可对偶性是实质条件：并不是每个大范畴都能这样取迹；讲者先花时间讲 $\mathcal C^\vee=\operatorname{Ind}((\mathcal C^c)^{op})$ 与紧性，就是为了说明后面 $\Shv_{N,\nilp}$ 确实落在可用的范围内。$\mathcal C=A$-mod 的例子表明，范畴层面的 coev 可以具体到 $A$（正则双模），pairing 可以具体到 Hochschild 同调——不是一句空话。
+
+最后，循环性 (2.2) 与函子性链 (2.3) 是「形式」的部分：它们只用到伴随与 coev/evaluation 的相容性。后面两次用到它们：一次是把紧对象 $F$ 与 $\alpha\colon F\to T(F)$ 变成 trace 的元素（W4），一次是把 $\Sp$ 的 coev 比较化成伴随判据（\S\ref{sec:proofidea}）。
+
+% ============================================================
+\section{\texorpdfstring{$\Shv_{N,\nilp}(\Bun_G)$ 的 AGKRRV 结构}{Shv-N,nilp(Bun-G) 的 AGKRRV 结构}}\label{sec:agrrv}
+
+\subsection{两条定理与一句座右铭}
+
+在特征 $p$ 的 setup 里，AGKRRV 给出了 $\Shv_{N,\nilp}(\Bun_G)$ 的两条结构性结果。第一条是\textbf{张量积公式}：
+\[
+\Shv_{N,\nilp}(\Bun_G)^{\otimes 2}\ \xrightarrow{\ \sim\ }\ 
+\Shv_{N,\nilp\times N,\nilp}(\Bun_G\times\Bun_G).
+\tag{3.1}
+\]
+\ev{t=00:18:00}{YL05-B013}{high}{board_read}、（\texttt{B010}）。它的具体内容是：$\Bun_G\times\Bun_G$ 上带「幂零 $\times$ 幂零」奇异支撑的层可由 box product 消解 （\texttt{b026}）。讲者说，这「有几分惊奇」，因为对一般的簇完全不成立 （\texttt{b020}）。板上用一句座右铭概括：
+\[
+\text{Structurally, }\Shv_{N,\nilp}\text{ behaves like }\Shv(\text{a smooth proper variety})
+\tag{3.2}
+\]
+（\texttt{B011}）（括号中的个别连笔词照账本存疑）。另一条结构输入是：$\Shv_{N,\nilp}(\Bun_G)$ 由 $\Bun_G$ 的 $k$-点处摩天楼的层经谱投影子作用生成——讲者特别说，这是真正用到「奇异支撑」而非只靠 Hecke 性质的唯一一处 （\texttt{b029}）、（\texttt{b030}）。
+
+\paragraph{刚性旁注.} 讲者顺带说，$\Shv_{N,\nilp}$ 在代数闭域扩张下不变；特征 0 时 $\Shv_{\Nilp}$ 的每个对象都有正则奇点（这是 AGKRRV 同一圈论证的结果）；wild ramification 不干扰这些结果 （\texttt{b022}）、（\texttt{b024}）、（\texttt{b023}，medium）。这些话与座右铭相呼应：$\Shv_{N,\nilp}$ 在结构上像光滑射影簇上的层，不能对一般叠期待 (3.1) 类似的公式。这些是讲者引用的 AGKRRV 系列结果，本讲没有证明它们。
+
+第二条是\textbf{典范自对偶}。$\Shv_{N,\nilp}(\Bun_G)$ 带有 evaluation 与 coev：
+\[
+\Shv_{N,\nilp}(\Bun_G)\otimes\Shv_{N,\nilp}(\Bun_G)
+\longrightarrow\Shv(\Bun_G)\xrightarrow{\ C_c^\bullet(\Bun_G)\ }\Vect,
+\tag{3.3}
+\]
+（\texttt{B013}）、（\texttt{B015}）；这里 evaluation 由两因子的通常张量（star tensor）后取 $\Bun_G$ 的紧支撑上同调给出 （\texttt{b031}）。coev 不是别的，正是
+\[
+\mathrm{coev}\ =\ \emb^R\!\left(\Delta_!\,e_{\Bun_G}\right)\ \in\
+\Shv_{N,\nilp\times N,\nilp}(\Bun_G\times\Bun_G),
+\tag{3.4}
+\]
+其中 $\Delta_!e_{\Bun_G}\in\Shv(\Bun_G\times\Bun_G)$，$\emb\colon\Shv_{N,\nilp\times N,\nilp}(\Bun_G\times\Bun_G)\hookrightarrow\Shv(\Bun_G\times\Bun_G)$ 是嵌入，$\emb^R$ 是其右伴随 （\texttt{B014}）。而 $\emb^R$ 由一个显式的 Hecke 函子给出——讲者称之为谱投影子 \ev{t=00:18:13}{b032}{high}{speaker_stated}、（\texttt{b034}）。他还说，沿两个因子分别做对应的 Hecke 函子会得到同一个对象，因此这个描述并不是「最省事」的 （\texttt{b035}）。
+
+为什么不能把 coev 直接取成 $\Delta_!e_{\Bun_G}$？因为 $\Delta_!e_{\Bun_G}$ 只是 $\Shv(\Bun_G\times\Bun_G)$ 里的对象，并不带所需的 nilpotent $\times$ nilpotent 奇异支撑；要让 coev 落在 $\Shv_{N,\nilp}(\Bun_G)^{\otimes 2}$ 内，必须用 $\emb$ 的右伴随把它「投影」回这个子范畴。一般 $\emb^R$ 的构造并不随手可得，而这里它由显式 Hecke 函子（谱投影子）给出——这正是 AGKRRV 定理的深刻之处，也是后文 (4.1) 的证明里唯一不能被「天真计算」替代的地方。
+
+\subsection{通常的 Verdier 对偶作对照}
+
+为了看清 (3.3) 的特别之处，讲者回顾了通常的 Verdier 对偶：对一般的层范畴，
+\[
+\Shv(Y)\text{ is Verdier self-dual with pairing }(F,G)\mapsto C^*\!\bigl(Y,F\otimes^!G\bigr),
+\tag{3.5}
+\]
+\[
+F\otimes^!G:=\Delta^!(F\boxtimes G),\qquad F\otimes^*G:=\Delta^*(F\boxtimes G).
+\]
+\ev{t=00:22:30}{YL05-B016}{high}{board_read}、（\texttt{B017}）。讲者提醒：在 étale 层的语境里，Verdier 对偶由「star pushforward 配 shriek tensor」实现，而不是反过来；「locally compact Hausdorff 空间上两种都对」是另一个世界（Betti 语境）的事 （\texttt{b040}）、（\texttt{b041}）。这里的 point 是：通常的 Verdier 自对偶并不是 $\Shv_{N,\nilp}(\Bun_G)$ 上 (3.3) 的那个自对偶；讲者后来把后者称为 \textbf{miraculous duality} \ev{t=01:57:48}{b189}{high}{speaker_stated}。板上有关于 Verdier 自对偶的抽象 coev 刻画（$\Delta_!e\to F\boxtimes DF\to\Delta_*\omega$ 一类），但原帧字迹极淡，只有 low，本稿不把它写成公式 （\texttt{B018}）。
+
+\subsection{小结：为什么这两条定理是后面迹定理的入口}
+
+(3.1) 把 $\Shv_{N,\nilp}(\Bun_G)^{\otimes 2}$ 与 $\Bun_G\times\Bun_G$ 上带奇异支撑的层相认，才使 evaluation (3.3) 与 coev (3.4) 有意义；而 coev 里的 $\emb^R$ 是后面 Frobenius 迹定理中一切困难的来源。下一节 (\S\ref{sec:frobenius}) 会看到：如果错误地把 $\emb^R$ 去掉，论证会「显然」成立、得出紧支撑函数 （\texttt{b057}）；真正要付的账全在这个右伴随上。
+
+% ============================================================
+\section{Frobenius 迹定理}\label{sec:frobenius}
+
+这一节是第一段的顶点。问题：设 $X$ 与 $\Bun_G$ 来自 $\mathbb F_q$ 上的对象，Frobenius 拉回 $\Phi^*_{\Bun_G}$ 是 $\Shv_{N,\nilp}(\Bun_G)$ 的自函子。它的范畴迹是什么？
+
+\subsection{一条恒等式，两个 coev}
+
+把系数域换成 $k=\overline{\mathbb F}_q$，设所谈 $X$、$\Bun_G$ 来自 $\mathbb F_q$ 上的对象，$\Phi_X\colon X\to X$ 为基变换所得的几何 Frobenius，$X(\mathbb F_q)=X^{\Phi_X}$ \ev{t=00:28:00}{YL05-B019}{medium}{board_read}。讲者写下的主定理是
+\[
+\operatorname{tr}_{\Shv_{N,\nilp}(\Bun_G)}\!\bigl(\Phi^*_{\Bun_G}\bigr)\;\simeq\;\operatorname{Fun}_c\!\bigl(\Bun_G(\mathbb F_q)\bigr).
+\tag{4.1}
+\]
+（\texttt{B020}）、（\texttt{B021}）。右端按板书是 $\overline{\mathbb Q}_\ell$-值、有限支撑的函数空间。左端的迹不是矩阵的迹，而是 \S\ref{sec:trace} 的范畴迹：对可对偶的 $\mathcal C$ 与自函子 $T$，它由 $\mathrm{coev}$、$(T\otimes\mathrm{id})$、$\mathrm{ev}$ 的复合给出 （\texttt{B007}）。于是定理说：Frobenius 拉回这个几何自函子的范畴迹，恰是 $\Bun_G(\mathbb F_q)$ 上的紧支撑函数。
+
+这里 $\Delta\colon\Bun_G\to\Bun_G\times\Bun_G$ 是对角线，$e_{\Bun_G}$ 是常值层，$\emb$ 是 $\Shv_{\Nilp}(\Bun_G\times\Bun_G)\hookrightarrow\Shv(\Bun_G\times\Bun_G)$ 的嵌入，$\emb^R$ 是它的右伴随 （\texttt{B014}）；下标 $N,\nilp$ 读作幂零（nilpotent）singular support，下文照板书写作 $\Shv_{N,\nilp}$。这里 $q$ 是 $p$ 的一个幂，$\Bun_G(\mathbb F_q)$ 通常不是有限集，所以右端的「有限支撑」是一个真条件。
+
+\zb{取 $\mathcal C=\mathrm{Vect}_{fd}$ 可把 (2.1) 的配方算到底：选基 $e_1,\dots,e_n$ 与对偶基 $e^1,\dots,e^n$，则 $\mathrm{coev}(1)=\sum_i e_i\otimes e^i$；把 $T(e_i)=\sum_j T_{ji}e_j$ 代入，$(T\otimes\mathrm{id})$ 给出 $\sum_{i,j}T_{ji}\,e_j\otimes e^i$；$\mathrm{ev}$ 沿对角线配对，得 $\sum_i T_{ii}$。讲者自己把 $\mathrm{coev}$ 讲成「恒等矩阵」、把 $(T\otimes\mathrm{id})$ 讲成「$T$ 的矩阵」、把 evaluation 讲成「沿对角线求和」（\texttt{b017}）、（\texttt{b018}）。完整写法见 \S\ref{sec:workbench} 的 W1。}
+
+\subsection{Grothendieck 迹：从 Weil 层到函数}
+
+第一层是 Grothendieck 迹。讲者说：给紧对象 $F\in\mathcal C^c$ 与 $\alpha\colon F\to T(F)$，得 $\operatorname{tr}(\alpha)\in\operatorname{tr}_{\mathcal C}(T)$；在这里它把带同构 $F\cong\Phi^*F$、有幂零奇异支撑的 Weil 层送到相应函数 （\texttt{B022}）。对通常的 Weil 层，就是逐点取 Frobenius 在 stalk 上的迹 $x\mapsto\operatorname{Tr}(\mathrm{Frob}_x\mid F_x)$ \ev{t=00:34:01}{b056}{high}{speaker_stated}。\zb{这是 Grothendieck 迹公式的定义级读法，黑板上没有这条逐点公式；见 W7。}讲者说这是 Grothendieck 想法的「categorical enhancement」，并强调它并非一般几何都成立，而是 $\Shv_{\Nilp}$ 的特殊现象，别的例子他目前不知道 （\texttt{b056}）。
+
+「紧支撑」还与紧对象呼应：讲者说 $\Bun_G$ 的紧对象都来自某拟紧开集的 $j_!$，故对应函数只支撑在有限集上 \ev{t=00:44:30}{b076}{high}{speaker_stated}、（\texttt{b077}）。这就解释了为什么右端是 $\Fun_c$ 而不是全体函数。\zb{$\operatorname{tr}(\alpha)$ 的范畴出处可用紧性读出：$F\in\mathcal C^c$ 等价于函子 $\Vect\to\mathcal C$（$V\mapsto V\otimes F$）有右伴随；$\alpha$ 给该函子到 $T\circ(-)$ 的自然变换；把 (2.3) 用在 $\Vect$ 这一端，$\operatorname{tr}_{\Vect}(\operatorname{id})=e$ 就被送到 $\operatorname{tr}_{\mathcal C}(T)$。这是标准连接，非讲者板书；见 W4。}
+
+\subsection{天真计算、真 coev 与 C. Xue 的输入}
+
+真正费力的是 coev 那一步。若忘掉 \S\ref{sec:agrrv} 的系数嵌入的右伴随 $\emb^R$，用来计算的 coev 就是 $\Delta_!e_{\Bun_G}$ （\texttt{B014}）；把 Frobenius 拉回一个因子再做 evaluation，按基变换算得 $\Bun_G(\mathbb F_q)$ 的紧支撑上同调，也就是紧支撑函数 \ev{t=00:35:07}{b058}{high}{speaker_stated}、\ev{t=00:35:35}{b059}{high}{speaker_stated}。但这不是正确的 coev：真的是 $\emb^R(\Delta_!e_{\Bun_G})$，而 $\emb^R$ 由显式 Hecke 函子给出 （\texttt{b032}）。讲者说，这个缺口由 C. Xue 的一个定理来补 （\texttt{B023}）；据其口述，该定理断言 shtuka 上同调沿曲线局部常值 \ev{t=00:36:17}{b060}{medium}{speaker_stated}，并最终用到 Fontaine--Lafforgue 的 excursion operators，故证明含算术输入。
+
+边界：这是 $\overline{\mathbb Q}_\ell$ 系数的叙述；讲者预期模系数时类似论证仍可走，但沿途要处理不少实质问题 \ev{t=00:30:58}{b051}{high}{speaker_speculation}。C. Xue 的定理此处只作黑箱引用，本讲不证。讲者还说，$\operatorname{tr}(\alpha)$ 这个元素只在把复形截断到 $\le0$ 的 connective part 或说成映射 $e\to\operatorname{tr}_{\mathcal C}(T)$ 之后才被当作「一个点」；定理 (4.1) 的等同是在复形层面说的，不是先把两边都变成数再比（\texttt{b054}）。另，讲者说 $\Shv_{\Nilp}$ 的 Hecke 刻画只对「mildly large」的素数成立，并未给出定量下界 （\texttt{b143}）；他还提醒这套刻画「覆盖大多数定理」，但 Künneth 型公式仍只能靠真正的 singular support 理论 \ev{t=01:26:42}{b142}{high}{speaker_stated}。
+
+把证明的账算清：形式的一层是 Grothendieck 迹、AGKRRV 自对偶与基变换；真正要付费的是 C. Xue 的局部常值定理。讲者明说，若忽略 $\emb^R$，这个断言「会变得显然」（\texttt{b057}）；若把 C. Xue 的定理当黑箱，整个故事很好讲，但这条论证「不是 from first principles」\ev{t=00:38:53}{b066}{high}{speaker_stated}。
+
+\zb{取 $G=\{1\}$ 可作退化核对：此时 $\Bun_G=\pt$、$\Shv_{\Nilp}=\Vect$、$\Phi=\operatorname{id}$；左端 $\operatorname{tr}_{\Vect}(\operatorname{id})=e$，右端 $\Fun_c(\pt)=e$，两边相符。这只说明条件用得对，不证明一般情形（W9）。}
+
+一句话收束：形（Grothendieck 迹、自对偶、基变换）的部分是自动的；唯一不自动的是把 $\Delta_!e$ 换成 $\emb^R(\Delta_!e)$，而这个偏差正由 C. Xue 的定理解释。
+
+\subsection{问答：稳定子、Lang isogeny 与模系数}\label{subsec:frobqa}
+
+有人问：$\Bun_G$ 是叠，有稳定子群，$\mathbb F_q$-点到底如何理解？讲者举 $BG$ 为例：Lang isogeny 说 $(BG)(\mathbb F_q)=B(G(\mathbb F_q))$ （\texttt{b049}）、（\texttt{b050}）。提问者接着说，这就是为什么这条陈述里没有更高上同调，因为系数是特征零——讲者回答：「我并没有说没有更高上同调；不过确实，你说中了我还没说的一句 remark」；在特征零系数下这些家伙被吸进去了 （\texttt{b050}）。讲者又说，若用模系数，他预期类似论证仍能走，但要依合适的 refinements 处理不少实质问题 （\texttt{b051}）。
+
+另一个问题是「算术输入到底是什么，是 weights 吗？」讲者说不是 weights，而是他刚陈述的那件事：对给定的一堆群的表示，有 shtuka 的上同调这个层，落在 $X^I$ 上；需要的是这些层局部常值 （\texttt{b061}）、（\texttt{b062}）。有人追问这是否真是几何的；讲者说这确实带算术输入，他也不知道有没有纯形式的论证 （\texttt{b063}）、（\texttt{b064}）。这段问答里的若干短句转写不确定（含一个 low 块），本稿不用它们作依据。
+
+\subsection{四个常见误读}
+
+\begin{enumerate}
+\item \textbf{把 $\Fun_c$ 读成「全部函数」。} 右端是有限支撑（紧支撑）函数；它与 $\Bun_G$ 的紧对象来自拟紧开集上的 $j_!$ 相呼应。若换成一个非紧对象（如常值层），得到的函数就不在 $\Fun_c$ 里（讲者说它「不落入形式主义」，\texttt{b075}，但该块 low，本稿只作提醒）。
+\item \textbf{把 (4.1) 当作对一切素数 $p$ 已证的定理。} 讲者只说「mildly large」的 $p$，没有定量；整个框架仍是 partial progress。$X(\mathbb F_q)=X^{\Phi_X}$ 这一行板读是 medium（部分被挡）；「$\overline{\mathbb Q}_\ell$-值、有限支撑」则由 high 的 B021 给出。
+\item \textbf{把 $\Delta_!e_{\Bun_G}$ 当作 coev。} 真正的 coev 是 $\emb^R(\Delta_!e_{\Bun_G})$；$\Delta_!e_{\Bun_G}$ 只是 $\Shv(\Bun_G\times\Bun_G)$ 里的对象，不带所需的奇异支撑。忘记 $\emb^R$ 会得到一个「显然」的证明，但那是天真计算。
+\item \textbf{把 Grothendieck 迹形式当作证明。} 它只是把「取迹」翻译成「取函数的公式框架」；需要付钱的还有 AGKRRV 的结构定理（给 coev）、C. Xue 的 shtuka 上同调局部常值（填 gap）、以及背后的 Fontaine--Lafforgue excursion operators。讲者说，若把 C. Xue 的定理当黑箱，故事很好讲，但「不是 from first principles」。
+\end{enumerate}
+
+\noindent 最容易被忽略的是：$\operatorname{tr}(\alpha)$ 这个元素只在 $\alpha$ 存在时才被定义；对通常的 Weil 层，$\alpha$ 就是 $\mathcal F\simeq\Phi^*\mathcal F$ 的那一个同构。没有这个同构，就没有「Weil 层」的函数。
+
+% ============================================================
+\section{谱侧：restricted / arithmetic local systems 与迹公式}\label{sec:spectral}
+
+\subsection{Frobenius 作用与算术局部系统}
+
+仍设 $X$ 定义在 $\mathbb F_q$ 上。几何 Frobenius 给出 $\LS^{\mathrm{rest}}_{\cG}$ 到自身的映射；讲者说这其实是同构，因为对 étale 层范畴沿 $\Frob$ 的拉回是同构 \ev{t=00:46:02}{b078}{high}{speaker_stated}、（\texttt{b079}）。于是定义
+\[
+\LS^{\mathrm{arith}}_{\cG}
+:=\bigl(\LS^{\mathrm{rest}}_{\cG}\bigr)^{\Frob}
+=\{\sigma\in\LS^{\mathrm{rest}}_{\cG}\mid \Frob(\sigma)\simeq\sigma\}
+\tag{5.1}
+\]
+\ev{t=00:49:00}{YL05-B028}{medium}{board_read}。讲者说，也可以粗略把它想成 $X$ 的 Weil 群到 $\cG(\overline{\mathbb Q}_\ell)$ 的表示栈；这一点「正是如此」（\texttt{b082}）。在特征 $p$ 的语境里讲者说「只有 restricted 这一条路」，若在 $\mathbb C$ 上则还有别的选择 （\texttt{b081}）。讲者提醒：$\LS^{\mathrm{rest}}_{\cG}$ 有许多连通分支（\texttt{b080}）；而 Weil 群的表示与几何基本群的表示「很不一样」——取 Frobenius 不动点会大大减小这个叠，变成有限分支的 Artin 叠（\texttt{b196}，详见 \S\ref{sec:boundary}）。
+
+\subsection{Functor of points 与两种局部系统}
+
+讲者提醒局部的定义：对测试概形 $S$，
+\[
+S\to\LS^{\mathrm{rest}}_{\cG}
+\quad\Longleftrightarrow\quad
+\Rep_{\cG}\longrightarrow \Lisse(X)\otimes\QC(S)
+\tag{5.2}
+\]
+是右 t-exact 的对称幺半函子 \ev{t=00:51:00}{YL05-B029}{medium}{board_read}、（\texttt{b085}）。算术版本类似，但要用 $X$ 上的 \textbf{Weil 层}：它是 lisse 层加上与 Frobenius 拉回的同构，等价于 $X$ 的 Weil 群的连续表示；因此
+\[
+\LS^{\mathrm{arith}}_{\cG}\ \text{对应}\ \Rep^{\mathrm{cts}}(\mathrm{Weil}_X)
+\tag{5.3}
+\]
+（\texttt{B030}）、（\texttt{b086}）。作为对照，$\LS^{\mathrm{rest}}_{\cG}$ 的 functor of points 值在 $\Lisse(X)\otimes\QC(S)$，算术版则换成带 Frobenius 结构的空间；两者差在是否先取 Frobenius 不动点。
+
+用大白话说，一个 $S$-点就是给 $X$ 上的局部系统加上一个 $S$ 的参数族；条件「对称幺半、右 $t$-exact」保证它来自通常的表示论构造。讲者把 right $t$-exact 称作一个「silly condition」，却仍把它写进定义：它保证这个函子确实是某个几何对象的点，而不是随便一个张量函子（\texttt{b085}）。读 (5.2) 时可把 $\Rep_{\cG}$ 想成「在 $X$ 上的 $\cG$-局部系统的源范畴」，$\Lisse(X)\otimes\QC(S)$ 则是「在 $X$ 上、以 $S$ 为参数」的目标。
+
+\subsection{QCoh 与 IndCoh 的 Frobenius 迹}
+
+下一步是两条一般公式。对足够好的 $Y/k$ 与自同态 $\varphi\colon Y\to Y$，
+\[
+\operatorname{tr}\bigl(\varphi^*,\QC(Y)\bigr)\ \simeq\ \Gamma\bigl(Y^\varphi,\mathcal O_{Y^\varphi}\bigr);
+\tag{5.4}
+\]
+\ev{t=00:53:00}{YL05-B031}{medium}{board_read}。讲者说这「看起来吓人」，其实只是把 $\QC(Y)$ 的自对偶写出来做基变换：对 $\QC(Y)$，evaluation 是两因子张量后取全局截面，coev 是 $\Delta_*\mathcal O$，于是由基变换得 (5.4) （\texttt{b087}）、（\texttt{b088}）、\ev{t=00:52:47}{b089}{high}{speaker_stated}。平行的，对 $\IndCoh(Y)$ 用 $\varphi^!$，
+\[
+\operatorname{tr}\bigl(\varphi^!,\IndCoh(Y)\bigr)\ \simeq\ \Gamma\bigl(Y^\varphi,\omega_{Y^\varphi}\bigr),
+\tag{5.5}
+\]
+（\texttt{b089}）。这里 $\omega$ 是对偶化层。把 $Y=\LS^{\mathrm{rest}}_{\cG}$、$\varphi=\Frob$ 代入，$Y^\varphi=\LS^{\mathrm{arith}}_{\cG}$；讲者说这一步（对 $\IndCoh_{\Nilp}$ 的版本）是 Beraldo--Lin--Reeves 的结果 \ev{t=00:53:18}{b090}{high}{speaker_stated}。
+
+\zb{推导的骨架：把 (5.4) 中的 coev $\Delta_*\mathcal O$ 与 evaluation $\Gamma$ 代入 (2.1)，$\varphi^*$ 把「对角线」拉成 $\varphi$ 的图；图与对角线的交恰是 $Y^\varphi$，基变换给 $\Gamma(Y^\varphi,\mathcal O)$。对 $\IndCoh$ 把 $\mathcal O$ 换成 $\omega$。这是标准基变换连接（W5），不是讲者写在黑板上的推导式。}
+
+\subsection{restricted GLC 的推论：\texorpdfstring{$\Fun_c\simeq\Gamma(\omega)$}{Fun-c = Gamma(omega)}}
+
+讲者然后说：由 restricted 几何 Langlands（在 $\overline{\mathbb F}_q$ 上）可得
+\[
+\Fun_c\bigl(\Bun_G(\mathbb F_q)\bigr)\ \simeq\
+\Gamma\!\left(\LS^{\mathrm{arith}}_{\cG},\ \omega_{\LS^{\mathrm{arith}}_{\cG}}\right).
+\tag{5.6}
+\]
+（\texttt{B032}）；口述的推导是「把 GLC 的范畴等价两边的 Frobenius 迹拿来比」\ev{t=00:54:23}{b091}{high}{speaker_stated}。左边由 (4.1) 是 $\operatorname{tr}_{\Shv_{\Nilp}(\Bun_G)}(\Phi^*)$；右边由 (5.5) 是 $\IndCoh$-侧的迹。于是 \S\ref{sec:frobenius} 的 Frobenius 迹定理与这条谱侧公式是同一个恒等式的两面。板书的这一行开头写着「End up: restr.\ GLC$/\mathbb F_q\Rightarrow$」：它是一条\emph{推论}，前提是 restricted GLC。
+
+\subsection{「almost iso」与 global Langlands 的评注}
+
+讲者接着给了一个「不严格但准确」的图像：由这条嵌入（$\QC\hookrightarrow\IndCoh$）在 Frobenius 迹上诱导出映射 $\mathcal O\to\omega$，它「几乎是同构」；差别正好表达 Langlands 纲领的微妙处 \ev{t=00:55:00}{b092}{high}{speaker_stated}、（\texttt{b095}）。板书把这个意思写成
+\[
+\QC\bigl(\LS^{\mathrm{rest}}_{\cG}\bigr)\hookrightarrow
+\IndCoh\bigl(\LS^{\mathrm{rest}}_{\cG}\bigr),\qquad
+\mathcal O_{\LS^{\mathrm{arith}}_{\cG}}\longrightarrow\omega_{\LS^{\mathrm{arith}}_{\cG}}
+\quad\text{「almost」an iso},
+\tag{5.7}
+\]
+\ev{t=01:01:00}{YL05-B033}{medium}{board_read}。讲者的类比是：若问「洞穴人 Langlands 说什么」，他会说「自守形式 = Langlands 参数空间上的函数」；但 $\mathcal O$ 与 $\omega$ 的差正是细节里的魔鬼 （\texttt{b095}）、（\texttt{b094}）。
+
+\zb{不要把 $\mathcal O\to\omega$ 当成同构。讲者后来说 $\mathcal O$ 与 $\omega$ 的差在奇异处很大：$\mathcal O$ 像向左无限延伸但上有界，$\omega$ 下有界但向右无界，cone 是双无边界的复形 （\texttt{b204}）、（\texttt{b205}）。详见 \S\ref{sec:boundary}。}
+
+讲者还评论：通常的 global Langlands 陈述（尤其对一般约化群）总让人觉得少了什么；更希望有一个「一次一个群」、而不是只说函子性的陈述，并且要描述自守形式空间本身，而不是抽象的自守表示 （\texttt{b098}）、（\texttt{b099}）。他还提到 Xinwen Zhu 独立由相关但不同的推理得到同一猜想 （\texttt{b096}）——这只是口述归属，本稿不据此展开。
+
+\subsection{问答：孤立点、Hecke eigensheaf 与 excursion algebra}\label{subsec:spectralqa}
+
+\paragraph{孤立点.} 有人问：给了 $\LS$ 的一个闭点，能谈 $\delta$ 函数吗？讲者说，在正维簇上「点上的 $\delta$」在代数几何里没有好意义；若取 $\LS$ 的\emph{孤立}点，情况会好一些，因为此时自守侧是一个一维直和项 （\texttt{b101}）、（\texttt{b100}）、（\texttt{b102}）。他还提到：若有可约局部系统，对应的「函数」大概会是 Eisenstein 级数这样的东西，不会有紧支撑 （\texttt{b103}）。
+
+\paragraph{稳定子与「Hecke eigensheaf」.} 继续问：孤立点仍可能有稳定子。讲者说这里系数是特征零，所以稳定子会是有限群，在函数层面不起作用；对每个这样的孤立点，左右两边都给出一个典范的一维直和项——这就是 Hecke eigensheaf （\texttt{b105}）、（\texttt{b106}）、（\texttt{b107}）。
+
+\paragraph{excursion algebra 与局部--整体相容.} 问：有局部--整体相容吗？讲者说有；这一侧带有 \textbf{excursion algebra} 的作用，它收到来自（所有球面 Hecke 代数的张量积的）Hecke 代数的映射；也可以把它定义为 $\LS^{\mathrm{arith}}$ 上带 $\mathcal O$ 系数的整体函数——这个同构对那个作用是等变的 （\texttt{b108}）、（\texttt{b109}）、（\texttt{b110}）。这里一切都是无分歧的：能说的局部--整体相容只到每个点的球面 Hecke 代数，或这个 excursion algebra 的 refine （\texttt{b111}）、（\texttt{b112}）。\zb{这是「无分歧」语境的说法；本稿不把它推广到一般局部--整体相容。}
+
+\subsection{把这一节压成一条链}
+
+把上面的东西排成一条链。特征 0 的 restricted GLC 给出范畴等价
+\[
+\Shv_{\Nilp}(\Bun_G)\ \simeq\ \IndCoh_{\Nilp}(\LS^{\mathrm{rest}}_{\cG}),
+\]
+讲者在讲下一段的交换图时明确使用了这个等价（\texttt{b150}--\texttt{b151}）。两边都有 Frobenius 作用（左边 $\Phi^*$，右边 $\Frob^!$）；取迹。左边由 (4.1) 是 $\Fun_c(\Bun_G(\mathbb F_q))$，右边由 (5.5) 是 $\Gamma(\LS^{\mathrm{arith}}_{\cG},\omega)$。要说明「取迹」与 GLC 等价可交换，就需要 BLV 的输入：对 $\IndCoh_{\Nilp}$ 上的 Frobenius 作用，迹给出对偶化层的整体截面（\texttt{b090}）。于是
+\[
+\Fun_c(\Bun_G(\mathbb F_q))
+\simeq\operatorname{tr}(\Phi^*)\ \simeq\ \operatorname{tr}(\Frob^!)
+\simeq\Gamma(\LS^{\mathrm{arith}}_{\cG},\omega).
+\]
+这条链把「层—函数」与「层—截面」两种语言接起来，也解释了为什么左边是函数而不是别的向量空间。
+
+链条上还有一条分岔：$\QC(\LS^{\mathrm{rest}})\hookrightarrow\IndCoh(\LS^{\mathrm{rest}})$ 给出 $\mathcal O\to\omega$。如果 $\mathcal O\to\omega$ 是同构，那么 (5.6) 就简化为「函数 = $\LS^{\mathrm{arith}}$ 上的整体函数」——这就是「洞穴人」版本。讲者说，$\mathcal O\to\omega$ 只几乎同构（在 quasi-smooth locus 上同构），其差正是 Langlands 的微妙处。
+
+% ============================================================
+\section{混合特征：整模型、Grothendieck 特殊化与 \texorpdfstring{$\Sp$}{Sp} 的构造}\label{sec:mixed}
+
+\subsection{Witt 整模型与曲线形变}
+
+现在固定 $k=\overline{\mathbb F}_p$，并取
+\[
+R_0=W(k)\ \text{（Witt 向量环；}W(\mathbb F_p)=\mathbb Z_p\text{）},\qquad
+K_0=\operatorname{Frac}(R_0),\qquad K=\overline{K_0},\qquad
+R=K\text{ 的整数环}.
+\tag{6.1}
+\]
+\ev{t=01:08:00}{YL05-B035}{medium}{board_read}；口述说明见 （\texttt{b114}）、（\texttt{b115}）。讲者用 $W(k)$ 把特征 $p$ 的 $k$ 抬到特征 0 的 $K$；口述有时把 $K_0$ 写作小写，这里按板书统一。
+
+接着是变形论中的「标准事实」：$X=X_k$ 能形变为 $R_0$ 上（从而 $R$ 上）的光滑射影曲线 \ev{t=01:10:00}{YL05-B036}{medium}{board_read}。讲者解释，从模空间看这就是「曲线的模空间光滑」（\texttt{b117}）、（\texttt{b116}）。于是可以谈 $X_R$ 与 $X_K$ 上的层。
+
+\subsection{Lisse 特殊化图与 \texorpdfstring{$\pi_1$}{pi1}}
+
+板书写下三类局部系统的函子与一条虚线：
+\[
+\begin{gathered}
+\Lisse(X_R)\longrightarrow\Lisse(X_K),\qquad
+\Lisse(X_R)\longrightarrow\Lisse(X_k),\\
+\Lisse(X_k)\dashrightarrow\Lisse(X_K)\quad\text{（fully faithful）}.
+\end{gathered}
+\tag{6.2}
+\]
+\ev{t=01:12:00}{YL05-B037}{medium}{board_read}。板书还注「Grothendieck specialisation sp」与「more naively $\pi_1^{\mathrm{et}}(X_K)\to\pi_1^{\mathrm{et}}(X_k)$」（\texttt{B037}）。讲者口述：Grothendieck 特殊化理论告诉我们，沿 $X_R\to X_K$ 的限制是等价，而到 $X_k$ 的函子全忠实；用朴素的话说，特征 0 的 étale 基本群满射到特征 $p$ 的 étale 基本群 \ev{t=01:10:52}{b119}{high}{speaker_stated}、\ev{t=01:11:41}{b120}{high}{speaker_stated}。全忠实的一个具体含义是：把一个特征 $p$ 的局部系统送到特征 0，再比较两边的上同调，答案一样 （\texttt{b121}）。
+
+讲者补充：这个函子的本质像甚至是整个范畴的一个直和项，是若干连通分支的并（clopen）（\texttt{b122}）、（\texttt{b123}）。板上比较 restricted 局部系统的猜想一行只剩模糊的关系符（low）；本稿不把它写成等价或包含 （\texttt{B038}）。
+
+\subsection{Wild ramification：这条图在哪里坏}
+
+讲者提醒：以上是「特殊化」的干净情形；在 wild ramification 处，两边有显著差别 （\texttt{b124}）。他举 $\mathbb F_p$ 系数的 homology 为例：特征 0 一边得到 Jacobian 的 $p$-挠，其秩为 $2g$；特征 $p$ 一边也得到 $p$-挠，但「不再是一个 $2g$ 维的群」（\texttt{b124}）。这段口述转写较残缺（medium），本稿只取它的方向性警告：\textbf{不能把 (6.2) 不加条件地推广到所有局部系数或 wild 情形}。
+
+还要注意，(6.2) 的 Grothendieck 特殊化定理讲的是 \emph{lisse}（局部常值）层；对一般的可构造层，并没有这样的等价，必须改用下一小节的 $\Sp$ 来做「沿特殊纤维取 nearby cycles」。讲者举 $\mathbb F_p$ 系数的 Jacobian 例子，正是提醒 lisse 情形的好性质不能照搬到所有系数。
+
+讲者还说：若 $p$ 很小，情形可能不一样——「小的素数」也许需要一个更好的范畴，但他不知道它是否在代数闭域扩张下不变（\texttt{b144}，medium）。另一方面，在 $\overline{\mathbb Q}_\ell$ 系数下，讲者说可以直接用「先 $j_!$ 再 $i^*$」描述 $\Sp$，比通常的 nearby cycles 简单得多（\texttt{b132}）；本稿不把这句话推广到一般系数。
+
+\subsection{\texorpdfstring{$\Sp$}{Sp} 的构造：有限系数直极限}
+
+设 $Y$ 是 $R_0$ 上的叠。讲者定义
+\[
+\Sp=\Sp_{K\to k}\colon\Shv(Y_K)\longrightarrow\Shv(Y_k),
+\qquad\text{本质上是 nearby cycles}.
+\tag{6.3}
+\]
+（\texttt{B039}）、（\texttt{b126}）。构造的要点是：$K$ 是无限扩张，逐个有限扩张 $K_i$ 上就是通常的 nearby cycles；但不能简单说成「对所有有限扩张的 nearby cycles 取直极限」——讲者强调，正确的做法是先在\textbf{有限系数}上取所有有限扩张的直极限，得到有限系数情形的 $\Sp$，再由有限系数到 $\overline{\mathbb Q}_\ell$ 的 usual game 构造 \ev{t=01:17:41}{b129}{high}{speaker_stated}、（\texttt{b130}）、（\texttt{b127}）。有人问能否直接「先 $j_!$ 再 $i^*$」描述，讲者说有限系数时确实可以这样看 （\texttt{b131}）；本稿不把这个描述升级为一般公式。
+
+\subsection{\texorpdfstring{$\Sp$}{Sp} 的性质：\texorpdfstring{$t$-exact}{t-exact}、对偶、Hecke、\texorpdfstring{$\Nilp$}{Nilp}}
+
+讲者说 $\Sp$ 的行为「就像 nearby cycles」：它是 $t$-exact，与 Verdier 对偶函子 $D$ 交换，并带有各种自然变换 \ev{t=01:22:00}{YL05-B040}{medium}{board_read}、\ev{t=01:20:52}{b134}{high}{speaker_stated}、（\texttt{b135}）。特别地，可以取
+\[
+\Sp\colon\Shv(\Bun_{G,K})\longrightarrow\Shv(\Bun_{G,k}),
+\]
+且它在合适的意义下与 Hecke 函子交换 \ev{t=01:24:00}{YL05-B041}{medium}{board_read}、\ev{t=01:22:43}{b136}{high}{speaker_stated}。原因是：Hecke 函子大致是「沿某个 fibration 的拉回再 proper pushforward」，这些都和 nearby cycles 交换；这里用到 \textbf{ULA}（universally locally acyclic）这个词 \ev{t=01:23:25}{b137}{high}{speaker_stated}。
+
+由此得到：$\Sp$ 把特征 0 的 $\Shv_{\Nilp}$ 送到特征 $p$ 的 $\Shv_{\Nilp}$ 子范畴 \ev{t=01:24:22}{b138}{high}{speaker_stated}。讲者解释这来自 $\Shv_{\Nilp}$ 的 Hecke 刻画：对任意 Hecke 函子作用后落在相应子范畴中；这一刻画对「mildly large」的素数成立，且覆盖大多数定理 （\texttt{b139}）--（\texttt{b141}）。但像 Künneth 那样的强定理仍必须用真正的 singular support 理论 （\texttt{b142}）；$p$ 的范围只有「mildly large」，无定量下界 （\texttt{b143}）。
+
+\subsection{把第二段的输入记清}
+
+把这一段依赖的东西列成一张账：(a) 曲线 $X_k$ 有光滑 proper 的 $R_0$-模型——这是变形论的 standard fact（B036）。(b) Grothendieck 特殊化给出 Lisse 范畴之间的等价与全忠实（B037）。(c) 有限系数的 nearby cycles 形式主义（b128--b130）。(d) $\Shv_{\Nilp}$ 的 Hecke 刻画，只在「mildly large」$p$ 成立（b143）。这四项里 (a)、(b)、(c) 是引用的标准结果，(d) 是讲者所在系列工作的一部分；本讲都没有证明。
+
+构造上还要注意「取直极限的次序」：$K$ 是代数闭包，不是有限扩张。讲者先把有限系数的层范畴写成所有有限扩张 $K_i$ 上层的直极限，在每一项上做 nearby cycles，再把所得组装成有限系数的 $\Sp$，最后走「有限系数 $\to\overline{\mathbb Q}_\ell$」的 usual game。若直接把 $\overline{\mathbb Q}_\ell$ 系数取直极限就会遇到「取极限与上同调交换」之类的问题——这正是讲者强调只有有限系数才可以直接说直极限的原因（b129--b130）。
+
+\paragraph{$t$-exact 在这里是什么意思.} 一个范畴的 $t$-结构把对象分成 $\le0$ 与 $\ge0$ 两半；函子保持这两半（并保持余调）叫 $t$-exact。讲者说 $\Sp$ 是 $t$-exact，意思是它不会把 perverse 的「次数」打乱；这是它对偶与保持 $\Shv_{\Nilp}$ 之前的预备性质。
+
+% ============================================================
+\section{\texorpdfstring{$\Sp$}{Sp} 主定理与推论：一个带问号的「定理」}\label{sec:spmain}
+
+\subsection{板书原文：should be an equivalence?}
+
+讲者在板上写下的「Thm 1)」是
+\[
+\Sp\colon\Shv_{\Nilp}(\Bun_{G,K})\longrightarrow\Shv_{\Nilp}(\Bun_{G,k})
+\qquad(\text{should be an equivalence?}).
+\tag{7.1}
+\]
+（\texttt{B042}）。原板末尾的「should be an equivalence?」带问号——这是讲者的期待/待证口气，不是已证结论；口述同样说「this should be an equivalence」\ev{t=01:30:01}{b148}{high}{speaker_stated}。本稿在一切地方都保留这个问号：\textbf{(7.1) 不是一个已被本讲证明的定理}。
+
+\subsection{与特征 0 GLC 的交换图}
+
+板书的「Thm 2)」是一个交换图：顶行是特征 0 的几何 Langlands 等价，左边纵向是 $\Sp$，底行是从 $\Shv_{\Nilp}(\Bun_{G,k})$ 到 $\IndCoh_{\Nilp}(\LS^{\mathrm{rest}}_{\cG}(X_k))$ 的 Langlands 侧函子；讲者说这个图交换 \ev{t=01:32:27}{b151}{high}{speaker_stated}、（\texttt{b150}）。板书这一块被手臂遮挡、字很小，账本只给出 low 的骨架，故本稿不把每一个箭头与标签当作确定的公式 \ev{t=01:32:45}{YL05-B043}{low}{board_read}。骨架是
+\[
+\begin{array}{ccc}
+\Shv_{\Nilp}(\Bun_{G,K}) & \xrightarrow[\ \text{（特征 0 GLC 等价）}\ ]{\ }\ &
+\IndCoh_{\Nilp}(\LS^{\mathrm{rest}}_{\cG}(X_K))\\[2pt]
+\Big\downarrow{\scriptstyle \Sp} & & \\[2pt]
+\Shv_{\Nilp}(\Bun_{G,k}) & \longrightarrow &
+\IndCoh_{\Nilp}(\LS^{\mathrm{rest}}_{\cG}(X_k)).
+\end{array}
+\tag{7.2}
+\]
+图中右列的纵向箭头在现有板书证据里读不全，本稿留空、不猜。讲者还说：第三句是 $\Sp$ 与 Eisenstein 函子相容（intertwines）\ev{t=01:34:04}{b152}{high}{speaker_stated}。
+
+\subsection{推论：全忠实性与本质像}
+
+若 (7.1) 与 (7.2) 成立，讲者读出以下几件事。首先，特征 0 那边由 GLC 的等价可得：左伴随是一个商函子；等价地，原函子全忠实 \ev{t=01:35:44}{b153}{high}{speaker_stated}。更精细地，特征 $p$ 的 restricted Langlands 函子的本质像是
+\[
+\IndCoh_{\Nilp}\bigl(\LS^{\mathrm{rest},h}_{\cG}\bigr),
+\]
+其中 $\LS^{\mathrm{rest},h}_{\cG}\subseteq\LS^{\mathrm{rest}}_{\cG}$ 是「某个显式的连通分支并」\ev{t=01:36:24}{b154}{high}{speaker_stated}。原板的这一行是 low，且 $h$ 上标与包含/等号符号读不稳，故本稿只按口述记其大意 \ev{t=01:38:30}{YL05-B045}{low}{board_read}。由是，若限制到不可约局部系统，这些就是「Hecke eigensheaf 存在」的局部系统 \ev{t=01:37:04}{b155}{high}{speaker_stated}。同样带 low 的还有「全忠实 $\Leftrightarrow$ 某个 groupoid/quotient 陈述」等分句，本稿不用它们 （\texttt{B044}）。
+
+\subsection{证明哲学：Hecke eigensheaf 由特殊化得到}
+
+讲者给出这套推论的哲学：要在特征 $p$ 造一个 Hecke eigensheaf，可以取特征 0 的 Hecke eigensheaf 然后做 nearby cycles；难的是证明它非零，而这正是 serious wild ramification 进场的地方 \ev{t=01:37:52}{b156}{high}{speaker_stated}。他设想：若有混合特征的 singular support 理论，也许能直接证明非零；但那种理论目前主要处理沿特殊纤维的 ramification，而他从未在板上写过含混合特征 singular support 的公式 （\texttt{b157}）、\ev{t=01:38:50}{b158}{medium}{speaker_stated}。他还说，证明「Hecke eigensheaf 性质 $\Rightarrow$ singular support 幂零」用了 Saito 的很多理论以及 nearby/vanishing cycles，他很难在混合特征中把想要的理论公理化 （\texttt{b168}）、（\texttt{b169}）。这一整段是展望与困难陈述，本稿不把它当成已证命题。
+
+\paragraph{讲者的「梦想」：混合特征的 singular support.} 讲者为第二段画了一个图景：取一个 lives over $R_0$ 的对象，它的特征 0 纤维是想要的 Hecke eigensheaf、并且满足强 Hecke eigensheaf 性质；若还能证明它在混合特征中有相对意义下的幂零 singular support，就能推出它在 special fiber 上的限制非零。障碍是：此时处理的不是一条 proper smooth curve，而是 $\Bun_G$ 里的某个 wide open；相对 singular support 还没有现成理论。讲者说，证明「Hecke eigensheaf 性质 $\Rightarrow$ nilpotence」用到了 Saito 的 singular support 与 nearby/vanishing cycles，他很难以混合特征的语言把它公理化。这段是愿景，不是定理。
+
+\subsection{条件式的推论：读这些句子时要带的假设}
+
+讲者列出的「全忠实性」「本质像」「Eisenstein 相容」都是条件式的：它们是在假设 (7.1)（以及 (7.2) 的交换图）、并使用特征 0 的 GLC 等价之后的 formal consequences。引用它们时必须带着这个前提，不能说「本讲讲证明了特征 $p$ GLC 的函子全忠实」。原话在 b153 说的是「in characteristic 0, you get that this left adjoint is a quotient functor...」——那是指 GLC 的等价可用的一边；特征 $p$ 的一边由交换图读出的是期待。
+
+还要留意「左伴随存在」本身需要论证：讲者说「which you have to argue that it exists. Or you can pass to the dual functor.」（b153）。这说明这个全域函子不是从现成定理自动继承来的。板上 B044 的 groupoid 陈述只有 low，本稿不把它列为推论；它更像讲者对「全忠实」的另一种表述的尝试。对读者来说，最稳的记法是：条件 (7.1) 给出一个期待中的等价；若它有伴随，则伴随判据和本质像的描述是它形式上的后果。
+
+% ============================================================
+\section{证明机制：Poincaré sheaf、ULA 与对偶判据}\label{sec:proofidea}
+
+\subsection{主内容：Poincaré sheaf 与 ULA}
+
+讲者说，在几条断言里，「2)」也许是最简单的一个，能看出这些想法如何运作：其主内容就是特殊化把特征 0 的 Poincaré sheaf 送到特征 $p$ 的 Poincaré sheaf \ev{t=01:44:55}{b170}{high}{speaker_stated}。板书写的是 $\Sp(P_{\square,K})=P_{\square,k}$ 以及 $\mathrm{Stan}\colon P_{\square,R_0}$ is ULA$/R_0$——但 $P$ 的下标字形被遮、不可辨，账本用 $\square$ 占位并只给 low，所以本稿只说「讲者口述称之为 Poincaré sheaf」，不把 $P$ 的下标当作原文 \ev{t=01:47:00}{YL05-B046}{low}{board_read}。由于 Hecke 线性（讲者的说法：「这一切都非常线性」），交换图 (7.2) 的 commutativity 恰好就是「Poincaré 送到 Poincaré」（\texttt{b171}）。要证的实际上是：$R_0$ 上的这个 Poincaré sheaf 是 ULA over $R_0$ \ev{t=01:45:52}{b172}{high}{speaker_stated}。所谓 ULA（universally locally acyclic）是「局部常值」的一种形式 （\texttt{b137}）。
+
+\subsection{ULA 归约：Zastava 与 Schieder 的局部模型}
+
+讲者说这归结为若干 ULA 断言。其一：取 $j\colon\widetilde{\Bun}_P\leftrightarrow\Bun_P$（目标带 tilde 的符号，字形为花体，账本未定它是紧化还是别的记号），则
+\[
+\text{NTS:}\quad j_!\bigl(e_{\Bun_{P,R_0}}\bigr)\ \text{is ULA}/R_0,
+\tag{8.1}
+\]
+并使用 Zastava \ev{t=01:47:30}{YL05-B047}{medium}{board_read}、（\texttt{B048}）。讲者口述里把 $P$ 与 $B$ 的词换来换去（「不只 $B$，而是 $P$」），本稿按账本的 $P$ 写 （\texttt{b173}）。他解释：这些几何看似在曲线上是整体的，其实有曲线的局部模型（Zastava spaces）描述，盯着这些 local models 就能推出定理 （\texttt{b174}）、（\texttt{b175}）。
+
+另一条断言是
+\[
+\text{1) Show }\Delta_!e_{\Bun_{G,R_0}}\text{ is ULA over }R_0
+\tag{8.2}
+\]
+（\texttt{B049}）；口述里讲者说这是他最感兴趣的一条，并提到所用的是 Schieder 的 local models 变体 （\texttt{b176}）、（\texttt{b177}）。板读只到 low，本稿把 (8.2) 当作「要证的目标」，不当作已证事实。此处还有一些字迹过淡的步骤（例如对角线的紧化与 Euler characteristic 类论证）本稿不展开。
+
+\subsection{为什么这能 work：伴随判据}
+
+讲者说，这与开头的范畴讨论有关。设 $F\dashv G$（$F\colon\mathcal C\to\mathcal D$ 是左伴随，$G$ 是右伴随）。要证 $G$ 全忠实，等价于证明 $F$ 是商函子（localization）；等价地，counit
+\[
+FG\longrightarrow \operatorname{id}_{\mathcal D}
+\]
+是同构；若还有 $(\Rightarrow)$ 方向的「$FG\to\operatorname{id}$ 是 iso」，就得到全忠实 \ev{t=01:52:00}{YL05-B050}{medium}{board_read}、（\texttt{b179}）、\ev{t=01:51:14}{b180}{high}{speaker_stated}。讲者起初说成「identity of $C$」，随即被听众更正为「identity for $D$」；正确的 counit 属于目标范畴 $\mathcal D$，与 $F\colon\mathcal C\to\mathcal D$、$G\colon\mathcal D\to\mathcal C$ 的设定相符（\texttt{b180}）。板读的下标手写粘连，账本只记到 medium。这个判据的 Yoneda 证明见 \S\ref{sec:workbench} 的 W6。
+
+接下来是把对偶搬进来：取 $G$ 的对偶函子，把恒等元作用，可得到 $F\otimes G^\vee$ 作用于 $\operatorname{id}_{\mathcal C}$ 的一个对象；它对应端函子 $FG$，并且有一个典范映射 （\texttt{b181}）、（\texttt{b182}）。「我们想证它是同构」（\texttt{b183}）。讲者承认，真正做时还要证明「某个典范映射」是同构，这是「额外的精度」，他不在板上做 （\texttt{b185}）；这里也涉及 $(\Sp\otimes\Sp)$、$\Sp$ 的右伴随的对偶等对象 （\texttt{b184}）。
+
+\subsection{对偶、Gabber Künneth 与 coev 的 Hecke 显式}
+
+讲者给出的推理链是：$\Sp$ 与 Verdier 对偶交换 $\Rightarrow$ 也与 \textbf{miraculous duality} 交换 $\Rightarrow$ 某个显式函子就是 $\Sp$ 本身 \ev{t=01:56:30}{YL05-B052}{medium}{board_read}、\ev{t=01:55:57}{b186}{high}{speaker_stated}。这里 $\Sp$ 交换的是 Verdier 对偶（原帧 t=01:56:30 与 t=01:57:30 的板面清楚写 Verdier）；口述转写在这一段把词误听成 Fourier，本稿从板书 （\texttt{B052}）、\ev{t=01:57:30}{YL05-B053}{low}{board_read}。讲者随后说：Gabber 的 Künneth 公式告诉你，两个 $\Sp$ 的张量积是乘积的 $\Sp$ \ev{t=01:56:34}{b187}{high}{speaker_stated}；而原来的 coev 等于「某个 Hecke 函子（Beilinson projector）作用在 $\Delta_!e_{\Bun_G}$ 上」（\texttt{b187}）；ULA 性质则保证 $\Sp(\Delta_!e_{\Bun_G,K})=\Delta_!e_{\Bun_G,k}$ \ev{t=01:57:17}{b188}{high}{speaker_stated}。板上对应的 Gabber Künneth、$(\Sp^R)^\vee=\Sp$ 等一行只有 low 的骨架，本稿按口述给它大意，不用作精确公式 （\texttt{B053}）。
+
+讲者最后澄清：miraculous duality 就是他早先写下的 $\Shv_{\Nilp}(\Bun_G)$ 的那个自对偶；Verdier 对偶并没有在 $\Shv_{\Nilp}(\Bun_G)$ 上被说成「那个」自对偶 （\texttt{b189}）。他还说，$\Bun_G$ 上的 Verdier 对偶由于非拟紧而不好用；紧对象来自拟紧开集上的 $j_!$，对偶后变成 $j_*$ 类的东西——这一旁注转写有残片（medium），本稿不展开 （\texttt{b190}）。
+
+\subsection{证明的账目：哪些说出了，哪些还只是路线}
+
+把这一段可复核地压成一句话：\emph{若}接受 (8.1)、(8.2) 两条 ULA 输入，\emph{并}接受「$\Sp$ 与 Verdier/miraculous 对偶相容」「Gabber Künneth」「coev 的 Hecke/Beilinson 显式」，\emph{那么}由伴随判据可把 (7.1) 的等价化到「$\Sp$ 在 coev 上的比较映射是同构」；讲者说这个比较映射确实是他要证的，但「额外的精度」不在板上写 （\texttt{b185}）。这是证明的路线，不是一份填满所有细节的证明。（\texttt{B053}） 一行不能单独承担公式；本稿的 \S\ref{sec:boundary} 会把这些限定集中列一遍。
+
+\subsection{全忠实不等于等价}
+
+伴随判据只给「$G$ 全忠实」这一半。要得到 (7.1) 说的「等价」，还得证明本质像覆盖整个目标范畴（或把它刻画为某组连通分支的并，如 \S\ref{sec:spmain} 的 $\LS^{\mathrm{rest},h}$）。所以不要把推论里的「全忠实」误写成「已经是等价」。同理，「左伴随是商函子」是对应于「右伴随全忠实」的另一说法；它本身不保证右伴随本质满。
+
+从可复算的角度，这个判据只是一个 Yoneda 练习：$G$ 全忠实 $\iff$ 对每个 $D$，$\varepsilon_D\colon FGD\to D$ 是同构（W6）。它没有告诉我们 $\varepsilon$ 何时是同构；后者才是 ULA、对偶与 coev 比较的真正内容。讲者说「extra level of precision that I'm not going to do at the board」——这句话应当被读者当作清单：未完成的证书有 (i) 两条 ULA 输入（8.1）--（8.2），(ii) $\Sp$ 与对偶、Gabber Künneth 的相容（8.4），(iii) coev 比较映射的同构。缺哪一条，(7.1) 都只是期待。
+
+\subsection{读这一节时易混的五对记号}
+
+\begin{itemize}
+\item \textbf{$F$ 与 $G$.} $F\colon\mathcal C\to\mathcal D$ 是左伴随，$G\colon\mathcal D\to\mathcal C$ 是右伴随。判据说的是 $G$ 全忠实（不是自动说 $F$）；与此同时 $F$ 是商函子。
+\item \textbf{unit 与 counit.} unit $\operatorname{id}_{\mathcal C}\to GF$ 属于 $\mathcal C$；counit $FG\to\operatorname{id}_{\mathcal D}$ 属于 $\mathcal D$。讲者口述时曾把两边的名字说反，随即更正；本稿取更正后的 $\mathcal D$（\texttt{b180}）。
+\item \textbf{Verdier duality 与 miraculous duality.} 前者是 (3.5) 的通常配对；后者是 (3.3) 的 $\Shv_{\Nilp}(\Bun_G)$ 自对偶（\texttt{b189}）。讲者说 $\Sp$ 与前者交换，由此也与后者交换（\texttt{b186}）。
+\item \textbf{$\Sp$ 与 $\Sp^R$.} 讲者提到「取 $\Sp$ 的右伴随、再取对偶」之类的关系；板上 $(\Sp^R)^\vee=\Sp$ 一行只有 low。本稿只把它当作方向提示，不写成精确公式。
+\item \textbf{全忠实与等价.} 见上一小节：全忠实只给 Hom 的双射，等价还要求本质满。
+\end{itemize}
+
+% ============================================================
+\section{关键公式与结论速查}\label{sec:quick}
+
+本表只收正文中已加限定的公式；标「期待」者不是已证定理。置信指证据置信，不是真理程度。逐条时点见 claim 表。
+
+{\small
+\begin{longtable}{@{}p{0.245\linewidth}p{0.535\linewidth}p{0.14\linewidth}@{}}
+\toprule
+名称 & 公式／陈述与条件 & 证据 \\
+\midrule
+范畴迹 (2.1) & $\operatorname{tr}_{\mathcal C}(T)$ 是 $\Vect\xrightarrow{\mathrm{coev}}\mathcal C\otimes\mathcal C^\vee\xrightarrow{T\otimes\mathrm{id}}\mathcal C\otimes\mathcal C^\vee\xrightarrow{\mathrm{ev}}\Vect$；$\mathcal C$ 可对偶 & B007, B008 (med) \\
+循环性 (2.2) & $\operatorname{tr}_{\mathcal C}(ST)\simeq\operatorname{tr}_{\mathcal D}(TS)$，$T\colon\mathcal C\to\mathcal D$，$S\colon\mathcal D\to\mathcal C$ & B024 (high) \\
+函子性链 (2.3) & $F\dashv G$，$FT\Rightarrow SF$ 给 $\operatorname{tr}_{\mathcal C}(T)\to\operatorname{tr}_{\mathcal C}(TGF)=\operatorname{tr}_{\mathcal D}(FTG)\to\operatorname{tr}_{\mathcal D}(SFG)\to\operatorname{tr}_{\mathcal D}(S)$ & B026, B027 (med) \\
+紧对象给 $\operatorname{tr}(\alpha)$ (2.4) & $F\in\mathcal C^c$，$\alpha\colon F\to T(F)$ 给 $\operatorname{tr}(\alpha)\in\operatorname{tr}_{\mathcal C}(T)$；$\mathcal C=\Vect$ 时 $\operatorname{tr}(\mathrm{id})=e$ & B022 (high) \\
+张量积公式 (3.1) & $\Shv_{N,\nilp}(\Bun_G)^{\otimes 2}\simeq\Shv_{N,\nilp\times N,\nilp}(\Bun_G\times\Bun_G)$ & B013, B010 (high) \\
+自对偶的 evaluation (3.3) & $\Shv_{N,\nilp}(\Bun_G)\otimes\Shv_{N,\nilp}(\Bun_G)\to\Shv(\Bun_G)\xrightarrow{C_c^\bullet(\Bun_G)}\Vect$ & B013 (high), B015 (med) \\
+coev (3.4) & $\mathrm{coev}=\emb^R(\Delta_!e_{\Bun_G})$；$\emb^R$ 由显式 Hecke 函子给出 & B014 (med), b032 (high) \\
+Verdier 配对 (3.5) & $(F,G)\mapsto C^*(Y,F\otimes^!G)$，$F\otimes^!G=\Delta^!(F\boxtimes G)$，$F\otimes^*G=\Delta^*(F\boxtimes G)$ & B016, B017 (high) \\
+Frobenius 迹定理 (4.1) & $\operatorname{tr}_{\Shv_{N,\nilp}(\Bun_G)}(\Phi^*_{\Bun_G})\simeq\Fun_c(\Bun_G(\mathbb F_q))$；$k=\overline{\mathbb F}_q$，$X/\mathbb F_q$ & B020, B021 (high), B019 (med) \\
+Grothendieck 迹形式 & $F\in\mathcal C^c$，$\alpha\colon F\to T(F)$ 给 $\operatorname{tr}(\alpha)\in\operatorname{tr}_{\mathcal C}(T)$；Weil 层 $F\cong\Phi^*F$（nilp SS）$\mapsto$ 函数 & B022 (high) \\
+算术局部系统 (5.1) & $\LS^{\mathrm{arith}}_{\cG}=(\LS^{\mathrm{rest}}_{\cG})^{\Frob}=\{\sigma\mid\Frob(\sigma)\simeq\sigma\}$ & B028 (med) \\
+functor of points (5.2) & $S\to\LS^{\mathrm{rest}}_{\cG}\iff\Rep_{\cG}\to\Lisse(X)\otimes\QC(S)$（对称幺半、右 $t$-exact） & B029 (med) \\
+QCoh 迹 (5.4) & $\operatorname{tr}(\varphi^*,\QC(Y))\simeq\Gamma(Y^\varphi,\mathcal O_{Y^\varphi})$ & B031 (med) \\
+IndCoh 迹 (5.5) & $\operatorname{tr}(\varphi^!,\IndCoh(Y))\simeq\Gamma(Y^\varphi,\omega_{Y^\varphi})$ & b089 (high) \\
+谱侧结论 (5.6) & restricted GLC$/\mathbb F_q\Rightarrow\Fun_c(\Bun_G(\mathbb F_q))\simeq\Gamma(\LS^{\mathrm{arith}}_{\cG},\omega)$ & B032 (high) \\
+$\mathcal O\to\omega$ (5.7) & $\QC(\LS^{\mathrm{rest}}_{\cG})\hookrightarrow\IndCoh(\LS^{\mathrm{rest}}_{\cG})$；$\mathcal O_{\LS^{\mathrm{arith}}}\to\omega_{\LS^{\mathrm{arith}}}$「almost iso」 & B033 (med) \\
+$\Sp$ (6.3) & $\Sp=\Sp_{K\to k}\colon\Shv(Y_K)\to\Shv(Y_k)$，本质上是 nearby cycles & B039 (high) \\
+$\Sp$ 的性质 & $t$-exact；与 $D$、与 Hecke 函子相容；把 $\Shv_{\Nilp}$ 送到 $\Shv_{\Nilp}$ & B040, B041 (med), b134--b138 (high) \\
+主「定理」 (7.1) & $\Sp\colon\Shv_{\Nilp}(\Bun_{G,K})\to\Shv_{\Nilp}(\Bun_{G,k})$，原板：\emph{should be an equivalence?}；\textbf{期待，非已证} & B042 (med) \\
+本质像 & $\operatorname{Im}\simeq\IndCoh_{\Nilp}(\LS^{\mathrm{rest},h}_{\cG})$，某显式分支并；原板 low & b154 (high), B045 (low) \\
+Poincaré 主内容 & $\Sp(P_K)=P_k$（口述称 Poincaré sheaf）；$P_{R_0}$ is ULA$/R_0$；板上下标为 $\square$ 占位 & b170 (high), B046 (low) \\
+伴随判据 & $F\dashv G$：$G$ 全忠实 $\iff$ counit $FG\to\operatorname{id}$ 为同构 $\iff$ $F$ 是商函子 & B050 (med), b180 (high) \\
+对偶相容 & $\Sp$ 与 Verdier 对偶交换 $\Rightarrow$ 与 miraculous duality 交换 & B052 (med), b186 (high) \\
+Gabber Künneth & $\Sp_Y\otimes\Sp_Z\simeq\Sp_{Y\times Z}$；coev 来自 Hecke 函子/Beilinson 投影子作用在 $\Delta_!e_{\Bun_G}$ 上 & b187 (high), B053 (low) \\
+对偶范畴 & $\mathcal C=\operatorname{Ind}(\mathcal C^c)$，$\mathcal C^\vee=\operatorname{Ind}((\mathcal C^c)^{op})$；$\mathcal C=A$-mod 时 $\mathcal C^\vee=\mathrm{mod}\text{-}A$ & B005 (med) \\
+Hochschild 例 & $M\mapsto M\otimes_{A\otimes A^{op}}A=\HH_\bullet(A,M)$ 为 pairing；coev 为 $A$（$A$-双模） & B006 (med) \\
+Weil 层 $\to$ 函数 & $x\mapsto\operatorname{Tr}(\mathrm{Frob}_x\mid F_x)$，$x\in X(\mathbb F_q)$；常值层给 $1$ & b056 (high), W7 \\
+算术局部系统 & $\LS^{\mathrm{arith}}=(\LS^{\mathrm{rest}})^{\Frob}$；$\Rep^{\mathrm{cts}}(\mathrm{Weil}_X)$ & B028, B030 (med) \\
+$\Sp$ 的构造 & 有限系数：所有有限扩张的 nearby cycles 取直极限；再 usual game 到 $\overline{\mathbb Q}_\ell$ & b129, b130 (high) \\
+ULA 归约 & $j_!(e_{\Bun_{P,R_0}})$ 与 $\Delta_!e_{\Bun_{G,R_0}}$ 为 ULA$/R_0$（板读 low，口述） & B047, B048 (med), B049 (low), b176 (high) \\
+\bottomrule
+\end{longtable}}
+
+\noindent 未列入本表的句子（如「$\Sp$ 等价于 nearby cycles 的局部模型证明」「$\mathcal O\to\omega$ 在 quasi-smooth locus 上同构」）都在正文相应处有完整限定。带 low 的两行只提醒「讲者说过这个方向」，不能单独引用为定理。
+
+% ============================================================
+\section{推导工作台（整理者按）}\label{sec:workbench}
+
+本节的 W1--W9 全是整理者补的标准连接、定义级小例或自检。它们不是讲者在黑板上写的；每条都给出假设、量词与可复算的步骤。正文里凡标「整理者按」的，都是此处的缩写版。
+
+\subsection{W1：\texorpdfstring{$\Vect_{fd}$}{Vect-fd} 上的迹就是矩阵的迹}
+
+\textbf{假设}：$e$ 是域，$\mathcal C=\Vect_{fd}$（有限维 $e$-向量空间）。取基 $e_1,\dots,e_n$，对偶基 $e^1,\dots,e^n\in\mathcal C^\vee$。按定义 $\mathrm{coev}(1)=\sum_i e_i\otimes e^i$。若 $T(e_i)=\sum_j T_{ji}e_j$，则
+\[
+(T\otimes\operatorname{id})\Bigl(\sum_i e_i\otimes e^i\Bigr)
+=\sum_{i,j}T_{ji}\,e_j\otimes e^i
+\xrightarrow{\ \mathrm{ev}\ }\sum_{i,j}T_{ji}\,\delta_{ji}=\sum_i T_{ii}.
+\]
+所以 $\operatorname{tr}_{\mathcal C}(T)$ 就是矩阵 $(T_{ji})$ 的迹。两个立刻的核对：$\operatorname{tr}(\operatorname{id})=n=\dim\mathcal C$；$\operatorname{tr}(ST)=\sum_{i,j}S_{ij}T_{ji}=\operatorname{tr}(TS)$，这正是 (2.2) 的最简情形。\textbf{边界}：$n<\infty$ 前提不可省；无限维时 $\mathrm{coev}(1)=\sum_i e_i\otimes e^i$ 不是有限和，要换成「可对偶的」范畴的连续对偶。\textbf{来源}：B007/B008 的配方；b017/b018 的矩阵比喻。一个 $n=2$ 的数值例子：$T=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$，则 $\operatorname{tr}=1+4=5$；$T=\operatorname{id}$ 时得 $2$。
+
+\subsection{W2：\texorpdfstring{$A$-mod}{A-mod} 的 Hochschild 配对与 coev}
+
+\textbf{假设}：$A$ 是 $e$ 上结合代数（可为 DG 代数），$\mathcal C=A\text{-mod}$ 紧生成。对偶范畴为 $\mathcal C^\vee=\mathrm{mod}\text{-}A=A^{op}\text{-mod}$；配对把 $M\in A\text{-}\mathrm{bimod}=\mathcal C\otimes\mathcal C^\vee$ 送到
+\[
+M\ \longmapsto\ M\otimes_{A\otimes A^{op}}A=\HH_\bullet(A,M),
+\]
+即 $A$ 的、系数在 $M$ 中的 Hochschild 同调。coev 的像是「作为 $A$-双模的 $A$」——正则双模。取 $A=e$ 时 $A\otimes A^{op}=e$、$A\text{-bimod}=\Vect$、配对为 $M\mapsto M$、coev 为 $e$，正好回到 W1。也可看 $\HH_0(A,A)=A/[A,A]$ 作为「迹的像」的简单读数（$A$ 交换时等于 $A$）。例如 $A=e[x]/(x^2)$ 交换时 $\HH_0(A,A)\cong A$ 是二维的；这个二维空间与 W1 的「矩阵迹」是同一概念在非半单代数上的加强版。\textbf{来源}：B005/B006 的板读；b014/b015 的口述。
+
+\subsection{W3：迹的函子性链逐箭头}
+
+\textbf{假设}：$F\colon\mathcal C\to\mathcal D$ 有右伴随 $G$（且 $G$ 保余极限）；$T\in\End(\mathcal C)$，$S\in\End(\mathcal D)$；给定自然变换 $\theta\colon FT\Rightarrow SF$。记伴随的 unit 为 $\eta\colon\operatorname{id}_{\mathcal C}\to GF$，counit 为 $\varepsilon\colon FG\to\operatorname{id}_{\mathcal D}$。则 (2.3) 的四个箭头是：
+\[
+\begin{aligned}
+\operatorname{tr}_{\mathcal C}(T)
+&\xrightarrow{\ \operatorname{tr}_{\mathcal C}(\eta\circ T)\ }
+\operatorname{tr}_{\mathcal C}(TGF),\\
+\operatorname{tr}_{\mathcal C}(TGF)&=\operatorname{tr}_{\mathcal D}(FTG),\\
+\operatorname{tr}_{\mathcal D}(FTG)&\xrightarrow{\ \operatorname{tr}_{\mathcal D}(\theta G)\ }
+\operatorname{tr}_{\mathcal D}(SFG),\\
+\operatorname{tr}_{\mathcal D}(SFG)&\xrightarrow{\ \operatorname{tr}_{\mathcal D}(\varepsilon)\ }
+\operatorname{tr}_{\mathcal D}(S).
+\end{aligned}
+\]
+第一步用 $\eta_G\colon\operatorname{id}\to GF$ 作用在 $T$ 后得 $T\to TGF$；第二步就是循环性 (2.2)（把 $T$、$FG$ 换个次序）；第三步把 $\theta G\colon FTG\to SFG$ 代入；第四步是自然变换 $S\varepsilon\colon SFG\to S$，因为 $\varepsilon\colon FG\to\operatorname{id}_{\mathcal D}$。\textbf{边界}：若只有 $F$ 与 $G$ 的伴随而没有 intertwiner，链不能开始；B025 那张被手遮的图只作定位。\textbf{来源}：B024（循环性 high）、B026/B027（链 medium）、b069--b074 的口述解释。
+
+\subsection{W4：紧对象为什么给 trace 的一个元素}
+
+\textbf{假设}：$\mathcal C$ 是可展示的 $e$-线性 DG 范畴，$F\in\mathcal C^c$，$T\in\End(\mathcal C)$，$\alpha\colon F\to T(F)$。考虑函子 $\Phi_F\colon\Vect\to\mathcal C$，$V\mapsto V\otimes F$。紧性等价于 $\Phi_F$ 保余极限，因而有右伴随。$\alpha$ 直接给出自然变换
+\[
+\Phi_F\ \Longrightarrow\ T\circ\Phi_F,\qquad V\otimes F\mapsto V\otimes\alpha.
+\]
+在 (2.3) 中取源范畴 $\Vect$、目标范畴 $\mathcal C$、源端函子 $\operatorname{id}_{\Vect}$、目标端函子 $T$，便得
+\[
+\operatorname{tr}_{\Vect}(\operatorname{id})=e\ \longrightarrow\ \operatorname{tr}_{\mathcal C}(T).
+\]
+它的像就是 $\operatorname{tr}(\alpha)$。若用 $F=e$（即 $T=\operatorname{id}$），这个元素就是 $\operatorname{tr}(\operatorname{id})$；在 W1 中 $\operatorname{tr}(\operatorname{id})=n$。\textbf{边界}：$F$ 必须紧；非紧对象（如 $\Bun_G$ 的常值层）不落入这个手段——讲者说它「不落入形式主义」（\texttt{b075}）（此 low 句只作旁注，不作依据）。\textbf{来源}：B022；b052--b054；b073/b074。
+
+\subsection{W5：QCoh 迹的固定点公式}
+
+\textbf{假设}：$Y$ 是 $k$ 上足够好的（拟紧拟分离的导出）叠，$\varphi\colon Y\to Y$ 是自同态。$QCoh(Y)$ 的自对偶 evaluation 可写为 $\langle F,G\rangle=\Gamma(Y,F\otimes^L G)$，其 coev 的核是 $\Delta_*\mathcal O_Y$。把 (2.1) 的复合写成
+\[
+\operatorname{tr}(\varphi^*,\QC(Y))
+=R\Gamma\Bigl(Y,\ \Delta^*(\operatorname{id}\times\varphi)^*\Delta_*\mathcal O_Y\Bigr).
+\]
+由基变换（图与对角线的拉回是固定点），
+\[
+\begin{array}{ccc}
+Y^\varphi&\longrightarrow&Y\\
+\downarrow&&\downarrow^{\scriptstyle(\operatorname{id},\varphi)}\\
+Y&\xrightarrow{\ \Delta\ }&Y\times Y
+\end{array}
+\qquad\Rightarrow\qquad
+\operatorname{tr}(\varphi^*,\QC(Y))\simeq R\Gamma(Y^\varphi,\mathcal O_{Y^\varphi}).
+\]
+在特征零系数、$Y$ 的光滑性足够时把 $R\Gamma$ 写成 $\Gamma$。\textbf{小例（有限集）}：若 $Y$ 是有限集、$\varphi$ 是置换，则 $\QC(Y)=\Vect^Y$，$\varphi^*$ 是置换矩阵；它的迹（W1）等于固定点数 $|Y^\varphi|=\dim\Gamma(Y^\varphi,\mathcal O)$。$\IndCoh$ 的版本把 $\mathcal O$ 换成 $\omega$（(5.5)）：同一基变换。两个两点集的例子：$Y=\{a,b\}$、$\varphi$ 交换 $a,b$，则置换矩阵 $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ 的迹是 $0=|Y^\varphi|$；若 $\varphi=\operatorname{id}$，迹是 $2$，等于 $\dim\Gamma(Y,\mathcal O)$。\textbf{来源}：B031（medium）、b087--b089；这里的基变换骨架是整理者按。
+
+\subsection{W6：伴随判据的证明}
+
+\textbf{陈述}：$F\dashv G$（$F\colon\mathcal C\to\mathcal D$，$G\colon\mathcal D\to\mathcal C$，两边都是可展示的 $e$-线性 DG 范畴）时，
+\[
+G\text{ 全忠实}\iff \varepsilon\colon FG\to\operatorname{id}_{\mathcal D}\text{ 是自然同构}
+\iff F\text{ 是商函子（localization）}.
+\]
+\textbf{证明}：对 $D,D'\in\mathcal D$，由伴随有
+\[
+\Hom_{\mathcal D}(GD,GD')\cong\Hom_{\mathcal C}(FGD,D').
+\]
+在右边，$G$ 给出的映射 $\Hom_{\mathcal D}(GD,GD')\to\Hom_{\mathcal C}(D,D')$ 在伴随下就是把 $f\colon D\to D'$ 送到 $f\circ\varepsilon_D$（先用 counit 再 $f$）；因此 $G$ 全忠实当且仅当「与 $\varepsilon_D$ 复合」$\Hom_{\mathcal C}(D,D')\to\Hom_{\mathcal C}(FGD,D')$ 对所有 $D,D'$ 都是同构。由 Yoneda，这等价于每个 $\varepsilon_D\colon FGD\to D$ 都是同构。$F$ 是商函子（localization）与右伴随 $G$ 全忠实是同义的（这是定义）。\textbf{边界}：这里只用到标准的伴随--Yoneda 论证，不依赖 (7.1) 的真假。\textbf{来源}：B050（medium）；b180/b181 的口述。注意口述先误说 identity of $C$、随即更正为 identity of $D$；正确的 counit 属于 $D$。
+
+\subsection{W7：Weil 层的逐点迹}
+
+\textbf{假设}：$X/\mathbb F_q$ 是光滑曲线，$\mathcal F$ 是 $X$ 上的 lisse $\overline{\mathbb Q}_\ell$-Weil 层——数据是 lisse 层 $\mathcal F$ 加一个同构 $\alpha\colon\mathcal F\simeq\Phi_X^*\mathcal F$。对每个 $x\in X(\mathbb F_q)$，$\Phi_X$ 在 stalk $\mathcal F_x$ 上给出一个 $e$-线性自同构，于是令
+\[
+f_{\mathcal F}(x):=\operatorname{Tr}\bigl(\alpha_x\mid \mathcal F_x\bigr).
+\]
+这就是 (4.1) 右端的一个函数（$\overline{\mathbb Q}_\ell$ 值）。\textbf{核对}：若 $\mathcal F=\underline e$ 是常值层、$\alpha=\operatorname{id}$，则 $f\equiv1$。若 $x$ 是闭点而非 $\mathbb F_q$-点，则应在相应次数的 Frobenius 下取迹；本稿只用 $X(\mathbb F_q)$ 的表述。\textbf{边界}：这是 Grothendieck 迹公式的定义级读法，不是讲者板书的公式；讲者的口述 b056 只给「取 Frobenius 的迹得函数」。\textbf{来源}：B022、b056。
+
+\subsection{W8：天真 vs 真 coev 的差}
+
+若把 (3.4) 的 $\emb^R$ 去掉，则用 $\mathrm{coev}=\Delta_!e_{\Bun_G}$ 的线图会是：把 $\Phi^*$ 作用到一个因子 → 沿 Frobenius 图的 pushforward → evaluation（tensor 后取紧支撑上同调）→ 由基变换
+\[
+\operatorname{tr}^{\mathrm{naive}}(\Phi^*)\ \simeq\
+C_c^*\bigl(\Bun_G(\mathbb F_q),\overline{\mathbb Q}_\ell\bigr)
+\ \simeq\ \Fun_c\bigl(\Bun_G(\mathbb F_q)\bigr).
+\]
+第一个等号是讲者口述的基变换；第二个等号是因为系数为特征零、空间是离散点集，紧支撑上同调集中在次数 $0$。真正要算的是 $\emb^R(\Delta_!e_{\Bun_G})$ 给出的迹；讲者说这两个操作的 gap 由 C. Xue 的定理填补。\textbf{边界}：本小节是「为什么天真计算会得到显然的答案」的说明，不把 naive 的线图当作定理的证明。\textbf{来源}：B014、B020--B023、b057--b060。
+
+\subsection{W9：\texorpdfstring{$G=\{1\}$}{G=1} 的退化核对}
+
+取 $G=\{1\}$，则 $\Bun_G=\pt$、$\Shv_{\Nilp}(\Bun_G)=\Shv(\pt)=\Vect$、$\Phi=\operatorname{id}$。按 W1（把 $\Vect$ 换为其有限维紧生成版本）$\operatorname{tr}_{\Vect}(\operatorname{id})=e$；右端 $\Fun_c(\pt)=e$。故 (4.1) 在 $G=\{1\}$ 时两边都是 $e$。这是一次定义级核对（检查 「$k$、$\Phi$、$\Fun_c$」的条件是否用对），不是对一般 $G$ 的证明。\textbf{来源}：B007/B020/B021 的读数与整理者计算。
+
+% ============================================================
+\section{边界、问答与未决}\label{sec:boundary}
+
+\subsection{特征 \texorpdfstring{$p$}{p} GLC 的边界：partial progress}
+
+讲者自己把这一段称为特征 $p$ 的 GLC 的 \textbf{partial progress}，并注明与 D. Gaitsgory 合作 （\texttt{B034}）。他不是在宣布 GLC 已证：$p$ 只被说成「mildly large」而无定量 （\texttt{b143}）；$\Sp$ 的「主定理」原板带问号（\S\ref{sec:spmain}）；若干推论（全忠实性、本质像）的板读是 low，主要靠口述 （\texttt{B045}）。
+
+讲者还说：对 $p$ 加上温和限制后，由上面的论证可以得到该陈述的一个 \textbf{weak version}——在 $\LS^{\mathrm{arith}}$ 中只取几何上落在指定分支的那些分量，而「这仍然是一个猜想」\ev{t=02:06:23}{b206}{high}{speaker_stated}。他给出的方向是：得到了完整的「自守 $\to$ Galois」方向，但没有「Galois $\to$ 自守」方向；给你一个 Weil 群的不可约表示，他不知道是否有相应的自守函数 \ev{t=02:07:15}{b208}{high}{speaker_stated}。他甚至说，结果只从上方界住自守形式的重数，而不是从下方 （\texttt{b214}）。
+
+\subsection{算术局部系统的几何}
+
+问答里有人问：$\LS^{\mathrm{arith}}$ 还是不是形式幂级数那类的叠？讲者说，取 Frobenius 不动点后，形式方向的坐标被 contracting 掉，这个叠其实是 quasi-compact 的 Artin 叠：只有有限多个连通分支，每个分支不再是「形式」的 \ev{t=02:01:18}{b195}{high}{speaker_stated}、（\texttt{b196}）。这一步用到权（weights）的理论 （\texttt{b194}）。
+
+讲者接着描述切复形：restricted 局部系统的叠是 quasi-smooth 的，切复形的次数在 $-1,0,1$（曲线上的 cohomological amplitude 为 $2$）；算术局部系统「像一个三维流形」，次数在 $-1,0,1,2$ \ev{t=02:02:30}{b198}{high}{speaker_stated}。多出的次数 $2$ 来自 Weil 群、系数在 adjoint 表示中的三阶 Galois 上同调 $H^3$；这些点是几何中最坏的点 \ev{t=02:02:54}{b199}{high}{speaker_stated}。有人问它是不是如预期由切复形的行列式（determinant of the cotangent complex）给出；讲者说不是——若如此就会是平凡的（\texttt{b197}）。
+
+\subsection{对偶化层的非 Gorenstein 边界}
+
+由上面的切复形，讲者说：$\mathcal O\to\omega$ 在 quasi-smooth locus 上是同构的 （\texttt{b199}）；但一般不是同构。他给了一个 toy model：$\operatorname{Spec}\operatorname{Sym}(e[-2])$（一个余次数 $-2$ 的生成元的对称代数）（\texttt{b200}）。它的对偶化复形看起来像一条向正方向无限延伸的 Jordan 链，非常非 Gorenstein （\texttt{b201}）。
+
+讲者还说：在「打孔曲线」的情形（相对 puncture 的局部系统）差别很大：$\mathcal O$ 向左边无限延伸但上有界，$\omega$ 下有界但向右无界，cone 是双无边界的复形 （\texttt{b204}）、（\texttt{b205}）。相对 dualizing complex 与 base 的选择有关，不是把 $\omega$ 换成一个更好的东西就能一了百了 （\texttt{b202}）、（\texttt{b203}）。
+
+\subsection{已知情形：\texorpdfstring{$GL_n$}{GL-n} 与 excursion algebra}
+
+有人问：对 $GL_n$ 怎样？讲者说 $GL_n$ 可以，有两套说法：Lafforgue 的，以及 Frenkel--Gaitsgory--Vilonen 的 （\texttt{b209}）。他还提到：在特征 $p$，Hecke eigensheaf 的\emph{存在性}对 $GL_n$ 已知（Frenkel--Gaitsgory--Vilonen），这给出该情形下完整的 restricted 几何 Langlands——不仅是函数层面的反映 （\texttt{b210}）。对一般约化群，你需要对群及其所有 Levi 子群都有相应的东西 （\texttt{b211}）。
+
+讲者还强调 excursion algebra 与 Hecke 代数的区别：对无分歧的尖点形式，它在 excursion algebra 特征值下「只差标量地被决定」——这类陈述过去只对 $GL_n$ 知道 （\texttt{b212}）、（\texttt{b213}）。本稿按原话记录这一「已知情形」的边界，不把它推广到所有约化群。
+
+\subsection{opers、D-module 与「明天再讲」}
+
+问答末尾有人问有没有 opers 的类比。讲者说，在 étale 世界我们不知道 opers 是什么：在 D-module 世界你把真空表示局部化，得到的是微分算子层；「这个 story 在经典自守形式里没有类比，本来也不应有」（\texttt{b216}）。他补充说，D-module 的疯狂故事可以经比较定理推出经典自守形式的结论 （\texttt{b217}）。另一段问答里，他把「更深入的内容」推到次日的 introduction（板上确认最后仍是推论与本质像的那块板，无新公式；他说「tomorrow」指下一讲）（\texttt{B055}）。
+
+\subsection{未决清单}
+
+\begin{enumerate}
+\item \textbf{$\Sp$ 在 $\Shv_{\Nilp}$ 上是否为等价}：原板带问号（7.1）；本讲没有证。U LA 归约与伴随判据也只到「说出要证什么」（\texttt{b185}）。
+\item \textbf{特征 $p$ 的 GLC}：只有 partial progress；$p$ 的范围无定量；需要 Hecke eigensheaf 的存在性与非零性 （\texttt{b156}）。
+\item \textbf{混合特征的 singular support}：讲者说他从未在板上写过含混合特征 singular support 的公式；Saito 的理论主要处理沿特殊纤维的 ramification （\texttt{b158}）、（\texttt{b157}）。
+\item \textbf{wild ramification}：$\Sp$ 的结论只对温和的 $p$；wild 处的非零性是难处（\S\ref{sec:spmain}）。
+\item \textbf{$\mathcal O\to\omega$ 的差}：只在 quasi-smooth locus 上同构；一般不是同构，且 $\omega$ 可能非 Gorenstein（\S\ref{sec:boundary}）。
+\item \textbf{一般约化群的已知性}：只有 $GL_n$ 等少数情形已知；一般群的「自守 $\to$ Galois」方向尚不完整。
+\end{enumerate}
+
+% ============================================================
+\section{记号与术语小表}\label{sec:terms}
+
+{\small
+\begin{longtable}{@{}p{0.20\linewidth}p{0.38\linewidth}p{0.35\linewidth}@{}}
+\toprule
+记号/术语 & 简释 & 出处与注意 \\
+\midrule
+$k$，$e$，$\overline{\mathbb Q}_\ell$ & $k=\overline{\mathbb F}_p$；$e=\overline{\mathbb Q}_\ell$；$\Shv$ 总指 $\overline{\mathbb Q}_\ell$-层 & B002，high \\
+$\Shv_{N,\nilp}(\Bun_G)$ & $\Bun_G$ 上奇异支撑落在幂零锥中的层 & 板读 $N,\nilp$；讲者有时简写 $\Shv_{\Nilp}$ \\
+$\mathcal C^\vee$ & 可对偶范畴的对偶：$\operatorname{Ind}((\mathcal C^c)^{op})$ & B005 \\
+$\operatorname{tr}_{\mathcal C}(T)$ & (2.1) 的 coev--$(T\otimes\mathrm{id})$--ev 复合 & B007/B008，medium \\
+$\HH_\bullet(A,M)$ & Hochschild 同调；$A$-双模 $M$ 的配对值 & B006，medium \\
+$\emb$，$\emb^R$ & 嵌入 $\Shv_{N,\nilp\times N,\nilp}\hookrightarrow\Shv$ 及其右伴随（显式 Hecke 函子） & B014，medium；b032 high \\
+$\Delta$，$e_{\Bun_G}$ & 对角线；常值层 & B014 \\
+$\operatorname{tr}(\alpha)$ & 紧对象 $F\in\mathcal C^c$、$\alpha\colon F\to T(F)$ 给出的 trace 的元素 & B022，high \\
+$\Fun_c(\Bun_G(\mathbb F_q))$ & $\mathbb F_q$-点集上有限支撑的 $\overline{\mathbb Q}_\ell$-值函数 & B021，high \\
+$\Phi_X$，$\Phi^*_{\Bun_G}$ & 几何 Frobenius 与其拉回 & B019，medium \\
+$\LS^{\mathrm{rest}}_{\cG}$，$\LS^{\mathrm{arith}}_{\cG}$ & restricted 局部系统叠；它的 Frobenius 不动点（= 算术局部系统） & B028，medium \\
+$\Rep_{\cG}$，$\Lisse(X)$ & 对偶群的表示范畴；$X$ 上的 lisse 层 & B029，medium \\
+$\omega$ & 对偶化层；$\IndCoh$ 迹中用在固定点上的那一个 & B032/B033，medium--high \\
+$\IndCoh_{\Nilp}$ & nilpotent 支撑的 ind-coherent 层 & 板读 $\IndCoh_{\Nilp}$ \\
+$R_0,K_0,K,R$ & $W(k)$，其分式域，其代数闭包，$K$ 的整数环 & B035，medium \\
+$\Sp=\Sp_{K\to k}$ & 特殊化函子，本质上是 nearby cycles & B039，high \\
+ULA & universally locally acyclic，局部常值性的一种形式 & b136/b137，high \\
+$\varphi,\varphi^*,\varphi^!$ & 自同态；其拉回/六函子式的 shriek 拉回 & B031；b089 \\
+$FG\to\operatorname{id}$ & 伴随对 $F\dashv G$ 的 counit；$G$ 全忠实的判据 & B050，medium；b180 \\
+$p$ 「mildly large」 & 只定性、无定量下界 & b143，high \\
+\bottomrule
+\end{longtable}}
+
+\paragraph{几个术语的短释.}
+\begin{itemize}
+\item \emph{可对偶}：范畴 $\mathcal C$ 带有 evaluation $\mathcal C\otimes\mathcal C^\vee\to\Vect$ 与 coev $\Vect\to\mathcal C\otimes\mathcal C^\vee$，满足 zig-zag 恒等式；有限维向量空间是基本例子。
+\item \emph{紧对象}：$F\in\mathcal C$ 使 $\Hom(F,-)$ 与滤过余极限交换；在 $\Shv$ 里大致是「有限构造」。紧性是「$\operatorname{tr}(\alpha)$」与「$\Fun_c$」两处呼应的范畴根源。
+\item \emph{singular support}：控制层局部不消失的余切方向；$\Shv_{N,\nilp}$ 是它落在幂零锥中的层。讲者说这一理论在 Künneth 型强定理里不可取代。
+\item \emph{$\IndCoh$ 与 $\omega$}：ind-coherent 层及其对偶化层；在奇异叠上比 $\QC$ 更自然。讲者说 $\mathcal O\to\omega$ 只「几乎」同构，差表达 Langlands 的微妙处。
+\item \emph{ULA}：universally locally acyclic；对基变换到每一点的几何纤维都局部无环，口语上就是「局部常值」的一种强形式。
+\end{itemize}
+
+\paragraph{前后讲联系.} 本讲是同一黑板系列的第 5 段（\texttt{BV1CpQPByE9d} p=5）。同系列上一段（p=4，本仓 BLK-019）讲的是 de Rham 几何 Langlands 的证明大纲；本讲把战场换到特征 $p$：所需的 $\Bun_G$、$\Shv_{\Nilp}$、restricted 局部系统、Hecke 函子、$\IndCoh$ 等概念都是前几讲已经引入的（讲者在本讲多次说「I defined it in the first lecture」（\texttt{b081}））。下一讲（讲者说的「tomorrow」）会把今天推到 introduction 的内容展开 （\texttt{B055}）。正文不需要读者读过前几讲：首次出现的概念都在本稿就地解释。
+
+% ============================================================
+\section{自测（整理者编写，非讲者原题）}\label{sec:selftest}
+
+以下问题由整理者据正文编写，用于复习；不是讲者在课上出的题。参考答案只给要点。
+
+\begin{enumerate}
+\item 写出范畴迹 $\operatorname{tr}_{\mathcal C}(T)$ 的定义式，并在 $\mathcal C=\Vect_{fd}$ 上验证它等于矩阵的迹。\\[1pt]
+\textit{要点：}$\Vect\xrightarrow{\mathrm{coev}}\mathcal C\otimes\mathcal C^\vee\xrightarrow{T\otimes\mathrm{id}}\mathcal C\otimes\mathcal C^\vee\xrightarrow{\mathrm{ev}}\Vect$；取基 $e_i$ 与对偶基 $e^i$，$\mathrm{coev}(1)=\sum e_i\otimes e^i$，$T(e_i)=\sum_jT_{ji}e_j$，得 $\sum_i T_{ii}$（W1）。
+
+\item 叙述迹的循环性，并说明函子性链 (2.3) 的四个箭头各用什么。\\[1pt]
+\textit{要点：}$\operatorname{tr}_{\mathcal C}(ST)\simeq\operatorname{tr}_{\mathcal D}(TS)$；四步分别是 unit $\operatorname{id}\to GF$、循环性、intertwiner $FT\Rightarrow SF$、counit $FG\to\operatorname{id}$（W3）。
+
+\item 叙述 AGKRRV 的两条定理；evaluation 与 coev 各是什么？\\[1pt]
+\textit{要点：}张量积公式 (3.1) 与典范自对偶 (3.3)；evaluation 是通常张量后取 $C_c^\bullet(\Bun_G)$；coev $=\emb^R(\Delta_!e_{\Bun_G})$，$\emb^R$ 由显式 Hecke 函子给出。
+
+\item 写出 Frobenius 迹定理；如果把 coev 里的 $\emb^R$ 换成 $\Delta_!e$ 会得到什么，为什么这不算证明？\\[1pt]
+\textit{要点：}$\operatorname{tr}_{\Shv_{N,\nilp}(\Bun_G)}(\Phi^*_{\Bun_G})\simeq\Fun_c(\Bun_G(\mathbb F_q))$；天真计算得 $C_c^*(\Bun_G(\mathbb F_q))$（= 紧支撑函数）；真正的 coev 是 $\emb^R(\Delta_!e)$，两者之差由 C. Xue 的 shtuka 上同调局部常值定理补（W8）。
+
+\item 为什么右端是 $\Fun_c$（有限支撑）而不是全体函数？\\[1pt]
+\textit{要点：}$\Bun_G$ 的紧对象来自拟紧开集上的 $j_!$ 扩张，所以对应函数只支撑在有限集上；这是「紧支撑」与「紧对象」的呼应（b076/b077）。
+
+\item 定义 $\LS^{\mathrm{arith}}_{\cG}$ 与 $\LS^{\mathrm{rest}}_{\cG}$ 的 functor of points；写出 $\QC$ 与 $\IndCoh$ 的 Frobenius 迹公式。\\[1pt]
+\textit{要点：}$\LS^{\mathrm{arith}}_{\cG}=(\LS^{\mathrm{rest}}_{\cG})^{\Frob}$；$S\to\LS^{\mathrm{rest}}_{\cG}\iff\Rep_{\cG}\to\Lisse(X)\otimes\QC(S)$（对称幺半、右 t-exact）；$\operatorname{tr}(\varphi^*,\QC)\simeq\Gamma(Y^\varphi,\mathcal O)$，$\operatorname{tr}(\varphi^!,\IndCoh)\simeq\Gamma(Y^\varphi,\omega)$。
+
+\item 写出 (5.6) 并说明「$\mathcal O\to\omega$ is almost an iso」是什么意思、边界在哪里。\\[1pt]
+\textit{要点：}restricted GLC$/\mathbb F_q\Rightarrow\Fun_c(\Bun_G(\mathbb F_q))\simeq\Gamma(\LS^{\mathrm{arith}}_{\cG},\omega)$；$\mathcal O\to\omega$ 是一个映射，不是同构；在 quasi-smooth locus 上同构，一般差很大（非 Gorenstein）。
+
+\item $\Sp$ 是什么？它有哪些性质？为什么「$\Sp$ 是 $\Shv_{\Nilp}$ 上的等价」要打问号？\\[1pt]
+\textit{要点：}$\Sp$ 本质上是 nearby cycles，有限系数由直极限构造；$t$-exact、与 Verdier/hecke 相容、保 $\Shv_{\Nilp}$；主定理板书写「should be an equivalence?」，只是期待，尚无证明。
+
+\item 证明机制里的三步各是什么：Poincaré sheaf 的 ULA、伴随判据、Verdier/miraculous duality？\\[1pt]
+\textit{要点：}$\Sp(P_K)=P_k$ 与 $P_{R_0}$ ULA/$R_0$；由 $F\dashv G$ 时 $G$ 全忠实 $\iff FG\to\operatorname{id}$ iso；$\Sp$ 与 Verdier 对偶交换，故与 miraculous duality 交换，再用 Gabber Künneth 与 coev 的 Hecke 显式、ULA 推过去。
+
+\item 举出三条本讲的边界或未决。\\[1pt]
+\textit{要点（任三条即可）：}仅是 partial progress；$p$ 只「mildly large」；主定理带问号；wild ramification 与非零性；混合特征 singular support 未建立；$\mathcal O\to\omega$ 一般不同构；一般约化群只知 $GL_n$ 等情形；opers 在 étale 世界没有类比。
+\end{enumerate}
+
+% ============================================================
+\section{证据与可信度说明}\label{sec:evidence}
+
+\subsection{两个账本的规模与读法}
+
+口述账本 220 块（\texttt{b001}--\texttt{b220}），覆盖 0.0--8028.21 s，共 12189 raw words；其中 retained 71、corrected 104、uncertain 45，confidence 为 high 166、medium 46、low 8。口述部分\textbf{只做文本校读、没有回听}，因而所有引语都是「据转写校订稿」而非逐字稿。有一处 chunk 边界重叠（\texttt{b100}$\to$\texttt{b101}，3600 s 接缝，0.99 s），有 7 处 $>8$ s 的空隙（最大 24.22 s）；本稿不拿空隙补内容。
+
+板书账本 58 条（\texttt{YL05-B001}--\texttt{B058}），时点 120.0--8032.0 s，主题 12 个；confidence 为 high 17、medium 31、low 10。每条的时点都取自实际解码帧的 PTS（不是请求时间）；原帧名 \texttt{tHHMMSS\_mmm} 与 $t$ 一致。讲者身份与所属机构待核；本稿不写实名。
+
+\subsection{短号、时点与回查}
+
+正文短号 \texttt{B020} 的完整号是 \texttt{YL05-B020}，时点是账本 \texttt{t\_str}；\texttt{b056} 的时点是 \texttt{t\_start} 向下取整到秒。两者都在 \texttt{source/deep/claim\_evidence.tsv} 有 \texttt{t\_refs}、\texttt{evidence\_ids}、\texttt{provenance}、\texttt{confidence} 全行。要核对某句：先按短号在 claim 表找到行，再用其 \texttt{t\_refs} 回原片；板书另可按账本 \texttt{frame\_local\_or\_page} 查原帧（原帧仅在 \texttt{\_local}，不公开）。
+
+\subsection{哪些证据只有中等或低置信}
+
+\textbf{medium 的板读}（照账本使用，不升格）：\texttt{B005}--\texttt{B008}（范畴的迹与 monoidal 细节）、\texttt{B014}（coev 的 $\emb^R$）、\texttt{B019}（$X(\mathbb F_q)=X^\Phi$，遮挡）、\texttt{B026}/\texttt{B027}（迹函子性链）、\texttt{B028}--\texttt{B031}（rest/arith 上标与迹公式）、\texttt{B033}（$\mathcal O\to\omega$）、\texttt{B035}--\texttt{B037}（$R_0,K_0,K,R$、整模型、Lisse 图）、\texttt{B040}/\texttt{B041}（$\Sp$ 的性质）、\texttt{B042}（带问号的主定理）、\texttt{B047}/\texttt{B048}（ULA 归约）、\texttt{B050}（伴随判据）、\texttt{B052}（Verdier 交换）、\texttt{B055}/\texttt{B056}（收尾板面）。\\[1pt]
+\textbf{low 的板读}（只定位，不作公式依据）：\texttt{B018}（Verdier 的抽象 coev 图）、\texttt{B025}（迹函子性的方图）、\texttt{B038}（restricted 局部系统的比较）、\texttt{B043}（交换图骨架）、\texttt{B044}（全忠实性的 groupoid 陈述）、\texttt{B045}（本质像）、\texttt{B046}（$P_\square$ 与 ULA）、\texttt{B049}（$\Delta_!e$ 的 ULA）、\texttt{B053}（Gabber Künneth 一行）、\texttt{B054}（对偶图）。\\[1pt]
+\textbf{low 的口述块}（不独立支撑结论）：\texttt{b065}、\texttt{b075}、\texttt{b133}、\texttt{b163}、\texttt{b178}、\texttt{b193}、\texttt{b215}、\texttt{b218}。本稿只在旁注或不用。\\[1pt]
+\textbf{特别提醒}：\texttt{b060} 是 medium uncertain；\texttt{b051} 的「模系数也预期可以」是 \texttt{speaker\_speculation}；\texttt{b124}（wild 处 $\mathbb F_p$ 系数的例子）是 medium 且转写残缺；\texttt{b190}（$\Bun_G$ 的 Verdier 对偶）是 medium；\texttt{b194}（算术局部系统的 quasi-compact 性）是 medium；\texttt{b216}（opers）是 medium uncertain。
+
+\subsection{一处口述/板书冲突：Verdier 不是 Fourier}
+
+在讲 $\Sp$ 与对偶的交换时，\texttt{b186} 的自动转写把词听成「Fourier duality」；但 t=01:56:30 与 t=01:57:30 的原帧板面清楚写着 \textbf{Verdier duality}，接着才是「also commutes w/ Miraculous duality」（\texttt{B052}）、（\texttt{B053}）。本稿从板书，作 Verdier。另一个需要提醒的占位：\texttt{B046} 的 $P_{\square}$ 中 $\square$ 不是原文符号，是账本对不可识下标的占位；口述 b170 说它是 Poincaré sheaf。再有：\texttt{B042} 的问号照录，不删。
+
+\subsection{出处与黑箱一览}
+
+讲者明确引用而非证明的结果：AGKRRV 的 $\Shv_{N,\nilp}$ 张量积与自对偶（作者名见板书）；C. Xue 的 shtuka 上同调局部常值（B023，b060）；Fontaine--Lafforgue 的 excursion operators（b060）；Beraldo--Lin--Reeves 的 $\IndCoh_{\Nilp}$ 迹同构（b090）；Grothendieck 的特殊化（B037、b119/b120）；Gabber Künneth（b187）；Saito 的 singular support（b158、b168）；Schieder/Zastava 的局部模型（b173--b177）；Beilinson 投影子（b187 的「Beilinson projector」，口述 \texttt{Belinson} 之类听误）。外部标准结果（\texttt{external\_standard}）在本稿只点名：Grothendieck 特殊化、Gabber Künneth、Grothendieck 迹公式；它们的确切适用条件以文献为准。
+
+\subsection{时间导航（只作索引）}
+
+\paragraph{引用时最该带的三句限定.} 第一，若引用 (4.1)，要说它是关于 $\Shv_{N,\nilp}(\Bun_G)$ 上 Frobenius 迹的定理，条件是 $k=\overline{\mathbb F}_q$、系数 $\overline{\mathbb Q}_\ell$，且其证明引用 AGKRRV 与 C. Xue 的定理；它本身\emph{不}证明 GLC。第二，若引用 (5.6)，要说清「restricted GLC$/\mathbb F_q\Rightarrow$」这个前提，不能写成无条件等式。第三，若引用 (7.1)，要把「should be an equivalence?」的问号一起引——它是期待，并依赖 (8.1)--(8.2) 等未在板上完成的输入。凡 \(\mathcal O\to\omega\)，也只能说「almost iso」；原板没有说它是同构。
+
+{\small
+\begin{longtable}{@{}p{0.215\linewidth}p{0.57\linewidth}p{0.14\linewidth}@{}}
+\toprule
+时段 & 内容 & 本稿位置 \\
+\midrule
+00:00--00:11 & 开场；DG 范畴、对偶、Hochschild、迹、循环性、紧对象 & \S\ref{sec:trace} \\
+00:11--00:26 & AGKRRV 张量积/自对偶；通常 Verdier 对偶 & \S\ref{sec:agrrv} \\
+00:26--00:46 & Frobenius 迹定理：Grothendieck 迹、天真 vs 真 coev、C. Xue & \S\ref{sec:frobenius} \\
+00:46--01:01 & 谱侧：restricted/arithmetic local systems、QCoh/IndCoh 迹、$\mathcal O\to\omega$ & \S\ref{sec:spectral} \\
+01:01--01:07 & 问答：孤立点、Hecke eigensheaf、excursion algebra & \S\ref{subsec:spectralqa} \\
+01:07--01:17 & 混合特征；Witt 向量整模型；Lisse 特殊化；wild ramification & \S\ref{sec:mixed} \\
+01:17--01:31 & $\Sp$ 的构造与性质 & \S\ref{sec:mixed} \\
+01:31--01:44 & 带问号的 $\Sp$ 主定理、交换图、全忠实性、本质像 & \S\ref{sec:spmain} \\
+01:44--01:59 & 证明机制：Poincaré sheaf、ULA、伴随判据、对偶 & \S\ref{sec:proofidea} \\
+01:59--02:14 & 会后问答：算术局部系统的几何、$GL_n$、opers；片尾 & \S\ref{sec:boundary} \\
+\bottomrule
+\end{longtable}}
+
+\end{document}
+
+
+
+
