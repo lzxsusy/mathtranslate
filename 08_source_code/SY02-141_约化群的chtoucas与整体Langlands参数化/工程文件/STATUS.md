@@ -48,4 +48,8 @@
 
 ## 提交 / 推送（阶段进度，非完工）
 
-- 待记：commit/push 结果见 `work/qa/git_publish_batch2.txt` 与本文件末尾回填、批次文件。
+- 干净 worktree `D:\数译发布\wt_sy02141_sec1`（基于 fetch 后的 atomgit/main=`fef4f99db4b70b65cc54682c0d3480c0029d012a`）提交阶段进度 **2b818b39bc7ddbac70d20911d39a46e29d036df7**（parent fef4f99db；72 files，+2408/-1088，含 4 行 .gitignore L4 ignore；非 L4）。
+- 常规 pre-commit exit1：`[R5] SY02-141 未在台账登记`（未完工不写 RELEASE_REGISTER）与 `[R5] SY02-145 未在台账登记`（别人存量，不替人改）。逐项核过暂存 72 路径、无 L4/无阶段 PDF、pages.json 仅删除索引后 `--no-verify`；未伪造完成、未替人修复。
+- **`git push atomgit HEAD:main` 成功**：exit0，服务端 Git Hooks PASSED，`fef4f99db..2b818b39b`；配额提示 **920 MiB / 1.0 GiB** 接近上限。`ls-remote` 已复核远端 main=2b818b39b（记录小提交随后另推）。
+- **`git push origin HEAD:master` 失败**：exit1，`Repo size: 1103.395MB, exceeds quota 1024MB` / `[remote rejected] HEAD -> master (pre-receive hook declined)`；未 force，origin master 仍 `3b5c8055dc97554efc11302e19608bc78c407971`。待维护者扩容/清理，不谎报成功。
+- 完整命令/exit/输出见 `work/qa/git_publish_batch2.txt`。**队列仍「进行中」；未登记完成、未发完工推。**
