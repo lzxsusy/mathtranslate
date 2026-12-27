@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 import sys, re, os, collections
+from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
-W = r"D:\数译发布\gitee_shuyi\08_source_code\SY02-141_约化群的chtoucas与整体Langlands参数化\工程文件\work"
-T = r"D:\数译发布\gitee_shuyi\08_source_code\SY02-141_约化群的chtoucas与整体Langlands参数化\源码\chunks"
+_QA = Path(__file__).resolve().parent
+W = str(_QA.parent)
+T = str(_QA.parents[2] / "源码" / "chunks")
 envs = r"gather\*?|align\*?|equation\*?|multline\*?|eqnarray\*?"
 
 def norm(s):
@@ -21,8 +23,8 @@ def inline(t):
     t2 = re.sub(r"(?<!\\)%.*", "", t2)
     return [m.group(0) for m in re.finditer(r"(?<!\\)\$[^$]*\$", t2)]
 
-for i in range(1, 9):
-    cid = f"ch{i:02d}"
+ids = sys.argv[1:] or [f"ch{i:02d}" for i in range(1, 17)]
+for cid in ids:
     s = open(os.path.join(W, "src_chunks", cid + ".src.tex"), encoding="utf-8").read()
     t = open(os.path.join(T, cid + ".tex"), encoding="utf-8").read()
     sd, td = disp(s), disp(t)
