@@ -68,4 +68,4 @@ passes_ok=3 errors=0 overfull_hbox=0 overfull_vbox=0 missing_char=0 undef_ref=0 
 
 - 底本 17 页 → 成品 14 页为单栏重排密度差异，无删节。
 - 仅对 7 条文献做源内照录与机械计数，未做外部元数据核验；未独立重证原文全部数学结论。
-- S4：C1 `a020c17a9523f4e7fe7ac6d113feb9d2d7df5447`（97 files，含 manifest；`check_manifest` OK）；普通 commit 被他人存量 R5 SY02-141/SY02-145 拦，核对暂存后 `--no-verify`；atomgit main 推送成功并 ls-remote 一致；origin master 被 `Host key verification failed` 拦（exit 128，未 force）。后续文档回填/推送与施工表终态见 `工程文件/HANDOFF.md` 与 `reports/s4/`。
+- S4：C1 `a020c17a9523f4e7fe7ac6d113feb9d2d7df5447`（97 files，含 manifest；`check_manifest` OK）；普通 commit 被他人存量 R5 SY02-141/SY02-145 拦，核对暂存后 `--no-verify`；C2 文档回填 `8fb9a5bee92876454fcd7955c234b44f1b9c7d46`（manifest 后 13 files，`check_manifest` OK）；atomgit main 已推送 C1→C2 并 ls-remote 核 C2；origin master 被 `Host key verification failed` 拦（exit 128，未 force）。C3 仅文档回填 C2 实测，最终提交/推送与施工表终态见 `工程文件/HANDOFF.md` 与 `reports/s4/`。

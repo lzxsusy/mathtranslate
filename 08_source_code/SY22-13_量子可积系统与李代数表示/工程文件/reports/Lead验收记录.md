@@ -48,4 +48,5 @@
 - **C1 = `a020c17a9523f4e7fe7ac6d113feb9d2d7df5447`**；C1 manifest 后 `check_manifest.py`：`listed=36810 mismatch=0 missing=0 unlisted=0 RESULT: OK`。
 - `git push atomgit HEAD:main` exit 0：`53d4f65ac..a020c17a9`；`ls-remote atomgit main` 与 C1 一致。
 - `origin HEAD:master` 失败 exit 128：`Host key verification failed`（未 force，未改 known_hosts/host key 策略）；`ls-remote` 同因失败，未取得 origin tip。
-- C2 文档回填提交与后续 atomgit 实测见 `HANDOFF.md` 文末与 `reports/s4/`；施工表终态为 14 已完成 / 0 进行中 / 102 待译，下一班从 SY22-14 接续。
+- C2 文档回填（含 C1 日志与 manifest）manifest 后 hash **`8fb9a5bee92876454fcd7955c234b44f1b9c7d46`**；`check_manifest.py`：`listed=36817 mismatch=0 missing=0 unlisted=0 RESULT: OK`；`git push atomgit HEAD:main` exit 0（`a020c17a9..8fb9a5bee`），`ls-remote` 与 C2 一致。
+- C3 仅把 C2 实测写入文档并归档 C2 日志，不改译文/数学/PDF/资料卡；其 manifest 重建/amend/推送及最终远端 tip 见 `HANDOFF.md` 文末、`reports/s4/` 与 `git log`。施工表终态为 14 已完成 / 0 进行中 / 102 待译（6061 页），下一班从 SY22-14 接续。
