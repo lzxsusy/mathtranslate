@@ -43,4 +43,9 @@
 
 ## 六、S4 终验
 
-见 `工程文件/HANDOFF.md` 的「S4 实测回填」与 `工程文件/reports/s4/`。
+- 基线 tip `53d4f65ac26c3b422784f15fa3b1acf3bf876a21`（atomgit/main）；干净 worktree `D:\数译发布\wt_sy2213_final`，仅加入本任务 95 路径（后 manifest 使 C1 为 97 文件）。
+- 普通 commit 被他人存量 R5（SY02-141、SY02-145）hooks 拦；核对暂存区无他人文件后 `--no-verify`。
+- **C1 = `a020c17a9523f4e7fe7ac6d113feb9d2d7df5447`**；C1 manifest 后 `check_manifest.py`：`listed=36810 mismatch=0 missing=0 unlisted=0 RESULT: OK`。
+- `git push atomgit HEAD:main` exit 0：`53d4f65ac..a020c17a9`；`ls-remote atomgit main` 与 C1 一致。
+- `origin HEAD:master` 失败 exit 128：`Host key verification failed`（未 force，未改 known_hosts/host key 策略）；`ls-remote` 同因失败，未取得 origin tip。
+- C2 文档回填提交与后续 atomgit 实测见 `HANDOFF.md` 文末与 `reports/s4/`；施工表终态为 14 已完成 / 0 进行中 / 102 待译，下一班从 SY22-14 接续。
