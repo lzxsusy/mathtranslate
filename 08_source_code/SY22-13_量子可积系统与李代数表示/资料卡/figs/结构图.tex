@@ -1,0 +1,262 @@
+% 结构图.tex —— SY22-13《量子可积系统与李代数表示》论证结构图
+% TikZ standalone 自绘（底本无图，本图是二次文献示意，非独立证明）。
+% 依据：资料卡/02-论证地图.md：24 节点 N01--N24；35 条边 E01--E35
+%       （实线 34，虚线 1：E11，Frenkel 1976 注记性对照）。
+% 布局：上半 §1--§2 三角带（N01--N10）；下半 §3--§5 椭圆带（N11--N24）。
+%       同带自左向右；纵向用于并行分支。
+% 颜色：灰 #6B7280=问题/纲领；绿 #2E7D32=定义/前提；红 #C62828=核心推导；
+%       蓝 #1565C0=定理/结论；紫 #6A1B9A=注记/背景。
+% 编译：在 figs 目录
+%   xelatex -interaction=nonstopmode -halt-on-error 结构图.tex   （两遍，第二遍为目录/位置稳定；
+%   本图无交叉引用，但按要求两遍）
+%   pdftoppm -png -r 200 -singlefile 结构图.pdf 结构图
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{xeCJK}
+% 本机 Fandol 可能无法嵌入；用 Windows 自带微软雅黑。
+\setCJKmainfont[Path=C:/Windows/Fonts/, BoldFont=msyhbd.ttc]{msyh.ttc}
+\setCJKsansfont[Path=C:/Windows/Fonts/, BoldFont=msyhbd.ttc]{msyh.ttc}
+\setCJKmonofont[Path=C:/Windows/Fonts/, BoldFont=msyhbd.ttc]{msyh.ttc}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagecolor{white}
+
+\definecolor{cProb}{HTML}{6B7280}
+\definecolor{cDef}{HTML}{2E7D32}
+\definecolor{cDer}{HTML}{C62828}
+\definecolor{cThm}{HTML}{1565C0}
+\definecolor{cNote}{HTML}{6A1B9A}
+
+\tikzset{
+  box/.style={draw, rounded corners=2.2pt, align=center, inner sep=2pt,
+              text width=4.15cm, minimum height=2.75cm, line width=0.62pt},
+  prob/.style={box, draw=cProb, fill=cProb!5},
+  defn/.style={box, draw=cDef, fill=cDef!5},
+  der/.style={box, draw=cDer, fill=cDer!5},
+  thm/.style={box, draw=cThm, fill=cThm!5},
+  note/.style={box, draw=cNote, fill=cNote!7},
+  elabel/.style={font=\scriptsize, text=black!82, fill=white, rounded corners=1pt,
+                 inner sep=0.7pt, outer sep=1pt},
+  ar/.style={-{Latex[length=1.65mm,width=1.05mm]}, draw=black!68, line width=0.55pt},
+  ar2/.style={-{Latex[length=1.65mm,width=1.05mm]}, draw=black!62, line width=0.6pt,
+              dash pattern=on 3.2pt off 2.1pt},
+}
+
+\newcommand{\ntitle}[1]{{\small\textbf{#1}}}
+\newcommand{\ndetail}[1]{{\scriptsize #1}}
+\newcommand{\npag}[1]{{\tiny\textcolor{black!55}{#1}}}
+\newcommand{\glN}{\mathfrak{gl}_N}
+\newcommand{\hglN}{\widehat{\mathfrak{gl}}_N}
+\newcommand{\Ureg}{\mathcal U_{\mathrm{reg}}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ===== 标题 =====
+\node[align=center, font=\fontsize{23}{28}\selectfont\bfseries] at (39.5,35.2)
+  {SY22-13 · 量子可积系统与李代数表示 · 论证结构图（底本 17 页 / 成品 14 页）};
+\node[align=center, font=\small, text=black!70] at (39.5,33.8)
+  {24 节点 N01--N24 · 35 条边 E01--E35（实线 34，虚线 1：E11）· 上半 \S1--\S2 三角带 / 下半 \S3--\S5 椭圆带 · 与 02-论证地图.md 逐项对应};
+
+% ===== 带标签 =====
+\node[font=\small\bfseries, text=black!55] at (24.0,31.8) {三角带：\S1--\S2（p2--p8）};
+\node[font=\small\bfseries, text=black!55] at (15.5,3.30) {椭圆带：\S3--\S5（p9--p16）};
+
+% ===== 上半带：§1--§2（N01--N10） =====
+
+% ---- N01 ----
+\node[prob] (N01) at (3.00,20.00) {\ntitle{N01 引论：问题与纲领}\\[0.4pt]
+\ndetail{量子积分／对合／完全可积；$H$ (1)，势 (2)，特征值问题 (3)}\\[0.2pt]
+\ndetail{三角：$U(\glN)$ 中心；椭圆：临界水平 $k=-N$ 仿射中心}\\[0.4pt]\npag{p1--2}};
+
+% ---- N02 ----
+\node[defn] (N02) at (11.00,27.00) {\ntitle{N02 \S1 设定：Verma 模与交织算子}\\[0.4pt]
+\ndetail{$H$ (1.1)，$M_\lambda$ (1.2)；$V_\mu$、$\Phi_\lambda$（命题 1.1）}\\[0.2pt]
+\ndetail{$\Psi_\lambda$ (1.3)(1.4)，$\psi_\lambda$；$z_i=e^{2x_i}$}\\[0.4pt]\npag{p2--3}};
+
+% ---- N03 ----
+\node[der] (N03) at (19.00,29.50) {\ntitle{N03 定理 1.2 的证明 I：Casimir 迹}\\[0.4pt]
+\ndetail{$C_2$ (1.5) $\Rightarrow$ (1.6)(1.7)；特征标 $F$ (1.8)}\\[0.2pt]
+\ndetail{$i=j$ (1.9)；$i\ne j$ (1.10)--(1.15)，用 $\mu(\mu+1)$}\\[0.4pt]\npag{p3--4}};
+
+% ---- N06 ----
+\node[der] (N06) at (19.00,22.50) {\ntitle{N06 命题 2.1：算子 $\mathcal L_Y$}\\[0.4pt]
+\ndetail{$\Psi_\lambda(Y\mid z)$ (2.1)；$\Psi_\lambda(Y)=\mathcal L_Y\Psi_\lambda$ (2.2)}\\[0.2pt]
+\ndetail{归纳：$Y=XE_{ij}$，$i=j$ 用 (2.3)，$i\ne j$ 用 (2.4)(2.5)}\\[0.4pt]\npag{p5--6}};
+
+% ---- N04 ----
+\node[der] (N04) at (27.00,29.50) {\ntitle{N04 证明 II：求和与行列式恒等式}\\[0.4pt]
+\ndetail{对 (1.9)(1.14) 求和；恒等式 (1.16) 得 (1.17)}\\[0.2pt]
+\ndetail{$F^{-1}=\det(z_i^{-\rho_j})$ (1.18)(1.19)；得 (1.20)--(1.22)}\\[0.4pt]\npag{p5}};
+
+% ---- N07 ----
+\node[der] (N07) at (27.00,22.50) {\ntitle{N07 命题 2.2 与引理 2.3：$D_Y$}\\[0.4pt]
+\ndetail{$\psi_\lambda(Y)=D_Y\psi_\lambda$ (2.6)，对一般 $\lambda$ 唯一}\\[0.2pt]
+\ndetail{引理 2.3：用 (2.7)(2.8) 与最小 $k$ 证唯一性}\\[0.4pt]\npag{p6--7}};
+
+% ---- N05 ----
+\node[thm] (N05) at (35.00,29.50) {\ntitle{N05 定理 1.2：特征函数}\\[0.4pt]
+\ndetail{$K=-2\mu(\mu+1)$ 时 $\psi_\lambda$ 是 $H$ 的特征函数}\\[0.2pt]
+\ndetail{特征值 $4(\lambda+\rho)^2$；陈述 p3，证明收尾 p5}\\[0.4pt]\npag{p3（证 p3--5）}};
+
+% ---- N08 ----
+\node[thm] (N08) at (35.00,22.50) {\ntitle{N08 命题 2.4：$L_j=D_{C_j}$}\\[0.4pt]
+\ndetail{$C_m$ (2.9)，$L_j$ (2.10)；$L_1=\frac12\sum\partial_{x_j}$，$L_2=\frac H4+\langle\rho,\rho\rangle$}\\[0.2pt]
+\ndetail{$[L_i,L_j]=0$；象征 $2^{-m}\sum\partial_{x_i}^m$；$L_j,p_j$ 代数无关；置换不变}\\[0.4pt]\npag{p7--8}};
+
+% ---- N09 ----
+\node[thm] (N09) at (43.00,25.00) {\ntitle{N09 命题 2.5：特征基}\\[0.4pt]
+\ndetail{$p_i(\lambda+\rho)=\Lambda_i$ (2.13)；差 $\lambda_i+\rho_i-\lambda_j-\rho_j\notin\mathbb Z$}\\[0.2pt]
+\ndetail{$\{\psi_{\sigma(\lambda+\rho)-\rho}\}$ 为 (3) 的解空间基}\\[0.4pt]\npag{p8}};
+
+% ---- N10 ----
+\node[note] (N10) at (51.00,20.00) {\ntitle{N10 注：Frenkel 1976}\\[0.4pt]
+\ndetail{等变函数空间的 Laplace 算子 $=$ 用 $\sin$ 的 Sutherland 算子}\\[0.2pt]
+\ndetail{$K=-2m(m+1)$；命题 2.5 是其推广（不参与后续推导）}\\[0.4pt]\npag{p8}};
+
+% ===== 下半带：§3--§5（N11--N24） =====
+
+% ---- N11 ----
+\node[defn] (N11) at (11.00,10.00) {\ntitle{N11 \S3 仿射 $\hglN$ 与主分次}\\[0.4pt]
+\ndetail{括号 (3.1)；$\deg(E_{ij}t^m)=j-i+Nm$；子代数 $\mathfrak g_0$}\\[0.2pt]
+\ndetail{$M_{\lambda,k}$ (3.2)，$\partial$ (3.3)；完备化 $\hat M_{\lambda,k}$、限制对偶 $M'_{\lambda,k}$}\\[0.4pt]\npag{p9}};
+
+% ---- N12 ----
+\node[defn] (N12) at (19.00,16.50) {\ntitle{N12 求值模与顶点算子}\\[0.4pt]
+\ndetail{$V_\mu$ 沿 $\pi(A(t)+\alpha c)=A(1)$ 拉回}\\[0.2pt]
+\ndetail{$\Phi:M_{\lambda,k}\to M_{\lambda,k}\hat\otimes V_\mu$}\\[0.2pt]
+\ndetail{命题 3.1：不可约时除标量外唯一}\\[0.4pt]\npag{p10}};
+
+% ---- N13 ----
+\node[defn] (N13) at (19.00,6.00) {\ntitle{N13 展开、$F_{\lambda,k}$ 与期望值}\\[0.4pt]
+\ndetail{$A=\sum_mA[m]$ (3.4)；$F_{\lambda,k}(A,\mathbf z,q)$ (3.5)}\\[0.2pt]
+\ndetail{$\langle A\rangle_{\lambda,k}=F_{\lambda,k}/F_{-\rho,k}$ (3.6)}\\[0.4pt]\npag{p10}};
+
+% ---- N14 ----
+\node[defn] (N14) at (27.00,11.50) {\ntitle{N14 关联函数、正则表达式与 $\Ureg$}\\[0.4pt]
+\ndetail{$\Phi_0=(\mathrm{Id}\otimes\theta)\Phi$，$\psi_{\lambda,k}=\langle\Phi_0\rangle$ (3.7)}\\[0.2pt]
+\ndetail{标准单项式 (3.8)，$\operatorname{ord}$ (3.9)，$\operatorname{sdeg}$ (3.10)；定义；$\Ureg$ 为完备化}\\[0.4pt]\npag{p10--11}};
+
+% ---- N15 ----
+\node[thm] (N15) at (35.00,11.50) {\ntitle{N15 定理 4.1：$L_Y(k)$ 存在}\\[0.4pt]
+\ndetail{$\langle\Phi Y\rangle=L_Y(k)\langle\Phi\rangle$ (4.1)，$L_Y(k)\in\mathcal A$}\\[0.2pt]
+\ndetail{阶 $\le n$、$k$-次数 $\le n$；$L_Y=q^s\tilde L_Y$}\\[0.2pt]
+\ndetail{按 $X=c,X_\pm[j],h_i$ 分三种：(4.2)--(4.8)}\\[0.4pt]\npag{p11--13}};
+
+% ---- N16 ----
+\node[thm] (N16) at (43.00,11.50) {\ntitle{N16 定理 4.2：唯一 $D_Y(k)$}\\[0.4pt]
+\ndetail{$Y$ 权零、阶 $\le n$、$k\notin\mathbb Q$}\\[0.2pt]
+\ndetail{$\langle\Phi_0Y\rangle=D_Y(k)\langle\Phi_0\rangle$ (4.9)，阶 $\le n$、$k$-次数 $\le n$}\\[0.2pt]
+\ndetail{用 (4.10) 延拓；$q=0$ 首项证唯一}\\[0.4pt]\npag{p13}};
+
+% ---- N17 ----
+\node[defn] (N17) at (51.00,11.50) {\ntitle{N17 映射 $\chi$ 与临界代数}\\[0.4pt]
+\ndetail{$\tilde\chi(Y)=D_Y(-N)$ (4.11)}\\[0.2pt]
+\ndetail{$\chi:\Ureg^0/(c+N)\Ureg^0\to DO_N$ (4.12)}\\[0.2pt]
+\ndetail{$U_{\rm crit}=\Ureg/(c+N)\Ureg$}\\[0.4pt]\npag{p14}};
+
+% ---- N18 ----
+\node[defn] (N18) at (59.00,17.00) {\ntitle{N18 引理 4.3：乘法性}\\[0.4pt]
+\ndetail{$C$ 中心：$\chi(CY)=\chi(Y)\chi(C)$ (4.13)}\\[0.2pt]
+\ndetail{(4.14)--(4.16)：代表元、$D_Y$ 构造与唯一性，$k=-N$}\\[0.4pt]\npag{p14}};
+
+% ---- N20 ----
+\node[defn] (N20) at (59.00,6.00) {\ntitle{N20 \S5 Sugawara 算子}\\[0.4pt]
+\ndetail{$U_{\rm crit}$ 的中心 $Z$ 由 $\Omega_j$（阶 $1,\ldots,N$）生成}\\[0.2pt]
+\ndetail{$\Omega_1$、$\Omega_2$ 显式 (5.1)}\\[0.4pt]\npag{p15}};
+
+% ---- N19 ----
+\node[thm] (N19) at (67.00,17.00) {\ntitle{N19 定理 4.4：$\chi|_Z$ 同态}\\[0.4pt]
+\ndetail{$Z=Z(U_{\rm crit})$，$\chi:Z\to DO_N$ 为代数同态}\\[0.2pt]
+\ndetail{$\chi(Z)$ 是 $DO_N$ 的交换子代数}\\[0.4pt]\npag{p14}};
+
+% ---- N21 ----
+\node[thm] (N21) at (67.00,6.00) {\ntitle{N21 定理 5.1：$T_j$ 的分解}\\[0.4pt]
+\ndetail{$T_j=S_j+P_j(S_1,\ldots,S_{j-1})+E_j$ (5.2)}\\[0.2pt]
+\ndetail{$S_m=\sum h_i^m$；$E_j$ 含正辅助次数项；引 [*]（两处）}\\[0.4pt]\npag{p15}};
+
+% ---- N23 ----
+\node[der] (N23) at (67.00,11.50) {\ntitle{N23 定理 5.3：$\chi(\Omega_2)$ 与 $\hat H$}\\[0.4pt]
+\ndetail{$\chi(\Omega_2)=-\hat H/(4\pi^2)+\mathrm{const}$ (5.8)；$\hat H$ 见 (5.9)}\\[0.2pt]
+\ndetail{[EK] 抛物方程 (5.10)；$(k+N)q\partial_q\psi=D_{\Omega_2}\psi$}\\[0.4pt]\npag{p16}};
+
+% ---- N22 ----
+\node[der] (N22) at (75.00,6.00) {\ntitle{N22 推论 5.2：$\Omega_j=S_j+E'_j$}\\[0.4pt]
+\ndetail{逐次消去 $P_j$：(5.4)(5.6)，中间 (5.5)(5.7)}\\[0.2pt]
+\ndetail{得 (5.3)，$\Omega_j$ 零次、阶 $j$，$E'_j$ 含正辅助次数项}\\[0.4pt]\npag{p15--16}};
+
+% ---- N24 ----
+\node[thm] (N24) at (75.00,12.00) {\ntitle{N24 定理 5.4：椭圆完全可积}\\[0.4pt]
+\ndetail{$U=K\wp$ 时 $H$ 完全可积（[OP]）；$D_{\Omega_j}$ 两两对易}\\[0.2pt]
+\ndetail{(5.11) 最高象征；平移 $\hat x_j=x_j+(j/N)\tau$；$L_2=H+\mathrm{const}$}\\[0.4pt]\npag{p16}};
+
+% ===== 边 E01--E35（与 02-论证地图.md §五 边表逐项对应） =====
+
+% ---- 上半带内部 ----
+\draw[ar] (N01.north) -- node[midway, above left=0pt, elabel] {E01} (N02.west);
+\draw[ar] (N02.east) -- node[midway, above=1pt, elabel] {E02} (N03.west);
+\draw[ar] (N03.east) -- node[midway, above=1pt, elabel] {E03} (N04.west);
+\draw[ar] (N04.east) -- node[midway, above=1pt, elabel] {E04} (N05.west);
+\draw[ar] (N02.south) -- node[midway, above left=0pt, elabel] {E05} (N06.west);
+\draw[ar] (N06.east) -- node[midway, above=1pt, elabel] {E06} (N07.west);
+\draw[ar] (N07.east) -- node[midway, above=1pt, elabel] {E07} (N08.west);
+\draw[ar] (N05.south) -- node[midway, right=2pt, elabel] {E08} (N08.north);
+\draw[ar] (N08.east) -- node[midway, above=1pt, elabel] {E09} (N09.west);
+\draw[ar2] (N09.east) -- node[midway, above right=0pt, elabel] {E11} (N10.west);
+\draw[ar] (N01.east) -- (5.10,20.00) -- (5.10,19.00) -- (43.00,19.00) -- (N09.south);
+\node[elabel] at (30.00,19.25) {E10};
+
+% ---- 三角带 -> 椭圆带（N01 -> N11；N02 -> N12） ----
+\draw[ar, rounded corners=3pt] (N01.south) -- (3.00,13.00) -- (8.00,13.00) -- (8.00,10.00) -- (N11.west);
+\node[elabel] at (5.45,13.25) {E12};
+\draw[ar, rounded corners=3pt] (N02.south) -- (11.00,24.00) -- (7.00,24.00) -- (7.00,16.50) -- (N12.west);
+\node[elabel] at (7.45,20.30) {E13};
+
+% ---- 下半带：§3 内部 ----
+\draw[ar] (N11.north) -- node[midway, above left=0pt, elabel] {E14} (N12.west);
+\draw[ar] (N11.south) -- node[midway, below left=0pt, elabel] {E15} (N13.west);
+\draw[ar] ([yshift=-0.30cm]N12.east) -- node[midway, above right=0pt, elabel] {E17} (N14.north);
+\draw[ar] (N11.east) -- node[midway, above=1pt, elabel] {E18} (N14.west);
+\draw[ar] (N13.east) -- node[midway, above right=0pt, elabel] {E16} (N14.west);
+
+% ---- 下半带：§3 -> §4 ----
+\draw[ar] (N14.east) -- node[midway, above=1pt, elabel] {E19} (N15.west);
+\draw[ar] ([yshift=0.35cm]N12.east) -- node[midway, above=1pt, elabel] {E20} (N15.north);
+\draw[ar] (N15.east) -- node[midway, above=1pt, elabel] {E21} (N16.west);
+\draw[ar] (N16.east) -- node[midway, above=1pt, elabel] {E22} (N17.west);
+
+% ---- §4 内部与长边 ----
+\draw[ar] (N17.north) -- node[midway, above right=0pt, elabel] {E23} (N18.west);
+\draw[ar] (N18.east) -- node[midway, above=1pt, elabel] {E24} (N19.west);
+\draw[ar, rounded corners=3pt] (N15.north) -- (35.00,14.50) -- (55.00,14.50) -- (55.00,17.00) -- (N18.west);
+\node[elabel] at (45.00,14.75) {E25};
+\draw[ar, rounded corners=3pt] (N16.north) -- (43.00,15.80) -- (54.00,15.80) -- (N18.west);
+\node[elabel] at (48.50,16.05) {E26};
+\draw[ar] (N17.south) -- node[midway, above left=0pt, elabel] {E27} (N20.west);
+
+% ---- §5：Sugawara 链与 N20 -> N23 ----
+\draw[ar] (N20.east) -- node[midway, above=1pt, elabel] {E28} (N21.west);
+\draw[ar] (N21.east) -- node[midway, above=1pt, elabel] {E29} (N22.west);
+\draw[ar] (N20.north) -- node[midway, above left=0pt, elabel] {E30} (N23.west);
+
+% ---- 长边 N14 -> N23（底部走廊） ----
+\draw[ar, rounded corners=3pt] (N14.south) -- (27.00,1.00) -- (63.40,1.00) -- (63.40,13.60) -- (67.00,13.60) -- (N23.north);
+\node[elabel] at (44.00,1.25) {E31};
+
+% ---- N17 -> N23；N19 -> N24；N22 -> N24；N23 -> N24 ----
+\draw[ar] (N17.east) -- node[midway, above=1pt, elabel] {E32} (N23.west);
+\draw[ar, rounded corners=3pt] (N19.north) -- (67.00,19.50) -- (75.00,19.50) -- (N24.north);
+\node[elabel] at (71.00,19.75) {E33};
+\draw[ar] (N22.north) -- node[midway, right=2pt, elabel] {E34} (N24.south);
+\draw[ar] (N23.east) -- node[midway, above=1pt, elabel] {E35} (N24.west);
+
+% ===== 图例与读图说明 =====
+\node[align=center, font=\footnotesize, text=black!75] at (39.5,-0.60) {
+类型：灰 1 问题／纲领 · 绿 7 定义／前提 · 红 7 核心推导 · 蓝 8 定理／结论 · 紫 1 注记／背景。\quad
+实线 34 条＝定义、计算、归纳、引用依赖；虚线 1 条（E11）＝Frenkel 1976 注记性对照，不参与后续推导。\\[1pt]
+节点／边 id 与 02-论证地图.md 一一对应；底本页为 PDF 物理页 p1--p17（成品终稿 14 页、387,055 字节、SHA-256 6e31\ldots；终验复核）。\\
+读法：三角带 \S1--\S2（N01--N10）；椭圆带 \S3--\S5（N11--N24）。自绘结构图，非底本插图（底本无图表）。\\
+原文小疵（照源，不改）：定理 5.4 引 “Theorem 3.3”、$K=-2\mu(mu+1)$；式 (5.8) 的 $\hat H$ 与 (5.9) 的 $H$；式 (5.11) 指标。};
+
+\end{tikzpicture}
+\end{document}
